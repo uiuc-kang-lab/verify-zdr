@@ -1,0 +1,34 @@
+{
+  "compiled_library_sha256": "e35e183f2d5ad8ddc2a1d48e5aec7c3d6008381a4462f6bb7b59125497a23dea",
+  "executable_machine": "ELF64 AArch64",
+  "execution": "native-aarch64-linux-pipe-runtime-fixture",
+  "formal_strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "formal_verified_obligations": 1171,
+  "format": "fv-zdr/padded-v2-enrolled-controller-linux/v1",
+  "inputs_sha256": {
+    "proof/padded-v2-enrolled-controller/delivery.rs": "ca8a35614a6014b39a8da270ba38c508c482f99195a1e336d6bd259595ee7fba",
+    "proof/padded-v2-enrolled-controller/evidence.json": "c1b92076b3b6469147f58780fb96f2275f2ddb5411c76c47b4bb7cc906fcf0dc",
+    "proof/padded-v2-enrolled-controller/linux/check.py": "1ce266d6afc5158aae2c7e91f511d416570617a2da832065a352ba5f504dd775",
+    "proof/padded-v2-enrolled-controller/linux/source.rs": "84ecc944d6edebe26b26d2fc150ceb19920cce265e22b7755a71feb3c19b058e",
+    "proof/padded-v2-enrolled-controller/linux/test_runtime.rs": "840fc5ca13583f9e1d994896a4706888b6eff5654b4cd55ed3cc6ae75f374e07",
+    "proof/padded-v2-enrolled-reader/live.rs": "dda6fa2c72365120a3cf85758e562c10611b4bdff3a9ab22cbacd04080b5a3d9"
+  },
+  "runtime_stdout": [
+    "stock_accept=send_true stock_refuse=send_false foreign=no_read would_block=preserves_prompt request=one_shot",
+    "ready_poll_then_clean_eof=retains_original_stock_decision",
+    "malformed=aborts_stock partial_eof=aborts_stock closed_enrollment=no_read_or_dispatch",
+    "blocking_anonymous_pipe=refused"
+  ],
+  "rustc": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: aarch64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ]
+}

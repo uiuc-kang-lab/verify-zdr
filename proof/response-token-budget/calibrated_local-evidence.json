@@ -1,0 +1,58 @@
+{
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "cargo_target": "late-recipient",
+  "eligible_ranks": 93,
+  "exact_word_totals": {
+    "0": 21845,
+    "5": 43691
+  },
+  "executions": [
+    "public_histogram=[(0, 1), (5, 2)] eligible=93 rank0_words=21845 rank5_words=43691 words_by_socket=[21845, 0]",
+    "words=[21845, 0] ranks=[5, 0] withheld_per_arm=2 stock_socket=0 stock_status=published stock_header=[0, 0, 0, 31] poll_socket=1 cancelled_private_status=2 frames_per_arm=2 receipts_per_arm=2 private_records_per_arm=2",
+    "words=[21845, 0] ranks=[5, 0] withheld_per_arm=2 stock_socket=0 stock_status=silent stock_header=[] poll_socket=1 cancelled_private_status=2 frames_per_arm=1 receipts_per_arm=1 private_records_per_arm=1",
+    "Public histogram replay completed on both enrolled Qwen dispatchers"
+  ],
+  "fixed_words_by_socket": [
+    21845,
+    0
+  ],
+  "generated_sha256": {
+    "calibrated_local.rs": "9ea36249bc74c74af608edf769ddad2c646bde9360c415818f5c97b60fee20d7",
+    "main.rs": "c01744034b95faaf1e1d771354bd35edd3276edf2fd92d66b1040a020b9cd1a4",
+    "profiled_comparison_arm.rs": "a38e0b454fdeb67ce245a75fc081b527217de00bba11f7489f49f28f243fba3f",
+    "profiled_real_arm.rs": "6f3f0bff715ebc3ea69ee4f5438bb065285c3417c22e96fbafd655c63e3277a2",
+    "profiled_sessions.rs": "9dcb193543b93b30e61db9dece6168552d723140f50ce117a98248fdac87e0fd",
+    "weighted_adaptive.rs": "e733de6595db1d85782424256c06e9a57f73097eca99a76f09ef3133d792ad31"
+  },
+  "nonzero_public_counts": {
+    "0": 1,
+    "5": 2
+  },
+  "registry_packages": 38,
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_id_hex": "0000000000000000",
+  "response_cap": 61440,
+  "schema": "selected-one-token-calibrated-sessions/v1",
+  "scope": "Both arms use the same public histogram and predeclared words in two shared schedules. Each seat withholds its first sampling call. After activation, the stock game response is published in the first schedule and Quiet in the second. The other seat delivers the selected worker's cancellation to its own private recipient. The histogram is a fixture input.",
+  "selected_model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "selected_ranks_by_socket": [
+    5,
+    0
+  ],
+  "sessions_per_arm": 4,
+  "socket_to_context": [
+    1,
+    0
+  ],
+  "source_sha256": {
+    "calibrated.rs": "0047296a90bf6b21d8e2773fa52d0a32d2ffcbaf266238abeb2c28976e3eb5f2",
+    "calibrated_local.py": "c4261000f7b1d869ceea11e75464f1eb462ac2249a0fa6e3b140886bcfa8916c",
+    "calibrated_local.rs.in": "9ea36249bc74c74af608edf769ddad2c646bde9360c415818f5c97b60fee20d7"
+  },
+  "token_ceiling": 1,
+  "weighted_local_evidence_sha256": "4608baf63282de3ffadac14976e9ec4c948138fe24b2773aba358fc417517ab9",
+  "withheld_calls_per_arm": 4
+}

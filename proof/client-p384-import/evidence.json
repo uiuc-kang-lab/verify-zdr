@@ -1,0 +1,131 @@
+{
+  "callback_paths": 33,
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "context_return_sites_and_origins": [
+    [
+      "0x3a2fd8",
+      "zero"
+    ],
+    [
+      "0x3a32c8",
+      "cleared"
+    ],
+    [
+      "0x3a32c8",
+      "zero"
+    ]
+  ],
+  "digest_import_call": "0x3cbbf0",
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-import/check.py": "feb1a8209c61f018bfe10b1b57247d6a66f79206c5f9d7d9aa19d236d3eea669",
+    "proof/client-p384-import/fixture.c": "8941117ef6cc9b8b6222af0feebaac9b8e01559220bae227b677624daa40874e",
+    "proof/client-p384-import/machine.py": "77137d9252d1e5cf2175e4168369007dcc7f73b126fdf66494e15a65ef2bcdc7",
+    "proof/client-p384-import/native.py": "3c3671919c4cef847bf3b300f4d25295cdcb2eff9c707e51c17e5f6d8f713de8",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/equation.py": "154a87e2f4ee9251ef1cf8b6102e73f5f3f59adac0fe6885d28d531fa0314a13",
+    "proof/client-p384/evidence.json": "5e80a11baabbb056bf52e6f70b2847af2efee412ff97b9c0c387655a2b86228b",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/src/p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087"
+  },
+  "leading_zero_partition_unsat": true,
+  "native_functions": {
+    "BN_CTX_get": {
+      "address": "0x3a2fc4",
+      "bytes": 776,
+      "sha256": "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+    },
+    "BN_bin2bn": {
+      "address": "0x3a690c",
+      "bytes": 12,
+      "sha256": "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+    },
+    "BN_zero_ex": {
+      "address": "0x3a76ec",
+      "bytes": 12,
+      "sha256": "ed365ed9a899e5630417bd6bd9226e08a5f900015916b56d9b5c5627abe184ee"
+    },
+    "BigNum10from_slice": {
+      "address": "0x3910a4",
+      "bytes": 280,
+      "sha256": "91e841350029d405b7cac23ae4aa70579cfc8efe4e386f5e33c77bee1c00c1f6"
+    },
+    "CRYPTO_zalloc": {
+      "address": "0x429784",
+      "bytes": 216,
+      "sha256": "1d0ff924ee41a0be93398bb1ceb6ce0c7631cef5361bba56c89961c6ad74436e"
+    },
+    "ECDSA_SIG_set0": {
+      "address": "0x3bee94",
+      "bytes": 84,
+      "sha256": "4bdedd4207cf89d6123f9b1208dd44799f2acdfbf938c1e1bc17e4826393cae9"
+    },
+    "bin2bn": {
+      "address": "0x3a6918",
+      "bytes": 940,
+      "sha256": "d79cbfd0c8fc5bf4e4e0128f7f7c40ea629568b2f9662586d4ae607ce1d284d6"
+    },
+    "bn_expand2": {
+      "address": "0x3a6540",
+      "bytes": 304,
+      "sha256": "b8dbf94b8acd2c75b56c0164f218035e2009c268c075fbd54741da3c7d4475eb"
+    },
+    "from_private_components": {
+      "address": "0x3912a0",
+      "bytes": 268,
+      "sha256": "35d44e59e0f256312d7746c625ed7b2f3b7da65ca445822cb94024ca94b07280"
+    },
+    "ossl_ecdsa_simple_verify_sig": {
+      "address": "0x3cb934",
+      "bytes": 1228,
+      "sha256": "4b8b392d57f69c26175435028bfe0a613daa702e5f238e37021998264208aa02"
+    },
+    "p384_signature10components": {
+      "address": "0x51f008",
+      "bytes": 40,
+      "sha256": "746819fc1496b542a94b26d758f4898d2c3449e31410ac9d1282c26bbb9d5558"
+    }
+  },
+  "native_vectors": {
+    "calls_compared": 150,
+    "destinations": [
+      "allocated",
+      "previously_six_limbs",
+      "BN_CTX_get"
+    ],
+    "inputs_per_destination": 50,
+    "observations_sha256": "d892c33a9ecd301c45447124d3ea62713eb50326f8e531f4d91da9c5e0153e66"
+  },
+  "openssl_source_sha256": {
+    "bn_ctx.c": "ff0d60db29f29a4a6ca032600ba9a58274e3bac1fc60a96d7715a68393cb3484",
+    "bn_lib.c": "9af47f3bfff7cfe2fd127265e100409fa2c0226df3c556d30e2adab0b724385d"
+  },
+  "openssl_src_crate": "300.6.1+3.6.3",
+  "rust_import_call": "0x3910e0",
+  "satisfiable_domains_with_unsat_negated_conclusions": {
+    "grow": 49,
+    "new": 49,
+    "reuse": 49
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "low_and_high_input_bytes_interchanged": "sat",
+    "most_significant_byte_shifted_by_48": "sat",
+    "write_sign_from_limb_count": "sat",
+    "write_too_large_normalized_top": "sat",
+    "zero_case_keeps_prior_top": "sat"
+  },
+  "signature_import_calls": [
+    "0x38f6a4",
+    "0x38f6e4"
+  ],
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "successful_import_instruction_addresses_visited": 189
+}

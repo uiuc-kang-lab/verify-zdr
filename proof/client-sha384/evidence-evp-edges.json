@@ -1,0 +1,120 @@
+{
+  "source_revision": "e6d6f53d26df0191363728811c15f5cd928578c7",
+  "client_source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "full_local_receipt_sha256": "bcf8aa380bd8c5dd21cb08b623108f9fb1d171e27638d16c4e55622f08eade30",
+  "logs": {
+    "hol-build.log": "1acece8b59f95e0744b8e0675416bdc4b8a9e1cbc599ff23ad3c8b993d07a72d",
+    "inline.log": "bbd6f1124f50d845e1512cd8083b4ee194bb2015305d1df52c204324ee383cd3",
+    "hol-clean.log": "a3ae4285599f72618a6d2f68df21ff53aad5c2dc8fae3033c5515c0ad8f8be1b",
+    "kernel.log": "442caae17a08cbca98098dcd50b51c8b0a26021fcf3c1b1adbce36423c152a64",
+    "compile.log": "76418c821c11fb2ff89380229a5643aeb4e6df84d85549b1cffed6d46ec30636",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upstream": {
+    "s2n_bignum": {
+      "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+      "source_files": 2067,
+      "source_manifest_sha256": "2eb1cad9bd1b826fa44ea47502f8362f64230eb6b3b8d4a74e56af33e97a6435"
+    },
+    "hol_light": {
+      "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+      "source_files": 2201,
+      "source_manifest_sha256": "9d6e5760380562b57e626f653a963982ece5d3bd15c67d8a154f45dd9eb15563"
+    }
+  },
+  "proof_inputs": {
+    "proof/client-sha384/check_evp_edges.py": "d95d5201ebf67e01953c5ee48930f7fa154421f754ec584b4b201db78cb010a0",
+    "proof/client-sha384/check.py": "6a70984798b5db710091461cfc7078ef59cbcf007298f27c4f63cbed7a4fbaa6",
+    "proof/client-sha384/evidence-adapter.json": "69f0d4cca91b946f03ae6a15c271f6715ae19bea036fb3c870ed7140ec5d9b19",
+    "proof/client-sha384/adapter_images.ml": "776b97b7d7b4cedcd4e2c332f03156179ba604b4f5ed147aee26a013b828e206",
+    "proof/client-sha384/evp_edges.ml": "dc358eb27e26454a07c93c88c9db250deb286c24d7b8b9cd5c6aedee1662669d",
+    "proof/client-sha384/adapter_result.ml": "62bc2c3249fe9c5bae780352dfc279950a271bbceabfa3595ac894e623e29be2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3"
+  },
+  "closed_theorem_sha256": {
+    "CLIENT_SHA384_RUST_METHOD": "143cbe7d7b7254bc16f4117796c8d6cf31c63a80f44803b7623846bb8a2d571e",
+    "CLIENT_SHA384_EVP_METHOD": "20ef8612d971d662e219c5025d551a26e6e53d71735608bc626f08634b9ee49d",
+    "CLIENT_SHA384_EVP_DIGEST_INIT": "8516cab4b6c7855bff4a6aa22ae7f38cebccc4426a04a4ba85e764379af79803",
+    "CLIENT_SHA384_EVP_UPDATE_EMPTY": "90c97c401f7b08ae0c067e527935f72b7e3d42c6443ccf71eff95e3dafb4662b",
+    "CLIENT_SHA384_EVP_UPDATE_PROVIDER_TARGET": "856ae1c0272fdb0bcb6592b8e39c2892c13a362eeb2bf86671ce29f7c838e181",
+    "CLIENT_NITRO_HASH_METHOD_CALL": "2cd0ae768a02338ffa938827ed104c051546a09fa34c60f341331675672ebfd3",
+    "CLIENT_NITRO_HASH_ROUTINE_CALL": "b850b3f9e80f6d9e7f500ebafcb5d2e7ffe69743a1c0a47c3cee2668d44bd166",
+    "CLIENT_NITRO_HASH_ACCEPT": "b1fd0977c16dc5adf4d0a5da7b3f3cb7e414730b2d22f27a49f5fe68dc8d28d7",
+    "CLIENT_NITRO_HASH_WRONG_LENGTH": "8f23e7b76ba2b572fb1d7d89170d266a6e39008d633aa98d56b02b853cd9052b"
+  },
+  "kernel_axioms_checked": true,
+  "whole_application_proved": false,
+  "runtime_checks": {
+    "successful_48_byte_results": 1,
+    "wrong_lengths_rejected": 64,
+    "log_sha256": {
+      "vectors.json": "ffa7845e47fe3abe7d4ba0431531a5cff42772d393cce94633ef71643b7a4e6d"
+    },
+    "tool_sha256": {
+      "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+      "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+    },
+    "inputs_sha256": {
+      "proof/client-sha384/check_adapter_result_vectors.py": "8d554673b70d59518e0474b57b53c1e27d50d95b20300c36907e00558f8b18d1",
+      "proof/client-sha384/check_vectors.py": "08cce635b105f5c939aa92d04ba985617db457b17fa5f4c0845eec451d700f9f",
+      "proof/client-sha384/check.py": "6a70984798b5db710091461cfc7078ef59cbcf007298f27c4f63cbed7a4fbaa6",
+      "proof/client-sha384/adapter_result_vectors.S": "3e91423fdf22ee76f2f4ce1645612a32b941d453df30321b68c5921e5ed7dd94",
+      "proof/client-sha384/evidence-adapter.json": "69f0d4cca91b946f03ae6a15c271f6715ae19bea036fb3c870ed7140ec5d9b19",
+      "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8"
+    }
+  },
+  "selected_entries": {
+    "nitro": {
+      "symbol": "_RNvXs0_NtCscLZDYZ0ljNs_14confined_nitro6verifyNtB5_14NativeVerifierNtNtCsbSgeWSRvq5_17confined_boundary16attestation_path10Primitives7hash384",
+      "pc": "0x38f7fc",
+      "bytes": 212,
+      "sha256": "805b3b3a8a1f6a9aa378a769071bd6960c4c20cf540a2ac526a8fe352857cdf4"
+    },
+    "rust_md": {
+      "symbol": "_RNvMNtCsckiUE2L5j3S_7openssl4hashNtB2_13MessageDigest6sha384",
+      "pc": "0x38fb5c",
+      "bytes": 4,
+      "sha256": "bafefc6e3da4c4bc4874cddf5eb70ebf7b62de133cb07021bb90ee71aad88d6a"
+    },
+    "md": {
+      "symbol": "EVP_sha384",
+      "pc": "0x40c568",
+      "bytes": 12,
+      "sha256": "d066bc5301ebca2987921852906a571825ea50677e99b6328189b7f62de8f0db"
+    },
+    "evp_init": {
+      "symbol": "EVP_DigestInit_ex",
+      "pc": "0x3eb03c",
+      "bytes": 12,
+      "sha256": "1214ff631c76c313da1f7aae61a3a74319b59464071ebf22cfe28cfd20e78811"
+    },
+    "evp_update": {
+      "symbol": "EVP_DigestUpdate",
+      "pc": "0x3eb048",
+      "bytes": 264,
+      "sha256": "130f413ca631d017582633f900875db65a1ce1692935626a7ce591b8f7d12336"
+    }
+  },
+  "legacy_descriptor": {
+    "sha256": "4bf9803e072d154e7399ca877988b927a8867bb85d92fd8d53fc712cb396981b",
+    "address": "0x598570",
+    "bytes": 248,
+    "digest_nid": 673,
+    "associated_key_nid": 669,
+    "digest_bytes": 48,
+    "block_bytes": 128
+  },
+  "rust_success_result_proved": true,
+  "update_provider_target_proved": true,
+  "indirect_branch_executed_in_model": false,
+  "dynamic_provider_lookup_proved": false
+}

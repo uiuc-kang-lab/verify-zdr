@@ -1,0 +1,155 @@
+--- a/arm/proofs/instruction.ml
++++ b/arm/proofs/instruction.ml
+@@ -716,6 +716,19 @@
+             else simd8 word_add n m in
+           (Rd := word_zx d:(128)word) s`;;
+ 
++(* 16-byte vector forms used by the Noise all-zero contribution check. *)
++let arm_CMEQ_ZERO_16B = define
++ `arm_CMEQ_ZERO_16B Rd Rn =
++    \s:armstate. let src = read Rn s in
++       (Rd := usimd16 (\b:byte. if b = word 0 then word 255:byte else word 0) src) s`;;
++
++let arm_ADDP_16B = define
++ `arm_ADDP_16B Rd Rn Rm =
++    \s:armstate. let n = read Rn s and m = read Rm s in
++       let pairs = usimd8 (\h:int16. word_add (word_subword h (0,8):byte)
++                                              (word_subword h (8,8):byte)) in
++       (Rd := word_join (pairs m:int64) (pairs n:int64):int128) s`;;
++
+ let arm_ABS_VEC = define
+  `arm_ABS_VEC Rd Rn esize datasize =
+     \s. let n = read Rn (s:armstate) in
+@@ -859,6 +872,14 @@
+           let out':(64)word = word_subword out (0,64) in
+           (Rd := word_zx out':(128)word) s`;;
+ 
++(* BSL Vd.16B,Vn.16B,Vm.16B. The old destination supplies the mask. *)
++let arm_BSL128 = define
++ `arm_BSL128 Rd Rn Rm =
++    \s. let mask:int128 = read Rd s
++        and n = read Rn s
++        and m = read Rm s in
++        (Rd := word_or (word_and mask n) (word_and (word_not mask) m)) s`;;
++
+ let arm_BIF = define
+  `arm_BIF Rd Rn Rm datasize =
+     \s. let m = read Rm s
+@@ -883,6 +904,16 @@
+          PC := pc_next ,,
+          events := CONS (EventJump (pc,pc_next)) (read events s)) s`;;
+ 
++(* Read the branch target before writing the link, including BLR X30. *)
++let arm_BLR = define
++ `arm_BLR Rn =
++    \s. let link = read PC s
++        and target:int64 = read Rn s in
++        (X30 := link ,,
++         PC := target ,,
++         events := CONS (EventJump (word_sub link (word 4),target))
++                        (read events s)) s`;;
++
+ let arm_BL_ABSOLUTE = define
+  `arm_BL_ABSOLUTE (target:64 word) =
+     \s. let pc_incr = read PC s in
+@@ -1301,6 +1332,11 @@
+         (Rd := intval) s
+     `;;
+ 
++(* FMOV Sd,Wn copies the bit pattern and clears bits [127:32] of Vd. *)
++let arm_FMOV_WtoS = define
++ `arm_FMOV_WtoS Rd Rn =
++    \s. (Rd := (word_zx (read Rn s:int32):int128)) s`;;
++
+ let arm_FMOV_ItoF = define
+  `arm_FMOV_ItoF Rd Rn (part:num) =
+     \s. let fltval:(64)word = read Rn s in
+@@ -4084,6 +4120,8 @@
+   CONV_RULE (DEPTH_CONV DIMINDEX_CONV) o REWRITE_RULE all_simd_rules;;
+ 
+ let arm_ADD_VEC_ALT =    EXPAND_SIMD_RULE arm_ADD_VEC;;
++let arm_CMEQ_ZERO_16B_ALT = EXPAND_SIMD_RULE arm_CMEQ_ZERO_16B;;
++let arm_ADDP_16B_ALT = EXPAND_SIMD_RULE arm_ADDP_16B;;
+ let arm_ABS_VEC_ALT =    EXPAND_SIMD_RULE arm_ABS_VEC;;
+ let arm_CMGE_VEC_ALT =   EXPAND_SIMD_RULE arm_CMGE_VEC;;
+ let arm_CMGT_VEC_ALT =   EXPAND_SIMD_RULE arm_CMGT_VEC;;
+@@ -4271,16 +4309,16 @@
+ let ARM_OPERATION_CLAUSES =
+   map (CONV_RULE(TOP_DEPTH_CONV let_CONV) o SPEC_ALL)
+     (*** Alphabetically sorted, new alphabet appears in the next line ***)
+-      [arm_ADC; arm_ADCS_ALT; arm_ADD; arm_ADD_VEC_ALT; arm_ADDV_ALT; arm_ABS_VEC_ALT; arm_ADDS_ALT; arm_ADR;
++      [arm_ADC; arm_ADCS_ALT; arm_ADD; arm_ADD_VEC_ALT; arm_ADDP_16B_ALT; arm_ADDV_ALT; arm_ABS_VEC_ALT; arm_ADDS_ALT; arm_ADR;
+        arm_ADRP; arm_AND; arm_AND_VEC; arm_ANDS; arm_ASR; arm_ASRV;
+        arm_B; arm_BCAX; arm_BFM; arm_BIC; arm_BIC_VEC; arm_BICS; arm_BIF; arm_BIT;
+-       arm_BL; arm_BL_ABSOLUTE; arm_Bcond;
++       arm_BLR; arm_BSL128; arm_BL; arm_BL_ABSOLUTE; arm_Bcond;
+        arm_CBNZ_ALT; arm_CBZ_ALT; arm_CCMN; arm_CCMP; arm_CLZ;
+-       arm_CMGE_VEC_ALT; arm_CMGT_VEC_ALT; arm_CMHI_VEC_ALT; arm_CMLE_VEC_ZERO_ALT; arm_CNT_ALT;
++       arm_CMEQ_ZERO_16B_ALT; arm_CMGE_VEC_ALT; arm_CMGT_VEC_ALT; arm_CMHI_VEC_ALT; arm_CMLE_VEC_ZERO_ALT; arm_CNT_ALT;
+        arm_CSEL; arm_CSINC; arm_CSINV; arm_CSNEG;
+        arm_DUP_ELEM_ALT; arm_DUP_ELEM_SCALAR; arm_DUP_GEN_ALT;
+        arm_EON; arm_EOR; arm_EOR_VEC; arm_EOR3; arm_EXT; arm_EXTR;
+-       arm_FCSEL; arm_FMOV_FtoI; arm_FMOV_ItoF; arm_INS; arm_INS_GEN;
++       arm_FCSEL; arm_FMOV_FtoI; arm_FMOV_WtoS; arm_FMOV_ItoF; arm_INS; arm_INS_GEN;
+        arm_LSL; arm_LSLV; arm_LSR; arm_LSRV;
+        arm_MADD;
+        arm_MLA_VEC_ALT;
+--- a/arm/proofs/decode.ml
++++ b/arm/proofs/decode.ml
+@@ -312,6 +312,8 @@
+                   (XREG' Rd) (XREG' Rn) (XREG' Rm) (XREG' Ra)
+                 else (if o0 then arm_MSUB else arm_MADD)
+                   (WREG' Rd) (WREG' Rn) (WREG' Rm) (WREG' Ra))
++  | [0b1101011000111111000000:22; Rn:5; 0:5] ->
++    SOME (arm_BLR (XREG' Rn))
+   | [0b1101011001011111000000:22; Rn:5; 0:5] ->
+     SOME (arm_RET (XREG' Rn))
+   | [sf; 0b10110101100000000001:20; N; Rn:5; Rd:5] ->
+@@ -692,6 +694,14 @@
+       let datasize = if q then 128 else 64 in
+       SOME (arm_USHL_VEC (QREG' Rd) (QREG' Rn) (QREG' Rm) esize datasize)
+ 
++  | [0b0100111000100000100110:22; Rn:5; Rd:5] ->
++    // CMEQ Vd.16B, Vn.16B, #0
++    SOME (arm_CMEQ_ZERO_16B (QREG' Rd) (QREG' Rn))
++
++  | [0b01001110001:11; Rm:5; 0b101111:6; Rn:5; Rd:5] ->
++    // ADDP Vd.16B, Vn.16B, Vm.16B
++    SOME (arm_ADDP_16B (QREG' Rd) (QREG' Rn) (QREG' Rm))
++
+   | [0:1; q; 0b001110001:9; Rm:5; 0b000111:6; Rn:5; Rd:5] ->
+     // AND
+     SOME (arm_AND_VEC (QREG' Rd) (QREG' Rn) (QREG' Rm) (if q then 128 else 64))
+@@ -732,6 +742,10 @@
+     // EOR
+     SOME (arm_EOR_VEC (QREG' Rd) (QREG' Rn) (QREG' Rm) (if q then 128 else 64))
+ 
++  | [0b01101110011:11; Rm:5; 0b000111:6; Rn:5; Rd:5] ->
++    // BSL (128-bit vector)
++    SOME (arm_BSL128 (QREG' Rd) (QREG' Rn) (QREG' Rm))
++
+   | [0:1; q; 0b101110101:9; Rm:5; 0b000111:6; Rn:5; Rd:5] ->
+     // BIT
+     SOME (arm_BIT (QREG' Rd) (QREG' Rn) (QREG' Rm) (if q then 128 else 64))
+@@ -938,6 +952,10 @@
+     if q then SOME (arm_MOVI (QREG' Rd) (word_duplicate abcdefgh))
+     else SOME (arm_MOVI (DREG' Rd) (word_duplicate abcdefgh))
+ 
++  | [0b0001111000100111000000:22; Rn:5; Rd:5] ->
++    // FMOV (single, from general)
++    SOME (arm_FMOV_WtoS (QREG' Rd) (WREG' Rn))
++
+   | [0b0001111000100110000000:22; Rn:5; Rd:5] ->
+     // FMOV (single, to general)
+     SOME (arm_FMOV_FtoI (WREG' Rd) (QREG' Rn) 0 32)
+@@ -1491,7 +1509,9 @@
+       SOME (arm_UMOV (XREG' Rd) (QREG' Rn) (val (word_subword imm5 (4,1): 1 word)) 8)
+     else if ~q /\ word_subword imm5 (0,3) = (word 0b100: 3 word) then // v.s
+       SOME (arm_UMOV (WREG' Rd) (QREG' Rn) (val (word_subword imm5 (3,2): 2 word)) 4)
+-    else NONE // v.h, v.b are unsupported
++    else if ~q /\ word_subword imm5 (0,2) = (word 0b10: 2 word) then // v.h
++      SOME (arm_UMOV (WREG' Rd) (QREG' Rn) (val (word_subword imm5 (2,3): 3 word)) 2)
++    else NONE // v.b is unsupported
+ 
+   | [0:1; q; 0b101110:6; size:2; 1:1; Rm:5; 0b110000:6; Rn:5; Rd:5] ->
+     // UMULL (vector, Q = 0). UMULL2 (vector, Q = 1)

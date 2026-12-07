@@ -1,0 +1,1059 @@
+{
+  "article_sha256": {
+    "check.py": "74d7f2478f703059ddd54841577e8f6c1116097bb1b9aa5ca0a0f5359e928bce",
+    "errors.py": "8ff2e5001897961110fa7a01a38918948f215a220611e98717c3ce6b289ec5b2",
+    "footprints.py": "ca2f6fdfac9a5fd016f834f5d533139cabc0f1499effa99e2f5c7d3b5fb11ec7",
+    "layout.json": "402575022de1a69d073dff223ca89ab81b8e8ae4d675b028fb27313fc0372b5d",
+    "routes.py": "19abd17fcdac22cf0d5a423f24cc1f3d00e1f91d42c4f17903bab49ee491ffa0"
+  },
+  "images": {
+    "framed": {
+      "additional_zero_bytes_credited": 0,
+      "code_sha256": {
+        "asm": "723fdbb0082f10230781a8b760737cbbb865f5edf3d8552e5f90abb013d51cea",
+        "classify": "ba8cddd210967a92353341a738ce15f5cd6193bc0a75dc8557a375b2dd97e4a7",
+        "clear": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49",
+        "compare": "cb1097e06bc2d22cae7dffc86efb5b115ee8b1a1d60b7240f6bf6fa240c6584c",
+        "compress": "d20b6bb68c9d8fb02239c918f129026030f1f729d450e7ba674bb6340a40aa7e",
+        "convert_errno": "f05c9ab7f0fa22cb1d920a8080c12a0de62e514808e9fd5b9a5c412d1df84ece",
+        "copy": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c",
+        "cp": "64d4a4e93c448aa39b6d93cc9b2f8b4ec5771ce31a17e42deb9a8a67c3060f7f",
+        "cp_c": "ddf6c0a3b84017cb42c5938f216388eb475bf2a5a6179d0ba4cd8e6e7a37680d",
+        "decode_kind": "1dce809446ad5d4ab275dff22ddafe1deec87deb4ceae29119d76d04be6aa0de",
+        "digest": "89f7aa1fd5a44010889dfa14115ecb9a5bb39da0851c8aeba1f58261b0dfbf0e",
+        "errno": "e6de9e6e067a5ef96ea64a1e4c0814def6f10d56692575fa0030224b0e6ac4c0",
+        "get_functions": "2230654c56b855b1aae76e77bcd35c57c597e595204d6a0b2cfce0ac9ffd9324",
+        "make_error": "3bac6c0b0bc4aceec25ffcb367dc32b5afced40b3ee76987ced60332e6a01cd8",
+        "nix_recv": "82ae22718ace14be9f1ec171d5dd39aa34909747e89850e7bb286833c0a58b90",
+        "nix_send": "8014859b6bf4c273ba6c28d30f413bb7ce283b12e953717bb0b27cd09232c7ab",
+        "read": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+        "recv": "6a417f6d30fa6c69490ae9dae40fd9276fc20b053aacd559143c775444b3608b",
+        "recvfrom": "ea579cd19aff6f94400d16437166c984b639beefe68f74e8d6757ff733785163",
+        "send": "d203c94c2e5cc2bfe5265d3771c6b076714c9f2845d81c098a38ed7f3e86f07a",
+        "sendto": "da31005c031a5ca58a5669f6a1435e9c054ae4f5aca5a12520724a8b79b12085",
+        "set_functions": "2591a697ac32a5bbafa847c3da027f56b3281b7deb22228e648e573663d9a5c8",
+        "socket_read": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb",
+        "socket_write": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a",
+        "sysret": "2186a9321f94852493ec88333cd53b8bbad403dcf4cb9c0d3d975bebe2831427",
+        "worker": "c3aca5c2718ab68757f082a27db21f076c20acd5795ed75e58afe1b3bae76085",
+        "write": "dd6c01387614f0c7faee31ce321d86b03cb09a8029c84f24bc7336757cd3cee4"
+      },
+      "cutpoints": {
+        "digest_match": "0xb05da4",
+        "digest_mismatch": "0xb05de8",
+        "digest_return": "0xb05d8c",
+        "read_return": "0xb05d70",
+        "short_receipt": "0xb05de8",
+        "write_or_read_error": "0xb05d38",
+        "write_return": "0xb05d2c"
+      },
+      "direct_store_clearance_bytes": 144,
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "ordinary_error": {
+        "global_slot": "0xbc1718",
+        "immediate_low_tag": 2,
+        "ordinary_errno_domain": [
+          1,
+          4095
+        ],
+        "os_callback": "0xb0f62c",
+        "retry_errno": [
+          4
+        ]
+      },
+      "post_seal_overwritten_lower_bound": 256,
+      "retired_bytes_preserved": 8168,
+      "retired_interval_worker_sp": [
+        -8840,
+        -672
+      ],
+      "semantic_controls": {
+        "copy_one_byte_beyond_end": "short memory leaf exceeds",
+        "deeper_hash_private_frame": "direct stack store overlaps retired suffix",
+        "different_error_callback": "unbound OS error-kind dispatch",
+        "os_error_alternate_tag": "expected mov w8, #2",
+        "redirect_receive_syscall": "expected mov x0, #0xcf",
+        "shift_worker_receipt_destination": "expected sub x2, x29, #0x30",
+        "write_to_saved_hash_pointer": "SHA state-pointer slot overwritten"
+      },
+      "short_leaf_instruction_counts": {
+        "clear": 27,
+        "copy": 45
+      },
+      "stacks": {
+        "compare": {
+          "indirect_stores": [],
+          "lowest_direct_store": 0,
+          "minimum_sp": 0,
+          "ordinary_calls": [],
+          "root_returns": [
+            "0x24"
+          ],
+          "states": 10,
+          "traps": []
+        },
+        "digest": {
+          "indirect_stores": [
+            [
+              "compress",
+              "0x1ea4"
+            ],
+            [
+              "compress",
+              "0x1eac"
+            ],
+            [
+              "compress",
+              "0x1eb4"
+            ],
+            [
+              "compress",
+              "0x1ebc"
+            ],
+            [
+              "digest",
+              "0x148"
+            ],
+            [
+              "digest",
+              "0xd8"
+            ]
+          ],
+          "lowest_direct_store": -528,
+          "minimum_sp": -528,
+          "ordinary_calls": [
+            [
+              "digest",
+              "0x108",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x138",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x78",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x88",
+              "copy",
+              -352
+            ],
+            [
+              "digest",
+              "0xec",
+              "clear",
+              -352
+            ]
+          ],
+          "root_returns": [
+            "0x160"
+          ],
+          "states": 2061,
+          "traps": []
+        },
+        "read": {
+          "indirect_stores": [
+            [
+              "nix_recv",
+              "0x1c"
+            ],
+            [
+              "nix_recv",
+              "0x20"
+            ],
+            [
+              "nix_recv",
+              "0x40"
+            ],
+            [
+              "read",
+              "0xe0"
+            ],
+            [
+              "read",
+              "0xec"
+            ],
+            [
+              "read",
+              "0xf4"
+            ],
+            [
+              "set_functions",
+              "0x8"
+            ],
+            [
+              "sysret",
+              "0x34"
+            ]
+          ],
+          "lowest_direct_store": -208,
+          "minimum_sp": -208,
+          "ordinary_calls": [
+            [
+              "asm",
+              "0x2c",
+              "nonlocal_cancel",
+              -208
+            ],
+            [
+              "classify",
+              "0x58",
+              "get_functions",
+              -160
+            ],
+            [
+              "classify",
+              "0x64",
+              "decode_kind",
+              -160
+            ],
+            [
+              "cp",
+              "0x0",
+              "cp_c",
+              -176
+            ],
+            [
+              "cp_c",
+              "0x50",
+              "asm",
+              -208
+            ],
+            [
+              "cp_c",
+              "0x80",
+              "nonlocal_cancel",
+              -176
+            ],
+            [
+              "make_error",
+              "0x44",
+              "set_functions",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x10",
+              "recv",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x30",
+              "errno",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x38",
+              "convert_errno",
+              -160
+            ],
+            [
+              "read",
+              "0x60",
+              "socket_read",
+              -96
+            ],
+            [
+              "read",
+              "0x64",
+              "classify",
+              -96
+            ],
+            [
+              "read",
+              "0xc0",
+              "socket_read",
+              -96
+            ],
+            [
+              "read",
+              "0xc4",
+              "classify",
+              -96
+            ],
+            [
+              "recv",
+              "0x8",
+              "recvfrom",
+              -160
+            ],
+            [
+              "recvfrom",
+              "0x30",
+              "cp",
+              -176
+            ],
+            [
+              "recvfrom",
+              "0x38",
+              "sysret",
+              -160
+            ],
+            [
+              "socket_read",
+              "0x18",
+              "nix_recv",
+              -128
+            ],
+            [
+              "socket_read",
+              "0x28",
+              "make_error",
+              -128
+            ],
+            [
+              "sysret",
+              "0x24",
+              "errno",
+              -192
+            ]
+          ],
+          "root_returns": [
+            "0x110"
+          ],
+          "states": 301,
+          "traps": [
+            [
+              "asm",
+              "0x24"
+            ],
+            [
+              "cp_c",
+              "0xa0"
+            ]
+          ]
+        },
+        "write": {
+          "indirect_stores": [
+            [
+              "nix_send",
+              "0x1c"
+            ],
+            [
+              "nix_send",
+              "0x20"
+            ],
+            [
+              "nix_send",
+              "0x40"
+            ],
+            [
+              "set_functions",
+              "0x8"
+            ],
+            [
+              "sysret",
+              "0x34"
+            ]
+          ],
+          "lowest_direct_store": -192,
+          "minimum_sp": -192,
+          "ordinary_calls": [
+            [
+              "asm",
+              "0x2c",
+              "nonlocal_cancel",
+              -192
+            ],
+            [
+              "classify",
+              "0x58",
+              "get_functions",
+              -144
+            ],
+            [
+              "classify",
+              "0x64",
+              "decode_kind",
+              -144
+            ],
+            [
+              "cp",
+              "0x0",
+              "cp_c",
+              -160
+            ],
+            [
+              "cp_c",
+              "0x50",
+              "asm",
+              -192
+            ],
+            [
+              "cp_c",
+              "0x80",
+              "nonlocal_cancel",
+              -160
+            ],
+            [
+              "make_error",
+              "0x44",
+              "set_functions",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x10",
+              "send",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x30",
+              "errno",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x38",
+              "convert_errno",
+              -144
+            ],
+            [
+              "send",
+              "0x8",
+              "sendto",
+              -144
+            ],
+            [
+              "sendto",
+              "0x30",
+              "cp",
+              -160
+            ],
+            [
+              "sendto",
+              "0x38",
+              "sysret",
+              -144
+            ],
+            [
+              "socket_write",
+              "0x18",
+              "nix_send",
+              -112
+            ],
+            [
+              "socket_write",
+              "0x28",
+              "make_error",
+              -112
+            ],
+            [
+              "sysret",
+              "0x24",
+              "errno",
+              -176
+            ],
+            [
+              "write",
+              "0x6c",
+              "socket_write",
+              -80
+            ],
+            [
+              "write",
+              "0x70",
+              "classify",
+              -80
+            ],
+            [
+              "write",
+              "0xb0",
+              "socket_write",
+              -80
+            ],
+            [
+              "write",
+              "0xb4",
+              "classify",
+              -80
+            ]
+          ],
+          "root_returns": [
+            "0x108",
+            "0xe4",
+            "0xec"
+          ],
+          "states": 299,
+          "traps": [
+            [
+              "asm",
+              "0x24"
+            ],
+            [
+              "cp_c",
+              "0xa0"
+            ]
+          ]
+        }
+      },
+      "symbolic_memory": {
+        "sat_scope_controls": [
+          "alias_without_separation",
+          "unchanged_uncredited_byte"
+        ],
+        "smtlib_sha256": "58a52c4cca761d58a68a0bc0cb25a6f211e429bad19a51159a868802e625fe6e",
+        "unsat_negations": [
+          "direct_store",
+          "receipt_kernel_header",
+          "receipt_kernel_body",
+          "two_socket_result_slots",
+          "worker_receipt_digest_or_frame_result",
+          "sha_copy_or_padding",
+          "external_tls_or_global",
+          "no_normal_successor_changes_arbitrary_old_byte",
+          "previous_zero_is_still_zero",
+          "immediate_os_error_tag"
+        ]
+      },
+      "zero_bytes_preserved": 88
+    },
+    "original": {
+      "additional_zero_bytes_credited": 0,
+      "code_sha256": {
+        "asm": "723fdbb0082f10230781a8b760737cbbb865f5edf3d8552e5f90abb013d51cea",
+        "classify": "ba8cddd210967a92353341a738ce15f5cd6193bc0a75dc8557a375b2dd97e4a7",
+        "clear": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49",
+        "compare": "cb1097e06bc2d22cae7dffc86efb5b115ee8b1a1d60b7240f6bf6fa240c6584c",
+        "compress": "d20b6bb68c9d8fb02239c918f129026030f1f729d450e7ba674bb6340a40aa7e",
+        "convert_errno": "f05c9ab7f0fa22cb1d920a8080c12a0de62e514808e9fd5b9a5c412d1df84ece",
+        "copy": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c",
+        "cp": "64d4a4e93c448aa39b6d93cc9b2f8b4ec5771ce31a17e42deb9a8a67c3060f7f",
+        "cp_c": "ddf6c0a3b84017cb42c5938f216388eb475bf2a5a6179d0ba4cd8e6e7a37680d",
+        "decode_kind": "1dce809446ad5d4ab275dff22ddafe1deec87deb4ceae29119d76d04be6aa0de",
+        "digest": "89f7aa1fd5a44010889dfa14115ecb9a5bb39da0851c8aeba1f58261b0dfbf0e",
+        "errno": "e6de9e6e067a5ef96ea64a1e4c0814def6f10d56692575fa0030224b0e6ac4c0",
+        "get_functions": "2230654c56b855b1aae76e77bcd35c57c597e595204d6a0b2cfce0ac9ffd9324",
+        "make_error": "3bac6c0b0bc4aceec25ffcb367dc32b5afced40b3ee76987ced60332e6a01cd8",
+        "nix_recv": "82ae22718ace14be9f1ec171d5dd39aa34909747e89850e7bb286833c0a58b90",
+        "nix_send": "8014859b6bf4c273ba6c28d30f413bb7ce283b12e953717bb0b27cd09232c7ab",
+        "read": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+        "recv": "6a417f6d30fa6c69490ae9dae40fd9276fc20b053aacd559143c775444b3608b",
+        "recvfrom": "ea579cd19aff6f94400d16437166c984b639beefe68f74e8d6757ff733785163",
+        "send": "d203c94c2e5cc2bfe5265d3771c6b076714c9f2845d81c098a38ed7f3e86f07a",
+        "sendto": "da31005c031a5ca58a5669f6a1435e9c054ae4f5aca5a12520724a8b79b12085",
+        "set_functions": "2591a697ac32a5bbafa847c3da027f56b3281b7deb22228e648e573663d9a5c8",
+        "socket_read": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb",
+        "socket_write": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a",
+        "sysret": "2186a9321f94852493ec88333cd53b8bbad403dcf4cb9c0d3d975bebe2831427",
+        "worker": "c3aca5c2718ab68757f082a27db21f076c20acd5795ed75e58afe1b3bae76085",
+        "write": "dd6c01387614f0c7faee31ce321d86b03cb09a8029c84f24bc7336757cd3cee4"
+      },
+      "cutpoints": {
+        "digest_match": "0xb05da4",
+        "digest_mismatch": "0xb05de8",
+        "digest_return": "0xb05d8c",
+        "read_return": "0xb05d70",
+        "short_receipt": "0xb05de8",
+        "write_or_read_error": "0xb05d38",
+        "write_return": "0xb05d2c"
+      },
+      "direct_store_clearance_bytes": 144,
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "ordinary_error": {
+        "global_slot": "0xbc1718",
+        "immediate_low_tag": 2,
+        "ordinary_errno_domain": [
+          1,
+          4095
+        ],
+        "os_callback": "0xb0f62c",
+        "retry_errno": [
+          4
+        ]
+      },
+      "post_seal_overwritten_lower_bound": 256,
+      "retired_bytes_preserved": 8168,
+      "retired_interval_worker_sp": [
+        -8840,
+        -672
+      ],
+      "semantic_controls": {
+        "copy_one_byte_beyond_end": "short memory leaf exceeds",
+        "deeper_hash_private_frame": "direct stack store overlaps retired suffix",
+        "different_error_callback": "unbound OS error-kind dispatch",
+        "os_error_alternate_tag": "expected mov w8, #2",
+        "redirect_receive_syscall": "expected mov x0, #0xcf",
+        "shift_worker_receipt_destination": "expected sub x2, x29, #0x30",
+        "write_to_saved_hash_pointer": "SHA state-pointer slot overwritten"
+      },
+      "short_leaf_instruction_counts": {
+        "clear": 27,
+        "copy": 45
+      },
+      "stacks": {
+        "compare": {
+          "indirect_stores": [],
+          "lowest_direct_store": 0,
+          "minimum_sp": 0,
+          "ordinary_calls": [],
+          "root_returns": [
+            "0x24"
+          ],
+          "states": 10,
+          "traps": []
+        },
+        "digest": {
+          "indirect_stores": [
+            [
+              "compress",
+              "0x1ea4"
+            ],
+            [
+              "compress",
+              "0x1eac"
+            ],
+            [
+              "compress",
+              "0x1eb4"
+            ],
+            [
+              "compress",
+              "0x1ebc"
+            ],
+            [
+              "digest",
+              "0x148"
+            ],
+            [
+              "digest",
+              "0xd8"
+            ]
+          ],
+          "lowest_direct_store": -528,
+          "minimum_sp": -528,
+          "ordinary_calls": [
+            [
+              "digest",
+              "0x108",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x138",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x78",
+              "compress",
+              -352
+            ],
+            [
+              "digest",
+              "0x88",
+              "copy",
+              -352
+            ],
+            [
+              "digest",
+              "0xec",
+              "clear",
+              -352
+            ]
+          ],
+          "root_returns": [
+            "0x160"
+          ],
+          "states": 2061,
+          "traps": []
+        },
+        "read": {
+          "indirect_stores": [
+            [
+              "nix_recv",
+              "0x1c"
+            ],
+            [
+              "nix_recv",
+              "0x20"
+            ],
+            [
+              "nix_recv",
+              "0x40"
+            ],
+            [
+              "read",
+              "0xe0"
+            ],
+            [
+              "read",
+              "0xec"
+            ],
+            [
+              "read",
+              "0xf4"
+            ],
+            [
+              "set_functions",
+              "0x8"
+            ],
+            [
+              "sysret",
+              "0x34"
+            ]
+          ],
+          "lowest_direct_store": -208,
+          "minimum_sp": -208,
+          "ordinary_calls": [
+            [
+              "asm",
+              "0x2c",
+              "nonlocal_cancel",
+              -208
+            ],
+            [
+              "classify",
+              "0x58",
+              "get_functions",
+              -160
+            ],
+            [
+              "classify",
+              "0x64",
+              "decode_kind",
+              -160
+            ],
+            [
+              "cp",
+              "0x0",
+              "cp_c",
+              -176
+            ],
+            [
+              "cp_c",
+              "0x50",
+              "asm",
+              -208
+            ],
+            [
+              "cp_c",
+              "0x80",
+              "nonlocal_cancel",
+              -176
+            ],
+            [
+              "make_error",
+              "0x44",
+              "set_functions",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x10",
+              "recv",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x30",
+              "errno",
+              -160
+            ],
+            [
+              "nix_recv",
+              "0x38",
+              "convert_errno",
+              -160
+            ],
+            [
+              "read",
+              "0x60",
+              "socket_read",
+              -96
+            ],
+            [
+              "read",
+              "0x64",
+              "classify",
+              -96
+            ],
+            [
+              "read",
+              "0xc0",
+              "socket_read",
+              -96
+            ],
+            [
+              "read",
+              "0xc4",
+              "classify",
+              -96
+            ],
+            [
+              "recv",
+              "0x8",
+              "recvfrom",
+              -160
+            ],
+            [
+              "recvfrom",
+              "0x30",
+              "cp",
+              -176
+            ],
+            [
+              "recvfrom",
+              "0x38",
+              "sysret",
+              -160
+            ],
+            [
+              "socket_read",
+              "0x18",
+              "nix_recv",
+              -128
+            ],
+            [
+              "socket_read",
+              "0x28",
+              "make_error",
+              -128
+            ],
+            [
+              "sysret",
+              "0x24",
+              "errno",
+              -192
+            ]
+          ],
+          "root_returns": [
+            "0x110"
+          ],
+          "states": 301,
+          "traps": [
+            [
+              "asm",
+              "0x24"
+            ],
+            [
+              "cp_c",
+              "0xa0"
+            ]
+          ]
+        },
+        "write": {
+          "indirect_stores": [
+            [
+              "nix_send",
+              "0x1c"
+            ],
+            [
+              "nix_send",
+              "0x20"
+            ],
+            [
+              "nix_send",
+              "0x40"
+            ],
+            [
+              "set_functions",
+              "0x8"
+            ],
+            [
+              "sysret",
+              "0x34"
+            ]
+          ],
+          "lowest_direct_store": -192,
+          "minimum_sp": -192,
+          "ordinary_calls": [
+            [
+              "asm",
+              "0x2c",
+              "nonlocal_cancel",
+              -192
+            ],
+            [
+              "classify",
+              "0x58",
+              "get_functions",
+              -144
+            ],
+            [
+              "classify",
+              "0x64",
+              "decode_kind",
+              -144
+            ],
+            [
+              "cp",
+              "0x0",
+              "cp_c",
+              -160
+            ],
+            [
+              "cp_c",
+              "0x50",
+              "asm",
+              -192
+            ],
+            [
+              "cp_c",
+              "0x80",
+              "nonlocal_cancel",
+              -160
+            ],
+            [
+              "make_error",
+              "0x44",
+              "set_functions",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x10",
+              "send",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x30",
+              "errno",
+              -144
+            ],
+            [
+              "nix_send",
+              "0x38",
+              "convert_errno",
+              -144
+            ],
+            [
+              "send",
+              "0x8",
+              "sendto",
+              -144
+            ],
+            [
+              "sendto",
+              "0x30",
+              "cp",
+              -160
+            ],
+            [
+              "sendto",
+              "0x38",
+              "sysret",
+              -144
+            ],
+            [
+              "socket_write",
+              "0x18",
+              "nix_send",
+              -112
+            ],
+            [
+              "socket_write",
+              "0x28",
+              "make_error",
+              -112
+            ],
+            [
+              "sysret",
+              "0x24",
+              "errno",
+              -176
+            ],
+            [
+              "write",
+              "0x6c",
+              "socket_write",
+              -80
+            ],
+            [
+              "write",
+              "0x70",
+              "classify",
+              -80
+            ],
+            [
+              "write",
+              "0xb0",
+              "socket_write",
+              -80
+            ],
+            [
+              "write",
+              "0xb4",
+              "classify",
+              -80
+            ]
+          ],
+          "root_returns": [
+            "0x108",
+            "0xe4",
+            "0xec"
+          ],
+          "states": 299,
+          "traps": [
+            [
+              "asm",
+              "0x24"
+            ],
+            [
+              "cp_c",
+              "0xa0"
+            ]
+          ]
+        }
+      },
+      "symbolic_memory": {
+        "sat_scope_controls": [
+          "alias_without_separation",
+          "unchanged_uncredited_byte"
+        ],
+        "smtlib_sha256": "58a52c4cca761d58a68a0bc0cb25a6f211e429bad19a51159a868802e625fe6e",
+        "unsat_negations": [
+          "direct_store",
+          "receipt_kernel_header",
+          "receipt_kernel_body",
+          "two_socket_result_slots",
+          "worker_receipt_digest_or_frame_result",
+          "sha_copy_or_padding",
+          "external_tls_or_global",
+          "no_normal_successor_changes_arbitrary_old_byte",
+          "previous_zero_is_still_zero",
+          "immediate_os_error_tag"
+        ]
+      },
+      "zero_bytes_preserved": 88
+    }
+  },
+  "parents_sha256": {
+    "proof/model-decoder/accepted-request-evidence.json": "096453ae6bbce6ec342ece31d189edbb659c1d11e7c627ea10a56cadab896ab9",
+    "proof/model-decoder/response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "proof/model-decoder/response_digest_evidence.json": "924e20a68823777872e8d881a3bdb5b458c4996539fb43ce633e935b803edb55",
+    "proof/model-decoder/service_receipt_evidence.json": "29ac74ba5b2b616deb1e8693868eb4866f9eba6dee4ec11ca8d217d4fa4e5da5",
+    "proof/retired-decoder-boundary/evidence.json": "eee1a521bf78279fdcf3c146a0a7f7535cc5f79e64fc7fc245f08f9a2ca8e035"
+  },
+  "schema": 1,
+  "scope": {
+    "externally_separate_worker_stack_tls_and_global": true,
+    "includes_nonlocal_cancellation_handler": false,
+    "includes_postdecision_owner_teardown": false,
+    "ordinary_kernel_buffer_effects": true,
+    "physical_zeroization": false,
+    "reads_live_process_data": false,
+    "receipt_origin_authenticated_here": false
+  },
+  "support_sha256": {
+    "proof/native-client-record-sites/sites.py": "92c3a5a1d68416d5bed48b240e310357e2c61dbe548bb77aa8357fd44d5ef144"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  }
+}

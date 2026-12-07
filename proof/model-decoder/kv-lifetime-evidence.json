@@ -1,0 +1,155 @@
+{
+  "proof_source_commit": "aee653ccf6beab081fb9e2076f9151b9efd24f81",
+  "native_checker_sha256": {
+    "check_kv_lifetime.py": "aab6c78e49e627bd357b2368aaf5e9a6dd1484bdddf929b00563a71ffec65d37",
+    "kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "kv_lifetime_return.py": "d2d2c41af41462293718a9600ad152f2038bed45e8d212333b903357e7b8905d",
+    "kv_lifetime_owner.py": "c1f6c7afad9c99b914d9d7ece27691cc00d33db679c90f83bcd7d05523f8601f",
+    "kv-lifetime-layout.json": "9d2666c84f2590bda22020636b0eb2e1fdd07dd7546e045442e3803ae2cf6d2d"
+  },
+  "tool_versions": {
+    "Capstone": "5.0.6",
+    "Z3": "4.16.0"
+  },
+  "both_images": {
+    "original": {
+      "native_report_sha256": "7c52ce25fd15575cc23a8805298e804e304b29716b830ec0818adb32a923b8ad",
+      "runtime_report_sha256": "8f77ce59583ca3e8f37f994d230510e141cf897fa7aefdd4d9d30e1604516a84",
+      "fixture": {
+        "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+        "packed_weights_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+        "cpu": "max",
+        "token": 17,
+        "layers": 28,
+        "distinct_records": 28,
+        "preserved_tail_bytes": 8168,
+        "preserved_tail_sha256": "5d632bfee025a6b08d0e16f0d6211874e7c64af46cbd6a3e39a7d11f99e0e340",
+        "nonzero_tail_bytes": 8132,
+        "reset_cache_bytes_checked": 229376,
+        "reset_activation_bytes_checked": 69632
+      }
+    },
+    "framed": {
+      "native_report_sha256": "c3d819bc350c0762bb28432a1fb7213cb244ffc89b9ffa583022d41347a926ea",
+      "runtime_report_sha256": "608b99d45b7eb042bfb88bf4e71671c517272d264ccc250ffd46c322148570f8",
+      "fixture": {
+        "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+        "packed_weights_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+        "cpu": "cortex-a53",
+        "token": 151935,
+        "layers": 28,
+        "distinct_records": 28,
+        "preserved_tail_bytes": 8168,
+        "preserved_tail_sha256": "000a038161d25f128c84828f3353fc90f4e62a402dceb4edbd1aadd8719828d8",
+        "nonzero_tail_bytes": 8132,
+        "reset_cache_bytes_checked": 229376,
+        "reset_activation_bytes_checked": 69632
+      }
+    }
+  },
+  "common_checks": {
+    "attention_machine_obligations": 79,
+    "attention_geometry": 20,
+    "attention_exp_paths": 6,
+    "attention_sqrt_instructions": 219,
+    "matvec_machine_obligations": 58,
+    "matvec_geometry": 19,
+    "norm_obligations": 9,
+    "sqrt_checked": 55,
+    "memset_machine_obligations": 18
+  },
+  "return": {
+    "caller_descriptor_stores": [
+      [
+        272,
+        8,
+        6
+      ],
+      [
+        280,
+        8,
+        6
+      ],
+      [
+        288,
+        8,
+        6
+      ]
+    ],
+    "weight_descriptor": [
+      2,
+      "model_base",
+      311164928
+    ],
+    "canonicalizer_classifications": 256,
+    "canonicalizer_distinct_group_instructions": 61,
+    "canonicalizer_groups": 18992,
+    "native_calls": [
+      "0xb3f6b4",
+      "0xb3a6c0",
+      "0xb3f6b4",
+      "0xb3f6b4",
+      "0xb3a9d4",
+      "0xb3f6b4",
+      "0xb3a6c0",
+      "0xb3f6b4"
+    ],
+    "unchanged_record_offsets": [
+      24,
+      8192
+    ],
+    "restored_stack_bytes": 8576
+  },
+  "silu": {
+    "scalar_polynomial_cfg_instructions": 62,
+    "gate_bytes_written_once": 12288,
+    "vector_iterations": 767,
+    "scalar_iterations": 4,
+    "private_frame_bytes": 80
+  },
+  "reset": {
+    "checked_capacities": [
+      1,
+      2048
+    ],
+    "cache_bytes_per_capacity": 229376,
+    "activation_bytes": 69632,
+    "private_frame_bytes": 32
+  },
+  "workspace": {
+    "instructions": 163,
+    "vector_element_bytes": [
+      4,
+      4,
+      1,
+      4,
+      1,
+      4,
+      4
+    ],
+    "private_frame_bytes": 32,
+    "deallocator_calls": 7,
+    "allocator_effects": "separate callee premise"
+  },
+  "callsites": {
+    "chat_to_reset": [
+      "0xb0b5bc",
+      "0xb0b73c",
+      "0xb0b998"
+    ],
+    "session_to_workspace_drop": [
+      "0xb0d408",
+      "0xb0d440"
+    ]
+  },
+  "controls": {
+    "widen-last-descriptor": "store overlaps retained K/V suffix",
+    "redirect-final-output": "matrix projection arguments",
+    "shorten-output-stride": "logits loop induction",
+    "restore-short-stack": "unexpected path Opaque(name=\"Address(region='stack', offset=4392)/8\")",
+    "corrupt-silu-loop-cursor": "SiLU scalar polynomial changes address state w8",
+    "shorten-cache-clear": "cache zero span",
+    "shorten-activation-clear": "activation zero span or tail ABI",
+    "skip-owner-capacity-byte": "workspace wipe instruction 0xb0c464: add x8, x8, #2 != add x8, x8, #1"
+  }
+}

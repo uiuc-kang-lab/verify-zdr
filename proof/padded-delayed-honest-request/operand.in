@@ -1,0 +1,15 @@
+verus! {
+impl<P:Primitives> Submitted<P>{
+    // A reduction fixture can consume the same saved body internally. No
+    // protected body accessor or replacement body is exposed to the caller.
+    pub(crate) fn packet_test(&self)->(s:roster::selected::Send)
+        requires self.input().len()>=9,self.input().len()<=16392+9,
+            records::inference_request_valid(self.input().skip(9),16384,256),
+        ensures crate::delayed_game::matches_body(s,16392,self.input().skip(9)),
+    {
+        let body=&self.original[9..];
+        proof{assert(body@ =~= self.input().skip(9));}
+        crate::delayed_game::prepare_body(16392,body).unwrap()
+    }
+}
+}

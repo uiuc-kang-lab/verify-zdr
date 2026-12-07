@@ -1,0 +1,81 @@
+{
+  "inputs_sha256": {
+    "proof/client-session-frames/session_frames.py": "b3ba7400e50efc0aedddb1b5a42446346e051029de9c06cfe0f6dd4a4da9b361",
+    "proof/observer-reference-offers/check.py": "d30db203a5e734ef3cc39f34722d52cd9665f1e550bddff42400e3f139a6052e",
+    "proof/observer-reference-offers/peers.py": "ff98cabffde765ac613ac1f47a67ee5a83b884484b240884ba39f5e458a5ad36",
+    "proof/observer-reference-offers/public-fixture.json": "ef2a2e585fd4be627933fb67c38d62efac2cb5761811fadfa56aba467b74df8f",
+    "proof/observer-reference-offers/verify_capture.rs": "1c8c76fc7d513c82c97f673020943d78f2c77eb3bb11b522c9e3a7c2baa5f697",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/qualify_client_session.py": "d1a926319dca0574bcf18e64b8c2712646d1b52f2f98c58dcf5bdb1ab1ffb014",
+    "tee/release/qualify_observer_tcp_returns.py": "fc4ae2ffa98f91423f879461ce5695546d41a5dd3082b90e79329eae7a218ab7",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1"
+  },
+  "parent_sha256": "3d01d178d9fc338571f58bfb670eb9f7457947bcfdd009cb08cd23b4b0bddf87",
+  "per_profile_rejections": [
+    "opposite release policy",
+    "embedded AWS root path",
+    "same-length changed offer against original TCP commitment"
+  ],
+  "profiles": {
+    "framed": {
+      "approved_measurement": "dbd05bdf4f9c7b85a190a85ee201e820049a3752a715a6b609281e2b478e1298",
+      "eif_sha256": "8ce095f87d4cfcb347c853c5676b9639772037ff1a15e6caa45f67c9fa841794",
+      "offer_received_on": "upstream_relay",
+      "offer_sent_on": "client_loopback",
+      "phases": [
+        "challenge",
+        "offer",
+        "first",
+        "second",
+        "request",
+        "response",
+        "receipt"
+      ],
+      "report_data": "3c4f7f557ae72e3327134d49f1342075215484a67cf6eae6d94becb0d43b29cc",
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "terminal_observer_return": {
+        "demand": 1,
+        "method": "recv",
+        "returned": 0,
+        "socket": "client_loopback"
+      },
+      "verification_unix_second": 1790000000
+    },
+    "original": {
+      "approved_measurement": "1066a08ed96a95d1c6980e534bc3fa890e32d9df4a576f46ee677388d399379f",
+      "eif_sha256": "0f6cb80d3c379e03b32c9997fa497beb195f9c28c7cb7b916ed61077ec32dcb3",
+      "offer_received_on": "upstream_relay",
+      "offer_sent_on": "client_loopback",
+      "phases": [
+        "challenge",
+        "offer",
+        "first",
+        "second",
+        "request",
+        "response",
+        "receipt"
+      ],
+      "report_data": "545bb2d927a4b4f60030249785caba771eb005f1c67fba533f88647d1277c2bd",
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "terminal_observer_return": {
+        "demand": 1,
+        "method": "recv",
+        "returned": 0,
+        "socket": "client_loopback"
+      },
+      "verification_unix_second": 1790000000
+    }
+  },
+  "schema": "observer-local-reference-offers-v1",
+  "scope": {
+    "captured_bytes_reverified": true,
+    "freshly_generated_test_authority": true,
+    "live_attestation_checked": false,
+    "loopback_tcp_framing_fixture": true,
+    "observed_clock_validated_for_approval": false,
+    "operator_approval_checked": false,
+    "release_client_executed": false,
+    "synthetic_post_offer_frames": true
+  }
+}

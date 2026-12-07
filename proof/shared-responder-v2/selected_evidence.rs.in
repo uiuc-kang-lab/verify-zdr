@@ -1,0 +1,24 @@
+verus! {
+pub proof fn true_prediction<'a,C:client::Primitives,F:FnMut()->bool>(
+    evidence:HeaderSizing,order:Order,cut:Log,produced:owned_records::Produced<selected_producer::Selected<'a,C,F>>,
+)
+    requires before(evidence,order,cut), order.valid(),choose_at(evidence.past(),order.socket())==Some(0u32),
+        produced.valid(order.request(),order.ep().response),
+        order.ciphertext().len()==order.request().len()+16,
+    ensures produced.bytes().len()==10 && produced.bytes().len()+16==26,
+{
+    selected_producer::forced_empty(produced.before(),order.request(),produced.output(),produced.completion(),
+        produced.bytes(),order.ep().response);
+}
+/// An admitted stock inference envelope always falls in the ambiguous size interval.
+pub proof fn stock_envelope(evidence:HeaderSizing,order:Order,cut:Log)
+    requires before(evidence,order,cut),order.valid(),order.ciphertext().len()==order.request().len()+16,
+        confined_boundary::records::inference_request_valid(order.request().skip(9),
+            confined_producer::MAX_INPUT,confined_producer::MAX_NEW_TOKENS as u32),
+    ensures choose_at(evidence.past(),order.socket())==None,
+{
+    assert(order.request().len()>=9);
+    assert(33<=order.ciphertext().len()<=16417);
+}
+
+}

@@ -1,0 +1,25 @@
+# Native P-384 point-addition error returns
+
+A NULL or zero from a reached fallible addition helper makes `EC_POINT_add` return zero on the pinned ARM64 client, under ordinary helper, memory-frame and allocator contracts. The checker executes the original error instructions in the state that reached each call. It tests 1,495 failures at 44 distinct (helper, return PC) pairs across the 82 successful-prefix families. It checks native reads and writes in the error continuation, caller-saved clobbers, stack and callee-saved register restoration, and exactly one matching end for a live scratch scope. [Native checks](cuts.py) · [Success proof](../client-p384-point-add/README.md)
+
+Coverage includes each of seven scratch requests; coordinate copies at infinity; modular subtraction, addition and shifts; Montgomery multiply and square; odd-representative correction and right shift; and both doubling dispatch routes. A same-object addition tail-calls doubling. Distinct but equal finite inputs end their scratch scope before the doubling call, copy its result, then use the null cleanup path. The checker preserves either delegated return zero with the correct original caller frame. The separate doubling receipt covers its own finite-helper failures. [Doubling scope](../client-p384-point-double/README.md)
+
+The scratch cut assumes that once a request in the same scope fails, subsequent requests in that scope also return NULL. On the selected `BN_CTX_get`, additional symbolic checks establish this behavior for either nonzero sticky flag and for NULL from the actual 400-byte pool-growth allocation. In the latter case the routine sets the pool failure flag and returns NULL; the immediately following invocation returns NULL without another allocation or error report. Those checks assume normal ERR helper effects and valid context/pool storage. [Native scratch paths](scratch.py)
+
+A failed output may have been overwritten, including when output aliases an input. For example, by the final right-shift call, successful arithmetic calls have already targeted X and Z; the shift itself may have partially updated Y. The recorded `prior` and `dest` columns identify earlier output destinations and the failing helper’s destination. They do not require the failed helper to preserve its output. After the failure the point-add instructions access only the local frame and call only context cleanup or the remaining compulsory exhausted scratch requests. No subsequent arithmetic depends on the failed helper’s output.
+
+## Through the selected ECDSA callback
+
+The addition return is also checked at both wNAF callers. At the odd-multiples table site `0x3c9844`, the checker exercises every one of the 88 possible table additions over all 16 native window-width pairs. At the accumulator site `0x3c98f8`, two reached public examples cover the G and Q rows respectively, with scalar pairs `(u2,u1)=(1,1)` and `(1,2)`. Each uses its ordinary recoded digits. These two accumulator executions establish concrete row reachability for the same error edge. The finite corpus leaves arbitrary accumulator histories as a separate generalization. [Caller checks](wnaf.py) · [Successful wNAF proof](../client-p384-point-mul/README.md)
+
+All 90 runs return zero through `EC_POINT_mul`. The ECDSA callback takes its error branch at `0x3cbc88`, sets the signed status to −1 at `0x3cbb80`, ends and frees its own context, frees its output point and returns that status at `0x3cbac4`. The check accounts for each acquired digit buffer, array and point, with no duplicate or foreign frees. It checks the caller instructions bypass affine extraction and signature comparison after the failure. Destructors, error reporting and allocation remain ABI-framed helpers. The reached verifier call boundary assumes the callback’s valid context, allocated output, points, temporary data and prior scalar computations. The saved outer frame comes from executing the callback’s own prologue. The signed-verdict proof carries a negative result to offer rejection when error allocation succeeds and to the Rust allocation-error handler when it fails. [Verdict](../client-p384-verdict/README.md)
+
+## Replay
+
+With the pinned Triton Python wheel and the successful point-add proof’s Python dependencies, run from the repository root. This checker uses the original selected instructions in Triton. Ten independent in-memory mutations must each fail with its declared postcondition. The proof-only hook inserted in a fresh namespace at the parent helper-return cut checks the source digest and byte-for-byte restoration. Published predecessor files retain their original bytes.
+
+```sh
+python3 -B proof/client-p384-point-add-errors/check_errors.py /path/to/nitro-client --check
+```
+
+Omit `--check` to emit the full JSON receipt. The `@0x7000000` addition entry in the receipt denotes the synthetic outer return sentinel used by the same-object tail transfer; the remaining continuation addresses are in the client ELF. [Checker](check_errors.py) · [Frozen receipt](evidence.json)

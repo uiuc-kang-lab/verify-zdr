@@ -1,0 +1,49 @@
+{
+  "client_sha256": "93b738ff78d732609904265deba883e236b424f37d91d3405539d3a8df202780",
+  "crossed_processes_rejected": 2,
+  "distinct_simultaneous_socket_inodes": true,
+  "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+  "qemu": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "sources": {
+    "proof/padded-client-socket-binding/replay.py": "792f67c12b30a969d5792887259fddbd582e449654e89ad569d91eeb19c10ca5",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54"
+  },
+  "trace": [
+    [
+      [
+        "sendto",
+        4
+      ],
+      [
+        "sendto",
+        32
+      ],
+      [
+        "recvfrom",
+        0
+      ],
+      [
+        "close",
+        0
+      ]
+    ],
+    [
+      [
+        "sendto",
+        4
+      ],
+      [
+        "sendto",
+        32
+      ],
+      [
+        "recvfrom",
+        0
+      ],
+      [
+        "close",
+        0
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+// These helpers are called inside the two already admitted raw callbacks.
+pub fn context_packet<S:server::Primitives,H:Handler>(enrolled:Enrolled<S,H>,nonce:&[u8;32])
+    ->(result:Option<(Vec<u8>,PendingOffer<S,H>)>)
+    ensures result matches Some((wire,p)) ==> p.prepared().valid() && wire@==p.prepared().encoded()
+        && p.prepared().origin().0==*nonce && p.prepared().who()==enrolled.who(),
+{
+    let p=issue_offer(enrolled,nonce)?;
+    let wire=p.offer.body.clone();
+    Some((wire,p))
+}
+pub fn responder_packet<S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>(offered:Offered<S,H>,first:&[u8;48])
+    ->(result:Option<([u8;48],PendingSecond<K,H>)>)
+    requires offered.valid(),
+    ensures result matches Some((wire,p)) ==> wire@==p.flight()
+        && p.worker().channel().transcript()==seq![first@,wire@] && p.worker().who()==offered.who(),
+{
+    let p=finish_offer(offered,first)?;
+    Some((p.flight,p))
+}

@@ -1,0 +1,32 @@
+{
+  "input_sha256": {
+    "check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "check_flight_stream.py": "6e8c66fd3333de9eb508379a16e47f7c101f95750b5c0b91083002bf82e503ba",
+    "flight_history.rs": "aaf10085bc1354917f0ccc9e8bf6687cc5f0bcfafdcac39f2cb26b504fe95fb1",
+    "flight_stream.rs": "4c862bce83c0e3fef8991bbbafd8be6bd9783cb934391a53e61e823db0cef0df",
+    "flight_stream_vectors.rs": "181b51aec29adb171c8a8da3408a8021a5e1c8ceaa12a881a6cb0071b82c7313",
+    "query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2"
+  },
+  "rejected_controls": [
+    "dispatch_wrong_context",
+    "ignore_second_header_octet",
+    "lose_retrying_reader",
+    "lose_write_progress",
+    "noncanonical_prefix",
+    "offer_body_with_header",
+    "reject_short_at_header",
+    "replace_tag_with_key_prefix",
+    "retry_terminal_write",
+    "skip_partial_bytes",
+    "start_after_header",
+    "suppress_exact_frame"
+  ],
+  "runtime": "53 interleavings, 53 write prefixes, 52 incomplete reads, 47 short bodies, 7 invalid headers",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_history_and_driver": 63
+}

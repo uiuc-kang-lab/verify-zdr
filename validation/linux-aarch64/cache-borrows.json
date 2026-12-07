@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "positive_control_compiled_and_ran": true,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "cases": [
+    {
+      "case": "session_immutable",
+      "expected_code": "E0594",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_begin",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_finish",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_append",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_backing_reuse",
+      "expected_code": "E0499",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_drop",
+      "expected_code": "E0505",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "session_outlives_cache",
+      "expected_code": "E0597",
+      "marked_line": 11,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_immutable",
+      "expected_code": "E0594",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_begin",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_finish",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_append",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_backing_reuse",
+      "expected_code": "E0499",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_drop",
+      "expected_code": "E0505",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "kv_outlives_cache",
+      "expected_code": "E0597",
+      "marked_line": 11,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_immutable",
+      "expected_code": "E0594",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_begin",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_finish",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_append",
+      "expected_code": "E0502",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_backing_reuse",
+      "expected_code": "E0499",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_drop",
+      "expected_code": "E0505",
+      "marked_line": 10,
+      "rejected_by_borrow_checker": true
+    },
+    {
+      "case": "layered_outlives_cache",
+      "expected_code": "E0597",
+      "marked_line": 11,
+      "rejected_by_borrow_checker": true
+    }
+  ],
+  "scope": "Safe-Rust borrow/lifetime constraints for Session, KvCache and LayeredCache views; not an unsafe-code or erasure proof."
+}

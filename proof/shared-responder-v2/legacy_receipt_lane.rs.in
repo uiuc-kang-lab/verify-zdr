@@ -1,0 +1,14 @@
+    /// Current receipt syscall, before the host chooses its return.
+    pub fn receipt_offer(&self)->(out:Option<(bool,usize)>)
+        requires self.valid(),
+        ensures out==match crate::receipt_window(
+            crate::Position::Application(self.stage()),self.prefix(),self.writer_wire()){Some(v)=>Some((v.0,v.1.len() as usize)),None=>None},
+        out matches Some((_,n)) ==> n==crate::receipt_window(crate::Position::Application(self.stage()),self.prefix(),self.writer_wire()).unwrap().1.len(),
+    {
+        let State::Write(Phase::Receipt,w)=&self.state else{return None;};
+        match w.status(){
+            WriteStatus::Pending=>{proof{w.bounds();}Some((false,w.pending().len()))},
+            WriteStatus::Complete=>Some((true,0)),
+            WriteStatus::Stopped=>None,
+        }
+    }

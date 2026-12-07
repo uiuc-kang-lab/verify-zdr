@@ -1,0 +1,20 @@
+--- a/arm/proofs/decode.ml
++++ b/arm/proofs/decode.ml
+@@ -314,0 +315,2 @@
++  | [0b1101011000011111000000:22; Rn:5; 0:5] ->
++    SOME (arm_BR (XREG' Rn))
+--- a/arm/proofs/instruction.ml
++++ b/arm/proofs/instruction.ml
+@@ -1391,0 +1392,9 @@
++
++(*** Register-indirect branch. X30 is not written. ***)
++
++let arm_BR = define
++ `arm_BR Rn =
++    \s. let pc = word_sub (read PC s) (word 4) in
++        let pc_next = read Rn s in
++        (PC := pc_next ,,
++         events := CONS (EventJump (pc,pc_next)) (read events s)) s`;;
+@@ -4277 +4286 @@
+-       arm_BL; arm_BL_ABSOLUTE; arm_Bcond;
++       arm_BL; arm_BL_ABSOLUTE; arm_BR; arm_Bcond;

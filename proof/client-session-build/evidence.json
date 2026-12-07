@@ -1,0 +1,209 @@
+{
+  "checker_sha256": {
+    "check.py": "7091875f509697bf8df1e5d7a4b8be33617cf4ad6f4d9fad9d917139638fa54d",
+    "frames.rs": "e14857d419f3da1a5f846d716bd11b072a7b9e0083c7d45d217911a5aa905459",
+    "mir.py": "de10ac6e6a895ff2b50ca61c084de59fec1a5f80c8ca85f5924263c7a88c2757",
+    "native.py": "44d53be2f6a9ec37ae83b0300e6f4cbbd93174668420d6b0ed61322521241fec"
+  },
+  "erasure": {
+    "common": {
+      "client::Accepted::finish": "5f17a00265131eb746ff4acdbf9209dca79a6047b470b7587f744eb345e9f9a4",
+      "client::Awaiting::finish": "798be0f5fe7783abb44450793c92e4ea46ea18ae9e4468909b144c02f8ed3a78",
+      "client::Established::request": "1cf656be7ececddc6813492869f7a44d2d7158c5685bfafe3e12c0522849da4d",
+      "client::approve": "a1688f600dc7cfe5159bfc6eb7f60adeafd7d4defcdb29afc9aa0bfe7f784fae",
+      "effects::connect": "1ad130883624122831e0d1ebd0554533bf2d5635109ab11fb54a5975897349e2",
+      "effects::emit": "8cd09c282cf710cb602c985d35c7838a23bbd01c77ec1ff10f4c7c3be1531a06",
+      "effects::request": "4dbbc8f74f51ee5b3d00ed00bde087ec784543d6ad140c08daa9bd0fe56ae8ad",
+      "effects::write_frame": "21c6e275f475a4fdf991dc5366bd721aa7f798220d41c284139245cfefb79c1d",
+      "nitro_client::impl::build_initiator": "42c4a9898912db8d825ad6a7d08327b39dc534639ab1d9c55301c1b5df7baa5a",
+      "nitro_client::impl::sha256": "abb7c673950048cea7604ca0377a4cb9ad4daac880e9d66d22848a2dde4e3f9f",
+      "nitro_client::impl::verify_evidence": "2e570e2f89ee16cbbb5600d76a1787f2f22cb8c45bc0ec210d420f60625e59df",
+      "nitro_client::verify_claims": "0629bfec55200fc1350cdd748b69dbaafa8235fb575972a9dda1ab746720012b",
+      "nitro_client::verify_claims_at": "680adda9889733a571d3e3f16ca747985904ab6374ed935c4c0977a8331ece85",
+      "offer::read_word": "c399b717e74502c9bdf167d8dbfcf94344edbc0f97f80089427940d5cda39496",
+      "offer::write_word": "bdeed52ef5f50062fb6bebd57807ec8d66fdd662ecc7633b73d99e78430d0c71",
+      "stdout::authorize": "c494ee0354db158b8f575cc017db63da3dba26f2a89392f822508b3beb69b19f",
+      "stdout::impl::write_to": "28ca104ed582fec1a06d5082dd999f593ebfd83f3e65109c966ed49667710f73",
+      "stream::impl::flush": "8295711c664a1abbe765cd66d2c1e8e04d10cb3c6131500c67a573b3142d5975",
+      "stream::impl::new": "3cb080d411bdd04789161401620ce6c31c115c9bd89cd9223e3f7a9fc3e9585f",
+      "stream::impl::read_exact": "4db8849d3f47566661578ba26a463e5809d77dcedbd3d06081e84e633f392f82",
+      "stream::impl::write_all": "0a3abbb13237b5e3ab0e57f71cd8ef6ab173c9950e3dc6dd9b8992e7eb1d1d47",
+      "stream::read_exact": "8516b77b4ed4ed75a939a82e1699d8b876407f53b933e46cc524855ed10ca861",
+      "stream::write_all": "7e4c11e9a26cf4575b0e19700ca7c9477c6ce901357435d33a8391f285f47abf"
+    },
+    "frame_error_control": "first read error category distinguishes MIR and native frame object",
+    "frame_object_bytes": 3416,
+    "frame_object_sha256": "3d92cb278166f4f2009b830817d8f3640a990dfd81cfebc1672de11874d07b5b",
+    "read_frame": {
+      "current": "3d04a107f856bbcdf6fcca1928fc709d80faa394ff761c27ab9353b2a207a898",
+      "pinned": "f3b14368c847047b1dae5a70ad6af2f8b4275262021f91703cde9cabdef88b5d",
+      "staged": "3d04a107f856bbcdf6fcca1928fc709d80faa394ff761c27ab9353b2a207a898"
+    }
+  },
+  "native": {
+    "confined_boundary::effects::connect": {
+      "branch_target_sha256": "578bca3afe519c92e41fec4faa024d9044725d7cdb5dda0d8366012aa6526ff9",
+      "bytes": 5300,
+      "data_operands": {
+        "1604": [
+          "literal",
+          533,
+          "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b"
+        ],
+        "1900": [
+          "literal",
+          25,
+          "4bcedde69cfdb400fb3e6b0d4848f348649c79854df8304e3809079527361ac3"
+        ],
+        "2120": [
+          "literal",
+          21,
+          "d0d1addd7a90531924e37abfaf1c01778e91c536e17e3f5f1e2a722fdd2472c7"
+        ],
+        "3820": [
+          "location",
+          "boundary/src/effects.rs",
+          308,
+          34
+        ]
+      },
+      "different_panic_lines": {
+        "3820": {
+          "current": 383,
+          "pinned": 308,
+          "selected": 308,
+          "staged": 388
+        }
+      },
+      "direct_branches": 99,
+      "instruction_form_sha256": "00facdbb2a4c4700e7cac63f213ff2ad0679b5e676a0cc81b184743319f73581",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "dcd536171b335b95ed6ddc11bcc46abbe5d83d5f7a0bbd246992f3d8fd856443",
+      "selected_pc": "0x382a44"
+    },
+    "confined_boundary::effects::request": {
+      "branch_target_sha256": "32b101dfc563f8bcffde90d22e12963d18f3eeb129e9e0ef94fe89bd8256e9d8",
+      "bytes": 1184,
+      "data_operands": {
+        "1168": [
+          "location",
+          "boundary/src/preimage.rs",
+          28,
+          7
+        ]
+      },
+      "different_panic_lines": {},
+      "direct_branches": 31,
+      "instruction_form_sha256": "2d0c816d6a3e6c771f0e3e59d10f17e9be4babcfd042a47e71e04438c9ca0a02",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "b9e18c017cd84cb103bbf36ade5e20973999c2e13cb9480ffd04b370fe56983b",
+      "selected_pc": "0x383ef8"
+    },
+    "confined_boundary::effects::write_frame": {
+      "branch_target_sha256": "39afb9b4355fa825d0157bc684658550c5cce7387e4b2970491fb02bbe0cb491",
+      "bytes": 224,
+      "data_operands": {},
+      "different_panic_lines": {},
+      "direct_branches": 6,
+      "instruction_form_sha256": "3256dffcba14f93f1f0d0a999578b9d24fd8b0e740fd7007058eeed3be30ae34",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "f0f6e311078651745050d854b3839d4e33543c6795f1314fcd5f3eae8cc6aac2",
+      "selected_pc": "0x382964"
+    },
+    "confined_nitro::protocol::connect_nitro": {
+      "branch_target_sha256": "506e3e15ec62b65b2698d5f7c1278af67efde57ba7b85b2d7c67736eeb77c894",
+      "bytes": 428,
+      "data_operands": {
+        "32": [
+          "resolver",
+          0,
+          0,
+          1,
+          [
+            "<snow::resolvers::default::DefaultResolver as snow::resolvers::CryptoResolver>::resolve_rng",
+            "<snow::resolvers::default::DefaultResolver as snow::resolvers::CryptoResolver>::resolve_dh",
+            "<snow::resolvers::default::DefaultResolver as snow::resolvers::CryptoResolver>::resolve_hash",
+            "<snow::resolvers::default::DefaultResolver as snow::resolvers::CryptoResolver>::resolve_cipher"
+          ]
+        ]
+      },
+      "different_panic_lines": {},
+      "direct_branches": 11,
+      "instruction_form_sha256": "519105fcb44081de7aead365dede36e1903f0ba62e12ffe83b88998fb76e9f8e",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "9e31d735cd884dffb8a95c7ca8b9f6a794b6e96d2e54248b4d46e15352864b1d",
+      "selected_pc": "0x389e48"
+    },
+    "confined_nitro::protocol::request": {
+      "branch_target_sha256": "fd853e05f0d119f759ae5b02a0f372cde134fe8f2e658445ee9b5c4bfc82fbf0",
+      "bytes": 856,
+      "data_operands": {
+        "220": [
+          "literal",
+          8,
+          "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        ],
+        "792": [
+          "location",
+          "nitro/src/protocol.rs",
+          158,
+          63
+        ],
+        "816": [
+          "location",
+          "nitro/src/protocol.rs",
+          158,
+          26
+        ]
+      },
+      "different_panic_lines": {},
+      "direct_branches": 33,
+      "instruction_form_sha256": "5308ac6f000c366c24f7a3e96c8eb05e8e3f2b1079f264c5a22a335fab79c133",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "9c9571708c294a043057b9b7fdeb5c5a9e44a44b5c5e7750587c1a51f8b700be",
+      "selected_pc": "0x389ff4"
+    },
+    "nitro_client::release_response": {
+      "branch_target_sha256": "c13984d679bb11d636a5ef53267c7582f05aff90220bedf1ec6979721efe39de",
+      "bytes": 236,
+      "data_operands": {
+        "8": [
+          "literal",
+          41,
+          "92bc7f0c4f7c5bbdf478fcfe7c870f28ddc2cde77eed5a234340f5dbbd1aa5ab"
+        ]
+      },
+      "different_panic_lines": {},
+      "direct_branches": 7,
+      "instruction_form_sha256": "d78413dda5956ec4b229312ffc1dd28b669540b295481164d68d3dd77ff336a2",
+      "pinned_vs_current_raw": true,
+      "selected_bytes_sha256": "8fc8e7eb168c2c86de0049bcaccbde3f1f2f238682624b4642cc80e94e0880cb",
+      "selected_pc": "0x3890a8"
+    }
+  },
+  "revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "schema": 1,
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "session_proof_sha256": "56e248d91a24da4afd07a21d0522f7d3a3672d44babc4bfb23f06abc335a36a6",
+  "sources_sha256": {
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/Cargo.toml": "7213c4e94e04bd5fe8bc3c3fd7a679f6404b0eee4840e74a86e627c98a10c732",
+    "tee/boundary/Cargo.toml": "40e69d1fb0120565494b927e017b6032b71addeb02b4f76b98ecf884b19d7946",
+    "tee/nitro/Cargo.toml": "da4828b88c63a3ed7aa93d0bc75835a554d33ef8564a89ed1fd3d534fc5372ef",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6",
+    "tee/vendor/snow/src/resolvers/mod.rs": "4050150d34b543a2d576b9f20f487e6594a6e922cb82a2d0dd6f5430c23025a5"
+  },
+  "target": "aarch64-unknown-linux-musl",
+  "whole_elf_equal_to_selected": {
+    "current": false,
+    "pinned": false,
+    "staged": false
+  }
+}

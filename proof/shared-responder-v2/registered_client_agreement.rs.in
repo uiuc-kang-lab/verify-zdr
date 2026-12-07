@@ -1,0 +1,44 @@
+// Both calls already succeeded on opposite endpoints of each observed flight.
+// Only point width and DH agreement are needed to identify the traffic keys.
+pub open spec fn dh_agreement<P:Primitives>()->bool{
+    &&& forall|a:Seq<u8>| a.len()==32 ==> #[trigger] P::public_model(a).len()==32
+    &&& forall|a:Seq<u8>,b:Seq<u8>| {
+        let x=#[trigger] P::dh_model(a,P::public_model(b));
+        let y=P::dh_model(b,P::public_model(a));
+        P::public_model(a).len()==32 && P::public_model(b).len()==32 && x.is_some() && y.is_some() ==> x==y
+    }
+}
+proof fn accepted_flight_chain<P:Primitives>(ck:Seq<u8>,h:Seq<u8>,a:Seq<u8>,b:Seq<u8>,flight:Seq<u8>,
+    writer:Seq<u8>,reader:Seq<u8>,written_hash:Seq<u8>,read_hash:Seq<u8>)
+    requires dh_agreement::<P>(),a.len()==32,P::public_model(b).len()==32,
+        write_relation::<P>(ck,h,a,P::public_model(b),flight,writer,written_hash),
+        read_relation::<P>(ck,h,b,flight,reader,read_hash),
+    ensures writer==reader,written_hash==read_hash,flight.take(32)==P::public_model(a),
+{
+    let x=P::dh_model(a,P::public_model(b)).unwrap();
+    let pk=P::public_model(a);
+    let tag=P::seal_model(hkdf_second::<P>(ck,x),0,P::sha(h+pk),Seq::empty());
+    assert(flight==pk+tag);
+    assert(pk.len()==32);
+    assert(flight.take(32) =~= pk);
+    assert(P::dh_model(b,pk).is_some());
+    assert(P::dh_model(a,P::public_model(b))==P::dh_model(b,pk));
+}
+
+pub proof fn registered_split_agrees<P:Primitives>(i:Initiator<P>,server:Channel<P>,second:Seq<u8>,rx:Seq<u8>,tx:Seq<u8>)
+    requires dh_agreement::<P>(),issued_split(server),
+        server.session()==i.session(),server.transcript()==seq![i.first(),second],i.ephemeral().len()==32,
+        write_relation::<P>(protocol_model(),P::sha(P::sha(protocol_model()+i.session().binding@)+i.session().key@),
+            i.ephemeral(),i.session().key@,i.first(),i.chaining(),i.transcript_hash()),
+        exists|ck:Seq<u8>,h:Seq<u8>| read_relation::<P>(i.chaining(),i.transcript_hash(),i.ephemeral(),second,ck,h)
+            && rx==hkdf_first::<P>(ck,Seq::empty()) && tx==hkdf_second::<P>(ck,Seq::empty()),
+    ensures rx==server.receive_key(),tx==server.send_key(),
+{
+    let (s,ck1,h1,e,ck2,h2)=choose|s:Seq<u8>,ck1:Seq<u8>,h1:Seq<u8>,e:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>|
+        #[trigger] derived_server_keys(server,s,ck1,h1,e,ck2,h2);
+    let (ck,h)=choose|ck:Seq<u8>,h:Seq<u8>| read_relation::<P>(i.chaining(),i.transcript_hash(),i.ephemeral(),second,ck,h)
+        && rx==hkdf_first::<P>(ck,Seq::empty()) && tx==hkdf_second::<P>(ck,Seq::empty());
+    let h0=P::sha(P::sha(protocol_model()+i.session().binding@)+i.session().key@);
+    accepted_flight_chain::<P>(protocol_model(),h0,i.ephemeral(),s,i.first(),i.chaining(),ck1,i.transcript_hash(),h1);
+    accepted_flight_chain::<P>(ck1,h1,e,i.ephemeral(),second,ck2,ck,h2,h);
+}

@@ -1,0 +1,20 @@
+pub fn submit_prepared_causal(&mut self,enabled:bool,decision:&owned_application::causal_sizing::Decision)
+    ->(out:Option<Outcome>)
+    requires old(self).valid(),
+    ensures final(self).valid(),out.is_some()==(enabled && decision.body().is_some()),
+        out.is_none() ==> *final(self)==*old(self),
+        out matches Some(result) ==> {
+            let s=decision.socket();
+            &&& final(self).prepared_return(old(self),s,result)
+            &&& (old(self).pending(s).is_some() ==> {
+                let w=final(self).seats()[s as int].account()->Active_0;
+                let previous=old(self).seats()[s as int].account()->Active_0;
+                &&& w.order().prediction().response_body==decision.body().unwrap()
+                &&& w.order().prediction().request_body==previous.order().prediction().request_body
+            })
+        },
+{
+    if !enabled {return None;}
+    let Some(size)=decision.selected() else{return None;};
+    Some(self.finish_prepared(decision.address(),Some(size)))
+}

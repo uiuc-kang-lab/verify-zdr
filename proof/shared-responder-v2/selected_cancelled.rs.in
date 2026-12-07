@@ -1,0 +1,12 @@
+verus! {
+pub proof fn zero_after_poll<'a,C:client::Primitives,F:FnMut()->bool>(
+    order:super::Order,p:&super::owned_records::Produced<Selected<'a,C,F>>,i:usize,
+)
+    requires p.valid(order.request(),order.ep().response),i<p.decisions().len(),p.decisions()[i as int],
+    ensures p.completion()==Completion::Cancelled && p.bytes().len()==10,
+{
+    assert(!confined_inference::generation_verified::clear_polls(p.decisions()));
+    assert(p.completion()==Completion::Cancelled);
+    assert(p.bytes()[9]!=0);
+}
+}

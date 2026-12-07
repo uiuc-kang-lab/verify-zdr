@@ -1,0 +1,18 @@
+// Kept inside the boundary crate. Only the roster-bound external client uses
+// this entry. Its input is a pending initiator, before a channel exists.
+pub(crate) fn finish_external_initiator<P:Primitives>(i:Initiator<P>,second:&[u8;48])
+    ->(out:Option<(Channel<P>,[u8;32],[u8;32])>)
+    ensures out matches Some((c,rx,tx)) ==> ({
+        &&& c.endpoint()==Endpoint::Client && c.session()==i.session()
+        &&& c.transcript()==seq![i.first(),second@] && c.sent().len()==0 && c.received().len()==0
+        &&& !c.failed() && !c.send_used() && !c.receive_used()
+        &&& rx@==c.send_key() && tx@==c.receive_key()
+        &&& exists|ck:Seq<u8>,h:Seq<u8>| read_relation::<P>(i.chaining(),i.transcript_hash(),i.ephemeral(),second@,ck,h)
+            && rx@==hkdf_first::<P>(ck,Seq::empty()) && tx@==hkdf_second::<P>(ck,Seq::empty())
+    }),
+{
+    let channel=finish_initiator(i,second)?;
+    let rx=*channel.keys.send.bytes();
+    let tx=*channel.keys.receive.bytes();
+    Some((channel,rx,tx))
+}

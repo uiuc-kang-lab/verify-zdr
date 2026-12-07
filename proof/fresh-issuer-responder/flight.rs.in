@@ -1,0 +1,50 @@
+pub struct Capture {
+    pub before:Seq<crate::issuer::IssueEvent>,pub after:Seq<crate::issuer::IssueEvent>,
+    pub draw:Option<[u8;32]>,pub slot:usize,pub ret:Option<crate::issuer::Return>,
+}
+pub open spec fn cut<S:server::Primitives,J:Issuer,A:Authority,N:Initiator>(
+    p:&Provider<S,J,A,N>,before:Seq<IssueEvent>,draw:Option<[u8;32]>)->Capture {
+    Capture{before,after:p.issuer.activity(),draw,slot:p.configuration.context,ret:p.returned@}
+}
+pub open spec fn recorded<J:Issuer,A:Authority>(c:Capture)->bool{
+    &&& crate::coverage::prefix(c.before,c.after)
+    &&& match c.ret{None=>crate::provider::stopped(c.before,c.after),Some(r)=>r.before==c.before && r.after==c.after && r.observed::<J,A>()
+        && c.draw==Some(r.issue.offered.claim.challenge) && c.slot==r.issue.offered.claim.context}
+}
+pub open spec fn connected<T:Transport>(r:Return,t:T,wire:Seq<u8>,reply:Seq<u8>)->bool{
+    &&& t.session()==(handshake::Session{key:r.issue.offered.claim.key,binding:r.issue.offered.claim.binding})
+    &&& t.endpoint()==handshake::Endpoint::Server && t.transcript().len()==2 && t.transcript()[1]==reply
+    &&& t.sent().len()==0 && t.received().len()==0
+    &&& wire.skip(176)==r.issue.offered.bytes@.skip(176) && wire.subrange(4,36)==r.issue.offered.claim.key@
+}
+pub struct Run<T:Transport>{ report:Report<Result<Established<T>,Error>,T>, audit:Ghost<Capture> }
+impl<T:Transport> Run<T>{
+    pub closed spec fn cap(&self)->Capture{self.audit@}
+    pub closed spec fn events(&self)->Seq<Emission<T>>{self.report.events@}
+    pub closed spec fn live(&self)->Option<T>{match self.report.result{Ok(e)=>Some(e.state()),Err(_)=>None}}
+    pub fn into_result(self)->(out:Result<Established<T>,Error>)
+        ensures match out {Ok(e)=>self.live()==Some(e.state()),Err(_)=>self.live() is None},
+    {self.report.result}
+    pub open spec fn joined<J:Issuer,A:Authority>(&self)->bool{
+        let c=self.cap();let es=self.events();let current=self.live();
+        &&& recorded::<J,A>(c)
+        &&& es.len()<=2
+        &&& es.len()>0 ==> c.ret is Some && es[0] is Public && es[0]->Public_kind==PublicKind::Offer
+            && es[0].bytes().skip(176)==c.ret.unwrap().issue.offered.bytes@.skip(176)
+            && es[0].bytes().subrange(4,36)==c.ret.unwrap().issue.offered.claim.key@
+        &&& es.len()==2 ==> es[1] is Public && es[1]->Public_kind==PublicKind::Handshake
+            && exists|t:T| #[trigger] connected(c.ret.unwrap(),t,es[0].bytes(),es[1].bytes())
+        &&& current is Some ==> es.len()==2 && connected(c.ret.unwrap(),current.unwrap(),es[0].bytes(),es[1].bytes())
+    }
+}
+pub fn respond_observed<I:Io,S:server::Primitives,J:Issuer,A:Authority,N:Initiator>(
+    epoch:Epoch<Provider<S,J,A,N>>,io:&mut I)->(out:Run<<S::Handshake as handshake::Crypto>::Transport>)
+    requires epoch.source().returned@ is None,epoch.source().pending is None,
+    ensures out.joined::<J,A>(),out.cap().before==epoch.source().issuer.activity(),out.cap().slot==epoch.source().configuration.context,
+        permitted_trace(out.events()),trace_of(old(io).observed(),final(io).observed(),out.events()),
+        out.cap().draw is None ==> out.cap().before==out.cap().after && out.cap().ret is None && out.events().len()==0,
+        out.cap().draw is Some ==> prefix(old(io).received()+frame(out.cap().draw.unwrap()@),final(io).received()),
+        out.live() is Some ==> exists|private:S::Private| #[trigger] S::keypair(private,out.live().unwrap().session().key),
+        out.live() is Some ==> final(io).observed()==old(io).observed()+framed(out.events()),
+        out.live() is Some ==> established::<Provider<S,J,A,N>>(out.live().unwrap(),out.events()[0].bytes(),out.events()[1].bytes(),
+            final(io).received().skip(old(io).received().len() as int),epoch.release(),epoch.limits().0,epoch.limits().1),

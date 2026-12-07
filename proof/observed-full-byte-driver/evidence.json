@@ -1,0 +1,268 @@
+{
+  "inputs_sha256": {
+    "proof/observed-full-byte-driver/README.md": "250e82cac6ca1d60780bfc0fd39c42dc29e561c8a9456d714b3d429b193177c2",
+    "proof/observed-full-byte-driver/application.rs": "5070e33decafdeac258a125ca9c07360470b507edef619201e5d253efe0ef369",
+    "proof/observed-full-byte-driver/archive.py": "4cba48275e76acafa7b286f924b18f08434a00fe12924c67722360b32064e5b1",
+    "proof/observed-full-byte-driver/arithmetic.rs": "797006ca86344f7d221e06edf41ddede971bebbdc3a93b3e9c8fc91c7ab36b8a",
+    "proof/observed-full-byte-driver/check.py": "f2ca2a4d9733b43493954df1995eda4530cffa2795a7a698fd473d707cdc19ee",
+    "proof/observed-full-byte-driver/decoder.rs": "ea213a169402f39e2f7a223aadf739ed0951b74c2baaf5e0155e5007276fee87",
+    "proof/observed-full-byte-driver/observation.rs": "14ac54e263a66267cc1adcbd0755b1e68867240c489f38c70e685f1c546cecce",
+    "proof/observed-full-byte-driver/vectors.rs": "1559afd1226f6d9abc310c83513a759805ee5ba6fa889927e53a5afd23a8f6b8"
+  },
+  "native_image_roles": {
+    "framed": {
+      "client": "framed/client",
+      "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+      "context": 1,
+      "service": "framed/service",
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "client": "original/client",
+      "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+      "context": 0,
+      "service": "original/service",
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "native_images": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_sha256": {
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "native_vectors": {
+    "case_names": [
+      "honest/max",
+      "honest/cortex-a53",
+      "model-answer/max"
+    ],
+    "cases": {
+      "all": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 3,
+        "retained_items": 0,
+        "total": 6
+      },
+      "before_fork": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 0,
+        "retained_items": 0,
+        "total": 6
+      },
+      "conditional_model": {
+        "first_bad": [],
+        "full_vote_gap": 0,
+        "missing": 0,
+        "retained_items": 1,
+        "total": 3
+      },
+      "conditional_short": {
+        "first_bad": [],
+        "full_vote_gap": 0,
+        "missing": 0,
+        "retained_items": 1,
+        "total": 3
+      },
+      "first_only": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 0,
+        "retained_items": 0,
+        "total": 6
+      },
+      "horizon": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 0,
+        "retained_items": 0,
+        "total": 6
+      },
+      "immediate": {
+        "first_bad": [],
+        "full_vote_gap": 0,
+        "missing": 0,
+        "retained_items": 0,
+        "total": 6
+      },
+      "independent_model_length_future": {
+        "first_bad": [
+          [
+            1,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 3,
+        "retained_items": 1,
+        "total": 6
+      },
+      "independent_short_length_future": {
+        "first_bad": [
+          [
+            1,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 3,
+        "retained_items": 1,
+        "total": 6
+      },
+      "stop_on_model_byte": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 3,
+        "retained_items": 0,
+        "total": 6
+      },
+      "stop_on_short_byte": {
+        "first_bad": [
+          [
+            0,
+            3
+          ]
+        ],
+        "full_vote_gap": 3,
+        "missing": 0,
+        "retained_items": 0,
+        "total": 6
+      }
+    },
+    "common_full_events": 0,
+    "common_length_events": 77,
+    "complete_events": [
+      156,
+      156,
+      168
+    ],
+    "complete_rank_checks": 120,
+    "first_frame_byte_offset": 4,
+    "first_frame_bytes": [
+      137,
+      67
+    ],
+    "fixed_tapes_per_case": 2,
+    "initializer_rejection_checks": 22,
+    "weights": [
+      1,
+      2,
+      3
+    ]
+  },
+  "parents_sha256": {
+    "proof/native-conditioned-prefix/evidence.json": "623b47631a4231bfc181cd958e4222a4725c9a8afcc09249f9697d109b33b2a4",
+    "proof/shared-online-application-driver/evidence.json": "479912c5b62f10f3bbc77196e24ecfbd4df3ba0fbac0b683b5d0469bd465c4c7"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": "observed-full-byte-driver-v1",
+  "scope": {
+    "additional_per_arm_numerator": "2*W*N*E",
+    "cause_of_decoder_missing_published": false,
+    "common_public_decoder": true,
+    "direct_additional_numerator": "W*(B*EL+A*ER)",
+    "executable": "literal_decoder::observe",
+    "external_adaptive_feedback_requires_realization": true,
+    "first_error": "literal_observation::first",
+    "literal_fields": [
+      "kind",
+      "phase",
+      "source",
+      "destination",
+      "all payload bytes",
+      "terminal flag"
+    ],
+    "middle_terms": 1,
+    "native_universal_row_law": null,
+    "native_wire_confidentiality_assumed": false,
+    "per_arm_denominator": "2*A*W*N",
+    "production_probability": null,
+    "profiles_are_security_arms": false,
+    "required_correspondence": "same positive source row produces the projected native word",
+    "theorem": "literal_application::complete"
+  },
+  "semantic_controls": {
+    "accept_same_size_different_octets": {
+      "diagnostic": "invariant not satisfied at end of loop body",
+      "function": "literal_decoder::same"
+    },
+    "borrow_every_prior_payload": {
+      "diagnostic": "assertion failed",
+      "function": "literal_observation::counted"
+    },
+    "ignore_first_active_index": {
+      "diagnostic": "assertion failed",
+      "function": "literal_observation::witness"
+    },
+    "ignore_wrong_literal": {
+      "diagnostic": "assertion failed",
+      "function": "literal_observation::honest"
+    },
+    "omit_adaptive_public_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "literal_decoder::decide"
+    },
+    "publish_an_empty_missing_prefix": {
+      "diagnostic": "assertion failed",
+      "function": "literal_decoder::rebuild"
+    },
+    "remove_finite_residual_cost": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "literal_cost::side"
+    },
+    "return_no_prior_on_rejected_draw": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "literal_decoder::observe"
+    }
+  },
+  "source_revision": "dae3a14d4127450168540d3ba01689b4b132a961",
+  "staged_application_sha256": "3ef4397c6d9e703a48b96db0257c4dc7488d3d1424c58500f0c33451490e72bd",
+  "staged_executable_sha256": "6fa8cbbaee5a827bf516fcd6c3c45fd83ecd4f374d28d1dcbb70e62bfcf21cb4",
+  "strict_application": 975,
+  "strict_executable": 275,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

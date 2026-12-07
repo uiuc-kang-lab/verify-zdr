@@ -1,0 +1,75 @@
+{
+  "inputs_sha256": {
+    "proof/padded-client-completion-event/check.py": "68a627f858a9c2c3d10fcb714ca6ab91a14dd4e4ea0e3994911556b04ef0b0bf",
+    "proof/padded-client-completion-event/event.rs": "f8dd9e68512ae195788eef8dc41aaf95633221b32218337987f4821b7d18ff73",
+    "proof/padded-client-completion-native/check.py": "e283acb17cab6b9f647a7817063c392e167d6c40b26a01bf165ac3570e7fdf59",
+    "proof/padded-client-completion-native/evidence.json": "21a8ad307403cb9d989a651f45233ee1bc628a2b3bfd5d77bef89b1848e81cef",
+    "proof/padded-delivery-receipt/evidence.json": "563dcedd70e8746f1b3f39783bc2ea4d5f00cf718aa2693134b810f9c156055a",
+    "proof/padded-delivery-receipt/receipt.rs": "510e220664247fb11936e7b82fffbb112c2578a404845bdd3f3794aec7bc5d80",
+    "proof/padded-x86-nitro/native-chacha-evidence.json": "03eaf8ce624025d696153f2173531b91f39862ed994acc3550fa4dec05aa6c3a",
+    "proof/padded-x86-nitro/native-client-output.json": "b54d3256548f27a2da4e88f9c3c9836f369fe1dcd83053dad75ab6a38934752b",
+    "proof/padded-x86-nitro/native-poly1305-evidence.json": "dc54b7c771e3af0b31f36da78a2286f07d9abc18a77548bf128fe2de7038d9aa",
+    "proof/padded-x86-nitro/native-request-seal.json": "26c075bd862d10aeef80b7353c9051d791696fd7127be866576ef52683d2f616",
+    "proof/padded-x86-nitro/native_chacha.py": "c0cd27df5d88c79769a0442dc6b79c03af5c96da886efb31210a38b7311acaaa",
+    "proof/padded-x86-nitro/native_client_output.py": "fa10c57ab842ffcbfe41ccdd383baf6b7092979ea3d208ad0ff141e29e7918bc",
+    "proof/padded-x86-nitro/native_poly1305.py": "c92ce0d98516e4652dbb22f7d39d91178b33fa886efa28aa7210412e35f80ebf",
+    "proof/padded-x86-nitro/native_request_seal.py": "0fe158b73af62ef212443c9e074dc2706094d06bcf48c0c29934b1ad9e4d744b",
+    "proof/padded-x86-nitro/nitro-client-x86.xz": "cc049027d3b2ebbadce6f475382e5c89a2b39326d9b8c89452ee3eae735e5c1d",
+    "proof/padded-x86-nitro/receipt-confirm-evidence.json": "d92f1dbf9a73660e2765faa7822a9783785b549863e7ab0357ed9b3171834218",
+    "proof/padded-x86-nitro/receipt_confirm.py": "8d6dd2494c1b4eee77858e89f352d1fcf7c22db7c5c1d360045809b40a300d60"
+  },
+  "native_completion_edge": [
+    "0x1ca89f",
+    "0x1ca90a"
+  ],
+  "profile": {
+    "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+    "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "complete_when_the_local_write_fails",
+      "target": "apply"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "turn_a_local_completion_into_service_confirmation",
+      "target": "apply"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "count_incomplete_output_as_private_delivery",
+      "target": "apply"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "ignore_the_last_receipt_digest_byte",
+      "target": "service_read"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 18
+}

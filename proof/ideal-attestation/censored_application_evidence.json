@@ -1,0 +1,80 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/censored_application.rs": "ddb4a22219d2ace92a88d2745ff2cc0ad649a395a2c38b0b354a4de517c9b6c8",
+    "proof/ideal-attestation/censored_application_fixture.rs": "9dc5320bd94382603ccfc2594823d2769e0550819760f7231e0a509831c6ade0",
+    "proof/ideal-attestation/check_censored_application.py": "addc2b9e51f1008ad188ea13232af693cb185a0a41f41dc2985d897bdb7d3d00",
+    "proof/ideal-attestation/check_closed_public_application.py": "1e772b96b11f7e1e72159240cd2b23df024a64c72a42dd059b3d21fd60825abe"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/closed_public_application_evidence.json": "19334fac49a49e3479e944e17f22bf37c2baf78903fe9039712562829d69841e"
+  },
+  "record_fixture": {
+    "closed_and_stopped_credit": 4,
+    "closed_credit": 2,
+    "conservative_gap_tickets": 8,
+    "left_accepted": 7,
+    "left_interrupted": 3,
+    "left_witnessed": 7,
+    "right_accepted": 5,
+    "right_interrupted": 7,
+    "right_witnessed": 5,
+    "weight_per_arm": 10,
+    "with_stops_gap_tickets": 6
+  },
+  "semantic_controls": {
+    "allow_overlapping_claims": "precondition not satisfied",
+    "credit_every_interruption_as_closed": "assertion failed",
+    "credit_open_as_closed": "assertion failed",
+    "discard_common_total": "assertion failed",
+    "discard_source_payoff": "precondition not satisfied",
+    "drop_reference_lower_certification": "precondition not satisfied",
+    "erase_stopped_bytes": "assertion failed",
+    "omit_right_witness_marginal": "precondition not satisfied",
+    "pretend_witness_is_entire_arm": "postcondition not satisfied",
+    "replace_complete_source_record": "assertion failed",
+    "treat_still_running_prefix_as_final": "assertion failed",
+    "use_larger_claim": "postcondition not satisfied"
+  },
+  "staged_experiment_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "4b10086e71e563514124032d9bb5462c0206c42606075b2f050995385a5ed1fe",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/censored_application.rs": "ddb4a22219d2ace92a88d2745ff2cc0ad649a395a2c38b0b354a4de517c9b6c8",
+    "proof/ideal-attestation/censored_application_fixture.rs": "9dc5320bd94382603ccfc2594823d2769e0550819760f7231e0a509831c6ade0",
+    "proof/ideal-attestation/closed_public_application.rs": "5b9e156668004f8077a514ad6e030595d915cfcb42a32b44bf93dbd9f71212a8",
+    "proof/ideal-attestation/closed_public_application_fixture.rs": "b1d6d30e608a74f3200a3b02f7acdd5298b36a00419c59525bd600ec9c9a7c14",
+    "proof/ideal-attestation/device_prefix.rs": "d95d63e0ebcc3d339323590d2ea6ee3ff283e0ee707252bef7dfdc3e17a2cf5d",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/ideal-attestation/header_public_groups.rs": "b36eea8e9a7de44cfc8bf17d683772a8e709303e62fecaa4a7e8cce5f0d85bd2",
+    "proof/ideal-attestation/header_robust_calibration.rs": "63f3451dbe400e8b5ae47c1bdea5214b00fc2b9f62b33baaf95fe685c0567f86",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a",
+    "proof/ideal-attestation/joint_addressed_projection.rs": "4095dafa102e0b23089fc9610ac158464c2c9c071f30e1434cffb8590b332f4c",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/measured_application.rs": "f705291d2de615d3cbe32d8b153f37a4b28f4d2ddf6745850b0162b7aa338c61",
+    "proof/ideal-attestation/measured_application_endpoints.rs": "00e55db0a064ece33addd6c82c14548341379df0e095f49fa348db1aec45e4ed",
+    "proof/ideal-attestation/measured_history_overlap.rs": "1f3a70b20d9d5ab6e630d5dae0a3401924383264dc951eb9f9940a89d0330562",
+    "proof/noise-packets/application_frame.rs": "9fafcded34f7eb3bce3ae97970ae8d165fe0b99b1fed0fc5cb210f811196d731",
+    "proof/noise-packets/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_joined_article": 443,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

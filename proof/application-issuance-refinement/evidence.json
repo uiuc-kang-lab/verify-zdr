@@ -1,0 +1,69 @@
+{
+  "claim": "For each adaptive setup, the original restricted issuer receives the public pre-issuance query. Its normalized ordered activity is reconstructed from the canonical public transcript.",
+  "ideal_release": "An unreached query requires no outcome agreement. For a reached query the abstract provider supplies denial, absence, malformed, or the exact published evidence.",
+  "inputs_sha256": {
+    "proof/application-issuance-refinement/check_issuance.py": "d52e2086066201b52254467998e8c11e2ae9b33e7fbf3315edb32a50d2734c1f",
+    "proof/application-issuance-refinement/refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482",
+    "proof/application-issuance-refinement/vectors.rs": "31d6ad11323d20aad742d72f494e0236a4711cb46e1b3519c00579e46630e63d",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/multi_context_setup.rs": "429c0e4e75becbd0fd87c64ed0ee974e752e88ab74eeaa9d5e3f3b211dc7050a",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "387890af47c3c7458b8518e4b73812319554b6bc77a6e45beb3dcc80959f6076",
+    "proof/ideal-attestation/public_context_bootstrap_vectors.rs": "70e8277f90e72ef64a0714d05ec191b180994a34f2b4428d748d9ff01ebb5cb8",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/multi_context_setup_evidence.json": "607d3b5fd0cc60f15f4818166e887179ec4a41fbe0412951ec1a61eb922cc03c"
+  },
+  "public_fixtures": [
+    "None cap=0 stop=0 attempts=0 authorize=0 issue=0",
+    "None cap=3 stop=129 attempts=1 authorize=1 issue=1",
+    "None cap=3 stop=128 attempts=2 authorize=2 issue=2",
+    "None cap=4 stop=0 attempts=3 authorize=3 issue=2",
+    "ContextSilent cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "ShortKey cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "LongKey cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "Unowned cap=3 stop=0 attempts=1 authorize=1 issue=0",
+    "NoDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "EmptyDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "HugeDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "MaxDocument cap=1 stop=0 attempts=1 authorize=1 issue=1",
+    "ReadySilent cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "SwappedFrames cap=3 stop=0 attempts=1 authorize=1 issue=1"
+  ],
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": {
+    "allow_future_packets_into_ideal_action": "postcondition not satisfied",
+    "authorize_before_context_feedback": "assertion failed",
+    "deny_document_after_permit": "assertion failed",
+    "discard_earlier_attempts": "assertion failed",
+    "publish_header_as_evidence": "assertion failed",
+    "report_malformed_as_missing": "assertion failed",
+    "restart_capability_at_initial_state": "postcondition not satisfied",
+    "use_challenge_in_place_of_context_key": "postcondition not satisfied"
+  },
+  "staged_sha256": {
+    "header_public_groups.rs": "2044963c605143e94275887e88a389b9637356be491fdcc798018fa388684645",
+    "multi_context_setup.rs": "13c0e18f50b6d3f2c29f6de9fe7386aa82a920c86b1bb0760e9a2c0eac83b4de",
+    "public_context_bootstrap.rs": "a91cfa5e3420899b740e978d357278b97a46dd72d4ea48abe833d05a84612e47",
+    "refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482"
+  },
+  "stateful_discrepancy": "A differing normalized log requires a reached query with different normalized capability feedback at the evolving ideal state.",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_join": 567,
+  "strict_query_driver": 53,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

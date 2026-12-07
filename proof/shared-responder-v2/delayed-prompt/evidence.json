@@ -1,0 +1,20 @@
+{
+  "client_revisions": [
+    "984584d05b04b3012ecb52ed03c71751a395fee9",
+    "d05607ed2541478203fe204575af0cd585ffcc78"
+  ],
+  "fixture_sha256": "8ee57ca0b2c8aab5ed8866ffb215bc3e52e1858149f6c7ca0e9772d38ec41d25",
+  "inputs_sha256": {
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/src/prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/nitro/tests/session.rs": "96e0117c9f6f32102c2686afc129408c1612ed71ac030b64bdaaaf6c6b55e3a3"
+  },
+  "registry_packages": 60,
+  "suites": [
+    "Two independently authenticated Snow sessions preserved the recipient through reverse authentication and interleaved delayed prompts",
+    "Invalid UTF-8, over-limit input, a returned partial-read error and an invalid token count emitted no request, receipt or stdout",
+    "A genuine EOF accepted an empty prompt and returned exactly its addressed response"
+  ]
+}

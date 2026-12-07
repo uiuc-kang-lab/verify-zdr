@@ -1,0 +1,226 @@
+{
+  "archived_and_synthetic_vectors": {
+    "archive": {
+      "cortex-a53/honest": {
+        "at_empty": [
+          0,
+          true,
+          false
+        ],
+        "first_complete_read": [
+          1,
+          true,
+          false
+        ],
+        "honest_response_fragment": [
+          122,
+          true,
+          false
+        ],
+        "model_response_fragment": [
+          156,
+          false,
+          false
+        ],
+        "second_partial_write": [
+          4,
+          true,
+          false
+        ],
+        "unreached": [
+          156,
+          false,
+          false
+        ]
+      },
+      "max/honest": {
+        "at_empty": [
+          0,
+          true,
+          false
+        ],
+        "first_complete_read": [
+          1,
+          true,
+          false
+        ],
+        "honest_response_fragment": [
+          122,
+          true,
+          false
+        ],
+        "model_response_fragment": [
+          156,
+          false,
+          false
+        ],
+        "second_partial_write": [
+          4,
+          true,
+          false
+        ],
+        "unreached": [
+          156,
+          false,
+          false
+        ]
+      },
+      "max/model-answer": {
+        "at_empty": [
+          0,
+          true,
+          false
+        ],
+        "first_complete_read": [
+          1,
+          true,
+          false
+        ],
+        "honest_response_fragment": [
+          168,
+          false,
+          false
+        ],
+        "model_response_fragment": [
+          130,
+          true,
+          false
+        ],
+        "second_partial_write": [
+          4,
+          true,
+          false
+        ],
+        "unreached": [
+          168,
+          false,
+          false
+        ]
+      }
+    },
+    "malformed_unread_after": [
+      "empty-prefix rule",
+      "fourth public transfer",
+      "explicit terminal"
+    ],
+    "premature_routing_change": [
+      4,
+      false,
+      false
+    ],
+    "same_marginals_different_correlation": {
+      "per_arm": 2,
+      "rule_votes": [
+        2,
+        0
+      ]
+    },
+    "same_prefix_altered_continuation": [
+      4,
+      true,
+      false
+    ],
+    "selected_fourth_public_bytes": "307bb1",
+    "synthetic_explicit_terminal": [
+      2,
+      false,
+      true
+    ],
+    "synthetic_partial_read": [
+      2,
+      true,
+      false
+    ],
+    "synthetic_simultaneous_rule_and_terminal": [
+      2,
+      true,
+      true
+    ]
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_stopped_public_observer.py": "1f9cddd922be4fef7d3176753762f45554ef49c2601bf7d0d792122bc265e76b",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/native_relay_stopping.py": "4e6aa2391e1600dc7cb0a0fb653e835fa7b8087ee8a1aefecb25fe36f45b4712",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b",
+    "proof/ideal-attestation/stopped_public_observer.md": "ba5935d2f7e1ce219ff6533ac7a58e68a1d6e5546cdd5196db0b54003945f1a7",
+    "proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "proof/ideal-attestation/stopped_public_observer_fixtures.py": "51b7337f055f802490076330ea49fbfc5fdc9359cb22d656c90f838e9a6d16a7",
+    "proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "proof/ideal-attestation/stopped_public_observer_vectors.rs": "d620813b44078e4d26ca48dfbcf310f228a1dbc946906a33031e3380509a95e5",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/check_native_relay.py": "51e0c7bb9d72696fd7fb2283ad9feb1bb82efb7ab57dd7f32de5a2ea1bd9b700",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/joint_environment_evidence.json": "e3d2f927009d18b7c79a14045dc516ec3ce16e904fab1a254cbb46deee237729",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee"
+  },
+  "schema": 1,
+  "semantic_mutations": {
+    "drop_reverse_guess_bound": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_law::selected_test"
+    },
+    "erase_seed_weight": {
+      "diagnostic": "assertion failed",
+      "theorem": "stopped_public_law::scaled"
+    },
+    "expose_private_delivery": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_law::host_prefix"
+    },
+    "ignore_destination": {
+      "diagnostic": "invariant not satisfied at end of loop body",
+      "theorem": "stopped_public_observer::decide"
+    },
+    "ignore_observed_terminal": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_observer::observe"
+    },
+    "invent_terminal": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_observer::shape"
+    },
+    "resume_after_public_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_observer::prefix"
+    },
+    "skip_initial_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_observer::shape"
+    },
+    "unscaled_loss_with_weighted_seed": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "stopped_public_law::independent"
+    },
+    "waive_next_event_presence": {
+      "diagnostic": "assertion failed",
+      "theorem": "stopped_public_observer::realized"
+    },
+    "waive_prefix_realization": {
+      "diagnostic": "assertion failed",
+      "theorem": "stopped_public_observer::realized"
+    },
+    "waive_reference_realization": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "stopped_public_law::active"
+    }
+  },
+  "staged_sources_sha256": {
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/lib.rs": "6769a7f773edc631fb7abb69f225bc66c7d454b63655c0d658f04494b7a468fd",
+    "proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "strict_joint_law_and_observer": 69,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,17 @@
+# Admitting a resident handshake pair to the application
+
+The addressed scheduler and the local Noise endpoint pool can enroll and advance sessions in different orders. A successful admission now moves the actual client and responder from the selected attempt’s pool slot into one protected application owner. It takes the attempt and context numbers, the client's private request ID and the two size limits. The caller supplies no channel, transport key, nonce or claimed handshake transcript. [Admission operation](resident_admission.rs)
+
+The operation first borrows the fresh pair without removing it. It checks both retained 48-byte packets against actual scheduler events. The client attempt must have published the first flight, the selected responder context must have received it and returned the second, and the same attempt must have successfully submitted that second flight. The first flight must uniquely identify this attempt within the enrolled context. Both scheduler lanes must be ready to start application traffic. A failure returns the original scheduler and leaves every resident row unchanged. On success only the selected resident slot closes. The new ticket retains the supplied ID, original call history and actual endpoints. [Exact scheduler history](protected_handoff.md) · [Resident handshake and interleaving](source_transport_handoff.md)
+
+The source handshake proof derives opposite send and receive keys for the two concrete endpoints and establishes zero for all four initial transport counters under its stated primitive laws. The admission proof carries those facts through the ownership transfer for the exact objects installed in the ticket. Its implementation reuses the observed scheduler’s admission guards and owner constructor. The receipt hash, response validator and final-flush requirements apply on the resulting ticket. [Private delivery and receipt work](protected_receipt_work.md)
+
+The erased runtime enrolls two sessions under reversed context numbers. The packet-game fixture uses the locked Snow handshake implementation. The resident endpoints use the separate production Noise protocol implementation and Snow primitive resolver. Both consume the same deterministic inputs and full 32-byte binding. Across two runs the fixture rejects nine attempted admissions, including a correct scheduler transcript paired with a resident initialized from a different client seed. Each failure leaves the scheduler and both slots usable. A valid retry in each run delivers the correct private result through a complete request, response and receipt. [Runtime fixture](resident_admission_vectors.rs) · [Replay record](resident_admission_evidence.json)
+
+The operation transfers one scheduler into one protected owner. A shared driver that continues to admit and operate several private owners over the same packet-game instance needs a separate composition. A generic oracle with the recorded transcript may still implement a different application encryption operation. Identifying its application outputs with the specified real or ideal game and coupling the result to native I/O, timing and costs remain proof obligations. [Full composition target](../ideal-attestation/CONTINUATION.md)
+
+```sh
+source scripts/env.sh
+python3 proof/noise-packets/check_resident_admission.py > /tmp/resident-admission.json
+cmp /tmp/resident-admission.json proof/noise-packets/resident_admission_evidence.json
+```

@@ -1,0 +1,67 @@
+// Apply a common host strategy to two returned measured flights. The strategy
+// may inspect the complete argument and every preceding return.
+pub type FlightHost = spec_fn(Calls,Option<Seq<u8>>)->(nat,bool);
+pub open spec fn write_reply(c:Call)->(nat,bool) {
+    match c {Call::Write(_,sent,ok)=>(sent.len(),ok),Call::Flush(ok)=>(0,ok),Call::Read(_,got,ok)=>(got.len(),ok)}
+}
+pub open spec fn write_query(c:Call)->Option<Seq<u8>> {
+    match c {Call::Write(bytes,_,_)=>Some(bytes),_=>None}
+}
+pub open spec fn follows_flight_host(cs:Calls,h:FlightHost)->bool {
+    forall|i:int| 0<=i<cs.len() ==> #[trigger] write_reply(cs[i])==h(cs.take(i),write_query(cs[i]))
+}
+pub open spec fn transferred(c:Call)->Seq<u8> {
+    match c {Call::Write(_,sent,_)=>sent,_=>Seq::empty()}
+}
+pub open spec fn physical_bytes(cs:Calls)->Seq<u8> decreases cs.len() {
+    if cs.len()==0 {Seq::empty()} else {physical_bytes(cs.drop_last())+transferred(cs.last())}
+}
+pub open spec fn legal_transfer(c:Call)->bool {
+    match c {Call::Write(b,s,ok)=>s.is_prefix_of(b) && (ok ==> s==b),_=>true}
+}
+pub open spec fn legal_transfers(cs:Calls)->bool {
+    forall|i:int| 0<=i<cs.len() ==> legal_transfer(#[trigger] cs[i])
+}
+proof fn same_transfer(a:Call,b:Call,bytes:Seq<u8>)
+    requires a is Write,b is Write,a->Write_0==bytes,b->Write_0==bytes,
+        legal_transfer(a),legal_transfer(b),
+        write_reply(a)==write_reply(b),
+    ensures a==b,
+{}
+proof fn shape(cs:Calls,body:Seq<u8>,visible:Seq<u8>,ok:bool)
+    requires body.len()==48,flight_return(Seq::empty(),cs,visible,body,48,ok),
+    ensures 1<=cs.len()<=3,
+        cs[0] matches Call::Write(h,s,true_or_false) && h==offer::word_bytes(48)
+            && (true_or_false==(cs.len()>1)),
+        cs.len()>1 ==> (cs[1] matches Call::Write(b,s,true_or_false) && b==body
+            && (true_or_false==(cs.len()>2))),
+        cs.len()==3 ==> cs[2]==Call::Flush(ok),
+{
+    assert(cs.skip(0) =~= cs);
+}
+pub proof fn paired_flight_returns(body:Seq<u8>,host:FlightHost,a:Calls,b:Calls,
+    left:Seq<u8>,right:Seq<u8>,left_ok:bool,right_ok:bool)
+    requires body.len()==48,flight_return(Seq::empty(),a,left,body,48,left_ok),
+        flight_return(Seq::empty(),b,right,body,48,right_ok),
+        left==physical_bytes(a),right==physical_bytes(b),
+        follows_flight_host(a,host),follows_flight_host(b,host),legal_transfers(a),legal_transfers(b),
+    ensures a==b,left==right,left_ok==right_ok,
+{
+    shape(a,body,left,left_ok);shape(b,body,right,right_ok);
+    assert(a.take(0) =~= b.take(0));
+    assert(write_reply(a[0])==write_reply(b[0]));
+    same_transfer(a[0],b[0],offer::word_bytes(48));
+    if a.len()>1 {
+        assert(b.len()>1);
+        assert(a.take(1) =~= b.take(1));
+        assert(write_reply(a[1])==write_reply(b[1]));
+        same_transfer(a[1],b[1],body);
+        if a.len()>2 {
+            assert(b.len()>2);
+            assert(a.take(2) =~= b.take(2));
+            assert(write_reply(a[2])==write_reply(b[2]));
+            assert(a[2]==b[2]);
+        }
+    }
+    assert(a =~= b);
+}

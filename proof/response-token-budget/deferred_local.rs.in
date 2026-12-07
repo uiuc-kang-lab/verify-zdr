@@ -1,0 +1,98 @@
+use confined_inference::{qwen3, text};
+use owned_application::{Place, ReadEnd};
+use response_token_budget::{admission::BudgetReader, full_record, header_test, singleton::Support,
+                            submission::prompt_and_send};
+use std::cell::Cell;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+
+fn service_poll(fd: std::os::fd::RawFd) -> (i32,i16,bool) {
+    include!("observed_service_poll.rs")
+}
+
+pub(super) fn run(weights:&[u8], model:&PublicModel<'_,HashModel>, mut d:Deployment) {
+    const PROMPT: &[u8] = b"hello";
+    const EXPECTED: &[u8] = b"Hello";
+    const CAP: u32 = 61440;
+    const WORD: u16 = 5;
+    let support = Support::build();
+    let reads = Rc::new(Cell::new(0));
+    let script = Script{text:Some(PROMPT),calls:Rc::clone(&reads)};
+    let mut input = BudgetReader::<_,1>::new(script,1).unwrap();
+
+    let mut cache = vec![0;28*2048*2048];
+    let mut template = vec![0;32768];
+    let mut prompt_tokens = vec![0;4096];
+    let mut generated = vec![0;256];
+    let mut scratch = vec![0;32768];
+    let mut normalized = vec![0;32768];
+    let mut logits = vec![0.;qwen3::VOCAB];
+    let buffers = text::Buffers{
+        template:&mut template,prompt_tokens:&mut prompt_tokens,generated_tokens:&mut generated,
+        tokenizer_scratch:&mut scratch,normalized:&mut normalized,logits:&mut logits,
+    };
+    let (channel,_peer) = UnixStream::pair().unwrap();
+    let polls = Cell::new(0);
+    let callback = || {
+        let (code,_,cancelled) = service_poll(channel.as_raw_fd());
+        assert_eq!((code,cancelled),(0,false));
+        polls.set(polls.get()+1);
+        cancelled
+    };
+    let worker = owned_application::selected_producer::Selected::<Check,_>::new(
+        weights,&mut cache,buffers,callback).unwrap();
+    d[3] = ServiceConfig{max_request_bytes:16392,max_response_bytes:CAP}.digest();
+    let audit = Rc::new(RefCell::new(Observed::default()));
+    let game = Game{epochs:vec![epoch_with_caps(23,42,&d,16392,CAP)],audit:audit.clone(),
+                    silent:false,fault:false};
+    let mut app = Sessions::new(game,Selected::new(d,model),worker,1,1);
+    let Answer::Ready(offer) = app.issue([23;32]).unwrap().1 else {panic!("expected enrolled epoch")};
+    let socket = late::open(&mut app,Check::new(Mode::Good,coins(0)),policy(&d),[23;32],offer.len());
+    assert_eq!(socket,0);
+    let (pre_read,pre_submit,_,_) = prompt_and_send(&mut app,socket,&mut input);
+    assert_eq!((pre_read,pre_submit,reads.get()),(late::PromptResult::Waiting,Outcome::Waiting,0));
+    connect_local(&mut app,socket,0,&offer,23);
+    let before = audit.borrow().raw_calls;
+    let (read,submit,_,_) = prompt_and_send(&mut app,socket,&mut input);
+    assert_eq!((read,submit,reads.get()),(late::PromptResult::Ready,Outcome::Published,2));
+    assert_eq!(audit.borrow().raw_calls,before+1);
+    let request = wire(&mut app,socket,Output::Request,Some(true));
+    assert_eq!(&request[..4],&38u32.to_be_bytes());
+    assert!(matches!(receive(&mut app,Place::Server(0),&request),ReadEnd::Packet(Outcome::Granted)));
+    let expected_request = [&[1][..],&[0;8],b"ZNR1",&1u32.to_be_bytes(),PROMPT].concat();
+    assert_eq!(audit.borrow().opened,[(0,expected_request)]);
+
+    let mut journal=owned_application::response_cut_observer::Journal::new();
+    let mut deadlines=owned_application::Deadlines::new();
+    assert!(app.prepare_response(socket));
+    assert!(!app.prepare_response(socket));
+    assert!(polls.get()>0);
+    let before=audit.borrow().raw_calls;
+    let (result,header,delivered)=full_record::real_sample(
+        &mut app,&mut journal,socket,true,None,&mut deadlines,&support,CAP,WORD);
+    assert_eq!((result,delivered),(Some(Outcome::Published),false));
+    assert_eq!(audit.borrow().raw_calls,before+1);
+    assert!(header_test::accepts(&header,EXPECTED.len() as u32));
+    assert_eq!(header,31u32.to_be_bytes());
+    let expected_response=[&[2][..],&[0;8],&[0],EXPECTED].concat();
+    let audit_data=audit.borrow();
+    let [(ctx,response,sealed)]=audit_data.response_rows.as_slice() else {panic!("expected one response")};
+    assert_eq!((*ctx,response),(0,&expected_response));
+    let ciphertext=sealed.clone();
+    drop(audit_data);
+    assert!(app.returned(socket,Output::Response,true));
+    assert_eq!(app.progress(socket,Output::Response,31),ciphertext);
+    assert!(app.returned(socket,Output::Response,true));
+    assert!(app.returned(socket,Output::Response,true));
+    let frame=[header,ciphertext].concat();
+    assert!(matches!(receive(&mut app,Place::Client(socket),&frame),ReadEnd::Packet(Outcome::Published)));
+    assert_eq!(audit.borrow().received,[(socket,expected_response)]);
+    assert!(!app.complete(socket).0);
+    let receipt=wire(&mut app,socket,Output::Receipt,Some(true));
+    check_receipt(&frame,&receipt);
+    assert!(matches!(receive(&mut app,Place::Receipt(0),&receipt),ReadEnd::Receipt(true)));
+    assert!(app.complete(socket).0);
+    assert!(!app.complete(socket).0);
+    assert_eq!(reads.get(),2);
+    println!("deferred socket=0 context=0 reads=2 request=hello token_ceiling=1 returned_header=0000001f response=Hello receipt_bytes={} private_completions=1",receipt.len());
+}

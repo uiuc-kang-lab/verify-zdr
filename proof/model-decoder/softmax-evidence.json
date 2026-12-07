@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "proof_source_commit": "76d2c9bb0bf4be49804bd6b5be5b95d4a805de35",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "checker_output_sha256": "59b3621c4dad4635dbc06f71caf6a834068f29b5175304e444c2d30cd37df92b",
+      "qemu_output_sha256": "0c5e1c098b2b4e7ac99ee4c9d090bb3b9502c2b48cbe7579d13096b7841e04ad",
+      "observations": {
+        "max_DN_0": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "max_DN_1": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "cortex-a53_DN_0": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "cortex-a53_DN_1": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        }
+      }
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "checker_output_sha256": "7846dfc07d04bb6f3abcccb4da864c767ac46009e5b7056fcfe2ba033bbccbc5",
+      "qemu_output_sha256": "5b0e9d91f2f6bb1b01bdd0137a6e2157807fead9c77981d27b60e7660e12b28e",
+      "observations": {
+        "max_DN_0": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "max_DN_1": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "cortex-a53_DN_0": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        },
+        "cortex-a53_DN_1": {
+          "softmax_arrays": 16,
+          "separate_exponentials": 35,
+          "words": 2476
+        }
+      }
+    }
+  },
+  "proof": {
+    "attention_sha256": "d8a7af79ee24d89e13b305f36cba62a988d0f00e1e97c543bfeb3309dabf8a9d",
+    "caller_and_numeric_counts": {
+      "callee_entry": 10,
+      "head_scale_call": 5,
+      "head_score_setup": 9,
+      "key_record": 6,
+      "another_score": 4,
+      "last_score": 4,
+      "value_head_init": 4,
+      "value_record": 7,
+      "next_head": 5,
+      "all_heads": 5,
+      "normal_return": 5,
+      "dot128": 6,
+      "weighted128": 7,
+      "softmax_frame": 15
+    },
+    "source_folds_verus": 7,
+    "fp_laws": [
+      {
+        "case": "canonical_encoding",
+        "result": "unsat",
+        "query_sha256": "fff8c3096ea4e6137157e358ac19d1400594be4afc45a3dcac2b00a81798f13a"
+      },
+      {
+        "case": "mul_commutes",
+        "result": "unsat",
+        "query_sha256": "210c96576358ca1e86258e2d710c45fb6643be44fea0299529815e2fce3647fb"
+      },
+      {
+        "case": "add_commutes",
+        "result": "unsat",
+        "query_sha256": "1f3974d19c8454f0475b7c713326ea86650e3cc36f954c43b077af70b7303291"
+      },
+      {
+        "case": "negative_product_right",
+        "result": "unsat",
+        "query_sha256": "04b80b8791ea44435861ddd261c1853b6e47e78c573b149c74e558eb52351be4"
+      },
+      {
+        "case": "negative_product_left",
+        "result": "unsat",
+        "query_sha256": "9afd8ec804ed84ab20893744549608edcbb9b4fa581507c274b23efb2ea6917a"
+      },
+      {
+        "case": "subtract_as_add_neg",
+        "result": "unsat",
+        "query_sha256": "4fc7bf65db8359c324f65d640fb145520e24971ba301a88f68d115579224cd05"
+      },
+      {
+        "case": "negative_coefficient",
+        "result": "unsat",
+        "query_sha256": "66a7d7a532d580f9e28b8c965a920e6ce132b4cbdf35466c76f4a9bfbf3469df"
+      },
+      {
+        "case": "double_by_addition",
+        "result": "unsat",
+        "query_sha256": "4a36019b599a1747139800fad7d6dcc6d895782d631ea8a9efc72e61a7ccd803"
+      },
+      {
+        "case": "high_coefficient",
+        "result": "unsat",
+        "query_sha256": "dd1a7b661560b647c067930402616ba641395f08b75e5fdc70d40916999c9e7c"
+      },
+      {
+        "case": "low_coefficient",
+        "result": "unsat",
+        "query_sha256": "d87b635030e49950a139b65120e2afc307258f8ee54d7be843bb61764d808051"
+      },
+      {
+        "case": "compiled_remainder",
+        "result": "unsat",
+        "query_sha256": "17dfd395d0141fe7ffc116cb661cada88f8b5a1e6e46d25615e1770440ccd5ea"
+      },
+      {
+        "case": "boundary_encodings",
+        "result": "unsat",
+        "query_sha256": "9783435e9b13e10acaf8b76eff97f37b419c3ceb66d98774aa8d98459df833f1"
+      },
+      {
+        "case": "changed_coefficient",
+        "result": "sat",
+        "query_sha256": "150bef589244258e8f50925664533efee9a9c13b022b6b538604085b7430029f"
+      },
+      {
+        "case": "incorrect_zero_negation",
+        "result": "sat",
+        "query_sha256": "f38620a8928283cd8712b3cacd1a8b4a1c76f0528c5e662b9b2b1f7f127d2647"
+      },
+      {
+        "case": "changed_rounding",
+        "result": "sat",
+        "query_sha256": "2e8a0ffcbfcb6a9e056bec2e915a200bf6a99c0a2d085766d3e147edf020338e"
+      },
+      {
+        "case": "fused_rounding",
+        "result": "sat",
+        "query_sha256": "86f6b9a20f5d8996e7096e66e4d7831b22dd4750f0362cc5ba4fe33dd8078835"
+      }
+    ],
+    "range_replies": [
+      "sat",
+      "unsat",
+      "sat",
+      "unsat"
+    ],
+    "integer_laws": {
+      "integer_clamp": "unsat",
+      "high_decision": "unsat",
+      "small_decision": "unsat",
+      "normal_bits": "unsat",
+      "small_bits": "unsat",
+      "small_final_factor": "unsat",
+      "high_factor": "unsat",
+      "signed_half": "unsat"
+    },
+    "instruction_controls": [
+      "sign of range-reduction half",
+      "scaled input register",
+      "upper clamp includes a different integer",
+      "low remainder coefficient reads the other lane",
+      "wrong intermediate polynomial coefficient",
+      "unscaled high result",
+      "wrong tiny power bit",
+      "different NaN predicate",
+      "denominator omits previous accumulated value",
+      "use a different SIMD denominator",
+      "reversed scalar quotient"
+    ],
+    "legal_positions": 2048,
+    "heads": 16,
+    "lanes_per_head": 128,
+    "confirmed_source_sha256": {
+      "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+      "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+      "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0"
+    },
+    "output_equality": "binary32 word equality after mapping NaNs to 0x7fc00000; signed zeros are distinct",
+    "whole_bounded_attention_return": true,
+    "ideal_exponential_accuracy": false,
+    "whole_application": false
+  },
+  "qemu_totals": {
+    "softmax_arrays": 128,
+    "separate_exponentials": 280,
+    "words": 19808
+  },
+  "checked_source_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/model-decoder/attention-layout.json": "9145fb575b7abec812de2d2adb0e6ae073596d52e1b070816366681a04293e6e",
+    "proof/model-decoder/attention_path.py": "11e2881afb28a74cf2af66f28bcf6b79475d3840146d06cb911603be0952511a",
+    "proof/model-decoder/attention_vectors.py": "c7b82eb266aeba2cc60b3555db4b9fcf487df42849becc16c4e097b5f6f8adf1",
+    "proof/model-decoder/check_attention_scores.py": "faf6ca57a05d89fc4e4e899c5052cb606a341f9847e6fb505e0f301043db2af3",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_embedding.py": "2cabb1b0c7edbea4bb89acf170a616cab3b974df804a134ba6b7d1d0d81d65ec",
+    "proof/model-decoder/check_embedding_kernel.py": "639398ba4ec60b1aa5c4a9c04698c507243e524ca170119eb169c7181dc24a0a",
+    "proof/model-decoder/check_exp_fp_laws.py": "d1140a9ccb12a4e1303f3f0cf7fc489a6f4c39e17a4600fc1cccf23cf0cc77a1",
+    "proof/model-decoder/check_heads.py": "32deaafec0d5d1d68280b3e0f7776a247462f9c6799312bc22e16fdb61c49cef",
+    "proof/model-decoder/check_kv.py": "ea50041741f16cec8a108c65acbd0a01946ef2740985c695a666f4f0b1ece37f",
+    "proof/model-decoder/check_large_kernel.py": "b2f2b3df3485e7cd88e192a43a6222fad8f6be06d0d1fd04e853cdc623f28247",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_matvec.py": "ec6b02df56a7ac658b4dd794c341cc11a0cc443cefaaf5890536ea24948765c3",
+    "proof/model-decoder/check_norm_body.py": "ac24e9ec6c36883765a790bc233d63c3c48c4abd89e6536fd0b287f8c1e71b0c",
+    "proof/model-decoder/check_norm_call.py": "80b5cabc29740cd755a2d12e75b28917d242a1e9f8dc966947aa0ddb15f53c05",
+    "proof/model-decoder/check_norm_sqrt.py": "307da5dcc15ae63ff6d54a5bc0d4c3230c1dddb612e99e2eb2ff85b703f9ccfd",
+    "proof/model-decoder/check_softmax.py": "13425d2f589c23049757cf894ad88b5852f582e0d24c5a1b26807f68640985d0",
+    "proof/model-decoder/check_softmax_first.py": "ba9e9911bea8c16dffb8e50a5b72b5613c00b3810717311cf104731136e1ab20",
+    "proof/model-decoder/embedding-evidence.json": "1f6c233050610ed4734d55851b8032027188d5ea232e0e071cdfb10421224ec2",
+    "proof/model-decoder/embedding-layout.json": "aef1414658c92f26c0752cf11aa7a19149609c1ecb985713580bc2508eab889b",
+    "proof/model-decoder/embedding.ml": "7a58f619b7f0daf675613b306b7fd24100bc56b32c05629e9076adcd27248068",
+    "proof/model-decoder/embedding_activation.ml": "c0c0187203a31a52e8ed190b2504406e1410391690b1e0641081f0a4110a62cc",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_call.ml": "8e2008036be1b6aaae34582da64a027bb0790cda235020c6e0479915b2e23100",
+    "proof/model-decoder/embedding_fixture.S": "6c7442cde2c1efa3b2abac0cdb4718cd01d6724f89d5bcf147c8aa1a6243888b",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/embedding_return.ml": "94746fc4b7e355f0db2583d229c9df83ba421761be5c354d9b473a3dfb5ecd54",
+    "proof/model-decoder/embedding_row.ml": "8d02baaafe63c66a66bc4690d3a84ce981b70fc90352e799380875458ea9a15e",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/exp_fp_laws.smt2": "9b5db1e89e7c6d03ec8dba26250397e3eb8c2688891d2a3583880c2d6e2e083b",
+    "proof/model-decoder/head_path.py": "5bfe42d3cbb512c50cb69dcac175e4cd1759c1e59b133f3794c82f0b992cdecc",
+    "proof/model-decoder/head_vectors.py": "0eddc841eeecbea26af6fbd9ebeea2ea7694b7f978e11cc262004fb6f4decce3",
+    "proof/model-decoder/kv_copy.py": "768c8a09789467fdc6e74b95be3eb2c694c0b7031616bf79be0f15147767e4dc",
+    "proof/model-decoder/kv_cuts.py": "69cc08d0b23efdab4b13a799d819d8a88ff0ae4ec367d00e856050d1d273acc7",
+    "proof/model-decoder/kv_vectors.py": "54758c3ee3e6155bf38ba2f159c876762718b1db0cf81a5c71a29367f7bd56ae",
+    "proof/model-decoder/large_zero.ml": "1383002e4047b6cb467c949076349a44d5dbfe4ac86c91e050a3f9cc19dd000a",
+    "proof/model-decoder/large_zero.py": "38e2126fde85127b930e5b283e9bdc1a5fcaa6e1780add37fa65e64555410c8f",
+    "proof/model-decoder/large_zero_fixture.c": "331b8d61618f422102e5a7623b3351c7bda982a3c113bbfdb2a2acfd5c122db4",
+    "proof/model-decoder/large_zero_vectors.py": "602f2cbad143ae1776fb5d2a1430b364fc1ed196be352f7cf5cf5b9878999778",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/matvec-layout.json": "c53cf7aa51524f4ab531a9ca74704489b1bc883235b9c3a2bdde188e4f3f71b8",
+    "proof/model-decoder/matvec_caller.py": "10fdd80af32f6eae025e589ac18aff01936bd53e782ee61ae0bd6bc80e93db2b",
+    "proof/model-decoder/matvec_fixture.S": "19760563b7b9d09fe8225b5b11c0aeb2b51e1d3fa0ae01056931eb2e8e80d01e",
+    "proof/model-decoder/matvec_machine.py": "451124533bf4305171003c77460cf16687a85e8ee640781bcbd1cf8ecbdc4d89",
+    "proof/model-decoder/matvec_vectors.py": "b960d34b8378521daae8915159f7fd3f5370719d1f236e6a828e62802cd81d92",
+    "proof/model-decoder/norm-body-evidence.json": "5177bfee0421f1115649cbb05238e71aff8520243346aac563097ae4e732c73a",
+    "proof/model-decoder/norm-call-layout.json": "5ef29478f0ec20ff6c61e208764e4b6de7fad02dc1596e5ced16ea92be96d910",
+    "proof/model-decoder/norm-sqrt-layout.json": "4c6be3cdce9ecf66bfd02bc4f3e1501c995e038a7a9fb312e0565a822a57177a",
+    "proof/model-decoder/norm_body.py": "f09f69cc7251fe8dd34c8577d93681e3054c9b96502ad2f4159bc9c151537994",
+    "proof/model-decoder/norm_body_fixture.S": "6383da80e86fd3d2c650b78154f8ab0e71cbfce80ac7c817ab40f2b291957f1a",
+    "proof/model-decoder/norm_body_vectors.py": "b4673f1daabdc3f494544058763f8e9ef30ff87f069bb8bc30e80c8bab70a537",
+    "proof/model-decoder/norm_call_path.py": "bb5cd21c33bcca9406afec13958d83daf762ef1f550fe1439ba6fb0decd87ea9",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/norm_fp.smt2": "3f041b080fb03702426daf7b47559888e4b323499e850b1c64d3221df4d81e05",
+    "proof/model-decoder/norm_reference.py": "085e0f3f8a1cc009a1053c7e4e78f71e4204d0c837b2af49e1c3883e56fcb7cd",
+    "proof/model-decoder/norm_sqrt.py": "c920e626f13452f23e257760c6af0e56c2f3a765e34d95f9d6bbe23fc0159508",
+    "proof/model-decoder/softmax_exp_range.smt2": "b862e40873ed0a10caff9ff0e07c1d0dc9948654ee7498c5cd66a545eaf26026",
+    "proof/model-decoder/softmax_exp_value.py": "6389150af5a769acd6c3f5992dd501841e22f715e6e49e57c189889f21f8f8b6",
+    "proof/model-decoder/softmax_first.smt2": "6636f0c0ac05589061b1ef9b240730949d7eb70e71bd0d92afb32765e5c70cc0",
+    "proof/model-decoder/softmax_first_fixture.S": "faf2e975ea77ffc18367e80391486f59192fa46665df990aecccfeace69f7374",
+    "proof/model-decoder/softmax_first_vectors.py": "460f5fe3dd5e9781cda18dadf4aa9ddb60d20bd9e5bc0e9c88e9a20809120a52",
+    "proof/model-decoder/softmax_folds.rs": "f99a5a9fc1b297f88551e87fe52582908eb388803e2772e7d4cb8543ac657c07",
+    "proof/model-decoder/softmax_frame.py": "19d836fd15d6ebb58089adb21798001159c2dc1bf5e2b8dee48ede9fe617eaa5",
+    "proof/model-decoder/softmax_range_fixture.S": "d45d2214ea5b46a7690c0e2f28be07f7c17b9660289920ec45cc3b7694245027",
+    "proof/model-decoder/softmax_range_vectors.py": "19e17cbe6b4a3beb0ce9dcb8c6a541653fb49d46919d2a85806ae36f66be06fe",
+    "proof/model-decoder/softmax_reference.py": "30bcffc82a2ce4f343e91b042e139c04abfe6eb98eccea1586aeea68ef76c9e1",
+    "proof/model-decoder/softmax_scalar.py": "a4b854fef04a5c955e168bf07bec05586a98e5c0e605111bc56c9c6034184cca",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+    "src/cache.rs": "de8f0570605ad7afccde9e90589f96593a54fbc06b145be6c41c6acadba0f6cb",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+    "src/decoder_cache.rs": "29d34a1c2b40c78ea45252ffbefa96015673b862e259293bac1eab842bf2742a",
+    "src/layered_cache.rs": "c6ac50d788280e5c921e886e68335db80b0631bcec2b2b92809cf8b53649bc9b",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/rope.rs": "46730588f133156ff2a59eaecf98ee83ab29e3791cbb8de37f8e9a8e66eb81ea",
+    "src/rope_data.rs": "6162fc9ff20ab8845c9f0b6de524b14c6b774ec2f00410ccd9b12d465af112ca",
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc",
+    "tee/producer/src/startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  },
+  "prerequisite_records_sha256": {
+    "proof/model-decoder/attention-score-evidence.json": "9f3487cca4d915f2e354e985c3cdb08563ca9a96b0a90d79a9ca0b38ff543def",
+    "proof/model-decoder/kv-evidence.json": "fadcc7a97e30f3d5878b8126497dd5e4cc4eff1df1c6a5863f68bfd383969ddd",
+    "proof/model-decoder/head-evidence.json": "8b2529d1e44056f8acbd0b1fcc923115f3604802d306de486747398c53aa8c15",
+    "proof/model-decoder/matvec-evidence.json": "923a16373478d8e6a5b418ba06ee73310f3407d94c9a2b18589ec1fad648b8dc",
+    "proof/model-decoder/embedding-evidence.json": "1f6c233050610ed4734d55851b8032027188d5ea232e0e071cdfb10421224ec2",
+    "proof/model-decoder/norm-call-evidence.json": "583b323b36a18d248d5e2e90fce0708965c5bcf822dad86506b267f0cfbabdea",
+    "proof/model-decoder/norm-body-evidence.json": "5177bfee0421f1115649cbb05238e71aff8520243346aac563097ae4e732c73a",
+    "proof/model-decoder/large-zero-evidence.json": "bd283374906c9be5985512dd377e5b6bc6bb156a1c21ee6ef70983142a771e84",
+    "proof/model-decoder/softmax-first-evidence.json": "946df48be67f4f06c5fb7970926f129a294fe1f162085dc52f89fd1b15de848f"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "clang_command": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0"
+  },
+  "independent_binary32_receipt_sha256": "83967d3126369571669c18f6dbd62c8d806c97db4b23de36a6a8fbf6ba69b99f",
+  "cvc5_python_version": "1.4.2"
+}

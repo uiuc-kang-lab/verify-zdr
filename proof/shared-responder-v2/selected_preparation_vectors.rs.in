@@ -1,0 +1,35 @@
+    fn retry_after_refusal(
+        public: &PublicModel<'_, HashModel>, d: Deployment, limits: ServiceConfig, storage: &mut ModelBuffers, short_cache: bool,
+    ) {
+        let mut issuer = Marker { count: 0, refuse: false };
+        let identity = confined_tee::policy::DeploymentIdentity {
+            executable: d[0], model: d[1], tokenizer: d[2], configuration: d[3],
+        };
+        let seed = 53;
+        let (handshake, offer) = channel::ServerHandshake::begin(
+            [11; 32], identity, limits, &mut issuer, Box::new(Coins(seed)),
+        ).unwrap();
+        let calls = Rc::new(Cell::new(0));
+        let port = SelectedOracle { responder: Challenger {
+            server: Some(handshake), seed, key: offer::decode(&offer).unwrap().key, calls: calls.clone(),
+        }, offer: offer.clone() };
+        let mut run = run_custody::Run::new(port, super::super::Selected::new(d, public), 1, 0);
+        assert!(matches!(run.issue([11;32]), Some((ADDR, Answer::Ready(ref bytes))) if bytes==&offer));
+        // A returned refusal leaves this particular profile installed and spends the responder port.
+        let first = [0u8; 48];
+        crate::MODEL_HASH_CALLS.with(|n| n.set(0));
+        for retry in [false, true] {
+            assert!(run.anonymous_profile(ADDR).is_some());
+            assert_eq!(run.responder_available(ADDR), !retry);
+            let (cache, buffers) = storage.storage();
+            let cache = if short_cache { &mut cache[..0] } else { cache };
+            let (reply, lane) = owned_application::anonymous_selected::anonymous::<_,_,_,Check,_,_>(
+                &mut run, ADDR, &first, noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                cache, buffers, || panic!("a refused handshake reached inference"),
+            );
+            assert_eq!(reply.is_some(), !retry);
+            assert!(lane.is_none());
+            assert_eq!(calls.get(), 1);
+            assert_eq!(crate::MODEL_HASH_CALLS.with(|n| n.get()), 1);
+        }
+    }

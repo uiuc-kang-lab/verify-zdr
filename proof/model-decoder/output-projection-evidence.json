@@ -1,0 +1,189 @@
+{
+  "checked_sources": "79967e70ed22e38b7d316896545777818516db86",
+  "prerequisites": [
+    99,
+    103,
+    105,
+    106,
+    110
+  ],
+  "layer": 0,
+  "position_inclusive": [
+    0,
+    2047
+  ],
+  "return_pc": {
+    "attention": "0xb3f044",
+    "output_projection": "0xb3f06c",
+    "residual_end": "0xb3f09c",
+    "ffn_norm": "0xb3f184"
+  },
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_receipt_sha256": "1a6d1052457aee1155a333888c8db0bcbd5dea243bdcfda0b7fac136277b01b0",
+      "fixture_receipt_sha256": "2eb81c666b3fe930518e8bd8887d98ed1d24240626a49d02d905dbf5c0bb51fc"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_receipt_sha256": "776847c7468c7dd3bab49573f200f9f7728cd98ff8e6eabb7fc0215cc181f6bc",
+      "fixture_receipt_sha256": "4c72fd6c5d82a421d23571fe6d5373c2d3a0db855fb1a3ed1563eb78eb292471"
+    }
+  },
+  "linked_results": {
+    "symbols": {
+      "model_step": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7",
+      "matvec": "f1b41c1ca96134829f2c62275f91b346d425c4b3598a92830a8a49e7b61112c5",
+      "norm": "4aed6deb3826fef7d8d2d948f13cb7a00987024fa6167c0a63b9e846e94a5e29"
+    },
+    "attention_predecessor": {
+      "control": "unsat",
+      "caller_sp_and_link": "unsat",
+      "success": "unsat",
+      "callee_saved": "unsat",
+      "saved_d8_d15": "unsat"
+    },
+    "matrix_groups_per_row": 256,
+    "matrix_rows": 1024,
+    "matrix_bytes": [
+      319555584,
+      323749888
+    ],
+    "native_matrix_cuts": 58,
+    "native_matrix_induction": [
+      "weight_guard_and_no_wrap",
+      "input_bounds",
+      "group_rank",
+      "row_rank",
+      "next_group",
+      "next_row",
+      "row_starts_at_group_zero",
+      "row_major_weight",
+      "width_and_counts_fit",
+      "last_row_last_group",
+      "empty_visited_prefix",
+      "one_group_visited",
+      "no_duplicate_group",
+      "row_reset_preserves_visited",
+      "whole_matrix_visited",
+      "row_written_once",
+      "saved_frame_preserves_descriptor",
+      "previous_outputs_intact",
+      "store_preserves_inputs_and_spills"
+    ],
+    "new_machine_cuts": {
+      "output_call": {
+        "success_edge": "unsat",
+        "exact_abi": "unsat",
+        "complete_matrix": "unsat",
+        "original_bl": "unsat",
+        "no_write": "unsat",
+        "residual_entry": "unsat"
+      },
+      "post_attention_norm": {
+        "bf16_nominal_path": "unsat",
+        "exact_abi": "unsat",
+        "next_scale_slice": "unsat",
+        "original_bl": "unsat",
+        "only_descriptor_stores": "unsat"
+      },
+      "residual_group": {
+        "all_eight_addends_and_stores": "unsat",
+        "loads": "unsat",
+        "stores": "unsat",
+        "both_cursors": "unsat",
+        "rank_and_end": "unsat",
+        "original_sp_and_live": "unsat"
+      }
+    },
+    "new_geometry": {
+      "saved_descriptors_survive_kv_and_attention": "unsat",
+      "projection_pointer_survives_kv_and_attention": "unsat",
+      "original_hidden_survives_prefix": "unsat",
+      "output_projection_shape": "unsat",
+      "source_bf16_address": "unsat",
+      "weights_in_approved_layer": "unsat",
+      "matvec_result_disjoint": "unsat",
+      "matvec_spills_disjoint": "unsat",
+      "all_residual_sources_intact": "unsat",
+      "residual_extents": "unsat",
+      "countdown": "unsat",
+      "one_write_each": "unsat",
+      "norm_inputs_and_scratch": "unsat",
+      "norm_spills_disjoint": "unsat",
+      "norm_in_approved_layer": "unsat"
+    },
+    "post_attention_norm": {
+      "positive_zero_serial_fold": true,
+      "regularized_argument": true,
+      "all_bf16_output_words": true,
+      "sqrt_called_once": true,
+      "ordered_loop_counts": true,
+      "original_return": true,
+      "preserved_registers": true,
+      "complete_read_footprint": true,
+      "complete_write_footprint": true
+    },
+    "norm_counts": {
+      "instructions_executed_in_norm": 23082,
+      "distinct_instructions": 82,
+      "reduction_iterations": 128,
+      "output_iterations": 1024
+    },
+    "semantic_instruction_controls": {
+      "wrong_attention_width": "exact_abi",
+      "truncate_output_rows": "exact_abi",
+      "use_other_residual_input": "residual_entry",
+      "divide_residual_rank_by_four": "rank_and_end",
+      "project_from_wrong_lane": "all_eight_addends_and_stores",
+      "repeat_first_hidden_vector": "all_eight_addends_and_stores",
+      "overwrite_first_hidden_vector": "all_eight_addends_and_stores",
+      "skip_input_pair": "both_cursors",
+      "wrong_norm_weight_offset": "next_scale_slice",
+      "short_norm_output": "exact_abi",
+      "source_weight_slice_shifted": "live matrix descriptor at head return",
+      "source_matrix_truncated": "live matrix descriptor at head return"
+    }
+  },
+  "fixture_per_image": {
+    "packed_weights_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "token_position": [
+      [
+        0,
+        0
+      ],
+      [
+        17,
+        8
+      ],
+      [
+        151935,
+        2047
+      ]
+    ],
+    "cpus": [
+      "max",
+      "cortex-a53"
+    ],
+    "projection_words": 6144,
+    "residual_words": 6144,
+    "normalized_words": 6144,
+    "output_hashes": {
+      "0/0": [
+        "0be2fa60ed01fd6ca30d06872bd7af6884d87e9e0e055e175c27fe079743061b",
+        "cd36d328d11467e6be541985ab0ac0e1e745348b4c081d75d007fead99b3e64a",
+        "0937a656a3adbaa8dc034adbaa0ed5cd105e9a8c60555aac7b6df7a83da8d35d"
+      ],
+      "17/8": [
+        "a6e8c283d1fcee30d9c7c8b681418bf4b8431c5a7b1157a9450793e01e59c602",
+        "bfae97b7561531c88b087d73f10229fe0d14dae25a6bc17c672856531ed77fae",
+        "6915bb20ca37b35bf08c3948ce7cca72119e27238c24b36817edecbdbcf57351"
+      ],
+      "151935/2047": [
+        "e5e1b41b9216add9c32a1982f46192366af56f3c454883ac85f19d800a6a6d62",
+        "8c668d7816c72898143076cea0ad100c5c077118ab7f3ef404cc48e144d362fb",
+        "81454d81e21798be522c7ffd59b12598281b188114d7495628b1d37a463e2d90"
+      ]
+    }
+  }
+}

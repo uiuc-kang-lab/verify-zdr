@@ -1,0 +1,48 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "input_sha256": {
+    "check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "check_traffic_backend.py": "5ddab8070ce9617f51ea035cb635663be29dcd9a9ab7f938bb1724abee143321",
+    "first_read_pool.rs": "6e90c84e62478df215055c69e875783ce851822243392d59b5492a27957bafe0",
+    "flight-sessions-evidence.json": "37f5d1d20f5e58e9e7a9dda99dffd7ae1349f04aca5c1b1f82cbc13bec67c349",
+    "flight_history.rs": "aaf10085bc1354917f0ccc9e8bf6687cc5f0bcfafdcac39f2cb26b504fe95fb1",
+    "flight_sessions.rs": "03a2a3be90cd805da97b680509efb5b9a55f2b47c22a790c4f32a1637e42760a",
+    "flight_stream.rs": "4c862bce83c0e3fef8991bbbafd8be6bd9783cb934391a53e61e823db0cef0df",
+    "length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2",
+    "query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "traffic_backend_driver.rs": "32670bd1fca9022e5a35d2f4d9b474dcf68bfb169a9fb25dcc39029b0ea25458",
+    "traffic_backend_history.rs": "93cd38f9c06fce360860501a96e7e474861b76a97edab3b89b0ed20e32b9e5c1",
+    "traffic_backend_pool.rs": "f82ff704ccd151f81f527cd35c1359df0bcc1922cf582dc05c19fbda1485b324",
+    "traffic_backend_sessions.rs": "80fdd9f2e53fb8fedfd13665e446c3909231f28517b96441422bd7e1910baec5",
+    "traffic_backend_vectors.rs": "8fe8f3f2337380975fca5729199a2f6946000403835690a6b8c743f3f6df25a9",
+    "traffic_backend_witness.rs": "c7fb3cd7a4e6ad32bac40fe5a1e4f4d72bc9f14868da416bbeb375ad3c4b2b42"
+  },
+  "rejected_semantic_controls": [
+    "ack_responder_receive",
+    "advance_silent_call",
+    "drop_admitted_input",
+    "erase_oracle_result",
+    "handshake_erases_traffic_history",
+    "reverse_original_selection",
+    "substitute_received_ciphertext",
+    "wrong_active_lane",
+    "wrong_finish_tag"
+  ],
+  "runtime": "4 schedules, 36 addressed calls, both pass-through flags and both receive outcomes",
+  "staged_sha256": {
+    "first_read_pool.rs": "304e925b5e0ebbffe5ffd3bee8ca09e0dfa5e55e6e903feb3078c8adf045fb0d",
+    "flight_history.rs": "4f7f143fbff4c2150ee0d1ea701f3d59110270506a30c7d0914f2085d2746965",
+    "flight_sessions.rs": "e2619b29310aac4fee4306d6bb24832b3fbf6428efcd534cdd5348b0fde60bd4",
+    "flight_stream.rs": "7873cb9f94f8c6ed8b3e722481654b38d3f0c42d9acd3d0a258e11bc6b0bbfa5",
+    "query_driver.rs": "9a867b27a2a12efcf8f1827c423ba249b68bd6c1d66ef54f3826a153e5292192",
+    "traffic_backend_witness.rs": "c7fb3cd7a4e6ad32bac40fe5a1e4f4d72bc9f14868da416bbeb375ad3c4b2b42"
+  },
+  "tool_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies_and_witness": 96
+}

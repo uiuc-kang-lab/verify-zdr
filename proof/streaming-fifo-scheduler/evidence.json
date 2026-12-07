@@ -1,0 +1,160 @@
+{
+  "host_vectors": {
+    "archived_reply_lanes": [
+      0,
+      1
+    ],
+    "fifo_reply_lanes": [
+      1,
+      0
+    ],
+    "matches_archived_delivery_order": false,
+    "runs": [
+      {
+        "seed": 0,
+        "turns": [
+          "serve0",
+          "reply0",
+          "serve1",
+          "reply1",
+          "serve2",
+          "refuse2",
+          "wait"
+        ]
+      },
+      {
+        "seed": 1,
+        "turns": [
+          "serve0",
+          "serve1",
+          "reply0",
+          "serve2",
+          "reply1",
+          "refuse2",
+          "wait"
+        ]
+      },
+      {
+        "pending": [
+          "release2",
+          "deliver0",
+          "wait"
+        ],
+        "quota_stop": true,
+        "wrong_handle_rejected": true
+      }
+    ],
+    "source": {
+      "first_sendall_groups": 36,
+      "first_wire_bytes_per_service": [
+        52,
+        52
+      ],
+      "fixtures": [
+        "max/honest",
+        "cortex-a53/honest"
+      ],
+      "public_span_events": [
+        [
+          19,
+          "last_first_write",
+          1
+        ],
+        [
+          37,
+          "last_first_write",
+          0
+        ],
+        [
+          38,
+          "read_second",
+          0
+        ],
+        [
+          39,
+          "read_second",
+          1
+        ]
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "proof/streaming-fifo-scheduler/README.md": "cc94d7d085c5ce970cf81923c884532791ad7b1693f6eb4972c47e6a03f9f153",
+    "proof/streaming-fifo-scheduler/controller.rs": "b44351f043e37672899a9d44c6d6fadf04000ce47ab5230ce9761d80d1532c4a",
+    "proof/streaming-fifo-scheduler/fifo.rs": "251e44537298d085bfed0f1025c8f3a8cba778a98f88f734271cd5d8e18d3741",
+    "proof/streaming-fifo-scheduler/fifo_stage.py": "becf31d42f6e72b36d3dee24bfc6ba68720122b0b508abe8094a090cd820b740",
+    "proof/streaming-fifo-scheduler/replay.py": "eb70344c25a1c16cfc538a4f45cfff9817334732a24f81d9ffc875474f3756ee",
+    "proof/streaming-fifo-scheduler/vectors.rs": "03aef2df44077641ff05f2c921a0680f6bd45ca4c99bbfad33efe9775598cb86"
+  },
+  "parent_sha256": {
+    "proof/overlapping-packet-arbiter/evidence.json": "761c237ddfd962349e686110bb53b0b51a19ed8897982ac417f19d4240de9792"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "scope": "Public FIFO service and delivery on #402 management prefixes, one or two outstanding completions, one retained worker. No deployment scheduling law or native coverage probability.",
+  "semantic_controls": {
+    "deliver_newest_first": {
+      "checked_method": "Heads::next",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "fabricate_quota_stop_reply": {
+      "checked_method": "FifoBoard::advance",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "ignore_window_seed": {
+      "checked_method": "Heads::next",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "leave_worker_answer_unstored": {
+      "checked_method": "FifoBoard::finish",
+      "failed_obligations": [
+        "assertion failed"
+      ]
+    },
+    "miss_release_in_cache": {
+      "checked_method": "FifoBoard::release",
+      "failed_obligations": [
+        "assertion failed",
+        "postcondition not satisfied"
+      ]
+    },
+    "reenter_blocked_worker": {
+      "checked_method": "Heads::next",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "revive_rejected_history": {
+      "checked_method": "Cursor::observe",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "store_wrong_job": {
+      "checked_method": "Heads::follow",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "undercharge_new_work": {
+      "checked_method": "Heads::transition",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    }
+  },
+  "source_revision": "3ad20a2e71631f7fbcdd247ba298372bd9afaf69",
+  "staged_entry_sha256": "0e3e61d15f93a2ffe4b439c1c7b2875a73ccd29e3b376df97b6003f3cd25a51a",
+  "strict_including_dependencies": 327,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

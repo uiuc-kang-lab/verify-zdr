@@ -1,0 +1,153 @@
+{
+  "fixture": {
+    "actual_gap": 7,
+    "blocked_reply_lanes": [
+      1,
+      0
+    ],
+    "charges": [
+      2,
+      3,
+      2
+    ],
+    "eligible_child_survivors": 2,
+    "exhaustion_is_terminal": false,
+    "illustrative_weight": 24,
+    "post_stop_suffixes_may_differ": true,
+    "profiles": [
+      "max",
+      "cortex-a53"
+    ],
+    "ready_reply_lanes": [
+      0,
+      1
+    ],
+    "release_lanes": [
+      1,
+      0
+    ],
+    "survivors_at_unequal_prefix": 4,
+    "votes": [
+      13,
+      11,
+      8,
+      6
+    ]
+  },
+  "inputs_sha256": {
+    "proof/application-prefix-coupling/README.md": "65c0338786cceb2f1b3ab69474b067d35a075ce8294a5a524fe5d9e6d731225d",
+    "proof/application-prefix-coupling/application.rs": "fcc9d03fbc2fb72c9fb7aab2905fe08188b2cf6c2ee46a6f9403d72af054b852",
+    "proof/application-prefix-coupling/budget.rs": "6b047ec9012234d881ca1dba164a0e396d30cc92b26c9c4afa2a6777bef84817",
+    "proof/application-prefix-coupling/check.py": "b7981ec695eec26558f2ed8b76ac396ca9dc32419550cc5e2efd16df032bae2c",
+    "proof/application-prefix-coupling/coupling.rs": "f2d67090a1a0e986fd2790e942314324ec8aead99eb24a536a0de8de3f4898c9",
+    "proof/application-prefix-coupling/examples.py": "66bcb8dced1a974cc83ba6ca909e08e5c733ef52059628aaa4367c9018bd53e0",
+    "proof/application-prefix-coupling/flow.rs": "7b87a0cd88cd33d5ffd1eaacc8ceda62e3f6ec0de7411ff0dd09cf762796f0d3",
+    "proof/application-prefix-coupling/observed_surface.rs": "3aea7af19a39f73f2e574939eab878dd8261d781ff35b1d28c858fe03b92fd82",
+    "proof/application-prefix-coupling/surface.rs": "b3aa901b91dc6904dcb756b54dde20855bfd476820cee66ba4e028caf24b397c"
+  },
+  "parent_induction": {
+    "original_sha256": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "proof_only": "header_deadline::profile_mass",
+    "statement_and_all_other_source_preserved": true,
+    "strengthened_sha256": "d1fe069d8f91bc70921cd67fb981d041fe29611b82c434ee1b60c03235efaea0"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/joint_header_callback_bound_evidence.json": "fbbfcd8ce4df5b371377680c5bd93a07d8f860fdcb3235f7c93e77195aa539e8",
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929",
+    "proof/ready-delivery-scheduler/evidence.json": "5e1e15596451cbbeeae5e49be98e84cb1a7427630e006b303cf2f37b22fd262a"
+  },
+  "scheduler_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "schema": "application-prefix-coupling-v1",
+  "scope": {
+    "active_laws_generated_by": "run on each arm's own finite trial law",
+    "application_observer": "host_stream and one common stopped-cut predicate",
+    "archive_weights_measured": false,
+    "conditional_next_marginals_per_arm": true,
+    "costs": [
+      "left prefix residual",
+      "joint left",
+      "one middle epsilon",
+      "joint right",
+      "right prefix residual"
+    ],
+    "deployed_kernel_law": null,
+    "hidden_service_adds_surface_item": false,
+    "middle_epsilon_instantiated_from_scheduler_game": false,
+    "native_timing_hidden": null,
+    "production_probability": null,
+    "same_environment_and_host_on_positive_tickets": true,
+    "seed": "one fixed public seed",
+    "typed_queue_observer": [
+      "queue_stop::release",
+      "queue_stop::turn"
+    ]
+  },
+  "semantic_controls": {
+    "allow_a_different_trial_observer": {
+      "diagnostic": "assertion failed",
+      "theorem": "matches_test"
+    },
+    "allow_opposite_host_policy": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "application"
+    },
+    "credit_unobserved_tail": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "common"
+    },
+    "discard_right_stopping_cost": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "application"
+    },
+    "erase_branch_conservation": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "budget"
+    },
+    "forget_unmatched_residual": {
+      "diagnostic": "assertion failed",
+      "theorem": "local"
+    },
+    "freeze_an_active_cut": {
+      "diagnostic": "assertion failed",
+      "theorem": "common"
+    },
+    "ignore_reference_next_marginal": {
+      "diagnostic": "requires not satisfied",
+      "theorem": "normalized"
+    },
+    "invent_queue_terminal": {
+      "diagnostic": "assertion failed",
+      "theorem": "appended"
+    },
+    "shared_address_does_not_imply_shared_choice": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "hidden_readiness_counterexample"
+    }
+  },
+  "source_revision": "4221dceeafae3c60721821e64b6deb885157fed4",
+  "staged_entries_sha256": {
+    "explicit_parent_induction": "d1fe069d8f91bc70921cd67fb981d041fe29611b82c434ee1b60c03235efaea0",
+    "joint": "484f607932cba0948a69800bbf5c050d018548a7fa94fcfeea0dd202e2e6b911",
+    "scheduler": "7cb791446de9be8224824fc08cb86b10d5cc03b5464a3b959bb5638dc37b8371"
+  },
+  "strict": {
+    "joint": 381,
+    "scheduler": 371
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "theorem": "prefix_application::application",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

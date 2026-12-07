@@ -1,0 +1,20 @@
+pub(super) fn reported_prefix(body:&[u8;48],transferred:usize)->(bytes:Vec<u8>)
+    requires transferred<=52,
+    ensures bytes@==effects::frame(body@).take(transferred as int),
+{
+    let mut header=[0u8;4];
+    confined_boundary::offer::write_word(&mut header,0,48);
+    assert(header@ =~= confined_boundary::offer::word_bytes(48));
+    if transferred<=4 {
+        let mut prefix=Vec::new();
+        prefix.extend_from_slice(&header[..transferred]);
+        assert(prefix@ =~= effects::frame(body@).take(transferred as int));
+        prefix
+    }else{
+        let mut prefix=Vec::new();
+        prefix.extend_from_slice(&header);
+        prefix.extend_from_slice(&body[..transferred-4]);
+        assert(prefix@ =~= effects::frame(body@).take(transferred as int));
+        prefix
+    }
+}

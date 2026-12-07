@@ -1,0 +1,26 @@
+verus! {
+// Admission consumes the addressed second flight and preserves both native transports.
+pub fn enroll_fixed<P:Primitives>(s:Second<P>,socket:usize)
+    ->(out:Option<(crate::ideal_sender::Enrolled<P>,crate::ideal_sender::Enrolled<P>)>)
+    requires s.approved().valid(),s.kept().session()==s.approved().session(),
+        s.kept().transcript()==seq![s.approved().first(),s.packet()],
+        s.kept().endpoint()==confined_boundary::handshake::Endpoint::Server,
+    ensures out matches Some((c,r)) ==> {
+        &&& s.flight().socket()==socket && s.flight().phase()==2 && s.flight().bytes().len()==52
+        &&& s.approved().approval().max_request==16392 && s.approved().approval().max_response==61440
+        &&& c.address()==socket && r.address()==socket && r.transport()==s.kept()
+        &&& c.direction()==crate::ideal_sender::Flow::Request && r.direction()==crate::ideal_sender::Flow::Response
+        &&& c.transport().endpoint()==confined_boundary::handshake::Endpoint::Client
+        &&& c.transport().session()==r.transport().session() && c.transport().transcript()==r.transport().transcript()
+    },
+{
+    s.public().fragment(socket,2,0,0)?;
+    let complete=finish(s)?;
+    let (q,r)=complete.client.limits();
+    if q!=16392 || r!=61440{return None;}
+    proof {complete.client.endpoint_binding();}
+    let request=complete.client.enroll_fixed_request(socket);
+    let response=crate::ideal_sender::Enrolled::retain(socket,crate::ideal_sender::Flow::Response,complete.service);
+    Some((request,response))
+}
+}

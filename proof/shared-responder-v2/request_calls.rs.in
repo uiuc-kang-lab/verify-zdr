@@ -1,0 +1,35 @@
+// A returned source call has exactly one of these I/O histories.
+// Emissions carry the intended bytes even when write_all or flush fails.
+pub enum RequestCut {
+    BeforeSend, Send(Seq<u8>), Read(Seq<u8>), Open(Seq<u8>), Receipt(Seq<u8>,Seq<u8>),
+}
+pub open spec fn request_cut<T:Transport,D:Hash>(events:Seq<Emission<T>>,cap:nat,maximum:u32,
+    result:Result<(u8,usize),Error>,ops:Calls,cut:RequestCut)->bool {
+    let sent=events[0].bytes();
+    match cut {
+        RequestCut::BeforeSend=>events.len()==0 && ops.len()==0
+            && matches!(result,Err(Error::Channel(_))|Err(Error::Protocol)),
+        RequestCut::Send(w)=>events.len()==1 && result==Err(Error::Io)
+            && writes(sent,w,61466,Err(Error::Io),ops),
+        RequestCut::Read(w)=>events.len()==1 && ops.take(3)==committed(sent)
+            && failed_read(w,cap,61466,match result {Err(e)=>Some(e),Ok(_)=>None},ops.skip(3)),
+        RequestCut::Open(ct)=>events.len()==1 && ops==committed(sent)+complete_read(ct)
+            && 0<ct.len()<=61466 && ct.len()<=cap
+            && if ct.len()<26 || ct.len()>maximum+26 {result==Err(Error::Protocol)}
+               else {result matches Err(Error::Channel(_))},
+        RequestCut::Receipt(ct,w)=>{
+            let prefix=committed(sent)+complete_read(ct);
+            let receipt=D::digest(ct)@;
+            &&& events.len()==2 && events[1].bytes()==receipt && ops.take(5)==prefix
+            &&& 26<=ct.len()<=maximum+26 && ct.len()<=cap
+            &&& match result {
+                Ok((_,n))=>n+16==ct.len() && ops==prefix+committed(receipt),
+                Err(e)=>e==Error::Io && writes(receipt,w,32,Err(Error::Io),ops.skip(5)),
+            }
+        }
+    }
+}
+pub open spec fn request_trace<T:Transport,D:Hash>(events:Seq<Emission<T>>,cap:nat,max:u32,
+    result:Result<(u8,usize),Error>,ops:Calls)->bool {
+    exists|c:RequestCut| #[trigger] request_cut::<T,D>(events,cap,max,result,ops,c)
+}

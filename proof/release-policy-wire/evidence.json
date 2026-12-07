@@ -1,0 +1,141 @@
+{
+  "digest_order": [
+    "executable_sha256",
+    "model_sha256",
+    "tokenizer_sha256",
+    "pcr0",
+    "pcr1",
+    "pcr2"
+  ],
+  "digest_ranges": [
+    [
+      62,
+      126
+    ],
+    [
+      150,
+      214
+    ],
+    [
+      242,
+      306
+    ],
+    [
+      355,
+      451
+    ],
+    [
+      465,
+      561
+    ],
+    [
+      575,
+      671
+    ]
+  ],
+  "inputs_sha256": {
+    "proof/release-policy-wire/README.md": "b2506f2da003fbcc03f2bb269f5cf591c96b9515c5d484cffeb0b45185932490",
+    "proof/release-policy-wire/check.py": "5ffeade4f0727725f5c5ee5046a2aba7584873c8242969ff3b03a8c64e33bdfa",
+    "proof/release-policy-wire/policy.rs": "8a6b8db8250ba57ecf78b6d71c12a0cfb5a127b8f16bb608b178db57826e46b1",
+    "proof/release-policy-wire/vectors.rs": "d761316213cd1a1424971fc56379cb791779f12231754fcff82916f3dc9b3c42",
+    "tee/nitro/deploy/build.sh": "57fd85a112c36e15cf64cb2b4bb8bf0218def1c92930e1ec666a4a13baf44709",
+    "tee/nitro/deploy/package.py": "773ad17f6eaa3042fd5a0201493698ee2cac374d2f8f4cd6624a57333e9a488a",
+    "tee/release/gate.py": "34db87234b4c28abec57d82be71522690c62cefcd6849f9adfef9bb4ebd8e31f"
+  },
+  "no_std_harness_sha256": "808d4c66fbb5e1566503c093f3fae28264558555a873988fe677158a325eb248",
+  "normal_manifest_order": [
+    "version",
+    "executable_sha256",
+    "model_sha256",
+    "tokenizer_sha256",
+    "model_bytes"
+  ],
+  "packager_fixtures": {
+    "all_hex_digits": {
+      "all_single_byte_substitutions": 172125,
+      "one_byte_suffixes": 256,
+      "packager_normalized_pcr_case": true,
+      "rejected": [
+        "alter_executable_sha256",
+        "alter_model_sha256",
+        "alter_pcr0",
+        "alter_pcr1",
+        "alter_pcr2",
+        "alter_tokenizer_sha256",
+        "compact_sorted",
+        "crlf",
+        "extra_key",
+        "no_final_lf",
+        "reordered_packager_manifest",
+        "second_final_lf",
+        "size",
+        "uppercase",
+        "version"
+      ],
+      "truncations": 675,
+      "wire_sha256": "76ee610e57a1c9fad14675e0620bc5dab2c9895c7cd7cdd767da847e971003d1"
+    },
+    "edge_bytes": {
+      "packager_normalized_pcr_case": true,
+      "rejected": [
+        "alter_executable_sha256",
+        "alter_model_sha256",
+        "alter_pcr0",
+        "alter_pcr1",
+        "alter_pcr2",
+        "alter_tokenizer_sha256",
+        "compact_sorted",
+        "crlf",
+        "extra_key",
+        "no_final_lf",
+        "reordered_packager_manifest",
+        "second_final_lf",
+        "size",
+        "version"
+      ],
+      "wire_sha256": "c944b30413a70da3204524bba59ef44b85d864459d6b508143cab0cbca9e66c5"
+    },
+    "normal_public_digests": {
+      "packager_normalized_pcr_case": true,
+      "rejected": [
+        "alter_executable_sha256",
+        "alter_model_sha256",
+        "alter_pcr0",
+        "alter_pcr1",
+        "alter_pcr2",
+        "alter_tokenizer_sha256",
+        "compact_sorted",
+        "crlf",
+        "extra_key",
+        "no_final_lf",
+        "reordered_packager_manifest",
+        "second_final_lf",
+        "size",
+        "uppercase",
+        "version"
+      ],
+      "wire_sha256": "0c191ac66d935c87f887c3f8ed416565bff3fdc9ede10645295d779e30c9f1d8"
+    },
+    "packager_rejects_debug_pcr": true
+  },
+  "semantic_controls": {
+    "accept_suffix": "postcondition not satisfied",
+    "accept_uppercase_digit": "postcondition not satisfied",
+    "change_model_size": "postcondition not satisfied",
+    "drop_final_newline": "postcondition not satisfied",
+    "ignore_raw_byte": "invariant not satisfied at end of loop body",
+    "interchange_pcr_sources": "postcondition not satisfied",
+    "omit_last_pcr_byte": "postcondition not satisfied",
+    "reverse_nibbles": "assertion failed",
+    "skip_version": "postcondition not satisfied",
+    "trust_length_for_identity": "precondition not satisfied"
+  },
+  "strict_policy_wire": 17,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "wire_bytes": 675
+}

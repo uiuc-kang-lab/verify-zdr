@@ -1,0 +1,98 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "input_sha256": {
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_flight_history.py": "b34b19611b886df7caef610ebd5774c6cb94abd628ba4c1604d0c9587bd4c127",
+    "proof/noise-packets/flight_history.rs": "aaf10085bc1354917f0ccc9e8bf6687cc5f0bcfafdcac39f2cb26b504fe95fb1",
+    "proof/noise-packets/flight_history_game.py": "cf5f88d01ecd317532124defa87358b7bc7e79f760864cb9b628839ef1689e89",
+    "proof/noise-packets/flight_history_vectors.rs": "48917fb439db15b17da2eb46898ad0456141c164ac6161e9f00a997e5ae9b011",
+    "proof/noise-packets/query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "proof/public-key-sampling/public_class_vectors.py": "c8dc327b6cb03421f81bd7080aef4e28f68c12f390422bd5a5fcebdccce7a2b5",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/vendor/snow/Cargo.toml": "8a4da18944961bb2061d7690756c9f1ad62c0f8911bf97ae4e121e98c2ae0a35",
+    "tee/vendor/snow/build.rs": "9d29efc6782a9149520ea99bbaf7cdba1bbe69b127d17f6d503d61c730fddf6b",
+    "tee/vendor/snow/src/builder.rs": "2565e5849cd75066fdcf58aceaf5fca5e963cc100dae7ac269002b1db95480a1",
+    "tee/vendor/snow/src/cipherstate.rs": "4f3ac734ea526ce89075d14007ce6b68fc3b8a632e11cad335b72fd041e81a36",
+    "tee/vendor/snow/src/constants.rs": "3cc49383d715be9711c5f05df096fb97787524f3af5c3ae9e30b16d1c56e0a90",
+    "tee/vendor/snow/src/error.rs": "694b8e143f8ff38da90f387c131a9b0d6595aa26042024f24d7dd1fa15fc27a1",
+    "tee/vendor/snow/src/handshakestate.rs": "d761ffa9b6595eb8af7d580fafab1305f0a6743b2d9f51f5f414e880d3f95281",
+    "tee/vendor/snow/src/lib.rs": "410b2563cdfec773d9a6b77ff5ea106f669a535b469324196f22f4f18b3fd0af",
+    "tee/vendor/snow/src/params/mod.rs": "3b7a36d499c7c84d22882bfc54f5ef8d0c7dd194bf686640fd022ace3ff06b10",
+    "tee/vendor/snow/src/params/patterns.rs": "6297fb84454ef6699edf61679be10da78f5ff31cc163e1b0c69005b14b23d9a2",
+    "tee/vendor/snow/src/resolvers/default.rs": "a078dacda900e172a35277a0afd8b64a3c7d96b44af6b2d2ff3f160129d26a64",
+    "tee/vendor/snow/src/resolvers/mod.rs": "4050150d34b543a2d576b9f20f487e6594a6e922cb82a2d0dd6f5430c23025a5",
+    "tee/vendor/snow/src/resolvers/ring.rs": "4c9ce8cd2568a588e363244c34fb319118b5dc548565dbe8900fe25631196299",
+    "tee/vendor/snow/src/stateless_transportstate.rs": "052772c0913d05805e337b7dfab3caaf12ec03b7f34bf30ae7bc767b14f5f56f",
+    "tee/vendor/snow/src/symmetricstate.rs": "0ca5789ff140abbee0caa101beb9ff10ba057377365407640f8e50e8a5ec0dc0",
+    "tee/vendor/snow/src/transportstate.rs": "c95d795aee244fa72f2ac11b22fd33d4ede0f3724e55437d1509702e176f12d6",
+    "tee/vendor/snow/src/types.rs": "99adbf337cb791c296a2649ef3336fb4bfa7bf893c84b5c330d437dae8f66065",
+    "tee/vendor/snow/src/utils.rs": "1f16b9605d0b0b5237f6a849067c465be6a6e36610851c9720710a616b4da8fb"
+  },
+  "proof": {
+    "rejected_mutations": [
+      "accept_cross_context",
+      "bypass_first_oracle",
+      "compare_raw_peer",
+      "discard_actual_reply",
+      "index_raw_key",
+      "skip_last_byte",
+      "substitute_forwarded_tag",
+      "use_attempt_as_context"
+    ],
+    "tool_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    },
+    "verified_including_driver": 51
+  },
+  "public_class_receipt_sha256": "69e75b618aa52b83750886bf92fdd94882616b2f61907bbf8d097421bff3fb4e",
+  "registry_packages": 33,
+  "runtime": {
+    "authenticated_replies": 4,
+    "histories": 9,
+    "main_curve_inputs": 236,
+    "ordered_wire_and_class_sha256": "6f242fbf1cde6e29b96e1754bf094ea11131a4118b9b5b0f4988ae18dd63e94b",
+    "responder_decisions": 16,
+    "twist_inputs": 181
+  },
+  "structural_game": {
+    "cases": {
+      "lost_context": {
+        "exact": [
+          "origin"
+        ],
+        "model_sha256": "1ada49db3112cc73b4f5d37e32eb53624bbd14c1798dcb6a96881e8798e07e5c",
+        "unproved": [
+          "membership"
+        ]
+      },
+      "published_history": {
+        "exact": [
+          "membership",
+          "origin"
+        ],
+        "model_sha256": "f318696b0be34f649081fb2fffc6adbbdc5eaac16cf5b6c67885074bf7d0e4b4",
+        "unproved": []
+      },
+      "wrong_origin_event": {
+        "exact": [
+          "membership"
+        ],
+        "model_sha256": "a2b7b04c9e442e43c572b5e20ab20a5e8998f620fb83d9bb494a4133673860f8",
+        "unproved": [
+          "origin"
+        ]
+      }
+    },
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "queries": {
+      "membership": "event(class_history_disagreement) ==> false",
+      "origin": "forall cls: G8_t, ctx: bitstring; event(protected_flight_output(ctx, cls)) ==> event(first_flight_output(ctx, cls))"
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4",
+    "version": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub"
+  }
+}

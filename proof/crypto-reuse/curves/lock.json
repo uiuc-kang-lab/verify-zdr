@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "s2n_bignum": {
+    "revision": "3ab28d28cda13171b41b572cb97091d9737810b9",
+    "directory": "s2n-bignum-3ab28d28cda13171b41b572cb97091d9737810b9",
+    "url": "https://codeload.github.com/awslabs/s2n-bignum/tar.gz/3ab28d28cda13171b41b572cb97091d9737810b9",
+    "archive": "s2n-bignum-3ab28d28cda13171b41b572cb97091d9737810b9.tar.gz",
+    "sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2"
+  },
+  "hol_light": {
+    "revision": "096417cac706ff0818f739bbc19f2ed499e43283",
+    "directory": "hol-light-096417cac706ff0818f739bbc19f2ed499e43283",
+    "url": "https://codeload.github.com/jrh13/hol-light/tar.gz/096417cac706ff0818f739bbc19f2ed499e43283",
+    "archive": "hol-light-096417cac706ff0818f739bbc19f2ed499e43283.tar.gz",
+    "sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456"
+  },
+  "target": "curve25519/curve25519_x25519_byte.correct",
+  "object_target": "aarch64-unknown-linux-gnu",
+  "make_overrides": [
+    "CC=clang --target=aarch64-unknown-linux-gnu",
+    "ASSEMBLE=clang --target=aarch64-unknown-linux-gnu -x assembler -c"
+  ],
+  "required_theorems": [
+    "CURVE25519_X25519_BYTE_SUBROUTINE_CORRECT",
+    "CURVE25519_X25519_BYTE_SUBROUTINE_SAFE"
+  ]
+}

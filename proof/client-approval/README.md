@@ -1,0 +1,35 @@
+# From the selected client's TCP offer to its first Noise flight
+
+The selected Linux ARM64 client enters `effects::connect` at `0x382a44`. Under the successful verification and I/O contracts below, it enters the original Noise first-flight routine at `0x384ee8` with the offered 32-byte responder key and the 32-byte report data from the verified payload. The client computed that report binding from the challenge it sent on the same stream, the offered key and the offered deployment. The proof checks the actual register and memory contents of the constructed 416-byte handshake record at this boundary. [Native caller](approval.py) · [Per-path results](evidence.json)
+
+The client ELF has SHA-256 `4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38`. The checker binds 30 original functions and their aliases and validates all 533 DER bytes of the pinned AWS root at `0x22df13`. The root SHA-256 is `641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b`. [Client build](../../experiments/arm64-client/profiles.json) · [Linked code](layout.json)
+
+| Native boundary | Observed relation |
+| --- | --- |
+| TCP and offer decode | The original client writes a four-byte length and its challenge, then reads the offer length and body on the same TCP stream. The offer decoder extracts the key, deployment, limits and the evidence slice starting at byte 176. |
+| Binding hash | The configuration, deployment and binding routines emit the full expected 99-, 159- and 161-byte inputs. The binding preimage contains the domain label, Noise protocol name, the sent challenge, received key and deployment digest in order. |
+| COSE and certificate path | The original decoder extracts protected bytes, payload and signature from the received document. The payload parser consumes that exact slice. The caller checks native freshness arithmetic, then passes the pinned root, parsed leaf, parsed certificate bundle and the same clock value to the path verifier. |
+| Signature and measurement | The caller passes the original protected bytes and payload to the signing-structure builder, hashes its output and checks the returned leaf point, 48-byte digest and original 96-byte signature at the production verification method. It passes the parsed PCR0–2 values to the measurement hash with the exact 25-byte domain prefix. |
+| Policy and Noise | The original policy compares the Nitro platform and measurement, four deployment fields and report data. The constructor receives the approved key and binding. Its native state moves through the linked 416-byte copy to the first flight. |
+
+Two solvers check counterexample queries over arbitrary input bytes and register values. The P-384 scalar rule verifies the original 48-byte big-endian loop by induction for a prefix less than, equal to, or greater than the group order. Separate caller traces cover a matching approval, an arbitrary report mismatch, the first mismatch in each of four deployment fields, certificate-path rejection, COSE signature rejection and an invalid first signature scalar. The symbolic rejection traces stop at the corresponding native cleanup branch (`0x383440` or `0x3833d0`). For the report and deployment checks the rejected inputs cover unequal byte strings, including values that differ in just one bit. [Scalar proof](signature_range.py)
+
+## Inputs and assumptions
+
+The socket model supplies one successful full transfer for each of the two challenge writes and the two offer reads. The recipient starts with the registered production request/response limits 16,392 and 61,440, a matching offered configuration digest, a trusted policy for `aws-nitro-enclaves-v1`, and stable, separated memory for the live objects. The modeled document is an untagged, four-item ES384 COSE_Sign1 with four protected bytes, an empty unprotected map, a payload map using a two-byte byte-string length, and a 96-byte signature. The document must fit the service bound of 12,262 bytes. This COSE encoding has 108 bytes of overhead and requires at least 256 payload bytes. A successful claim parse and certificate path impose further content constraints. The successful-allocation model permits up to 16 certificate-bundle slots and a signing-structure buffer up to 32 KiB.
+
+The assertion about authenticated report data uses the contracts of the Nitro payload parser, certificate-path verifier, signing-structure builder, SHA-256/SHA-384, and final signature verifier. In particular, the signing-structure contract requires the canonical CBOR signature input made from the original protected bytes and payload. It returns a live buffer with its actual length and capacity. The positive path assumes successful primitive resolution and ordinary ABI-conforming calls, allocations and releases that preserve unrelated live objects. Trustworthy time, root distribution, truthful hardware issuance, and issuer association of `user_data` with the service's request are still required. [Verified source acceptance contract](../../tee/boundary/src/attestation_acceptance.rs) · [P-384 native arithmetic scope](../client-p384/SCALARS.md)
+
+For each selected service, the original worker encodes the exact nonempty document returned from the 12,288-byte ioctl buffer and writes its frame on the accepted socket. If the relay forwards the ordered prefix unchanged, the native client borrows the same bytes for this verifier, including after short writes and reads. Remote identity and genuine issuance for a measured deployment require external evidence. [Native wire correspondence](../offer-wire/README.md) · [Service return](../nsm-issuer/README.md#canonical-response-for-every-document-length-the-ioctl-buffer-can-hold)
+
+## Independent native checks
+
+A read-only debugger observes the original client executable communicating over loopback TCP. The observer reads registers and memory at breakpoints while the client uses its embedded root and the host wall clock. A test with a current timestamp sends the correct fresh challenge binding and an expired historical certificate chain. The client retains the exact report bytes through its payload parser, calls its verifier with the production AWS root, rejects the chain and emits no first flight. Three additional tests exercise a changed configuration, the historical AWS document with different application fields, and stale report time. A separate caller runs the original policy routine with explicit claim inputs. It accepts matching claims and rejects all 192 single-byte changes across the four deployment fields, report binding and measurement. These software tests use public inputs. [TCP observer](vectors.py) · [Native policy fixture](policy_fixture.S)
+
+From the repository root, use CPython 3.12 and the pinned Triton wheel. The controls require local TCP and Unix sockets, AArch64 Clang/LLD and QEMU user mode.
+
+```sh
+python3.12 -m pip install --require-hashes -r proof/nsm-issuer/request-requirements.txt
+python3.12 proof/client-approval/check.py /path/to/selected/nitro-client \
+  --controls --clang clang --lld ld.lld --qemu qemu-aarch64
+```

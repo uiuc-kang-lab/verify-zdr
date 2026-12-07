@@ -1,0 +1,16 @@
+// The run owns this inbox. Its append-only evidence is erased. Only the latest
+// undrained private output occupies the executable slot.
+pub struct Inbox { value:Option<Private>, past:Ghost<Seq<PrivateView>> }
+impl Inbox {
+    pub fn new()->(s:Self) ensures s.held().is_none(),s.entries().len()==0,
+    {Inbox{value:None,past:Ghost(Seq::empty())}}
+}
+impl ProtectedSink for Inbox {
+    closed spec fn entries(&self)->Seq<PrivateView> {self.past@}
+    closed spec fn held(&self)->Option<Private> {self.value}
+    fn retain(&mut self,value:Private) {
+        proof {self.past=Ghost(self.past@.push(value.value()));}
+        self.value=Some(value);
+    }
+    fn withdraw(&mut self)->(v:Option<Private>) {self.value.take()}
+}

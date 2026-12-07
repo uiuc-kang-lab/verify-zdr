@@ -1,0 +1,144 @@
+/// Counter-zero accounting for an addressed initiator receive cell. Attempt and
+/// context arguments use the application's zero-based numbering.
+pub mod receipt_cells {
+    use vstd::prelude::*;
+    use application_scheduler::flight_sessions::{In,Out,first_read_pool::flight_stream::flight_history::query_driver as original};
+    use ideal_port_boundary::noise_nk::Primitives;
+    use run_custody::Exchange;
+    #[cfg(verus_keep_ghost)]
+    use {super::{issued_receipt_term,receive_cell},issued_inputs::Value,query_driver::{Address,Input}};
+
+    verus! {
+    pub type OriginalRow=(original::Call,In,Out);
+    pub type Argument=Option<(u64,Seq<u8>)>;
+
+    /// The source table excludes the receive replica number from its key.
+    pub open spec fn raw_input(row:Exchange,a:usize,c:usize)->Argument {
+        match (row.0.port,row.0.address,row.0.value) {
+            (Input::InitiatorReceive,Address::Message(ctx,attempt,_),Value::Receive(n,body))
+                if ctx==c+1 && attempt==a+1 => Some((n,body)),
+            _=>None,
+        }
+    }
+
+    /// The typed original application port always supplies counter zero.
+    pub open spec fn original_input(row:OriginalRow,a:usize,c:usize)->Argument {
+        match row.1 {
+            In::ReceiveResponse(body) if row.0.channel==original::Input::InitiatorReceive
+                && row.0.session==a && row.0.context==c => Some((0,body@)),
+            _=>None,
+        }
+    }
+    pub open spec fn original_charge(row:OriginalRow,a:usize,c:usize)->bool {
+        row.0.channel==original::Input::InitiatorReceive && row.0.session==a && row.0.context==c
+            && row.1 is ReceiveResponse
+    }
+
+    pub open spec fn step(used:bool,input:Argument)->bool {
+        match input {Some((n,_))=>if n!=0 || used {used}else{true},None=>used}
+    }
+    /// On an eligible input the game inserts the table row before attempting the open.
+    pub proof fn source_step<K:Primitives>(used:bool,counter:u64,body:Seq<u8>,key:Seq<u8>,
+        digest:spec_fn(Seq<u8>)->Seq<u8>,frame:spec_fn(Seq<u8>)->Seq<u8>)
+        ensures ({
+            let t=issued_receipt_term::receive::<K>(used,counter,key,body,digest,frame);
+            &&& t.spent==step(used,Some((counter,body))) && t.spent==(used || counter==0)
+            &&& t.attempted_open==(!used && counter==0)
+            &&& (!used && counter==0 && K::open_model(key,0,Seq::empty(),body).is_none())
+                ==> t.spent && t.wire.is_none()
+        }),
+    {}
+
+    pub open spec fn fold<T>(rows:Seq<T>,n:nat,initial:bool,read:spec_fn(T)->Argument)->bool
+        recommends n<=rows.len(),
+        decreases n,
+    {
+        if n==0 {initial} else {step(fold(rows,(n-1) as nat,initial,read),read(rows[n-1]))}
+    }
+
+    pub open spec fn raw_fold(xs:Seq<Exchange>,n:nat,initial:bool,a:usize,c:usize)->bool {
+        fold(xs,n,initial,|row:Exchange| raw_input(row,a,c))
+    }
+    pub open spec fn original_fold(xs:Seq<OriginalRow>,n:nat,initial:bool,a:usize,c:usize)->bool {
+        fold(xs,n,initial,|row:OriginalRow| original_input(row,a,c))
+    }
+
+    proof fn counted<T>(xs:Seq<T>,n:nat,initial:bool,read:spec_fn(T)->Argument,charge:spec_fn(T)->bool)
+        requires n<=xs.len(),forall|j:int| 0<=j<n ==> step(false,read(#[trigger] xs[j]))==charge(xs[j]),
+        ensures fold(xs,n,initial,read)==(initial || exists|j:int| 0<=j<n && charge(#[trigger] xs[j])),
+        decreases n,
+    {
+        if n>0 {
+            let i=n-1;
+            counted(xs,i as nat,initial,read,charge);
+            let earlier=exists|j:int| 0<=j<i && charge(#[trigger] xs[j]);
+            let found=exists|j:int| 0<=j<n && charge(#[trigger] xs[j]);
+            assert(step(false,read(xs[i]))==charge(xs[i]));
+            if found {
+                let j=choose|j:int| 0<=j<n && charge(#[trigger] xs[j]);
+                if j<i {assert(earlier);}else{assert(j==i);}
+            }
+            if charge(xs[i]) {assert(found);}
+        }
+    }
+    pub proof fn raw_prefix(xs:Seq<Exchange>,n:nat,initial:bool,a:usize,c:usize)
+        requires n<=xs.len(),
+        ensures raw_fold(xs,n,initial,a,c)==(initial || exists|j:int| 0<=j<n && receive_cell((#[trigger] xs[j]).0,a,c)),
+    {
+        counted(xs,n,initial,|r:Exchange| raw_input(r,a,c),|r:Exchange| receive_cell(r.0,a,c));
+    }
+    pub proof fn original_prefix(xs:Seq<OriginalRow>,n:nat,initial:bool,a:usize,c:usize)
+        requires n<=xs.len(),
+        ensures original_fold(xs,n,initial,a,c)==(initial || exists|j:int| 0<=j<n && original_charge(#[trigger] xs[j],a,c)),
+    {
+        counted(xs,n,initial,|r:OriginalRow| original_input(r,a,c),|r:OriginalRow| original_charge(r,a,c));
+    }
+
+    /// Prefix cuts refer to this journal only. The receive key and public
+    /// algorithms are arbitrary because the table does not depend on the return.
+    pub proof fn raw_next<K:Primitives>(xs:Seq<Exchange>,n:nat,initial:bool,a:usize,c:usize,
+        key:Seq<u8>,digest:spec_fn(Seq<u8>)->Seq<u8>,frame:spec_fn(Seq<u8>)->Seq<u8>)
+        requires n<xs.len(),
+        ensures ({
+            let was=raw_fold(xs,n,initial,a,c);let now=raw_fold(xs,n+1,initial,a,c);
+            &&& now==match raw_input(xs[n as int],a,c) {
+                Some((counter,body))=>issued_receipt_term::receive::<K>(was,counter,key,body,digest,frame).spent,
+                None=>was,
+            }
+            &&& now==(was || receive_cell(xs[n as int].0,a,c))
+            &&& forall|other_a:usize,other_c:usize| (other_a,other_c)!=(a,c) && raw_input(xs[n as int],a,c).is_some()
+                ==> #[trigger] raw_fold(xs,n+1,initial,other_a,other_c)==raw_fold(xs,n,initial,other_a,other_c)
+        }),
+    {
+        if let Some((counter,body))=raw_input(xs[n as int],a,c) {
+            source_step::<K>(raw_fold(xs,n,initial,a,c),counter,body,key,digest,frame);
+        }
+        assert forall|b:usize,d:usize| (b,d)!=(a,c) && raw_input(xs[n as int],a,c).is_some()
+            implies #[trigger] raw_fold(xs,n+1,initial,b,d)==raw_fold(xs,n,initial,b,d) by {
+            assert(raw_input(xs[n as int],b,d).is_none());
+        }
+    }
+    pub proof fn original_next<K:Primitives>(xs:Seq<OriginalRow>,n:nat,initial:bool,a:usize,c:usize,
+        key:Seq<u8>,digest:spec_fn(Seq<u8>)->Seq<u8>,frame:spec_fn(Seq<u8>)->Seq<u8>)
+        requires n<xs.len(),
+        ensures ({
+            let was=original_fold(xs,n,initial,a,c);let now=original_fold(xs,n+1,initial,a,c);
+            &&& now==match original_input(xs[n as int],a,c) {
+                Some((counter,body))=>issued_receipt_term::receive::<K>(was,counter,key,body,digest,frame).spent,
+                None=>was,
+            }
+            &&& now==(was || original_charge(xs[n as int],a,c))
+            &&& forall|other_a:usize,other_c:usize| (other_a,other_c)!=(a,c) && original_charge(xs[n as int],a,c)
+                ==> #[trigger] original_fold(xs,n+1,initial,other_a,other_c)==original_fold(xs,n,initial,other_a,other_c)
+        }),
+    {
+        if let Some((counter,body))=original_input(xs[n as int],a,c) {
+            source_step::<K>(original_fold(xs,n,initial,a,c),counter,body,key,digest,frame);
+        }
+        assert forall|b:usize,d:usize| (b,d)!=(a,c) && original_charge(xs[n as int],a,c)
+            implies #[trigger] original_fold(xs,n+1,initial,b,d)==original_fold(xs,n,initial,b,d) by {
+            assert(original_input(xs[n as int],b,d).is_none());
+        }
+    }
+    }
+}

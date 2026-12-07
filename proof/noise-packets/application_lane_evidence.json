@@ -1,0 +1,51 @@
+{
+  "input_sha256": {
+    "proof/model-decoder/application-receipt-evidence.json": "fe48ec4b20b248fd0b9df349bec472a415ba375dc95e08f5351edd08288552aa",
+    "proof/model-decoder/response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/application_frame_evidence.json": "65e35e7266f80e4049deeaa5400a1375aca9259d635f90f3358ccbdddce94cba",
+    "proof/noise-packets/application_lane.rs": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "proof/noise-packets/check_application_lane.py": "6da44925b4559d3d83f56d19a98dbb4d070e46f69c853fd27b57402e499a9b71",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_traffic_backend.py": "5ddab8070ce9617f51ea035cb635663be29dcd9a9ab7f938bb1724abee143321",
+    "proof/noise-packets/traffic_backend_evidence.json": "e7ad51e7ab257f1bab05914b5aa52caf74501fa29d6ae7101c0c0fbcf63f51fb",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "referenced_service_elf_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "retained_packet_byte_bounds": {
+    "client": 61470,
+    "server": 122936
+  },
+  "semantic_controls": {
+    "deliver_response_to_request_port": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "received"
+    },
+    "drop_original_response_flag": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "seal"
+    },
+    "hash_receipt_instead_of_sent_ciphertext": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "received"
+    },
+    "invert_flush_success": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "flush"
+    },
+    "invert_receipt_attempt": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "receipt_decision"
+    }
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies": 142
+}

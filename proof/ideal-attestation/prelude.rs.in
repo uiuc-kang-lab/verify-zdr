@@ -1,0 +1,117 @@
+// Checked as a child of the production effects module. The marked block is
+// replaced with the exact source of the service's public protocol prefix.
+pub mod measured_prelude {
+use super::*;
+
+verus! {
+pub struct Epoch<P:server::Primitives> {
+    provider:P, deployment:[[u8;32];4], request:u32, response:u32,
+}
+
+impl<P:server::Primitives> Epoch<P> {
+    pub closed spec fn release(&self)->[[u8;32];4] { self.deployment }
+    pub closed spec fn limits(&self)->(u32,u32) { (self.request,self.response) }
+}
+
+// The trusted platform supplies the provider and approved configuration once.
+pub fn provision<P:server::Primitives>(provider:P,deployment:[[u8;32];4],request:u32,response:u32)
+    ->(epoch:Epoch<P>)
+    ensures epoch.release()==deployment, epoch.limits()==(request,response),
+{ Epoch {provider,deployment,request,response} }
+
+// The transport is retained inside the protected interface. The accessor is
+// a specification function erased before execution.
+pub struct Established<T:Transport> { transport:T }
+impl<T:Transport> Established<T> {
+    pub closed spec fn state(&self)->T { self.transport }
+}
+
+pub open spec fn offer_for_input<P:server::Primitives>(offer:Seq<u8>,prior:Seq<u8>,after:Seq<u8>,
+    deployment:[[u8;32];4],request:u32,response:u32)->bool {
+    exists|challenge:[u8;32],started:server::Started<P::Handshake>|
+        #[trigger] server::bound::<P>(started,&challenge,&deployment,request,response)
+        && started.encoded(offer) && prefix(prior+frame(challenge@),after)
+}
+
+pub open spec fn established<P:server::Primitives>(
+    t:ServerTransport<P>, offer:Seq<u8>, reply:Seq<u8>, incoming:Seq<u8>,
+    deployment:[[u8;32];4], request:u32,response:u32,
+)->bool {
+    exists|challenge:[u8;32],started:server::Started<P::Handshake>|
+        #[trigger] server::bound::<P>(started,&challenge,&deployment,request,response)
+        && started.encoded(offer) && started.session()==t.session()
+        && t.endpoint()==handshake::Endpoint::Server && t.transcript().len()==2
+        && t.transcript()[1]==reply && incoming==frame(challenge@)+frame(t.transcript()[0])
+        && t.sent().len()==0 && t.received().len()==0
+}
+
+// The caller supplies only the public stream. Consuming the provisioned
+// epoch admits at most one handshake attempt through this capability.
+pub fn respond<I:Io,P:server::Primitives>(epoch:Epoch<P>,io:&mut I)
+    ->(report:Report<Result<Established<ServerTransport<P>>,Error>,ServerTransport<P>>)
+    ensures
+        permitted_trace(report.events@), trace_of(old(io).observed(),final(io).observed(),report.events@),
+        report.events@.len()<=2,
+        report.events@.len()>0 ==> report.events@[0] is Public
+            && report.events@[0]->Public_kind==PublicKind::Offer
+            && offer_for_input::<P>(report.events@[0].bytes(),old(io).received(),final(io).received(),
+                epoch.release(),epoch.limits().0,epoch.limits().1),
+        report.events@.len()>1 ==> report.events@[1] is Public
+            && report.events@[1]->Public_kind==PublicKind::Handshake
+            && prefix(old(io).received(),final(io).received())
+            && exists|t:ServerTransport<P>| #[trigger] established::<P>(t,report.events@[0].bytes(),
+                 report.events@[1].bytes(),final(io).received().skip(old(io).received().len() as int),
+                 epoch.release(),epoch.limits().0,epoch.limits().1),
+        match report.result {
+            Ok(e) => report.events@.len()==2 && final(io).observed()==old(io).observed()+framed(report.events@)
+                && prefix(old(io).received(),final(io).received())
+                && established::<P>(e.state(),report.events@[0].bytes(),report.events@[1].bytes(),
+                       final(io).received().skip(old(io).received().len() as int),
+                       epoch.release(),epoch.limits().0,epoch.limits().1),
+            Err(_) => true,
+        },
+{
+    let Epoch {mut provider,deployment:approved,request:maximum_request,response:maximum_response}=epoch;
+    let primitives=&mut provider;
+    let deployment=&approved;
+    proof { assert(epoch.release()==*deployment && epoch.limits()==(maximum_request,maximum_response)); }
+    let mut offer_buffer=[0u8;176+16384];
+    let ghost base=io.observed();
+    let ghost initial_input=io.received();
+    let ghost events=Seq::<Emission<ServerTransport<P>>>::empty();
+    proof {
+        assert(framed(events)==Seq::<u8>::empty());
+        assert(framed(events).take(0) =~= Seq::<u8>::empty());
+        assert(trace_of(base,base,events));
+    }
+    // PRODUCTION CHALLENGE THROUGH OFFER ENCODING
+    proof {
+        assert(challenge@.take(32) =~= challenge@);
+        assert(io.received()==initial_input+frame(challenge@));
+        let received=io.received();
+        assert forall|tail:Seq<u8>| #[trigger] offer_for_input::<P>(offer_bytes,initial_input,received+tail,
+            *deployment,maximum_request,maximum_response) by {
+            assert((received+tail).take(received.len() as int) =~= received);
+            assert(prefix(initial_input+frame(challenge@),received+tail));
+        }
+        assert(received+Seq::<u8>::empty() =~= received);
+        assert(offer_for_input::<P>(offer_bytes,initial_input,received+Seq::<u8>::empty(),*deployment,maximum_request,maximum_response));
+    }
+    // PRODUCTION OFFER WRITE THROUGH HANDSHAKE WRITE
+    proof {
+        assert(first@.take(first_len as int) =~= transport.transcript()[0]);
+        assert(challenge@.take(32) =~= challenge@);
+        let wire=frame(challenge@)+frame(transport.transcript()[0]);
+        assert(io.received() =~= initial_input+wire);
+        assert(established::<P>(transport,offer_bytes,second@,wire,*deployment,maximum_request,maximum_response));
+        assert(established::<P>(transport,events[0].bytes(),events[1].bytes(),wire,epoch.release(),epoch.limits().0,epoch.limits().1));
+        assert(io.received().skip(initial_input.len() as int) =~= wire);
+        assert(io.received().take(initial_input.len() as int) =~= initial_input);
+        assert(exists|t:ServerTransport<P>| #[trigger] established::<P>(t,events[0].bytes(),events[1].bytes(),
+            io.received().skip(initial_input.len() as int),epoch.release(),epoch.limits().0,epoch.limits().1));
+    }
+    // PRODUCTION FINAL WRITE RESULT
+    Report{result:Ok(Established{transport}),events:Ghost(events)}
+}
+}
+}

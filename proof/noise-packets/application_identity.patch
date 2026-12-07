@@ -1,0 +1,719 @@
+--- a/application_lane.rs
++++ b/application_lane.rs
+@@ -3,6 +3,7 @@
+ use crate::flight_sessions::{In, Out, Sessions, TrafficOracle};
+ use crate::flight_sessions::first_read_pool::flight_stream::flight_history::{FirstFlight, PublicProjection};
+ use crate::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver::{self as query, Call, Input};
++use crate::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -47,6 +48,7 @@
+ pub open spec fn same_handshake<G: TrafficOracle, P: PublicProjection>(
+     before: &Sessions<G, P>, after: &Sessions<G, P>,
+ ) -> bool {
++    &&& after.enrollment() == before.enrollment()
+     &&& after.valid() && after.outputs() == before.outputs() && after.exchanges() == before.exchanges()
+     &&& after.sent() == before.sent() && after.registered() == before.registered()
+     &&& after.read_bytes() == before.read_bytes() && after.writer_slots() == before.writer_slots()
+@@ -331,7 +333,9 @@
+ 
+     pub fn received<G: TrafficOracle, P: PublicProjection, H: Digest>(&mut self, sessions: &mut Sessions<G, P>) -> (active: bool)
+         requires old(self).valid(), old(sessions).valid(),
+-        ensures final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
++        ensures
++            final(sessions).applications() != old(sessions).applications() ==> registry::owns_call(old(sessions).enrollment(),old(self).id(),final(sessions).applications().last().0),
++            final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
+             final(self).held_response() == old(self).held_response(),
+             active == (old(self).read_cut() == Some(ReadStatus::Ready)),
+             addressed(old(sessions).applications(), final(sessions).applications(), old(self).side(), old(self).id()),
+@@ -404,7 +408,9 @@
+         &mut self, sessions: &mut Sessions<G,P>, plaintext: Vec<u8>, use_original: bool,
+     ) -> (active: bool)
+         requires old(self).valid(), old(sessions).valid(),
+-        ensures final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
++        ensures
++            final(sessions).applications() != old(sessions).applications() ==> registry::owns_call(old(sessions).enrollment(),old(self).id(),final(sessions).applications().last().0),
++            final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
+             active == (old(self).stage() is RequestInput || old(self).stage() is ResponseInput),
+             addressed(old(sessions).applications(), final(sessions).applications(), old(self).side(), old(self).id()),
+             if !active {
+--- a/application_scheduler.rs
++++ b/application_scheduler.rs
+@@ -10,6 +10,7 @@
+ use first::flight_history::{FirstFlight, PublicProjection, Routed};
+ use first::flight_history::query_driver::{Action, Call, Command, Feedback, Input};
+ use flight_sessions::{In, Out, Publication, SendResult, Sessions, TrafficOracle};
++use first::flight_history::query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -205,6 +206,28 @@
+     }
+ }
+ 
++pub open spec fn registered_calls(r:registry::Enrollment, calls:Seq<(Call,In,Out)>) -> bool {
++    forall|i:int| 0 <= i < calls.len() ==> {
++        let c = #[trigger] calls[i].0;
++        registry::owns_call(r,registry::lane(c),c)
++    }
++}
++
++// Appending a fresh epoch or a new attempt never changes an older label.
++proof fn keep_registered(before:registry::Enrollment, after:registry::Enrollment,
++    cmd:Command, action:Action, calls:Seq<(Call,In,Out)>)
++    requires registry::registration(before,after,cmd,action), registered_calls(before,calls),
++    ensures registered_calls(after,calls),
++{
++    assert forall|i:int| 0 <= i < calls.len() implies {
++        let c = #[trigger] calls[i].0;
++        registry::owns_call(after,registry::lane(c),c)
++    } by {
++        let c = calls[i].0;
++        assert(registry::owns_call(before,registry::lane(c),c));
++    }
++}
++
+ pub struct Scheduler<G: TrafficOracle, P: PublicProjection, H: Digest> {
+     sessions: Sessions<G,P>,
+     clients: Book,
+@@ -213,10 +236,27 @@
+ }
+ 
+ impl<G: TrafficOracle, P: PublicProjection, H: Digest> Scheduler<G,P,H> where G::Reply: SecondReply {
++    pub closed spec fn enrollment(&self) -> registry::Enrollment { self.sessions.enrollment() }
+     pub closed spec fn valid(&self) -> bool {
+-        self.sessions.valid() && self.clients.valid() && self.services.valid()
++        self.sessions.valid() && self.clients.valid() && self.services.valid() && registered_calls(self.enrollment(),self.applications())
++            && self.enrollment().epochs == self.services.seats.len()
++            && self.enrollment().contexts.len() == self.clients.seats.len()
++            && self.enrollment().epoch_cap == self.services.limit && self.enrollment().attempt_cap == self.clients.limit
+             && self.clients.side == Side::Client && self.services.side == Side::Server
+     }
++    pub proof fn recorded_addresses(&self)
++        requires self.valid(),
++        ensures registered_calls(self.enrollment(),self.applications()),
++    {}
++
++    pub proof fn enrollment_seats(&self, side: Side, id: usize)
++        requires self.valid(),
++        ensures self.enrollment().epoch_cap == self.capacity(Side::Server),
++            self.enrollment().attempt_cap == self.capacity(Side::Client),
++            (self.position(side,id) == Position::Absent) == if side == Side::Client {
++                id >= self.enrollment().contexts.len()
++            } else { id >= self.enrollment().epochs },
++    {}
+     pub closed spec fn retains_handshake(&self, old: &Self) -> bool {
+         application_lane::same_handshake(&old.sessions, &self.sessions)
+     }
+@@ -261,7 +301,9 @@
+     }
+     pub fn new(game: G, epochs: usize, attempts: usize) -> (s: Self)
+         requires game.outputs().len()==0, game.exchanges().len()==0, game.applications().len()==0,
+-        ensures s.valid(), s.applications().len() == 0, s.capacity(Side::Client) == attempts, s.capacity(Side::Server) == epochs,
++        ensures
++            s.enrollment() == registry::empty_enrollment(epochs as nat,attempts as nat),
++            s.valid(), s.applications().len() == 0, s.capacity(Side::Client) == attempts, s.capacity(Side::Server) == epochs,
+             forall|side: Side,i:usize| #[trigger] s.position(side,i) == Position::Absent,
+     {
+         Self { sessions: Sessions::new(game,epochs,attempts), clients: Book::new(Side::Client,attempts),
+@@ -272,7 +314,24 @@
+     // traffic feedback are driven by the actual backend response.
+     pub fn setup(&mut self, cmd: Command) -> (action: Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            forall|side: Side,id:usize| old(self).position(side,id) != Position::Absent
++                ==> #[trigger] final(self).position(side,id) == old(self).position(side,id),
++
++            match cmd {
++                Command::Epoch if action is Enrolled => {
++                    let id = action->Enrolled_0;
++                    old(self).position(Side::Server,id) == Position::Absent && final(self).position(Side::Server,id) == Position::Fresh
++                },
++                Command::Attempt(_) if action is Enrolled => {
++                    let id = action->Enrolled_0;
++                    old(self).position(Side::Client,id) == Position::Absent && final(self).position(Side::Client,id) == Position::Fresh
++                },
++                _ => true,
++            },
++
++            registry::registration(old(self).enrollment(),final(self).enrollment(),cmd,action),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             (cmd matches Command::Ask(ch,_) && !(ch == Input::Start || ch == Input::Context || ch == Input::Prologue))
+                 ==> action == Action::Refused && *final(self) == *old(self),
+             (cmd matches Command::Feedback(ch,_,_) && !(ch == Input::Start || ch == Input::Context || ch == Input::Prologue))
+@@ -288,6 +347,7 @@
+             _ => return Action::Refused,
+         }
+         let action = self.sessions.control(cmd);
++        proof { keep_registered(old(self).enrollment(),self.enrollment(),cmd,action,self.applications()); }
+         if let Action::Enrolled(id) = action {
+             match cmd {
+                 Command::Epoch if id == self.services.seats.len() => self.services.enroll(),
+@@ -300,7 +360,14 @@
+ 
+     pub fn initiate(&mut self, id: usize) -> (out: Publication)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            match out {
++                Publication::Started(call,_) | Publication::Silent(call) => registry::owns_call(old(self).enrollment(),id,call),
++                _ => true,
++            },
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self), Side::Client, id),
+             match out {
+                 Publication::Started(call,row) => call.session == id && final(self).position(Side::Client,id)==Position::FirstWrite(row),
+@@ -326,7 +393,9 @@
+ 
+     pub fn write_first(&mut self, id: usize, transfer: first::Transfer<usize>) -> (out: SendResult)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Client,id),
+             !(old(self).position(Side::Client,id) is FirstWrite) ==> out == SendResult::Refused,
+             out is Stopped ==> final(self).position(Side::Client,id) == Position::Closed,
+@@ -346,7 +415,9 @@
+ 
+     pub fn first_flush(&mut self,id:usize,ok:bool) -> (applied:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Client,id),
+             applied == (old(self).position(Side::Client,id) == Position::FirstFlush),
+             applied ==> final(self).position(Side::Client,id) == if ok {
+@@ -361,7 +432,9 @@
+ 
+     pub fn open_responder(&mut self,id:usize) -> (ok:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             ok ==> final(self).position(Side::Server,id) == Position::FirstRead,
+     {
+@@ -373,7 +446,9 @@
+ 
+     pub fn read_first(&mut self,id:usize,event:first::Transfer<&[u8]>) -> (applied:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             applied ==> old(self).position(Side::Server,id) == Position::FirstRead,
+     {
+@@ -385,7 +460,9 @@
+ 
+     pub fn respond(&mut self,id:usize) -> (out:Option<Routed<G::Reply>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             out matches Some(r) ==> r.call.context == id && r.call.channel == Input::ResponderFlight,
+             out matches Some(r) ==> (r.reply.is_some() ==> {
+@@ -461,7 +538,9 @@
+ 
+     fn advance(book: &mut Book, sessions: &mut Sessions<G,P>, id: usize, event: Event) -> (out: Outcome)
+         requires old(book).valid(), old(sessions).valid(),
+-        ensures final(book).valid(), final(sessions).valid(),
++        ensures
++            final(sessions).applications() != old(sessions).applications() ==> registry::owns_call(old(sessions).enrollment(),id,final(sessions).applications().last().0),
++            final(book).valid(), final(sessions).valid(),
+             final(book).side == old(book).side, final(book).limit == old(book).limit,
+             final(book).seats.len() == old(book).seats.len(),
+             forall|j:int| 0 <= j < old(book).seats.len() && j != id
+@@ -506,7 +585,11 @@
+ 
+     pub fn step(&mut self, side: Side, id: usize, event: Event) -> (out: Outcome)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).preserves_peers(old(self),side,id),
++        ensures
++            final(self).applications() != old(self).applications() ==> registry::owns_call(old(self).enrollment(),id,final(self).applications().last().0),
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).same_capacity(old(self)), final(self).preserves_peers(old(self),side,id),
+             final(self).retains_handshake(old(self)),
+             old(self).owned_lane(side,id) matches Some(l) ==> (final(self).owned_lane(side,id) matches Some(n)
+                 && effects::<H>(l,n,event,old(self).applications(),final(self).applications())),
+--- a/first_read_pool.rs
++++ b/first_read_pool.rs
+@@ -4,6 +4,7 @@
+ use flight_stream::{FirstRead, FirstWrite, ReadCut, StartWrite, Transfer};
+ use flight_stream::flight_history::{FirstFlight, FlightHistory, HandshakeOracle, PublicProjection, Routed};
+ use flight_stream::flight_history::query_driver::{Action, Call, Command, Input};
++use flight_stream::flight_history::query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -87,6 +88,7 @@
+ }
+ 
+ impl<G: HandshakeOracle, P: PublicProjection> ReadPool<G, P> {
++    pub closed spec fn enrollment(&self) -> registry::Enrollment { self.history.enrollment() }
+     pub closed spec fn outputs(&self) -> Seq<(Call, FirstFlight)> { self.history.outputs() }
+     pub closed spec fn exchanges(&self) -> Seq<(Call, FirstFlight, Option<G::Reply>)> { self.history.exchanges() }
+     pub closed spec fn permitted(&self, input: Input, id: usize) -> bool {
+@@ -99,7 +101,11 @@
+         if context < self.slots.len() { self.slots@[context as int].view() } else { SlotView::Unregistered }
+     }
+     pub closed spec fn valid(&self) -> bool {
+-        self.history.valid() && self.registered() <= self.epoch_limit()
++        self.history.valid()
++            && self.enrollment().epochs == self.registered()
++            && self.enrollment().epoch_cap == self.epoch_limit()
++            && self.enrollment().attempt_cap == self.attempt_limit()
++            && self.registered() <= self.epoch_limit()
+             && self.published == self.outputs().len() && self.published <= self.attempts
+             && forall|j: int| 0 <= j < self.slots.len() ==> #[trigger] self.slots@[j].valid_at(j)
+     }
+@@ -122,7 +128,9 @@
+ 
+     pub fn new(game: G, epochs: usize, attempts: usize) -> (pool: Self)
+         requires game.outputs().len() == 0, game.exchanges().len() == 0,
+-        ensures pool.valid(), pool.applications() == game.applications(), pool.registered() == 0, pool.epoch_limit() == epochs,
++        ensures
++            pool.enrollment() == registry::empty_enrollment(epochs as nat,attempts as nat),
++            pool.valid(), pool.applications() == game.applications(), pool.registered() == 0, pool.epoch_limit() == epochs,
+             pool.attempt_limit() == attempts, pool.outputs().len() == 0, pool.exchanges().len() == 0,
+             forall|i: usize| #[trigger] pool.slot(i) == SlotView::Unregistered,
+     {
+@@ -131,7 +139,9 @@
+ 
+     pub fn control(&mut self, cmd: Command) -> (act: Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
++        ensures
++            registry::registration(old(self).enrollment(),final(self).enrollment(),cmd,act),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
+             final(self).outputs() == old(self).outputs(), final(self).exchanges() == old(self).exchanges(),
+             if cmd is Epoch && act is Enrolled {
+                 let i = act->Enrolled_0;
+@@ -154,7 +164,14 @@
+ 
+     pub fn publish(&mut self, attempt: usize) -> (result: StartWrite)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
++        ensures
++            match result {
++                StartWrite::Published(call,_) | StartWrite::Silent(call) => registry::owns_call(old(self).enrollment(),attempt,call),
++                _ => true,
++            },
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
+             final(self).registered() == old(self).registered(),
+             forall|i: usize| #[trigger] final(self).slot(i) == old(self).slot(i),
+             final(self).exchanges() == old(self).exchanges(),
+@@ -179,7 +196,9 @@
+ 
+     pub fn open(&mut self, context: usize) -> (ok: bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
+             final(self).registered() == old(self).registered(), final(self).others_unchanged(old(self), context),
+             final(self).outputs() == old(self).outputs(), final(self).exchanges() == old(self).exchanges(),
+             ok == (old(self).slot(context) is Available),
+@@ -207,7 +226,9 @@
+ 
+     pub fn receive(&mut self, context: usize, event: Transfer<&[u8]>) -> (accepted: bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
+             final(self).registered() == old(self).registered(), final(self).others_unchanged(old(self), context),
+             final(self).outputs() == old(self).outputs(), final(self).exchanges() == old(self).exchanges(),
+             accepted == waiting(old(self).slot(context)),
+@@ -241,7 +262,9 @@
+ 
+     pub fn dispatch(&mut self, context: usize) -> (decision: Option<Routed<G::Reply>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).limits_unchanged(old(self)),
+             final(self).registered() == old(self).registered(), final(self).others_unchanged(old(self), context),
+             final(self).outputs() == old(self).outputs(),
+             final(self).slot(context) == if ready(old(self).slot(context)) { SlotView::Spent } else { old(self).slot(context) },
+@@ -284,7 +307,11 @@
+ impl<G: TrafficOracle, P: PublicProjection> ReadPool<G, P> {
+     pub fn application(&mut self, id: usize, input: In) -> (result: Option<AppResult>)
+         requires old(self).valid(),
+-        ensures final(self).valid(),
++        ensures
++            result matches Some(r) ==> registry::owns_call(old(self).enrollment(),id,r.call),
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(),
+             (result matches Some(r) ==> final(self).application_phase(input.channel_spec(), id) == r.output.phase(input.channel_spec())), final(self).limits_unchanged(old(self)),
+             final(self).outputs() == old(self).outputs(), final(self).exchanges() == old(self).exchanges(),
+             final(self).registered() == old(self).registered(), final(self).stored_bytes() == old(self).stored_bytes(),
+--- a/flight_history.rs
++++ b/flight_history.rs
+@@ -3,6 +3,7 @@
+ pub mod query_driver;
+ 
+ use query_driver::{Action, Call, Command, Driver, Input};
++use query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -92,6 +93,7 @@
+ }
+ 
+ impl<G: HandshakeOracle, P: PublicProjection> FlightHistory<G, P> {
++    pub closed spec fn enrollment(&self) -> registry::Enrollment { self.driver.enrollment() }
+     pub closed spec fn outputs(&self) -> Seq<(Call, FirstFlight)> { self.game.outputs() }
+     pub closed spec fn exchanges(&self) -> Seq<(Call, FirstFlight, Option<G::Reply>)> { self.game.exchanges() }
+     pub open spec fn distinct_attempts(outputs: Seq<(Call, FirstFlight)>) -> bool {
+@@ -127,7 +129,9 @@
+ 
+     pub fn new(game: G, epochs: usize, attempts: usize) -> (s: Self)
+         requires game.outputs().len() == 0, game.exchanges().len() == 0,
+-        ensures s.valid(), s.applications() == game.applications(), s.outputs().len() == 0, s.exchanges().len() == 0, s.attempt_limit() == attempts, s.epoch_limit() == epochs,
++        ensures
++            s.enrollment() == registry::empty_enrollment(epochs as nat,attempts as nat),
++            s.valid(), s.applications() == game.applications(), s.outputs().len() == 0, s.exchanges().len() == 0, s.attempt_limit() == attempts, s.epoch_limit() == epochs,
+     {
+         Self { driver: Driver::new(epochs, attempts), game, rows: Vec::new(), projection: std::marker::PhantomData }
+     }
+@@ -135,7 +139,9 @@
+     // All other operations may change scheduling eligibility, never the output history.
+     pub fn control(&mut self, cmd: Command) -> (action: Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).exchanges() == old(self).exchanges(), final(self).outputs() == old(self).outputs(),
++        ensures
++            registry::registration(old(self).enrollment(),final(self).enrollment(),cmd,action),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).exchanges() == old(self).exchanges(), final(self).outputs() == old(self).outputs(),
+             final(self).attempt_limit() == old(self).attempt_limit(),
+             final(self).epoch_limit() == old(self).epoch_limit(),
+             !(action matches Action::Forward(call) && (call.channel == Input::InitiatorFirst || call.channel == Input::ResponderFlight)),
+@@ -148,7 +154,14 @@
+ 
+     pub fn first(&mut self, attempt: usize) -> (result: FirstResult)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).attempt_limit() == old(self).attempt_limit(),
++        ensures
++            match result {
++                FirstResult::Published(call,_) | FirstResult::Silent(call) => registry::owns_call(old(self).enrollment(),attempt,call),
++                _ => true,
++            },
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).attempt_limit() == old(self).attempt_limit(),
+             final(self).epoch_limit() == old(self).epoch_limit(),
+             final(self).exchanges() == old(self).exchanges(),
+             (result is Refused) == !old(self).permitted(Input::InitiatorFirst, attempt),
+@@ -181,7 +194,9 @@
+     // The result is for the reduction. A hit supplies no client ID or authorization.
+     pub fn responder(&mut self, context: usize, peer: FirstFlight) -> (decision: Option<Routed<G::Reply>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).outputs() == old(self).outputs(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).outputs() == old(self).outputs(),
+             final(self).attempt_limit() == old(self).attempt_limit(),
+             final(self).epoch_limit() == old(self).epoch_limit(),
+             decision.is_some() == old(self).permitted(Input::ResponderFlight, context),
+@@ -335,7 +350,11 @@
+ impl<G: TrafficOracle, P: PublicProjection> FlightHistory<G, P> {
+     pub fn application(&mut self, id: usize, input: In) -> (result: Option<AppResult>)
+         requires old(self).valid(),
+-        ensures final(self).valid(),
++        ensures
++            result matches Some(r) ==> registry::owns_call(old(self).enrollment(),id,r.call),
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(),
+             (result matches Some(r) ==> final(self).application_phase(input.channel_spec(), id) == r.output.phase(input.channel_spec())), final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(),
+             final(self).attempt_limit() == old(self).attempt_limit(),
+--- a/flight_sessions.rs
++++ b/flight_sessions.rs
+@@ -5,6 +5,7 @@
+ use flight_stream::{FirstWrite, ReadCut, StartWrite, Transfer};
+ use flight_stream::flight_history::{FirstFlight, HandshakeOracle, PublicProjection, Routed};
+ use flight_stream::flight_history::query_driver::{Action, Call, Command};
++use flight_stream::flight_history::query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -53,6 +54,7 @@
+ }
+ 
+ impl<G: HandshakeOracle, P: PublicProjection> Sessions<G, P> {
++    pub closed spec fn enrollment(&self) -> registry::Enrollment { self.readers.enrollment() }
+     pub closed spec fn outputs(&self) -> Seq<(Call, FirstFlight)> { self.readers.outputs() }
+     pub closed spec fn exchanges(&self) -> Seq<(Call, FirstFlight, Option<G::Reply>)> { self.readers.exchanges() }
+     pub closed spec fn slot(&self, context: usize) -> first_read_pool::SlotView { self.readers.slot(context) }
+@@ -101,14 +103,18 @@
+ 
+     pub fn new(game: G, epochs: usize, attempts: usize) -> (s: Self)
+         requires game.outputs().len() == 0, game.exchanges().len() == 0,
+-        ensures s.valid(), s.applications() == game.applications(), s.outputs().len() == 0, s.exchanges().len() == 0, s.limit() == attempts, s.sent() == 0,
++        ensures
++            s.enrollment() == registry::empty_enrollment(epochs as nat,attempts as nat),
++            s.valid(), s.applications() == game.applications(), s.outputs().len() == 0, s.exchanges().len() == 0, s.limit() == attempts, s.sent() == 0,
+     {
+         Self { readers: ReadPool::new(game, epochs, attempts), writes: Vec::new(), accepted: Ghost(Seq::empty()) }
+     }
+ 
+     pub fn control(&mut self, cmd: Command) -> (a: Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
++        ensures
++            registry::registration(old(self).enrollment(),final(self).enrollment(),cmd,a),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(), final(self).limit() == old(self).limit(),
+             forall|i: usize| #[trigger] final(self).cursor(i) == old(self).cursor(i),
+             if cmd is Epoch && a is Enrolled {
+@@ -126,7 +132,14 @@
+ 
+     pub fn publish(&mut self, attempt: usize) -> (p: Publication)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).limit() == old(self).limit(),
++        ensures
++            match p {
++                Publication::Started(call,_) | Publication::Silent(call) => registry::owns_call(old(self).enrollment(),attempt,call),
++                _ => true,
++            },
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).limit() == old(self).limit(),
+             final(self).exchanges() == old(self).exchanges(),
+             forall|c: usize| #[trigger] final(self).slot(c) == old(self).slot(c),
+             forall|i: usize| i < old(self).outputs().len() ==> #[trigger] final(self).cursor(i) == old(self).cursor(i),
+@@ -182,7 +195,9 @@
+ 
+     pub fn send(&mut self, row: usize, result: Transfer<usize>) -> (event: SendResult)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent() + match event {
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent() + match event {
+                 SendResult::Bytes(b) => b.len() as nat, _ => 0nat,
+             }, final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(), final(self).limit() == old(self).limit(),
+@@ -242,7 +257,9 @@
+ 
+     pub fn open(&mut self, context: usize) -> (opened: bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(),
+             forall|i: usize| #[trigger] final(self).cursor(i) == old(self).cursor(i),
+             forall|c: usize| c != context ==> #[trigger] final(self).slot(c) == old(self).slot(c),
+@@ -255,7 +272,9 @@
+ 
+     pub fn receive(&mut self, context: usize, event: Transfer<&[u8]>) -> (accepted: bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(),
+             forall|i: usize| #[trigger] final(self).cursor(i) == old(self).cursor(i),
+             forall|c: usize| c != context ==> #[trigger] final(self).slot(c) == old(self).slot(c),
+@@ -267,7 +286,9 @@
+ 
+     pub fn dispatch(&mut self, context: usize) -> (d: Option<Routed<G::Reply>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(), final(self).applications() == old(self).applications(), final(self).sent() == old(self).sent(), final(self).outputs() == old(self).outputs(),
+             forall|i: usize| #[trigger] final(self).cursor(i) == old(self).cursor(i),
+             forall|c: usize| c != context ==> #[trigger] final(self).slot(c) == old(self).slot(c),
+             d.is_some() == (first_read_pool::ready(old(self).slot(context))
+@@ -309,7 +330,11 @@
+ impl<G: TrafficOracle, P: PublicProjection> Sessions<G, P> {
+     pub fn application(&mut self, id: usize, input: In) -> (result: Option<AppResult>)
+         requires old(self).valid(),
+-        ensures final(self).valid(),
++        ensures
++            result matches Some(r) ==> registry::owns_call(old(self).enrollment(),id,r.call),
++
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(),
+             (result matches Some(r) ==> final(self).application_phase(input.channel_spec(), id) == r.output.phase(input.channel_spec())), final(self).outputs() == old(self).outputs(),
+             final(self).exchanges() == old(self).exchanges(), final(self).sent() == old(self).sent(),
+             final(self).registered() == old(self).registered(), final(self).read_bytes() == old(self).read_bytes(),
+--- a/flight_stream.rs
++++ b/flight_stream.rs
+@@ -3,6 +3,7 @@
+ pub mod flight_history;
+ use flight_history::{FirstFlight, FirstResult, FlightHistory, HandshakeOracle, PublicProjection, Routed};
+ use flight_history::query_driver as schedule;
++use flight_history::query_driver as registry;
+ use vstd::prelude::*;
+ 
+ verus! {
+@@ -31,7 +32,14 @@
+         history: &mut FlightHistory<G, P>, attempt: usize,
+     ) -> (result: StartWrite)
+         requires old(history).valid(),
+-        ensures final(history).valid(), final(history).applications() == old(history).applications(), final(history).exchanges() == old(history).exchanges(),
++        ensures
++            match result {
++                StartWrite::Published(call,_) | StartWrite::Silent(call) => registry::owns_call(old(history).enrollment(),attempt,call),
++                _ => true,
++            },
++
++            final(history).enrollment() == old(history).enrollment(),
++            final(history).valid(), final(history).applications() == old(history).applications(), final(history).exchanges() == old(history).exchanges(),
+             (result is Refused) == !old(history).permitted(schedule::Input::InitiatorFirst, attempt),
+             match result {
+                 StartWrite::Published(call, writer) => {
+@@ -208,7 +216,9 @@
+         self, history: &mut FlightHistory<G, P>,
+     ) -> (decision: Option<Routed<G::Reply>>)
+         requires self.valid(), old(history).valid(),
+-        ensures final(history).valid(), final(history).applications() == old(history).applications(), final(history).outputs() == old(history).outputs(),
++        ensures
++            final(history).enrollment() == old(history).enrollment(),
++            final(history).valid(), final(history).applications() == old(history).applications(), final(history).outputs() == old(history).outputs(),
+             (self.wire().len() != 52 ==> *final(history) == *old(history)),
+             decision.is_some() == (self.wire().len() == 52
+                 && old(history).permitted(schedule::Input::ResponderFlight, self.context())),
+--- a/query_driver.rs
++++ b/query_driver.rs
+@@ -100,8 +100,41 @@
+         }}
+     }
+ }
++// Ghost projection of the exact two executable books. Each client row
++// contains the context supplied to its successful Attempt command.
++pub struct Enrollment {
++    pub epochs: nat, pub contexts: Seq<usize>, pub epoch_cap: nat, pub attempt_cap: nat,
++}
++pub open spec fn empty_enrollment(e:nat,c:nat) -> Enrollment {
++    Enrollment { epochs:0, contexts:Seq::empty(), epoch_cap:e, attempt_cap:c }
++}
++pub open spec fn registration(before:Enrollment, after:Enrollment, cmd:Command, a:Action) -> bool {
++    match cmd {
++        Command::Epoch if before.epochs < before.epoch_cap =>
++            a == Action::Enrolled(before.epochs as usize)
++            && after == (Enrollment { epochs:before.epochs+1, ..before }),
++        Command::Attempt(ctx) if ctx < before.epochs && before.contexts.len() < before.attempt_cap =>
++            a == Action::Enrolled(before.contexts.len() as usize)
++            && after == (Enrollment { contexts:before.contexts.push(ctx), ..before }),
++        Command::Epoch | Command::Attempt(_) => a == Action::Refused && after == before,
++        _ => !(a is Enrolled) && after == before,
++    }
++}
++pub open spec fn owns_call(r:Enrollment, id:usize, call:Call) -> bool {
++    if client(call.channel) {
++        id < r.contexts.len() && call.session == id && call.context == r.contexts[id as int]
++            && call.context < r.epochs
++    } else {
++        id < r.epochs && call.context == id && call.session == 0
++    }
++}
+ pub struct Driver {epochs:Book,attempts:Book,boot:Phase,e:usize,c:usize}
+ impl Driver {
++    pub closed spec fn enrollment(&self) -> Enrollment {
++        Enrollment { epochs:self.epochs(), contexts:if self.attempts.slots.len() == 0 { Seq::empty() }
++                else { self.attempts.slots@.map_values(|s:Slot| s.owner) },
++            epoch_cap:self.epoch_limit(), attempt_cap:self.attempt_limit() }
++    }
+     pub closed spec fn valid(&self)->bool {
+         self.epochs.ok() && self.attempts.ok() && self.epochs.slots.len()<=self.e && self.attempts.slots.len()<=self.c
+         && forall|i:int| 0<=i<self.attempts.slots.len() ==> #[trigger] self.attempts.slots@[i].owner<self.epochs.slots.len()
+@@ -116,7 +149,9 @@
+         else {tally(self.epochs.log@,index(ch) as usize)}
+     }
+     pub fn new(e:usize,c:usize)->(s:Self)
+-        ensures s.valid(),s.epochs()==0,s.attempts()==0,s.epoch_limit()==e,s.attempt_limit()==c,
++        ensures
++            s.enrollment() == empty_enrollment(e as nat,c as nat),
++            s.valid(),s.epochs()==0,s.attempts()==0,s.epoch_limit()==e,s.attempt_limit()==c,
+             forall|ch:Input| #[trigger] s.queries(ch)==0,
+     {Driver{epochs:Book::empty(),attempts:Book::empty(),boot:Phase::Fresh,e,c}}
+ 
+@@ -144,7 +179,9 @@
+     }
+     fn enroll(&mut self,epoch:Option<usize>)->(a:Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
++        ensures
++            registration(old(self).enrollment(),final(self).enrollment(), match epoch {Some(e)=>Command::Attempt(e), None=>Command::Epoch}, a),
++            final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
+             forall|ch:Input| #[trigger] final(self).queries(ch)==old(self).queries(ch),
+             match epoch {
+                 None=>(a==Action::Enrolled(old(self).epochs() as usize))==(old(self).epochs()<old(self).epoch_limit()),
+@@ -159,7 +196,9 @@
+             Some(e)=>{
+                 let n=self.attempts.slots.len();
+                 if e>=self.epochs.slots.len() || n>=self.c {return Action::Refused;}
+-                self.attempts.insert(e);Action::Enrolled(n)
++                self.attempts.insert(e);
++                assert(self.enrollment().contexts =~= old(self).enrollment().contexts.push(e));
++                Action::Enrolled(n)
+             }
+         }
+     }
+@@ -214,7 +253,9 @@
+     }
+     fn ask(&mut self,ch:Input,id:usize)->(a:Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
+             a==if old(self).permitted(ch,id) {Action::Forward(old(self).label(ch,id))} else {Action::Refused},
+             forall|x:Input| #[trigger] final(self).queries(x)==old(self).queries(x)
+                 +(if a is Forward && x==ch {1nat} else {0}),
+@@ -227,6 +268,7 @@
+         if matches!(ch,Input::Start) {self.boot=Phase::Pending;}
+         else if init {self.attempts.change(id,j,Phase::Pending);}
+         else {self.epochs.change(id,j,Phase::Pending);}
++        assert(self.enrollment().contexts =~= old(self).enrollment().contexts);
+         proof {assert forall|x:Input| #[trigger] self.queries(x)==old(self).queries(x)+(if x==ch {1nat} else {0}) by {
+             let k=index(x) as usize;
+             if !matches!(ch,Input::Start) && client(x)==init && x!=Input::Start {
+@@ -250,7 +292,9 @@
+ 
+     fn feedback(&mut self,ch:Input,id:usize,f:Feedback)->(a:Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
++        ensures
++            final(self).enrollment() == old(self).enrollment(),
++            final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
+             (a == Action::Recorded ==> final(self).application_phase(ch,id) == (if f == Feedback::Output { AppPhase::Open } else { AppPhase::Closed })),
+             a==if old(self).accepts_feedback(ch,id,f) {Action::Recorded} else {Action::Refused},
+             forall|x:Input| #[trigger] final(self).queries(x)==old(self).queries(x),
+@@ -265,6 +309,7 @@
+         if matches!(ch,Input::Start) {self.boot=p;}
+         else if init {self.attempts.change(id,j,p);}
+         else {self.epochs.change(id,j,p);}
++        assert(self.enrollment().contexts =~= old(self).enrollment().contexts);
+         Action::Recorded
+     }
+ 
+@@ -277,7 +322,10 @@
+ 
+     pub fn step(&mut self, cmd:Command)->(result:Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
++        ensures
++            registration(old(self).enrollment(),final(self).enrollment(),cmd,result),
++            result matches Action::Forward(call) ==> (traffic(call.channel) ==> owns_call(old(self).enrollment(),lane(call),call)),
++            final(self).valid(),final(self).intact(old(self)),final(self).retains(old(self)),
+             final(self).attempt_limit()==old(self).attempt_limit(), final(self).epoch_limit()==old(self).epoch_limit(),
+             if let Action::Forward(call)=result {
+                 &&& final(self).application_phase(call.channel, lane(call)) == AppPhase::Pending

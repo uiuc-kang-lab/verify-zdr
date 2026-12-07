@@ -1,0 +1,8 @@
+[build]
+# Match the backend choices in Intrinsic's published wrapper builds. This does
+# not select their target, compiler, fixed addresses, or machine-code bytes.
+rustflags = [
+    "--cfg", 'sha2_backend="soft"',
+    "--cfg", 'chacha20_backend="soft"',
+    "--cfg", 'poly1305_backend="soft"',
+]

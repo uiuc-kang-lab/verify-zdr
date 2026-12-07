@@ -1,0 +1,79 @@
+{
+  "examples": {
+    "applicable_pairs_of_signed_bounds": 13900,
+    "cap_fraction": "73622767/483084800",
+    "equal_counts_and_zero_bound": 0,
+    "monotone_rational_polynomials": 84,
+    "reciprocal_contribution": "6/1024",
+    "saturated_at_mass": 11,
+    "signed_assignments": 25350,
+    "subunit_floor": 4
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_joint_game.py": "a53f3ef7594c1222c1a1bebdadb464dbbfb88df0a337eff54438b917b88e9434",
+    "proof/ideal-attestation/check_packet_advantage_arithmetic.py": "987d9315df7b6f6be0a3b0001bbf8ec3a5aeb089525be2cd2bf77ac1b1b87a6d",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/ideal-attestation/packet_advantage_arithmetic_vectors.py": "c43787b09672e14232f5d0adc146e705b53f4b987138cc4c16b5a359f8bb42ae",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "tee/boundary/src/receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/joint_header_callback_bound_evidence.json": "fbbfcd8ce4df5b371377680c5bd93a07d8f860fdcb3235f7c93e77195aa539e8"
+  },
+  "semantic_controls": {
+    "discard_earlier_monomials": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "appended"
+    },
+    "discard_trivial_mass_cap": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "quantized"
+    },
+    "double_fair_challenge_allowance": {
+      "diagnostic": "requires not satisfied",
+      "function": "signed_bound"
+    },
+    "drop_resource_exponent": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "factor_push"
+    },
+    "duplicate_leaf_denominator": {
+      "diagnostic": "assertion failed",
+      "function": "common_denominator"
+    },
+    "erase_positive_reciprocal": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "reciprocal"
+    },
+    "lose_rational_leaf_domination": {
+      "diagnostic": "assertion failed",
+      "function": "polynomial_bound"
+    },
+    "omit_complemented_driver_bound": {
+      "diagnostic": "precondition not satisfied",
+      "function": "packet_budget"
+    },
+    "permit_counts_above_cap": {
+      "diagnostic": "precondition not satisfied",
+      "function": "product_increases"
+    },
+    "round_allowance_up": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "quantized"
+    },
+    "round_before_scaling_mass": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "quantized"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_packet_arithmetic": 33,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

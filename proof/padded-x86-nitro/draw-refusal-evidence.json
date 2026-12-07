@@ -1,0 +1,91 @@
+{
+  "inputs_sha256": {
+    "draw_refusal.py": "c1d5f933d4289e84549f216c297d23cc4d2ecba002b0d2daf1defc5bcdd72ab2",
+    "entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "request_wire.py": "ddfc1204772a43c05718a3a1764492d13f829e6a6561d05d3c76241d5416dc5b"
+  },
+  "partial_prefix_range": [
+    0,
+    31
+  ],
+  "rejected_changes": [
+    "return_present_offer",
+    "return_ready_channel"
+  ],
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f",
+  "wire": [
+    {
+      "allocations": [
+        [
+          "alloc",
+          0,
+          8
+        ],
+        [
+          "realloc",
+          8,
+          16
+        ],
+        [
+          "zeroed",
+          0,
+          12288
+        ],
+        [
+          "free",
+          12288,
+          0
+        ],
+        [
+          "free",
+          16,
+          0
+        ]
+      ],
+      "errno": 90,
+      "error_code": 7,
+      "instructions": 399,
+      "returned_to": "0x21c9f",
+      "syscall_pc": "0xa44cf",
+      "wire_bytes": 10,
+      "zero_at_free": 12288
+    },
+    {
+      "allocations": [
+        [
+          "alloc",
+          0,
+          8
+        ],
+        [
+          "realloc",
+          8,
+          16
+        ],
+        [
+          "zeroed",
+          0,
+          12288
+        ],
+        [
+          "free",
+          12288,
+          0
+        ],
+        [
+          "free",
+          16,
+          0
+        ]
+      ],
+      "errno": 5,
+      "error_code": 8,
+      "instructions": 399,
+      "returned_to": "0x21c9f",
+      "syscall_pc": "0xa44cf",
+      "wire_bytes": 10,
+      "zero_at_free": 12288
+    }
+  ],
+  "worker_cases": 130
+}

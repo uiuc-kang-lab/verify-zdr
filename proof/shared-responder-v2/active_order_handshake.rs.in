@@ -1,0 +1,39 @@
+    pub open spec fn order_bound(&self,socket:int,o:Order)->bool {
+        let slot=self.hub().slots()[socket];
+        let a=o.ep().attempt;
+        &&& slot.binding().attempt==Some(a)
+        &&& slot.binding().first_at==Some(o.first())
+        &&& slot.binding().finish_at==Some(o.finish())
+        &&& a<self.hub().clients().approvals().len()
+        &&& self.hub().clients().approvals()[a as int].accepted==o.approval()
+    }
+
+    /// The order at an active seat retains both flight locations from this socket.
+    pub proof fn active_order_handshake(&self,socket:usize)
+        requires self.valid(),socket<self.seats().len(),self.seats()[socket as int].account() is Active,
+        ensures ({
+            let w=self.seats()[socket as int].account()->Active_0;let o=w.order();
+            let s=self.hub().slots()[socket as int];let ep=o.ep();let d=self.hub().clients().approvals()[ep.attempt as int];
+            &&& o.socket()==socket && self.order_bound(socket as int,o) && s.view().phase==client_stream_io::Phase::Connected
+            &&& d.source().context==ep.context && (ep.request,ep.response)==s.binding().caps
+            &&& ep.model==d.accepted.deployment@[1] && o.approval()==d.accepted
+            &&& s.binding().session==Some(confined_boundary::handshake::Session{key:o.approval().key,binding:o.approval().binding})
+            &&& 0<=o.first()<o.finish()<o.cut().len()<=self.log().len()
+            &&& self.log()[o.first()]==o.cut()[o.first()] && self.log()[o.finish()]==o.cut()[o.finish()]
+            &&& self.log()[o.first()]==(Call{channel:Input::InitiatorFirst,context:ep.context,session:ep.attempt},Payload::First,Answer::First(s.view().first))
+            &&& ep.second@==s.view().input
+            &&& self.log()[o.finish()]==(Call{channel:Input::InitiatorFinish,context:ep.context,session:ep.attempt},Payload::Finish(ep.second),Answer::Finished)
+        }),
+    {
+        let seat=self.seats()[socket as int]; let w=seat.account()->Active_0; let o=w.order();
+        let s=self.hub().slots()[socket as int]; let e=o.ep();
+        assert(self.order_bound(socket as int,o));
+        assert(seat.valid::<C>(self.log()));
+        assert(w.valid::<C>());
+        assert(o.valid());
+        assert(o.cut().is_prefix_of(w.cut()));
+        assert(w.cut().is_prefix_of(self.log()));
+        assert(client_stream::bound(s.view(),s.binding(),self.hub().clients().approvals(),self.log()));
+        assert(o.cut()[o.first()]==w.cut()[o.first()] && w.cut()[o.first()]==self.log()[o.first()]);
+        assert(o.cut()[o.finish()]==w.cut()[o.finish()] && w.cut()[o.finish()]==self.log()[o.finish()]);
+    }

@@ -1,0 +1,61 @@
+use confined_boundary::effects::measured_prelude::owned as enrollment;
+use confined_boundary::composition::{self as enrolled_composition,Handler as EnrolledHandler};
+verus! {
+pub open spec fn authorized_write<K:Aead,C:Aead,H:EnrolledHandler,D:Aead>(
+    before:enrollment::Ready<C,H>,after:enrollment::Ready<C,H>,ticket:enrollment::Ticket<D>,
+    m:issued_outputs::Material,w:ExternalWriter,record:Seq<u8>,
+)->bool {
+    &&& w.ciphertext()==K::seal_model(m.send@,0,Seq::empty(),record)
+    &&& exists|buf:Seq<u8>,end:confined_boundary::Completion|
+        after.producer().calls()==before.producer().calls().push((ticket.submitted().skip(9),buf,end))
+        && before.producer().allowed(ticket.submitted().skip(9),buf,end)
+        && enrolled_composition::response_for(ticket.submitted(),buf,end,record,before.limits().1 as usize)
+}
+impl IssuedPeer {
+    pub fn answer_ticket<K:Aead,C:Aead,H:EnrolledHandler,D:Aead>(self,mut primitive:K,
+        owner:&mut enrollment::Ready<C,H>,ticket:enrollment::Ticket<D>)->(res:(Option<ExternalWriter>,Ghost<Option<Seq<u8>>>))
+        requires self.valid(),old(owner).producer().ready(),ticket.minted(),
+        ensures final(owner).consumed()==(old(owner).consumed() || ({
+            let wire=self.prefix().skip(4);
+            &&& self.state()==ReadState::Ready && 25<=wire.len()<=65535
+            &&& matches_issued_request::<K,D>(ticket,self.assignment(),self.source(),wire)
+            &&& enrollment::matches(*old(owner),ticket,wire)
+        })),
+        final(owner).producer().calls()!=old(owner).producer().calls() ==> ({
+            let m=self.source();let a=self.assignment();let wire=self.prefix().skip(4);
+            &&& self.state()==ReadState::Ready && self.prefix()==application_frame::frame(wire)
+            &&& a.context==self.epoch().context() && a.session==self.epoch().session()
+            &&& m.context==a.context+1 && matches_issued_request::<K,D>(ticket,a,m,wire)
+            &&& enrollment::invocation(*old(owner),ticket,wire,final(owner).producer())
+        }),
+        res.0.is_some()==(res.1@ matches Some(record) && 10<=record.len()<=application_frame::RESPONSE_BODY+10),
+        res.1@.is_some() ==> final(owner).consumed() && final(owner).producer().calls()!=old(owner).producer().calls(),
+        res.0 matches Some(w) ==> ({
+            &&& final(owner).consumed() && w.valid() && w.assignment()==self.assignment() && w.cursor()==0
+            &&& w.wire()==application_frame::frame(w.ciphertext())
+            &&& authorized_write::<K,C,H,D>(*old(owner),*final(owner),ticket,self.source(),w,res.1@.unwrap())
+        }),
+    {
+        let Some(p)=self.ready.open_packet(&mut primitive) else{return (None,Ghost(None));};
+        let Some(g)=enrollment::packet_grant(owner,ticket,p.assignment.owner,p.assignment.session,
+            &p.material.first,&p.second,&p.wire,&p.plain) else{return (None,Ghost(None));};
+        assert(owner.consumed());
+        proof {
+            let (buf,end)=choose|buf:Seq<u8>,end:confined_boundary::Completion|
+                owner.producer().calls()==old(owner).producer().calls().push((p.plain@.skip(9),buf,end))
+                && old(owner).producer().allowed(p.plain@.skip(9),buf,end)
+                && enrolled_composition::response_for(p.plain@,buf,end,g.record(),old(owner).limits().1 as usize);
+            assert(owner.producer().calls().len()==old(owner).producer().calls().len()+1);
+        }
+        let ghost record=g.record();
+        let out=p.seal_grant(primitive,g);
+        let ghost snapshot=out;
+        proof {if let Some(w)=snapshot {assert(authorized_write::<K,C,H,D>(*old(owner),*owner,ticket,self.source(),w,record));}}
+        (out,Ghost(Some(record)))
+    }
+}
+pub open spec fn matches_issued_request<K:Aead,D:Aead>(t:enrollment::Ticket<D>,a:Assignment,m:issued_outputs::Material,wire:Seq<u8>)->bool {
+    &&& t.who()==a.owner && t.link()==(a.session,seq![m.first@,m.second@]) && t.sealed()==wire
+    &&& K::open_model(m.receive@,0,Seq::empty(),wire)==Some(t.submitted())
+}
+}

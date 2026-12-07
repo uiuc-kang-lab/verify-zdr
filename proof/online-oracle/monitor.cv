@@ -1,0 +1,37 @@
+(* The shared loss flag is set by verification of a new original signed input
+   on a monitored leaf, or by a submitted SHA-256 collision on raw input bytes.
+   The source extractor supplies the 159-byte or 161-byte preimage pair. *)
+type keyseed [large, fixed].
+type pkey [bounded].
+type skey [bounded].
+type signature.
+type hashkey [large, fixed].
+type digest384 [fixed].
+proba Psign.
+proba Pkeycoll.
+proba Psha384.
+expand UF_CMA_proba_signature(keyseed,pkey,skey,digest384,signature,skgen,pkgen,sign,check,Psign,Pkeycoll).
+expand CollisionResistant_hash_1(hashkey,bitstring,digest384,H,hash_oracle,Psha384).
+
+type word32 [fixed].
+type key256 [large,fixed].
+proba Psha256.
+expand CollisionResistant_hash_1(key256,bitstring,word32,H256,h256oracle,Psha256).
+const unrelated:bitstring.
+param Nleaf,Nissue,Ncheck,Npair.
+channel start,leaf,issue,verify,compare.
+table signatures(pkey,bitstring).
+event loss().
+query event(loss()) ==> false.
+process
+  in(start,());new hk:hashkey;new h256:key256;out(start,(hk,h256));
+  ((! Nleaf in(leaf,());new seed:keyseed;let pk=pkgen(seed) in out(leaf,pk);
+    ((! Nissue in(issue,raw:bitstring);
+          insert signatures(pk,raw);
+          let sig=sign(H(hk,raw),skgen(seed)) in out(issue,sig))
+     |(! Ncheck in(verify,(inp:bitstring,s:signature));
+          if check(H(hk,inp),pk,s) then
+          (get signatures(=pk,=inp) in out(verify,true) else event loss();out(verify,false))
+          else out(verify,false))))
+   |(! Npair in(compare,(x:bitstring,y:bitstring));
+         if x<>y && H256(h256,x)=H256(h256,y) then (event loss();out(compare,true)) else out(compare,false)))

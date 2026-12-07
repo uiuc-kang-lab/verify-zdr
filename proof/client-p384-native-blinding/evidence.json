@@ -1,0 +1,487 @@
+{
+  "capture": {
+    "bytes": 48,
+    "clear_call": "0x3ac820",
+    "import_call": "0x3ac800",
+    "private_call": "0x3ac6b0",
+    "private_mode": 2,
+    "range_draw_call": "0x3ac9f0",
+    "strength": 0
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "field_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+  "import_classes": {
+    "grow": 49,
+    "null_growth": 48,
+    "reuse": 49
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/client-cose-signature/machine.py": "0ca45903e205d73f282f5a59a5849bb383a9572023cbf8a445297dceef93e192",
+    "proof/client-entropy/check_rng.py": "cda4c4f8ecf4cd33bf981b903c69af2c2eba4edee9800c1829cb36db1f36260c",
+    "proof/client-entropy/consumer.py": "c51db4d9668a2264e840b9e5519271a6e8a7b14d3608e064cc09510d45434d41",
+    "proof/client-entropy/transition.py": "4903fcff61248f16d2e44d079629b876f2cd5fde86a0e2ccba44607eb2d32ee6",
+    "proof/client-p384-field-add/native.py": "7473dc61dbc202dd10a4cbfec05b362d5726f18191977afbb2311808207e2073",
+    "proof/client-p384-import/check.py": "feb1a8209c61f018bfe10b1b57247d6a66f79206c5f9d7d9aa19d236d3eea669",
+    "proof/client-p384-import/machine.py": "77137d9252d1e5cf2175e4168369007dcc7f73b126fdf66494e15a65ef2bcdc7",
+    "proof/client-p384-import/native.py": "3c3671919c4cef847bf3b300f4d25295cdcb2eff9c707e51c17e5f6d8f713de8",
+    "proof/client-p384-native-blinding/README.md": "2eafd0b898467fd2cdfa79dc549aac0b746d104275a1442164ff6f3a57e7e0af",
+    "proof/client-p384-native-blinding/check.py": "462e9882039c8268baae65db656e1ab9f28cecba96e353dbb9c1b56bc8b30616",
+    "proof/client-p384-native-blinding/draw.py": "99aa97cf79b97fa6e736cd1b621dda7b2b0918c144e0ae180f4152638d64e305",
+    "proof/client-p384-native-blinding/history.rs": "8ab191b6900481310cf8ce6e729828fa37aa3abf7c481b82b7ba26b2a9f1a39d",
+    "proof/client-p384-native-blinding/importer.py": "3c7e3ac284f1f649a8391197b63efa39e956680449d57e5052027c06c9e30986",
+    "proof/client-p384-native-blinding/observe_rng.py": "7d8dd08966b35914939f398483702c16e20ca750ac06d87b0bbee3c7ad4629fe",
+    "proof/client-p384-point-blind/public.c": "31d2e28074b1b801ade47571478d26ca6cd1ea5be04049fd28582f8a3b2fd165",
+    "proof/client-p384-signature-input/execution.py": "a25d9ea50ccd751ced0db8540baeec48e658bb2534eb65c492d97a88f36eb789",
+    "proof/client-p384-signature-input/import_replay.py": "6fee81e68c37f9cab78e49b2486cdf30708b9ba798afe17eade71b85d3107ba1",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/equation.py": "154a87e2f4ee9251ef1cf8b6102e73f5f3f59adac0fe6885d28d531fa0314a13",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "linked_symbols": {
+    "BN_bin2bn": [
+      "0x3a690c",
+      12,
+      "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+    ],
+    "CRYPTO_clear_free": [
+      "0x429d58",
+      124,
+      "707870dc8cf35057878ef0c39d7515cdeb1748ef8460ca81772812ca2c6bce0b"
+    ],
+    "CRYPTO_malloc": [
+      "0x4296d4",
+      176,
+      "3542a502bef94bbd26c03c32cf76763735adb571e8020b16ba9d8b724e1e94af"
+    ],
+    "EVP_RAND_generate": [
+      "0x444eac",
+      164,
+      "6e2b56c37d1dfab0d654f5092a8c8b1ec4b96fc22bf1203283fc3add5e5d8dc0"
+    ],
+    "OPENSSL_cleanse": [
+      "0x41f080",
+      88,
+      "b9654bf350a8b4b0bf5d75971439ecd4878a2209ee067cc4b64d650842b3f390"
+    ],
+    "RAND_OpenSSL": [
+      "0x446874",
+      12,
+      "12080b25b9cbcb2a74108a7885f4854f0045969c594b14b13d7f962085adb1f4"
+    ],
+    "RAND_get_rand_method": [
+      "0x445498",
+      176,
+      "4059ac7a913e5046a7205ea865cdb8e6d021d60b98169f75845f3d7e85528ab0"
+    ],
+    "RAND_priv_bytes_ex": [
+      "0x445584",
+      332,
+      "69368d5a751551e040ea9d73882382e39d90a7d6d47a890c93ac5c3832f21c73"
+    ],
+    "bin2bn": [
+      "0x3a6918",
+      940,
+      "d79cbfd0c8fc5bf4e4e0128f7f7c40ea629568b2f9662586d4ae607ce1d284d6"
+    ],
+    "bn_expand2": [
+      "0x3a6540",
+      304,
+      "b8dbf94b8acd2c75b56c0164f218035e2009c268c075fbd54741da3c7d4475eb"
+    ],
+    "bnrand": [
+      "0x3ac61c",
+      664,
+      "a867d837013d219e572f905a3a53a5842d84a4802093b0c2bd3e0dd9092d795f"
+    ],
+    "bnrand_range": [
+      "0x3ac8d4",
+      544,
+      "ab74f4ca104e664e9dae5858f634ca52340a9b8cf5a8de98d1a12928522693ce"
+    ],
+    "ossl_bn_get_libctx": [
+      "0x3a32cc",
+      12,
+      "aa7ccee3bf5a6af47937dfea4b43cbc882f9447c7ecd03186163c0dc7608bd00"
+    ],
+    "ossl_ec_GFp_simple_blind_coordinates": [
+      "0x3d4da8",
+      424,
+      "8e319b1317e1bfa86b3503d0e5ab137c7ad30f3f34d8b7fcdb09dc9de0d44a55"
+    ],
+    "ossl_lib_ctx_get_data": [
+      "0x4205e0",
+      328,
+      "e73eb555037dc5936738fb4916d0a942534d36b5897281ab80c3bf9466e71bcc"
+    ],
+    "ossl_provider_random_bytes": [
+      "0x432664",
+      24,
+      "f8a177b3e934d0e1d94c05a094c29bcb6eee4a98329efe13c121d78a739c7f8a"
+    ],
+    "rand_get0_private": [
+      "0x4456d0",
+      192,
+      "a05432436a6b0ce9817e33a8ce11d212638655bcc3ff4552027fe36499927320"
+    ]
+  },
+  "native": {
+    "cortex-a53": {
+      "archive": [
+        {
+          "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        }
+      ],
+      "coordinates": {
+        "cases": 5,
+        "observed_actual_import_bytes_per_case": 48,
+        "same_draw_satisfies_coordinate_equations": [
+          "X*l^2",
+          "Y*l^3",
+          "Z*l"
+        ]
+      }
+    },
+    "max": {
+      "archive": [
+        {
+          "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        },
+        {
+          "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+          "private_DRBG_to_same_buffer": true,
+          "signature_verified": true
+        }
+      ],
+      "coordinates": {
+        "cases": 5,
+        "observed_actual_import_bytes_per_case": 48,
+        "same_draw_satisfies_coordinate_equations": [
+          "X*l^2",
+          "Y*l^3",
+          "Z*l"
+        ]
+      }
+    }
+  },
+  "parents_sha256": {
+    "proof/client-p384-blind-growth/evidence.json": "aa74ef4c1893559fa6ca093a82ada2b17320fca246a5d528457f097acf694af0",
+    "proof/client-p384-import/evidence.json": "3dae8fc081ab686233e295532df5b682a4a5246256472926ee568cb638c7733c",
+    "proof/client-p384-point-blind/evidence.json": "3b2b1f8d1536f78efcd6eb7ed195632f9b0eeaeccdbb2f241afa2ee809a7ad02",
+    "proof/client-p384-signature-input/evidence.json": "0e9163ccb4c4c55a6e8771cb1f2ba7b120f67184159596819bfb8207802ef70a",
+    "proof/p384-native-point-combination/evidence.json": "03532f0f970a57d8874d64e1c9f9df7b3cb19c8f5ac57452e1b3d8bda069ff40"
+  },
+  "private_draw": {
+    "allocation failure": {
+      "events": [
+        "allocate"
+      ],
+      "status": 0,
+      "steps": 67,
+      "symbolic_claims": 33
+    },
+    "import failure": {
+      "events": [
+        "allocate",
+        "private",
+        "import",
+        "free"
+      ],
+      "status": 0,
+      "steps": 133,
+      "symbolic_claims": 101
+    },
+    "private failure": {
+      "events": [
+        "allocate",
+        "private",
+        "free"
+      ],
+      "status": 0,
+      "steps": 118,
+      "symbolic_claims": 48
+    },
+    "success": {
+      "events": [
+        "allocate",
+        "private",
+        "import",
+        "free"
+      ],
+      "status": 1,
+      "steps": 133,
+      "symbolic_claims": 102
+    }
+  },
+  "private_provider": {
+    "legacy": {
+      "absent callback": {
+        "calls": [
+          "method",
+          "new error",
+          "error location",
+          "error value"
+        ],
+        "steps": 39,
+        "symbolic_claims": 28
+      },
+      "legacy bytes": {
+        "calls": [
+          "method"
+        ],
+        "steps": 29,
+        "symbolic_claims": 28
+      }
+    },
+    "null": {
+      "absent DRBG": {
+        "calls": [
+          "method",
+          "context",
+          "DRBG"
+        ],
+        "steps": 26,
+        "symbolic_claims": 29
+      },
+      "absent context": {
+        "calls": [
+          "method",
+          "context"
+        ],
+        "steps": 20,
+        "symbolic_claims": 24
+      },
+      "built-in DRBG": {
+        "calls": [
+          "method",
+          "context",
+          "DRBG"
+        ],
+        "steps": 32,
+        "symbolic_claims": 32
+      },
+      "registered provider": {
+        "calls": [
+          "method",
+          "context"
+        ],
+        "steps": 27,
+        "symbolic_claims": 29
+      }
+    },
+    "ordinary": {
+      "absent DRBG": {
+        "calls": [
+          "method",
+          "context",
+          "DRBG"
+        ],
+        "steps": 33,
+        "symbolic_claims": 29
+      },
+      "absent context": {
+        "calls": [
+          "method",
+          "context"
+        ],
+        "steps": 27,
+        "symbolic_claims": 24
+      },
+      "built-in DRBG": {
+        "calls": [
+          "method",
+          "context",
+          "DRBG"
+        ],
+        "steps": 39,
+        "symbolic_claims": 32
+      },
+      "registered provider": {
+        "calls": [
+          "method",
+          "context"
+        ],
+        "steps": 34,
+        "symbolic_claims": 29
+      }
+    }
+  },
+  "range_step": {
+    "below prime": {
+      "comparison_calls": 1,
+      "cut": "0x3ac974",
+      "symbolic_claims": 8
+    },
+    "exhausted": {
+      "comparison_calls": 0,
+      "cut": "0x3aca1c",
+      "symbolic_claims": 4
+    },
+    "failed": {
+      "comparison_calls": 0,
+      "cut": "0x3ac974",
+      "symbolic_claims": 3
+    },
+    "over range": {
+      "comparison_calls": 1,
+      "cut": "0x3ac9d4",
+      "symbolic_claims": 8
+    }
+  },
+  "schema": 1,
+  "scope": {
+    "proves_DRBG_entropy": false,
+    "proves_operator_release": false,
+    "proves_outer_termination": false,
+    "requires_ordinary_clear_free": true,
+    "requires_post_draw_storage_for_scaling": true,
+    "requires_private_provider_output_frame": true,
+    "requires_valid_borrowed_storage": true
+  },
+  "semantic_controls": {
+    "compare_exhausted_draw": {
+      "failed_claim": "comparison after failed or exhausted",
+      "pc": "0x3ac9fc"
+    },
+    "discard_high_octet": {
+      "failed_claim": "original provider octet",
+      "pc": "0x3ac7d8"
+    },
+    "discard_origin_index": {
+      "failed_claim": "Verus postcondition"
+    },
+    "import_negative_status": {
+      "failed_claim": "import after unsuccessful",
+      "pc": "0x3ac6b8"
+    },
+    "lose_DRBG_length": {
+      "failed_claim": "x2 at",
+      "pc": "0x445664"
+    },
+    "reallocate_same_width": {
+      "failed_claim": "Verus postcondition"
+    },
+    "store_count_during_cleanse": {
+      "failed_claim": "cleared octet",
+      "pc": "0x41f0c0"
+    },
+    "use_public_provider_mode": {
+      "failed_claim": "x1 at",
+      "pc": "0x44560c"
+    },
+    "wrong_exhaustion": {
+      "failed_claim": "Verus postcondition"
+    }
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "storage": {
+    "combined_maximum_limb_requests": 8,
+    "combined_requested_limb_bytes": 472,
+    "maximum_draw_limb_bytes": 48,
+    "maximum_draw_limb_growth_requests": 1,
+    "post_draw_limb_allocations": 7,
+    "post_draw_limb_bytes": 424,
+    "temporary_bytes_per_attempt": 48
+  },
+  "strict_verus_obligations": 12,
+  "theorems": [
+    "magnitude_bound",
+    "same_value_same_encoding",
+    "exact_first_return",
+    "choose_last",
+    "at_most_one_expansion",
+    "requested_bytes"
+  ],
+  "tools_sha256": {
+    "capstone": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "llvm19": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "wnaf": {
+    "nonzero_scaling": "BLIND_LINKED_P384",
+    "partial_field_failure_may_return_one": true,
+    "range_failure": {
+      "field_calls": 0,
+      "same_coordinates_and_flag": true,
+      "status": 1
+    },
+    "site": "0x3c9998"
+  }
+}

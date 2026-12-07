@@ -1,0 +1,185 @@
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Flow {
+    Synchronous,
+    Parked,
+    ClassOnly,
+    NoNormalGuess,
+}
+
+fn prompt(socket: usize) -> Vec<u8> {
+    let text: &[u8] = if socket == 0 { b"hello" } else { b"world" };
+    [b"ZNR1".as_slice(), &1u32.to_be_bytes(), text].concat()
+}
+
+struct PublicConstant {
+    socket: usize,
+    body: Option<u32>,
+}
+impl owned_application::causal_sizing::PublicSizing for PublicConstant {
+    type Past = (usize, Option<u32>);
+    fn choose(&self, socket: usize) -> Option<u32> {
+        if self.socket == socket {
+            self.body
+        } else {
+            None
+        }
+    }
+}
+fn public_size(socket: usize, body: Option<u32>) -> owned_application::causal_sizing::Decision {
+    owned_application::causal_sizing::decide(&PublicConstant { socket, body }, socket)
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Released {
+    socket: usize,
+    context: usize,
+    operand: usize,
+    frame: Vec<u8>,
+    receipt: Vec<u8>,
+    record: Vec<u8>,
+}
+#[derive(Debug)]
+struct Observations {
+    activations: Vec<(usize, u8, usize)>,
+    polls: Vec<(usize, i32, bool)>,
+    parked_counts: Vec<(usize, usize, usize, usize)>,
+    releases: BTreeMap<usize, Released>,
+    submitted: Vec<(usize, usize)>,
+}
+
+fn local_channels() -> IoResult<[(UnixStream, UnixStream); 2]> {
+    Ok([UnixStream::pair()?, UnixStream::pair()?])
+}
+// The normal local half-close triggers the selected service's existing cancellation check.
+fn service_poll(fd: std::os::fd::RawFd) -> (i32, i16, bool) {
+    include!("observed_service_poll.rs")
+}
+
+macro_rules! start {
+    (real,$game:expr,$route:expr,$handler:expr) => {
+        app::Sessions::new($game, $route, $handler, 2, 2)
+    };
+    (comparison,$game:expr,$route:expr,$handler:expr) => {
+        app::Sessions::new(
+            $game,
+            $route,
+            $handler,
+            2,
+            2,
+            app::socket_prediction::Prediction {
+                request_body: 13,
+                response_body: 5,
+            },
+        )
+    };
+}
+macro_rules! split {
+    (real,$app:expr,$enabled:expr,$socket:expr,$decision:expr,$deadlines:expr) => {
+        $app.observed_prepared($enabled, $decision, $deadlines)
+    };
+    (comparison,$app:expr,$enabled:expr,$socket:expr,$decision:expr,$deadlines:expr) => {
+        $app.submit_prepared_causal($enabled, $decision)
+    };
+}
+macro_rules! sync {
+    (real,$app:expr,$socket:expr,$decision:expr) => {
+        $app.respond_real_cut(true, $decision)
+    };
+    (comparison,$app:expr,$socket:expr,$decision:expr) => {
+        $app.respond_causal(true, $decision)
+    };
+}
+macro_rules! endpoint {
+    ($module:ident,$dispatcher:ident,$body:literal) => {
+        mod $module {
+            use super::*;
+            use app::{Checkpoint, InputStep, Outcome as ResultKind, Output as Lane, Place, ReadEnd};
+            use $dispatcher as app;
+            include!("handoff_inbox.rs");
+            include!($body);
+        }
+    };
+}
+endpoint!(source_world, owned_application, "handoff_real_arm.rs");
+endpoint!(
+    comparison_world,
+    committed_application,
+    "handoff_comparison_arm.rs"
+);
+
+pub(super) fn trials(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment) {
+    for comparison in [false, true] {
+        let run = if comparison {
+            comparison_world::run
+        } else {
+            source_world::run
+        };
+        let synchronous = run(Flow::Synchronous, weights, model, d);
+        let parked = run(Flow::Parked, weights, model, d);
+        assert_eq!(synchronous.releases, parked.releases);
+        assert_eq!(synchronous.activations, [(1, 2, 0), (0, 0, 5)]);
+        assert_eq!(parked.activations, [(0, 0, 5), (1, 2, 0)]);
+        assert_eq!(parked.parked_counts, [(1, 0, 0, 0), (2, 0, 0, 0)]);
+        let class_only = run(Flow::ClassOnly, weights, model, d);
+        assert_eq!(class_only.activations, parked.activations);
+        assert_eq!(class_only.parked_counts, parked.parked_counts);
+        if comparison {
+            assert_eq!(class_only.submitted, [(1, 15)]);
+            assert_eq!(class_only.releases.len(), 1);
+            assert_eq!(class_only.releases[&0], synchronous.releases[&0]);
+        } else {
+            assert_eq!(class_only.submitted, synchronous.submitted);
+            assert_eq!(class_only.releases, synchronous.releases);
+        }
+        let no_guess = run(Flow::NoNormalGuess, weights, model, d);
+        assert_eq!(no_guess.activations, parked.activations);
+        assert_eq!(no_guess.parked_counts, parked.parked_counts);
+        if comparison {
+            assert_eq!(no_guess.submitted, [(0, 10)]);
+            assert_eq!(no_guess.releases.len(), 1);
+            assert_eq!(no_guess.releases[&1], synchronous.releases[&1]);
+        } else {
+            assert_eq!(no_guess.submitted, synchronous.submitted);
+            assert_eq!(no_guess.releases, synchronous.releases);
+        }
+        assert_eq!(synchronous.submitted, [(0, 10), (1, 15)]);
+        assert_eq!(parked.submitted, synchronous.submitted);
+        let ordinary_polls = parked.polls.iter().filter(|(s, _, _)| *s == 0).count();
+        let cancelled_polls = parked.polls.iter().filter(|(s, _, _)| *s == 1).count();
+        assert!(ordinary_polls > 0 && cancelled_polls > 0);
+        assert!(parked.polls.iter().all(|(s, n, c)| if *s == 0 {
+            *n == 0 && !*c
+        } else {
+            *n == 1 && *c
+        }));
+        assert_eq!(
+            synchronous.polls.iter().filter(|(s, _, _)| *s == 0).count(),
+            ordinary_polls
+        );
+        assert_eq!(
+            synchronous.polls.iter().filter(|(s, _, _)| *s == 1).count(),
+            cancelled_polls
+        );
+        println!(
+            "{} {} {} {} {} {} {} {} {} {}",
+            if comparison { "committed" } else { "real" },
+            parked.activations.len(),
+            parked.submitted.len(),
+            parked.releases.len(),
+            ordinary_polls,
+            cancelled_polls,
+            class_only.submitted.len(),
+            class_only.releases.len(),
+            no_guess.submitted.len(),
+            no_guess.releases.len()
+        );
+    }
+}

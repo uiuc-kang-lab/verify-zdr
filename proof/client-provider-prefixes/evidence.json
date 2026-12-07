@@ -1,0 +1,83 @@
+{
+  "capstone": "5.0.6",
+  "certificate_sha256": "936ccc8a212e58ac8fc8baf02ae7ae2a8ab8d23b7e996616220aca0ccda40444",
+  "cfg_edges": 1186,
+  "cfg_sha256": "97367987e7254f2b711f01dd1e794da3c658eb9ba00050c87d01beca14430039",
+  "cfg_vertices": 1095,
+  "decoded_instructions": 1063,
+  "inputs_sha256": {
+    "proof/client-provider-prefixes/README.md": "b6daca68a652d406f2e8c19bd4d320b410e7125c6d9a689a4557f515fc912506",
+    "proof/client-provider-prefixes/check.py": "07c1775034d7160fa5332cecb64c43fbc8f7b2d2a122098aee1a2c3c66b0ae3f",
+    "proof/client-provider-prefixes/control.py": "8fc2f0b3b861b83b470d9247c8d6fda68affb34b7dab8ba231e29cdbeffcf3d9",
+    "proof/client-provider-prefixes/driver.rs": "ea049f4d3997516f30e7401c275c6dc4b13960d4677f6837b69db59b6d6e4fbf",
+    "proof/client-provider-prefixes/prefix.rs": "d6f78194633dc65652cf3febe2cf49e134ce847f539c8eaa101a9d95b1e41f0a",
+    "proof/native-client-record-sites/sites.py": "92c3a5a1d68416d5bed48b240e310357e2c61dbe548bb77aa8357fd44d5ef144"
+  },
+  "parent_native_traces_admitted": 18,
+  "parents_sha256": {
+    "proof/native-client-record-sites/evidence.json": "4d1a75f82a5382a0e58687e545e4d79b5d31b206e8a3d1011f3132d5608de387",
+    "proof/packet-schedule-resources/evidence.json": "f2974010dea5d7cc624f474fe8049308ac7521707b442c38eae26e086bc5a468"
+  },
+  "reachable_vertex_phase_pairs": 1224,
+  "schema": 1,
+  "scope": {
+    "deployment_law_established": false,
+    "detects_divergence": false,
+    "finite_prefix": true,
+    "interleaved_invocations": true,
+    "ordinary_helper_call_discipline": true,
+    "requires_faithful_owner_and_edges": true
+  },
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "selected_phases": {
+    "0x3840b4": [
+      "seal_return"
+    ],
+    "0x3857a0": [
+      "open_return"
+    ],
+    "0x5137d0": [
+      "open_enter"
+    ],
+    "0x513848": [
+      "decrypt_return"
+    ],
+    "0x513858": [
+      "open_clear"
+    ],
+    "0x5138c8": [
+      "seal_enter"
+    ],
+    "0x51393c": [
+      "encrypt_return"
+    ],
+    "0x513954": [
+      "seal_clear"
+    ],
+    "0x514534": [
+      "decrypt_issue"
+    ],
+    "0x5149b8": [
+      "encrypt_issue"
+    ]
+  },
+  "semantic_controls": [
+    "charge Snow encrypt on wrapper entry",
+    "omit decrypt entry for a suspended primitive",
+    "treat encrypt return as adapter retirement",
+    "publish wrapper completion immediately after decrypt",
+    "omit outstanding callers from prefix balance"
+  ],
+  "strict_verus_obligations": 13,
+  "theorems": [
+    "prefix_balance",
+    "account",
+    "certify"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

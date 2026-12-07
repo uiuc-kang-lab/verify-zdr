@@ -1,0 +1,173 @@
+{
+  "actions": 22,
+  "arrival_order": "captured public log",
+  "checked_bytes": 158710,
+  "inputs_sha256": {
+    "proof/padded-joint-schedule/replay-evidence.json": "db20ba9b99a10bb27d39adc15f61655fffb81e7149b2bea93e09a262039a9357",
+    "proof/padded-joint-schedule/replay.py": "781da75664e8e1dec43d287730b559a060f53d5993eba715c9c16c5fdf0b5877",
+    "proof/padded-packet-submission/evidence.json": "d0496aa5c10047a059ee0325aa371458f806477fd7616c0c60fb0d133007cd9f",
+    "proof/padded-simulator-reader/driver.rs": "08ad560dbac2a0cce93d63f6935a0328fdf60b9bd8dae2745e4811a1f4056d47",
+    "proof/padded-simulator-reader/native.py": "c84c4e6fe8296559b64147154e74998e9bd34c3c5006b6fcdfa66ceede0ed1bf",
+    "proof/padded-simulator-reader/native.rs": "9f735a5d05adce1bf936a71962b55fc11c70e2424f227eeb0798048f176a96f3"
+  },
+  "local_noise": {
+    "inputs_sha256": {
+      "proof/padded-channel-operations/operations.rs": "3e2c83fbae4c0f9401b2cb2e98a8468d7fdaf8346e6556023da28f3551df637e",
+      "proof/padded-delivery-receipt/receipt.rs": "510e220664247fb11936e7b82fffbb112c2578a404845bdd3f3794aec7bc5d80",
+      "proof/padded-packet-submission/submission.rs": "185382c277cbcb5aed63561537698dc524ec44da8e85112138ee9b8533283535",
+      "proof/padded-record/codec.rs": "9471e26dd2282bf044789b65f18bbd6bb4e53040f513d42662c70ab9b183b001",
+      "proof/padded-simulator-traffic/evidence.json": "56ba0d6dd10ab0f613ef27a008569298b72a5092ab5a0ec9002105ded6ae1824",
+      "proof/padded-simulator-traffic/generator.rs": "201964b5dae58fd08b9807d83ce3d63d14c8fcd44fd739f90c956172f2f31c73",
+      "proof/padded-stock-operands/stock.rs": "4adb2c7fedfee5100ad06e4df8afc95b0141f008905529e33769831beed7db6f",
+      "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+      "tee/Cargo.toml": "7213c4e94e04bd5fe8bc3c3fd7a679f6404b0eee4840e74a86e627c98a10c732",
+      "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+      "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf",
+      "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+      "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6"
+    },
+    "result": "complete=36 short_receipt=35 tampered_request=refused tampered_response=0 wrong_session=refused authenticated_nonstock=refused"
+  },
+  "probes": [
+    "missing worker",
+    "zero budget precedes missing and end",
+    "finished workers",
+    "both directions: header cuts 0 through 4",
+    "truncated body",
+    "cursor mismatch",
+    "overlong body",
+    "maximum u32 header",
+    "empty payload",
+    "self-consistent forged short header reports end"
+  ],
+  "reads": [
+    {
+      "action": 2,
+      "bytes": 1352,
+      "phase": 0,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 3,
+      "bytes": 52,
+      "phase": 1,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 4,
+      "bytes": 52,
+      "phase": 2,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 5,
+      "bytes": 11,
+      "phase": 3,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 7,
+      "bytes": 1352,
+      "phase": 0,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 8,
+      "bytes": 52,
+      "phase": 1,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 9,
+      "bytes": 52,
+      "phase": 2,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 10,
+      "bytes": 6,
+      "phase": 3,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 11,
+      "bytes": 16414,
+      "phase": 3,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 12,
+      "bytes": 16419,
+      "phase": 3,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 13,
+      "bytes": 0,
+      "phase": 3,
+      "short": true,
+      "source": "local_end",
+      "worker": 0
+    },
+    {
+      "action": 14,
+      "bytes": 17,
+      "phase": 4,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 15,
+      "bytes": 19,
+      "phase": 4,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 16,
+      "bytes": 61457,
+      "phase": 4,
+      "short": false,
+      "source": "capture_fallback",
+      "worker": 1
+    },
+    {
+      "action": 17,
+      "bytes": 61455,
+      "phase": 4,
+      "short": true,
+      "source": "capture_fallback",
+      "worker": 0
+    },
+    {
+      "action": 18,
+      "bytes": 0,
+      "phase": 4,
+      "short": true,
+      "source": "local_end",
+      "worker": 1
+    }
+  ]
+}

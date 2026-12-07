@@ -1,0 +1,850 @@
+{
+  "cv": {
+    "games": 140,
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "rejected": [
+      "wrong_collision_time",
+      "different_odh_oracle_quota"
+    ],
+    "role_definitions": [
+      "let H_i1: hashoutput_t = mix_hash_G(key_hash, mix_hash_bitstring(key_hash, hash_construction_identifier, prologue), S_X_pub_rcvd) in",
+      "let H_i2: hashoutput_t = mix_hash_G(key_hash, H_i1, E_i_pub) in",
+      "let H_i3: hashoutput_t = mix_hash_bitstring(key_hash, H_i2, payload1_enc) in",
+      "let H_r1: hashoutput_t = mix_hash_G(key_hash, mix_hash_bitstring(key_hash, hash_construction_identifier, prologue), S_r_pub) in",
+      "let H_r2: hashoutput_t = mix_hash_G(key_hash, H_r1, E_i_pub_rcvd) in",
+      "let H_r3: hashoutput_t = mix_hash_bitstring(key_hash, H_r2, payload1_enc_rcvd) in",
+      "let H_r4: hashoutput_t = mix_hash_G(key_hash, H_r3, E_r_pub) in",
+      "let H_r5: hashoutput_t = mix_hash_bitstring(key_hash, H_r4, payload2_enc) in",
+      "let H_i4: hashoutput_t = mix_hash_G(key_hash, H_i3, E_r_pub_rcvd) in",
+      "let H_i5: hashoutput_t = mix_hash_bitstring(key_hash, H_i4, payload2_enc_rcvd) in"
+    ],
+    "selected": {
+      "11": {
+        "game": 27,
+        "step": "simplify (non-expanded game)",
+        "time": "time_6"
+      },
+      "15": {
+        "game": 13,
+        "step": "simplify",
+        "time": "time_4"
+      },
+      "16": {
+        "game": 11,
+        "step": "expand",
+        "time": "time_3"
+      },
+      "17": {
+        "game": 10,
+        "step": "simplify (non-expanded game)",
+        "time": "time_2"
+      },
+      "20": {
+        "game": 81,
+        "step": "simplify",
+        "time": "time_18"
+      },
+      "27": {
+        "game": 94,
+        "step": "simplify",
+        "time": "time_23"
+      },
+      "28": {
+        "game": 92,
+        "step": "expand",
+        "time": "time_22"
+      },
+      "29": {
+        "game": 91,
+        "step": "simplify (non-expanded game)",
+        "time": "time_21"
+      },
+      "3": {
+        "game": 54,
+        "step": "simplify (non-expanded game)",
+        "time": "time_13"
+      },
+      "31": {
+        "game": 118,
+        "step": "simplify",
+        "time": "time_31"
+      },
+      "32": {
+        "game": 116,
+        "step": "expand",
+        "time": "time_30"
+      },
+      "33": {
+        "game": 115,
+        "step": "simplify (non-expanded game)",
+        "time": "time_29"
+      },
+      "8": {
+        "game": 34,
+        "step": "simplify",
+        "time": "time_9"
+      },
+      "9": {
+        "game": 31,
+        "step": "simplify (non-expanded game)",
+        "time": "time_8"
+      }
+    },
+    "signed_aliases_sha256": {
+      "time_1": "1e4360a60e6cb10b38cfd70f78a4d13f67b3309c29ac1952e799031bee8bf64e",
+      "time_13": "27ed7bef94c933a4200517d421831c6f0955df46c08b4cde18e4ef2aec5d327c",
+      "time_18": "5c5d2328637e2965d040c71d7f4999e35cf74b2e59d35bbc11bb5fa8ce18fe59",
+      "time_2": "424bda634f7b14cbc6c22d94f8c59d2b9c4565070e93108ccdfd3ce88e4684e2",
+      "time_21": "27f25955b636be5c11863ccad2ae5464a6c1aea5b07938403e1efafdecc3ab95",
+      "time_22": "a6049899f1bcd6b9316abcc17da90489ddb91769d082d8232096fcbb4df9525a",
+      "time_23": "339ec3cbaf4afa69beac32d29603c502dc20cb40b7dbf009c7d1d69299721683",
+      "time_29": "427f1d01e8d11f5aa979ee5ab7075f9c78f7982dd79aa6dacfbca4c47ad7db0e",
+      "time_3": "6571a9576937a995f7ad78848f9a23f8e3b76c9334d5397d600b617cde707a5c",
+      "time_30": "21d1968499c0e52e16a96d0eb25973b0a96a58a1da4134b6dc614e5d34f21538",
+      "time_31": "1b5c4a52b6444f2aee1047362dd75f2bcd8c7d64ced7850ba721c5b91be6d766",
+      "time_4": "0a563590872f5b91251689cffb02802c236cc7f255b5232b092aaf2f61e8b576",
+      "time_6": "c4c31a13d0b793582b7a5324a36480bb66d20997ef6fa47e706f78423e2627de",
+      "time_8": "871153dbaecea18308e6eb2762bcb1e89a77575c712d2458c97d21b2ab35da9f",
+      "time_9": "79fc9965067f38c03d1fe310a7c4a68ba66577d528900d34d2b9aa3db4c63cf8"
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "experiments/static-sha256/sha256_spec.ml": "a00714cf9582e97b11fe876fbab538952aa4f83540e4f9f5c440276fbef9ed12",
+    "proof/packet-hash-collision/README.md": "46393a0e7f56febf96dd0141efbb353be6679ff5529e389caa1edf598c7b687b",
+    "proof/packet-hash-collision/check.py": "22ac71e08ec39b05cb22010849db978a489816deb9e0e04f82c5b62a4666dfa1",
+    "proof/packet-hash-collision/ideal.rs": "d372b0d6a8d939d3f047eb4625287bc433d16221f520e5d81d4734ce72bf7078",
+    "proof/packet-hash-collision/price_hash.py": "9575bd59c04a34a19e90ac9fc4df46392032b011e822cb62db852617350641d5",
+    "proof/packet-hash-collision/reduction.rs": "87f9b8572ac5333141960489ddf3e90ad1a16494f9dde09d579821eb951e2fd1",
+    "proof/packet-hash-collision/signed.rs": "f57a57bbb88b543ce409df27f3fe9081ab4e7a13512dad38e79ad33775fee93f",
+    "proof/packet-hash-collision/tester.py": "d0fa20e9a3dd2955868da4f41fec676442570197fa58a3824a6c1c7f752c7b2a",
+    "proof/packet-hash-collision/vectors.py": "20e11bf55dd85806d43132fa37b11ed557cd17ae20973889ca0a0e14401e7c42"
+  },
+  "parents_sha256": {
+    "experiments/static-sha256/client-initial-sha-evidence.json": "8896557c9eb4952896375599a044cf953875cba61997b663b93834e2e02a7850",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/packet-hkdf-prf/evidence.json": "63c1309a029d875c45717836b088b8db1bd903943c5ecda5a6745551ed4858d7"
+  },
+  "pricing": {
+    "actual_fixed_compression_upper": null,
+    "complete_validator_only_distinct_query_ceiling": 72057594037927938,
+    "conditional_ideal_28_units_no_prior_queries": "18173039004871897456461474550513671/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+    "full_input_domain_per_pair": {
+      "compression_calls": 72057594037927938,
+      "compression_input_bytes": 6917529027641082048,
+      "padded_block_bytes": 4611686018427388032,
+      "sha256_rounds": 4611686018427388032,
+      "submitted_bytes": 4611686018427387902
+    },
+    "hash_calls_already_in_fourteen_signed_times_weighted": 576,
+    "ideal_formula": "min(1,Q*(Q-1)/(2*2^256))",
+    "known_group_blocks_in_signed_times_weighted_if_32_bytes": 716,
+    "prf_odh": {
+      "hash_work_already_in_signed_time": [
+        {
+          "atom": "time(hash, maxlength(game 9: prologue_2))",
+          "blocks_if_group_encoded_32_bytes": null,
+          "calls": 5,
+          "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+        },
+        {
+          "atom": "time(hash, length(G_to_bitstring))",
+          "blocks_if_group_encoded_32_bytes": 26,
+          "calls": 13,
+          "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+        },
+        {
+          "atom": "time(hash, maxlength(game 9: payload1_enc_2))",
+          "blocks_if_group_encoded_32_bytes": null,
+          "calls": 1,
+          "coefficient": "#c_resp2init_recv"
+        },
+        {
+          "atom": "time(hash, maxlength(game 9: payload1_enc_rcvd_1))",
+          "blocks_if_group_encoded_32_bytes": null,
+          "calls": 2,
+          "coefficient": "#c_init2resp_recv"
+        }
+      ],
+      "leaf": 18,
+      "local_queries": [
+        5,
+        4
+      ],
+      "real_upper": null,
+      "time": "time_1",
+      "weighted_units": 12
+    },
+    "production_estimate": null,
+    "rejected": {
+      "arbitrary_noninjective_tuple": true,
+      "drop_prior_queries": true,
+      "ideal_only_as_real_rate": true,
+      "no_real_transfer_evidence": true,
+      "no_time_for_validation": true,
+      "non_FIPS_length": true,
+      "omit_second_candidate": true,
+      "unsupported_prior_budget": true
+    },
+    "retained_first_refusals": true,
+    "rows": [
+      {
+        "domain_sha256": "e9ed096b99163108c95285d9f019d1bb97cf4746fed57477e703faac9ac8273a",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 54,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 54: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 54: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 54: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 3,
+        "original_call": "P_hash(time_13)",
+        "time": "time_13",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "8f69ad3527c6af8a365686f9c34d76685ff9bbcf9004257436f1944853937dfe",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 34,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 34: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 34: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 34: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 8,
+        "original_call": "P_hash(time_9)",
+        "time": "time_9",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "93dda0a503822eb5d0bbbe8c5d5b26b674ef0d95eca46020b013a31553918885",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 31,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 31: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 31: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 31: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 9,
+        "original_call": "P_hash(time_8)",
+        "time": "time_8",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "fa328c7357c043bd4445589cdbee5d50feefc6e7d940c1316e92b8dda175973b",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 27,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 27: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 27: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 27: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 11,
+        "original_call": "P_hash(time_6)",
+        "time": "time_6",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "e81575c1cf61fe83b343b615e25dd648ad03a6203d91d69db00414fe41278623",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 13,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 13: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 13: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 13: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 15,
+        "original_call": "P_hash(time_4)",
+        "time": "time_4",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "8925bc337282d446c1444fef72fa764daf32b04c29a6b1ced34cf89a49199a52",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 11,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 11: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 11: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 11: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 16,
+        "original_call": "P_hash(time_3)",
+        "time": "time_3",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "8abc4db456444b00d2dc8ab99fe4564d4d5d6ebc24df1a044f05678e997afbc4",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 10,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 10: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 10: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 10: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 17,
+        "original_call": "P_hash(time_2)",
+        "time": "time_2",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "f3be2991de2121b458354ddc17e66c8e8c331cebdb6bc581d6caa16baa3ca84f",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 81,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 81: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 81: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 81: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 20,
+        "original_call": "P_hash(time_18)",
+        "time": "time_18",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "d87b5d36b61c5ddfbb05e1ecb0e53ac531e789c6d508dc89fecc8f9b90dcb5d4",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 94,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 94: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 94: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 94: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 27,
+        "original_call": "P_hash(time_23)",
+        "time": "time_23",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "616834e854ec37ff61f27687019ec1a7633aabfa96d07243113dff599b560d07",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 92,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 92: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 92: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 92: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 28,
+        "original_call": "P_hash(time_22)",
+        "time": "time_22",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "8d9e86b51a3dcce6c467135273b9bee784a71bdf3116c49fd0f5fe6934934dc6",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 91,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 91: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 26,
+            "calls": 13,
+            "coefficient": "(2 * #c_config_initiator + #c_resp2init_recv + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 91: payload1_enc_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 1,
+            "coefficient": "#c_resp2init_recv"
+          },
+          {
+            "atom": "time(hash, maxlength(game 91: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 29,
+        "original_call": "P_hash(time_21)",
+        "time": "time_21",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "f136efb81636e29722d0a8dd25a85ad1a1f0129f855c450009e1e0abcf47b26c",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 118,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 118: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 24,
+            "calls": 12,
+            "coefficient": "(2 * #c_config_initiator + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 118: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 31,
+        "original_call": "P_hash(time_31)",
+        "time": "time_31",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "fd2f0e6cc5a5b80cb1d9ea7134ea72ae2eea8adfcbf8c8a0b35753d4d6ea7f20",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 116,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 116: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 24,
+            "calls": 12,
+            "coefficient": "(2 * #c_config_initiator + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 116: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 32,
+        "original_call": "P_hash(time_30)",
+        "time": "time_30",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "3b83dc249bf948950c9f4c8c9790137b871a97a51243a17ed115c8dcf6413c0e",
+        "fips_validator_ceiling": {
+          "compression_calls": 72057594037927938,
+          "compression_input_bytes": 6917529027641082048,
+          "padded_block_bytes": 4611686018427388032,
+          "sha256_rounds": 4611686018427388032,
+          "submitted_bytes": 4611686018427387902
+        },
+        "game": 115,
+        "hash_work_already_in_signed_time": [
+          {
+            "atom": "time(hash, maxlength(game 115: prologue_2))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 5,
+            "coefficient": "(#c_config_initiator + #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, length(G_to_bitstring))",
+            "blocks_if_group_encoded_32_bytes": 24,
+            "calls": 12,
+            "coefficient": "(2 * #c_config_initiator + 3 * #c_init2resp_recv)"
+          },
+          {
+            "atom": "time(hash, maxlength(game 115: payload1_enc_rcvd_1))",
+            "blocks_if_group_encoded_32_bytes": null,
+            "calls": 2,
+            "coefficient": "#c_init2resp_recv"
+          }
+        ],
+        "initial_distinct_queries_upper": null,
+        "leaf": 33,
+        "original_call": "P_hash(time_29)",
+        "time": "time_29",
+        "time_upper": null,
+        "weight": 2
+      }
+    ],
+    "unpriced_original_weight": 104,
+    "weight": 28
+  },
+  "runtime": {
+    "adaptive_ideal_wins": 20,
+    "adaptive_tape_weight": 64,
+    "hashlib_messages": 198,
+    "toy_submitted_pairs": {
+      "different_block_counts": 234,
+      "equal_block_counts": 112,
+      "equal_input": 50,
+      "no_digest_tie": 504
+    }
+  },
+  "schema": "packet-hash-collision-v1",
+  "scope": {
+    "complete_adversary_query_budget_external": true,
+    "mmPRF_ODH_upper": null,
+    "production_estimate": null,
+    "public_key_representation_external": true,
+    "real_fixed_compression_upper": null,
+    "real_to_ideal_collision_transfer": null,
+    "valid_FIPS_domain_external": true
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "source": {
+    "adapter_sha256": {
+      "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6",
+      "tee/vendor/snow/src/resolvers/default.rs": "a078dacda900e172a35277a0afd8b64a3c7d96b44af6b2d2ff3f160129d26a64"
+    },
+    "compression_spec_sha256": "a00714cf9582e97b11fe876fbab538952aa4f83540e4f9f5c440276fbef9ed12",
+    "original_client_fixture_calls": 24,
+    "original_client_initial_words": "90dadf48412d9e95aaf766d98828254783af3899bef59445a804a7bf5a6edaa6",
+    "original_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "source_role": {
+      "compression_calls": 10,
+      "field_bytes": [
+        32,
+        32,
+        32,
+        16,
+        32,
+        16
+      ],
+      "hash_calls": 6,
+      "submitted_bytes": 352
+    },
+    "transcript_statement_sha256": "d5f161748b496972e435b60311057323c8fae002912a75be90e5c9fd99f3cbcd"
+  },
+  "strict": {
+    "actual_sources_sha256": {
+      "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+      "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf"
+    },
+    "article_obligations": 27,
+    "rejected": [
+      "drop_length_strengthening",
+      "miss_spill_block",
+      "allow_equal_compression_inputs",
+      "assign_draw_on_cached_query",
+      "omit_validator_from_budget",
+      "lose_signed_hash_weight"
+    ],
+    "signed_expression_sha256": "d1eb30f942764f71396e1d3355f9ad96b565c2118fdd07b9eb2e6816074a1435",
+    "signed_source_sha256": "c26bbeaf750acce028002352b1d43dc7dba255823dd144b1994f12834b97cd5f",
+    "source_excerpt_sha256": "4e7433b021c172223dbc7545890b9a32679636e3bd0b0542fa3f377cb39bf225",
+    "source_obligations": 40,
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  }
+}

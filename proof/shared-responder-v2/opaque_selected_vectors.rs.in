@@ -1,0 +1,160 @@
+    struct SelectedOracle {
+        offer: Vec<u8>,
+        responder: Challenger,
+    }
+    impl RawPort for SelectedOracle {
+        fn exchange(&mut self, req: &Submission<'_>) -> Option<Reply> {
+            match (req.port, req.address, req.fields) {
+                (Input::Start, Address::Root, Fields::Unit) => Some(Reply::Start(
+                    Setup { hash_key: vec![], profile: vec![], anchor: vec![] }, Cursor::Genesis,
+                )),
+                (Input::Context, Address::Context(1), Fields::Issue(Cursor::Genesis, ch)) => {
+                    assert_eq!(ch, &[11; 32]);
+                    Some(Reply::Context(Cursor::NextResponder(1), Issued::Ready(frame(ch), frame(&self.offer))))
+                }
+                (Input::ResponderFlight, Address::Session(1, 1), Fields::Peer(_, _)) => {
+                    self.responder.exchange(req)
+                }
+                _ => panic!("unexpected selected-model operation"),
+            }
+        }
+    }
+    #[derive(Clone, Copy, PartialEq)]
+    enum ModelCase { Complete, Rejected, CancelledAtSecondPoll, Ineligible }
+    struct ModelBuffers {
+        cache: Vec<u32>, template: Vec<u8>, prompt: Vec<u32>, generated: Vec<u32>,
+        scratch: Vec<u32>, normalized: Vec<u8>, logits: Vec<f32>,
+    }
+    impl ModelBuffers {
+        fn new() -> Self {
+            Self { cache: vec![0; 28 * 2048 * 2048], template: vec![0; 32768],
+                prompt: vec![0; 4096], generated: vec![0; 256], scratch: vec![0; 32768],
+                normalized: vec![0; 32768], logits: vec![0.; confined_inference::qwen3::VOCAB] }
+        }
+        fn storage(&mut self) -> (&mut [u32], confined_inference::text::Buffers<'_>) {
+            (&mut self.cache, confined_inference::text::Buffers {
+                template: &mut self.template, prompt_tokens: &mut self.prompt,
+                generated_tokens: &mut self.generated, tokenizer_scratch: &mut self.scratch,
+                normalized: &mut self.normalized, logits: &mut self.logits,
+            })
+        }
+    }
+    pub(crate) fn selected_records(weights: &[u8], public: &PublicModel<'_, HashModel>, mut d: Deployment) {
+        use issued_outputs::public_second_writer::{Action, Observation};
+        use owned_application::selected_producer::{external_records, Selected as Decoder, MODEL_SHA256};
+        use run_custody::{AnonymousLane, Run};
+        let limits = ServiceConfig { max_request_bytes: 16392, max_response_bytes: 61440 };
+        d[3] = limits.digest();
+        assert_eq!(d[1], MODEL_SHA256);
+        let mut local_storage = ModelBuffers::new();
+        let mut measured_storage = ModelBuffers::new();
+        for case in [ModelCase::Ineligible, ModelCase::Rejected, ModelCase::CancelledAtSecondPoll, ModelCase::Complete] {
+            let mut issuer = Marker { count: 0, refuse: false };
+            let mut local_issuer = Marker { count: 0, refuse: false };
+            let mut route_policy = d;
+            if case == ModelCase::Ineligible {route_policy[1][0] ^= 1;}
+            let seed = 52;
+            let identity = confined_tee::policy::DeploymentIdentity {
+                executable: d[0], model: d[1], tokenizer: d[2], configuration: d[3],
+            };
+            let (handshake, offer) = channel::ServerHandshake::begin(
+                [11; 32], identity, limits, &mut local_issuer, Box::new(Coins(seed)),
+            ).unwrap();
+            let middle_calls = Rc::new(Cell::new(0));
+            let oracle = SelectedOracle { responder: Challenger { server: Some(handshake), seed,
+                key: offer::decode(&offer).unwrap().key, calls: middle_calls.clone() }, offer: offer.clone() };
+            let mut run = Run::new(oracle, super::super::Selected::new(route_policy, public), 1, 0);
+            assert!(matches!(run.issue([11;32]),Some((ADDR,Answer::Ready(ref body))) if *body==offer));
+            let (mut peer, first) = start_peer(&offer, 79);
+            let mut middle_polls = Vec::new();
+            let mut real_polls = Vec::new();
+            let (cache, buffers) = local_storage.storage();
+            let (answer, lane) = owned_application::anonymous_selected::anonymous::<_,_,_,Check,_,_>(
+                &mut run, ADDR, &first, noise::Primitives::new(Box::new(DefaultResolver)).unwrap(), cache,buffers, || {
+                    let stop = case==ModelCase::CancelledAtSecondPoll && middle_polls==[false];
+                    middle_polls.push(stop); stop
+                });
+            let Some((Answer::External(second), _))=answer else {panic!("missing selected responder")};
+            assert_eq!(middle_calls.get(),1);
+            if case == ModelCase::Ineligible {
+                assert!(matches!(lane,Some(AnonymousLane::Other(_))));
+                continue;
+            }
+            let Some(AnonymousLane::Model(mut selected))=lane else {panic!("eligible model was refused")};
+            assert_eq!(selected.profile.approved_checkpoint(),MODEL_SHA256);
+            assert!(std::ptr::eq(selected.profile.checkpoint(),weights));
+            for n in [4,48] {
+                let Some(Observation::Bytes(actual))=selected.record.progress(ADDR,Action::Bytes(n)) else {panic!()};
+                assert_eq!(actual,if n==4 {frame(&second)[..4].to_vec()} else {second.to_vec()});
+                assert!(matches!(selected.record.progress(ADDR,Action::Returned(true)),Some(Observation::Returned(true))));
+            }
+            assert!(matches!(selected.record.progress(ADDR,Action::Returned(true)),Some(Observation::Returned(true))));
+            let raw=selected.record.handoff(ADDR,&first).unwrap();
+            let (cache,buffers)=measured_storage.storage();
+            let handler=Decoder::<Check,_>::new(weights,cache,buffers,|| {
+                let stop=case==ModelCase::CancelledAtSecondPoll && real_polls==[false];
+                real_polls.push(stop);stop
+            }).unwrap();
+            owned::with_source_rows(|factory| {
+                let mut roster=owned::Roster::new(vec![true]);
+                let mut loan=factory.borrow_roster(&mut roster);
+                let svc=channel::server_primitives(&mut issuer,Box::new(Coins(seed))).unwrap();
+                let epoch=measured::provision(svc,d,16392,61440);
+                let (row,ordinary)=loan.allocate(0,epoch,noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),handler,[11;32]).unwrap();
+                drop(ordinary);
+                let mail=Rc::new(RefCell::new(IssuerMail::new()));
+                let mut replies=Replies::new(Context{mail:mail.clone()},Sink);
+                assert!(mail.borrow_mut().arm_issue(row));
+                let payload=Payload::Issue(None,[11;32]);
+                let Answer::Ready(w)=replies.submit(encode(at(Input::Context,ADDR),&payload)) else {panic!()};
+                assert_eq!(w,offer);
+                let (seat,send)=mail.borrow_mut().take_issue(ADDR,&w).unwrap();
+                drop(seat);
+                let offered=send.write(&mut PortLog::default()).unwrap();
+                assert!(mail.borrow_mut().arm_peer(ADDR,offered));
+                let payload=Payload::Peer(first);
+                let input=encode(at(Input::ResponderFlight,ADDR),&payload);
+                let Some(Deferred::External(write))=mail.borrow_mut().deferred::<Cofactor>(&input,replies.normalized_history()) else {panic!()};
+                assert!(matches!(write.public_answer(),Answer::External(ref flight) if *flight==second));
+                let completed=write.write_service(&mut PortLog::default()).unwrap();
+                assert_eq!(peer.read_message(&second,&mut []).unwrap(),0);
+                let mut peer=peer.into_transport_mode().unwrap();
+                let prompt=if case==ModelCase::Rejected{vec![3]}else{[b"ZNR1".as_slice(),&1u32.to_be_bytes(),b"hello"].concat()};
+                let request=[&[1][..],&ID,&prompt].concat();
+                let mut encrypted=vec![0;request.len()+16];
+                assert_eq!(peer.write_message(&request,&mut encrypted).unwrap(),encrypted.len());
+                let mut left=PortLog::reading(frame(&encrypted));
+                let mut right=PortLog::reading(frame(&encrypted));
+                left.io.fail_flush=case==ModelCase::CancelledAtSecondPoll;
+                right.io.fail_flush=left.io.fail_flush;
+                let (local,actual)=external_records(raw,completed,ADDR,&mut left,&mut right,&selected.profile);
+                assert_eq!(left.log,right.log);
+                assert_eq!(left.io.out,right.io.out);
+                let ct=&left.io.out[4..];
+                let mut plain=vec![0;ct.len()-16];
+                assert_eq!(peer.read_message(ct,&mut plain).unwrap(),plain.len());
+                let expected=match case{ModelCase::Complete=>0,ModelCase::CancelledAtSecondPoll=>2,ModelCase::Rejected=>1,_=>unreachable!()};
+                assert_eq!((&plain[..1],&plain[1..9],plain[9]),(&[2][..],&ID[..],expected));
+                if expected!=0{assert_eq!(plain.len(),10);}
+                match (local.result,actual.result) {
+                    (Ok(a),Ok(b))=>{
+                        let wire=frame(&Sha256::digest(ct));
+                        let mut x=PortLog::reading(wire.clone());let mut y=PortLog::reading(wire);
+                        let (one,two)=issued_outputs::opaque_service_comparison::accept(a,b,ADDR,&mut x,&mut y);
+                        assert!(one.is_ok() && two.is_ok());
+                        assert_eq!(x.log,y.log);
+                    },
+                    (Err(effects::Error::Io),Err(effects::Error::Io))=>assert_eq!(expected,2),
+                    _=>panic!("different selected receipt outcomes"),
+                }
+            });
+            assert_eq!(middle_polls,real_polls);
+            match case {
+                ModelCase::CancelledAtSecondPoll=>assert_eq!(middle_polls,[false,true]),
+                ModelCase::Rejected=>assert!(middle_polls.is_empty()),
+                ModelCase::Complete=>assert!(!middle_polls.is_empty() && middle_polls.iter().all(|b| !b)),
+                ModelCase::Ineligible=>unreachable!(),
+            }
+            assert_eq!((issuer.count,local_issuer.count),(1,1));
+        }
+    }

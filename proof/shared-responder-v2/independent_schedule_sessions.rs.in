@@ -1,0 +1,155 @@
+use authenticated_receipt_route::{
+    online_receipt_driver as driver,
+    online_receipt_policy::{Capped, Online},
+};
+
+#[derive(Debug, PartialEq, Eq)]
+struct Transcript {
+    flights: Vec<(Vec<u8>, Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    responses: Vec<Vec<u8>>,
+    receipts: Vec<Vec<u8>>,
+    records: Vec<(usize, Vec<u8>)>,
+}
+
+const SHORT_WRITES: [(usize, usize); 6] = [(4,4), (32,7), (25,7), (18,7), (11,7), (4,4)];
+
+fn prompt_for(label: usize) -> &'static [u8] {
+    if label == 0 { b"one" } else { b"two" }
+}
+
+fn check_receipt(label: usize, response: &[u8], receipt: &[u8], flushed: Option<Return>) {
+    assert!(matches!(flushed, Some(Return::Flush { address, raw: Ok(()) }) if address == label));
+    assert_eq!(&receipt[..4], &32u32.to_be_bytes());
+    assert_eq!(&receipt[4..], &sha2::Sha256::digest(&response[4..])[..]);
+}
+
+fn original_run() -> Transcript {
+    with_private_ports(|factory| {
+        LEGACY_FLIGHTS.with(|t| t.borrow_mut().clear());
+        RECEIVED.with(|t| t.borrow_mut().clear());
+        let mut pool = Pool::new();
+        let bootstrap = legacy::enrolled(factory, &mut pool, &[1, 0], false);
+        let (mut writers, mut ledger, registrar) = bootstrap.bind();
+        let mut schedule = Online::new(0, 1);
+        let mut host = Capped::new(7);
+        let before = driver::original(&mut writers, &mut ledger, &mut schedule, &mut host, true, Some(1));
+        assert!(before.0.is_none() && before.1.is_none());
+        assert_eq!(schedule.select(true), Some(0));
+
+        // Admit in reverse order, so neither label equals its private ledger row.
+        for label in [1, 0] {
+            assert_eq!(writers.authenticate(label, &mut ledger, &registrar, &mut pool, legacy::Answer, 256, 256), Choice::Accepted);
+        }
+        let flights = LEGACY_FLIGHTS.with(|t| (0..2).map(|i| t.borrow()[&i].clone()).collect());
+        let mut trace = Transcript { flights, requests: Vec::new(), responses: Vec::new(), receipts: Vec::new(), records: Vec::new() };
+        for label in 0..2 {
+            let (mut source, reads) = input(prompt_for(label), 2);
+            assert_eq!(writers.prompt(label, &mut source), Choice::Accepted);
+            assert_eq!(reads.get(), 2);
+            assert_eq!(writers.submit(label, &mut ledger), Choice::Accepted);
+            let owner = writers.registered(label).unwrap();
+            let row = 1 - label;
+            let (request, response) = legacy::to_receipt(&mut ledger, owner.service(), row);
+            checked_port(owner.observe_game_receipt::<Check,_,_,_,_,_>(&mut ledger).check, label, 1-label, &response);
+            let mut receipt = Vec::new();
+            for (offered, n) in SHORT_WRITES {
+                let (r, early, _) = driver::original(&mut writers, &mut ledger, &mut schedule, &mut host, true, Some(label));
+                assert!(early.is_none());
+                receipt.extend(transferred(r, label, offered, n));
+            }
+            let stop = driver::original(&mut writers, &mut ledger, &mut schedule, &mut host, false, Some(label));
+            assert!(stop.0.is_none() && stop.1.is_none());
+            let (flushed, other, _) = driver::original(&mut writers, &mut ledger, &mut schedule, &mut host, true, Some(1-label));
+            assert!(other.is_none());
+            check_receipt(label, &response, &receipt, flushed);
+            assert_eq!(schedule.select(true), Some(1));
+            legacy::server_receipt(&mut ledger, row, &receipt);
+            // After the first flush the wire selects label 1 while private polls label 0.
+            let (quiet, answer, _) = driver::original(&mut writers, &mut ledger, &mut schedule, &mut host, true, Some(label));
+            assert!(quiet.is_none());
+            trace.records.push((label, answer.unwrap().record));
+            trace.requests.push(request);
+            trace.responses.push(response);
+            trace.receipts.push(receipt);
+        }
+        trace
+    })
+}
+
+fn v2_run(d: &Deployment, model: &PublicModel<'_, HashModel>) -> Transcript {
+    use owned_application::{Place, ReadEnd};
+    let epochs: Vec<_> = (0..2).map(|c| make_epoch((23 + c) as u8, server_seed(c), d)).collect();
+    let audit = Rc::new(RefCell::new(Observed::default()));
+    let mut app = Sessions::new(Game { epochs, audit: audit.clone(), silent: false, fault: false },
+        Selected::new(*d, model), SameAnswer, 2, 2);
+    let mut schedule = Online::new(0, 1);
+    let mut host = Capped::new(7);
+    let before = driver::v2(&mut app, &mut schedule, &mut host, true, Some(1));
+    assert!(before.0.is_none() && !before.1);
+    assert_eq!(schedule.select(true), Some(0));
+    let mut offers = Vec::new();
+    for context in 0..2 {
+        let Answer::Ready(offer) = app.issue([23+context as u8;32]).unwrap().1 else { panic!("issued offer") };
+        offers.push(offer);
+    }
+    let mut trace = Transcript { flights: Vec::new(), requests: Vec::new(), responses: Vec::new(), receipts: Vec::new(), records: Vec::new() };
+    for label in 0..2 {
+        let context = 1 - label;
+        let nonce = [23+context as u8;32];
+        let token = OpenSocket::open(&mut app, Check::new(Mode::Good, coins(label)), policy(d), nonce, offers[context].len());
+        assert_eq!(token.label(), label);
+        trace.flights.push(connect_local(&mut app, label, context, &offers[context], nonce[0]));
+    }
+    for label in 0..2 {
+        let context = 1 - label;
+        let (mut source, reads) = input(prompt_for(label), 2);
+        assert_eq!(late::prompt(&mut app, label, &mut source), late::PromptResult::Ready);
+        assert_eq!(reads.get(), 2);
+        assert_eq!(late::send(&mut app, label), Outcome::Published);
+        let request = wire(&mut app, label, Output::Request, Some(true));
+        assert!(matches!(receive(&mut app, Place::Server(context), &request), ReadEnd::Packet(Outcome::Granted)));
+        assert_eq!(app.respond(label), Outcome::Published);
+        let response = wire(&mut app, label, Output::Response, Some(true));
+        assert!(matches!(receive(&mut app, Place::Client(label), &response), ReadEnd::Packet(Outcome::Published)));
+        let mut receipt = Vec::new();
+        for (offered, n) in SHORT_WRITES {
+            let (r, early, _) = driver::v2(&mut app, &mut schedule, &mut host, true, Some(label));
+            assert!(!early);
+            receipt.extend(transferred(r, label, offered, n));
+        }
+        let stop = driver::v2(&mut app, &mut schedule, &mut host, false, Some(label));
+        assert!(stop.0.is_none() && !stop.1);
+        let (flushed, other, _) = driver::v2(&mut app, &mut schedule, &mut host, true, Some(1-label));
+        assert!(!other);
+        check_receipt(label, &response, &receipt, flushed);
+        assert_eq!(schedule.select(true), Some(1));
+        assert!(matches!(receive(&mut app, Place::Receipt(context), &receipt), ReadEnd::Receipt(true)));
+        let (quiet, delivered, _) = driver::v2(&mut app, &mut schedule, &mut host, true, Some(label));
+        assert!(quiet.is_none() && delivered);
+        trace.requests.push(request);
+        trace.responses.push(response);
+        trace.receipts.push(receipt);
+    }
+    trace.records = audit.borrow().received.clone();
+    trace
+}
+
+fn exercise(d: &Deployment, model: &PublicModel<'_, HashModel>, original_first: bool) {
+    let bindings = (0..2).map(|c| make_epoch((23+c) as u8, server_seed(c), d).binding).collect();
+    BIND.with(|b| *b.borrow_mut() = bindings);
+    let (original, v2) = if original_first {
+        let o = original_run();
+        (o, v2_run(d, model))
+    } else {
+        let v = v2_run(d, model);
+        (original_run(), v)
+    };
+    for (label, answer) in [b"first result".as_slice(), b"second result"].into_iter().enumerate() {
+        let mut record = vec![2, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        record.extend_from_slice(answer);
+        assert_eq!(original.records[label], (label, record));
+    }
+    assert_ne!(original.receipts[0], original.receipts[1]);
+    assert_eq!(original, v2);
+}

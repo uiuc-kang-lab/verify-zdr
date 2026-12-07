@@ -1,0 +1,117 @@
+"""Verify the licensed pending driver and the weighted typed exterior bound."""
+import argparse
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+PROOF = HERE.parent
+ROOT = PROOF.parent
+SCORED = PROOF / "padded-auxiliary-scored-driver"
+AUX = PROOF / "padded-auxiliary-packet-cuts"
+FEED = PROOF / "padded-typed-raw-choice"
+HELD = PROOF / "padded-held-scored-observations"
+SESSION = PROOF / "padded-session-typed-driver"
+TYPED = PROOF / "padded-generic-scored-application"
+PENDING = PROOF / "padded-explicit-pending-session"
+SESSION_APP = PROOF / "padded-session-typed-application"
+STAGE = PROOF / "padded-causal-branch-application/check.py"
+RANK = PROOF / "padded-rank-joint-law/check.py"
+REJECT = PROOF / "padded-prompt-acceptance/check.py"
+CONTROLS = (
+    ("allow_outer_pending_without_a_license_at_its_start", "pending_authorization_required",
+     "        &&& (action matches aux::Action::Auxiliary(pending::Request::Pending(raw_action)) ==>\n"
+     "            eligible(p, source, pace, model.cursor, raw_action))",
+     "        &&& true"),
+    ("replace_the_outer_pending_action_with_the_internal_policy", "pending_first_return",
+     "        roster, initial, fuel, policy,", "        roster, initial, fuel, policy: p.policy,"),
+)
+
+
+def check(work, boundary, roster, focus=False):
+    rank = runpy.run_path(str(RANK))
+    verifier = rank["load"]("pending_typed_application", rank["BOUNDARY_CHECK"])
+    native = rank["load"]("pending_typed_application_native", rank["ROSTER_BUILD"])
+    verus = Path(os.environ["ZDR_VERUS"]).resolve()
+    identity = rank["tools_identity"](verus)
+    sha = rank["sha"]
+    pins = {}
+    exports = None
+    for predecessor in (SESSION_APP, PENDING):
+        receipt = predecessor / "evidence.json"
+        previous = json.loads(receipt.read_bytes())
+        if previous["toolchain"] != identity:
+            raise ValueError(f"wrong qualified toolchain for {predecessor.name}")
+        if exports is not None and exports != previous["exports_sha256"]:
+            raise ValueError("predecessor receipts disagree on their warm exports")
+        exports = previous["exports_sha256"]
+        for name, digest in previous["inputs_sha256"].items():
+            if pins.get(name, digest) != digest:
+                raise ValueError(f"conflicting predecessor input: {name}")
+            pins[name] = digest
+        pins[str(receipt.relative_to(ROOT))] = sha(receipt)
+    for path in (HERE / "check.py", HERE / "pending_application.rs"):
+        pins[str(path.relative_to(ROOT))] = sha(path)
+
+    def authenticate():
+        for name, digest in pins.items():
+            if sha(ROOT / name) != digest:
+                raise ValueError(f"changed proof input: {name}")
+        for name, digest in exports.items():
+            location = boundary if "confined_boundary" in name else roster
+            if sha(location / name) != digest:
+                raise ValueError(f"changed qualified export: {name}")
+
+    authenticate()
+    stage = runpy.run_path(str(STAGE))["stage"]
+    with native.checkout_reads() as reads:
+        lib, parents = stage(work, native)
+    modules = (
+        AUX / "auxiliary.rs", SCORED / "scored.rs", FEED / "feed.rs", HELD / "held.rs",
+        SESSION / "session.rs", TYPED / "typed_application.rs", SESSION_APP / "session_application.rs",
+        PENDING / "pending_cut.rs", HERE / "pending_application.rs",
+    )
+    for path in {*parents, *reads, *modules, STAGE, RANK, REJECT}:
+        if path.is_file() and pins.get(str(path.relative_to(ROOT))) != sha(path):
+            raise ValueError(f"unverified staged predecessor input: {path}")
+
+    for source in modules:
+        shutil.copyfile(source, lib.with_name(source.name))
+    with lib.open("a") as out:
+        out.writelines(f"pub mod {source.stem};\n" for source in modules)
+
+    flags = rank["flags"](verus, boundary, roster)
+    flags[flags.index("--num-threads") + 1] = "2"
+    partial = [*flags, "--verify-only-module", "pending_application"]
+    if focus:
+        code, output = verifier.run([*partial, lib], work)
+        if code:
+            raise ValueError(output[-16000:])
+        authenticate()
+        return output.strip()
+    strict = ["--no-cheating", "--compile"]
+    reject = runpy.run_path(str(REJECT))["require_rejection"]
+    rejected = [
+        reject(verifier, [*partial, "--verify-function", target, lib],
+               work, lib.with_name("pending_application.rs"), label, target, old, new)
+        for label, target, old, new in CONTROLS
+    ]
+    count = verifier.strict([*flags, *strict, lib], work)
+    authenticate()
+    return {"verified_joined_graph": count, "rejected": rejected, "article_threads": 2,
+            "strict_flags": strict, "toolchain": identity, "inputs_sha256": pins,
+            "exports_sha256": exports}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("boundary", type=Path)
+    parser.add_argument("roster", type=Path)
+    parser.add_argument("--focus", action="store_true")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="padded-pending-typed-application-") as temp:
+        print(json.dumps(check(Path(temp), args.boundary.resolve(), args.roster.resolve(), args.focus),
+                         sort_keys=True, indent=2))

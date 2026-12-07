@@ -1,0 +1,132 @@
+// Both applications and their private routes stay live across each scheduler action.
+pub fn paired_external(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use committed_application::paired_external::{first_byte, handoff, step, Action, Observation};
+    use run_custody::{Destination, Peer};
+    let mut selected = *d;
+    selected[3] = ServiceConfig {
+        max_request_bytes: 16392,
+        max_response_bytes: 61440,
+    }
+    .digest();
+    let mut other = selected;
+    other[0][0] ^= 1;
+    let left_lanes: Vec<_> = (0..4).map(|_| routes::public_lane(selected)).collect();
+    let mut right_lanes: Vec<_> = (0..4)
+        .map(|i| routes::public_lane(if i == 2 { other } else { selected }))
+        .collect();
+    right_lanes[0].set_keys(0x43, 0x54);
+    right_lanes[1].second[7] ^= 1;
+    let game = |lanes: &[routes::Lane]| {
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let epochs = lanes
+            .iter()
+            .enumerate()
+            .map(|(i, lane)| lane.epoch(i, &audit))
+            .collect();
+        Game {
+            epochs,
+            audit,
+            silent: false,
+            fault: false,
+        }
+    };
+    let mut left = super::App::new(
+        game(&left_lanes),
+        Selected::new(selected, model),
+        super::Echo {
+            calls: Default::default(),
+            synthetic: None,
+        },
+        4,
+        0,
+    );
+    let mut right = App::new(
+        game(&right_lanes),
+        Selected::new(selected, model),
+        Echo {
+            calls: Default::default(),
+            synthetic: None,
+        },
+        4,
+        0,
+        Prediction {
+            request_body: 0,
+            response_body: 0,
+        },
+    );
+    for i in 0..4 {
+        super::issue(&mut left, left_lanes[i].challenge[0]);
+        issue(&mut right, right_lanes[i].challenge[0]);
+        assert_eq!(left.peer(i, left_lanes[i].first), super::Outcome::Published);
+        assert_eq!(right.peer(i, right_lanes[i].first), Outcome::Published);
+    }
+    let mut bodies = [Vec::new(), Vec::new()];
+    for k in 0..52 {
+        for ctx in [3, 0, 2, 1] {
+            if k == 2 || k == 4 {
+                let (x, y) = handoff(
+                    &mut left,
+                    &mut right,
+                    ctx,
+                    Destination::PublicModel,
+                    Destination::PublicModel,
+                );
+                assert!(x.is_none() && y.is_none());
+            }
+            let (Observation::Bytes(a), Observation::Bytes(b)) =
+                step(&mut left, &mut right, ctx, Action::Write(1))
+            else {
+                panic!()
+            };
+            assert_eq!(a, frame(&left_lanes[ctx].second)[k..k + 1]);
+            assert_eq!(b, frame(&right_lanes[ctx].second)[k..k + 1]);
+            assert_eq!(
+                first_byte(&a, &b),
+                if ctx == 1 && k == 11 { Some(0) } else { None }
+            );
+            if ctx == 1 {
+                bodies[0].extend(a);
+                bodies[1].extend(b);
+            }
+            if matches!(k, 2 | 3 | 51) {
+                let (Observation::Returned(x), Observation::Returned(y)) =
+                    step(&mut left, &mut right, ctx, Action::Return(true))
+                else {
+                    panic!()
+                };
+                assert_eq!((x, y), (k != 2, k != 2));
+            }
+        }
+    }
+    assert_eq!(first_byte(&bodies[0], &bodies[1]), Some(11));
+    for i in [1, 3, 2, 0] {
+        let (Observation::Returned(true), Observation::Returned(true)) =
+            step(&mut left, &mut right, i, Action::Return(i != 3))
+        else {
+            panic!()
+        };
+        let (a, b) = handoff(
+            &mut left,
+            &mut right,
+            i,
+            Destination::PublicModel,
+            Destination::PublicModel,
+        );
+        assert_eq!((a.is_some(), b.is_some()), (i != 3, i < 2));
+        if i == 0 {
+            let (Some(Peer::PublicModel(x)), Some(Peer::PublicModel(y))) = (a, b) else {
+                panic!()
+            };
+            routes::public_reply(x, &left_lanes[i]);
+            routes::public_reply(y, &right_lanes[i]);
+        }
+        let (a, b) = handoff(
+            &mut left,
+            &mut right,
+            i,
+            Destination::PublicModel,
+            Destination::PublicModel,
+        );
+        assert!(a.is_none() && b.is_none());
+    }
+}

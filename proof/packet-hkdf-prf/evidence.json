@@ -1,0 +1,530 @@
+{
+  "cv": {
+    "games": 140,
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "rejected": [
+      "wrong_equivalence",
+      "second_group_quota_omitted"
+    ],
+    "selected": {
+      "1": {
+        "coefficient": "2 * #c_resp2init_recv",
+        "function": "HKDF2",
+        "game": 62,
+        "queries": "1",
+        "time": "time_15"
+      },
+      "10": {
+        "coefficient": "2 * #c_config_initiator",
+        "function": "HKDF1",
+        "game": 30,
+        "queries": "n_S + 1",
+        "time": "time_7"
+      },
+      "13": {
+        "coefficient": "2 * #c_init2resp_recv",
+        "function": "HKDF1",
+        "game": 26,
+        "queries": "1 + n_S",
+        "time": "time_5"
+      },
+      "2": {
+        "coefficient": "2 * #c_resp2init_recv",
+        "function": "HKDF2",
+        "game": 58,
+        "queries": "1",
+        "time": "time_14"
+      },
+      "4": {
+        "coefficient": "2 * #c_init2resp_recv",
+        "function": "HKDF2",
+        "game": 53,
+        "queries": "1",
+        "time": "time_12"
+      },
+      "5": {
+        "coefficient": "2 * #c_init2resp_recv",
+        "function": "HKDF2",
+        "game": 49,
+        "queries": "1",
+        "time": "time_11"
+      },
+      "6": {
+        "coefficient": "2 * #c_init2resp_recv",
+        "function": "HKDF2",
+        "game": 45,
+        "queries": "1",
+        "time": "time_10"
+      }
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "proof/packet-hkdf-prf/README.md": "da4cc486c9bced72e838095ee9f5cd575b1b65eeaa54e513af795ccf8672078b",
+    "proof/packet-hkdf-prf/accounting.rs": "93518f0b6b6304b945f57619a069bc588379a0f7f5f69e8340bcac25804e2f83",
+    "proof/packet-hkdf-prf/cases.py": "16089a64b9c1295565f92fa4bdae5f10a28579296c04d3b3236c064e56664f12",
+    "proof/packet-hkdf-prf/check.py": "ca2c6d0fb58a4ed009e13f601471147dffa9a642fc8fa9cde5c302f28d4c491f",
+    "proof/packet-hkdf-prf/price_hkdf.py": "7973c7c031b1c9c1d99b23e39a9705dc3b904283eeac2e55439ddd741b7bdb5c",
+    "proof/packet-hkdf-prf/reduction.rs": "9f8145374995dbb7753a33dc5130f8c1c81ec5b3e4b48ca0072bf4ee456ed55e",
+    "proof/packet-hkdf-prf/signed.rs": "316d32972e02614fa495e9f7c802e5db88ae8fdeb56329f7f32802aef4c0f6cb",
+    "proof/packet-hkdf-prf/tester.py": "b9314de14aac88297a2c5c7d7a8af3ce500adb52135641a9609266285e628a23"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/packet_hash_carrier_evidence.json": "b5a821e13ec889b0ce2cda568994f7a41daeecbaf5754bb96e527b008c681a7b",
+    "proof/noise-packets/source_transport_handoff_evidence.json": "58d45950b5ca9794e322d9f8fb0aefd4b5e6d6787405ea8827d9fb5519b0e8a7",
+    "proof/packet-traffic-privacy/evidence.json": "9cdeb089d7c9c5e32fc8e139ceba3aad6fd836fb08980d57d024a195599ec455"
+  },
+  "pricing": {
+    "expand_tester_weight": 56,
+    "extract_tester_weight": 26,
+    "hkdf_weight": 26,
+    "other_unpriced_non_chacha_weight": 40,
+    "real_hmac_advantages": null,
+    "rejected": {
+      "missing_target_slot": true,
+      "no_group_encoding": true,
+      "only_one_expand_query": true,
+      "short_expand_input": true,
+      "signed_time_only": true,
+      "transplanted_slot": true,
+      "uncovered_generic_PRF": true
+    },
+    "retained_first_refusals": true,
+    "rows": [
+      {
+        "domain_sha256": "5d04d8403e8eb0ff2436826dbdc6433d427ce5840714fbf6d52a27481672f386",
+        "game": 62,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 1,
+        "local_queries": 1,
+        "multiple_input_encoding_fidelity_required": false,
+        "original_call": "Pprf(time_15, 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF2",
+        "tests": [
+          {
+            "challenge_queries": 1,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 0,
+            "slot": 0
+          }
+        ],
+        "time": "time_15",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "4605d61fce920c3203cbe9bd12aabd7ef6ab367911fd7acbdac38ce8d6881d94",
+        "game": 58,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 2,
+        "local_queries": 1,
+        "multiple_input_encoding_fidelity_required": false,
+        "original_call": "Pprf(time_14, 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF2",
+        "tests": [
+          {
+            "challenge_queries": 1,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 0,
+            "slot": 0
+          }
+        ],
+        "time": "time_14",
+        "time_upper": null,
+        "weight": 2
+      },
+      {
+        "domain_sha256": "e9dc9bff931a8bb9e30951e4d9c76118a07b72ed9eaa6f79f441ef257c425ba4",
+        "game": 53,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 4,
+        "local_queries": 1,
+        "multiple_input_encoding_fidelity_required": false,
+        "original_call": "Pprf(time_12, 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF2",
+        "tests": [
+          {
+            "challenge_queries": 1,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 0,
+            "slot": 0
+          }
+        ],
+        "time": "time_12",
+        "time_upper": null,
+        "weight": 4
+      },
+      {
+        "domain_sha256": "1acaf6e1e7595e65bcae6c5e9ed2586c7b29d763872e94d934c8d09db045eb54",
+        "game": 49,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 5,
+        "local_queries": 1,
+        "multiple_input_encoding_fidelity_required": false,
+        "original_call": "Pprf(time_11, 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF2",
+        "tests": [
+          {
+            "challenge_queries": 1,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 0,
+            "slot": 0
+          }
+        ],
+        "time": "time_11",
+        "time_upper": null,
+        "weight": 4
+      },
+      {
+        "domain_sha256": "aa585a6f3c3235b1d1037bc585364e7ad37b47f0f11a6663c210ab1ed47bd210",
+        "game": 45,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 6,
+        "local_queries": 1,
+        "multiple_input_encoding_fidelity_required": false,
+        "original_call": "Pprf(time_10, 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF2",
+        "tests": [
+          {
+            "challenge_queries": 1,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 0,
+            "slot": 0
+          }
+        ],
+        "time": "time_10",
+        "time_upper": null,
+        "weight": 4
+      },
+      {
+        "domain_sha256": "9c13803226e9b29b3654c8951756e7caaffc66853ff5c1a51b7a639b0ce21e95",
+        "game": 30,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 10,
+        "local_queries": 4,
+        "multiple_input_encoding_fidelity_required": true,
+        "original_call": "Pprf(time_7, n_S + 1)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF1",
+        "tests": [
+          {
+            "challenge_queries": 4,
+            "local_hmac_calls": 8,
+            "local_sha256_blocks": 32,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 6,
+            "local_sha256_blocks": 24,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 96,
+            "slot": 0
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 4,
+            "local_sha256_blocks": 16,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 128,
+            "slot": 1
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 160,
+            "slot": 2
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 192,
+            "slot": 3
+          }
+        ],
+        "time": "time_7",
+        "time_upper": null,
+        "weight": 6
+      },
+      {
+        "domain_sha256": "d4c242ada3fcf2bac1c990e2b65e261ddb79c3b2a60d505ac20e46fe49a4971c",
+        "game": 26,
+        "generic_scope": "both represented HKDF1/HKDF2 domains; independent uniform key and bijective two-word output",
+        "leaf": 13,
+        "local_queries": 4,
+        "multiple_input_encoding_fidelity_required": true,
+        "original_call": "Pprf(time_5, 1 + n_S)",
+        "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+        "selected": "HKDF1",
+        "tests": [
+          {
+            "challenge_queries": 4,
+            "local_hmac_calls": 8,
+            "local_sha256_blocks": 32,
+            "phase": "extract",
+            "query_bytes": [
+              0,
+              32
+            ],
+            "random_bytes": 0,
+            "slot": null
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 6,
+            "local_sha256_blocks": 24,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 96,
+            "slot": 0
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 4,
+            "local_sha256_blocks": 16,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 128,
+            "slot": 1
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 2,
+            "local_sha256_blocks": 8,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 160,
+            "slot": 2
+          },
+          {
+            "challenge_queries": 2,
+            "local_hmac_calls": 0,
+            "local_sha256_blocks": 0,
+            "phase": "expand",
+            "query_bytes": [
+              1,
+              33
+            ],
+            "random_bytes": 192,
+            "slot": 3
+          }
+        ],
+        "time": "time_5",
+        "time_upper": null,
+        "weight": 4
+      }
+    ],
+    "signed_certificate_checked": true,
+    "upstream_ideal_subtotal": "111565097647522860385615359221488631109947756647971/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "verified_runtime_prices": null,
+    "weighted_resources": {
+      "challenge_queries": 168,
+      "local_hmac_calls": 232,
+      "local_sha256_blocks": 928,
+      "random_bytes": 5760
+    }
+  },
+  "runtime": {
+    "adaptive_repeat_stop": true,
+    "all_four_slot_maxima": [
+      {
+        "challenge_queries": 2,
+        "local_hmac_calls": 6,
+        "local_sha256_blocks": 24,
+        "random_bytes": 96,
+        "slot": 0
+      },
+      {
+        "challenge_queries": 2,
+        "local_hmac_calls": 4,
+        "local_sha256_blocks": 16,
+        "random_bytes": 128,
+        "slot": 1
+      },
+      {
+        "challenge_queries": 2,
+        "local_hmac_calls": 2,
+        "local_sha256_blocks": 8,
+        "random_bytes": 160,
+        "slot": 2
+      },
+      {
+        "challenge_queries": 2,
+        "local_hmac_calls": 0,
+        "local_sha256_blocks": 0,
+        "random_bytes": 192,
+        "slot": 3
+      }
+    ],
+    "independent_hkdf_32_bytes": "9b56495476e5c8236f6891334ca084e1435cc9f325a5adc448b9beda2bb7cc2a97b5bf92cbba68112050ad7035163552de218866e2488d0059cb400e2294184b",
+    "independent_hkdf_empty": "1d7e0d6f1d9da2d68dabed53b5f88345f3fd01cb75411fbe5aa4293bd8f430d63ed9b8035bbf370b8cfef7ff15007de45488e18660c84e3d996e8e6c658fa7f8",
+    "tested_adjacent_hybrids": 15
+  },
+  "schema": "packet-hkdf-prf-v1",
+  "scope": {
+    "PRF_ODH_changed": false,
+    "SHA256_collision_changed": false,
+    "encoded_group_domain_external": true,
+    "ideal_expansion_gap": "0",
+    "ordinary_primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+    "production_estimate": null,
+    "random_key_collision_surcharge": "0",
+    "real_hmac_advantage": null
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "strict": {
+    "actual_sources_sha256": {
+      "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+      "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf"
+    },
+    "article_obligations": 36,
+    "rejected": [
+      "expand_without_chaining",
+      "wrong_target_key",
+      "overwrite_on_repeated_input",
+      "underprice_target_queries",
+      "reuse_first_uniform_word",
+      "charge_wrong_sender"
+    ],
+    "signed_expression_sha256": "d1eb30f942764f71396e1d3355f9ad96b565c2118fdd07b9eb2e6816074a1435",
+    "signed_source_sha256": "c26bbeaf750acce028002352b1d43dc7dba255823dd144b1994f12834b97cd5f",
+    "source_excerpt_sha256": "4e7433b021c172223dbc7545890b9a32679636e3bd0b0542fa3f377cb39bf225",
+    "source_obligations": 40,
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  }
+}

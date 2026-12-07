@@ -1,0 +1,11 @@
+verus! {
+impl<P:confined_boundary::noise_nk::Primitives> Established<confined_boundary::noise_nk::Channel<P>> {
+    pub(crate) fn enroll_fixed_request(self,socket:usize)->(out:crate::ideal_sender::Enrolled<P>)
+        requires self.valid(),
+        ensures out.transport()==self.transport() && out.address()==socket && out.direction()==crate::ideal_sender::Flow::Request,
+    {
+        proof {self.endpoint_binding();}
+        crate::ideal_sender::Enrolled::retain(socket,crate::ideal_sender::Flow::Request,self.state)
+    }
+}
+}

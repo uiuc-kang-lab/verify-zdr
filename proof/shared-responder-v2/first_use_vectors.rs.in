@@ -1,0 +1,532 @@
+pub mod first_use_cases {
+    use self::issuer_game_test::{ReceiptDigest, Wire};
+    use super::*;
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use issued_outputs::peer_transport::PeerTransport;
+    use issued_outputs::public_second_writer::{Action, Cursor, Observation};
+    use APP_CRATE::live_mailbox as live;
+    const ID: [u8; 8] = *b"late-use";
+    const BODY: &[u8] = b"authorized test request";
+    struct Worker(u8, Rc<RefCell<Vec<u8>>>);
+    impl Handler for Worker {
+        fn invoke(&mut self, b: &[u8], out: &mut [u8]) -> Completion {
+            assert_eq!(b, BODY);
+            self.1.borrow_mut().push(self.0);
+            out[0] = self.0;
+            Completion::Complete(1)
+        }
+    }
+    #[derive(Default)]
+    struct Bank<'run> {
+        starts:
+            std::collections::BTreeMap<usize, owned::ExternalInitiator<'run, noise::Primitives>>,
+        clients: std::collections::BTreeMap<
+            usize,
+            (owned::ExternalClient<'run, noise::Primitives>, [u8; 32]),
+        >,
+        seconds: std::collections::BTreeMap<usize, [u8; 48]>,
+    }
+    struct Service<'run>(Rc<RefCell<Bank<'run>>>);
+    impl<'run> live::Callback<'run, noise::Primitives> for Service<'run> {
+        type Projection = Cofactor;
+        fn registered(
+            &mut self,
+            ctx: usize,
+        ) -> Option<owned::ExternalInitiator<'run, noise::Primitives>> {
+            self.0.borrow_mut().starts.remove(&ctx)
+        }
+        fn accepted(
+            &mut self,
+            ctx: usize,
+            send: [u8; 32],
+            c: owned::ExternalClient<'run, noise::Primitives>,
+        ) {
+            assert!(self.0.borrow_mut().clients.insert(ctx, (c, send)).is_none());
+        }
+        fn public_second(&mut self, ctx: usize, f: [u8; 48]) {
+            assert!(self.0.borrow_mut().seconds.insert(ctx, f).is_none());
+        }
+    }
+    #[derive(Copy, Clone)]
+    enum Schedule {
+        Stop(usize),
+        Fail(usize),
+        Peer(usize),
+        FlushFalse,
+        WithholdReturn,
+        HeaderFalse,
+        BadReceipt,
+    }
+    #[derive(Debug, PartialEq, Eq)]
+    struct Trace {
+        steps: Vec<(usize, usize, Action, Observation)>,
+        bytes: [Vec<u8>; 2],
+        claimed: [bool; 2],
+        selected: usize,
+    }
+    fn mark(
+        trace: &mut Trace,
+        at: usize,
+        owner: usize,
+        act: Action,
+        expect: Observation,
+        call: &mut impl FnMut(usize, usize, Action) -> Observation,
+    ) {
+        let observed = call(at, owner, act);
+        assert_eq!(observed, expect);
+        if at < 2 {
+            match &observed {
+                Observation::Bytes(piece) => trace.bytes[at].extend_from_slice(piece),
+                Observation::Claim(true) => {
+                    assert!(!trace.claimed[at]);
+                    trace.claimed[at] = true;
+                }
+                _ => {}
+            }
+        }
+        trace.steps.push((at, owner, act, observed));
+    }
+    fn byte_step(
+        trace: &mut Trace,
+        at: usize,
+        owner: usize,
+        n: usize,
+        call: &mut impl FnMut(usize, usize, Action) -> Observation,
+    ) {
+        let action = Action::Bytes(n);
+        let result = call(at, owner, action);
+        let Observation::Bytes(piece) = &result else {
+            panic!("byte activation returned another event")
+        };
+        assert_eq!(piece.len(), n);
+        trace.bytes[at].extend_from_slice(piece);
+        trace.steps.push((at, owner, action, result));
+    }
+    fn body(
+        trace: &mut Trace,
+        at: usize,
+        owner: usize,
+        end: usize,
+        call: &mut impl FnMut(usize, usize, Action) -> Observation,
+    ) {
+        let h = end.min(4);
+        if h > 0 {
+            byte_step(trace, at, owner, h, call);
+        }
+        if h < 4 {
+            return;
+        }
+        mark(
+            trace,
+            at,
+            owner,
+            Action::Returned(true),
+            Observation::Returned(true),
+            call,
+        );
+        if end > 4 {
+            let n = end - 4;
+            let a = n.min(5);
+            byte_step(trace, at, owner, a, call);
+            mark(
+                trace,
+                at,
+                owner,
+                Action::Claim,
+                Observation::Claim(false),
+                call,
+            );
+            if n > a {
+                byte_step(trace, at, owner, n - a, call);
+            }
+        }
+    }
+    // The tape and bytes already visible to the observer select the addressed slot and owner.
+    fn play(
+        plan: Schedule,
+        tape: usize,
+        pivot: &[u8],
+        mut call: impl FnMut(usize, usize, Action) -> Observation,
+    ) -> Trace {
+        let selected = (pivot[4] as usize ^ pivot[5] as usize ^ tape) & 1;
+        let sibling = 1 - selected;
+        let mut trace = Trace {
+            steps: Vec::new(),
+            bytes: Default::default(),
+            claimed: [false; 2],
+            selected,
+        };
+        let who = selected;
+        mark(
+            &mut trace,
+            usize::MAX,
+            who,
+            Action::Claim,
+            Observation::Claim(false),
+            &mut call,
+        );
+        mark(
+            &mut trace,
+            3,
+            who,
+            Action::Claim,
+            Observation::Claim(false),
+            &mut call,
+        );
+        for at in [selected, sibling] {
+            mark(
+                &mut trace,
+                at,
+                who,
+                Action::Claim,
+                Observation::Claim(false),
+                &mut call,
+            );
+        }
+        byte_step(&mut trace, sibling, 1 - who, 2, &mut call);
+        let end = match plan {
+            Schedule::Stop(n) | Schedule::Fail(n) => n,
+            Schedule::HeaderFalse => 4,
+            _ => 52,
+        };
+        if matches!(plan, Schedule::HeaderFalse) {
+            byte_step(&mut trace, selected, who, 4, &mut call);
+        } else {
+            body(&mut trace, selected, who, end, &mut call);
+        }
+        if matches!(plan, Schedule::Stop(_)) {
+            return trace;
+        }
+        // A failed or withheld return on the primary permits the ordered sibling continuation.
+        byte_step(&mut trace, sibling, 1 - who, 2, &mut call);
+        mark(
+            &mut trace,
+            sibling,
+            1 - who,
+            Action::Returned(true),
+            Observation::Returned(true),
+            &mut call,
+        );
+        byte_step(&mut trace, sibling, 1 - who, 48, &mut call);
+        for _ in 0..2 {
+            mark(
+                &mut trace,
+                sibling,
+                1 - who,
+                Action::Returned(true),
+                Observation::Returned(true),
+                &mut call,
+            );
+        }
+        mark(
+            &mut trace,
+            sibling,
+            1 - who,
+            Action::Claim,
+            Observation::Claim(true),
+            &mut call,
+        );
+        mark(
+            &mut trace,
+            sibling,
+            1 - who,
+            Action::Claim,
+            Observation::Claim(false),
+            &mut call,
+        );
+        match plan {
+            Schedule::Stop(_) => {}
+            Schedule::Fail(_) | Schedule::HeaderFalse => {
+                mark(
+                    &mut trace,
+                    selected,
+                    who,
+                    Action::Returned(false),
+                    Observation::Returned(true),
+                    &mut call,
+                );
+            }
+            _ => {
+                mark(
+                    &mut trace,
+                    selected,
+                    who,
+                    Action::Returned(true),
+                    Observation::Returned(true),
+                    &mut call,
+                );
+                if !matches!(plan, Schedule::WithholdReturn) {
+                    let ok = !matches!(plan, Schedule::FlushFalse);
+                    mark(
+                        &mut trace,
+                        selected,
+                        who,
+                        Action::Returned(ok),
+                        Observation::Returned(true),
+                        &mut call,
+                    );
+                }
+            }
+        }
+        let success = matches!(plan, Schedule::Peer(_) | Schedule::BadReceipt);
+        mark(
+            &mut trace,
+            selected,
+            who,
+            Action::Claim,
+            Observation::Claim(success),
+            &mut call,
+        );
+        mark(
+            &mut trace,
+            selected,
+            who,
+            Action::Claim,
+            Observation::Claim(false),
+            &mut call,
+        );
+        trace
+    }
+    fn public_cursors(flights: &[[u8; 48]]) -> Vec<Cursor> {
+        flights
+            .iter()
+            .enumerate()
+            .map(|(ctx, f)| Cursor::new(ctx, *f))
+            .collect()
+    }
+    fn label(owner: usize) -> owned::Label {
+        owned::Label {
+            client: owner,
+            attempt: owner as u64,
+        }
+    }
+
+    fn compare(plan: Schedule, tape: usize, d: &Deployment, model: &PublicModel<'_, HashModel>) {
+        let mut reports = Vec::new();
+        let mut history = None;
+        let mut ciphertexts: [Option<Vec<u8>>; 2] = Default::default();
+        let mut source_flights = Vec::new();
+        let mut pivot = Vec::new();
+        for eager in [true, false] {
+            let mut issuers = std::array::from_fn::<_, 4, _>(|_| Marker {
+                count: 0,
+                refuse: false,
+            });
+            let handled = Rc::new(RefCell::new(Vec::new()));
+            owned::with_source_rows(|factory| {
+                let bank = Rc::new(RefCell::new(Bank::default()));
+                live::with_live(
+                    factory,
+                    vec![true, true],
+                    Service(bank.clone()),
+                    |port| {
+                        APP_CRATE::Sessions::<Check, _, _, Echo, Mail>::new(
+                            port,
+                            Selected::new(*d, model),
+                            Echo {
+                                calls: Default::default(),
+                                synthetic: None,
+                            },
+                            4,
+                            4, /*prediction*/
+                        )
+                    },
+                    |source| {
+                        let mut peers = Vec::new();
+                        for (ctx, issuer) in issuers.iter_mut().enumerate() {
+                            let s = measured::provision(
+                                channel::server_primitives(issuer, Box::new(Coins(77 + ctx as u8)))
+                                    .unwrap(),
+                                *d,
+                                256,
+                                256,
+                            );
+                            let k =
+                                noise::Primitives::new(Box::new(Coins(37 + ctx as u8))).unwrap();
+                            let mut wire = Wire::default();
+                            let (slot, (i, first)) = source
+                                .issue_with(
+                                    ctx % 2,
+                                    s,
+                                    k,
+                                    Worker(15 + ctx as u8, handled.clone()),
+                                    [39 + ctx as u8; 32],
+                                    &mut wire,
+                                    |seat, p, offer| {
+                                        let o = confined_boundary::offer::decode(offer).unwrap();
+                                        let mut first = [0; 48];
+                                        let i = owned::begin_external(
+                                            seat,
+                                            p,
+                                            o.key,
+                                            o.evidence[..32].try_into().unwrap(),
+                                            &mut first,
+                                        )
+                                        .unwrap();
+                                        (i, first)
+                                    },
+                                )
+                                .unwrap();
+                            assert_eq!(slot, ctx);
+                            assert_eq!(wire.completed, 1);
+                            if eager {
+                                reports.push((wire.bytes, first));
+                                if ctx != 3 {
+                                    bank.borrow_mut().starts.insert(ctx, i);
+                                }
+                                assert_eq!(source.prepare_peer(slot, first), ctx != 3);
+                            } else {
+                                assert_eq!(reports[ctx], (wire.bytes, first));
+                                if ctx < 2 {
+                                    peers.push(i);
+                                }
+                            }
+                        }
+                        if eager {
+                            let mut host = Wire::default();
+                            let (installed, report) =
+                                source.publish_external_prefix(2, &mut host, true).unwrap();
+                            assert!(installed);
+                            assert_eq!(report.bytes(), host.bytes);
+                            pivot = host.bytes;
+                            assert!(source.claim(2).is_none());
+                            assert_eq!(bank.borrow().seconds.len(), 3);
+                            source_flights =
+                                vec![bank.borrow().seconds[&0], bank.borrow().seconds[&1]];
+                            let mut cursors = public_cursors(&source_flights);
+                            let trace = play(plan, tape, &pivot, |ctx, owner, action| {
+                                if let Some(c) = cursors.get_mut(ctx) {
+                                    return source.first_use_step(c, action, label(owner));
+                                }
+                                assert_eq!(action, Action::Claim);
+                                Observation::Claim(source.unissued_claim(ctx, label(owner)))
+                            });
+                            for ctx in 0..2 {
+                                let emitted = &trace.bytes[ctx];
+                                assert_eq!(emitted, &frame(&source_flights[ctx])[..emitted.len()]);
+                                if trace.claimed[ctx] {
+                                    let (client, _) =
+                                        bank.borrow_mut().clients.remove(&ctx).unwrap();
+                                    ciphertexts[ctx] = Some(
+                                        client.ticket(ID, BODY).unwrap().ciphertext().to_vec(),
+                                    );
+                                }
+                            }
+                            if matches!(plan, Schedule::Stop(_)) {
+                                assert_eq!(trace.claimed,[false;2]);
+                                assert!(handled.borrow().is_empty());
+                                history=Some(trace);
+                                return;
+                            }
+                            // The third source socket still owns its flush and its certified worker.
+                            assert!(handled.borrow().is_empty());
+                            assert!(source.return_flush(2));
+                            let socket = source.claim(2).unwrap();
+                            assert!(source.claim(2).is_none());
+                            let (client, key) = bank.borrow_mut().clients.remove(&2).unwrap();
+                            let ticket = client.ticket(ID, BODY).unwrap();
+                            let wrong = matches!(plan, Schedule::BadReceipt);
+                            let (response, receipt) = socket
+                                .transact::<_, _, ReceiptDigest>(
+                                    noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                                    ticket,
+                                    |ct| {
+                                        let mut hash: [u8; 32] = Sha256::digest(ct).into();
+                                        if wrong {
+                                            hash[0] ^= 1;
+                                        }
+                                        hash
+                                    },
+                                )
+                                .unwrap();
+                            assert_eq!(receipt, !wrong);
+                            assert_eq!(handled.borrow().as_slice(), &[17]);
+                            let ct = &response[4..];
+                            assert_eq!(response, frame(ct));
+                            assert_eq!(
+                                issuer_game_test::open_response(&key, ct),
+                                [&[2u8][..], &ID, &[0, 17]].concat()
+                            );
+                            history = Some(trace);
+                        } else {
+                            // This comparison callback has only public cursors and the same public observer tape.
+                            let mut cursors = public_cursors(&source_flights);
+                            let trace = play(plan, tape, &pivot, |ctx, _, action| {
+                                match cursors.get_mut(ctx) {
+                                    Some(c) => c.step(action),
+                                    None => {
+                                        assert_eq!(action, Action::Claim);
+                                        Observation::Claim(false)
+                                    }
+                                }
+                            });
+                            assert_eq!(history.as_ref(), Some(&trace));
+                            if matches!(plan, Schedule::Stop(_)) {
+                                return;
+                            }
+                            assert!(
+                                bank.borrow().starts.is_empty()
+                                    && bank.borrow().clients.is_empty()
+                                    && bank.borrow().seconds.is_empty()
+                            );
+                            for (ctx, i) in peers.into_iter().enumerate() {
+                                let wire = &trace.bytes[ctx];
+                                let mut peer = PeerTransport::new(ctx, wire.clone(), i).unwrap();
+                                let limit = if ctx == trace.selected {
+                                    match plan {
+                                        Schedule::Peer(n) => n,
+                                        _ => wire.len(),
+                                    }
+                                } else {
+                                    wire.len()
+                                };
+                                let mut at = 0;
+                                while at < limit {
+                                    assert!(peer.ticket(ctx, ID, BODY).is_none());
+                                    assert_eq!(peer.read(ctx + 8, 4), 0);
+                                    let n = peer.read(ctx, (limit - at).min(7));
+                                    assert!(n > 0);
+                                    at += n;
+                                }
+                                if limit < 52 {
+                                    assert!(peer.ticket(ctx, ID, BODY).is_none());
+                                    assert!(peer.stop(ctx));
+                                    assert!(peer.ticket(ctx, ID, BODY).is_none());
+                                } else if trace.claimed[ctx] {
+                                    assert!(peer.ticket(ctx + 8, ID, BODY).is_none());
+                                    let t = peer.ticket(ctx, ID, BODY).unwrap();
+                                    assert!(peer.ticket(ctx, ID, BODY).is_none());
+                                    assert_eq!(
+                                        t.ciphertext(),
+                                        ciphertexts[ctx].as_deref().unwrap()
+                                    );
+                                } else {
+                                    // A complete physical delivery cannot create the missing service-side claim.
+                                    assert!(ciphertexts[ctx].is_none());
+                                }
+                            }
+                        }
+                    },
+                );
+            });
+        }
+    }
+    pub fn run(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+        for n in 0..=52 {
+            compare(Schedule::Stop(n), n & 1, d, model);
+            compare(Schedule::Fail(n), 1 - (n & 1), d, model);
+            compare(Schedule::Peer(n), n & 1, d, model);
+        }
+        for (n, s) in [
+            Schedule::FlushFalse,
+            Schedule::WithholdReturn,
+            Schedule::HeaderFalse,
+            Schedule::BadReceipt,
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            compare(s, n & 1, d, model);
+        }
+    }
+}

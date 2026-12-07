@@ -1,0 +1,120 @@
+{
+  "inputs_sha256": {
+    "proof/application-authentication-bound/bound.rs": "99a273f53ff983b8b9f2b9e6d26965ea9e82a4682c939ccbf7db191bd5204a5b",
+    "proof/application-authentication-bound/check.py": "ecb23a52ecb9b61b528caef6677a943397b002b9a2cf66d5fc9ad919c7c4066d",
+    "proof/application-authentication-bound/evaluate.py": "0738dc84cf59286c10a22fa0a8575a44d78016e374765b214ba788dcd155112c",
+    "proof/application-authentication-bound/events.rs": "45eb8e573165d66320d623447c8b014941932eb6646442770cffcc4f2ce4563b",
+    "proof/application-authentication-bound/examples.py": "ae080ebda1d68aa452d8746bdfcb952a0668a30c6350bdb66c8926601ac5ed9b",
+    "proof/application-authentication-bound/stage.py": "25375062f8cdc1674cc5954585504c39f9345ca81d804d394c89e2a91f59191a",
+    "proof/application-authentication-coverage/README.md": "65f01a6e769771528ec7600209043a3a4f68bd7f93584339ac9351333cc23c1a",
+    "proof/application-authentication-coverage/check.py": "9b09102106eba1cdf9de57ae4da23cc02f1a9b46c6f1e21f2f90b1d8764bf008",
+    "proof/application-authentication-coverage/coverage.rs": "db9de35bc6e8b29efd485c9b43dfce48844d8b52e9e7be5a5f9d08addc89375c",
+    "proof/application-authentication-coverage/evaluate.py": "0ab7fa283933d8b2c061615e6b8197ab73dc17d1403bc90c9e47fc87e12b738e",
+    "proof/application-authentication-coverage/examples.py": "059cc81ecb035e323115f8abf9bbe11b31f2aceb1f7b7751e4ef049c546d3f06",
+    "proof/application-authentication-coverage/source.rs": "449a2f1842e012f418bd889d0d7f2266194318e4bb3300254bcf0956897c33b5"
+  },
+  "parent_stage_sha256": "c750537b99486856571770ae4013a6b18f076262b359f3eb5e82b80cabcd35b3",
+  "parents_sha256": {
+    "proof/application-authentication-bound/evidence.json": "94666acd17cc73d95b9cf2eedf9f3d68e332fc55e5e1e6c2183370ea68ed43f8"
+  },
+  "scope": {
+    "column_occupancy_limit": "game_row_weight * A",
+    "conditional_probability_denominator": "V",
+    "directional_cost_weight": "B",
+    "directions": {
+      "request": "responder_receives",
+      "response": "initiator_receives"
+    },
+    "game_weight": "B",
+    "integer_conversion_divisor": "B",
+    "native_population": "separate weighted law of monitored source calls",
+    "native_ticket_cap": "min(V, floor((unmatched + covered_other_sends + A * union_game_cap) / B))",
+    "native_weight": "A",
+    "packet_population": "separate full unconditioned random-bit packet-game law",
+    "production_probability": null,
+    "row_occupancy_limit": "native_row_weight * B",
+    "selected_native_weight": "V",
+    "theorem": "coverage_source::partial_application",
+    "union_game_cap": "min(B, I + R - game_intersection)",
+    "unmatched_censored_verified": "coverage_transport::censored_mass"
+  },
+  "semantic_controls": {
+    "charge a game intersection twice as a credit": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "finish"
+    },
+    "charge only the response risk": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "finish"
+    },
+    "discard unmatched selected mass": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "transport"
+    },
+    "omit game column conservation": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "transport"
+    },
+    "omit the ordered event comparison": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "edge"
+    },
+    "price full-game response on native mass": {
+      "errors": [
+        "precondition not satisfied"
+      ],
+      "function": "partial_application"
+    },
+    "treat a censored release as represented": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "edge"
+    }
+  },
+  "staged_sha256": {
+    "coverage_source.rs": "449a2f1842e012f418bd889d0d7f2266194318e4bb3300254bcf0956897c33b5",
+    "coverage_transport.rs": "db9de35bc6e8b29efd485c9b43dfce48844d8b52e9e7be5a5f9d08addc89375c",
+    "lib.rs": "7438884739e65a3734b74059807535b8f213e6f13da93f3cb8d2229aa381ec80"
+  },
+  "strict_verus": 1092,
+  "synthetic_example": {
+    "censored_share": 7,
+    "game_mass": 7,
+    "matched_other_send_grid_mass": 7,
+    "mutations": {
+      "cover censored return": "positive association needs a resolved selected native row",
+      "different ordered trace": "whole ordered event sequence differs",
+      "overbook one native row": "native row capacity exceeded",
+      "spend one game column twice": "game column capacity exceeded",
+      "wrong transport plaintext": "whole ordered event sequence differs"
+    },
+    "native_mass": 9,
+    "overlap_check": {
+      "both": 2,
+      "request": 2,
+      "response": 3,
+      "union_cap": 3
+    },
+    "selected": 7,
+    "selected_upper": "3/7",
+    "unassociated_upper": "1",
+    "unmatched_grid_mass": 8
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

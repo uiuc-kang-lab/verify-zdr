@@ -1,0 +1,424 @@
+{
+  "article_sha256": {
+    "bounds.py": "41c62943db890c778fc6e426c0f7f2a013b30e62c5ba2389186f747b9f50136e",
+    "check.py": "0ac4f9f977ae2b3f1c8d432efc24218a7e9f97d6873a864d7d51c1bcd048771e",
+    "rollover.py": "5256de9b3c68ec0522ced97202ce5b0ffd610ef33b5100c7749e7c61bb6dc6fd",
+    "switching.py": "f2b8d14d6b84dd82ac8ed6e8c92acf279185adafbe019568b0f2e903f48ff0de"
+  },
+  "control": {
+    "boot_tcr_a1": 1,
+    "boot_tcr_as": 1,
+    "boot_tcr_literal": "0x30b5593519",
+    "boot_tcr_reachable_nodes": 51,
+    "format_bits": [
+      8,
+      16
+    ],
+    "local_vmalle1": "0x1c2e8",
+    "overapproximated_cfg_nodes": 332,
+    "pending_register_install_dominators": [
+      "0x1c2dc",
+      "0x1c2e4",
+      "0x1c2e8",
+      "0x1c2f4",
+      "0x1c2f8",
+      "0x1c310"
+    ],
+    "possible_cpu_limit": 128,
+    "test_and_clear_call": "0x1c2dc",
+    "ttbr_reached_call_sites": [
+      "0x1c370",
+      "0x1c428"
+    ]
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "native": {
+    "context_switches": [
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 163,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 221,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 157,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 96,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 165,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 223,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 159,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 98,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 163,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 221,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 157,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 96,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 165,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 223,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 159,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 8,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 98,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 163,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 221,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 157,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 96,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 165,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 223,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 159,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 98,
+        "upper_pending_word": false
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 163,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 221,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 157,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": false,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 96,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "rollover",
+        "steps": 165,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 1,
+        "mode": "fresh",
+        "steps": 223,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "no_pending",
+        "steps": 159,
+        "upper_pending_word": true
+      },
+      {
+        "asid_bits": 16,
+        "linear_pgd": true,
+        "local_vmalle1": 0,
+        "mode": "fast",
+        "steps": 98,
+        "upper_pending_word": true
+      }
+    ],
+    "cpu_mask_iterator": [
+      {
+        "hit": 0,
+        "start_region": 0,
+        "steps": 33
+      },
+      {
+        "hit": 1,
+        "start_region": 0,
+        "steps": 41
+      },
+      {
+        "hit": 2,
+        "start_region": 0,
+        "steps": 38
+      },
+      {
+        "hit": 0,
+        "start_region": 1,
+        "steps": 33
+      },
+      {
+        "hit": 2,
+        "start_region": 1,
+        "steps": 32
+      },
+      {
+        "hit": 2,
+        "start_region": 2,
+        "steps": 20
+      }
+    ],
+    "generation_rollover": [
+      {
+        "arm": 10,
+        "begin": 32,
+        "bits": 8,
+        "per_cpu": [
+          46,
+          46,
+          43,
+          43
+        ]
+      },
+      {
+        "arm": 10,
+        "begin": 32,
+        "bits": 16,
+        "per_cpu": [
+          46,
+          46,
+          43,
+          43
+        ]
+      }
+    ]
+  },
+  "negative_controls": [
+    "keep_nonzero_active_token_at_rollover",
+    "arm_only_first_64_cpus",
+    "retain_pending_bit_after_test",
+    "omit_local_vmalle1",
+    "do_not_install_incoming_asid",
+    "lose_new_asid_pair_allocation",
+    "every_ordinary_context_switch_flushes"
+  ],
+  "parents_sha256": {
+    "proof/guest-worker-exit-mm/evidence.json": "486504612744cd1441451ba01b48ecb4ac4834a3531d25c90e16c3682030acb9",
+    "proof/guest-worker-present-pte/evidence.json": "8404c15f4dec467b0a7b577015cb83a7966d23de79b0a3cdd6b246832647c68d"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "guest-worker-context-switch-v1",
+  "scope": {
+    "all_aliases_revoked": false,
+    "all_generations_asid_uniqueness": false,
+    "departing_worker_mm_null_and_active_mm_owned": true,
+    "deployed_kernel_selected": false,
+    "fast_path_issues_tlbi": false,
+    "first_activation_on_that_cpu": true,
+    "fresh_first_candidate_checked": true,
+    "hardware_tlb_effect_assumed": true,
+    "ordinary_runtime_alternatives_match_image": true,
+    "pending_cpu_local_vmalle1_before_incoming_ttbr": true,
+    "physical_erasure": false,
+    "remote_tlb_invalidation_proved": false,
+    "requires_completed_serialized_rollover": true,
+    "requires_cpu_in_possible_mask": true,
+    "requires_different_incoming_user_mm": true,
+    "requires_no_allocator_generation_wraparound": true,
+    "requires_non_global_for_asid_separation": true,
+    "requires_valid_cpu_offsets_and_runtime_objects": true,
+    "safe_reuse_proved": false
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/guest-worker-exit-mm/image.py": "04c812c1c045f3ec0bc0a556323fdeb147bcf74364538d83ff7b02899be6e058",
+    "proof/guest-worker-present-pte/page.py": "ba288e34ba4088d9877c7d6c30410fb7b246875b95691e154fb0ccbf056a1430"
+  },
+  "solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  }
+}

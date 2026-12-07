@@ -1,0 +1,18 @@
+impl<'run,S:server::Primitives,H:Handler> SourceOffered<'run,S,H> {
+    /// The key already transmitted in this enrolled offer's successful write.
+    pub fn public_key(&self)->(key:[u8;32])
+        requires self.prepared().valid(),
+        ensures key@==self.prepared().encoded().subrange(4,36),
+            key==self.prepared().start().session().key,
+    {
+        proof {
+            let prepared=self.prepared();
+            let (ch,d,q,r)=prepared.origin();
+            server::offered_binding::<S>(prepared.start(),&ch,&d,q,r,prepared.encoded());
+        }
+        let bytes=self.offer.offer();
+        let decoded=match offer::decode(bytes) {Some(x)=>x,None=>unreachable!()};
+        assert(decoded.key =~= self.prepared().start().session().key);
+        decoded.key
+    }
+}

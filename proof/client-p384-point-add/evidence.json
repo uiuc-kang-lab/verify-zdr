@@ -1,0 +1,1014 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "field_prime": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+  "field_theorems": {
+    "article_sha256": "4439b1af05be9dbdf299ef75e4fb2df51b9b009b351de9c31fe8652df4ef7772",
+    "closed_theorems": [
+      "LINKED_ADD_REFLECT",
+      "LINKED_ADD_SIGN_DECODE",
+      "LINKED_ADD_CHORD_GROUP",
+      "LINKED_ADD_SELECTED",
+      "LINKED_ADD_INFINITY",
+      "LINKED_ADD_EQUAL",
+      "LINKED_ADD_OPPOSITE",
+      "P384_ODD_FIELD_HALF",
+      "LINKED_ADD_CODING_HALF",
+      "LINKED_P384_ADD_TRACE_00",
+      "LINKED_P384_ADD_TRACE_01",
+      "LINKED_P384_ADD_TRACE_10",
+      "LINKED_P384_ADD_TRACE_11"
+    ],
+    "native_chord_programs": {
+      "00": {
+        "result": [
+          "v17",
+          "v24",
+          "v13"
+        ],
+        "steps": [
+          [
+            "mul",
+            "w",
+            "w"
+          ],
+          [
+            "mul",
+            "x",
+            "v0"
+          ],
+          [
+            "mul",
+            "v0",
+            "w"
+          ],
+          [
+            "mul",
+            "y",
+            "v2"
+          ],
+          [
+            "mul",
+            "z",
+            "z"
+          ],
+          [
+            "mul",
+            "u",
+            "v4"
+          ],
+          [
+            "mul",
+            "v4",
+            "z"
+          ],
+          [
+            "mul",
+            "v",
+            "v6"
+          ],
+          [
+            "sub",
+            "v1",
+            "v5"
+          ],
+          [
+            "sub",
+            "v3",
+            "v7"
+          ],
+          [
+            "add",
+            "v1",
+            "v5"
+          ],
+          [
+            "add",
+            "v3",
+            "v7"
+          ],
+          [
+            "mul",
+            "z",
+            "w"
+          ],
+          [
+            "mul",
+            "v12",
+            "v8"
+          ],
+          [
+            "mul",
+            "v9",
+            "v9"
+          ],
+          [
+            "mul",
+            "v8",
+            "v8"
+          ],
+          [
+            "mul",
+            "v10",
+            "v15"
+          ],
+          [
+            "sub",
+            "v14",
+            "v16"
+          ],
+          [
+            "double",
+            "v17"
+          ],
+          [
+            "sub",
+            "v16",
+            "v18"
+          ],
+          [
+            "mul",
+            "v19",
+            "v9"
+          ],
+          [
+            "mul",
+            "v15",
+            "v8"
+          ],
+          [
+            "mul",
+            "v11",
+            "v21"
+          ],
+          [
+            "sub",
+            "v20",
+            "v22"
+          ],
+          [
+            "half",
+            "v23"
+          ]
+        ]
+      },
+      "01": {
+        "result": [
+          "v15",
+          "v22",
+          "v11"
+        ],
+        "steps": [
+          [
+            "copy",
+            "x"
+          ],
+          [
+            "copy",
+            "y"
+          ],
+          [
+            "mul",
+            "z",
+            "z"
+          ],
+          [
+            "mul",
+            "u",
+            "v2"
+          ],
+          [
+            "mul",
+            "v2",
+            "z"
+          ],
+          [
+            "mul",
+            "v",
+            "v4"
+          ],
+          [
+            "sub",
+            "v0",
+            "v3"
+          ],
+          [
+            "sub",
+            "v1",
+            "v5"
+          ],
+          [
+            "add",
+            "v0",
+            "v3"
+          ],
+          [
+            "add",
+            "v1",
+            "v5"
+          ],
+          [
+            "copy",
+            "z"
+          ],
+          [
+            "mul",
+            "v10",
+            "v6"
+          ],
+          [
+            "mul",
+            "v7",
+            "v7"
+          ],
+          [
+            "mul",
+            "v6",
+            "v6"
+          ],
+          [
+            "mul",
+            "v8",
+            "v13"
+          ],
+          [
+            "sub",
+            "v12",
+            "v14"
+          ],
+          [
+            "double",
+            "v15"
+          ],
+          [
+            "sub",
+            "v14",
+            "v16"
+          ],
+          [
+            "mul",
+            "v17",
+            "v7"
+          ],
+          [
+            "mul",
+            "v13",
+            "v6"
+          ],
+          [
+            "mul",
+            "v9",
+            "v19"
+          ],
+          [
+            "sub",
+            "v18",
+            "v20"
+          ],
+          [
+            "half",
+            "v21"
+          ]
+        ]
+      },
+      "10": {
+        "result": [
+          "v15",
+          "v22",
+          "v11"
+        ],
+        "steps": [
+          [
+            "mul",
+            "w",
+            "w"
+          ],
+          [
+            "mul",
+            "x",
+            "v0"
+          ],
+          [
+            "mul",
+            "v0",
+            "w"
+          ],
+          [
+            "mul",
+            "y",
+            "v2"
+          ],
+          [
+            "copy",
+            "u"
+          ],
+          [
+            "copy",
+            "v"
+          ],
+          [
+            "sub",
+            "v1",
+            "v4"
+          ],
+          [
+            "sub",
+            "v3",
+            "v5"
+          ],
+          [
+            "add",
+            "v1",
+            "v4"
+          ],
+          [
+            "add",
+            "v3",
+            "v5"
+          ],
+          [
+            "copy",
+            "w"
+          ],
+          [
+            "mul",
+            "v10",
+            "v6"
+          ],
+          [
+            "mul",
+            "v7",
+            "v7"
+          ],
+          [
+            "mul",
+            "v6",
+            "v6"
+          ],
+          [
+            "mul",
+            "v8",
+            "v13"
+          ],
+          [
+            "sub",
+            "v12",
+            "v14"
+          ],
+          [
+            "double",
+            "v15"
+          ],
+          [
+            "sub",
+            "v14",
+            "v16"
+          ],
+          [
+            "mul",
+            "v17",
+            "v7"
+          ],
+          [
+            "mul",
+            "v13",
+            "v6"
+          ],
+          [
+            "mul",
+            "v9",
+            "v19"
+          ],
+          [
+            "sub",
+            "v18",
+            "v20"
+          ],
+          [
+            "half",
+            "v21"
+          ]
+        ]
+      },
+      "11": {
+        "result": [
+          "v12",
+          "v19",
+          "v8"
+        ],
+        "steps": [
+          [
+            "copy",
+            "x"
+          ],
+          [
+            "copy",
+            "y"
+          ],
+          [
+            "copy",
+            "u"
+          ],
+          [
+            "copy",
+            "v"
+          ],
+          [
+            "sub",
+            "v0",
+            "v2"
+          ],
+          [
+            "sub",
+            "v1",
+            "v3"
+          ],
+          [
+            "add",
+            "v0",
+            "v2"
+          ],
+          [
+            "add",
+            "v1",
+            "v3"
+          ],
+          [
+            "copy",
+            "v4"
+          ],
+          [
+            "mul",
+            "v5",
+            "v5"
+          ],
+          [
+            "mul",
+            "v4",
+            "v4"
+          ],
+          [
+            "mul",
+            "v6",
+            "v10"
+          ],
+          [
+            "sub",
+            "v9",
+            "v11"
+          ],
+          [
+            "double",
+            "v12"
+          ],
+          [
+            "sub",
+            "v11",
+            "v13"
+          ],
+          [
+            "mul",
+            "v14",
+            "v5"
+          ],
+          [
+            "mul",
+            "v10",
+            "v4"
+          ],
+          [
+            "mul",
+            "v7",
+            "v16"
+          ],
+          [
+            "sub",
+            "v15",
+            "v17"
+          ],
+          [
+            "half",
+            "v18"
+          ]
+        ]
+      }
+    },
+    "original_group_theorem": "WEIERSTRASS_OF_JACOBIAN_ADD_UNEXCEPTIONAL",
+    "stock_source_files": 2201
+  },
+  "group_method": "0x590760",
+  "method_slots": {
+    "104": "ossl_ec_GFp_simple_point_copy",
+    "160": "ossl_ec_GFp_simple_add",
+    "168": "ossl_ec_GFp_simple_dbl",
+    "184": "ossl_ec_GFp_simple_is_at_infinity",
+    "248": "ossl_ec_GFp_mont_field_mul",
+    "256": "ossl_ec_GFp_mont_field_sqr"
+  },
+  "native_instruction_steps": 19299,
+  "parents_sha256": {
+    "proof/client-p384-affine/evidence.json": "4ba386e34a3eb2fee7a154aad486102cf45400ca75d3a0f5b41792d154a977f7",
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e"
+  },
+  "paths": {
+    "both_infinity.False.False.left": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "both_infinity.False.False.right": {
+      "addition_calls": 0,
+      "instructions": 102,
+      "scratch": 0
+    },
+    "both_infinity.False.False.separate": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "both_infinity.True.True.left": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "both_infinity.True.True.right": {
+      "addition_calls": 0,
+      "instructions": 102,
+      "scratch": 0
+    },
+    "both_infinity.True.True.separate": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "equal.False.False.left": {
+      "addition_calls": 22,
+      "instructions": 261,
+      "scratch": 7
+    },
+    "equal.False.False.right": {
+      "addition_calls": 22,
+      "instructions": 261,
+      "scratch": 7
+    },
+    "equal.False.False.separate": {
+      "addition_calls": 22,
+      "instructions": 261,
+      "scratch": 7
+    },
+    "equal.False.True.left": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.False.True.right": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.False.True.separate": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.True.False.left": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.True.False.right": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.True.False.separate": {
+      "addition_calls": 20,
+      "instructions": 242,
+      "scratch": 7
+    },
+    "equal.True.True.left": {
+      "addition_calls": 18,
+      "instructions": 223,
+      "scratch": 7
+    },
+    "equal.True.True.right": {
+      "addition_calls": 18,
+      "instructions": 223,
+      "scratch": 7
+    },
+    "equal.True.True.separate": {
+      "addition_calls": 18,
+      "instructions": 223,
+      "scratch": 7
+    },
+    "generic_even.False.False.left": {
+      "addition_calls": 35,
+      "instructions": 333,
+      "scratch": 7
+    },
+    "generic_even.False.False.right": {
+      "addition_calls": 35,
+      "instructions": 333,
+      "scratch": 7
+    },
+    "generic_even.False.False.separate": {
+      "addition_calls": 35,
+      "instructions": 333,
+      "scratch": 7
+    },
+    "generic_even.False.True.left": {
+      "addition_calls": 33,
+      "instructions": 313,
+      "scratch": 7
+    },
+    "generic_even.False.True.right": {
+      "addition_calls": 33,
+      "instructions": 313,
+      "scratch": 7
+    },
+    "generic_even.False.True.separate": {
+      "addition_calls": 33,
+      "instructions": 313,
+      "scratch": 7
+    },
+    "generic_even.True.False.left": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_even.True.False.right": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_even.True.False.separate": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_even.True.True.left": {
+      "addition_calls": 30,
+      "instructions": 284,
+      "scratch": 7
+    },
+    "generic_even.True.True.right": {
+      "addition_calls": 30,
+      "instructions": 284,
+      "scratch": 7
+    },
+    "generic_even.True.True.separate": {
+      "addition_calls": 30,
+      "instructions": 284,
+      "scratch": 7
+    },
+    "generic_odd.False.False.left": {
+      "addition_calls": 36,
+      "instructions": 338,
+      "scratch": 7
+    },
+    "generic_odd.False.False.right": {
+      "addition_calls": 36,
+      "instructions": 338,
+      "scratch": 7
+    },
+    "generic_odd.False.False.separate": {
+      "addition_calls": 36,
+      "instructions": 338,
+      "scratch": 7
+    },
+    "generic_odd.False.True.left": {
+      "addition_calls": 34,
+      "instructions": 318,
+      "scratch": 7
+    },
+    "generic_odd.False.True.right": {
+      "addition_calls": 34,
+      "instructions": 318,
+      "scratch": 7
+    },
+    "generic_odd.False.True.separate": {
+      "addition_calls": 34,
+      "instructions": 318,
+      "scratch": 7
+    },
+    "generic_odd.True.False.left": {
+      "addition_calls": 34,
+      "instructions": 316,
+      "scratch": 7
+    },
+    "generic_odd.True.False.right": {
+      "addition_calls": 34,
+      "instructions": 316,
+      "scratch": 7
+    },
+    "generic_odd.True.False.separate": {
+      "addition_calls": 34,
+      "instructions": 316,
+      "scratch": 7
+    },
+    "generic_odd.True.True.left": {
+      "addition_calls": 31,
+      "instructions": 289,
+      "scratch": 7
+    },
+    "generic_odd.True.True.right": {
+      "addition_calls": 31,
+      "instructions": 289,
+      "scratch": 7
+    },
+    "generic_odd.True.True.separate": {
+      "addition_calls": 31,
+      "instructions": 289,
+      "scratch": 7
+    },
+    "generic_zero.False.False.left": {
+      "addition_calls": 35,
+      "instructions": 331,
+      "scratch": 7
+    },
+    "generic_zero.False.False.right": {
+      "addition_calls": 35,
+      "instructions": 331,
+      "scratch": 7
+    },
+    "generic_zero.False.False.separate": {
+      "addition_calls": 35,
+      "instructions": 331,
+      "scratch": 7
+    },
+    "generic_zero.False.True.left": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_zero.False.True.right": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_zero.False.True.separate": {
+      "addition_calls": 33,
+      "instructions": 311,
+      "scratch": 7
+    },
+    "generic_zero.True.False.left": {
+      "addition_calls": 33,
+      "instructions": 309,
+      "scratch": 7
+    },
+    "generic_zero.True.False.right": {
+      "addition_calls": 33,
+      "instructions": 309,
+      "scratch": 7
+    },
+    "generic_zero.True.False.separate": {
+      "addition_calls": 33,
+      "instructions": 309,
+      "scratch": 7
+    },
+    "generic_zero.True.True.left": {
+      "addition_calls": 30,
+      "instructions": 282,
+      "scratch": 7
+    },
+    "generic_zero.True.True.right": {
+      "addition_calls": 30,
+      "instructions": 282,
+      "scratch": 7
+    },
+    "generic_zero.True.True.separate": {
+      "addition_calls": 30,
+      "instructions": 282,
+      "scratch": 7
+    },
+    "identical_infinity.False.False.left": {
+      "addition_calls": 1,
+      "instructions": 81,
+      "scratch": 0
+    },
+    "identical_infinity.False.False.separate": {
+      "addition_calls": 1,
+      "instructions": 81,
+      "scratch": 0
+    },
+    "identical_object.False.False.left": {
+      "addition_calls": 1,
+      "instructions": 81,
+      "scratch": 0
+    },
+    "identical_object.False.False.separate": {
+      "addition_calls": 1,
+      "instructions": 81,
+      "scratch": 0
+    },
+    "left_infinity.False.False.left": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "left_infinity.False.False.right": {
+      "addition_calls": 0,
+      "instructions": 102,
+      "scratch": 0
+    },
+    "left_infinity.False.False.separate": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "left_infinity.True.True.left": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "left_infinity.True.True.right": {
+      "addition_calls": 0,
+      "instructions": 102,
+      "scratch": 0
+    },
+    "left_infinity.True.True.separate": {
+      "addition_calls": 3,
+      "instructions": 126,
+      "scratch": 0
+    },
+    "opposite.False.False.left": {
+      "addition_calls": 20,
+      "instructions": 235,
+      "scratch": 7
+    },
+    "opposite.False.False.right": {
+      "addition_calls": 20,
+      "instructions": 235,
+      "scratch": 7
+    },
+    "opposite.False.False.separate": {
+      "addition_calls": 20,
+      "instructions": 235,
+      "scratch": 7
+    },
+    "opposite.False.True.left": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.False.True.right": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.False.True.separate": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.True.False.left": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.True.False.right": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.True.False.separate": {
+      "addition_calls": 18,
+      "instructions": 216,
+      "scratch": 7
+    },
+    "opposite.True.True.left": {
+      "addition_calls": 16,
+      "instructions": 197,
+      "scratch": 7
+    },
+    "opposite.True.True.right": {
+      "addition_calls": 16,
+      "instructions": 197,
+      "scratch": 7
+    },
+    "opposite.True.True.separate": {
+      "addition_calls": 16,
+      "instructions": 197,
+      "scratch": 7
+    },
+    "right_infinity.False.False.left": {
+      "addition_calls": 0,
+      "instructions": 127,
+      "scratch": 0
+    },
+    "right_infinity.False.False.right": {
+      "addition_calls": 3,
+      "instructions": 151,
+      "scratch": 0
+    },
+    "right_infinity.False.False.separate": {
+      "addition_calls": 3,
+      "instructions": 151,
+      "scratch": 0
+    },
+    "right_infinity.True.True.left": {
+      "addition_calls": 0,
+      "instructions": 127,
+      "scratch": 0
+    },
+    "right_infinity.True.True.right": {
+      "addition_calls": 3,
+      "instructions": 151,
+      "scratch": 0
+    },
+    "right_infinity.True.True.separate": {
+      "addition_calls": 3,
+      "instructions": 151,
+      "scratch": 0
+    }
+  },
+  "public_double_entry": "0x3c7834",
+  "public_entry": "0x3c773c",
+  "public_vectors": {
+    "cpus": {
+      "cortex-a53": {
+        "cases": 36,
+        "public_io_sha256": "d6352af0ab039f79f616ab08bd6e89cd4e7c91c4d311d4ca209762e8f0f86fa2"
+      },
+      "max": {
+        "cases": 36,
+        "public_io_sha256": "d6352af0ab039f79f616ab08bd6e89cd4e7c91c4d311d4ca209762e8f0f86fa2"
+      }
+    },
+    "generic_encoded_y_numerator_parities": [
+      0,
+      1
+    ]
+  },
+  "routine_sha256": {
+    "BN_CTX_end": "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b",
+    "BN_CTX_free": "083e70fc9b74cc402fa18a304043cb80c0f6c33482ecc17554edc05945d7fec9",
+    "BN_CTX_get": "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274",
+    "BN_CTX_start": "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b",
+    "BN_add": "1c6e734e6c0cb1b05b173539c69d74d1da90058323ca8939a1793cc4502c05b9",
+    "BN_copy": "26e81606e53aa8b1442eeb4281f6d0ba262ca226efddad717620ec6c2a4409b9",
+    "BN_is_odd": "629c9af3ad90ab64edb2491db650267fbeaa38feeebe8e241426a7ffaaa1bc63",
+    "BN_is_zero": "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794",
+    "BN_mod_add_quick": "0d7c0d177430f1091d1727510791b95679c13c4655d309f9581c23cf49706d47",
+    "BN_mod_lshift1_quick": "79ecd13dfe8bde1979c18ba68f4257ce7837ad128fde51f9978e77c8cfa90f58",
+    "BN_mod_sub_quick": "4f066eca7f40228716a13c41a17f0f3cb142d251654fcbf4780f265cfd0f28e8",
+    "BN_rshift1": "17da0d40e2785aa54e58d6c00c64c80f41776b2007b021294982cf29fddece79",
+    "BN_zero_ex": "ed365ed9a899e5630417bd6bd9226e08a5f900015916b56d9b5c5627abe184ee",
+    "EC_POINT_add": "8e82986cafe2caef25946e9a8b166bf2889c55afec4a066e6dc004965a4595ac",
+    "EC_POINT_copy": "a525b50f0d99f123ec0b097a452b60340126c43f84b83d907358121889f86e0e",
+    "EC_POINT_dbl": "4418bf5a68a77dafa1e6bb5a117996ebaed0eface60f6437c0243f97fd3dc4c9",
+    "EC_POINT_is_at_infinity": "df935ac3e79f245b21f471643a79d69e49d5c7ad945d08455fd6b3b894fad63a",
+    "ossl_ec_GFp_mont_field_mul": "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25",
+    "ossl_ec_GFp_mont_field_sqr": "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631",
+    "ossl_ec_GFp_simple_add": "f5e590520fe4614f25c529817c066cb263b1a4246257ac1fd61475bd35009fc5",
+    "ossl_ec_GFp_simple_dbl": "c8372a2f38cb29923efa437d53217b8e14906553528c00203aed439ea987fbb5",
+    "ossl_ec_GFp_simple_is_at_infinity": "8d57b612a22adf64ed364bb3de4523a9e9aa7d8b45f1127a0e5c18126e2fc469",
+    "ossl_ec_GFp_simple_point_copy": "cbf600be3fbf56b4139c9110fe8ce7d75cb731c63b429cc55b5220295202b872"
+  },
+  "schema": 1,
+  "selected_add": "0x3d3810",
+  "selected_double": "0x3d3d50",
+  "semantic_controls": {
+    "copy_left_input_at_left_infinity": {
+      "pc": "0x3d3860",
+      "reason": "wrong infinity copy"
+    },
+    "double_old_destination": {
+      "pc": "0x3d3a0c",
+      "reason": "helper ABI"
+    },
+    "omit_infinity_flag": {
+      "pc": "0x3d3b6c",
+      "reason": "infinity flag"
+    },
+    "skip_odd_correction": {
+      "pc": "0x3d3cf8",
+      "reason": "integer halving before correction"
+    },
+    "store_x_in_y": {
+      "pc": "0x3d3c2c",
+      "reason": "wrong numerator for halving"
+    },
+    "test_d_instead_of_h": {
+      "pc": "0x3d39e4",
+      "reason": "zero predicate selected wrong field difference"
+    }
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "sources_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384-point-add/algebra.py": "b7ac7d4fd74d5b6be60c4771511bd2f37d6847a71e5432799ce7c7e060dba746",
+    "proof/client-p384-point-add/check_add.py": "3c767393f790276c8e19d276fa44c8a131a606f03a1915df2a1a68490bd3b2c2",
+    "proof/client-p384-point-add/group.ml": "be16fce190123294078a9b913c4c7f87aff93da14393006936599074fcf56d96",
+    "proof/client-p384-point-add/native_add.py": "8a95351cd31acc9320bcdc048aebf1fb95f1cf41e18f68befb45e0966d4ee6cb",
+    "proof/client-p384-point-add/public.c": "372c081cd69c8f271b5c22fe95043e3b8116a739ee33824da5fecf79859f79c1",
+    "proof/client-p384-point-add/public_add.py": "6dabcd7db4b6c2fc0530e99c581fc359021476253f7d73e530b89d96505ead24",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77"
+  },
+  "success_cases": 82,
+  "sympy_version": "1.14.0",
+  "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+}

@@ -1,0 +1,132 @@
+fn external_client_cases(d: &Deployment) {
+    use confined_boundary::effects::{
+        measured_prelude::{self as measured, owned},
+        Io,
+    };
+    use confined_boundary::noise_nk::Primitives as _;
+    struct Sink;
+    impl Io for Sink {
+        fn read_exact(&mut self, _: &mut [u8]) -> bool {
+            panic!("unexpected client test read")
+        }
+        fn write_all(&mut self, _: &[u8]) -> bool {
+            true
+        }
+        fn flush(&mut self) -> bool {
+            true
+        }
+    }
+    struct Never;
+    impl Handler for Never {
+        fn invoke(&mut self, _: &[u8], _: &mut [u8]) -> Completion {
+            panic!("unexpected handler call")
+        }
+    }
+    enum Cut {
+        Ready,
+        OtherAttempt,
+        OtherContext,
+        OtherKey,
+        OtherFirst,
+        BadSecond,
+        OverLimit,
+    }
+    for cut in [
+        Cut::Ready,
+        Cut::OtherAttempt,
+        Cut::OtherContext,
+        Cut::OtherKey,
+        Cut::OtherFirst,
+        Cut::BadSecond,
+        Cut::OverLimit,
+    ] {
+        let mut a = Marker {
+            count: 0,
+            refuse: false,
+        };
+        let mut b = Marker {
+            count: 0,
+            refuse: false,
+        };
+        let mut roster = owned::Roster::new(vec![true]);
+        owned::with_source_rows(|factory| {
+            let mut loan = factory.borrow_roster(&mut roster);
+            let epoch_a = measured::provision(
+                channel::server_primitives(&mut a, Box::new(DefaultResolver)).unwrap(),
+                *d,
+                256,
+                256,
+            );
+            let epoch_b = measured::provision(
+                channel::server_primitives(&mut b, Box::new(DefaultResolver)).unwrap(),
+                *d,
+                256,
+                256,
+            );
+            let fresh = || noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+            let (queued, peer) = loan
+                .allocate_external(0, epoch_a, fresh(), Never, [72; 32])
+                .unwrap();
+            let (_, other) = loan
+                .allocate_external(0, epoch_b, fresh(), Never, [73; 32])
+                .unwrap();
+            let (body, seat, writer) = queued.context(9, &[72; 32]).unwrap();
+            let offered = writer.write(&mut Sink).unwrap();
+            let offer = confined_boundary::offer::decode(&body).unwrap();
+            let mut first = [0; 48];
+            let binding = offer.evidence[..32].try_into().unwrap();
+            let chosen = if matches!(cut, Cut::OtherAttempt) {
+                other
+            } else {
+                peer
+            };
+            let pending = owned::begin_external(&seat, chosen, offer.key, binding, &mut first);
+            if matches!(cut, Cut::OtherAttempt) {
+                assert!(pending.is_none());
+                return;
+            }
+            let pending = pending.unwrap();
+            let (mut second, _) = owned::row_respond(offered, 9, &first).unwrap();
+            let mut key = offer.key;
+            if matches!(cut, Cut::OtherKey) {
+                key[0] ^= 1;
+            }
+            if matches!(cut, Cut::OtherFirst) {
+                first[47] ^= 1;
+            }
+            if matches!(cut, Cut::BadSecond) {
+                second[47] ^= 1;
+            }
+            let ctx = if matches!(cut, Cut::OtherContext) {
+                8
+            } else {
+                9
+            };
+            let answer = pending.complete(ctx, &key, &first, &second);
+            if !matches!(cut, Cut::Ready | Cut::OverLimit) {
+                assert!(answer.is_none());
+                return;
+            }
+            let (rx, tx, client) = answer.unwrap();
+            let id = *b"client-1";
+            if matches!(cut, Cut::OverLimit) {
+                assert!(client.ticket(id, &[0; 257]).is_none());
+                return;
+            }
+            let ticket = client.ticket(id, b"hello").unwrap();
+            let mut peer = fresh();
+            let mut plain = [0; 14];
+            let k = peer.import(&rx);
+            assert_eq!(
+                peer.open(&k, 0, &[], ticket.ciphertext(), &mut plain),
+                Some(14)
+            );
+            assert_eq!(&plain[..], b"\x01client-1hello");
+            let wrong = peer.import(&tx);
+            assert!(peer
+                .open(&wrong, 0, &[], ticket.ciphertext(), &mut plain)
+                .is_none());
+        });
+        assert_eq!((a.count, b.count), (1, 0));
+    }
+}

@@ -1,0 +1,51 @@
+// Checked within the actual producer crate to use its concrete Handler relation.
+pub mod owned_model {
+use super::*;
+use confined_boundary::{noise_nk::Primitives,composition::{Handler,Transport},effects::{self,measured_prelude::owned}};
+verus! {
+pub open spec fn model_release<C:Primitives,D:Primitives,F:FnMut()->bool>(
+    r:owned::Ready<C,Producer<F>>,t:owned::Ticket<D>,wire:Seq<u8>,after:Producer<F>,a:owned::Reply<D>)->bool {
+    &&& a.who()==r.who() && a.expected()==t.owner_id() && records::response_valid(a.authorized(),t.owner_id(),r.limits().1 as usize)
+    &&& t.minted() && owned::matches(r,t,wire)
+    &&& r.channel().incoming(wire)==Some(t.submitted()) && r.channel().outgoing(a.encrypted(),a.authorized())
+    &&& exists|buf:Seq<u8>,end:Completion|
+            after.calls()==r.producer().calls().push((t.submitted().skip(9),buf,end))
+            && permitted_response(r.producer().weights(),r.producer().shape(),t.submitted(),buf,end,
+                                   a.authorized(),r.limits().1 as usize)
+}
+pub proof fn permitted<C:Primitives,D:Primitives,F:FnMut()->bool>(r:owned::Ready<C,Producer<F>>,
+    t:owned::Ticket<D>,wire:Seq<u8>,after:Producer<F>,a:owned::Reply<D>)
+    requires owned::released(r,t,wire,after,a),
+    ensures model_release(r,t,wire,after,a),
+{
+    let (buf,end)=choose|buf:Seq<u8>,end:Completion|
+        after.calls()==r.producer().calls().push((t.submitted().skip(9),buf,end))
+        && r.producer().allowed(t.submitted().skip(9),buf,end)
+        && confined_boundary::composition::response_for(t.submitted(),buf,end,a.authorized(),r.limits().1 as usize);
+    assert(permitted_response(r.producer().weights(),r.producer().shape(),
+                                t.submitted(),buf,end,
+                                a.authorized(),r.limits().1 as usize));
+}
+pub fn relay<I:effects::Io,C:Primitives,D:Primitives,F:FnMut()->bool>(r:&mut owned::Ready<C,Producer<F>>,
+    t:owned::Ticket<D>,io:&mut I)->(v:owned::Forward<D>)
+    requires old(r).producer().ready(),t.minted(),
+    ensures final(r).consumed(),
+        match v.input@ {Some(w)=>final(io).received()==old(io).received()+effects::frame(w)
+            && (final(r).producer().calls()==old(r).producer().calls()
+                || owned::invocation(*old(r),t,w,final(r).producer())),
+            None=>final(r).producer().calls()==old(r).producer().calls() && v.attempt@.is_none()},
+        match v.attempt@ {
+            Some(a)=>v.input@.is_some() && model_release(*old(r),t,v.input@.unwrap(),final(r).producer(),a)
+                && effects::extension(old(io).observed(),final(io).observed(),effects::frame(a.encrypted())),
+            None=>old(io).observed()==final(io).observed()},
+        match v.completed {Some(a)=>v.attempt@==Some(a) && final(io).observed()==old(io).observed()+effects::frame(a.encrypted()),
+            None=>true},
+{
+    let forward=owned::relay(r,t,io);
+    proof {
+        if let Some(a)=forward.attempt@ {permitted(*old(r),t,forward.input@.unwrap(),r.producer(),a);}
+    }
+    forward
+}
+}
+}

@@ -1,0 +1,110 @@
+{
+  "arithmetic_workspace_establishment": "Open for the one reached caller invocation.",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "hol": {
+    "closed": [
+      "FIRST_USE_COUNT",
+      "FIRST_USE_VALID_Q",
+      "VALID_Q_SCALAR",
+      "FINITE_ODD_TABLE_POINT",
+      "ONE_NORMALIZED_Z_WIDTH",
+      "FIRST_USE_CRYPTOVERIFY"
+    ],
+    "stock_source_inventory": 2201
+  },
+  "inputs_sha256": {
+    "proof/client-certificate-links/observe.py": "45f7d9c9baefcd83352a3a759c84ae53fe04ac5915bdd0800d65a654206ac964",
+    "proof/client-cose-signature/replay.py": "558530cdb26f2f08c58beda2e021d8bbe19a9c1285fc6b3f1bd151a4c1d723ed",
+    "proof/client-p384-blind-caller/README.md": "01d405b24ec1462a2133e199d4b629e80b1ca9f0317d65570102f4ce21c6ce71",
+    "proof/client-p384-blind-caller/caller.ml": "bb02238e9bc7db4e0474d20c896a024a28cc007cc57814c49df348f6336ea08e",
+    "proof/client-p384-blind-caller/check_caller.py": "d383fcf283f89831c0d5c61f7f0c845acb10f3ccd1712bdd0e4b3c770208bb9c",
+    "proof/client-p384-blind-caller/rows.py": "a4f68a7e1dbe3d4ce53aa4ed1dc95b257c50f48c25893cb2866f1a2005aa7afa",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-point-mul/check.py": "5578418699545ec729c9f647f7477f1a21dcda54a5bdb2df760602c32598d85a",
+    "proof/client-p384-point-mul/horner.ml": "f867702ff632657a1386bb3f34839880ecaf31f9b8d20e4f45f9a9eadfd0e784",
+    "proof/client-p384-point-mul/loop.py": "1a5f11131ccf80aeb530754462d6ea23ca710c27dc387d8e069623fa752804be",
+    "proof/client-p384-point-mul/mulpath.py": "75b2a24181827a5ac82ac1a147653a30c140602987160b2fb5ccac018c98913f",
+    "proof/client-p384-wnaf/check_wnaf.py": "6f66c9249cd3a7ee7c0979c0b9a9f7c46672615c8159076ccee941a96eb48579"
+  },
+  "native": {
+    "caller_site": "0x3c9998",
+    "clear_after_success": "0x3c99a4",
+    "copy_then_blind_cases": 64,
+    "copy_to_wrapper_caller_stores": 0,
+    "copy_to_wrapper_instructions": 6,
+    "counterclaim_disagreements": {
+      "empty_on_exhaustion_calls": 4,
+      "every_nonzero_digit": 64,
+      "only_generator_row": 32,
+      "only_public_key_row": 32
+    },
+    "initialized_empty_at_window_pairs": 16,
+    "row_cases": 144
+  },
+  "parents_sha256": {
+    "proof/client-p384-batch-affine/evidence.json": "201067ea5210f0f18f2d5aca2c07d5ad24ebe9eb0bfea10b0cdf80e616a6fa31",
+    "proof/client-p384-blind-storage/evidence.json": "a2fda587a87c0d225223aa0d59402460882cdc93841e9cdc287023a3300f560d",
+    "proof/client-p384-equation/evidence.json": "b45e4e97b2b03bdcd22dd6a5e9716c85a53c76ef325f634a3a4af0f97d382f6a",
+    "proof/client-p384-point-blind/evidence.json": "3b2b1f8d1536f78efcd6eb7ed195632f9b0eeaeccdbb2f241afa2ee809a7ad02",
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e",
+    "proof/client-p384-products/evidence.json": "00082bc1a42eea3adf00b4a12cac4eb3fb93ebed12aea43c8f47a5705daeb8d9",
+    "proof/client-p384-wnaf/evidence.json": "51a664ca145303a32a4e1004a218267f711d01d29e4197bc70df4d5d935dcb5c"
+  },
+  "public_replay": {
+    "archived_signature_schedules": [
+      {
+        "caller_invocations": 1,
+        "case": "ca1",
+        "first_public_column": 383,
+        "first_signed_digit": 1,
+        "odd_multiple": 1,
+        "source": "G"
+      },
+      {
+        "caller_invocations": 1,
+        "case": "ca2",
+        "first_public_column": 380,
+        "first_signed_digit": 9,
+        "odd_multiple": 9,
+        "source": "G"
+      },
+      {
+        "caller_invocations": 1,
+        "case": "ca3",
+        "first_public_column": 381,
+        "first_signed_digit": 7,
+        "odd_multiple": 7,
+        "source": "Q"
+      },
+      {
+        "caller_invocations": 1,
+        "case": "leaf",
+        "first_public_column": 382,
+        "first_signed_digit": 3,
+        "odd_multiple": 3,
+        "source": "Q"
+      },
+      {
+        "caller_invocations": 1,
+        "case": "COSE",
+        "first_public_column": 384,
+        "first_signed_digit": 1,
+        "odd_multiple": 1,
+        "source": "G"
+      }
+    ],
+    "native_digit_outputs_sha256": {
+      "cortex-a53": "4598d90af35ff1841c87b95281df5d4b02a9df8df18ddaf6f81afa1bb8327948",
+      "max": "4598d90af35ff1841c87b95281df5d4b02a9df8df18ddaf6f81afa1bb8327948"
+    },
+    "public_recoder_cases_per_cpu": 302
+  },
+  "schema": 1,
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+  }
+}

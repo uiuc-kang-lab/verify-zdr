@@ -1,0 +1,150 @@
+{
+  "proof_source": "df87b639d4a812714ddf337a40892fd48b2f3016",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_sha256": "1c8072913d5c3ef6b861c8f5caacdca13b16122c39a875423f6ebd7064afeff1",
+      "runtime_sha256": "a5fc7e06d65a40a86a58a182b465fb7d713ae90f0e70436b1dbb2758ceb4280d",
+      "runtime": {
+        "max": 11,
+        "cortex-a53": 11
+      }
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_sha256": "8969f816a32ede1f433ca96fbb9a2688ecdbac564cb4775a09597d701ebbd8f2",
+      "runtime_sha256": "5691103a9a0ad72511b4fbd18236ee806f6dad31c2b0e70fbb69a06932249cee",
+      "runtime": {
+        "max": 11,
+        "cortex-a53": 11
+      }
+    }
+  },
+  "checked_result": {
+    "bound_symbols": {
+      "first_max": "edfdaa5903fe4ac5c45b361866266f467533508407ec1216e2c0634bafc8713a",
+      "generate": "a12cf853a0f938fd6dff7281c6e05bf6907466bfd9371802de5e29f86246b69a",
+      "poll_cancel": "c66b4953a1894fe48bdee48a4b01597ae05db266e976546bad2a852c198a777a",
+      "model_step": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7"
+    },
+    "claims": {
+      "loop_entry": "unsat",
+      "branch_0": "unsat",
+      "branch_1": "unsat",
+      "branch_2": "unsat",
+      "branch_3": "unsat",
+      "branch_4": "unsat",
+      "branch_5": "unsat",
+      "branch_6": "unsat",
+      "branch_7": "unsat",
+      "branch_8": "unsat",
+      "total": "unsat"
+    },
+    "feasible": {
+      "branch_0": "sat",
+      "branch_1": "sat",
+      "branch_2": "sat",
+      "branch_3": "sat",
+      "branch_4": "sat",
+      "branch_5": "unsat",
+      "branch_6": "sat",
+      "branch_7": "sat",
+      "branch_8": "unsat",
+      "eos_budget_context": "sat",
+      "budget_context": "sat",
+      "cancel_before": "sat",
+      "cancel_after": "sat"
+    },
+    "controls": {
+      "skip_first_eos": [
+        "branch_2",
+        "branch_4",
+        "branch_6",
+        "branch_10",
+        "branch_12"
+      ],
+      "wrong_second_eos": [
+        "branch_1",
+        "branch_2",
+        "branch_3",
+        "branch_4",
+        "branch_6",
+        "branch_7"
+      ],
+      "give_context_priority": [
+        "branch_2"
+      ],
+      "omit_final_token_count": [
+        "branch_0",
+        "branch_1"
+      ],
+      "pass_index_as_the_next_token": [
+        "branch_6",
+        "branch_7"
+      ],
+      "invert_first_cancellation": [
+        "branch_4",
+        "branch_6",
+        "branch_7"
+      ],
+      "advance_generated_twice": [
+        "branch_6"
+      ],
+      "overwrite_next_result_byte": [
+        "branch_0",
+        "branch_1",
+        "branch_2",
+        "branch_3"
+      ]
+    },
+    "selector_record_sha256": "989acc2b02d4b4110ecf36cbfa2cdd53d8e5f27a9e5208396966cac696556cf8",
+    "decoder_record_sha256": "bc8325196c89ed396f3f5a45ca666c456adf64109011604a701fdef68ecfc8a6",
+    "cut_after_selected_token_store": "0xb0dfb8",
+    "next_selection": "0xb0df90",
+    "entry_to_decoder_reset": "0xb0de20",
+    "entry_to_output_clear": "0xb0de10",
+    "maximum_capacity": 2048,
+    "calls_assume_normal_abi": true,
+    "entire_generation_proved": false
+  },
+  "checked_inputs_sha256": {
+    "proof/model-decoder/generation_emission.py": "a4fe2a30402203fe0530e8fc2ed665975e9c91719dc561b34b47d12c1a999c74",
+    "proof/model-decoder/generation_emission_fixture.S": "33fd127444fc34467f00b66c043aa17e73265489a99b4ad844f5b9c57f93708d",
+    "proof/model-decoder/generation_emission_vectors.py": "8f81654e5bd1ccccf61881deec9534778ed233c17666b2b973254d65e3b3077d",
+    "proof/model-decoder/generation-emission-layout.json": "f2515f46d5f9e53c790b355b4501c662a53560af15e6a8ceeee4617b67f6fb27",
+    "proof/model-decoder/first-max-layout.json": "e941f4edadb5f5d59d7d3a1f4523bd03f571d82eaaff1c5496e7bc488a59083c",
+    "proof/model-decoder/first-max-evidence.json": "989acc2b02d4b4110ecf36cbfa2cdd53d8e5f27a9e5208396966cac696556cf8",
+    "proof/model-decoder/decoder-composition-evidence.json": "bc8325196c89ed396f3f5a45ca666c456adf64109011604a701fdef68ecfc8a6",
+    "proof/model-decoder/embedding-layout.json": "aef1414658c92f26c0752cf11aa7a19149609c1ecb985713580bc2508eab889b",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "src/generation_verified.rs": "76b4040982252f2efacb8058afe95c5f0e1b9dca3b68b7c28c9f385dfc2d7849",
+    "src/generation.rs": "33fe1618d859c58e1902e2a7c322fa989ac249a04530779d27c9e946cb818f8a",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "clang_command": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "capstone_5_0_6_library": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8"
+  },
+  "runtime_calls": 44,
+  "public_normal_commit": [
+    "generated",
+    "stop_reason"
+  ],
+  "entry": "after the original first-max token store with a legal generation frame",
+  "scope": "Through normal entry to reset/output clearing or the next token selection, under the modeled poll and decoder return contracts."
+}

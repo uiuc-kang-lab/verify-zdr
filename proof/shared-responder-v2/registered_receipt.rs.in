@@ -1,0 +1,94 @@
+// The registered worker and client enter this lane only through their separately held capabilities.
+pub struct AwaitReceipt { digest:[u8;32] }
+impl AwaitReceipt {
+    pub closed spec fn expected(&self)->[u8;32]{self.digest}
+    pub fn accept<I:Io>(self,io:&mut I)->(ok:bool)
+        ensures final(io).observed()==old(io).observed(),
+            ok==(final(io).received()==old(io).received()+frame(self.expected()@)),
+    {
+        let mut digest=[0u8;32];
+        let read=read_frame(io,&mut digest,32);
+        proof {
+            if io.received()==old(io).received()+frame(self.expected()@) {
+                let wire=choose|wire:Seq<u8>| io.received()==old(io).received()+wire && frame_read(read,wire,digest@,32);
+                let before=old(io).received();let expected=frame(self.expected()@);
+                assert(before+wire==io.received());
+                assert((before+wire).skip(before.len() as int) =~= wire);
+                assert((before+expected).skip(before.len() as int) =~= expected);
+                assert(wire==expected);
+                assert(offer::word(wire,0)==offer::word(offer::word_bytes(32u32),0));
+                assert(offer::word_bytes(32u32)==seq![0u8,0u8,0u8,32u8]) by(compute);
+                assert(offer::word(wire,0)==32);
+                assert(read==Ok(32));
+                assert(wire.skip(4) =~= self.expected()@);
+                assert(digest@ =~= wire.skip(4));
+                assert(digest =~= self.digest);
+            }
+        }
+        let n=match read{Ok(n)=>n,Err(_)=>return false};
+        if n!=32{return false;}
+        assert(digest@.take(32) =~= digest@);
+        crate::same_digest(&digest,&self.digest)
+    }
+}
+pub struct AddressedReply<D:nk::Primitives,T:super::super::Hash>{reply:Reply<D>,hash:core::marker::PhantomData<T>}
+impl<D:nk::Primitives,T:super::super::Hash> AddressedReply<D,T> {
+    pub closed spec fn answer(&self)->Reply<D>{self.reply}
+    pub fn receive<I:Io>(self,io:&mut I)->(out:Option<(Label,Vec<u8>)>)
+        ensures ({
+            let a=self.answer();let receipt=frame(T::digest(a.encrypted())@);
+            &&& extension(old(io).observed(),final(io).observed(),receipt)
+            &&& final(io).observed()!=old(io).observed() || out.is_some() ==>
+                final(io).received()==old(io).received()+frame(a.encrypted())
+            &&& out matches Some((label,plain)) ==> label==a.who() && plain@==a.authorized()
+                && crate::records::response_valid(plain@,a.expected(),a.limit())
+                && final(io).observed()==old(io).observed()+receipt
+        }),
+    {
+        let mut bytes=vec![0u8;61440+26];
+        proof {
+            let receipt=frame(T::digest(self.answer().encrypted())@);
+            assert(receipt.take(0) =~= Seq::<u8>::empty());
+        }
+        let n=read_frame(io,&mut bytes,61440+26).ok()?;
+        let wire=&bytes[..n];
+        if !crate::policy::same_bytes(wire,self.reply.ciphertext()){return None;}
+        let plain=self.reply.receive()?;
+        let digest=T::sha256(wire);
+        write_frame(io,&digest,32).ok()?;
+        Some(plain)
+    }
+}
+
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler> SourceAuthorized<'run,S,K,H>{
+    /// Read the separately addressed request stream before handing the packet to the enrolled handler.
+    pub fn relay_registered<I:Io,D:nk::Primitives,T:super::super::Hash>(mut self,ticket:ExternalTicket<'run,D>,io:&mut I)
+        ->(out:(Option<(AwaitReceipt,AddressedReply<D,T>)>,Ghost<Ready<K,H>>))
+        requires self.valid(),ticket.ticket().minted(),
+        ensures ({
+            let t=ticket.ticket();let w=self.finished().worker();let after=out.1@;
+            &&& ticket.context()!=self.finished().address().0 ==> *final(io)==*old(io) && after==w && out.0.is_none()
+            &&& after.producer().calls()!=w.producer().calls() ==> ticket.context()==self.finished().address().0
+                && final(io).received()==old(io).received()+frame(t.sealed()) && invocation(w,t,t.sealed(),after.producer())
+            &&& out.0 matches Some((wait,client)) ==> ({
+                let a=client.answer();
+                &&& ticket.context()==self.finished().address().0 && after.consumed()
+                &&& final(io).received()==old(io).received()+frame(t.sealed())
+                &&& released(w,t,t.sealed(),after.producer(),a)
+                &&& final(io).observed()==old(io).observed()+frame(a.encrypted())
+                &&& wait.expected()==T::digest(a.encrypted())
+            })
+        }),
+    {
+        if ticket.ctx!=self.completed.ctx{return (None,Ghost(self.completed.worker));}
+        let reply=relay(&mut self.completed.worker,ticket.ticket,io);
+        let out=match reply.completed{
+            None=>None,
+            Some(r)=>{
+                let digest=T::sha256(r.ciphertext());
+                Some((AwaitReceipt{digest},AddressedReply{reply:r,hash:core::marker::PhantomData}))
+            }
+        };
+        (out,Ghost(self.completed.worker))
+    }
+}

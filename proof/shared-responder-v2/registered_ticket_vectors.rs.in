@@ -1,0 +1,37 @@
+pub(super) fn connected(deployment:[[u8;32];4],q:u32,r:u32)
+    ->(super::Lane,impl FnOnce(external_continuation::IssuedPeer,usize))
+{
+    let (lane,mut owner,ticket,request)=prepare(deployment,q,r);
+    (lane,move |mut peer,case|{
+        let start=CALLS.with(|c|c.get());
+        let mut body=request;
+        if case==2 {*body.last_mut().unwrap()^=1;}
+        if case==3 {body[9]^=1;}
+        let wire=frame(&body);
+        let limit=wire.len()-usize::from(case==1);
+        let mut pos=0;
+        while pos<limit {
+            let ReadStatus::Need(n)=peer.read_status() else{panic!()};
+            let n=n.min(5).min(limit-pos);
+            assert!(peer.read(Transfer::Progress(&wire[pos..pos+n])));
+            pos+=n;
+        }
+        assert_eq!(CALLS.with(|c|c.get()),start);
+        if case==7 {
+            let mut other=deployment;
+            other[0][0]^=1;
+            let (_,mut foreign,its_ticket,its_request)=prepare(other,q,r);
+            assert!(peer.answer_ticket(Toy{seed:0,check_keys:true},&mut foreign,ticket).0.is_none());
+            assert_eq!(CALLS.with(|c|c.get()),start);
+            assert!(owned::external_grant(&mut foreign,its_ticket,&its_request).is_some());
+            assert_eq!(CALLS.with(|c|c.get()),start+1);
+            return;
+        }
+        let writer=peer.answer_ticket(Toy{seed:0,check_keys:true},&mut owner,ticket).0;
+        assert_eq!(writer.is_some(),case==0);
+        assert_eq!(CALLS.with(|c|c.get()),start+usize::from(case==0));
+        let Some(mut writer)=writer else{return;};
+        CHECK_RECEIPT
+
+    })
+}

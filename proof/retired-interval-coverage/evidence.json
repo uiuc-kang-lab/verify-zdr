@@ -1,0 +1,88 @@
+{
+  "article_sha256": {
+    "check.py": "77214815390cd56dd8021410deaca5433c2323b12a1e422f19906bde8906e813",
+    "interval.rs": "1c3fe9a1a06cce329f95d37578f69794c5c44cde4f1e6e2e8c3cfcbc2d679cf9",
+    "vectors.rs": "1cad714e3102cff68beeb21b65ac802351bb74243929abf6e62c18a07eae6fe9"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "parent_modules_sha256": {
+    "proof/retired-epoch-handoff/ledger.rs": "05cd7efbb068ec39177bf1929ea497b1302e761eafd2783ea48c5326e2f6251b"
+  },
+  "parents_sha256": {
+    "proof/guest-worker-reused-frame-clear/evidence.json": "0ccfa7e740ee3007282c9d54f5234bb1a91117f7541fd840876e2fe243506cbe",
+    "proof/interleaved-epoch-custody/evidence.json": "36d6910050e9d9cb61289ddcc3d17ee2c255a2ce192224424c7e09ffadc20a00",
+    "proof/retired-epoch-handoff/evidence.json": "a925fefa107ec93ab10005f674edfb643c6863f1e0a0b29c2f598474b4203430"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "retired-interval-coverage-v1",
+  "scope": {
+    "exact_stopped_virtual_byte_count": true,
+    "frame_bytes": 4096,
+    "interval_bytes": 8168,
+    "native_successor_publication": false,
+    "observed_cancellation_interleaving": false,
+    "partial_last_frame_can_cover_all_retired_bytes": true,
+    "physical_erasure": false,
+    "requires_authenticated_incarnations_and_current_exclusive_ownership": true,
+    "requires_complete_original_page_inventory": true,
+    "requires_per_frame_zeroing_and_no_intervening_writes": true,
+    "safe_reassignment_of_whole_frames": false
+  },
+  "theorems": [
+    "frame_slice",
+    "exact_full",
+    "zero_at",
+    "entire_interval_zero",
+    "from_retirement",
+    "piece",
+    "coverage"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "full_interval_before_whole_last_page": 255,
+    "three_page_alignments": 254,
+    "two_page_alignments": 2,
+    "unqualified_page_checks": 5362
+  },
+  "verified": 23,
+  "zva_block_bytes": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ]
+}

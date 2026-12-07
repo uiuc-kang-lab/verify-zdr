@@ -1,0 +1,167 @@
+{
+  "article_sha256": {
+    "check.py": "abd426cb4ce6da5a774e25d4e376b18ddcc1c017621315bd070f148b9bd94464",
+    "cuts.py": "effa3046f0df583b63233a47824780c5348b641e8729ae94695e558d73fb66b5",
+    "image.py": "04c812c1c045f3ec0bc0a556323fdeb147bcf74364538d83ff7b02899be6e058",
+    "native.py": "7a822dbe851620edce7a854671dfda16a1f2f27b9c950ea16f2cd15f03b8cfab"
+  },
+  "controls": [
+    "dispatch_loads_neighboring_table_page",
+    "nonnull_exit_skips_detachment",
+    "old_task_mm_never_clears",
+    "nonlast_mm_user_count_unchanged",
+    "vma_iterator_loses_successor",
+    "request_discards_vma_lower_bound"
+  ],
+  "detach": {
+    "active_mm_offset": 968,
+    "clear_store": "0x28358",
+    "current_task_mm_offset": 960,
+    "exit_files_sites": [
+      "0x283a8",
+      "0x28704"
+    ],
+    "mm_count_offset": 76,
+    "mmput_call": "0x2837c",
+    "nonnull_cfg_nodes": 644,
+    "nonnull_dominators_of_file_release": [
+      "0x28358",
+      "0x2837c"
+    ],
+    "overapproximated_do_exit_cfg_nodes": 644
+  },
+  "dispatch": {
+    "ordinary_flags_mask": "0xf80",
+    "status_at_do_exit_on_sole_thread_no_prior_group_exit": 0,
+    "syscall_number": 94,
+    "table_image_offset": "0x731000",
+    "target": "0x28b80",
+    "unsigned_limit": 292
+  },
+  "kallsyms_count": 30965,
+  "kernel_banner": "4.14.256-209.484.amzn2.aarch64",
+  "kernel_bytes": 10547712,
+  "kernel_git_blob": "5503018854dbc9ff4e3356d0912eb8d3256c6af6",
+  "kernel_link_base": "0xffffff8008080000",
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "link_time_symbols_as_image_offsets": {
+    "arch_tlb_gather_mmu": "0x142d60",
+    "do_exit": "0x2806c",
+    "do_group_exit": "0x28ab0",
+    "exit_mm_release": "0x21b64",
+    "exit_mmap": "0x14d700",
+    "mmput": "0x217ec",
+    "sys_exit_group": "0x28b80",
+    "tlb_gather_mmu": "0x143010",
+    "unmap_page_range": "0x1438e4",
+    "unmap_single_vma": "0x144060",
+    "unmap_vmas": "0x144380"
+  },
+  "native_proof": {
+    "from_svc_classifier_to_do_exit_steps": 42,
+    "generic_vma_list_step": [
+      11,
+      11
+    ],
+    "ordinary_mm_cases": [
+      {
+        "ABI_callees": [
+          "taskstats_exit",
+          "exit_mm_release",
+          "sync_mm_rss",
+          "down_read",
+          "up_read",
+          "mm_update_next_owner"
+        ],
+        "case": "other_users",
+        "instruction_steps": 68
+      },
+      {
+        "ABI_callees": [
+          "taskstats_exit",
+          "exit_mm_release",
+          "sync_mm_rss",
+          "down_read",
+          "up_read",
+          "mm_update_next_owner",
+          "exit_aio",
+          "lru_add_drain",
+          "unmap_single_vma"
+        ],
+        "case": "last_user",
+        "instruction_steps": 170
+      }
+    ],
+    "retired_range": {
+      "call": "unmap_page_range",
+      "ordinary_vma_flag_clear": 22,
+      "range": [
+        "vm_start",
+        "vm_end"
+      ],
+      "retired_bytes_in_request": 8168,
+      "steps": 16
+    }
+  },
+  "parents_sha256": {
+    "proof/cancelled-worker-lifetime/evidence.json": "999d72c3d740efb7b75e69ed881d4380b01b85f7bb13b51c64c8c130399dbab1",
+    "proof/eif-bootstrap-identity/evidence.json": "0a8c50df443036c048737f2d1cde89d4508c3a19c759b3ec699a0a0d76607edf"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "guest-worker-exit-mm-v1",
+  "scope": {
+    "active_mm_agrees": true,
+    "alternate_mappings_excluded": false,
+    "deployed_kernel_selected": false,
+    "kernel_receives_same_worker_svc": "deployment condition",
+    "last_mm_user_required_for_unmap": true,
+    "no_core_dump": true,
+    "ordinary_64bit_el0_svc_and_no_syscall_work": true,
+    "ordinary_mm_flags_and_no_locked_pages": true,
+    "physical_epoch_disposition_requires": "successful teardown and A-TEARDOWN",
+    "physical_erasure": false,
+    "pte_removal_proved": false,
+    "requires_reached_ordinary_mm_cut": true,
+    "requires_return_of_intervening_helpers": true,
+    "requires_same_current_task_after_kernel_helpers": true,
+    "requires_stable_finite_vma_list": true,
+    "requires_stack_vma_in_same_mm": true,
+    "requires_valid_separated_native_objects_and_helper_frames": true,
+    "sole_thread_no_prior_group_exit": true
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5"
+  },
+  "solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  }
+}

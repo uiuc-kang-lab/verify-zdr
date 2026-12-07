@@ -1,0 +1,58 @@
+//! Project the two qualified native observations onto the original private-menu experiment.
+use super::{self as choice, expectation, finite::Law, weight, Fork, Header, Menu, Policy, Source, Ticket};
+use vstd::prelude::*;
+verus! {
+
+pub open spec fn menu() -> Menu<usize> {
+    Menu { address: 0usize, cut: 4, cap: 61440u32, low: LOW_TARGET, high: HIGH_TARGET }
+}
+
+pub open spec fn observed(bit: bool) -> Source<usize> {
+    let bytes = if bit { HIGH_HEADER } else { LOW_HEADER };
+    let body = if bit { HIGH_BODY } else { LOW_BODY };
+    Source {
+        observed: Ticket { menu: menu(), bit, returned: Some(Header { address: 0usize, requested: 4, bytes }) },
+        completion: Some((0usize,body)),
+    }
+}
+
+pub open spec fn population() -> Law<Source<usize>> {
+    seq![(observed(false),1nat),(observed(true),1nat)]
+}
+
+pub proof fn measured()
+    ensures observed(false).qualified(), observed(true).qualified(),
+        choice::vote(observed(false).observed)==1, choice::vote(observed(true).observed)==1,
+        weight(population())==2, choice::floor(population())==2, choice::real_yes(population())==2,
+{
+    assert(choice::prefix(LOW_TARGET,4) =~= LOW_HEADER) by(compute);
+    assert(choice::prefix(HIGH_TARGET,4) =~= HIGH_HEADER) by(compute);
+    assert(LOW_HEADER != HIGH_HEADER) by(compute);
+    assert(observed(false).qualified() && observed(true).qualified());
+    let r=population();
+    assert(r.drop_last() =~= seq![(observed(false),1nat)]);
+    assert(r.drop_last().drop_last() =~= Seq::<(Source<usize>,nat)>::empty());
+    reveal_with_fuel(choice::finite::expectation,3);
+    reveal_with_fuel(choice::finite::weight,3);
+}
+
+/// Numerator identity for the original stopped test at any supplied actual ideal marginal.
+/// E is all exceptional ideal fork mass and W is the preregistered fork mass.
+/// Real acceptance is 1 on this enumerated fixture, hence its signed gap is >= (W-E)/(2W).
+pub proof fn comparison<S,V,C>(i: Law<Ticket<usize>>, f: Law<Fork<S,V,C,usize>>, p: Policy<S,V,C,usize>)
+    requires weight(i)>0, weight(f)>0, choice::same_distribution(i,choice::ideal_rows(f)),
+        choice::same_assignment(population(),i),
+    ensures ({
+        let ii=weight(i); let w=weight(f); let iy=expectation(i,|t:Ticket<usize>| choice::vote(t));
+        let e=choice::exceptions(f,p);
+        2*w*ii + ii*e >= 2*w*iy + ii*w
+    }),
+{
+    measured();
+    choice::stopped_gap(population(),i,f,p);
+    let ii=weight(i); let w=weight(f); let iy=expectation(i,|t:Ticket<usize>| choice::vote(t));
+    let e=choice::exceptions(f,p);
+    assert(2*w*ii + ii*e >= 2*w*iy + ii*w) by(nonlinear_arith)
+        requires 2*w*iy <= ii*(w+e);
+}
+}

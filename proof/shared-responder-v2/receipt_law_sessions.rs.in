@@ -1,0 +1,49 @@
+thread_local! {
+    static RECEIVED: RefCell<Vec<(usize,usize,Vec<u8>,[u8;32])>> = const { RefCell::new(Vec::new()) };
+}
+
+// The host uses its public call count to choose short write returns.
+#[derive(Default)]
+struct ShortHost {
+    writes: Vec<(usize,usize,usize)>,
+    flushes: Vec<usize>,
+}
+
+impl Host for ShortHost {
+    fn write(&mut self, address: usize, offered: usize) -> RawWrite {
+        let cap = if self.writes.len() < 2 { 2 } else { 7 };
+        let count = offered.min(cap);
+        self.writes.push((address, offered, count));
+        RawWrite::Bytes(count)
+    }
+
+    fn flush(&mut self, address: usize) -> Result<(),i32> {
+        self.flushes.push(address);
+        Ok(())
+    }
+}
+
+fn transferred(result: Option<Return>, socket: usize, offered: usize, count: usize) -> Vec<u8> {
+    let Some(Return::Write { address, offered: actual, raw, bytes }) = result else {
+        panic!("expected an addressed write")
+    };
+    assert_eq!((address, actual, raw), (socket, offered, RawWrite::Bytes(count)));
+    assert_eq!(bytes.len(), count);
+    bytes
+}
+
+fn checked_port(result: authenticated_receipt_route::ReceiptCheck,
+                slot: usize, context: usize, response: &[u8]) {
+    let authenticated_receipt_route::ReceiptCheck::Installed {
+        ciphertext, returned, expected, equal, ..
+    } = result else { panic!("registered client did not install its receipt") };
+    let digest: [u8;32] = sha2::Sha256::digest(&response[4..]).into();
+    assert!(equal);
+    assert_eq!(ciphertext, response[4..]);
+    assert_eq!((returned, expected), (digest, digest));
+    RECEIVED.with(|trace| {
+        let trace=trace.borrow();
+        assert_eq!(trace.len(), slot+1);
+        assert_eq!(trace[slot], (context, slot, ciphertext, digest));
+    });
+}

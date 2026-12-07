@@ -1,0 +1,153 @@
+{
+  "inputs_sha256": {
+    "proof/client-entropy/evidence.json": "e3593e3fa10aee975499a1a9bdc4ffcb2f8f6327f9c391ddda9acc17a6ec0ce2",
+    "proof/client-entropy/sampling-evidence.json": "71f1869bea8b73f3c600986950c78f7fe75c1044dd4388013a20460c460b8310",
+    "proof/client-entropy/sampling.rs": "05370544bfb91e2f9623581f81843d03e4a5af15364d87aabcf477243815a4e1",
+    "proof/v2-arm64/request-seal.json": "83ed70ef3a2ae986bc90128f428ea9b442c8815a926732a1c2da4d0a1cdaaf59",
+    "proof/v2-client-entropy/check.py": "0265ca886bca59d03798f1722f91a4ce55f48f6894097b102ba18973514be13c"
+  },
+  "original_elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "qemu_linked_cases": 147,
+  "rejected_classifiers": [
+    "retry_EIO_osrng",
+    "retry_EIO_file_fill",
+    "reject_one_byte_osrng",
+    "reject_one_byte_file_fill"
+  ],
+  "resolved_slots": [
+    {
+      "cache": "0x60bd68",
+      "fd": "0x6086d8",
+      "resolver": "0x58ced0",
+      "rng": "0x5f0c80"
+    },
+    {
+      "cache": "0x60bd88",
+      "fd": "0x6086f8",
+      "resolver": "0x58cef0",
+      "rng": "0x5f0ca0"
+    }
+  ],
+  "revised_elf_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "sampling_predicate_checks_unsat": 2,
+  "schema": "v2-revised-client-entropy/v1",
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "symbolic_consumer_paths": 4,
+  "symbols": {
+    "build_initiator": {
+      "bytes": 180,
+      "changed_instructions": [],
+      "original_pc": "0x513bdc",
+      "revised_pc": "0x513bdc",
+      "sha256": "514bd816ff4cdc95c11caf66b98201b5257dc77e734d945e84d23b42fb1bb6d0"
+    },
+    "challenge": {
+      "bytes": 288,
+      "changed_instructions": [],
+      "original_pc": "0x513358",
+      "revised_pc": "0x513358",
+      "sha256": "8bd8a0e10bd8d01d7712192f0607d2904ced2577171ad3ab24bd41dc8c49dbb8"
+    },
+    "connect": {
+      "bytes": 428,
+      "changed_instructions": [
+        "0x389e6c",
+        "0x389f88",
+        "0x389ff0"
+      ],
+      "original_pc": "0x389e48",
+      "revised_pc": "0x389e48",
+      "sha256": "a48876bcc3cd37280fa5123a53e823d1eb2fddd3e930a0ad7dc7c1bacb09c3cc"
+    },
+    "file_fill": {
+      "bytes": 220,
+      "changed_instructions": [
+        "0x51770c",
+        "0x517740",
+        "0x517768"
+      ],
+      "original_pc": "0x5176f8",
+      "revised_pc": "0x5176f8",
+      "sha256": "d2b6757a335d06c9bb825426e2ff1fe2cea320ec2d87349408b205681bbd30b5"
+    },
+    "init": {
+      "bytes": 120,
+      "changed_instructions": [
+        "0x5177e8",
+        "0x5177f0",
+        "0x517820",
+        "0x517834",
+        "0x51783c"
+      ],
+      "original_pc": "0x5177d4",
+      "revised_pc": "0x5177d4",
+      "sha256": "f75bee48a2624c2915dd293e8bd0b7fac317ca49ed65a1bab40f37ddb4d581a7"
+    },
+    "initiate": {
+      "bytes": 1128,
+      "changed_instructions": [
+        "0x385198",
+        "0x3851f4",
+        "0x385260"
+      ],
+      "original_pc": "0x384ee8",
+      "revised_pc": "0x384ee8",
+      "sha256": "4dd372560a5711582d1f40ba1bb50185742980722dd40fb497763648fc1014c5"
+    },
+    "last_error": {
+      "bytes": 36,
+      "changed_instructions": [
+        "0x5179c4"
+      ],
+      "original_pc": "0x5179bc",
+      "revised_pc": "0x5179bc",
+      "sha256": "02b0b9ab262815e5fbab081537db0358303ad240f64df4c2786bd4bcc06b94d1"
+    },
+    "libc_getrandom": {
+      "bytes": 52,
+      "changed_instructions": [],
+      "original_pc": "0x560944",
+      "revised_pc": "0x560964",
+      "sha256": "7fce77bb9495e254b02a62b387714a415dee7a1f8edbc97f871c90f86628d18b"
+    },
+    "libc_read": {
+      "bytes": 52,
+      "changed_instructions": [],
+      "original_pc": "0x57044c",
+      "revised_pc": "0x57046c",
+      "sha256": "beb816e4c0cd46375c1c2875a4340404134589d26dc3edaf5e873b0ec9db843d"
+    },
+    "osrng": {
+      "bytes": 192,
+      "changed_instructions": [
+        "0x513f28"
+      ],
+      "original_pc": "0x513f08",
+      "revised_pc": "0x513f08",
+      "sha256": "7b4b8f04d236bdffa5f1a532b4d5d3ef011431346137b8d30f641e6bef2126f9"
+    },
+    "primitives": {
+      "bytes": 800,
+      "changed_instructions": [],
+      "original_pc": "0x513038",
+      "revised_pc": "0x513038",
+      "sha256": "db74e9ddca63e09a77b891953bc608e46119812123097bba779cb233d54a6636"
+    },
+    "resolver": {
+      "bytes": 16,
+      "changed_instructions": [
+        "0x515858"
+      ],
+      "original_pc": "0x515854",
+      "revised_pc": "0x515854",
+      "sha256": "531f19b2e67ca27c14760ce9cbdb8719128a35a9230555fee99ff15f815b3dbd"
+    },
+    "secret": {
+      "bytes": 244,
+      "changed_instructions": [],
+      "original_pc": "0x513ae8",
+      "revised_pc": "0x513ae8",
+      "sha256": "f40d8acfecc6420fa9e9012697fe144439f33c4e65c588ec7ef2fd3cf11d065f"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+#[derive(Debug, PartialEq, Eq)]
+struct PublicRead {
+    socket: usize,
+    requested: usize,
+    returned: Vec<u8>,
+}
+
+// This function receives only this arm's completed public reads. The word
+// table, private sinks, application, other arm and game are outside its inputs.
+fn next_socket(history: &[PublicRead]) -> Option<usize> {
+    match history {
+        [] => Some(0),
+        [first] if first.socket == 0 && first.requested == 4
+            && first.returned.len() == first.requested => Some(1),
+        _ => None,
+    }
+}
+
+#[derive(Default)]
+struct AdaptiveTrace {
+    commands: Vec<Option<usize>>,
+    public: Vec<PublicRead>,
+    // Private poll address and the actual output at its one-use Inbox.
+    private: Vec<(Option<usize>, Option<(usize, Vec<u8>)>)>,
+    // Frames and receipts actually relayed between consecutive response rounds.
+    relays: Vec<(usize, Vec<u8>, Vec<u8>)>,
+}
+
+// Called after the two genuine requests have been submitted and both selected
+// workers have individually run. Every invocation owns a fresh application.
+macro_rules! adaptive_endpoint {
+    ($mode:ident,$app:ident,$journal:ident,$deadlines:ident,$support:ident,$policy:ident,
+        $words:ident,$audit:ident,$sinks:ident) => {{
+        let mut trace = AdaptiveTrace::default();
+        let mut command = next_socket(&trace.public);
+        trace.commands.push(command);
+        while let Some(socket) = command {
+            // Independently declared environment action. At the second sample
+            // it polls A's private sink while the public host reads B.
+            let poll = if trace.public.is_empty() { None } else { Some(0usize) };
+            let prior_raw = $audit.borrow().raw_calls;
+            let prior_deliveries: Vec<_> = $sinks.iter().map(|sink| sink.borrow().len()).collect();
+            let (outcome, returned, delivered) = sample!(
+                $mode,&mut $app,&mut $journal,socket,true,&mut $deadlines,poll,$words,$support,$policy
+            );
+            assert_eq!($audit.borrow().raw_calls, prior_raw + 1);
+            assert_eq!($audit.borrow().response_inputs.last().unwrap().0, 1 - socket);
+            assert_eq!(outcome, Some(if returned.is_empty() { ResultKind::Silent } else { ResultKind::Published }));
+            trace.public.push(PublicRead { socket, requested: 4, returned });
+            command = next_socket(&trace.public);
+            trace.commands.push(command);
+
+            let mut actual = None;
+            for (index, sink) in $sinks.iter().enumerate() {
+                let records = sink.borrow();
+                let expected = usize::from(delivered && poll == Some(index));
+                assert_eq!(records.len(), prior_deliveries[index] + expected);
+                if expected == 1 {
+                    actual = Some((index, records.last().unwrap().clone()));
+                }
+            }
+            assert_eq!(actual.is_some(), delivered);
+            trace.private.push((poll, actual));
+            if command.is_none() {
+                break;
+            }
+
+            // Only the continuing host relays A and checks its receipt. Its
+            // recipient stays ready for the separate private poll at B.
+            let ctx = 1 - socket;
+            let (address, _, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+            assert_eq!(address, ctx);
+            let header = &trace.public.last().unwrap().returned;
+            assert_eq!(header.as_slice(), (ciphertext.len() as u32).to_be_bytes());
+            assert!($app.returned(socket, Lane::Response, true));
+            let body = $app.progress(socket, Lane::Response, ciphertext.len());
+            assert_eq!(body, ciphertext);
+            assert!($app.returned(socket, Lane::Response, true));
+            assert!($app.returned(socket, Lane::Response, true));
+            let frame = [header.as_slice(), body.as_slice()].concat();
+            assert!(matches!(receive(&mut $app, Place::Client(socket), &frame),
+                             ReadEnd::Packet(ResultKind::Published)));
+            let receipt = wire(&mut $app, socket, Lane::Receipt, Some(true));
+            check_receipt(&frame, &receipt);
+            assert!(matches!(receive(&mut $app, Place::Receipt(ctx), &receipt), ReadEnd::Receipt(true)));
+            trace.relays.push((socket, frame, receipt));
+        }
+        // The public stop did not submit any additional response.
+        assert_eq!($audit.borrow().response_calls.len(), trace.public.len());
+        trace
+    }};
+}
+
+fn check_adaptive(trace: &AdaptiveTrace, first: Option<u32>) {
+    let mut public = vec![PublicRead {
+        socket: 0,
+        requested: 4,
+        returned: first.map(|word| word.to_be_bytes().to_vec()).unwrap_or_default(),
+    }];
+    let mut private = vec![(None, None)];
+    let mut commands = vec![Some(0)];
+    if first.is_some() {
+        public.push(PublicRead { socket: 1, requested: 4, returned: 26u32.to_be_bytes().to_vec() });
+        commands.push(Some(1));
+        let mut record = vec![2u8];
+        record.extend_from_slice(&[0; 8]);
+        record.push(0);
+        record.extend_from_slice(b"Hello");
+        private.push((Some(0), Some((0, record))));
+        assert_eq!(trace.relays.len(), 1);
+        let (socket, frame, receipt) = &trace.relays[0];
+        assert_eq!(*socket, 0);
+        assert_eq!(&frame[..4], &31u32.to_be_bytes());
+        check_receipt(frame, receipt);
+    } else {
+        assert!(trace.relays.is_empty());
+    }
+    commands.push(None);
+    assert_eq!(trace.public, public);
+    assert_eq!(trace.private, private);
+    assert_eq!(trace.commands, commands);
+}
+
+fn adaptive_trials(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment,
+                   support: &Support, policy: &Policy) {
+    // Fixed before either application starts. The first two schedules give
+    // each arm identical game feedback. The last independently schedules Quiet
+    // for real A and ordinary publication for committed A.
+    const WORDS: [u16;2] = [1, 0];
+    for (real_quiet, committed_quiet) in [(false, false), (true, true), (true, false)] {
+        let real = source_world::adaptive_run(real_quiet, Some(WORDS), support, policy, weights, model, d);
+        let committed = comparison_world::adaptive_run(committed_quiet, Some(WORDS), support, policy, weights, model, d);
+        check_adaptive(&real, (!real_quiet).then_some(31));
+        check_adaptive(&committed, (!committed_quiet).then_some(31));
+        if real_quiet == committed_quiet {
+            assert_eq!(real.public, committed.public);
+            assert_eq!(real.relays, committed.relays);
+            assert_eq!(real.private, committed.private);
+        }
+        let widths = |trace: &AdaptiveTrace| trace.public.iter().map(|row| row.returned.len()).collect::<Vec<_>>();
+        let private = |trace: &AdaptiveTrace| trace.public.iter().zip(&trace.private)
+            .filter_map(|(row, (_, delivered))| delivered.as_ref().map(|(address, _)| (row.socket, *address)))
+            .collect::<Vec<_>>();
+        println!("adaptive words={:?} quiet={}:{} real_commands={:?} committed_commands={:?} real_widths={:?} committed_widths={:?} real_private={:?} committed_private={:?}",
+            WORDS, real_quiet, committed_quiet, real.commands, committed.commands,
+            widths(&real), widths(&committed), private(&real), private(&committed));
+    }
+}

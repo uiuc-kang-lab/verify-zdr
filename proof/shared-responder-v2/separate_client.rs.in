@@ -1,0 +1,126 @@
+// Only this participant retains its post-send Noise state and expected response ID.
+pub struct LocalResponse<'run,K:nk::Primitives> {
+    channel:nk::Channel<K>,id:[u8;8],who:Label,maximum:u32,run:SourceBrand<'run>,
+    start:Ghost<ExternalClient<'run,K>>,
+}
+impl<'run,K:nk::Primitives> LocalResponse<'run,K> {
+    pub closed spec fn origin(&self)->ExternalClient<'run,K>{self.start@}
+    pub closed spec fn request_id(&self)->Seq<u8>{self.id@}
+    pub open spec fn valid(&self)->bool {
+        &&& self.origin().originated() && self.origin().ready()
+        &&& self.answer_limit()==self.origin().response_limit() && self.answer_limit()<=61440
+        &&& self.recipient()==self.origin().address().1
+        &&& forall|c:Seq<u8>| #[trigger] self.receiver().incoming(c)==self.origin().local().incoming(c)
+    }
+    pub closed spec fn answer_limit(&self)->u32{self.maximum}
+    pub closed spec fn recipient(&self)->Label{self.who}
+    pub closed spec fn receiver(&self)->nk::Channel<K>{self.channel}
+}
+pub struct ClientWrite<'run,K:nk::Primitives> {
+    pub reader:Option<LocalResponse<'run,K>>,
+    sealed:Ghost<Option<(Seq<u8>,Seq<u8>)>>,
+}
+impl<'run,K:nk::Primitives> ClientWrite<'run,K>{
+    pub closed spec fn waiting(&self)->Option<LocalResponse<'run,K>>{self.reader}
+    pub fn into_reader(self)->(r:Option<LocalResponse<'run,K>>) ensures r==self.waiting(), {self.reader}
+    pub closed spec fn attempted(&self)->Option<(Seq<u8>,Seq<u8>)>{self.sealed@}
+}
+impl<'run,K:nk::Primitives> ExternalClient<'run,K> {
+    pub fn send_registered<I:Io>(self,id:[u8;8],body:&[u8],io:&mut I)->(out:ClientWrite<'run,K>)
+        requires self.ready(),self.originated(),
+        ensures final(io).received()==old(io).received(),
+            match out.attempted(){
+                None=>out.waiting().is_none() && *final(io)==*old(io),
+                Some((cipher,plain))=>{
+                    &&& self.local().outgoing(cipher,plain) && cipher.len()==25+body.len()
+                    &&& plain.len()==9+body.len() && plain.len()<=61449
+                    &&& records::request_valid(plain,self.limit() as usize) && plain.subrange(1,9)==id@ && plain.skip(9)==body@
+                    &&& flight_return(old(io).log(),final(io).log(),final(io).observed().skip(old(io).observed().len() as int),
+                        cipher,(61440+26) as nat,out.waiting().is_some())
+                    &&& extension(old(io).observed(),final(io).observed(),frame(cipher))
+                    &&& out.waiting() matches Some(r) ==> r.valid() && r.origin()==self && r.request_id()==id@
+                        && r.receiver().sent()==seq![plain] && final(io).observed()==old(io).observed()+frame(cipher)
+                }
+            },
+    {
+        if self.request>61440 || self.response>61440 || body.len()>self.request as usize {
+            return ClientWrite{reader:None,sealed:Ghost(None)};
+        }
+        let start=Ghost(self);
+        let mut channel=self.channel;
+        let mut record=vec![0u8;9+body.len()];
+        let mut cipher=vec![0u8;25+body.len()];
+        let sent=composition::send_request(&mut channel,&id,body,&mut record,&mut cipher,self.request as usize);
+        let n=match sent {Ok(n)=>n,Err(_)=>return ClientWrite{reader:None,sealed:Ghost(None)}};
+        assert(cipher@.take(n as int) =~= cipher@);
+        let sealed=Ghost(Some((cipher@,record@)));
+        let written=write_frame(io,cipher.as_slice(),61440+26);
+        if written.is_err(){return ClientWrite{reader:None,sealed};}
+        let reader=LocalResponse{channel,id,who:self.label,maximum:self.response,run:self.run,start};
+        ClientWrite{reader:Some(reader),sealed}
+    }
+}
+
+pub struct LocalDelivery {
+    pub delivered:Option<(Label,Vec<u8>)>,
+    read:Ghost<(Result<usize,Error>,Seq<u8>)>,wire:Ghost<Option<Seq<u8>>>, opened:Ghost<Option<Seq<u8>>>, read_end:Ghost<Calls>,
+}
+impl LocalDelivery {
+    pub closed spec fn delivered_record(&self)->Option<(Label,Vec<u8>)>{self.delivered}
+    pub fn into_delivery(self)->(r:Option<(Label,Vec<u8>)>) ensures r==self.delivered_record(), {self.delivered}
+    pub closed spec fn frame_result(&self)->(Result<usize,Error>,Seq<u8>){self.read@}
+    pub closed spec fn response_wire(&self)->Option<Seq<u8>>{self.wire@}
+    pub closed spec fn response_record(&self)->Option<Seq<u8>>{self.opened@}
+    pub closed spec fn before_receipt(&self)->Calls{self.read_end@}
+}
+impl<'run,K:nk::Primitives> LocalResponse<'run,K> {
+    pub fn receive<I:Io,T:super::super::Hash>(mut self,io:&mut I)->(out:LocalDelivery)
+        requires self.valid(),
+        ensures old(io).received().is_prefix_of(final(io).received()),
+            frame_read(out.frame_result().0,final(io).received().skip(old(io).received().len() as int),out.frame_result().1,(61440+26) as usize),
+            out.response_wire().is_some()==out.frame_result().0.is_ok(),
+            out.response_wire() matches Some(cipher) ==> final(io).received()==old(io).received()+frame(cipher),
+            match out.response_record(){
+                None=>out.delivered_record().is_none() && final(io).observed()==old(io).observed(),
+                Some(record)=>{
+                    let cipher=out.response_wire().unwrap();let digest=T::digest(cipher);
+                    &&& out.response_wire().is_some() && self.origin().local().incoming(cipher)==Some(record)
+                    &&& records::response_valid(record,self.request_id(),self.answer_limit() as usize)
+                    &&& flight_return(out.before_receipt(),final(io).log(),final(io).observed().skip(old(io).observed().len() as int),
+                        digest@,32,out.delivered_record().is_some())
+                    &&& extension(old(io).observed(),final(io).observed(),frame(digest@))
+                    &&& out.delivered_record() matches Some((who,value)) ==> who==self.recipient() && value@==record
+                        && final(io).observed()==old(io).observed()+frame(digest@)
+                }
+            },
+    {
+        let ghost initial=self;
+        let max=self.maximum as usize;
+        let mut wire=vec![0u8;61440+26];
+        let result=read_frame(io,&mut wire,61440+26);
+        let read=Ghost((result,wire@));
+        proof {
+            let prefix=choose|input:Seq<u8>| io.received()==old(io).received()+input && frame_read(result,input,wire@,(61440+26) as usize);
+            assert(io.received().skip(old(io).received().len() as int) =~= prefix);
+        }
+        let read_end=Ghost(io.log());
+        let n=match result {Ok(n)=>n,Err(_)=>return LocalDelivery{read,delivered:None,wire:Ghost(None),opened:Ghost(None),read_end}};
+        let incoming=&wire[..n];
+        let seen=Ghost(Some(incoming@));
+        if n<26 || n>max+26 {return LocalDelivery{read,delivered:None,wire:seen,opened:Ghost(None),read_end};}
+        let mut plain=vec![0u8;n-16];
+        if composition::receive_response(&mut self.channel,incoming,&self.id,&mut plain,max).is_err() {
+            return LocalDelivery{read,delivered:None,wire:seen,opened:Ghost(None),read_end};
+        }
+        assert(initial.receiver().incoming(incoming@)==Some(plain@));
+        assert(initial.origin().local().incoming(incoming@)==Some(plain@));
+        assert(records::response_valid(plain@,initial.request_id(),initial.answer_limit() as usize));
+        let opened=Ghost(Some(plain@));
+        let digest=T::sha256(incoming);
+        let written=write_frame(io,&digest,32);
+        assert(flight_return(read_end@,io.log(),io.observed().skip(old(io).observed().len() as int),
+            digest@,32,written.is_ok()));
+        let delivered=if written.is_ok(){Some((self.who,plain))}else{None};
+        LocalDelivery{read,delivered,wire:seen,opened,read_end}
+    }
+}

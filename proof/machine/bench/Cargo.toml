@@ -1,0 +1,16 @@
+[package]
+name = "machine-assurance-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[features]
+machine-assurance = ["confined-inference/machine-assurance"]
+
+[dependencies]
+confined-inference = { path = "../../.." }
+
+[profile.release]
+panic = "abort"

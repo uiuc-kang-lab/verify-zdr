@@ -1,0 +1,133 @@
+{
+  "accepted_encodings": {
+    "49": [
+      2,
+      3
+    ],
+    "97": [
+      4
+    ]
+  },
+  "capstone_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "coordinate_upper_bound_inclusive": false,
+  "field_prime": {
+    "address": "0x306030",
+    "big_endian": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff"
+  },
+  "inputs_sha256": {
+    "proof/client-p384-canonical-point/check.py": "e9c0432f6433b15d8d792de2f6b94c97145fd312675c3888af989ce3236d757d",
+    "proof/client-p384-canonical-point/filter.py": "3f7a555f76a5ee953c30cfb1b2173257fd93e6103510e32227336f039f9278cd",
+    "proof/client-p384-canonical-point/origin.py": "144445f4b2ca499086fa92d8d2e43aa00f9a1b278ee0155709696eb45d395fd3",
+    "proof/client-p384-canonical-point/profile.py": "2d7bcd1abe4699e3192823a40b9bc1b8cb0da13af88d5656bc0268fda90221cb",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "tee/boundary/src/p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37"
+  },
+  "native_proofs": {
+    "Bitwuzla": {
+      "column_classes": 18,
+      "header_classes": 5,
+      "instructions": 68,
+      "prefix_comparison_lemmas": 94,
+      "profile_prologue": {
+        "calls": [
+          "0x523a1c",
+          "0x523a6c",
+          "0x523c34",
+          "0x523c50",
+          "0x523c70"
+        ],
+        "cut": "0x523c74",
+        "local_frame_bytes": 912,
+        "prefix_instructions": 149,
+        "prefix_store_instructions": 23,
+        "prologue_instructions": 12,
+        "registers": {
+          "sp": "entry SP - 1008",
+          "x19": "entry X8 result",
+          "x20": "entry X1 DER length",
+          "x21": "entry X0 DER bytes"
+        },
+        "saved_register_bytes": 96
+      }
+    },
+    "Z3": {
+      "column_classes": 18,
+      "header_classes": 5,
+      "instructions": 68,
+      "prefix_comparison_lemmas": 94,
+      "profile_prologue": {
+        "calls": [
+          "0x523a1c",
+          "0x523a6c",
+          "0x523c34",
+          "0x523c50",
+          "0x523c70"
+        ],
+        "cut": "0x523c74",
+        "local_frame_bytes": 912,
+        "prefix_instructions": 149,
+        "prefix_store_instructions": 23,
+        "prologue_instructions": 12,
+        "registers": {
+          "sp": "entry SP - 1008",
+          "x19": "entry X8 result",
+          "x20": "entry X1 DER length",
+          "x21": "entry X0 DER bytes"
+        },
+        "saved_register_bytes": 96
+      }
+    }
+  },
+  "negative_controls": {
+    "compressed tag value": "counterexample",
+    "opposite comparison flag": "counterexample",
+    "wrong DER end subtraction": "counterexample"
+  },
+  "other_lengths_accepted": false,
+  "parents_sha256": {
+    "proof/client-certificate-links/evidence.json": "c417ed2135c56a46c00cf7192adf2206b1fe99bdbcbc5467f240b19ab9b6f1bc",
+    "proof/client-p384-equation/evidence.json": "b45e4e97b2b03bdcd22dd6a5e9716c85a53c76ef325f634a3a4af0f97d382f6a"
+  },
+  "profile": {
+    "der_read_tags": [
+      48,
+      3
+    ],
+    "encoded_point_starts_at_content_plus": 1,
+    "excluded_unused_bits_byte": true,
+    "filter_call": "0x523cd8",
+    "instructions_in_cfg": 320,
+    "normal_success": "0x523e68",
+    "published_content_and_end_offsets": [
+      368,
+      376
+    ],
+    "rejected_descriptors": [
+      "absent",
+      "end mismatch",
+      "empty",
+      "unused bits"
+    ],
+    "store_free_return": true
+  },
+  "routines": {
+    "attestation_path7profile": [
+      "0x5239ec",
+      1280,
+      "b9fe98ed47ebe228384e9d9f2c79eb593c9377df60d6b40aca7c3109ba53fda1"
+    ],
+    "p384_signature15canonical_point": [
+      "0x51f030",
+      272,
+      "411fdff2151f25f83bac4bbd0f7b4875a19c0fc2a4f6e22ad6e51d11ee6371ca"
+    ]
+  },
+  "schema": 1,
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+  "zero_coordinate_in_field": true
+}

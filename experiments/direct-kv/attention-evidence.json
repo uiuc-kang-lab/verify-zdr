@@ -1,0 +1,466 @@
+{
+  "proof_source": "e52000177f47994e6cd8ab1504eaca6441d1bd47",
+  "checker_and_source_sha256": {
+    "experiments/direct-kv/attention_caller.py": "e15fa5f9a107bd693c06645a59d88c53f97b3885b37cc3fb18dd97b7f5b7340e",
+    "experiments/direct-kv/attention_history.S": "5970a774041189a97193c0656cea35e2ae5476d318a294c5069f9bd2ac0c15fb",
+    "experiments/direct-kv/attention_history.py": "f7153a4381306b5548d04edd463c47f72dd2c24c0acd1ff97b5bd71b0c53b2cc",
+    "experiments/direct-kv/attention_lanes.py": "959a2d82c27d163b3434ea003b89d140e0b296a37adca555c0d4221684666c9a",
+    "experiments/direct-kv/attention_records.py": "67c65fb7fd3bf8728b1a12a38d410ac4c818123422e3e84e7efbff9f4fb9d6e1",
+    "experiments/direct-kv/check_attention.py": "c130195c166e527a70f778b2fd75d1562504c7177d72cac3de1737ad3a1f71d9",
+    "experiments/direct-kv/check_numerical.py": "4ddbedd079301aa454afb9b9ed01268ca2efcb73b48e9be93f24c8c0457dd500",
+    "experiments/direct-kv/layout.json": "b797b1fb373816fd7fa739c71467b1eaf5c7d56d6bf89d29e8e233cb236c7d72",
+    "experiments/direct-kv/numerical-layout.json": "125bbe3b1aca63c4a4bafd999dbb6bd6bf9b7ba3dab213ba69376680e8a1f105",
+    "experiments/direct-kv/numerical_caller.py": "cfa4004bbb86b3472b5e2e659bbeb3ba83ec0c03a7bb605a351d7f3f67797dba",
+    "experiments/direct-kv/numerical_vectors.py": "cd4bb43353c832f8726342cae1eb78f67171a3dba430154b825ddad04aaf1f74",
+    "experiments/direct-kv/publish_machine.py": "e11ea4dd7b53b42079e1f5da7c9912c93164777ca2ebd8676a3143e4a31ed5bd",
+    "experiments/direct-kv/publish_proof.py": "65fd8386e48241128b23f5a785066f07ea7c7781e02f212d5acbdbec03d3c8e2",
+    "experiments/direct-kv/softmax_relocation.py": "799a3a5a3c447b032cb27958419671b81c440ad9ff1aa44ee6a295b6beef97db",
+    "proof/model-decoder/attention_path.py": "a637e1809f130366851ba450c9dbe7d849e108f17b39af6b6863a2bc3d5ab507",
+    "proof/model-decoder/attention_vectors.py": "c7b82eb266aeba2cc60b3555db4b9fcf487df42849becc16c4e097b5f6f8adf1",
+    "proof/model-decoder/check_attention_scores.py": "faf6ca57a05d89fc4e4e899c5052cb606a341f9847e6fb505e0f301043db2af3",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_embedding.py": "2cabb1b0c7edbea4bb89acf170a616cab3b974df804a134ba6b7d1d0d81d65ec",
+    "proof/model-decoder/check_exp_fp_laws.py": "d1140a9ccb12a4e1303f3f0cf7fc489a6f4c39e17a4600fc1cccf23cf0cc77a1",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_matvec.py": "ec6b02df56a7ac658b4dd794c341cc11a0cc443cefaaf5890536ea24948765c3",
+    "proof/model-decoder/check_norm_body.py": "1d13a3737c34ebe180dd3e30bd713db87a9473b2f8a0801f417c4544652152f6",
+    "proof/model-decoder/check_norm_call.py": "80b5cabc29740cd755a2d12e75b28917d242a1e9f8dc966947aa0ddb15f53c05",
+    "proof/model-decoder/check_norm_sqrt.py": "307da5dcc15ae63ff6d54a5bc0d4c3230c1dddb612e99e2eb2ff85b703f9ccfd",
+    "proof/model-decoder/check_softmax.py": "13425d2f589c23049757cf894ad88b5852f582e0d24c5a1b26807f68640985d0",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/exp_fp_laws.smt2": "9b5db1e89e7c6d03ec8dba26250397e3eb8c2688891d2a3583880c2d6e2e083b",
+    "proof/model-decoder/first_attention_value_vectors.py": "eb49514d11a6675c60136f7a6b6a7c35d41953345ae1e0cca79beeaf97c75670",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/matvec_fixture.S": "19760563b7b9d09fe8225b5b11c0aeb2b51e1d3fa0ae01056931eb2e8e80d01e",
+    "proof/model-decoder/matvec_machine.py": "451124533bf4305171003c77460cf16687a85e8ee640781bcbd1cf8ecbdc4d89",
+    "proof/model-decoder/norm_body.py": "00553414d641ba91bcdd6a80905066128b400a730cbb8403d208b57db8e6a2a8",
+    "proof/model-decoder/norm_body_fixture.S": "6383da80e86fd3d2c650b78154f8ab0e71cbfce80ac7c817ab40f2b291957f1a",
+    "proof/model-decoder/norm_fp.smt2": "3f041b080fb03702426daf7b47559888e4b323499e850b1c64d3221df4d81e05",
+    "proof/model-decoder/norm_reference.py": "085e0f3f8a1cc009a1053c7e4e78f71e4204d0c837b2af49e1c3883e56fcb7cd",
+    "proof/model-decoder/norm_sqrt.py": "c920e626f13452f23e257760c6af0e56c2f3a765e34d95f9d6bbe23fc0159508",
+    "proof/model-decoder/silu_control.py": "6ecc0bf578f32f2d796a47b77511eaf25ab469c96c644bb90b61be9d7fea7ede",
+    "proof/model-decoder/silu_guard.smt2": "d5450acf45cd915242de0b7f9c64e054a1b6a50c30e43375f479161aba9556f4",
+    "proof/model-decoder/silu_lane.py": "991597614d89ca6508bfbf3a3b2704ea1aef52fc8aecc1c45065101a26048108",
+    "proof/model-decoder/softmax_exp_range.smt2": "b862e40873ed0a10caff9ff0e07c1d0dc9948654ee7498c5cd66a545eaf26026",
+    "proof/model-decoder/softmax_exp_value.py": "6389150af5a769acd6c3f5992dd501841e22f715e6e49e57c189889f21f8f8b6",
+    "proof/model-decoder/softmax_frame.py": "19d836fd15d6ebb58089adb21798001159c2dc1bf5e2b8dee48ede9fe617eaa5",
+    "proof/model-decoder/softmax_scalar.py": "a4b854fef04a5c955e168bf07bec05586a98e5c0e605111bc56c9c6034184cca",
+    "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+    "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228"
+  },
+  "bound_symbols": {
+    "embedding": {
+      "symbol": "_RNvMNtCsgyVk2HPwmxI_18confined_inference7weightsNtB2_7Weights9embedding",
+      "pc": "0xb3a4c8",
+      "bytes": 568,
+      "sha256": "cda6ea4aae7a39f68db75ee1c0161751fcc3db858d9a7e4c97385ce43bc00037"
+    },
+    "matvec": {
+      "symbol": "_RNvNtCsgyVk2HPwmxI_18confined_inference7decoder6matvec",
+      "pc": "0xb3f754",
+      "bytes": 652,
+      "sha256": "400f4dc5057f8db389d46009479fd56333a4340b3e17f9d5c04e456ce3aaf585"
+    },
+    "silu": {
+      "symbol": "_RNvNtCsgyVk2HPwmxI_18confined_inference11transformer8silu_mul",
+      "pc": "0xb3ab78",
+      "bytes": 1036,
+      "sha256": "b29606cd658b9187a841e9e79aa47659262f92b01dc25f269d9d33b88a8339a9"
+    },
+    "norm": {
+      "symbol": "_RNvNtCsgyVk2HPwmxI_18confined_inference11transformer4norm",
+      "pc": "0xb3a848",
+      "bytes": 816,
+      "sha256": "2a835c3a891cfba6f1fb915eb0760f0fd9b0aa4358bd680550fe8c70a6728f63"
+    },
+    "sqrtf": {
+      "symbol": "_RNvNtCsgyVk2HPwmxI_18confined_inference4sqrt5sqrtf",
+      "pc": "0xb3f3d4",
+      "bytes": 896,
+      "sha256": "37222278da7b12ea4398cea75a953f8a5f482004d4c68434ab9b8a649a4d0ac4"
+    },
+    "attention": {
+      "symbol": "_RNvNtCsgyVk2HPwmxI_18confined_inference17decoder_attention3run",
+      "pc": "0xb3af84",
+      "bytes": 2348,
+      "sha256": "53265005be4311629e62026f03e9ede42b4e29cb4865324b50a9cf75a64133e0"
+    },
+    "model_step": {
+      "symbol": "_RNvMs_NtCsgyVk2HPwmxI_18confined_inference7decoderNtB4_7Decoder4step",
+      "pc": "0xb3d97c",
+      "bytes": 6428,
+      "sha256": "3913f4bbea4449896203b44f3064647e123c91c07b60a228f34db9d882350fd2"
+    },
+    "slice_fail": {
+      "symbol": "_RNvNtNtCs3pgIowhdDUV_4core5slice5index16slice_index_fail",
+      "pc": "0xb953d0",
+      "bytes": 180,
+      "sha256": "b8a55871efcb6ac11fb8edb34a81470267f1211d7631bc8a61f9b6837b723633"
+    }
+  },
+  "raw_replay_sha256": {
+    "attention-sealed.json": "dc76ecb7d5a01cbee1dba8743f17aa95e36870f3cb2f851f8b84034aa50d15de",
+    "attention-sealed-vectors.json": "b726257813b2e3d9594d332efd7d64e2d491994852c451380268a66dc11c6444"
+  },
+  "primary_replay": {
+    "elf_sha256": "46d3c77da338790665bc581297d5679685667d941b7397a1d9dc36ee339595ea",
+    "framed_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "attention_sha256": "53265005be4311629e62026f03e9ede42b4e29cb4865324b50a9cf75a64133e0",
+    "source_sha256": {
+      "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+      "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+      "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0"
+    },
+    "source_fold_obligations": 7,
+    "old_exp_paths": {
+      "acyclic_paths": 6,
+      "longest_trip_instructions": 63,
+      "exp_gpr_scratch": [
+        10,
+        13,
+        14
+      ],
+      "exp_fp_scratch": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "old_softmax_frame": {
+      "softmax_frame": {
+        "maximum_init": "unsat",
+        "maximum_done": "unsat",
+        "exp_done": "unsat",
+        "maximum_repeat": "unsat",
+        "exp_repeat": "unsat",
+        "exp_init": "unsat",
+        "div_short_init": "unsat",
+        "div_vector_init": "unsat",
+        "divide_eight_end": "unsat",
+        "div_no_tail": "unsat",
+        "divide_eight_repeat": "unsat",
+        "div_has_tail": "unsat",
+        "div_scalar_end": "unsat",
+        "div_scalar_repeat": "unsat",
+        "div_scalar_init": "unsat"
+      }
+    },
+    "softmax_simulation": {
+      "paired_instruction_sites": 109,
+      "reachable_product_states": 159,
+      "old_words": 117,
+      "candidate_words": 116,
+      "paired_conditional_sites": 11,
+      "unpaired_stores_or_fp_ops": 0,
+      "all_exits_simulated": true,
+      "capstone_reported_register_writes": [
+        "d0",
+        "d3",
+        "nzcv",
+        "q2",
+        "q3",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "v1",
+        "v2",
+        "v3",
+        "w12",
+        "w13",
+        "w14",
+        "w8",
+        "x11",
+        "x12",
+        "x17",
+        "x8"
+      ],
+      "old_and_new_stutters": [
+        "new+0x2ec",
+        "new+0x30c",
+        "new+0x33c",
+        "new+0x3e8",
+        "new+0x40c",
+        "new+0x420",
+        "new+0x430",
+        "old+0x2cc",
+        "old+0x2d0",
+        "old+0x31c",
+        "old+0x3c8",
+        "old+0x3ec",
+        "old+0x400",
+        "old+0x404",
+        "old+0x414"
+      ]
+    },
+    "native_head_and_record_cuts": {
+      "callee_entry": {
+        "guard": "unsat",
+        "head_and_group_zero": "unsat",
+        "ranges": "unsat",
+        "base_pointers": "unsat",
+        "softmax_counts": "unsat",
+        "saved_sp_fp_lr": "unsat",
+        "sqrt_and_exp_constants": "unsat"
+      },
+      "sqrt_call": {
+        "guard": "unsat",
+        "radicand": "unsat",
+        "actual_link": "unsat",
+        "head_saved": "unsat"
+      },
+      "head_setup": {
+        "guard": "unsat",
+        "head_and_time": "unsat",
+        "cache": "unsat",
+        "buffers": "unsat",
+        "value_group": "unsat"
+      },
+      "key_record": {
+        "guard": "unsat",
+        "query": "unsat",
+        "key": "unsat",
+        "counter": "unsat",
+        "initial_sum": "unsat",
+        "frame": "unsat"
+      },
+      "another_score": {
+        "guard": "unsat",
+        "stored_result": "unsat",
+        "advance_key": "unsat",
+        "advance_time": "unsat"
+      },
+      "last_score": {
+        "guard": "unsat",
+        "stored_result": "unsat",
+        "advance_key": "unsat",
+        "advance_time": "unsat"
+      },
+      "first_value": {
+        "guard": "unsat",
+        "zero": "unsat",
+        "time": "unsat",
+        "first_value_address": "unsat"
+      },
+      "value_record": {
+        "guard": "unsat",
+        "selected_input_row": "unsat",
+        "time": "unsat",
+        "out": "unsat",
+        "frame": "unsat"
+      },
+      "next_head": {
+        "guard": "unsat",
+        "query": "unsat",
+        "head_counters": "unsat",
+        "live_context": "unsat",
+        "success": "unsat",
+        "next_head_fixed_registers": "unsat",
+        "unchanged_frame_slots": "unsat",
+        "live_fp_constants": "unsat"
+      },
+      "all_heads": {
+        "guard": "unsat",
+        "query": "unsat",
+        "head_counters": "unsat",
+        "live_context": "unsat",
+        "success": "unsat",
+        "next_head_fixed_registers": "unsat",
+        "unchanged_frame_slots": "unsat",
+        "live_fp_constants": "unsat"
+      },
+      "return": {
+        "guard": "unsat",
+        "success": "unsat",
+        "sp_and_link": "unsat",
+        "nonvolatile": "unsat",
+        "saved_simd_low_halves": "unsat"
+      }
+    },
+    "score_and_value_lanes": {
+      "score": {
+        "all_128_keys_and_queries": true,
+        "all_16_strides": true,
+        "one_divided_score_store": true,
+        "scratch_and_frame": true
+      },
+      "clear": {
+        "every_word_positive_zero": true,
+        "one_store_each": true
+      },
+      "weighted_update": {
+        "probability_from_time_slot": true,
+        "all_128_weighted_lanes": true,
+        "one_store_each": true,
+        "every_source_word_once": true,
+        "all_other_gprs_intact": true,
+        "time_backedge_and_exit": true
+      },
+      "smt": {
+        "score_guards": "unsat",
+        "next_time": "unsat",
+        "repeat_iff_time_before_end": "unsat"
+      },
+      "sqrt128_instructions": 219,
+      "controls": {
+        "dot_uses_two_queries": "one_divided_score_store",
+        "weighted_add_uses_other_vector": "all_128_weighted_lanes"
+      }
+    },
+    "caller": {
+      "prepare_output_weights": {
+        "packed_descriptor": "unsat",
+        "saved_layer_base": "unsat",
+        "only_frame_writes": "unsat",
+        "previous_saves_intact": "unsat"
+      },
+      "earlier_layer_publication": {
+        "guard": "unsat",
+        "native_arguments": "unsat",
+        "ninth_argument": "unsat",
+        "next_cursor": "unsat",
+        "next_position": "unsat",
+        "only_declared_stores": "unsat",
+        "all_reads": "unsat",
+        "read_order": "unsat",
+        "actual_return": "unsat"
+      },
+      "last_layer_publication": {
+        "guard": "unsat",
+        "native_arguments": "unsat",
+        "ninth_argument": "unsat",
+        "next_cursor": "unsat",
+        "next_position": "unsat",
+        "only_declared_stores": "unsat",
+        "all_reads": "unsat",
+        "read_order": "unsat",
+        "actual_return": "unsat"
+      },
+      "output_matrix": {
+        "success_route": "unsat",
+        "caller_arguments": "unsat",
+        "only_saved_target_load": "unsat",
+        "no_writes": "unsat",
+        "return": "unsat"
+      }
+    },
+    "candidate_geometry": [
+      "meta_within_decoder",
+      "meta_separate_from_query",
+      "meta_separate_from_out",
+      "meta_separate_from_work",
+      "query_within_decoder",
+      "query_separate_from_out",
+      "query_separate_from_work",
+      "out_within_decoder",
+      "out_separate_from_work",
+      "work_within_decoder",
+      "both_history_words_in_cache",
+      "ninth_argument_after_private_frame",
+      "projection_output_preserved_buffers",
+      "softmax_nonempty"
+    ],
+    "history_and_head_induction": [
+      "all_key_value_words_published",
+      "positive_positions",
+      "query_output_rows",
+      "adjacent_heads_share_kv",
+      "source_stride",
+      "position_visit_rank",
+      "head_visit_rank",
+      "weighted_update_in_chronological_order",
+      "scale_once_each_head",
+      "softmax_division_partition",
+      "vector_division_rank",
+      "scalar_tail_visits",
+      "maximum_and_exponential_visit",
+      "all_accesses_fit_machine",
+      "machine_vector_mask",
+      "key_and_value_ranges",
+      "head_disjoint_from_other_outputs",
+      "each_score_in_place",
+      "weighted_output_stores"
+    ],
+    "fp": {
+      "norm": [
+        "add_nan",
+        "add_numeric",
+        "mul_nan",
+        "mul_numeric",
+        "div32_nan",
+        "div32_numeric",
+        "multiply_order",
+        "bf16_assembly",
+        "width_conversion"
+      ],
+      "fold_positive_zero": "unsat",
+      "exp": {
+        "canonical_encoding": "unsat",
+        "mul_commutes": "unsat",
+        "add_commutes": "unsat",
+        "negative_product_right": "unsat",
+        "negative_product_left": "unsat",
+        "subtract_as_add_neg": "unsat",
+        "negative_coefficient": "unsat",
+        "double_by_addition": "unsat",
+        "high_coefficient": "unsat",
+        "low_coefficient": "unsat",
+        "compiled_remainder": "unsat",
+        "boundary_encodings": "unsat",
+        "changed_coefficient": "sat",
+        "incorrect_zero_negation": "sat",
+        "changed_rounding": "sat",
+        "fused_rounding": "sat"
+      },
+      "conversion_and_guards": [
+        "silu_guard",
+        "softmax_exp_range"
+      ],
+      "integer_exp": [
+        "integer_clamp",
+        "high_decision",
+        "small_decision",
+        "normal_bits",
+        "small_bits",
+        "small_final_factor",
+        "high_factor",
+        "signed_half"
+      ]
+    },
+    "mutations": {
+      "adjacent_heads_no_longer_share_keys": "head_setup.value_group",
+      "switch_value_half": "first_value.first_value_address",
+      "return_failure_after_last_head": "return.success",
+      "omit_infinity_reload": "unmatched W13 used",
+      "reverse_score_subtraction": "mismatch",
+      "take_wrong_denominator_lane": "mismatch",
+      "wrong_attention_layer": "last_layer_publication.native_arguments",
+      "projection_reads_work_instead_of_output": "output_matrix.caller_arguments"
+    }
+  },
+  "detached_qemu": {
+    "elf_sha256": "46d3c77da338790665bc581297d5679685667d941b7397a1d9dc36ee339595ea",
+    "finite_positions_and_layers": {
+      "0/0": "c0f576ea0001188c9b22e22e1afb0d7c2c94fef9cc897eb04cb933cdb21daafb",
+      "1/27": "6e5042b9c5f5cb2b1015eb29c70be5ec0bb1b938317d1d185d0aecc74f40fd6d",
+      "7/14": "565ec30286f8332396646f0961d18877c2f396825bd6cbd8e28b3a56b8fd8b83",
+      "8/0": "906915236ed19aca0b8ffd113b389ebbe356b36f0930fa06a8bd4931ab87c006",
+      "2047/27": "0957b9be99c1c2d96a36ca0fcc13f74fb510812727c56557bf317e4d92396787"
+    },
+    "exceptional_position_zero": {
+      "DN=0": "76861510e598e23b69a1c9298bec83c21fa9290fd20ad77a5ee11e159e6a8dd6",
+      "DN=1": "166108ba9aca4e1ac3697112a80e87ca63a20792fb39da2d4194c334bc686f47"
+    },
+    "cpu": [
+      "max",
+      "cortex-a53"
+    ],
+    "full_calls": 14,
+    "raw_output_words": 28672
+  }
+}

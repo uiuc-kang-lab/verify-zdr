@@ -1,0 +1,72 @@
+{
+  "calibration_rows": 7,
+  "delays_ns": [
+    1073741824,
+    2147483648
+  ],
+  "exact_joint": {
+    "maximum_gap": "1/2",
+    "witness_deadline_ns": 1073741824
+  },
+  "inputs_sha256": {
+    "proof/padded-x86-nitro/native-client-repeat/public-frames.bin": "c01c74782fe23876364c517e8e05fc130591da39dfee1ad1544203999f6f6681",
+    "proof/padded-x86-nitro/native-client-repeat/socket-returns.json": "3926c0d6375075f53fd8be2b613fc80ad1c6b94ea33da588e6ffa269ebf23813",
+    "proof/padded-x86-nitro/native-client-session/public-frames.bin": "8b21b1285f8e8a96aef2002d42b8ead1f363f1ab69c82102cf0699381e9a9e19",
+    "proof/padded-x86-nitro/native-client-session/socket-returns.json": "bc56dcc47f54424da7b1f21797f6d148b5b7527da58e094e57f99ebc6b1a81b9",
+    "proof/padded-x86-nitro/native-completion-session/public-frames.bin": "59088ce9a5e86aad9b8d32b021d5ed7588b1668fd4910d227a4986761dcd0a10",
+    "proof/padded-x86-nitro/native-completion-session/socket-returns.json": "c09b98c4ac5d5237db603fe37d94875f3d093b3cee7336ddb510c469b9d5caf0",
+    "proof/padded-x86-nitro/native-stdout-session/public-frames.bin": "1b110a9fa81885fcbd0abe23439069c31852b1a46cb08b3e72c97161a5f759cc",
+    "proof/padded-x86-nitro/native-stdout-session/socket-returns.json": "af6dc63d925eaadecd9c3727ec83577f6d45da55c433c942e6a86ea419a1f358",
+    "proof/padded-x86-nitro/native-write-dispatch-1/public-frames.bin": "095d39b019e0601c196b880dc489d2aa11064b7da2c4fb4a5f37261b86bb8216",
+    "proof/padded-x86-nitro/native-write-dispatch-1/socket-returns.json": "ac5dce64611f27b3fffbb898237f8bf7c88834ada4b80ef9a759e22169ef7244",
+    "proof/padded-x86-nitro/native-write-dispatch-2/public-frames.bin": "5b6614bbedcf229582b23007e50ea216cda68e75b985d97f5eb1e6621cf09cbd",
+    "proof/padded-x86-nitro/native-write-dispatch-2/socket-returns.json": "5bfc5748fdd0c5680b366664d8ce337c1f4dde4bd19f83d8520be6a0ac7804a7",
+    "proof/padded-x86-nitro/rebuild-2026-12-03/session/public-frames.bin": "f21cf4253eb2579157b436105be8765053066ea2f5ef12586410e837816fc609",
+    "proof/padded-x86-nitro/rebuild-2026-12-03/session/socket-returns.json": "21ca8c6da1bb428af79dc8f621188252f62630fce553c4a881f54d9a3ae0028e",
+    "proof/padded-x86-nitro/response-read-pilot/bracket.py": "d5016f775bcca688a8068baa5fc25eefeeef20e9aa1146eee239bd1e93452ed4",
+    "proof/padded-x86-nitro/response-read-pilot/bracket.rs": "ddb0d6d33a7e18b3e6c1cb9da1f23dc53fcea159391e477d889781a1236ec02a",
+    "proof/padded-x86-nitro/response-read-pilot/check.py": "c2eed326d0f13a5926d1543a13f8d91adb76b5d57288671bfc013d508ccff721",
+    "proof/padded-x86-nitro/response-read-pilot/compare.py": "00c109af26ff23b1324721b3a48f7e631ca4bcf4078558ad43fd074cdcf097ee",
+    "proof/padded-x86-nitro/response-read-pilot/evidence.json": "561e35b4ea9107ec178d6e2ac12ae6a2d8075bacc71f87b4b824927afb496a1a"
+  },
+  "joint_gap_upper": "1/2",
+  "pattern": [
+    61470
+  ],
+  "pilot_covered_fraction": "3/4",
+  "rejected_control": {
+    "error": "postcondition not satisfied",
+    "mutation": "credit_more_than_a_fair_coin",
+    "target": "joint_deadline"
+  },
+  "split_deadline_rejected_control": {
+    "error": "postcondition not satisfied",
+    "mutation": "split_deadline_excess_credit",
+    "target": "split_deadline"
+  },
+  "split_deadline_upper": "3/4",
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "x86_64",
+      "os": "linux"
+    },
+    "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+      "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+      "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+      "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "version.json": "14307e68875774c7e2ddc8303434b8a475bcda9ae9d84415fffa3a686f16b2dc",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 7
+}

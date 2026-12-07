@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "architecture": "aarch64-unknown-linux-musl",
+  "toolchain": "rustc 1.100.0",
+  "cargo_features": [
+    "client"
+  ],
+  "compiler": "Debian clang 19.1.7 (3+b1)",
+  "linux_uapi": "Debian linux-libc-dev 6.12.117-1",
+  "musl_headers": "musl-dev_1.2.5-3.1~deb13u1_arm64.deb",
+  "musl_deb_sha256": "384ea029e3694baac696d3993d93246f9a4b3741c493697e1ceb7256d8820748",
+  "openssl": "vendored OpenSSL 3.6.3",
+  "cargo_target_dir": "/tmp/zdr-client-arm64/target",
+  "trust": "Software candidates. Operator approval, native signature correctness and deployment qualification remain open.",
+  "builds": [
+    {
+      "source_revision": "8aff3d195cca83553b606d44a230f7390f94dc94",
+      "elf": {
+        "sha256": "2f0dfa3e705a05bec86220441e593ce059c4b21bbf46f386ff6af927767e2ede",
+        "bytes": 5141568,
+        "entry": "0x382480",
+        "executable": [
+          {
+            "address": "0x382480",
+            "bytes": 2076808,
+            "sha256": "f191ed348447896fe25a923110d9af32d1c19d4fe76908347ed2dc34e8a2a332"
+          }
+        ],
+        "functions": {
+          "BN_bin2bn": {
+            "symbol": "BN_bin2bn",
+            "pc": "0x3a747c",
+            "bytes": 12,
+            "sha256": "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+          },
+          "ECDSA_do_verify": {
+            "symbol": "ECDSA_do_verify",
+            "pc": "0x3cca5c",
+            "bytes": 80,
+            "sha256": "cdd591a36b0dd71fd413e3e47d00905a735a6e5ac86f164102060890932eee0f"
+          },
+          "EC_GROUP_new_by_curve_name": {
+            "symbol": "EC_GROUP_new_by_curve_name",
+            "pc": "0x3c15c8",
+            "bytes": 16,
+            "sha256": "d03a538df39f7da9933d26cfde8f3f0313ac2048866e60a893efa9d278411f5c"
+          },
+          "EC_KEY_check_key": {
+            "symbol": "EC_KEY_check_key",
+            "pc": "0x3c5d58",
+            "bytes": 156,
+            "sha256": "c6ffd8bb8716d17811ebca708553dce50c9bae26609b99fbdee7edc1e4bb93f6"
+          },
+          "EC_POINT_is_on_curve": {
+            "symbol": "EC_POINT_is_on_curve",
+            "pc": "0x3c802c",
+            "bytes": 164,
+            "sha256": "fe066e1bad1eed101613afb51796e4ccbd4169630bb5a714b79e379de4a27959"
+          },
+          "EC_POINT_mul": {
+            "symbol": "EC_POINT_mul",
+            "pc": "0x3c8508",
+            "bytes": 388,
+            "sha256": "7d28e5f97192b7b62ffb655167ab9afa67e58c3d58d5a6bc2aeff313de9a40aa"
+          },
+          "EC_POINT_oct2point": {
+            "symbol": "EC_POINT_oct2point",
+            "pc": "0x3ca804",
+            "bytes": 208,
+            "sha256": "cf6c82ec3abfd4742cfdaff3cc896fe3d95a4c3fa1803ca504741d9e3a6e0631"
+          },
+          "SHA384_Final": {
+            "symbol": "SHA384_Final",
+            "pc": "0x45ddf4",
+            "bytes": 4,
+            "sha256": "1fd7a3bdb878c7f921c51c4eaffbbfe8da62143aee9602471583461b006900ed"
+          },
+          "SHA384_Init": {
+            "symbol": "SHA384_Init",
+            "pc": "0x45dabc",
+            "bytes": 68,
+            "sha256": "cc754edb3ab0f4d70411f00526cd496cc0df649decf10993c4aa6c6898d10d0f"
+          },
+          "SHA384_Update": {
+            "symbol": "SHA384_Update",
+            "pc": "0x45dee0",
+            "bytes": 232,
+            "sha256": "5ea6fbb15f36afe50548cc22906f52d936b2520d0ac14cdc5af4efb79236c793"
+          },
+          "SHA512_Final": {
+            "symbol": "SHA512_Final",
+            "pc": "0x45db44",
+            "bytes": 688,
+            "sha256": "8db1445777c8bfa0a7e7fdd4acd8d5ecf7aca3c3bfaf3427c73aa4cf3adbd122"
+          },
+          "SHA512_Update": {
+            "symbol": "SHA512_Update",
+            "pc": "0x45ddf8",
+            "bytes": 232,
+            "sha256": "153e5a6e10acbd0f0d33f00c23bcf3c364bb06012275ba4e6f8fbe2de12023a4"
+          },
+          "nitro_hash384": {
+            "symbol": "_RNvXs0_NtCscLZDYZ0ljNs_14confined_nitro6verifyNtB5_14NativeVerifierNtNtCsbSgeWSRvq5_17confined_boundary16attestation_path10Primitives7hash384",
+            "pc": "0x390364",
+            "bytes": 212,
+            "sha256": "7e6e549e5879a12e07c5d111a28eefe2ceb079b216e443c8450ac3092be960fe"
+          },
+          "nitro_verify_signature": {
+            "symbol": "_RNvXs0_NtCscLZDYZ0ljNs_14confined_nitro6verifyNtB5_14NativeVerifierNtNtCsbSgeWSRvq5_17confined_boundary16attestation_path10Primitives16verify_signature",
+            "pc": "0x38ff4c",
+            "bytes": 1048,
+            "sha256": "8adc5ab7ebcb6006a021726355f05bab79ec5a5f857193f9d27582dcafe2e9a1"
+          },
+          "openssl_verify": {
+            "symbol": "_RINvMs0_NtCsckiUE2L5j3S_7openssl5ecdsaNtB6_11EcdsaSigRef6verifyNtNtB8_4pkey6PublicECscLZDYZ0ljNs_14confined_nitro",
+            "pc": "0x38fc78",
+            "bytes": 136,
+            "sha256": "0b17482651af27212100a766e91a9f8399b9c8332d664e5fc5edcae56f5bae33"
+          },
+          "ossl_ecdsa_simple_verify_sig": {
+            "symbol": "ossl_ecdsa_simple_verify_sig",
+            "pc": "0x3cc494",
+            "bytes": 1228,
+            "sha256": "4ddffac32ee4f6ed2b64fdcdcfa9a44c9cb001898c1682b790956d8757a1ffa4"
+          },
+          "sha512_block_armv8": {
+            "symbol": "sha512_block_armv8",
+            "pc": "0x45ee40",
+            "bytes": 2016,
+            "sha256": "1cdd9b02b352b05144e3a2d147a8b41b9af9df42bead720b0c27956d2370e791"
+          },
+          "sha512_block_data_order": {
+            "symbol": "sha512_block_data_order",
+            "pc": "0x45e000",
+            "bytes": 3640,
+            "sha256": "555ab1a9359962146f948e8084d6445ff5930fa7d7262f58c28a44bc84d6f2f0"
+          }
+        },
+        "direct_branches": [
+          {
+            "caller": "nitro_verify_signature",
+            "callee": "openssl_verify",
+            "sites": [
+              {
+                "pc": "0x3902b8",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "openssl_verify",
+            "callee": "ECDSA_do_verify",
+            "sites": [
+              {
+                "pc": "0x38fc9c",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA384_Update",
+            "callee": "sha512_block_data_order",
+            "sites": [
+              {
+                "pc": "0x45df6c",
+                "opcode": "BL"
+              },
+              {
+                "pc": "0x45df8c",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA512_Update",
+            "callee": "sha512_block_data_order",
+            "sites": [
+              {
+                "pc": "0x45de84",
+                "opcode": "BL"
+              },
+              {
+                "pc": "0x45dea4",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA384_Final",
+            "callee": "SHA512_Final",
+            "sites": [
+              {
+                "pc": "0x45ddf4",
+                "opcode": "B"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+      "elf": {
+        "sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+        "bytes": 5138936,
+        "entry": "0x382400",
+        "executable": [
+          {
+            "address": "0x382400",
+            "bytes": 2074456,
+            "sha256": "f4890154f3fc2b5232e5357b3992a2622e684dc31d9e7136c16bdacd30c9b9e0"
+          }
+        ],
+        "functions": {
+          "BN_bin2bn": {
+            "symbol": "BN_bin2bn",
+            "pc": "0x3a690c",
+            "bytes": 12,
+            "sha256": "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+          },
+          "ECDSA_do_verify": {
+            "symbol": "ECDSA_do_verify",
+            "pc": "0x3cbefc",
+            "bytes": 80,
+            "sha256": "970256ca51e4000d61a1322c3550f3b1d6ea1b4c1225b696535bb28053cf82a5"
+          },
+          "EC_GROUP_new_by_curve_name": {
+            "symbol": "EC_GROUP_new_by_curve_name",
+            "pc": "0x3c0a68",
+            "bytes": 16,
+            "sha256": "d03a538df39f7da9933d26cfde8f3f0313ac2048866e60a893efa9d278411f5c"
+          },
+          "EC_KEY_check_key": {
+            "symbol": "EC_KEY_check_key",
+            "pc": "0x3c51f8",
+            "bytes": 156,
+            "sha256": "1549172b8c50d4a03221d275dbba0f3d32f87e91fe0c012eaa28cf81f4bc94d7"
+          },
+          "EC_POINT_is_on_curve": {
+            "symbol": "EC_POINT_is_on_curve",
+            "pc": "0x3c74cc",
+            "bytes": 164,
+            "sha256": "96de148e5a00060f86dd3b16e381f8d9809b10547df2479ecdc2f5c5262b9b37"
+          },
+          "EC_POINT_mul": {
+            "symbol": "EC_POINT_mul",
+            "pc": "0x3c79a8",
+            "bytes": 388,
+            "sha256": "8f8cb39d8a0390a113d1dddc814d37cb362f8937f3d10568f09dc77c1e544093"
+          },
+          "EC_POINT_oct2point": {
+            "symbol": "EC_POINT_oct2point",
+            "pc": "0x3c9ca4",
+            "bytes": 208,
+            "sha256": "ff5029c4b3cfcc57cb149252d71da63a76334a367fdad84cd7cd214e2713859f"
+          },
+          "SHA384_Final": {
+            "symbol": "SHA384_Final",
+            "pc": "0x45d274",
+            "bytes": 4,
+            "sha256": "1fd7a3bdb878c7f921c51c4eaffbbfe8da62143aee9602471583461b006900ed"
+          },
+          "SHA384_Init": {
+            "symbol": "SHA384_Init",
+            "pc": "0x45cf3c",
+            "bytes": 68,
+            "sha256": "923462be2463a99982adf65a2b309beff1287af4f8180dcf387bf88e551d2d68"
+          },
+          "SHA384_Update": {
+            "symbol": "SHA384_Update",
+            "pc": "0x45d360",
+            "bytes": 232,
+            "sha256": "a59ec7649c2220a1efbe5b5936f5a6719258670e75db8b3353fd588f4759001b"
+          },
+          "SHA512_Final": {
+            "symbol": "SHA512_Final",
+            "pc": "0x45cfc4",
+            "bytes": 688,
+            "sha256": "dbfd42c33f348c0de97ffeda2e4398cb5909b35306a40c76806e174f039c64c9"
+          },
+          "SHA512_Update": {
+            "symbol": "SHA512_Update",
+            "pc": "0x45d278",
+            "bytes": 232,
+            "sha256": "c8e0a608d706f248aa9f8648e0aa04bde322dee3eb2726f10b34e529f8ebd495"
+          },
+          "nitro_hash384": {
+            "symbol": "_RNvXs0_NtCscLZDYZ0ljNs_14confined_nitro6verifyNtB5_14NativeVerifierNtNtCsbSgeWSRvq5_17confined_boundary16attestation_path10Primitives7hash384",
+            "pc": "0x38f7fc",
+            "bytes": 212,
+            "sha256": "805b3b3a8a1f6a9aa378a769071bd6960c4c20cf540a2ac526a8fe352857cdf4"
+          },
+          "nitro_verify_signature": {
+            "symbol": "_RNvXs0_NtCscLZDYZ0ljNs_14confined_nitro6verifyNtB5_14NativeVerifierNtNtCsbSgeWSRvq5_17confined_boundary16attestation_path10Primitives16verify_signature",
+            "pc": "0x38f3ec",
+            "bytes": 1040,
+            "sha256": "ac4e08b8262124b854d09e51c5425556d3e59e8a8c3f678abb013428ef867be5"
+          },
+          "openssl_verify": {
+            "symbol": "_RINvMs0_NtCsckiUE2L5j3S_7openssl5ecdsaNtB6_11EcdsaSigRef6verifyNtNtB8_4pkey6PublicECscLZDYZ0ljNs_14confined_nitro",
+            "pc": "0x38f118",
+            "bytes": 136,
+            "sha256": "008b9a9a77f8f46e8444831e5e25eb1ecf2cc8131c8572df0216d33ac8fb14d0"
+          },
+          "ossl_ecdsa_simple_verify_sig": {
+            "symbol": "ossl_ecdsa_simple_verify_sig",
+            "pc": "0x3cb934",
+            "bytes": 1228,
+            "sha256": "4b8b392d57f69c26175435028bfe0a613daa702e5f238e37021998264208aa02"
+          },
+          "sha512_block_armv8": {
+            "symbol": "sha512_block_armv8",
+            "pc": "0x45e2c0",
+            "bytes": 2016,
+            "sha256": "1cdd9b02b352b05144e3a2d147a8b41b9af9df42bead720b0c27956d2370e791"
+          },
+          "sha512_block_data_order": {
+            "symbol": "sha512_block_data_order",
+            "pc": "0x45d480",
+            "bytes": 3640,
+            "sha256": "412038211c75c203cb28f3aa0f4dadf94aa77022801d3947d6b1b75416edd0cd"
+          }
+        },
+        "direct_branches": [
+          {
+            "caller": "nitro_verify_signature",
+            "callee": "openssl_verify",
+            "sites": [
+              {
+                "pc": "0x38f768",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "openssl_verify",
+            "callee": "ECDSA_do_verify",
+            "sites": [
+              {
+                "pc": "0x38f13c",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA384_Update",
+            "callee": "sha512_block_data_order",
+            "sites": [
+              {
+                "pc": "0x45d3ec",
+                "opcode": "BL"
+              },
+              {
+                "pc": "0x45d40c",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA512_Update",
+            "callee": "sha512_block_data_order",
+            "sites": [
+              {
+                "pc": "0x45d304",
+                "opcode": "BL"
+              },
+              {
+                "pc": "0x45d324",
+                "opcode": "BL"
+              }
+            ]
+          },
+          {
+            "caller": "SHA384_Final",
+            "callee": "SHA512_Final",
+            "sites": [
+              {
+                "pc": "0x45d274",
+                "opcode": "B"
+              }
+            ]
+          }
+        ]
+      },
+      "signed_fixture_replay": {
+        "target": "aarch64-unknown-linux-musl",
+        "rust_test_binary_sha256": "72be548f93ece297cd8ca241529baca3ff9521406c3c6e4953d55bb81eefa4bd",
+        "runner": "qemu-aarch64",
+        "filter": "verify::tests::",
+        "passed": [
+          "verify::tests::aws_root_is_pinned",
+          "verify::tests::certificate_expiry_is_checked_separately_from_document_freshness",
+          "verify::tests::certificate_fields_must_have_no_trailing_bytes",
+          "verify::tests::checked_leaf_usage_agrees_with_signed_openssl_extensions",
+          "verify::tests::document_byte_fields_reject_integer_arrays_and_text_rejects_bytes",
+          "verify::tests::native_primitive_rejects_infinity_off_curve_points_and_invalid_scalars",
+          "verify::tests::freshness_boundaries_and_time_overflow_fail_closed",
+          "verify::tests::optional_identifier_duplicates_and_wrong_issuer_name_fail_closed",
+          "verify::tests::historical_aws_attestation_chain_and_original_cose_signature_verify",
+          "verify::tests::rejects_oversized_containers_and_trailing_cbor",
+          "verify::tests::rejects_missing_or_inappropriate_leaf_key_usage",
+          "verify::tests::rejects_signed_duplicate_pcr_indices",
+          "verify::tests::rejects_signed_duplicate_document_fields_including_null_optionals",
+          "verify::tests::rejects_signed_bad_claims",
+          "verify::tests::rejects_signed_leaf_on_wrong_ec_curve",
+          "verify::tests::rejects_weak_certificate_signature_even_with_valid_cose_signature",
+          "verify::tests::rejects_tamper_wrong_root_and_truncation",
+          "verify::tests::rejects_unprotected_algorithm_and_wrong_cose_tag",
+          "verify::tests::signed_fixture_passes_but_not_aws_root",
+          "verify::tests::signed_fixture_supports_definite_nonminimal_widths_and_rejects_indefinite_envelope",
+          "verify::tests::signed_chain_enforces_ca_usage_path_length_leaf_role_and_inclusive_time",
+          "verify::tests::signed_extension_policy_rejects_duplicates_unknown_constraints_and_critical_identifiers"
+        ],
+        "failed": 0,
+        "filtered_out": 6
+      },
+      "clean_rebuild": {
+        "source_tree": "d91b9ac796fca62792710aa655c5ae4b9c9cc29f",
+        "source_date_epoch": 0,
+        "cargo_jobs": 1,
+        "whole_file_identical": true,
+        "bytes": 5138936,
+        "sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+        "build_log_sha256": "fd78923039e0bd6333f7b58812b1ee5e4d47eaaa0a5c6afccfaeb5159b999a57",
+        "libcrypto_archive_sha256": "6fd1013ce68a0670127532a87a73b063bf0a5287f6ed07bcf694929f73082be5",
+        "archive_members": 993,
+        "changed_archive_member": "libcrypto-lib-cversion.o",
+        "changed_section_payloads": [
+          ".rodata.compiler_flags",
+          ".symtab"
+        ],
+        "original_compiler_path": "/tmp/zdr-client-arm64/arm64-cc",
+        "repeat_compiler_path": "/tmp/zdr-client-profile-clean/arm64-cc"
+      }
+    }
+  ],
+  "tee_cargo_lock_sha256": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+  "vendored_libcrypto_a_sha256": "1e9437e86d898c68934a0e2a70d2e728b39bc1ad95df5b9da994bba19736f436"
+}

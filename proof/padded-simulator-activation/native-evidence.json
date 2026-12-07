@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "zero budget and wrong phase keep cursor",
+    "cross-worker calls preserve the intended channel",
+    "exact request and response fill require positive end probe",
+    "oversized reads end with a nonempty final chunk",
+    "early calls preserve the pending endpoint",
+    "single responder use",
+    "full and partial receipt digest checked against returned ciphertext",
+    "short receipt consumes pending state even if writer later recovers"
+  ],
+  "inputs_sha256": {
+    "proof/padded-simulator-activation/activation.rs": "89c5b7f31a01803fb6487f1ac0ff771ae43bd9b4ceaf26862f3afb7db704ee74",
+    "proof/padded-simulator-activation/evidence.json": "7cf782c2fb9d974fcce22814c29855b58dd8d2c8322b47e8138bde9863fe881c",
+    "proof/padded-simulator-activation/native.py": "e90242cc7f9bebd49e13dbec08afa9b00477700cd22a052818d8db067e1bf115",
+    "proof/padded-simulator-activation/native.rs": "779da83bb3b2722b377f27d7ad251c3bb8f172a0d0683395df958615f780bcdf",
+    "proof/padded-simulator-reader/native-evidence.json": "867fb1947aa50e2c72eb9e50c8a86c44bf124a67bcee2da9f424b25fb603e74e",
+    "proof/padded-simulator-reader/native.py": "c84c4e6fe8296559b64147154e74998e9bd34c3c5006b6fcdfa66ceede0ed1bf"
+  },
+  "result": "workers=2 request=16425 response=61474 complete_receipt=36 short_receipt=35 retries=refused"
+}

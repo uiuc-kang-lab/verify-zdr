@@ -1,0 +1,54 @@
+verus! {
+/// Erased evidence of the first submitted Response with no chosen public size.
+/// It includes the exact application row at the original call, including its
+/// private operand. This type is a proof witness, with no executable getter.
+pub struct Miss {
+    socket:usize,
+    before:Log,
+    submitted:Log,
+}
+impl Miss {
+    pub closed spec fn socket(&self)->usize {self.socket}
+    pub closed spec fn before(&self)->Log {self.before}
+    pub closed spec fn submitted(&self)->Log {self.submitted}
+}
+
+pub struct Deadlines { first:Ghost<Option<Miss>> }
+
+impl Deadlines {
+    pub closed spec fn first(&self)->Option<Miss> {self.first@}
+    pub fn new()->(d:Self) ensures d.first().is_none() {
+        Self {first:Ghost(None)}
+    }
+}
+
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>> Sessions<'p,C,G,R,H,P> {
+    pub fn observed_response(&mut self,enabled:bool,decision:&causal_sizing::Decision,
+        deadlines:&mut Deadlines)->(out:Option<Outcome>)
+        requires old(self).valid(),
+        ensures final(self).valid(),out.is_some()==enabled,
+            !enabled ==> *final(self)==*old(self),
+            out matches Some(result) ==> final(self).response_call(old(self),decision.socket(),result),
+            (final(deadlines).first()!=old(deadlines).first())==(old(deadlines).first().is_none()
+                && decision.body().is_none() && old(self).log().len()<final(self).log().len()),
+            final(deadlines).first()!=old(deadlines).first() ==> {
+                let m=final(deadlines).first().unwrap();
+                &&& m.socket()==decision.socket() && m.before()==old(self).log() && m.submitted()==final(self).log()
+                &&& decision.body().is_none() && old(self).response_due(decision.socket())
+                &&& m.submitted()==m.before().push(m.submitted().last())
+                &&& m.submitted().last().0.channel==Input::ResponderSend
+            },
+    {
+        let out=self.respond_real_cut(enabled,decision);
+        proof {
+            if deadlines.first().is_none() && decision.body().is_none() && old(self).log().len()<self.log().len() {
+                assert(self.log()==old(self).log().push(self.log().last())) by {
+                    assert(self.log() =~= old(self).log().push(self.log().last()));
+                }
+                deadlines.first=Ghost(Some(Miss{socket:decision.socket(),before:old(self).log(),submitted:self.log()}));
+            }
+        }
+        out
+    }
+}
+}

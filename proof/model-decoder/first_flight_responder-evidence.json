@@ -1,0 +1,608 @@
+{
+  "capstone": "5.0.6",
+  "images": {
+    "framed": {
+      "accepted_request_evidence_sha256": "096453ae6bbce6ec342ece31d189edbb659c1d11e7c627ea10a56cadab896ab9",
+      "controls": {
+        "DH rejection publishes a peer": {
+          "pc": "0xb06ad4",
+          "refused": "returned None"
+        },
+        "nonempty output capacity": {
+          "pc": "0xb069a4",
+          "refused": "first-flight open argument 7"
+        },
+        "nonzero nonce": {
+          "pc": "0xb06998",
+          "refused": "first-flight open argument 1"
+        },
+        "other reader pointer": {
+          "pc": "0xb08a74",
+          "refused": "original responder reader slice"
+        },
+        "raised first-frame capacity": {
+          "pc": "0xb05a7c",
+          "refused": "first-frame arguments"
+        },
+        "shifted incoming buffer": {
+          "pc": "0xb05a78",
+          "refused": "first-frame arguments"
+        },
+        "shifted tag": {
+          "pc": "0xb0698c",
+          "refused": "first-flight open argument 4"
+        },
+        "short flight accepted": {
+          "pc": "0xb0e8f8",
+          "refused": "reader requires exact frame"
+        },
+        "short transcript AD": {
+          "pc": "0xb0699c",
+          "refused": "first-flight open argument 3"
+        },
+        "substituted peer half": {
+          "pc": "0xb066b8",
+          "refused": "hash receives exact peer"
+        },
+        "wrong accepted socket": {
+          "pc": "0xb05a70",
+          "refused": "first-frame arguments"
+        },
+        "wrong frame error byte": {
+          "pc": "0xb05a98",
+          "refused": "worker failure code"
+        },
+        "wrong returned length": {
+          "pc": "0xb05bec",
+          "refused": "finish slice ABI"
+        },
+        "wrong tag length": {
+          "pc": "0xb069a0",
+          "refused": "first-flight open argument 5"
+        },
+        "zero DH publishes a peer": {
+          "pc": "0xb06adc",
+          "refused": "returned None"
+        }
+      },
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "exact_frame": {
+        "endpoint": "0xb0ea80",
+        "reader": "0xb06660",
+        "steps": 371
+      },
+      "frame_errors": {
+        "length_error_0": {
+          "endpoint": "0xb13848",
+          "steps": 36,
+          "worker_error": 4
+        },
+        "length_error_1": {
+          "endpoint": "0xb13848",
+          "steps": 40,
+          "worker_error": 4
+        },
+        "read_error_0": {
+          "endpoint": "0xb13848",
+          "steps": 35,
+          "worker_error": 3
+        },
+        "read_error_1": {
+          "endpoint": "0xb13848",
+          "steps": 39,
+          "worker_error": 3
+        }
+      },
+      "linked_symbols": {
+        "checked_read": {
+          "bytes": 276,
+          "pc": "0xb06440",
+          "sha256": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+          "symbol": "_RINvNtCsbx7qpnpzxB3_17confined_boundary7effects10read_frameINtNtB4_6stream7CheckedINtNtCs2lc7NEgtP8a_14confined_nitro8protocol8StreamIoNtCs2g06ONDFP8N_5vsock11VsockStreamEEECsgMkMwc8WcH2_13nitro_service"
+        },
+        "finish": {
+          "bytes": 312,
+          "pc": "0xb0e8b8",
+          "sha256": "b28c40864693636aa27df53bd8fd441226d190ecb1d602da516a0178bf769bbd",
+          "symbol": "_RNvMNtCsbx7qpnpzxB3_17confined_boundary6serverINtB2_7StartedINtNtB4_8noise_nk9HandshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EEE6finishCsgMkMwc8WcH2_13nitro_service"
+        },
+        "memcpy": {
+          "bytes": 396,
+          "pc": "0xb8d220",
+          "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c",
+          "symbol": "memcpy"
+        },
+        "read_handshake": {
+          "bytes": 2136,
+          "pc": "0xb06660",
+          "sha256": "5ecc0b1feb37e178b8eb35b2d5df6475d4f96e521b20dd15482d6357355ab88f",
+          "symbol": "_RINvNtCsbx7qpnpzxB3_17confined_boundary8noise_nk14read_handshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EECsgMkMwc8WcH2_13nitro_service"
+        },
+        "read_msg": {
+          "bytes": 2348,
+          "pc": "0xb08954",
+          "sha256": "b9d95ea43cb11a63d32c0b6b0210c7f350781547c017ceaf86403ff4ccc19215",
+          "symbol": "_RNvXs6_NtCsbx7qpnpzxB3_17confined_boundary8noise_nkINtB5_9HandshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EENtNtB7_9handshake6Crypto4readCsgMkMwc8WcH2_13nitro_service"
+        },
+        "worker": {
+          "bytes": 1728,
+          "pc": "0xb05778",
+          "sha256": "5752d4c12c623527983e9563f8eedb433b67a86f405ecb80581ad565b14cd623",
+          "symbol": "_RINvNtCs2lc7NEgtP8a_14confined_nitro8protocol25serve_model_static_sha256NCNvCsgMkMwc8WcH2_13nitro_service3runs_0NtCs2g06ONDFP8N_5vsock11VsockStreamNtNtB4_3nsm3NsmEB1c_"
+        }
+      },
+      "native_recv_report_sha256": "49447d6530753ffcc05bda914b81a5abffbf16ae0698571057860ec6634d000a",
+      "native_recv_sha256": "99915bea19b00228d4dae0b0e900f12070a746d35fda81b0ba1b8b31488f2f4b",
+      "offer_report_sha256": "4a6408929741e2fc51588674163b84a40dd7288a855d1165b089b5b427a7fe54",
+      "reader_cuts": {
+        "none": {
+          "address_and_instruction_sha256": "76c9cb7fc29d3d936410e1335090a6a2e71d539a37c6f6b2adbff0e9cb6de208",
+          "instructions": 73,
+          "obligations": 200,
+          "unsat_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          }
+        },
+        "nonzero": {
+          "address_and_instruction_sha256": "cba882ab4f8359cdb63eff51cfebf8dd6151133e300ee461ea5a12898dd6e750",
+          "instructions": 348,
+          "obligations": 524,
+          "unsat_batches": {
+            "Bitwuzla": 8,
+            "Z3": 8
+          }
+        },
+        "zero": {
+          "address_and_instruction_sha256": "a31030ae6b23e27e5fb70544af7a7decff31d0e4fed4078ccc5eb66495f3623d",
+          "instructions": 126,
+          "obligations": 235,
+          "unsat_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          }
+        }
+      },
+      "receiver": {
+        "ad_bytes": 32,
+        "decrypt_entry": "0xb41eac",
+        "descriptor_offset": 1392,
+        "frame_capacity": 48,
+        "frame_entry": "0xb06440",
+        "nonce": 0,
+        "offer_write_return": "0xb05a68",
+        "output_capacity": 0,
+        "packet_offset": 992,
+        "peer_bytes": 32,
+        "reader_entry": "0xb06660",
+        "reader_stack_offsets": {
+          "sp": -2832,
+          "x0": -2224,
+          "x1": -2496,
+          "x2": -2440,
+          "x3": -2376,
+          "x4": 992
+        },
+        "socket_offset": 312,
+        "tag_bytes": 16,
+        "tag_offset": 32
+      },
+      "replayed_lower_frame_queries": {
+        "body_advance.effect": "unsat",
+        "body_advance.guard": "unsat",
+        "body_advance.reach": "sat",
+        "body_eof.effect": "unsat",
+        "body_eof.guard": "unsat",
+        "body_eof.reach": "sat",
+        "body_error.effect": "unsat",
+        "body_error.guard": "unsat",
+        "body_error.reach": "sat",
+        "body_finish.effect": "unsat",
+        "body_finish.guard": "unsat",
+        "body_finish.reach": "sat",
+        "body_interrupted.effect": "unsat",
+        "body_interrupted.guard": "unsat",
+        "body_interrupted.reach": "sat",
+        "body_map_return.effect": "unsat",
+        "body_map_return.guard": "unsat",
+        "body_map_return.reach": "sat",
+        "body_next_recv.effect": "unsat",
+        "body_next_recv.guard": "unsat",
+        "body_next_recv.reach": "sat",
+        "frame_entry.effect": "unsat",
+        "frame_entry.guard": "unsat",
+        "frame_entry.reach": "sat",
+        "frame_returns_extent.effect": "unsat",
+        "frame_returns_extent.guard": "unsat",
+        "frame_returns_extent.reach": "sat",
+        "framed_length.effect": "unsat",
+        "framed_length.guard": "unsat",
+        "framed_length.reach": "sat",
+        "framed_length_reject.effect": "unsat",
+        "framed_length_reject.guard": "unsat",
+        "framed_length_reject.reach": "sat",
+        "header_advance.effect": "unsat",
+        "header_advance.guard": "unsat",
+        "header_advance.reach": "sat",
+        "header_eof.effect": "unsat",
+        "header_eof.guard": "unsat",
+        "header_eof.reach": "sat",
+        "header_error.effect": "unsat",
+        "header_error.guard": "unsat",
+        "header_error.reach": "sat",
+        "header_finish.effect": "unsat",
+        "header_finish.guard": "unsat",
+        "header_finish.reach": "sat",
+        "header_interrupted.effect": "unsat",
+        "header_interrupted.guard": "unsat",
+        "header_interrupted.reach": "sat",
+        "header_map_return.effect": "unsat",
+        "header_map_return.guard": "unsat",
+        "header_map_return.reach": "sat",
+        "header_next_recv.effect": "unsat",
+        "header_next_recv.guard": "unsat",
+        "header_next_recv.reach": "sat",
+        "io_step_preserves_count.effect": "unsat",
+        "io_step_preserves_count.guard": "unsat",
+        "io_step_preserves_count.reach": "sat",
+        "socket_preserves_count.effect": "unsat",
+        "socket_preserves_count.guard": "unsat",
+        "socket_preserves_count.reach": "sat",
+        "socket_uses_owner.effect": "unsat",
+        "socket_uses_owner.guard": "unsat",
+        "socket_uses_owner.reach": "sat"
+      },
+      "responder_owner_evidence_sha256": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+      "short_lengths": [
+        1,
+        47
+      ],
+      "short_routes": {
+        "0": {
+          "endpoint": "0xb13848",
+          "steps": 266,
+          "worker_error": 4
+        },
+        "1": {
+          "endpoint": "0xb13848",
+          "steps": 270,
+          "worker_error": 4
+        }
+      }
+    },
+    "original": {
+      "accepted_request_evidence_sha256": "096453ae6bbce6ec342ece31d189edbb659c1d11e7c627ea10a56cadab896ab9",
+      "controls": {
+        "DH rejection publishes a peer": {
+          "pc": "0xb06ad4",
+          "refused": "returned None"
+        },
+        "nonempty output capacity": {
+          "pc": "0xb069a4",
+          "refused": "first-flight open argument 7"
+        },
+        "nonzero nonce": {
+          "pc": "0xb06998",
+          "refused": "first-flight open argument 1"
+        },
+        "other reader pointer": {
+          "pc": "0xb08a74",
+          "refused": "original responder reader slice"
+        },
+        "raised first-frame capacity": {
+          "pc": "0xb05a7c",
+          "refused": "first-frame arguments"
+        },
+        "shifted incoming buffer": {
+          "pc": "0xb05a78",
+          "refused": "first-frame arguments"
+        },
+        "shifted tag": {
+          "pc": "0xb0698c",
+          "refused": "first-flight open argument 4"
+        },
+        "short flight accepted": {
+          "pc": "0xb0e8f8",
+          "refused": "reader requires exact frame"
+        },
+        "short transcript AD": {
+          "pc": "0xb0699c",
+          "refused": "first-flight open argument 3"
+        },
+        "substituted peer half": {
+          "pc": "0xb066b8",
+          "refused": "hash receives exact peer"
+        },
+        "wrong accepted socket": {
+          "pc": "0xb05a70",
+          "refused": "first-frame arguments"
+        },
+        "wrong frame error byte": {
+          "pc": "0xb05a98",
+          "refused": "worker failure code"
+        },
+        "wrong returned length": {
+          "pc": "0xb05bec",
+          "refused": "finish slice ABI"
+        },
+        "wrong tag length": {
+          "pc": "0xb069a0",
+          "refused": "first-flight open argument 5"
+        },
+        "zero DH publishes a peer": {
+          "pc": "0xb06adc",
+          "refused": "returned None"
+        }
+      },
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "exact_frame": {
+        "endpoint": "0xb0ea80",
+        "reader": "0xb06660",
+        "steps": 371
+      },
+      "frame_errors": {
+        "length_error_0": {
+          "endpoint": "0xb13848",
+          "steps": 36,
+          "worker_error": 4
+        },
+        "length_error_1": {
+          "endpoint": "0xb13848",
+          "steps": 40,
+          "worker_error": 4
+        },
+        "read_error_0": {
+          "endpoint": "0xb13848",
+          "steps": 35,
+          "worker_error": 3
+        },
+        "read_error_1": {
+          "endpoint": "0xb13848",
+          "steps": 39,
+          "worker_error": 3
+        }
+      },
+      "linked_symbols": {
+        "checked_read": {
+          "bytes": 276,
+          "pc": "0xb06440",
+          "sha256": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+          "symbol": "_RINvNtCsbx7qpnpzxB3_17confined_boundary7effects10read_frameINtNtB4_6stream7CheckedINtNtCs2lc7NEgtP8a_14confined_nitro8protocol8StreamIoNtCs2g06ONDFP8N_5vsock11VsockStreamEEECsgMkMwc8WcH2_13nitro_service"
+        },
+        "finish": {
+          "bytes": 312,
+          "pc": "0xb0e8b8",
+          "sha256": "b28c40864693636aa27df53bd8fd441226d190ecb1d602da516a0178bf769bbd",
+          "symbol": "_RNvMNtCsbx7qpnpzxB3_17confined_boundary6serverINtB2_7StartedINtNtB4_8noise_nk9HandshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EEE6finishCsgMkMwc8WcH2_13nitro_service"
+        },
+        "memcpy": {
+          "bytes": 396,
+          "pc": "0xb8d220",
+          "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c",
+          "symbol": "memcpy"
+        },
+        "read_handshake": {
+          "bytes": 2136,
+          "pc": "0xb06660",
+          "sha256": "5ecc0b1feb37e178b8eb35b2d5df6475d4f96e521b20dd15482d6357355ab88f",
+          "symbol": "_RINvNtCsbx7qpnpzxB3_17confined_boundary8noise_nk14read_handshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EECsgMkMwc8WcH2_13nitro_service"
+        },
+        "read_msg": {
+          "bytes": 2348,
+          "pc": "0xb08954",
+          "sha256": "b9d95ea43cb11a63d32c0b6b0210c7f350781547c017ceaf86403ff4ccc19215",
+          "symbol": "_RNvXs6_NtCsbx7qpnpzxB3_17confined_boundary8noise_nkINtB5_9HandshakeINtNtCsesMwPgq1z2L_12confined_tee5noise10PrimitivesNtNtNtCs1f98MnNkBTk_4snow9resolvers7default10HashSHA256EENtNtB7_9handshake6Crypto4readCsgMkMwc8WcH2_13nitro_service"
+        },
+        "worker": {
+          "bytes": 1728,
+          "pc": "0xb05778",
+          "sha256": "5752d4c12c623527983e9563f8eedb433b67a86f405ecb80581ad565b14cd623",
+          "symbol": "_RINvNtCs2lc7NEgtP8a_14confined_nitro8protocol25serve_model_static_sha256NCNvCsgMkMwc8WcH2_13nitro_service3runs_0NtCs2g06ONDFP8N_5vsock11VsockStreamNtNtB4_3nsm3NsmEB1c_"
+        }
+      },
+      "native_recv_report_sha256": "9cab1e388e572340dc45026fe0bbf6e1a0e7325d6750a484bce0d9b9bf026054",
+      "native_recv_sha256": "99915bea19b00228d4dae0b0e900f12070a746d35fda81b0ba1b8b31488f2f4b",
+      "offer_report_sha256": "d536a0a4084185ada387e2788bccd0c9393bf609250fcb9aa09a1076f4dd00d9",
+      "reader_cuts": {
+        "none": {
+          "address_and_instruction_sha256": "76c9cb7fc29d3d936410e1335090a6a2e71d539a37c6f6b2adbff0e9cb6de208",
+          "instructions": 73,
+          "obligations": 200,
+          "unsat_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          }
+        },
+        "nonzero": {
+          "address_and_instruction_sha256": "cba882ab4f8359cdb63eff51cfebf8dd6151133e300ee461ea5a12898dd6e750",
+          "instructions": 348,
+          "obligations": 524,
+          "unsat_batches": {
+            "Bitwuzla": 8,
+            "Z3": 8
+          }
+        },
+        "zero": {
+          "address_and_instruction_sha256": "a31030ae6b23e27e5fb70544af7a7decff31d0e4fed4078ccc5eb66495f3623d",
+          "instructions": 126,
+          "obligations": 235,
+          "unsat_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          }
+        }
+      },
+      "receiver": {
+        "ad_bytes": 32,
+        "decrypt_entry": "0xb41eac",
+        "descriptor_offset": 1392,
+        "frame_capacity": 48,
+        "frame_entry": "0xb06440",
+        "nonce": 0,
+        "offer_write_return": "0xb05a68",
+        "output_capacity": 0,
+        "packet_offset": 992,
+        "peer_bytes": 32,
+        "reader_entry": "0xb06660",
+        "reader_stack_offsets": {
+          "sp": -2832,
+          "x0": -2224,
+          "x1": -2496,
+          "x2": -2440,
+          "x3": -2376,
+          "x4": 992
+        },
+        "socket_offset": 312,
+        "tag_bytes": 16,
+        "tag_offset": 32
+      },
+      "replayed_lower_frame_queries": {
+        "body_advance.effect": "unsat",
+        "body_advance.guard": "unsat",
+        "body_advance.reach": "sat",
+        "body_eof.effect": "unsat",
+        "body_eof.guard": "unsat",
+        "body_eof.reach": "sat",
+        "body_error.effect": "unsat",
+        "body_error.guard": "unsat",
+        "body_error.reach": "sat",
+        "body_finish.effect": "unsat",
+        "body_finish.guard": "unsat",
+        "body_finish.reach": "sat",
+        "body_interrupted.effect": "unsat",
+        "body_interrupted.guard": "unsat",
+        "body_interrupted.reach": "sat",
+        "body_map_return.effect": "unsat",
+        "body_map_return.guard": "unsat",
+        "body_map_return.reach": "sat",
+        "body_next_recv.effect": "unsat",
+        "body_next_recv.guard": "unsat",
+        "body_next_recv.reach": "sat",
+        "frame_entry.effect": "unsat",
+        "frame_entry.guard": "unsat",
+        "frame_entry.reach": "sat",
+        "frame_returns_extent.effect": "unsat",
+        "frame_returns_extent.guard": "unsat",
+        "frame_returns_extent.reach": "sat",
+        "framed_length.effect": "unsat",
+        "framed_length.guard": "unsat",
+        "framed_length.reach": "sat",
+        "framed_length_reject.effect": "unsat",
+        "framed_length_reject.guard": "unsat",
+        "framed_length_reject.reach": "sat",
+        "header_advance.effect": "unsat",
+        "header_advance.guard": "unsat",
+        "header_advance.reach": "sat",
+        "header_eof.effect": "unsat",
+        "header_eof.guard": "unsat",
+        "header_eof.reach": "sat",
+        "header_error.effect": "unsat",
+        "header_error.guard": "unsat",
+        "header_error.reach": "sat",
+        "header_finish.effect": "unsat",
+        "header_finish.guard": "unsat",
+        "header_finish.reach": "sat",
+        "header_interrupted.effect": "unsat",
+        "header_interrupted.guard": "unsat",
+        "header_interrupted.reach": "sat",
+        "header_map_return.effect": "unsat",
+        "header_map_return.guard": "unsat",
+        "header_map_return.reach": "sat",
+        "header_next_recv.effect": "unsat",
+        "header_next_recv.guard": "unsat",
+        "header_next_recv.reach": "sat",
+        "io_step_preserves_count.effect": "unsat",
+        "io_step_preserves_count.guard": "unsat",
+        "io_step_preserves_count.reach": "sat",
+        "socket_preserves_count.effect": "unsat",
+        "socket_preserves_count.guard": "unsat",
+        "socket_preserves_count.reach": "sat",
+        "socket_uses_owner.effect": "unsat",
+        "socket_uses_owner.guard": "unsat",
+        "socket_uses_owner.reach": "sat"
+      },
+      "responder_owner_evidence_sha256": "84c63443adbed364015d359bc54af3e5614e7175addfb1c05ea55eaabdc0db5b",
+      "short_lengths": [
+        1,
+        47
+      ],
+      "short_routes": {
+        "0": {
+          "endpoint": "0xb13848",
+          "steps": 266,
+          "worker_error": 4
+        },
+        "1": {
+          "endpoint": "0xb13848",
+          "steps": 270,
+          "worker_error": 4
+        }
+      }
+    }
+  },
+  "scope": {
+    "crypto": "hash, DH option and HMAC use their stated result, memory and ABI contracts",
+    "endpoint": "DH None/zero return None. Otherwise dispatch to Snow decrypt with exactly the received tag.",
+    "entry": "successful offer-body write and the same owned stage-4 responder",
+    "external": "delivery of the selected client's bytes and their peer identity are separate conditions",
+    "frame": "classified Linux recvfrom, valid socket and TLS, no pending cancellation, bounded counts and finite completion or error"
+  },
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_inputs_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/integration-layout.json": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "proof/client-approval/approval.py": "717eb5111a0dbda03607c7e270e1370e5986441aa8a84f14fbd0c97f767e37d0",
+    "proof/model-decoder/accepted-request-evidence.json": "096453ae6bbce6ec342ece31d189edbb659c1d11e7c627ea10a56cadab896ab9",
+    "proof/model-decoder/accepted-socket-evidence.json": "8dffe5dace484e51e6ac2c0aded0ffa9f51b515aa1f848f78d361978faca116b",
+    "proof/model-decoder/accepted-socket-layout.json": "09918215aae5284e298a9e840d9e7ffd96d737676b1c6c11bc3ce9e5ded0698b",
+    "proof/model-decoder/accepted_request_fixture.S": "7898e11ef5555133990c3e3eeb489fa5149d5b04ed4858d1d3074b7810b53127",
+    "proof/model-decoder/accepted_request_machine.py": "bdbab601a7f53b6918678a211363a5d6ee0df83cca334fccb6dd0dfca5f30270",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/accepted_socket_machine.py": "e165b641f4ab49ee427c1c78ecc8088c2ca7150ab610257487b20ad07b8a22f2",
+    "proof/model-decoder/chat-input-pipeline-evidence.json": "2c637412e6554023244f1a20031aae04fa6835c3256219154d79a8b13beaefe8",
+    "proof/model-decoder/chat_format_cuts.py": "258ad8fa68524fb69dd6867cd592f9228c48fd159636f7417a883da1937e060b",
+    "proof/model-decoder/chat_input_handoff.py": "1bed4c95bd3bb9748d9b1e56da3a241c1d36edce49eb26a895db1cac069a6c1e",
+    "proof/model-decoder/check_accepted_request.py": "11b85392a05a2fba0185b074227b1731909b6f12387e8a14144ae755ea247041",
+    "proof/model-decoder/check_accepted_socket.py": "ed1c219e57d064209df531ea630b4957f911588ea0438e9a6fbf1b5b0a845b8a",
+    "proof/model-decoder/check_chat_input_pipeline.py": "29ec4fd0065aa523e6528a8c9a02db86b84473a636837b124bd6247e9a4da235",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_encrypted_channel.py": "3f6fe5a066e4400590c6c55dba17b571ce43c06313d338aafdb5ff93372da338",
+    "proof/model-decoder/check_finished_channel.py": "f744727325ba4c95ca54167f8ef63cd7bfcba5b7c5cca441f69356ccaca886c2",
+    "proof/model-decoder/check_first_flight_responder.py": "4cfa77514ff99e3ef5db6211ff739f905c2af845ba2b1d31b4c26fb452587f70",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_response_record.py": "197c556844b9c1571e4a56c2de7e3cc29242abb392ba46cb74c5ed6b3ec6aeec",
+    "proof/model-decoder/check_transport_open.py": "9262272a19eb217e61d1c43dc8e986ac69e0f4629427d054127da96c05cc11ee",
+    "proof/model-decoder/check_transport_open_verdict.py": "d82a349aa3ef67915b087f01d40668010a533a8f9546278836d5a774caf99ae2",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/encrypted-chat-evidence.json": "75c096f932de13f32d03afbe2594482d8661fff2c0424c2a574e3ba5c6da01fa",
+    "proof/model-decoder/finish_byte_machine.py": "8b1469cb6b075e1e7fd10342e1bbb260acbbec40bee7c95bb5d3b92675e0b951",
+    "proof/model-decoder/finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49",
+    "proof/model-decoder/first_flight_recv_evidence.json": "99915bea19b00228d4dae0b0e900f12070a746d35fda81b0ba1b8b31488f2f4b",
+    "proof/model-decoder/first_flight_responder.py": "e1357d105c6d12d2c17e8f3b092ef149bd1639eca8d681380bb8d9f97855b045",
+    "proof/model-decoder/first_flight_responder_tag.py": "b505c1ab15a552b3ab70ec491b3deb36d1ef478e7d00cf6b177ed8861d4225e6",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/format_machine.py": "d3ea1d6130150753cc0e8b21c1940e4b39cc591b9bf9ca82bfb5ddaee51c998e",
+    "proof/model-decoder/framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/prefill_machine.py": "2f703c4cca8999e0c7ccb0a217e87bbee1f361d45b49cba14843a53c606e3401",
+    "proof/model-decoder/responder-owner-evidence.json": "84c63443adbed364015d359bc54af3e5614e7175addfb1c05ea55eaabdc0db5b",
+    "proof/model-decoder/responder_owner_machine.py": "32a2bb52cd1b2af42af483852fa5356601214bbe7f12a8f2f5539f0cf2e72492",
+    "proof/model-decoder/response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "proof/model-decoder/service_channel_handoff.py": "d6950663a7da3ea8932e22dcdf62cfb5cc024950b486ce2ec7d39ce9c2337bfa",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/transport-open-evidence.json": "6070e423b226ffe60d782da4273e2d5e97456afb60df3c381215242ac71fdab0",
+    "proof/model-decoder/transport-open-verdict-evidence.json": "63921c8bfafb88ddc4c8b891f53bcd7f3da5ae40810283b385bdbbafeb3f7aa0",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/test_binding.py": "c14c139a950e75a6b4d58588c3131326e1373ac6b7f9611990b68846f81709f9",
+    "proof/offer-wire/evidence.json": "8867af9fc80e74b510560b619b8ae47acc01f97368736050778907dbbba56aa7",
+    "proof/offer-wire/machine.py": "887170cb682a1551c885e9343e2852eeb3ad58fc9ba1f3bd86af48424a0eefb7",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "triton": "1.0.0rc4"
+}

@@ -1,0 +1,18 @@
+verus! {
+/// The selected handler cannot complete a request whose public length rules
+/// out its mandatory inference envelope. No request or answer bytes enter the policy.
+pub proof fn forced_empty<'a,C:client::Primitives,F:FnMut()->bool>(
+    handler:Selected<'a,C,F>,q:Seq<u8>,output:Seq<u8>,completion:Completion,record:Seq<u8>,limit:u32,
+)
+    requires handler.allowed(q.skip(9),output,completion),
+        confined_boundary::composition::response_for(q,output,completion,record,limit as usize),
+        q.len()>=9,super::public_request_sizing::excluded(q.len() as int+16),
+    ensures record.len()==10 && !(completion is Complete),
+{
+    let body=q.skip(9);
+    assert(body.len()<8 || body.len()>8+model::MAX_INPUT);
+    assert(!confined_boundary::records::inference_request_valid(body,model::MAX_INPUT,model::MAX_NEW_TOKENS as u32));
+    assert(!(completion is Complete));
+    assert(record[9]!=0);
+}
+}

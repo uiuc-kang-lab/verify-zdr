@@ -1,0 +1,45 @@
+{
+  "captured": {
+    "credit_before_parent_shutdown": 16548,
+    "receipt_packet_bytes": 35,
+    "replayed_dequeue_returns": [
+      4,
+      31
+    ],
+    "response_forward_count": 16513,
+    "route": 1033011367
+  },
+  "copy_fault_errno": 14,
+  "credit_cases": 4,
+  "dequeue_entry": "0xffffffff819f7280",
+  "elf_sha256": "4cf3908bce27ae331654f949f47132586a342ac475807d0ef79e3ca3ec5d22a2",
+  "enqueue_cases": [
+    "empty",
+    "large",
+    "merge",
+    "drop"
+  ],
+  "inputs_sha256": {
+    "entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "hardening.py": "577868c961caffb485f80aa2f2a280fb166b617bdee9bacea34233192392fb0e",
+    "kernel-core-evidence.json": "b1d21473cd77b7e1e5cfc3985a419f4b2825f48d5666f3d3dff7898b71fb7b2e",
+    "kernel_core.py": "17b7c80e1366d468ef58be361a3d0dcb7117fc0d84f77c6406d933d64a896f84",
+    "kernel_dequeue.py": "9080ac370808be8a4ef639dc1e344b51266ba3feb8d06710bfa0e216a4a17544",
+    "packet-session-evidence.json": "09fae6aee1ee4c2db3a5bec6fcb3bf0fe296d7c4145911377a9565d6c73c899c",
+    "packet_session.py": "813f1464cc9a869709a660a83ee38143a0413032ff0f36af8e68beb571e2b6cf",
+    "stream-route-evidence.json": "aad238c304f47f6587c0905a97cebf0c37f43d45272ccd98c2007010c17c15e7",
+    "stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2"
+  },
+  "kernel_sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd",
+  "max_request": 2147483647,
+  "rejected_changes": [
+    "different FIFO slice",
+    "different remaining FIFO slice",
+    "removed partially consumed head",
+    "different copy fault count",
+    "different credit decision",
+    "different coalesced payload extent",
+    "different advertised credit"
+  ],
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+}

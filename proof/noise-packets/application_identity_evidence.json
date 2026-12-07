@@ -1,0 +1,63 @@
+{
+  "identical_normalized_rust_mir_sha256": "ea40279fc966f9488528fa69f1e8bcede248f914a1f86d43d1eeb56a29d7863b",
+  "input_sha256": {
+    "proof/noise-packets/application_identity.patch": "c0807de5ea89dc8257c0155bea49c2fa0eeb4246a717c5000319dd819d1efbb7",
+    "proof/noise-packets/application_identity_vectors.rs": "a6044736540ecd893ef26b641cfb433958aa59d54244f8fbd222e3575d1add66",
+    "proof/noise-packets/application_scheduler_evidence.json": "05fc04f0e21139e895d07590df3e39c8ba0d4743ecd238260939ce62ad710efe",
+    "proof/noise-packets/application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "proof/noise-packets/check_application_identity.py": "cd3774cbc0e92ada5623d4e78a05fc883a58dc9f9487d442be072ead0c8119e6",
+    "proof/noise-packets/check_application_scheduler.py": "7276fd18938d1c627e6504b091832bf8de4a69d53a8d06278e98f8af79958789",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56"
+  },
+  "printed_mir_bytes": 382434,
+  "runtime": "7500 bootstrap schedules, 30000 command transitions, four late-interleaved attempts, all five application channels",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "semantic_controls": {
+    "assign_each_attempt_to_epoch_zero": {
+      "method": "query_driver.rs::enroll",
+      "new_rejection": [
+        "assertion failed"
+      ],
+      "original_verified": 166
+    },
+    "erase_client_context_in_both_label_and_call": {
+      "method": "query_driver.rs::step",
+      "new_rejection": [
+        "postcondition not satisfied"
+      ],
+      "original_verified": 166
+    },
+    "misreport_refused_attempt": {
+      "method": "application_scheduler.rs::setup",
+      "new_rejection": [
+        "postcondition not satisfied"
+      ],
+      "original_verified": 166
+    },
+    "return_zero_for_every_admission": {
+      "method": "application_scheduler.rs::setup",
+      "new_rejection": [
+        "postcondition not satisfied"
+      ],
+      "original_verified": 166
+    }
+  },
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "af7b22bb69477070bd56f3cb294d1d18088664f896e5a21294e08206d3192db6",
+    "application_scheduler.rs": "f62243888e96809c9f97e5feff5f82b09b959f7d7aa6bdac175cf2f6988b47f9",
+    "first_read_pool.rs": "35787b164df78213cd7b4508cd5e5756e801e1ce68ce2c1c0644d88fd64069f5",
+    "flight_history.rs": "21116cbd0da7b2e83c54afdf2310813ad68513ffac3f028c36a5d2c1f28cd786",
+    "flight_sessions.rs": "d883bf045e070c5c47493b4c8277a6db0500389a7e66ad441efcbd5505094ca7",
+    "flight_stream.rs": "94c56e57f6ac0e53b1b978f6c391d9230ce388d380f483601260c677799c3898",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "b9978e6cfbfd6e2da36778e6aa39b37e8052ca65cf310afbe8de27ac5e166618"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies": 169
+}

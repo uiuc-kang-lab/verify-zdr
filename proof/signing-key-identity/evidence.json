@@ -1,0 +1,105 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "executable_vectors": {
+    "archived_keys": 5,
+    "cases": 56,
+    "classes": {
+      "compressed X without a root": 2,
+      "invalid format": 8,
+      "out-of-range compressed X": 2,
+      "rejected uncompressed coordinate": 4,
+      "same-X same-parity off-curve substitution": 5,
+      "truncated point": 5,
+      "unsupported hybrid tag": 10,
+      "valid compressed": 10,
+      "valid uncompressed": 10
+    },
+    "fixture_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "input_sha256": "637eb72d78a5c7cbf52f2d821a44f67291fe70d1e84cb35a05dbb9281a28cf5c",
+    "invalid_singletons": 36,
+    "output_sha256": "361447c4c08e2579e0c6337c1f5199fb1b686343f44a432edd476d0c724d326a",
+    "unliftable_compressed_x": 1,
+    "valid_points": 10
+  },
+  "format": {
+    "compressed_bytes": 49,
+    "compressed_tags": [
+      2,
+      3
+    ],
+    "invalid_prefix_hex": "ff",
+    "uncompressed_bytes": 97,
+    "uncompressed_tag": 4,
+    "unliftable_canonical_compressed_retains_wire": true
+  },
+  "inputs_sha256": {
+    "proof/signing-key-identity/README.md": "5629e3c3081854a940ca9342bd691f2ce07478550877119f51f985889e0b9204",
+    "proof/signing-key-identity/check.py": "a1dc081f32ee6c9e6f7d45a4911edd5857dc133e3737bd64cce90cd3e7e97f6b",
+    "proof/signing-key-identity/field.rs": "3173e26e7075b31cdbf765bae4bfcd82036b271c07e188258238134f4e3472e9",
+    "proof/signing-key-identity/fixture.rs": "a3acdc52e6db9004443bea7f1e7c693b1d4d0924e5a97c3052759280bdf01f97",
+    "proof/signing-key-identity/hol.py": "b1f1f7d9a14845276f8792e0de378825d219a1e1a17a7e09bee14fd3d244d276",
+    "proof/signing-key-identity/identity.ml": "29c28e13a0cfb566daff0134c6947f275cddae19d72e19514075f6db2f270ee7",
+    "proof/signing-key-identity/signing_key_identity.rs": "3096d411b9d987de51f0486fd8afe04fc246e4f3b4409ad50faf37e06ff8102d",
+    "proof/signing-key-identity/stage.py": "9a94b5903faaa3899313e29de2fae43b682f8fb979d7da577cf54b692fdf9041",
+    "proof/signing-key-identity/vectors.py": "df8326a1f71dabaddfe75c11c1f33646b7ad51baa216c22597cbafa23542a294",
+    "tee/boundary/src/attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "tee/boundary/src/p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37"
+  },
+  "original_normalizer_trait_sha256": "0784aae9bf3dca5d97281af27f13c85f6f3f56d42963b922672330a8915a1c95",
+  "parents_sha256": {
+    "proof/client-p384-canonical-point/evidence.json": "2aa967ab326418eac1388357a4c175299c17c1a6a12a98cd2f8aa9b1a433fde9",
+    "proof/client-p384-compressed-set/evidence.json": "80b1f99889a93c54d54d1a5903c7ac082c7a912870db310f9a99353ae4a1f1e6",
+    "proof/client-p384-encoded-equation/evidence.json": "b2e0f51c6aa57c0217347d8877cf81a6fae75bb206ee50b1dced303bc78be125",
+    "proof/client-p384-point-octets/evidence.json": "8316c4f95bbed6073d812d8800f1a1fca1a542c9bc1fcd4e4581676ccb313cb5",
+    "proof/client-p384-sec1-math/evidence.json": "fa040bc8684eb4604854bf2d90a33d8ac30fde22b801e1a13a99f801b688caa4",
+    "proof/client-p384-uncompressed-set/evidence.json": "9fcae6ed7053477daeeaa652edc1957c2e0b438b0e5886cedd9ef0a206610eca"
+  },
+  "point_identity_hol": {
+    "article_sha256": "56783fb7e948077220b5f4046a685abe7422bb5738c519ccb0f6c180c40c26df",
+    "closed": [
+      "SIGNING_KEY_PREFIX_BE",
+      "SIGNING_KEY_SOURCE_COMPRESSED",
+      "SIGNING_KEY_SOURCE_UNCOMPRESSED",
+      "SIGNING_KEY_CRITERION",
+      "SIGNING_KEY_BYTES_DECODE",
+      "SIGNING_KEY_BYTES_INJECTIVE",
+      "SIGNING_KEY_255_REJECTS",
+      "SIGNING_KEY_DECODE_PRESERVED",
+      "SIGNING_KEY_OBSERVER"
+    ],
+    "stock_group": "p384_group",
+    "stock_source_files": 2201,
+    "stock_sources_sha256": {
+      "EC/computegroup.ml": "4a18ea646f99cd26c5016c05670dcb7ae868c09530f44aa8640db4fe862c21b7",
+      "EC/excluderoots.ml": "c248f7afaf9cb752e6b74372dec029bf6b6463d6ba878d0985407b37ddd76ce0",
+      "EC/nistp384.ml": "9f0250df8cd8b381ff8e2e123a0b24b5f6af527e8e7ef3bc984d5a7665a74899",
+      "EC/weierstrass.ml": "20bc62162bbb6b880f3850ace7c843e69c04b9a50b127d64b88e9946b51f9610"
+    }
+  },
+  "schema": 1,
+  "scope": {
+    "application_oracle_answer_requires_matching_verdict": true,
+    "application_verdict_conditional_on_point_based_native_verification": true,
+    "checked_field_equation_before_compressing_uncompressed": true,
+    "invalid_input_identity_fibers_are_singletons": true,
+    "positive_curve_membership_by_format_alone": false
+  },
+  "semantic_controls": {
+    "accept an off-curve uncompressed input": "postcondition not satisfied",
+    "collapse invalid inputs to one sentinel": "assertion failed",
+    "discard the top carry in field addition": "assertion failed",
+    "reverse the public coordinate bytes": "invariant not satisfied at end of loop body",
+    "reverse the requested compressed parity": "assertion failed",
+    "use the last X byte for Y parity": "assertion failed"
+  },
+  "source_filter": "tee/boundary/src/p384_signature.rs::canonical_point",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "strict_verus_obligations": 44,
+  "verus_tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "rustc": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

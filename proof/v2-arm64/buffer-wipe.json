@@ -1,0 +1,105 @@
+{
+  "checker_sha256": "a55f8270628f68052e05bfda6b43aa9b9be3983b9528dc8266158d6cf9dff15c",
+  "client_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "identical_hol_inputs": {
+    "ZDR_CLIENT_DROP_BODY.bin": "13c2e2e2b5a9af2adc69a3d3faff7de7e19eb0a174ffe8493d2f40e913403084",
+    "ZDR_RESPONSE_DROP_EXIT.bin": "c77507f20d77d841495d0b8b6a700ac8dead04281726834ab002bc0783202cfb",
+    "ZDR_RESPONSE_DROP_FULL.bin": "47944db7c25567ea7599b25ab87239282b7796b96cb560443eac885db7945777",
+    "ZDR_VEC_DROP_EXIT.bin": "b8b56b7811abb5022e09251a4c1c02d51696c9e39dee1f3d79fb257050d1e99c",
+    "ZDR_VEC_DROP_FULL.bin": "7f89280976fa23fc569caec6da26819d26f92fd00ceb9f40c2020f2212015815",
+    "body_after_request.bin": "2d91c9d270025926e4e00fd74d41d0b68a456dff42cfc17f4a4dc8b1564ea793",
+    "body_request_error.bin": "3cab705fbb205d8e436e07cc6ee7a9a31d55c54e641e1f8e3699399e03c7bca7",
+    "prompt_after_encode.bin": "c1612638932b7aaf7cc9b3da02922c9200bda71193fd9744ee22bb1a924af530",
+    "prompt_at_error.bin": "f69da7db9f675aaa1a1bbfd7393ee5d4e8007e3f4dd53ec45725e764a81058d5",
+    "response_output_error.bin": "4e35ccb498e02b9914bcc3c574980a01bf7f3c8aceaf4b4b0098e581edd9b4a7",
+    "response_output_ok.bin": "df9293787d69db44eb6556c697d739ffabda7b81a40a36d84d76fd9c25493857"
+  },
+  "imported_hol_statements": {
+    "CLIENT_CALL_BODY_AFTER_REQUEST": "92c6089b655e755c6a011c95189f76a5e7081c5ce0d293be294a43c5a105effb",
+    "CLIENT_CALL_BODY_REQUEST_ERROR": "42a3dbc52073f4248d2e564b07ce041a675760eaa5bf434adf9f6c56b14961cc",
+    "CLIENT_CALL_PROMPT_AFTER_ENCODE": "73371099791da994e2aac3e5dfd9cf076735ca17627ee97b4a5008daa23050cd",
+    "CLIENT_CALL_PROMPT_AT_ERROR": "6aa46a649187d11c5c9e26c62e34483140b9ba522fbba72aadaa811f49d0dd14",
+    "CLIENT_CALL_RESPONSE_OUTPUT_ERROR": "1397f6d5c74b88a13ed4fc2b8c15d3890ef1231befff17cfe65a198bbed24492",
+    "CLIENT_CALL_RESPONSE_OUTPUT_OK": "9533bc3d08a2457b8fe2e7e3b097bd8986c914f918144eabeee568a3d08034b1",
+    "CLIENT_CAPACITY_PASS": "16b53a97187de472fd85c8f79dde8eaa622185c47e427457b9653172ad6b3ee1",
+    "CLIENT_DROP_LOAD": "1c5fec781825ad556f104b59cae0cb923d3b562cb5b030f593b50d02c8b2b357",
+    "CLIENT_DROP_RESET": "a929b72b80c163a1ae78c9d2e706163988700475910e46882f8ac0cf747b62fb",
+    "CLIENT_EXACT_STORE": "921d4fd04b8ae9450e9f46fa2d12bc29f2cc635ae593f473273d4a1114e91d84",
+    "CLIENT_INITIALIZED_PASS": "042c20d3b7741f6c1df18e2ba9588804a6ea907604db9cc8219f4851b779150d",
+    "CLIENT_RESPONSE_COMPLETE": "abed31829f9620ad63f267bfa3857a8b2b837acbbe7df2fb82c723fcfa5f9047",
+    "CLIENT_RESPONSE_HANDOFF": "6d21e6939e2240f76df11eb50138fbe111e60b538719b65cd4cda24ee9bd1259",
+    "CLIENT_VEC_COMPLETE": "f4ba05f22cba1b4a2bfe060c067be13899778a1058b15d24e417c3181c71b2ea",
+    "CLIENT_VEC_HANDOFF": "6b79cc08da6ffa82da397624da3b13d0d9d982eb3f1fa791b56afb2b4f225efc",
+    "CLIENT_WIPE_PREFIX": "2b14eaab347b66e8ad6157251efd91054177ff8a772840d3446a02b2f517f394"
+  },
+  "linked": {
+    "architectural_write_offsets": {
+      "capacity_pass_byte": 60,
+      "descriptor_length_reset": 36,
+      "initialized_pass_byte": 20
+    },
+    "deallocator": 3715272,
+    "destructors": {
+      "response": {
+        "bytes": 80,
+        "entry": 3708280,
+        "sha256": "47944db7c25567ea7599b25ab87239282b7796b96cb560443eac885db7945777"
+      },
+      "vector": {
+        "bytes": 80,
+        "entry": 3707284,
+        "sha256": "7f89280976fa23fc569caec6da26819d26f92fd00ceb9f40c2020f2212015815"
+      }
+    },
+    "direct_calls": {
+      "body_after_request": {
+        "pc": 3713740,
+        "target": 3707284
+      },
+      "body_request_error": {
+        "pc": 3713904,
+        "target": 3707284
+      },
+      "prompt_after_encode": {
+        "pc": 3713664,
+        "target": 3707284
+      },
+      "prompt_at_error": {
+        "pc": 3713844,
+        "target": 3707284
+      },
+      "response_output_error": {
+        "pc": 3713808,
+        "target": 3708280
+      },
+      "response_output_ok": {
+        "pc": 3713932,
+        "target": 3708280
+      }
+    },
+    "handoff": {
+      "positive_capacity": "__rust_dealloc(pointer, capacity, 1)",
+      "zero_capacity": "caller link"
+    },
+    "main": 3711828,
+    "main_sha256": "cd21e00aca6edc9e62d5c86ea08103dcd60ece7b849d431f3114da2d07e06f2f"
+  },
+  "parent_sha256": "dba43994a2fd3177fd436144aa1c79124bf8ef4b846ae47c63d875d6c957ea95",
+  "scope": {
+    "cleanup_after_nonreturn": null,
+    "deallocator_behavior": null,
+    "direct_call_transfers": 6,
+    "disjoint_code_descriptor_and_allocation": true,
+    "domain": "0 <= initialized length <= capacity < 2^63; allocation end below 2^64",
+    "first_pass": "initialized length bytes",
+    "hardware_memory_barrier_claim": false,
+    "inlined_protocol_cleanup": null,
+    "ordinary_destructor_whole_entry": true,
+    "physical_disposal": null,
+    "positive_capacity_cut": "entry to __rust_dealloc",
+    "runtime_reachability_and_valid_descriptor_at_each_call": null,
+    "second_pass": "all capacity bytes after clearing length",
+    "valid_descriptor_required": true,
+    "zero_capacity_cut": "original caller link"
+  }
+}

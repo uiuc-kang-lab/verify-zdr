@@ -1,0 +1,496 @@
+mod deferred_registered_cases {
+    use super::*;
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use issued_inputs::{encode, Port, Submission};
+    use issued_outputs::issuer_mailbox::issuer_replies::classified_reply::deferred_delivery::{
+        Deferred, Recorded,
+    };
+    use issued_outputs::issuer_mailbox::Mail as IssuerMail;
+    use issued_outputs::{Private, ProtectedSink, Replies};
+    use query_driver::Call;
+    use std::cell::Cell;
+
+    const ID: [u8; 8] = *b"only-one";
+    const BODY: &[u8] = b"registered private body";
+    #[derive(Clone, Copy)]
+    enum Case {
+        HostCut(usize),
+        PeerCut(usize),
+        Protected,
+        Refused,
+        FalseBody,
+        FalseFlush,
+        TamperRequest,
+        TamperResponse,
+        TamperReceipt,
+        ClientFlushFalse,
+        ServerFlushFalse,
+        Joined,
+        JoinedClientFlushFalse,
+        JoinedReceiptCut,
+    }
+
+    #[derive(Default)]
+    struct Link {
+        input: Vec<u8>,
+        pos: usize,
+        out: Vec<u8>,
+        limit: Option<usize>,
+        false_after: Option<usize>,
+        fail_flush: bool,
+        flushes: usize,
+    }
+    impl Link {
+        fn reading(input: Vec<u8>) -> Self {
+            Self {
+                input,
+                ..Self::default()
+            }
+        }
+    }
+    impl effects::Io for Link {
+        fn read_exact(&mut self, buf: &mut [u8]) -> bool {
+            let n = buf.len().min(self.input.len() - self.pos);
+            buf[..n].copy_from_slice(&self.input[self.pos..self.pos + n]);
+            self.pos += n;
+            n == buf.len()
+        }
+        fn write_all(&mut self, input: &[u8]) -> bool {
+            let n = input.len().min(
+                self.limit
+                    .map_or(input.len(), |n| n.saturating_sub(self.out.len())),
+            );
+            self.out.extend_from_slice(&input[..n]);
+            n == input.len() && self.false_after != Some(self.out.len())
+        }
+        fn flush(&mut self) -> bool {
+            self.flushes += 1;
+            !self.fail_flush
+        }
+    }
+    impl Recorded for Link {
+        fn emitted(&self) -> &[u8] {
+            &self.out
+        }
+    }
+
+    struct Connected {
+        input: Rc<RefCell<Vec<u8>>>,
+        out: Rc<RefCell<Vec<u8>>>,
+        read_limit: usize,
+        pos: usize,
+        fail_flush: bool,
+    }
+    impl Connected {
+        fn new(input: &Rc<RefCell<Vec<u8>>>, out: &Rc<RefCell<Vec<u8>>>) -> Self {
+            Self {
+                input: input.clone(),
+                out: out.clone(),
+                read_limit: usize::MAX,
+                pos: 0,
+                fail_flush: false,
+            }
+        }
+    }
+    impl effects::Io for Connected {
+        fn read_exact(&mut self, buf: &mut [u8]) -> bool {
+            let input = self.input.borrow();
+            let n = buf.len().min(input.len().min(self.read_limit) - self.pos);
+            buf[..n].copy_from_slice(&input[self.pos..self.pos + n]);
+            self.pos += n;
+            n == buf.len()
+        }
+        fn write_all(&mut self, input: &[u8]) -> bool {
+            self.out.borrow_mut().extend_from_slice(input);
+            true
+        }
+        fn flush(&mut self) -> bool {
+            !self.fail_flush
+        }
+    }
+    struct Worker(Rc<Cell<usize>>);
+    impl Handler for Worker {
+        fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+            assert_eq!(body, BODY);
+            assert_eq!(self.0.get(), 0);
+            self.0.set(1);
+            out[..4].copy_from_slice(b"done");
+            Completion::Complete(4)
+        }
+    }
+    type Slot<'run, 'dev> =
+        IssuerMail<'run, channel::ServerPrimitives<'dev, Marker>, noise::Primitives, Worker>;
+    struct Start<'run> {
+        seat: owned::SourceSeat<'run>,
+        peer: owned::SourcePeer<'run, noise::Primitives>,
+        key: [u8; 32],
+        binding: [u8; 32],
+    }
+    struct Started<'run> {
+        seat: owned::SourceSeat<'run>,
+        peer: owned::ExternalInitiator<'run, noise::Primitives>,
+        first: [u8; 48],
+    }
+    #[derive(Default)]
+    struct Client<'run> {
+        start: Option<Start<'run>>,
+        started: Option<Started<'run>>,
+    }
+    impl<'run> Client<'run> {
+        fn begin(&mut self) -> Option<[u8; 48]> {
+            let Start {
+                seat,
+                peer,
+                key,
+                binding,
+            } = self.start.take()?;
+            let mut first = [0; 48];
+            let peer = owned::begin_external(&seat, peer, key, binding, &mut first)?;
+            assert!(self
+                .started
+                .replace(Started { seat, peer, first })
+                .is_none());
+            Some(first)
+        }
+    }
+    struct Game<'run, 'dev> {
+        mail: Rc<RefCell<Slot<'run, 'dev>>>,
+        client: Rc<RefCell<Client<'run>>>,
+        queries: Rc<RefCell<Vec<Input>>>,
+    }
+    impl RawPort for Game<'_, '_> {
+        fn exchange(&mut self, raw: &Submission<'_>) -> Option<Reply> {
+            self.queries.borrow_mut().push(raw.port);
+            match (raw.port, raw.address) {
+                (Input::Context, Address::Context(1)) => self.mail.borrow_mut().context_reply(raw),
+                (Input::InitiatorFirst, Address::Session(1, 1)) => {
+                    let first = self.client.borrow_mut().begin()?;
+                    Some(Reply::First(Packet {
+                        point: first[..32].try_into().unwrap(),
+                        tag: first[32..].to_vec(),
+                        frame: frame(&first),
+                    }))
+                }
+                _ => panic!("unexpected game call"),
+            }
+        }
+    }
+    struct Sink;
+    impl ProtectedSink for Sink {
+        fn retain(&mut self, _: Private) {
+            panic!("unexpected private output on context or initiator call")
+        }
+        fn withdraw(&mut self) -> Option<Private> {
+            None
+        }
+    }
+    fn at(port: Input, ctx: usize) -> Call {
+        Call {
+            channel: port,
+            context: ctx,
+            session: 0,
+        }
+    }
+
+    fn single(case: Case, d: &Deployment) {
+        let calls = Rc::new(Cell::new(0));
+        let q = Rc::new(RefCell::new(Vec::new()));
+        let mut marker = Marker {
+            count: 0,
+            refuse: matches!(case, Case::Refused),
+        };
+        owned::with_source_rows(|factory| {
+            let mut roster = owned::Roster::new(vec![true]);
+            let mut loan = factory.borrow_roster(&mut roster);
+            let epoch = measured::provision(
+                channel::server_primitives(&mut marker, Box::new(DefaultResolver)).unwrap(),
+                *d,
+                256,
+                256,
+            );
+            let k = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+            let challenge = [43; 32];
+            let (queued, peer) = loan
+                .allocate_external(0, epoch, k, Worker(calls.clone()), challenge)
+                .unwrap();
+            let mail = Rc::new(RefCell::new(IssuerMail::new()));
+            let client = Rc::new(RefCell::new(Client::default()));
+            let mut replies = Replies::new(
+                Game {
+                    mail: mail.clone(),
+                    client: client.clone(),
+                    queries: q.clone(),
+                },
+                Sink,
+            );
+            assert!(mail.borrow_mut().arm_issue(queued));
+            let offer = match replies.submit(encode(
+                at(Input::Context, 0),
+                &Payload::Issue(None, challenge),
+            )) {
+                Answer::Ready(bytes) => bytes,
+                Answer::Refused if matches!(case, Case::Refused) => return,
+                _ => panic!("unexpected context reply"),
+            };
+            let (seat, writing) = mail.borrow_mut().take_issue(0, &offer).unwrap();
+            let mut offer_out = Link::default();
+            let opened = writing.write(&mut offer_out).unwrap();
+            assert_eq!(offer_out.out, frame(&offer));
+            assert_eq!(offer_out.flushes, 1);
+            let o = confined_boundary::offer::decode(&offer).unwrap();
+            client.borrow_mut().start = Some(Start {
+                seat,
+                peer,
+                key: o.key,
+                binding: o.evidence[..32].try_into().unwrap(),
+            });
+            let first = if matches!(case, Case::Protected) {
+                let Answer::First(first) =
+                    replies.submit(encode(at(Input::InitiatorFirst, 0), &Payload::First))
+                else {
+                    panic!("no normalized honest first")
+                };
+                first
+            } else {
+                client.borrow_mut().begin().unwrap()
+            };
+            let Started {
+                seat,
+                peer,
+                first: generated,
+            } = client.borrow_mut().started.take().unwrap();
+            assert_eq!(first, generated);
+            assert!(mail.borrow_mut().arm_peer(0, opened));
+            let payload = Payload::Peer(first);
+            let wrong = encode(at(Input::ResponderFlight, 1), &payload);
+            assert!(mail
+                .borrow_mut()
+                .deferred::<Cofactor>(&wrong, replies.normalized_history())
+                .is_none());
+            let raw = encode(at(Input::ResponderFlight, 0), &payload);
+            let decision = mail
+                .borrow_mut()
+                .deferred::<Cofactor>(&raw, replies.normalized_history())
+                .unwrap();
+            if matches!(case, Case::Protected) {
+                let Deferred::Protected(Reply::Second(packet, Status::Ok)) = decision else {
+                    panic!("expected protected reply")
+                };
+                assert_eq!(
+                    q.borrow().as_slice(),
+                    &[Input::Context, Input::InitiatorFirst]
+                );
+                let mut wire = Link::default();
+                let pending = mail.borrow_mut().take_second(0).unwrap();
+                assert!(pending.write(&mut wire).is_some());
+                assert_eq!(packet.frame, wire.out);
+                assert_eq!(wire.flushes, 1);
+                return;
+            }
+            assert_eq!(q.borrow().as_slice(), &[Input::Context]);
+            let Deferred::External(writing) = decision else {
+                panic!("expected external write")
+            };
+            let Answer::External(public_second) = writing.public_answer() else {
+                panic!("missing public second flight")
+            };
+            assert!(mail.borrow_mut().take_second(0).is_none());
+            assert!(mail
+                .borrow_mut()
+                .deferred::<Cofactor>(&raw, replies.normalized_history())
+                .is_none());
+            // Earlier output on this connector cannot become the registered peer's frame.
+            let prior = vec![0x9c, 0x51, 0x22];
+            let base = prior.len();
+            let mut wire = Link {
+                out: prior.clone(),
+                ..Link::default()
+            };
+            if let Case::HostCut(n) = case {
+                wire.limit = Some(base + n);
+            }
+            if matches!(case, Case::FalseBody) {
+                wire.false_after = Some(base + 52);
+            }
+            wire.fail_flush = matches!(case, Case::FalseFlush);
+            let (report, cert) = writing.publish(&mut wire, &loan, seat);
+            assert_eq!(&wire.out[..base], prior);
+            let transmitted = &wire.out[base..];
+            let n = match case {
+                Case::HostCut(n) => n,
+                _ => 52,
+            };
+            assert_eq!(transmitted, &frame(&public_second)[..n]);
+            assert_eq!(
+                cert.is_some(),
+                n == 52 && !matches!(case, Case::FalseBody | Case::FalseFlush)
+            );
+            assert_eq!(
+                wire.flushes,
+                usize::from(n == 52 && !matches!(case, Case::FalseBody))
+            );
+            let mut transport = report.attach(peer).unwrap();
+            let received = match case {
+                Case::PeerCut(n) => n,
+                _ => n,
+            };
+            let mut at = 0;
+            while at < received {
+                assert!(transport.ticket(0, ID, BODY).is_none());
+                assert_eq!(transport.read(2, 2), 0);
+                let count = transport.read(0, (received - at).min([2, 3, 7][at % 3]));
+                assert!(count > 0);
+                at += count;
+            }
+            if received < 52 {
+                assert!(transport.ticket(0, ID, BODY).is_none());
+                if received == n {
+                    assert_eq!(transport.read(0, 52), 0);
+                }
+                assert!(transport.stop(0));
+                assert!(transport.ticket(0, ID, BODY).is_none());
+                return;
+            }
+            assert!(transport.ticket(1, ID, BODY).is_none());
+            let ticket = transport.ticket(0, ID, BODY).unwrap();
+            assert!(transport.ticket(0, ID, BODY).is_none());
+            let Some(cert) = cert else {
+                return;
+            };
+            let mut request = frame(ticket.ciphertext());
+            if matches!(case, Case::TamperRequest) {
+                *request.last_mut().unwrap() ^= 1;
+            }
+            if matches!(
+                case,
+                Case::Joined | Case::JoinedClientFlushFalse | Case::JoinedReceiptCut
+            ) {
+                let request = Rc::new(RefCell::new(request));
+                let response = Rc::new(RefCell::new(Vec::new()));
+                let receipt = Rc::new(RefCell::new(Vec::new()));
+                let end = Rc::new(RefCell::new(Vec::new()));
+                let mut service = Connected::new(&request, &response);
+                let mut client = Connected::new(&response, &receipt);
+                let mut ack = Connected::new(&receipt, &end);
+                let withheld = matches!(case, Case::JoinedReceiptCut);
+                if withheld {
+                    ack.read_limit = 3;
+                }
+                client.fail_flush = matches!(case, Case::JoinedClientFlushFalse);
+                let result = issued_outputs::registered_exchange::returned::<
+                    _,
+                    _,
+                    _,
+                    _,
+                    ReceiptHash,
+                    _,
+                    _,
+                    _,
+                >(cert, ticket, &mut service, &mut client, &mut ack);
+                assert_eq!(result.receipt, Some(!withheld));
+                assert_eq!(result.delivered.is_some(), !client.fail_flush);
+                if let Some((who, record)) = result.delivered {
+                    assert_eq!((who.client, who.attempt), (0, 0));
+                    assert_eq!(record, [&[2u8][..], &ID, b"\0done"].concat());
+                }
+                assert_eq!(service.pos, request.borrow().len());
+                assert_eq!(client.pos, response.borrow().len());
+                let digest: [u8; 32] = Sha256::digest(&response.borrow()[4..]).into();
+                assert_eq!(*receipt.borrow(), frame(&digest));
+                assert_eq!(ack.pos, receipt.borrow().len().min(ack.read_limit));
+                assert!(end.borrow().is_empty());
+                return;
+            }
+            let mut server_io = Link::reading(request);
+            server_io.fail_flush = matches!(case, Case::ServerFlushFalse);
+            let result = cert
+                .relay_registered::<_, _, ReceiptHash>(ticket, &mut server_io)
+                .0;
+            if matches!(case, Case::TamperRequest) {
+                assert!(result.is_none());
+                assert!(server_io.out.is_empty());
+                return;
+            }
+            assert_eq!(calls.get(), 1);
+            assert_eq!(server_io.pos, server_io.input.len());
+            assert_eq!(server_io.flushes, 1);
+            assert!(!server_io.out.is_empty());
+            if matches!(case, Case::ServerFlushFalse) {
+                assert!(result.is_none());
+                return;
+            }
+            let (wait, answer) = result.unwrap();
+            let mut response = server_io.out;
+            let digest: [u8; 32] = Sha256::digest(&response[4..]).into();
+            if matches!(case, Case::TamperResponse) {
+                *response.last_mut().unwrap() ^= 1;
+            }
+            let mut client_io = Link::reading(response);
+            client_io.fail_flush = matches!(case, Case::ClientFlushFalse);
+            let delivered = answer.receive(&mut client_io);
+            assert_eq!(client_io.pos, client_io.input.len());
+            if matches!(case, Case::TamperResponse) {
+                assert!(delivered.is_none());
+                assert!(client_io.out.is_empty());
+                assert!(!wait.accept(&mut Link::default()));
+                return;
+            }
+            if matches!(case, Case::ClientFlushFalse) {
+                assert!(delivered.is_none());
+            } else {
+                let (who, record) = delivered.unwrap();
+                assert_eq!((who.client, who.attempt), (0, 0));
+                assert_eq!(record, [&[2u8][..], &ID, b"\0done"].concat());
+            }
+            assert_eq!(client_io.out, frame(&digest));
+            assert_eq!(client_io.flushes, 1);
+            let mut receipt = client_io.out;
+            if matches!(case, Case::TamperReceipt) {
+                *receipt.last_mut().unwrap() ^= 1;
+            }
+            let mut receipt_io = Link::reading(receipt);
+            assert_eq!(
+                wait.accept(&mut receipt_io),
+                !matches!(case, Case::TamperReceipt)
+            );
+            assert_eq!(receipt_io.pos, receipt_io.input.len());
+            assert!(receipt_io.out.is_empty());
+        });
+        let handled = match case {
+            Case::HostCut(52)
+            | Case::PeerCut(52)
+            | Case::TamperResponse
+            | Case::TamperReceipt
+            | Case::ClientFlushFalse
+            | Case::ServerFlushFalse
+            | Case::Joined
+            | Case::JoinedClientFlushFalse
+            | Case::JoinedReceiptCut => 1,
+            _ => 0,
+        };
+        assert_eq!(calls.get(), handled);
+        assert_eq!(marker.count, 1);
+    }
+    pub fn run(d: &Deployment) {
+        for n in 0..=52 {
+            single(Case::HostCut(n), d);
+            single(Case::PeerCut(n), d);
+        }
+        for case in [
+            Case::Protected,
+            Case::Refused,
+            Case::FalseBody,
+            Case::FalseFlush,
+            Case::TamperRequest,
+            Case::TamperResponse,
+            Case::TamperReceipt,
+            Case::ClientFlushFalse,
+            Case::ServerFlushFalse,
+            Case::Joined,
+            Case::JoinedClientFlushFalse,
+            Case::JoinedReceiptCut,
+        ] {
+            single(case, d);
+        }
+    }
+}

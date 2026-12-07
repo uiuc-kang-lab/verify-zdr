@@ -1,0 +1,23 @@
+/// A size chosen in this world's public history changes only the response
+/// prediction of an eligible order. The prior request publication stays fixed.
+pub fn respond_causal(&mut self,enabled:bool,decision:&owned_application::causal_sizing::Decision)->(out:Option<Outcome>)
+    requires old(self).valid(),
+    ensures final(self).valid(),out.is_some()==(enabled && decision.body().is_some()),
+        out.is_none() ==> *final(self)==*old(self),
+        out matches Some(result) ==> {
+            &&& final(self).response_call(old(self),decision.socket(),result)
+            &&& (old(self).response_due(decision.socket()) ==> {
+                let w=final(self).seats()[decision.socket() as int].account()->Active_0;
+                let oldw=old(self).seats()[decision.socket() as int].account()->Active_0;
+                &&& w.order().prediction().response_body==decision.body().unwrap()
+                &&& w.order().prediction().request_body==oldw.order().prediction().request_body
+                &&& (final(self).log().len()>old(self).log().len()
+                    ==> (final(self).log().last().1 matches Payload::Response(v,false) && v@==w.order().response_packet()))
+            })
+        },
+{
+    if !enabled {return None;}
+    let Some(body)=decision.selected() else{return None;};
+    let socket=decision.address();
+    Some(self.respond_with_size(socket,Some(body)))
+}

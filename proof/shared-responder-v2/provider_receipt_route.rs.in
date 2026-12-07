@@ -1,0 +1,92 @@
+use application_scheduler::application_lane::ReceiptSample;
+
+verus! {
+/// The original receipt and the independently computed digest are retained even when they differ.
+pub enum ReceiptCheck {
+    NoInstallation,
+    Installed {
+        ciphertext: Vec<u8>,
+        returned: [u8;32],
+        expected: [u8;32],
+        equal: bool,
+        installation: Ghost<InstalledReceipt>,
+    },
+}
+impl ReceiptCheck {
+    pub open spec fn certified<C:client::Primitives>(&self)->bool {
+        match self {
+            Self::NoInstallation=>true,
+            Self::Installed{ciphertext,returned,expected,equal,installation}=>{
+                let o=installation@.observed();
+                &&& installation@.valid()
+                &&& ciphertext@==o.ciphertext() && *returned==o.digest()
+                &&& *expected==C::digest(ciphertext@) && *equal==(*returned==*expected)
+            },
+        }
+    }
+}
+impl<'b> Registered<'b> {
+    /// Finish exactly once, retaining the actual public operand and receipt only on installation.
+    pub fn observe_receipt<C:client::Primitives,G:TrafficOracle,P:PublicProjection,D:Digest,X:Primitives,A:Handler>(
+        &self,ledger:&mut Ledger<'b,G,P,D,X,A>,
+    )->(check:ReceiptCheck) where G::Reply:SecondReply,
+        requires self.valid(),old(ledger).valid(),
+        ensures final(ledger).valid(),final(ledger).log()==old(ledger).log(),check.certified::<C>(),
+            !old(ledger).base().matches(self.grant()) ==> *final(ledger)==*old(ledger),
+            (check is Installed)==(old(ledger).base().matches(self.grant()) &&
+                mixed_receipt::receipt_origin::installs(*old(ledger),*final(ledger),self.grant().seat())),
+            check matches ReceiptCheck::Installed{ciphertext,returned,expected:_,equal:_,installation} ==> ({
+                let s=self.grant().seat();let prior=old(ledger).base().view().at(s);
+                let next=final(ledger).base().view().at(s);let event=next.applications().last();
+                &&& installation@.grant()==self.grant() && installation@.identity()==self.identity()
+                &&& installation@.observed().wire()==next.receipt_wire()
+                &&& application_scheduler::opened_response::<X>(prior.receiver().receive_key(),ciphertext@,prior.id(),prior.limit())
+                &&& ciphertext@==prior.prefix(application_scheduler::application_lane::Side::Client).skip(4)
+                &&& next.applications()==prior.applications().push(event)
+                &&& event.0.channel==application_scheduler::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver::Input::InitiatorReceive
+                &&& (event.0.session,event.0.context)==self.grant().address()
+                &&& event.1 matches application_scheduler::flight_sessions::In::ReceiveResponse(v) && v@==ciphertext@
+                &&& event.2==application_scheduler::flight_sessions::Out::Receipt(returned)
+            }),
+    {
+        let selected=ledger.owns_receipt(&self.service);
+        let before=if selected {ledger.receipt_sample(self.wire)}else{None};
+        let record=self.record_installation(ledger);
+        let after=if matches!(&before,Some(ReceiptSample::Response(_))) {
+            ledger.receipt_sample(self.wire)
+        }else{None};
+        let ghost s=self.grant().seat();
+        proof{
+            let b=old(ledger).base().view();let a=ledger.base().view();
+            if record@ is Some {
+                assert(b.active(s) && a.active(s));
+                assert(b.at(s).response_ready());
+                assert(before matches Some(ReceiptSample::Response(_)));
+                assert(after matches Some(ReceiptSample::Receipt(_)));
+            }
+            if before matches Some(ReceiptSample::Response(_)) && after matches Some(ReceiptSample::Receipt(_)) {
+                assert(b.active(s) && a.active(s));
+                assert(b.at(s).position(application_scheduler::application_lane::Side::Client)!=
+                    application_scheduler::Position::Application(application_scheduler::application_lane::Stage::Writing(
+                        application_scheduler::application_frame::Phase::Receipt)));
+                assert(mixed_receipt::receipt_origin::installs(*old(ledger),*ledger,s));
+                assert(record@ is Some);
+            }
+        }
+        match (before,after) {
+            (Some(ReceiptSample::Response(ciphertext)),Some(ReceiptSample::Receipt(returned)))=>{
+                let expected=C::sha256(&ciphertext);
+                let equal=policy::same_bytes(&returned,&expected);
+                proof {
+                    let o=record@.unwrap().observed();
+                    assert(o.wire().skip(4) =~= o.digest()@);
+                    assert(returned =~= o.digest());
+                    if equal {assert(returned =~= expected);}
+                }
+                ReceiptCheck::Installed{ciphertext,returned,expected,equal,installation:Ghost(record@.unwrap())}
+            },
+            _=>ReceiptCheck::NoInstallation,
+        }
+    }
+}
+}

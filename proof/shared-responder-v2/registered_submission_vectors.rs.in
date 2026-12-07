@@ -1,0 +1,45 @@
+pub fn packet_arrival(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use confined_boundary::effects::measured_prelude::owned::Label;
+    use run_custody::{Destination, Peer};
+    for case in 0..8 {
+        let (mut lane, receive) = routes::pending_ticket(*d);
+        if case == 5 {
+            lane.second[1] ^= 1;
+        }
+        if case == 6 {
+            lane.first[1] ^= 1;
+        }
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let game = Game {
+            epochs: vec![lane.epoch(0, &audit)],
+            audit,
+            silent: false,
+            fault: false,
+        };
+        let mut app = App::new(
+            game,
+            Selected::new(*d, model),
+            Echo {
+                calls: Default::default(),
+                synthetic: None,
+            },
+            1,
+            0, /* prediction */
+        );
+        assert_eq!(issue(&mut app, lane.challenge[0]), lane.offer[4..]);
+        assert_eq!(app.peer(0, lane.first), Outcome::Published);
+        assert_eq!(app.second_bytes(0, 4), [0, 0, 0, 48]);
+        assert!(app.second_return(0, true));
+        assert_eq!(app.second_bytes(0, 48), lane.second);
+        assert!(app.second_return(0, true));
+        assert!(app.second_return(0, true));
+        let label = Label {
+            client: if case == 4 { 0 } else { 1 },
+            attempt: 0,
+        };
+        let Some(Peer::Registered(p)) = app.take_external(0, Destination::Registered(label)) else {
+            panic!()
+        };
+        receive(p, case);
+    }
+}

@@ -1,0 +1,123 @@
+//! Proof-only interpretation of the source terms in the original, untransformed issued game.
+#![allow(non_snake_case)]
+use confined_boundary::{composition::Transport,effects,noise_nk as nk,preimage,server};
+use issued_inputs::Event;
+use issued_outputs::{opaque_challenger as port,Reply,Status};
+use external_continuation::IssuedEpoch;
+use issued_outputs::{first_publications as pubs,prior_membership as membership};
+use vstd::prelude::*;
+
+verus! {
+pub enum CvStatus { Protected, External(Seq<u8>,Seq<u8>) }
+pub struct Tuple { pub point:Seq<u8>,pub tag:Seq<u8>,pub status:CvStatus,pub frame:Seq<u8> }
+
+/// Concrete DH failure and the represented zero shared secret take the game’s zero branch.
+pub open spec fn zero(d:Option<Seq<u8>>)->bool {
+    d.is_none() || d.unwrap()==Seq::new(32,|_:int|0u8)
+}
+
+/// Equivalence at the failure boundary only needs a canonical encoding of an all-zero result.
+pub open spec fn canonical_zero(d:Option<Seq<u8>>)->bool {
+    match d { None=>true,Some(v)=>responder_origin::nonzero(v) || v.len()==32 }
+}
+pub open spec fn canonical_zeros<K:nk::Primitives>(stat:Seq<u8>,ephemeral:Seq<u8>,peer:Seq<u8>)->bool {
+    &&& canonical_zero(K::dh_model(stat,peer))
+    &&& canonical_zero(K::dh_model(ephemeral,peer))
+}
+pub proof fn zero_group(d:Option<Seq<u8>>)
+    requires canonical_zero(d),
+    ensures zero(d)==(d.is_none() || !responder_origin::nonzero(d.unwrap())),
+{
+    if let Some(v)=d {
+        if !responder_origin::nonzero(v) {assert(v =~= Seq::new(32,|_:int|0u8));}
+    }
+}
+
+/*generated*/
+
+pub open spec fn tuple(q:responder_origin::Evaluation,protected:bool)->Tuple {
+    Tuple{point:q.point,tag:q.tag,status:if protected{CvStatus::Protected}else{CvStatus::External(q.receive,q.send)},frame:effects::frame(q.point+q.tag)}
+}
+
+/// No returned value is assumed. All three callbacks are mathematical terms under this byte interpretation.
+pub proof fn calculation<K:nk::Primitives>(used:bool,hit:bool,h:Seq<u8>,stat:Seq<u8>,ephemeral:Seq<u8>,
+    binding:Seq<u8>,first:Seq<u8>)
+    requires first.len()==48,canonical_zeros::<K>(stat,ephemeral,first.take(32)),
+    ensures responder::<K>(used,hit,h,binding,stat,K::public_model(stat),first.take(32),first.skip(32),ephemeral)
+       == if used {None} else {match responder_origin::evaluate::<K>(stat,ephemeral,binding,first){
+               None=>None,Some(q)=>Some(tuple(q,hit))}},
+{
+    zero_group(K::dh_model(stat,first.take(32)));
+    zero_group(K::dh_model(ephemeral,first.take(32)));
+}
+
+pub open spec fn at_source<K:nk::Primitives>(c:nk::Channel<K>,used:bool,hit:bool,h:Seq<u8>,first:[u8;48])->Option<Tuple> {
+    let (s,e)=c.responder_coins().unwrap();
+    responder::<K>(used,hit,h,c.session().binding@,s,c.session().key@,first@.take(32),first@.skip(32),e)
+}
+
+/// A protected return never contains an external status; a repeated input never returns a tuple.
+pub proof fn issued_tuple<K:nk::Primitives>(c:nk::Channel<K>,used:bool,hit:bool,h:Seq<u8>,first:[u8;48])
+    requires nk::issued_split(c),c.transcript()[0]==first@,
+    ensures at_source(c,used,hit,h,first)==if used{None}else{Some(tuple(responder_origin::actual(c),hit))},
+{
+    responder_origin::issued(c);
+    let (s,e)=c.responder_coins().unwrap();
+    assert(responder_origin::evaluate::<K>(s,e,c.session().binding@,first@).is_some());
+    calculation::<K>(used,hit,h,s,e,c.session().binding@,first@);
+}
+
+/// Typed transport of the four fields, independent of an issued channel and its cryptographic values.
+pub open spec fn faithful(out:Option<Tuple>,raw:Option<Reply>)->bool {
+    match (out,raw) {
+        (None,None)=>true,
+        (Some(q),Some(Reply::Second(p,s)))=>
+            q.point==p.point@ && q.tag==p.tag@ && q.frame==p.frame@ && (match (q.status,s) {
+                (CvStatus::Protected,Status::Ok)=>true,
+                (CvStatus::External(a,b),Status::Leak(x,y))=>a==x@ && b==y@,
+                _=>false,
+            }),
+        _=>false,
+    }
+}
+
+/// Ghost inputs to the original game activation, distinct from the measured channel and the typed port.
+pub struct Activation {
+    pub static_coin:Seq<u8>,pub ephemeral_coin:Seq<u8>,pub hash_choice:Seq<u8>,pub challenge:Seq<u8>,
+    pub deployment_fields:Seq<u8>,pub context:usize,pub used:bool,
+}
+
+pub open spec fn previously_published<P:membership::PublicProjection>(past:pubs::History,ctx:usize,first:[u8;48])->bool {
+    membership::member::<P>(pubs::extracted(past.events()),ctx,pubs::point(first))
+}
+
+pub open spec fn game_call<K:nk::Primitives,S:server::Primitives,P:membership::PublicProjection>(
+    a:Activation,past:pubs::History,first:[u8;48])->Option<Tuple> {
+    let (pk,binding)=context::<K,S>(a.static_coin,a.challenge,a.deployment_fields);
+    responder::<K>(a.used,previously_published::<P>(past,a.context,first),a.hash_choice,binding,
+        a.static_coin,pk,first@.take(32),first@.skip(32),a.ephemeral_coin)
+}
+
+/// The epoch comes from the raw Context/Ready pair, and the returned responder row has this same address.
+/// Only the last requirement concerns the typed return. Its arguments refer solely to the game side.
+pub proof fn replied_row<K:nk::Primitives,S:server::Primitives,P:membership::PublicProjection>(c:nk::Channel<K>,
+    e:IssuedEpoch,a:Activation,past:pubs::History,row:(Event,Option<Reply>),first:[u8;48])
+    requires nk::issued_split(c),c.transcript()[0]==first@,row.0.port==port::event(a.context,first).port,
+        row.0.address==port::event(a.context,first).address,row.0.value==port::event(a.context,first).value,
+        e.valid::<S>(),e.context()==a.context,e.session()==c.session(),a.challenge==e.challenge()@,
+        a.deployment_fields==e.offer().subrange(36,164),
+        c.responder_coins()==Some((a.static_coin,a.ephemeral_coin)),
+        past.valid(),!a.used,!previously_published::<P>(past,a.context,first),
+        faithful(game_call::<K,S,P>(a,past,first),row.1),
+    ensures game_call::<K,S,P>(a,past,first)==Some(tuple(responder_origin::actual(c),false)),
+        row.1 matches Some(r) && responder_origin::emitted(responder_origin::actual(c),r),
+{
+    responder_origin::issued(c);
+    issued_tuple(c,false,false,a.hash_choice,first);
+    assert(context::<K,S>(a.static_coin,a.challenge,a.deployment_fields)==(c.session().key@,c.session().binding@));
+    if let Some(Reply::Second(_,Status::Leak(rx,tx)))=row.1 {
+        let q=responder_origin::actual(c);
+        assert(port::encoding(Status::Leak(rx,tx)) =~= seq![1u8]+q.receive+q.send);
+    }
+}
+}

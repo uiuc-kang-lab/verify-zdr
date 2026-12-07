@@ -1,0 +1,95 @@
+{
+  "inputs_sha256": {
+    "proof/fresh-issuer-responder/application.rs": "7b76999a55ae899ced29bc1faa49a44e012e20fc17cc5638749e96301e05ecf9",
+    "proof/fresh-issuer-responder/check.py": "defcd95777e9b7cbb6ffd885b022382b48469bc230843f551d254c04a7aac33c",
+    "proof/fresh-issuer-responder/flight.rs.in": "7d0829fbd8709da61e734184ffa965ec8e2b076485a12360bb0c2f5516b70ac9",
+    "proof/fresh-issuer-responder/noise.rs": "7b46105e64f9861ea9b6a77f82313bec373c82add535501ccda520388de757a0",
+    "proof/fresh-issuer-responder/provider.rs": "1eee5f34f3f6bbc35d682cdede626eb1fade1717a726b539189e0c4c3c43c7d3",
+    "proof/fresh-issuer-responder/start.rs.in": "e285a4a39c368fdf30174b027aa66f2f78c6f893990328fd0c4ed30b6d6be35f",
+    "proof/fresh-issuer-responder/vectors.rs": "488b120fa60201c0b59fb343714f1499eacaddcf5314ca9e88f1a43456ed9c1f",
+    "proof/ideal-attestation/check_prelude.py": "9b1eef699d280d4f745a0a1299f8ec3761d55ce957ebb8c75c5d7ca6ed500fab",
+    "proof/ideal-attestation/prelude.rs.in": "1c1d51489d8c182687b78b953419e25d91a148d570a3c9cf327d24929256d1ad",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf",
+    "tee/boundary/src/server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6"
+  },
+  "native": {
+    "documents": "invalid public marker bytes",
+    "input_lengths": 89,
+    "key_slot_pairs": [
+      [
+        41,
+        2
+      ],
+      [
+        41,
+        7
+      ],
+      [
+        63,
+        12
+      ]
+    ],
+    "output_cuts": 235,
+    "paired_prefix_cases": 1002
+  },
+  "parents_sha256": {
+    "proof/fresh-issuer-coverage/evidence.json": "73d41be81097b387dff6f364ec74c70143f45e82701aea8bf35fcbe405254732",
+    "proof/ideal-attestation/prelude-evidence.json": "2e324fadefef65922ca3d6f885ccdc164a88d836beeda94700ed3f759e207ab5"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "fresh-issuer-responder/v1",
+  "scope": {
+    "alternatives": [
+      "earlier authenticated return",
+      "local return without transport",
+      "local returned retained server transport"
+    ],
+    "client": "application::approve -> setup::test_offer -> client::approve",
+    "concrete_channel": "noise::authorized_channel",
+    "concurrent_deployment_probability": null,
+    "context": "trusted provisioning label",
+    "epoch_separation": "application::wrong_epoch",
+    "exclusive": "application::exclusive",
+    "issuer_prefix": [
+      "unchanged",
+      "denied",
+      "missing",
+      "malformed",
+      "returned"
+    ],
+    "join": "application::fresh_to_responder",
+    "key": "actual generate -> build_responder -> authorized claim",
+    "native_successful_attestation_observed": false,
+    "noise_constructor": "noise_nk::generate_keypair -> noise_nk::Handshake::responder",
+    "partial_final_flush_has_retained_handle": false,
+    "production_issuer_granted": false,
+    "provider": "server::Primitives generate and build_responder; restricted authorize and issue",
+    "public_caller": "effects::measured_prelude::respond_observed",
+    "requires_distinct_random_keys": false
+  },
+  "semantic_controls": {
+    "assume_all_generations_distinct": "application::exclusive",
+    "credit_a_stopped_epoch_with_transport": "application::fresh_to_responder",
+    "credit_an_earlier_epoch": "application::fresh_to_responder",
+    "identify_two_unordered_epochs": "application::wrong_epoch",
+    "issue_for_another_context": "provider::evidence",
+    "issue_for_another_key": "provider::evidence",
+    "retain_after_partial_final_flush": "effects::measured_prelude::respond_observed",
+    "skip_record_of_denial": "issuer::issue_and_audit",
+    "substitute_handshake_reply": "effects::measured_prelude::respond_observed",
+    "swap_concrete_traffic_key": "noise::authorized_channel",
+    "unrelated_noise_public_key": "noise::generate",
+    "use_another_constructor_key": "server::start_observed"
+  },
+  "strict_join": 757,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

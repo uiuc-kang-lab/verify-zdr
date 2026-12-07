@@ -1,0 +1,268 @@
+{
+  "each_image": {
+    "controls": [
+      {
+        "mutation": "worker-ignores-parent-change",
+        "rejection": "missing entry trace (('harden', 'probe', 'pid', 'fork', 'protect', 'ppid'), 'ret')"
+      },
+      {
+        "mutation": "wrong-parent-death-signal",
+        "rejection": "protect argument x1"
+      },
+      {
+        "mutation": "wait-for-zero",
+        "rejection": "wait argument w0"
+      },
+      {
+        "mutation": "initialized-hook-retries-EIO",
+        "rejection": "wait guard (('wait',), 11583276)"
+      },
+      {
+        "mutation": "new-hook-retries-EIO",
+        "rejection": "wait guard (('wait',), 11583276)"
+      },
+      {
+        "mutation": "wrong-stop-signal",
+        "rejection": "kill argument x1"
+      },
+      {
+        "mutation": "skip-failed-wait-stop",
+        "rejection": "wait guard (('wait',), 11583364)"
+      },
+      {
+        "mutation": "wrong-poweroff-command",
+        "rejection": "reboot argument w0"
+      },
+      {
+        "mutation": "wake-reboots-again",
+        "rejection": "unexpected park trace (('park',), 11583364)"
+      },
+      {
+        "mutation": "fork-failure-wake-restarts",
+        "rejection": "park permits another fork"
+      },
+      {
+        "mutation": "serve-can-accept-again",
+        "rejection": "worker can repeat or omit reachable 6accept site"
+      },
+      {
+        "mutation": "worker-skips-workspace-drop",
+        "rejection": "worker success bypasses 9Workspace"
+      }
+    ],
+    "cuts": [
+      {
+        "cut": "0xb0be7c",
+        "feasible_paths": 7,
+        "outcomes": 7
+      },
+      {
+        "cut": "0xb0bf2c",
+        "feasible_paths": 6,
+        "outcomes": 3
+      },
+      {
+        "cut": "0xb0bf84",
+        "feasible_paths": 1,
+        "outcomes": 1
+      },
+      {
+        "cut": "0xb0bf90",
+        "feasible_paths": 1,
+        "outcomes": 1
+      },
+      {
+        "cut": "0xb0bfec",
+        "feasible_paths": 1,
+        "outcomes": 1
+      },
+      {
+        "cut": "0xb0bff8",
+        "feasible_paths": 1,
+        "outcomes": 1
+      }
+    ],
+    "fixtures": {
+      "cases": [
+        "harden-fails",
+        "probe-fails",
+        "guard-denied",
+        "parent-changed",
+        "worker-success",
+        "worker-error",
+        "fork-failed-returning-poweroff",
+        "reaped",
+        "zero-wait-failed-kill",
+        "unexpected-other-pid",
+        "errno-EIO",
+        "cold-EINTR-retry-EIO",
+        "warm-repeated-EINTR"
+      ],
+      "cpus": [
+        "max",
+        "cortex-a53"
+      ],
+      "guest_sha256": "9f25f35fbef9a1e91b8c36826ac58e0e2ac217a0dfc0b68999ea8098c56ca654"
+    },
+    "symbols": {
+      "_Exit": {
+        "pc": "0xb86920",
+        "sha256": "3a904c11e1faab1b553ca64c492eea993e18e68f881af1687c0204fd86fff6f5",
+        "size": 32,
+        "symbol": "_Exit"
+      },
+      "_Fork": {
+        "pc": "0xb89e80",
+        "sha256": "b4295e1b167755630d3d57923c064a83bb9f3ff9ea2249d4557745bb4ab7ee9e",
+        "size": 88,
+        "symbol": "_Fork"
+      },
+      "close": {
+        "pc": "0xb39d88",
+        "sha256": "01223fffb603b7b8139dc36e8d95f23a766a72150cbe82887ef649be412bef3e",
+        "size": 48,
+        "symbol": "_RNvNtCs9ZumTE9yN3J_3nix6unistd5close"
+      },
+      "controller": {
+        "pc": "0xb0be7c",
+        "sha256": "a42b037d50ffdc0a2132052953c026c5f2bf4c832c6356fae778d63b7107d135",
+        "size": 388,
+        "symbol": "_RINvNtCsbx7qpnpzxB3_17confined_boundary9lifecycle7executeNtCsgMkMwc8WcH2_13nitro_service13LinuxPlatformEBV_"
+      },
+      "drop": {
+        "pc": "0xb13d20",
+        "sha256": "e4bc79f0fef89376e8d6b86246be508d1ed53fce33fe75517e024ffd28608df2",
+        "size": 8,
+        "symbol": "_RNvXs_NtCs2lc7NEgtP8a_14confined_nitro3nsmNtB4_3NsmNtNtNtCs3pgIowhdDUV_4core3ops4drop4Drop4drop"
+      },
+      "errno": {
+        "pc": "0xb86804",
+        "sha256": "e6de9e6e067a5ef96ea64a1e4c0814def6f10d56692575fa0030224b0e6ac4c0",
+        "size": 12,
+        "symbol": "__errno_location"
+      },
+      "exit": {
+        "pc": "0xb868fc",
+        "sha256": "b7c2513e13c285c0654a7a6b40e189a3e228ac4d0664e802add9c899e425caad",
+        "size": 36,
+        "symbol": "exit"
+      },
+      "exit_rust": {
+        "pc": "0xb69cc8",
+        "sha256": "8794928fbe9adbd5b48e77f9f3b8dea1075329bd8ad8baf177766689930c89a6",
+        "size": 28,
+        "symbol": "_RNvNtCs3Eu4W0LhSih_3std7process4exit"
+      },
+      "exit_sys": {
+        "pc": "0xb6a548",
+        "sha256": "11af3d05ab5072affe147a0356f02e990f627971812889434cb14aad5be635f7",
+        "size": 28,
+        "symbol": "_RNvNtNtCs3Eu4W0LhSih_3std3sys4exit4exit"
+      },
+      "fork": {
+        "pc": "0xb89c50",
+        "sha256": "776c7ef50de776fc8ab4d52239c8edbb0cc0de346b1ee585025549b1ae9ee316",
+        "size": 436,
+        "symbol": "fork"
+      },
+      "harden": {
+        "pc": "0xb0c890",
+        "sha256": "5dd26c2f1c93e6a9add2962d8ae481ab3d93a8323804ec05a0ff1d0116ddaf7e",
+        "size": 456,
+        "symbol": "_RNvXCsgMkMwc8WcH2_13nitro_serviceNtB2_13LinuxPlatformNtNtCsbx7qpnpzxB3_17confined_boundary9lifecycle8Platform6harden"
+      },
+      "kill": {
+        "pc": "0xb89fdc",
+        "sha256": "315fc8f0774370964f04b48feacba4881e18bce9f664cc2873e322107cf30603",
+        "size": 36,
+        "symbol": "kill"
+      },
+      "main": {
+        "pc": "0xb0c7ec",
+        "sha256": "61983180653a163cdb0ce8e25fdeded3e7bd5ce211ae7a4fe16b5d5ef86d572b",
+        "size": 56,
+        "symbol": "_RNvCsgMkMwc8WcH2_13nitro_service4main"
+      },
+      "nsm_exit": {
+        "pc": "0xb14290",
+        "sha256": "4d7b9a9df6a2af7be5eb14fd9c0af1f660daa4d1476907d1fcf1e28c5cedff09",
+        "size": 296,
+        "symbol": "_RNvNtCs25ESWMYLLXz_26aws_nitro_enclaves_nsm_api6driver8nsm_exit"
+      },
+      "park": {
+        "pc": "0xb6a86c",
+        "sha256": "f8498054c33f825914a27696406910c46cc73a0e0cb5f67f850d6f2154936a8a",
+        "size": 300,
+        "symbol": "_RNvNtNtCs3Eu4W0LhSih_3std6thread9functions4park"
+      },
+      "pid": {
+        "pc": "0xb8fd40",
+        "sha256": "41e03b0ee305b9a63ce7284d4282378a2fb69f6a0e31671bfc65da4164c58c82",
+        "size": 12,
+        "symbol": "getpid"
+      },
+      "ppid": {
+        "pc": "0xb8fd4c",
+        "sha256": "d5ae714edb5369a004e3f30519682ea0492cb0fd972f60e72469990ad2d4b9f8",
+        "size": 12,
+        "symbol": "getppid"
+      },
+      "probe": {
+        "pc": "0xb13728",
+        "sha256": "7a39d1d6a7820b5d805e0a4dfcc8a9447ac93ca7c1a5c0a8836492f45421c552",
+        "size": 288,
+        "symbol": "_RNvMNtCs2lc7NEgtP8a_14confined_nitro3nsmNtB2_3Nsm4open"
+      },
+      "protect": {
+        "pc": "0xb86cac",
+        "sha256": "2a1a300298eb15233fb9e4ccc32ebf3e5df7a8fbdec1338a388a3b6e12b43e27",
+        "size": 64,
+        "symbol": "prctl"
+      },
+      "reboot": {
+        "pc": "0xb86cec",
+        "sha256": "90747b367f09967df28c6d7eff7a22b8a3a5dfd4b3862925d312c4a30b579f41",
+        "size": 48,
+        "symbol": "reboot"
+      },
+      "session": {
+        "pc": "0xb0ca58",
+        "sha256": "3c4ce08408664c5f32e0c5fe2ed6e0243e69db8ca3d71b4ee52ab835c2abdc71",
+        "size": 2612,
+        "symbol": "_RNvXCsgMkMwc8WcH2_13nitro_serviceNtB2_13LinuxPlatformNtNtCsbx7qpnpzxB3_17confined_boundary9lifecycle8Platform7session"
+      },
+      "sethook": {
+        "pc": "0xb97ee4",
+        "sha256": "2591a697ac32a5bbafa847c3da027f56b3281b7deb22228e648e573663d9a5c8",
+        "size": 16,
+        "symbol": "_RNvNvNtNtNtCs3pgIowhdDUV_4core2io5error12os_functions13set_functions19set_functions_inner"
+      },
+      "slice_fail": {
+        "pc": "0xb95330",
+        "sha256": "310a71729fc5368abdd93b84ce0d078febf35edff91bb8a011287c01fb4aed6f",
+        "size": 180,
+        "symbol": "_RNvNtNtCs3pgIowhdDUV_4core5slice5index16slice_index_fail"
+      },
+      "wait": {
+        "pc": "0xb89ed8",
+        "sha256": "809d7acbf6ff457aa8fcc822f9134f2ee6fef495f821c952b3197436aeaf2352",
+        "size": 52,
+        "symbol": "waitpid"
+      }
+    }
+  },
+  "elf_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "schema": 1,
+  "sources": {
+    "tee/boundary/src/lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/nsm.rs": "b957faa25426cef6824d8b4e8ca6e4c6835376bb4235e206cde1c096b637d931"
+  },
+  "versions": {
+    "capstone": "5.0.6",
+    "cvc5": "1.4.2"
+  }
+}

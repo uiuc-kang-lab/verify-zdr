@@ -1,0 +1,32 @@
+pub open spec fn issued_record<P:server::Primitives<Handshake=nk::Handshake<C>>,C:nk::Primitives>(
+    c:Channel<C>,ofr:Seq<u8>,reply:Seq<u8>,input:Seq<u8>,deployment:[[u8;32];4],q:u32,r:u32)->bool {
+    let key=ofr.subrange(4,36);
+    let challenge=input.skip(4).take(32);
+    let doc=ofr.skip(176);
+    let identity=P::digest(crate::preimage::deployment_input(&deployment));
+    &&& offer::valid(ofr) && c.session().key@==key
+    &&& ofr.subrange(36,164)==deployment@[0]@+deployment@[1]@+deployment@[2]@+deployment@[3]@
+    &&& offer::word(ofr,164)==q && offer::word(ofr,168)==r
+    &&& deployment@[3]==P::digest(crate::preimage::configuration_input(q,r))
+    &&& P::issued(doc,c.session().binding)
+    &&& c.session().binding==P::digest(crate::preimage::BINDING@+crate::preimage::NOISE@+challenge+key+identity@)
+    &&& input==frame(challenge)+frame(c.transcript()[0]) && c.transcript()[1]==reply
+    &&& nk::issued_split(c)
+}
+
+pub proof fn identify_issued_record<P:server::Primitives<Handshake=nk::Handshake<C>>,C:nk::Primitives>(
+    c:Channel<C>,ofr:Seq<u8>,reply:Seq<u8>,input:Seq<u8>,deployment:[[u8;32];4],q:u32,r:u32)
+    requires P::Handshake::unused_transport(c), established::<P>(c,ofr,reply,input,deployment,q,r),
+    ensures issued_record::<P,C>(c,ofr,reply,input,deployment,q,r),
+{
+    let (ch,started)=choose|ch:[u8;32],started:server::Started<P::Handshake>|
+        #[trigger] server::bound::<P>(started,&ch,&deployment,q,r)
+        && started.encoded(ofr) && started.session()==c.session()
+        && c.endpoint()==handshake::Endpoint::Server && c.transcript().len()==2
+        && c.transcript()[1]==reply && input==frame(ch@)+frame(c.transcript()[0])
+        && c.sent().len()==0 && c.received().len()==0;
+    server::offered_binding::<P>(started,&ch,&deployment,q,r,ofr);
+    assert(input.skip(4).take(32) =~= ch@);
+    assert(ofr.skip(176) =~= ofr.subrange(176,ofr.len() as int));
+    assert(ofr.subrange(36,164) =~= deployment@[0]@+deployment@[1]@+deployment@[2]@+deployment@[3]@);
+}

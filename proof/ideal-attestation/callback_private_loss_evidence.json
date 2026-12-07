@@ -1,0 +1,125 @@
+{
+  "aligned_timing_example": {
+    "direct_private": 1548,
+    "full_tapes": 4096,
+    "rounds": 3,
+    "timing_only_numerator": 1548,
+    "width": 4
+  },
+  "finite_examples": [
+    {
+      "first_private": 0,
+      "first_public": 0,
+      "full_tapes": 1,
+      "matched_or_stopped": 1,
+      "private_classes": {
+        "collision": 0,
+        "different_qualified": 0,
+        "left_withheld": 0,
+        "other_private": 0,
+        "right_withheld": 0
+      },
+      "rounds": 0,
+      "width": 4
+    },
+    {
+      "first_private": 2888,
+      "first_public": 722,
+      "full_tapes": 4096,
+      "matched_or_stopped": 486,
+      "private_classes": {
+        "collision": 361,
+        "different_qualified": 722,
+        "left_withheld": 722,
+        "other_private": 722,
+        "right_withheld": 361
+      },
+      "rounds": 3,
+      "width": 4
+    }
+  ],
+  "inputs_sha256": {
+    "proof/ideal-attestation/callback_private_loss.rs": "f49f070bdec981e4f84aacd40bf5fd86d6772b592b001bfa0bc6b19465a0e656",
+    "proof/ideal-attestation/callback_private_loss_vectors.py": "ed7076c854a86a4350e235b08acf149912ec2313414f6b89948bac0fbcb2ebf1",
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "efe910ef11ae215cba8653cae71f300b44c1ad2dcc55dd31b0b3eff38005741d",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/check_addressed_callback.py": "86070c1b7677669180f7eb9c33fc5415aec4fa92c3abd6914751b69cab8e4d66",
+    "proof/ideal-attestation/check_callback_private_loss.py": "0d14addf637e594adc7705c94407eef1103fba144751d6bf9df3c21762089417",
+    "proof/ideal-attestation/check_causal_round_loss.py": "cbfd6120200c43171ff8fa233061ca981914dd4d4c42965beed89da710a7cdf2",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/addressed_callback_evidence.json": "88ef57744fbaf09060ef7f1de992324c62353ad6d85a3ca879e347ac40f4cca0",
+    "proof/ideal-attestation/causal_round_loss_evidence.json": "8b93ac659a2e47086f1ee4ee06d49e99a05a98a6bccfe6a2e61938ca5da967b2"
+  },
+  "semantic_controls": {
+    "allow_different_accepted_digests": {
+      "diagnostic": "assertion failed",
+      "function": "from_loads"
+    },
+    "allow_incompatible_observed_words": {
+      "diagnostic": "precondition not satisfied",
+      "function": "qualified"
+    },
+    "allow_unaligned_qualified_inputs": {
+      "diagnostic": "precondition not satisfied",
+      "function": "availability_row"
+    },
+    "claim_collision_without_shared_digest": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "classify_row"
+    },
+    "count_after_absorption": {
+      "diagnostic": "assertion failed",
+      "function": "one"
+    },
+    "count_simultaneous_withholding": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "availability_row"
+    },
+    "double_count_public_disagreement": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "classify_row"
+    },
+    "encode_missing_as_empty_record": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "missing_example"
+    },
+    "erase_selected_reply": {
+      "diagnostic": "assertion failed",
+      "function": "cancel_frame"
+    },
+    "invert_withheld_owner": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "classify_row"
+    },
+    "lose_foreign_private_reply": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "classify_row"
+    },
+    "omit_independent_qualified_disagreement": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "local_budget"
+    }
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_joined_experiment": 107,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

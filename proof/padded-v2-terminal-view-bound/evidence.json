@@ -1,0 +1,80 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-common-host-envelope/check.py": "cf94694776e410c6299171dd53a9c85193903e285d0ba1e3739f475ee979ac03",
+    "proof/padded-common-host-envelope/envelope.rs": "6317284ec0f00fe5221e49fd01fc04cc3282db102981cd5ebfb9f0d555c7ff52",
+    "proof/padded-common-host-envelope/evidence.json": "1d30e14b4840c9491738094b621bff21e2a834d51661625bc6127a917daed970",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-silent-stop-law/evidence.json": "3a74577957d263848dd9422b1ccace00b0052f502f93b962d0267a78670a8746",
+    "proof/padded-v2-silent-stop-law/silent_stop.rs": "b9ff15f7614e659ef944a6738f4e096118833e140708d6505a35b2b772b0b315",
+    "proof/padded-v2-terminal-view-bound/absence.rs": "a74c8745339a7688255d742b915aa0c56c398278873b20ece22467f0f5e968e2",
+    "proof/padded-v2-terminal-view-bound/application.rs": "adfe3cf82dcaaafefc16b312a60b2aa7e27c2581161b9afb13d6532c786caec3",
+    "proof/padded-v2-terminal-view-bound/check.py": "9db97b721e79ddd90ac4c820f8ee80aff06aa7d53e1aebd1dd944b925f1672b2",
+    "proof/padded-v2-terminal-view-bound/fixture.rs": "56b04c9adcff1a6fec7fd722ed5079603ccd8ac2597d88a521028c11ffe412da",
+    "proof/padded-v2-terminal-view-bound/source.rs": "482224666a7fef6c503cc6bf6f8b1485c3af969add08bd92afbb570497f09fb5",
+    "proof/padded-v2-terminal-view-bound/views.rs": "27e854f380a58ded41815f2aa3360f8ee54a1d31e0eb808b14fca9c9a33794e6",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f",
+    "proof/response-token-budget/adaptive-evidence.json": "fb9317def8cc59ead1ac3ef0a0505992fa1ab31c7b71235077b54b6a55618c72",
+    "proof/response-token-budget/adaptive_law.rs": "d1bc80b78f32f0a06349b22bfb3228a4a9a10c6add3500426c26769ad2e17085",
+    "proof/response-token-budget/horizon.rs": "dc73dc6ec9a34ffd5e16d9cdda921d13ae292728c0cdde651bf9f739b6d88da7",
+    "proof/response-token-budget/paired_law.rs": "1bc23531046968f095e74596f812047161756a6ac264220afc7949f745005128",
+    "proof/response-token-budget/tape_law.rs": "5490b3c130c5239a28c1bab10d28c848b633837c00a922d830d03e12494c318d",
+    "proof/response-token-budget/ticket_pairing.rs": "3c6771f2e166fa560cc55b5b00ace01c7678495aa14de910185aa3f336de07fb"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "turn_an_absent_original_ticket_into_a_return",
+      "target": "silent_stop::world_keeps_reply_or_absence"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "score_an_absent_reply_as_a_conventional_stop",
+      "target": "views::run_reads_terminal_view"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "discard_the_original_weight_of_a_disagreeing_setup",
+      "target": "application::one_test"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "allow_original_absence_to_ignore_the_scored_journal",
+      "target": "absence::original_votes"
+    },
+    {
+      "error": "precondition not satisfied",
+      "mutation": "skip_right_arm_absence_qualification",
+      "target": "source::all_original_tests"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "erase_the_private_delivery_difference",
+      "target": "fixture::after_one"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 78
+}

@@ -1,0 +1,28 @@
+    let deployment=[identity.executable,identity.model,identity.tokenizer,identity.configuration];
+    let mut primitives=server_primitives(provider,resolver).map_err(failed)?;
+    let mut io=Checked::new(StreamIo(stream));
+    let protocol_error=||effect_failed(effects::Error::Protocol);
+    let mut nonce=[0;32];
+    if effects::read_frame(&mut io,&mut nonce,32).map_err(effect_failed)?!=32 {return Err(protocol_error());}
+    let (q,r)=(CHANNEL.max_request_bytes,CHANNEL.max_response_bytes);
+    let started=confined_boundary::server::start(&mut primitives,&nonce,&deployment,q,r).ok_or_else(protocol_error)?;
+    let mut offer=vec![0;started.offer_length()];
+    if !started.encode(&mut offer) {return Err(protocol_error());}
+    effects::write_frame(&mut io,&offer,MAX_OFFER_BYTES).map_err(effect_failed)?;
+    let mut first=[0;48];
+    if effects::read_frame(&mut io,&mut first,48).map_err(effect_failed)?!=48 {return Err(protocol_error());}
+    let mut second=[0;48];
+    let ready=confined_boundary::issued::finish(started,&first,&mut second).ok_or_else(protocol_error)?;
+    effects::write_frame(&mut io,&second,48).map_err(effect_failed)?;
+    let (q,r)=(q as usize,r as usize);
+    let mut incoming=vec![0;q+33];
+    let mut rx=SecretBuffer::new(q+13);
+    let mut request=SecretBuffer::new(q+9);
+    let mut response=SecretBuffer::new(r+10);
+    let mut tx=SecretBuffer::new(r+14);
+    let mut wire=vec![0;r+34];
+    match ready.serve::<_,_,ReceiptHash>(&mut io,producer,&mut incoming,rx.as_mut_slice(),request.as_mut_slice(),
+        response.as_mut_slice(),tx.as_mut_slice(),&mut wire) {
+        confined_boundary::issued::ServiceResult::Sent(confined_boundary::confirmed::Result::Confirmed)=>Ok(()),
+        _=>Err(protocol_error()),
+    }

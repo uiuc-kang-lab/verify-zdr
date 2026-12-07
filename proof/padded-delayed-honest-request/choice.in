@@ -1,0 +1,44 @@
+use outstanding::delayed::{Adaptive,Environment,Prompts,Watch,physical_step};
+
+fn main() {
+    let before=b"ZNR1\0\0\0\x01before".to_vec();
+    let during=b"ZNR1\0\0\0\x02after interleaving".to_vec();
+    let public=b"public turn".to_vec();
+    for owner in 0..2 {
+        let other=1-owner;
+        let (a,ap,ac)=socket(1);let (b,bp,bc)=socket(1);
+        let mut table=Table::new(vec![a,b],Ghost::assume_new());
+        let mut peers=[ap,bp];let calls=[ac,bc];
+        let k=Key{socket:owner,phase:2,offset:0,budget:1};let j=Key{socket:other,..k};
+        let mut watch=Watch::empty(owner);
+        let env=Adaptive::new(Prompts::new(before.clone(),during.clone(),public.clone()),owner);
+        assert!(matches!(physical_step(&mut watch,&mut table,k,true,&public),Event::Wait(_)));
+        assert_eq!(env.next(&watch),Some((before.clone(),public.clone())));
+        assert!(matches!(physical_step(&mut watch,&mut table,j,true,&public),Event::Wait(_)));
+        peers[other].write_all(&[1]).unwrap();
+        let deadline=Instant::now()+Duration::from_secs(5);
+        loop {
+            match physical_step(&mut watch,&mut table,j,false,&public) {
+                Event::Complete(_,Returned::Data(buf,false)) if buf==[1]=>break,
+                Event::Wait(_) if Instant::now()<deadline=>thread::yield_now(),
+                _=>panic!("other socket failed to return"),
+            }
+        }
+        assert_eq!(env.next(&watch),Some((during.clone(),public.clone())));
+        assert!(matches!(physical_step(&mut watch,&mut table,k,false,&public),Event::Wait(_)));
+        assert_eq!(env.next(&watch),Some((during.clone(),public.clone())));
+        peers[owner].write_all(&[2]).unwrap();
+        let deadline=Instant::now()+Duration::from_secs(5);
+        loop {
+            match physical_step(&mut watch,&mut table,k,false,&public) {
+                Event::Complete(_,Returned::Data(buf,false)) if buf==[2]=>break,
+                Event::Wait(_) if Instant::now()<deadline=>thread::yield_now(),
+                _=>panic!("owner socket failed to return"),
+            }
+        }
+        assert_eq!(env.next(&watch),Some((before.clone(),public.clone())));
+        assert_eq!(calls[0].load(Ordering::SeqCst),1);
+        assert_eq!(calls[1].load(Ordering::SeqCst),1);
+        println!("owner={owner} choices=before,during,during,before public_signal_unchanged=true socket_reads=2");
+    }
+}

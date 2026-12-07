@@ -1,0 +1,18 @@
+    /// Complete only the peer's own read; the caller receives no traffic-key arrays.
+    pub fn separate_client(&mut self,ctx:usize)->(out:Option<ExternalClient<'run,K>>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).source()==old(self).source(),
+            final(self).peer().origin()==old(self).peer().origin(),final(self).peer().prefix()==old(self).peer().prefix(),
+            out.is_some()==old(self).peer().eligible(ctx),
+            if ctx==old(self).peer().address() && old(self).peer().state()==ReadStatus::Ready {
+                final(self).peer().state()==ReadStatus::Taken
+            }else{*final(self)==*old(self)},
+            out matches Some(c) ==> ({let p=old(self).peer().origin();let (_,_,first)=p.delivery();
+                &&& old(self).source().len()==52 && old(self).peer().prefix()==old(self).source()
+                &&& c.originated() && c.ready() && c.address()==p.address() && c.response_limit()==p.response_limit()
+                &&& c.link()==(p.start().binding(),seq![first@,old(self).source().skip(4)])
+            }),
+    {
+        let (_,_,client)=self.complete(ctx)?;
+        Some(client)
+    }

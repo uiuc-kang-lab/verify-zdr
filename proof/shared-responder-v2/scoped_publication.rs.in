@@ -1,0 +1,115 @@
+verus! {
+use confined_boundary::effects::measured_prelude::owned::{SourceCompleted,SourceSecond};
+use confined_boundary::server;
+
+pub(super) struct FlushReturn<'run>{
+    slot:usize,ctx:usize,run:core::marker::PhantomData<&'run mut &'run ()>,
+}
+impl<'run> FlushReturn<'run>{
+    pub(super) closed spec fn address(&self)->(usize,usize){(self.slot,self.ctx)}
+    pub(super) fn belongs(&self,slot:usize,ctx:usize)->(ok:bool)
+        ensures ok==(self.address()==(slot,ctx)),
+    {self.slot==slot && self.ctx==ctx}
+    pub(super) fn spend<'held,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>>(
+        self,parts:&mut super::IssuerParts<'run,'held,Sessions<'_,C,G,R,H,P>,S,K,F>)
+        requires old(parts).application().valid(),old(parts).application().flights().at(self.address().1) matches Some(f) && f.phase()==Phase::Flush,
+        ensures final(parts).rows()==old(parts).rows(),final(parts).roster()==old(parts).roster(),final(parts).application().valid(),final(parts).application().log()==old(parts).application().log(),final(parts).application().seats()==old(parts).application().seats(),
+            keeps(old(parts).application().flights(),final(parts).application().flights(),self.address().1),
+            ({let ctx=self.address().1;let f=old(parts).application().flights().at(ctx).unwrap();let t=final(parts).application().flights().at(ctx).unwrap();
+              &&& final(parts).application().flights().at(ctx).is_some() && t.phase()==Phase::Flushed && t.origin()==f.origin() && t.offset()==f.offset()}),
+    {
+        let observed=parts.app.second_return(self.ctx,true);
+        assert(observed);
+    }
+
+}
+
+// The completed measured worker and the physical return cannot be paired by callers.
+pub(super) struct ScopedFlush<'run,S:server::Primitives,K:nk::Primitives,F:Handler>{
+    done:SourceCompleted<'run,S,K,F>,token:FlushReturn<'run>,
+}
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler> ScopedFlush<'run,S,K,F>{
+    pub(super) closed spec fn done(&self)->SourceCompleted<'run,S,K,F>{self.done}
+    pub(super) closed spec fn address(&self)->(usize,usize){self.token.address()}
+    pub(super) fn parts(self)->(p:(SourceCompleted<'run,S,K,F>,FlushReturn<'run>))
+        ensures p.0==self.done(),p.1.address()==self.address(),
+    {(self.done,self.token)}
+}
+
+pub(super) fn publish_scoped<'run,'held,'m,'w,C:client::Primitives,G:RawPort,V:server::Primitives,
+    D:public_external::application_lane::Digest,H:Checkpoint,P:PrivatePort<H>,S:server::Primitives<Handshake=nk::Handshake<K>>,
+    K:nk::Primitives,F:Handler,T:Host>(parts:&mut super::IssuerParts<'run,'held,Sessions<'_,C,G,run_custody::Profile<'m,'w,V,D>,H,P>,S,K,F>,
+    slot:usize,ctx:usize,pending:SourceSecond<'run,S,K,F>,host:&mut T)
+    ->(out:Publication<ScopedFlush<'run,S,K,F>>)
+    requires old(parts).application().valid(),measured::source_record::<S,K,F>(pending.original(),pending.worker(),pending.first(),pending.flight()),
+    ensures final(parts).rows()==old(parts).rows(),final(parts).roster()==old(parts).roster(),final(parts).application().valid(),final(parts).application().seats()==old(parts).application().seats(),final(parts).application().log()==old(parts).application().log(),
+        keeps(old(parts).application().flights(),final(parts).application().flights(),ctx),
+        measured::legal_transfers(out.calls@),out.observed@==measured::physical_bytes(out.calls@),
+        ({let oldf=old(parts).application().flights().at(ctx);
+        let admit=oldf matches Some(f) && f.phase()==Phase::Header && f.offset()==0
+            && pending.address().0==ctx && f.origin().accepts(pending.prepared_second(),old(parts).roster().list(),old(parts).roster().serial());
+        if !admit {
+            final(parts).application()==old(parts).application() && *final(host)==*old(host) && out.worker.is_none() && out.observed@.len()==0 && out.calls@.len()==0
+        }else{
+            let f=oldf.unwrap();let t=final(parts).application().flights().at(ctx).unwrap();
+            &&& flight_return(Seq::empty(),out.calls@,out.observed@,pending.flight(),48,out.worker.is_some())
+            &&& measured::legal_transfers(out.calls@) && out.observed@==measured::physical_bytes(out.calls@)
+            &&& final(parts).application().flights().at(ctx).is_some() && t.origin()==f.origin()
+            &&& t.offset()==out.observed@.len() && out.observed@==f.wire().take(t.offset() as int)
+            &&& t.phase()==if out.worker.is_some(){Phase::Flush}else{Phase::Failed}
+        }}),
+        out.worker matches Some(pair) ==> ({let d=pair.done();
+            &&& pair.address()==(slot,ctx) && d.address()==pending.address() && d.original()==pending.original()
+            &&& d.first()==pending.first() && d.second()==pending.flight() && d.worker()==pending.worker()
+            &&& measured::source_record::<S,K,F>(d.original(),d.worker(),d.first(),d.second())
+            &&& out.calls@.last()==Call::Flush(true) && final(parts).application().flights().at(ctx).unwrap().phase()==Phase::Flush
+        }),
+{
+    let loan=&parts.source;
+    let app=&mut *parts.app;
+    let empty=Publication{worker:None,calls:Ghost(Seq::empty()),observed:Ghost(Seq::empty())};
+    let Some(index)=app.external.index(ctx) else{return empty;};
+    if !app.external.get(index).admits_scoped(ctx,&pending,loan){return empty;}
+    let body=pending.wire_bytes();
+    assert(app.flights().at(ctx).unwrap().wire() =~= effects::frame(body@));
+    let ghost start=*app;
+    let mut io=Inline{app:Some(app),ctx,body:&body,host,defer:true,prior:Ghost(start),calls:Ghost(Seq::empty())};
+    let ghost anchor=io;
+    assert(anchor.returned()==Some(after_borrow(*app)));
+    assert(io.site(&anchor));
+    let done=pending.write(&mut io);
+    proof{use_type_invariant(&io);}
+    assert(io.site(&anchor));
+    let ghost calls=io.log();let ghost observed=io.observed();
+    assert(observed.skip(0) =~= observed);
+    proof{outcome(calls,body@,done.is_some());publication_bytes(calls);publication_transfers(calls);}
+    assert(io.app.unwrap().flights().at(ctx).unwrap().offset()==observed.len());
+    proof {
+        assert(calls.skip(0) =~= calls);
+        assert(flight_return(Seq::empty(),calls,observed,body@,48,done.is_some()));
+        let header=confined_boundary::offer::word_bytes(48);
+        if calls.len()==1 {
+            assert(calls[0]==Call::Write(header,observed,false));
+            assert(legal(calls[0]));
+            assert(observed.len()<=4);
+            assert(effects::frame(body@).take(observed.len() as int) =~= header.take(observed.len() as int));
+        }
+        assert(observed =~= effects::frame(body@).take(observed.len() as int));
+        if done.is_some() {
+            assert(calls==effects::committed(body@));
+            assert(calls.len()==3 && calls[2]==Call::Flush(true));
+        }
+    }
+    let ghost final_io=io;
+    finish_borrow(io);
+    assert(has_resolved(final_io));assert(has_resolved(final_io.app));assert(has_resolved(final_io.app.unwrap()));
+    assert(final_io.returned()==Some(*final_io.app.unwrap()));
+    assert(*app==*final_io.app.unwrap());
+    let worker=match done{
+        Some(done)=>{assert(calls.len()==3 && calls[2]==Call::Flush(true));
+            Some(ScopedFlush{done,token:FlushReturn{slot,ctx,run:core::marker::PhantomData}})},
+        None=>None,
+    };
+    Publication{worker,calls:Ghost(calls),observed:Ghost(observed)}
+}
+}

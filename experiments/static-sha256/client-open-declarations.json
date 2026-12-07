@@ -1,0 +1,88 @@
+{
+  "compare": {
+    "aead_tag.ml": [
+      "aead_black_box_mc",
+      "AEAD_BLACK_BOX_EXEC",
+      "CANDIDATE_AEAD_COMPARE_BYTE",
+      "AEAD_COMPARE_BYTE_IMAGE",
+      "AEAD_TAG_OCTETS",
+      "CANDIDATE_AEAD_TAG_MATCH",
+      "CANDIDATE_AEAD_TAG_ROUTE"
+    ],
+    "aead_tag_gate.ml": [
+      "CANDIDATE_AEAD_VERIFY_AND_ROUTE"
+    ],
+    "aead_tag_reject.ml": [
+      "CANDIDATE_AEAD_STREAM_DROP_CALL",
+      "CANDIDATE_AEAD_DETACHED_STATUS_RETURN",
+      "CANDIDATE_AEAD_REJECT_RETURN",
+      "CANDIDATE_AEAD_REJECTED_PAYLOAD"
+    ]
+  },
+  "final": {
+    "aead_call.ml": [
+      "aead_noise_decrypt_return",
+      "CANDIDATE_AEAD_NOISE_AUTH_SUCCESS",
+      "CANDIDATE_AEAD_NOISE_AUTH_ERROR"
+    ],
+    "snow_decrypt_entry.ml": [
+      "CANDIDATE_SNOW_DECRYPT_EMPTY_DISPATCH",
+      "CANDIDATE_SNOW_DECRYPT_EMPTY_RESULT"
+    ],
+    "snow_decrypt_return.ml": [
+      "snow_decrypt_valid",
+      "snow_decrypt_post",
+      "snow_decrypt_layout",
+      "snow_decrypt_images",
+      "CANDIDATE_SNOW_DECRYPT_FRESH_KEY_RETURN"
+    ],
+    "snow_decrypt.ml": [
+      "SNOW_DECRYPT_DERIVED_TAG",
+      "snow_empty_decrypt",
+      "CANDIDATE_SNOW_DECRYPT_EMPTY",
+      "CANDIDATE_SNOW_DECRYPT_MATCH"
+    ]
+  },
+  "computed": {
+    "aead_length_update.ml": [
+      "CANDIDATE_AEAD_DECRYPT_LENGTH_UPDATE"
+    ],
+    "aead_noise_auth_input.ml": [
+      "aead_noise_saved_link",
+      "CANDIDATE_AEAD_NOISE_AD_32_EMPTY",
+      "aead_noise_auth_input_with",
+      "aead_noise_auth_input",
+      "CANDIDATE_AEAD_NOISE_AUTH_INPUT_SAVED_LR",
+      "CANDIDATE_AEAD_NOISE_AUTH_INPUT"
+    ],
+    "aead_finalize.ml": [
+      "CANDIDATE_AEAD_DECRYPT_FINAL_TAG",
+      "aead_noise_computed_tag_with",
+      "aead_noise_computed_tag",
+      "CANDIDATE_AEAD_NOISE_COMPUTED_TAG_SAVED_LR"
+    ]
+  },
+  "native": {
+    "aead_authenticate.ml": [
+      "CANDIDATE_AEAD_NOISE_AUTHENTICATE"
+    ],
+    "aead_auth_return.ml": [
+      "CANDIDATE_AEAD_EMPTY_STATUS_RETURN",
+      "CANDIDATE_AEAD_NOISE_AUTHENTICATE_RETURN"
+    ],
+    "aead_auth_rfc8439.ml": [
+      "aead_fresh_key_return",
+      "aead_rfc8439_authenticate_return"
+    ],
+    "snow_decrypt_abi.ml": [
+      "snow_decrypt_spills",
+      "snow_decrypt_save_spills",
+      "CANDIDATE_SNOW_DECRYPT_AUTH_INPUT_SAVED",
+      "CANDIDATE_SNOW_DECRYPT_COMPUTED_TAG_SAVED",
+      "CANDIDATE_SNOW_DECRYPT_RESTORE",
+      "CANDIDATE_SNOW_DECRYPT_DETACHED_RETURN",
+      "CANDIDATE_SNOW_DECRYPT_DETACHED_RFC8439",
+      "CANDIDATE_SNOW_DECRYPT_DETACHED_FRESH_KEY"
+    ]
+  }
+}

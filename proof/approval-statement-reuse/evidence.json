@@ -1,0 +1,86 @@
+{
+  "cryptoverif": {
+    "bound": "Psha384(time_4) + Psha384(time_3) + Nleaf * Psign(time_2, Nissue) + 2 * Nleaf^2 * Pkeycoll + Psha256(time_1)",
+    "library_sha256": "70789e037bcecdfd0ea40c410b1cc2ac519d87bb7c80b790c2b0ffc091d5dbff",
+    "model_sha256": "e87d3eaa424b4a541ec23bf6ba3c9c2b98eb1fe3cd9b22ab280c7786930f2b27",
+    "query": "event(loss) ==> false",
+    "time_definitions": {
+      "time_1": "time + time(game 2) = time + Nleaf * time(pkgen) + #issue * time(sign_r) + #issue * time(skgen) + #issue * time(H, maxlength(game 2: raw)) + #verify * time(check, maxlength(game 2: s)) + #verify * time(H, maxlength(game 2: inp)) + #verify * #issue * time(= bitstring, maxlength(game 2: signatures_2), maxlength(game 2: inp)) + #verify * time(([1,Ncheck], [1,Nleaf])) + Npair * time(H256, maxlength(game 2: y)) + Npair * time(H256, maxlength(game 2: x)) + Npair * time(<> bitstring, maxlength(game 2: x), maxlength(game 2: y)) + Npair * time(([1,Npair]))",
+      "time_2": "#issue * time(H, maxlength(game 9: raw)) + #verify * time(H, maxlength(game 9: inp)) + #verify * Nissue * time(= bitstring, maxlength(game 9: raw), maxlength(game 9: inp)) + #verify * time(([1,Ncheck], [1,Nleaf])) + time + (Nleaf * Ncheck - 1) * time(check, maxlength(game 9: s)) + (Nleaf * Nissue - Nissue) * time(sign_r) + (Nleaf - 1) * time(skgen) + (Nleaf - 1) * time(pkgen)",
+      "time_3": "time + time(game 10) = time + (Nleaf + #verify * Nissue) * time(pkgen) + #issue * time(H, maxlength(game 10: raw)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * Nissue * time(check, maxlength(game 10: si1)) + #verify * time(H, maxlength(game 10: inp)) + #verify * Nissue * time(= bitstring, maxlength(game 10: raw), maxlength(game 10: inp)) + #verify * time(([1,Ncheck], [1,Nleaf]))",
+      "time_4": "time + time(game 12) = time + (Nleaf + #verify * Nissue) * time(pkgen) + #issue * time(H, maxlength(game 12: raw)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * time(H, maxlength(game 12: inp)) + #verify * Nissue * time(check, maxlength(game 12: s)) + #verify * Nissue * time(= bitstring, maxlength(game 12: raw), maxlength(game 12: inp)) + #verify * time(([1,Ncheck], [1,Nleaf]))"
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "proof/approval-statement-reuse/README.md": "aac9b6f688e28fe956d5f417a1b418a00bb1181b82e47d876d6c6d45f67117b2",
+    "proof/approval-statement-reuse/advantage.rs": "06665f34d23dba8fb10c2b740cb18e856bc6fae683c291ef26214812bad58186",
+    "proof/approval-statement-reuse/check.py": "f5918a9a087625f2f0ef13f221752b6881fe38f14e30e27c8df75855b625aab0",
+    "proof/approval-statement-reuse/extraction.rs": "25b7426a83bf076556a56e2243512bee2113848ee482b80386f7064434824c22",
+    "proof/approval-statement-reuse/probe.rs": "6ade3ddbea41c5f4b2f77c08ff85641be044d72ca00be3c0cdc10b56b697ff67",
+    "proof/approval-statement-reuse/vectors.rs": "63b778357a7bed6950291f209271c175997310e0d2c91b0b892549bf982cb705",
+    "proof/binding-monitor/monitor.cv": "e87d3eaa424b4a541ec23bf6ba3c9c2b98eb1fe3cd9b22ab280c7786930f2b27",
+    "proof/distinct-approval-quota/observer.rs": "eeb63cc3f77cfe45686dc7f61f309811a199179d816b399c39b0edb3680c7cf7",
+    "proof/fresh-issuer-responder/check.py": "defcd95777e9b7cbb6ffd885b022382b48469bc230843f551d254c04a7aac33c",
+    "proof/ideal-attestation/setup.rs": "6fcb03225cb14c7ed89a702dc253b18787d26d6a6ee6a334849024a116a3442d",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "native": {
+    "canonical_sec1_sha256": "9abb80a5678c74dcc9b210a57c52a02a0be5b93533a6c52498b36db984b4ffce",
+    "fixture_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "malformed_der_rejections": 2,
+    "original_sec1_sha256": "c850a39d88e754d513b8ad0874457ce1dea822fcbe74092c83100b3187932515",
+    "selected_policy_approvals_measured": 0,
+    "sig_structure_bytes": 4309,
+    "sig_structure_sha256": "6851849afb9f9e8ffa57629003d3fc6ba312b419d5ae2df98f4d9ddc5b1e509f",
+    "signature_bytes": 96,
+    "signature_sha256": "8d01c507e16b0d216b2e1020371b7a0663d8296bbae5a63c4260208f442323db",
+    "synthetic_comparison_prefixes": 5120
+  },
+  "parents_sha256": {
+    "proof/distinct-approval-quota/evidence.json": "9e8c2615287d81a7b710ec22266d90cdf6b22ad06b3ee0cd33d4cab3ef935378",
+    "proof/ideal-attestation/issuer_offer_origin_evidence.json": "8ab8ed53bc9f5cc85c3c293b156f00f5c4b37141d3d4672d77b71b74098271e9",
+    "proof/monitored-signing-callback/evidence.json": "3b17dd7d0c9a9e7c34da0d69d84e2633ef49e2a36fb77c914ba6f5c2dadf4198"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "approval-statement-reuse/v1",
+  "scope": {
+    "collision_submissions": "at most one over the entire probe lifetime, both inputs 161 bytes",
+    "compiled_physical_game_law": false,
+    "deployment_rate": null,
+    "extractor": "extraction::extract",
+    "game_cost": "one joint loss event per complete reduction, under a matched chronological game law",
+    "identity": "extraction::common_statement",
+    "issuer_granted_by_v1": false,
+    "pathwise": "advantage::quota_or_alarm",
+    "production_entry": "probe::Probe::observe -> setup::test_offer -> client::approve",
+    "public_observer": "observer::Observer distinct approved challenges before Submit",
+    "residual": "union of report-signing quota excess, uncovered quota excess, reached comparison hash mismatch",
+    "resource": "distinct prior report-tagged raw signed inputs across enrolled keys and all signings",
+    "threshold": "advantage::single_game_floor",
+    "uncovered": "distinct nonces of successful approvals missing enrollment or reached verification agreement",
+    "verify_submissions": "one per successful completed approval, zero for rejections"
+  },
+  "semantic_controls": {
+    "charge_repeated_challenge": "probe::find",
+    "credit_unenrolled_leaf": "advantage::quota_or_alarm",
+    "ignore_statement_identity": "extraction::common_statement",
+    "omit_primitive_residual": "advantage::quota_or_alarm",
+    "submit_signature_as_message": "probe::observe",
+    "substitute_signature_for_leaf": "extraction::extract",
+    "use_ideal_scale_for_real": "advantage::arithmetic"
+  },
+  "staged_sha256": {
+    "lib.rs": "ae45062c2da62ac05a5d66905c7603f8f68efcd30e96fe542306a68d209a3b05",
+    "observer.rs": "eeb63cc3f77cfe45686dc7f61f309811a199179d816b399c39b0edb3680c7cf7",
+    "setup.rs": "069dfa9ef445b1c202524f645d6e109a196b8f509db0b9598210956fda181108"
+  },
+  "strict_join": 738,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

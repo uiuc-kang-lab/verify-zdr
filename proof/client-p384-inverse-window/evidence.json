@@ -1,0 +1,253 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "exponent_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52971",
+  "hol_digit_definitions_sha256": "ec8186b1aa3607422f459204ced6e80cb967165f906cdd430ffa2668611ea8a6",
+  "hol_theorem": "P384_WINDOW_INVERSE",
+  "independent_native_vectors": {
+    "input_sha256": "195a2b43ed8ba6d25852df852fdc694b11b322e4406b90719af638b91ea8ee00",
+    "outputs_sha256": "5032355d4b480ad7156a491922d4c92c2f1b951ceb03a3e7eea21d035a40f764",
+    "public_scalars": 42
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-import/machine.py": "77137d9252d1e5cf2175e4168369007dcc7f73b126fdf66494e15a65ef2bcdc7",
+    "proof/client-p384-inverse-window/check.py": "06e3afa060a407c3b909c99aa5c9eece4da48320d42fb85c9fe5e2684de4c175",
+    "proof/client-p384-inverse-window/context.c": "0c4f16c9386a479124e4ca3f62985ef7e3a28a6d39f15c442eccd6cff216b065",
+    "proof/client-p384-inverse-window/context.py": "295b455936164b54feed9740029bdb17fa32e80f22353ec8a23f28379c2ee0b3",
+    "proof/client-p384-inverse-window/schedule.py": "14b7d80f5b5949f9cb62600e1b9df53fa95199d3ea8abd6d3ae2143e4f9d4c93",
+    "proof/client-p384-inverse-window/window.ml": "47c820b9245d9f695d919d06afa2f0a5a84be8b1cfe1cb1d9e6be5ba3e7c6460",
+    "proof/client-p384-inverse/evidence.json": "d91f4ebad7a471d4146266d43d1ebe5c998e5ad4fb950f4dbcbf239f6239d249",
+    "proof/client-p384-inverse/fixture.c": "6bfa6a8079c216a8d0b754786e7132f076f5d151fc362fb6e25e541719450e7b",
+    "proof/client-p384-inverse/inverse.ml": "3ded65cb8d0a5dca509c62f287832d435ac50ea0dc4d93d82543b234aedca8c8",
+    "proof/client-p384-inverse/ordinary.py": "d18d293e0da013d45d1a6d7f2ec657e0e748c58fd1db2ffa4ca15d27f406fd44",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-sha384/evidence.json": "0c79fc6f7fdc1aba146532240dd52d027f955c56abfd10ac9fecdb5321d01ddb"
+  },
+  "linked_functions": {
+    "BN_CTX_end": {
+      "address": "0x3a2f38",
+      "bytes": 140,
+      "sha256": "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+    },
+    "BN_CTX_start": {
+      "address": "0x3a2e1c",
+      "bytes": 284,
+      "sha256": "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+    },
+    "BN_is_odd": {
+      "address": "0x3a7810",
+      "bytes": 36,
+      "sha256": "629c9af3ad90ab64edb2491db650267fbeaa38feeebe8e241426a7ffaaa1bc63"
+    },
+    "BN_ucmp": {
+      "address": "0x3a6fec",
+      "bytes": 204,
+      "sha256": "e2dd57409f58d76c9d1eaaf046e0255181a08be198db05e8147b011f3556ec98"
+    },
+    "CRYPTO_free": {
+      "address": "0x429b48",
+      "bytes": 32,
+      "sha256": "405bc877c1730cdd64aa76127924bcfe2775eee2fa3b79a85ebace8cb4000009"
+    },
+    "MOD_EXP_CTIME_COPY_FROM_PREBUF": {
+      "address": "0x3a51d8",
+      "bytes": 436,
+      "sha256": "8e0e90889c99c16eb2590344a0ffe6f8680de8f5e4ee5ef8d41b5625c08b2f79"
+    },
+    "OPENSSL_cleanse": {
+      "address": "0x41f080",
+      "bytes": 88,
+      "sha256": "b9654bf350a8b4b0bf5d75971439ecd4878a2209ee067cc4b64d650842b3f390"
+    },
+    "bn_from_mont_fixed_top": {
+      "address": "0x3a8704",
+      "bytes": 132,
+      "sha256": "238a440dc2e6d616c93f0a8e4ca2c6c8ffa945c719c79e43b695c3febc75fe26"
+    },
+    "bn_get_bits": {
+      "address": "0x3a5174",
+      "bytes": 100,
+      "sha256": "ecf7df2b5a674851f031985e053298cb5c4c8bc04c81c8cf76a8b4e4836830cc"
+    },
+    "bn_mod_exp_mont_fixed_top": {
+      "address": "0x3a499c",
+      "bytes": 2008,
+      "sha256": "a2c8e6d281088442f1a6835f1a8b37ca2d73ae192d6ff753f142b26dd7c76632"
+    },
+    "bn_mul_mont": {
+      "address": "0x3a8ce0",
+      "bytes": 604,
+      "sha256": "50484c3b766a26fabeaca59167d47ae2e68aff465cb6d26f700e19144927882f"
+    },
+    "bn_mul_mont_fixed_top": {
+      "address": "0x3a82a0",
+      "bytes": 308,
+      "sha256": "d4f1a1647aeaa2418e22346f02f76a7a49a89f7368840cef697780a9e3afdd88"
+    },
+    "bn_to_mont_fixed_top": {
+      "address": "0x3a8788",
+      "bytes": 12,
+      "sha256": "e321c1efa41556f5d31d06ee3a2e90fea23276e1a29ee1e81dbaed3353cf1fb7"
+    },
+    "bn_wexpand": {
+      "address": "0x3a6838",
+      "bytes": 20,
+      "sha256": "e7c986c808fcd8adcd6d8a4667fd2d1f4f38dc5ed8da34bad5e65c9f1f3324b9"
+    },
+    "memset": {
+      "address": "0x56c480",
+      "bytes": 260,
+      "sha256": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49"
+    }
+  },
+  "native_context_and_short_base_conversions": {
+    "groups": [
+      "EC_GROUP_new_by_curve_name(715)",
+      "EC_GROUP_dup"
+    ],
+    "input_top": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations_sha256": "2880555b0c20976efd54f504364362876a942595bfed8cbd844c6bd9c6cf22a2",
+    "output_sign": 0,
+    "output_top": 6
+  },
+  "remaining_arithmetic_contracts": [
+    "bn_to_mont_fixed_top",
+    "bn_mul_mont, six-word alias-safe success",
+    "bn_from_mont_fixed_top"
+  ],
+  "schedule": {
+    "arithmetic_events_sha256": "1d651345ec747f66bc1b1db2011d2f2fb61e01d8ab16fc6101d46c16fe5b7944",
+    "context_n0_required_hex": "6ed46089e88fdc45",
+    "digits": [
+      15,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      31,
+      3,
+      22,
+      6,
+      19,
+      12,
+      1,
+      30,
+      16,
+      27,
+      18,
+      27,
+      23,
+      26,
+      24,
+      3,
+      8,
+      6,
+      27,
+      4,
+      18,
+      5,
+      16,
+      20,
+      29,
+      29,
+      14,
+      25,
+      27,
+      0,
+      25,
+      13,
+      11,
+      6,
+      12,
+      10,
+      10,
+      11,
+      17
+    ],
+    "distinct_instruction_addresses": 510,
+    "failed_wrapper_or_conversion_returns": 488,
+    "five_bit_windows": 76,
+    "instructions": 129707,
+    "leading_width": 4,
+    "multiplications_by_site": {
+      "0x3a4dbc": 1,
+      "0x3a4e4c": 29,
+      "0x3a4f78": 76,
+      "0x3a4f9c": 76,
+      "0x3a4fb8": 76,
+      "0x3a4fdc": 76,
+      "0x3a5000": 76,
+      "0x3a5070": 76
+    },
+    "nonnegative_six_limb_operand_checks": 972,
+    "operand_aliases": {
+      "destination-and-both-inputs": 380,
+      "destination-is-left": 76,
+      "destination-is-right": 29,
+      "separate-destination-square": 1
+    },
+    "six_word_core_calls": 486,
+    "total_products": 486
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "decode_to_wrong_destination": "final destination",
+    "incorrect_Montgomery_one": "bad table identity",
+    "multiply_table_base_twice": "table differs from powers 0..31",
+    "omit_cross_limb_exponent_bits": "final symbolic exponent differs from n-2",
+    "select_wrong_gather_group": "arithmetic on opaque limb or volatile register",
+    "set_product_top_to_zero": "invalid fixed-top magnitude",
+    "use_n0_as_modulus_pointer": "native Montgomery limb arguments",
+    "use_other_scratch_for_square": "final symbolic exponent differs from n-2"
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "stack_mod_64": [
+    0,
+    16,
+    32,
+    48
+  ]
+}

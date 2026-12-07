@@ -1,0 +1,91 @@
+{
+  "description": "Public short-word fixture exercises cached plain-span scan; alternating five process samples at each size",
+  "binary_sha256": {
+    "previous": "014f2482fce8453c9f3f984a42c60bcd203d8bc35cb3b0435ba9a07d0b87e972",
+    "verified": "4d63f3e4cedf1739a7d7d78a6cf43c8dc9f6b0bc2df6ae7f804159e4b2941f9b"
+  },
+  "rows": [
+    {
+      "words_per_request": 4096,
+      "bytes_per_request": 8192,
+      "requests_per_process": 12,
+      "seconds": {
+        "previous": [
+          0.07403079234063625,
+          0.05589433293789625,
+          0.0444434997625649,
+          0.05423895921558142,
+          0.05202408414334059
+        ],
+        "verified": [
+          0.4925432079471648,
+          0.055573333986103535,
+          0.039989333134144545,
+          0.03881833329796791,
+          0.04058820893988013
+        ]
+      },
+      "median_seconds": {
+        "previous": 0.05423895921558142,
+        "verified": 0.04058820893988013
+      },
+      "output_sha256": "65d471db5026afae61f008d969db50506b5d224e5f9c461c092d99a631d3ed84",
+      "identical_outputs": true
+    },
+    {
+      "words_per_request": 16384,
+      "bytes_per_request": 32768,
+      "requests_per_process": 12,
+      "seconds": {
+        "previous": [
+          0.18099083425477147,
+          0.1763538750819862,
+          0.18145025009289384,
+          0.15884604211896658,
+          0.16609533317387104
+        ],
+        "verified": [
+          0.1447987500578165,
+          0.14442162541672587,
+          0.14693175023421645,
+          0.15027020825073123,
+          0.13461049972102046
+        ]
+      },
+      "median_seconds": {
+        "previous": 0.1763538750819862,
+        "verified": 0.1447987500578165
+      },
+      "output_sha256": "72ae0696ac9643b8e8df8789728b91622143db3f641310b4d9aeda0b20e5daba",
+      "identical_outputs": true
+    },
+    {
+      "words_per_request": 65536,
+      "bytes_per_request": 131072,
+      "requests_per_process": 12,
+      "seconds": {
+        "previous": [
+          0.7421437501907349,
+          0.7226961669512093,
+          0.8627180838957429,
+          0.6115561248734593,
+          0.5952957919798791
+        ],
+        "verified": [
+          0.9649185831658542,
+          0.7869605422019958,
+          0.6202248753979802,
+          0.5332312500104308,
+          0.5167284579947591
+        ]
+      },
+      "median_seconds": {
+        "previous": 0.7226961669512093,
+        "verified": 0.6202248753979802
+      },
+      "output_sha256": "01e606d8c7c96b05acfd7cec242f045368745f43d5c4b281de6dfcb4435baaf7",
+      "identical_outputs": true
+    }
+  ],
+  "limitations": "Shared host with concurrent verification; includes process startup, allocation, and hex protocol. Existing previous binary identified by hash, not attested source-to-binary link. No timing or asymptotic theorem."
+}

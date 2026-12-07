@@ -1,0 +1,136 @@
+{
+  "examples": {
+    "conditionally_fixed_nonce": {
+      "compare": 0,
+      "credited": 4,
+      "draw_total": 1,
+      "nonce_cap": 1,
+      "outside": 0,
+      "pair_total": 4,
+      "prefix_total": 4,
+      "single_total": 4,
+      "slots": 1
+    },
+    "deployed_real_approval_rate": null,
+    "example_epsilon": "1/4",
+    "example_real": "3/4",
+    "example_single_ideal": "1/4",
+    "mixed_denominators": {
+      "compare": 16,
+      "credited": 11,
+      "draw_total": 6,
+      "nonce_cap": 3,
+      "outside": 4,
+      "pair_total": 108,
+      "prefix_total": 3,
+      "single_total": 18,
+      "slots": 1
+    },
+    "online_issuer_allowed": {
+      "compare": 0,
+      "credited": 0,
+      "draw_total": 4,
+      "nonce_cap": 0,
+      "outside": 4,
+      "pair_total": 16,
+      "prefix_total": 1,
+      "single_total": 4,
+      "slots": 0
+    },
+    "same_statement": {
+      "compare": 12,
+      "credited": 4,
+      "draw_total": 4,
+      "nonce_cap": 1,
+      "outside": 0,
+      "pair_total": 16,
+      "prefix_total": 1,
+      "single_total": 4,
+      "slots": 1
+    },
+    "stopped_before_approval": {
+      "compare": 0,
+      "credited": 0,
+      "draw_total": 3,
+      "nonce_cap": 0,
+      "outside": 0,
+      "pair_total": 9,
+      "prefix_total": 1,
+      "single_total": 3,
+      "slots": 0
+    },
+    "tables_exhausted": 1024
+  },
+  "historical_original_report": {
+    "canonical_sec1_sha256": "9abb80a5678c74dcc9b210a57c52a02a0be5b93533a6c52498b36db984b4ffce",
+    "fixture_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "malformed_der_rejections": 2,
+    "original_sec1_sha256": "c850a39d88e754d513b8ad0874457ce1dea822fcbe74092c83100b3187932515",
+    "selected_policy_approvals_measured": 0,
+    "sig_structure_bytes": 4309,
+    "sig_structure_sha256": "6851849afb9f9e8ffa57629003d3fc6ba312b419d5ae2df98f4d9ddc5b1e509f",
+    "signature_bytes": 96,
+    "signature_sha256": "8d01c507e16b0d216b2e1020371b7a0663d8296bbae5a63c4260208f442323db",
+    "synthetic_comparison_prefixes": 5120
+  },
+  "inputs_sha256": {
+    "assurance/security-experiment.md": "33d9b9b5f6d37de523eea65d0c4211c25aa4d55a51ac637ca22d5b25b1d083a9",
+    "proof/single-challenge-fork/README.md": "d24f6d6cc8702d58acc2b715e53d9a44db9014ecb208df7337a16f228aebe579",
+    "proof/single-challenge-fork/check.py": "72f93613597e3ea6c7259f15eacecbca4106125ed8ca68705cc5b7b6a0b26d1e",
+    "proof/single-challenge-fork/examples.py": "b10f12661c8ef1b60958b114e693a1ab04ccad3cd8ebcb2452360b381de41c8a",
+    "proof/single-challenge-fork/fork_game.rs": "fcfcc59de7b8b4e4280d9519b64898341083aefed2ff2079460698360d50a93b",
+    "proof/single-challenge-fork/fork_mass.rs": "b4b0d3ddb7b7e85f3a0221eb0fb3e8fdbbb77d0e6c2ad594e33d00f69cfceb47",
+    "proof/single-challenge-fork/fork_origin.rs": "6abe4652d65446be80b09ca9347a6b07ff440295d5cdece8657539c042ffe32b",
+    "proof/single-challenge-fork/fork_population.rs": "1c954ae750acceba2e93db38d94ae938953d58360a784bacf004ae3cb82d1681",
+    "proof/single-challenge-fork/fork_source.rs": "d6bfd82915aaac110cad7361de6d690486897d561b2c6bbcda55be43a52849a6"
+  },
+  "parents_sha256": {
+    "proof/approval-statement-reuse/evidence.json": "e04c6322704cd44f613299eee578e4530b4b629105c6e624368345f48640c71a"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "single-challenge-fork/v1",
+  "scope": {
+    "all_permitted_simulators_covered": null,
+    "deployment_approval_rate": null,
+    "ideal_issuer_granted_by_v1": false,
+    "independent_continuations_given_same_state": 2,
+    "inventory": "prior opaque raw signing inputs; no archive challenge opening needed",
+    "mass_bound": "p^2 <= M*(kappa*p+eta)",
+    "ordered_pair_denominator": "W*D^2",
+    "original_honest_attempts": 1,
+    "pair_unmatched_comparison_or_game_loss_charged": true,
+    "paired_binding_comparisons_at_most": 1,
+    "physical_epoch_rewound": false,
+    "quantifier": "one fixed real test and every eligible candidate satisfying the common certificate",
+    "single_and_fork_law_costs": null,
+    "single_denominator": "W*D",
+    "single_reached_verifications_per_approval": 1,
+    "single_unmatched_origin_or_game_loss_charged": true,
+    "temporal_origin_buckets": [
+      "omitted preceding signing",
+      "post-draw pre-verification signing"
+    ],
+    "theorem": "fork_origin::excludes_class",
+    "whole_application_epsilon": null
+  },
+  "semantic_controls": {
+    "double_credit_the_same_message": "fork_mass::add_ticket",
+    "drop_prefix_ticket_weight": "fork_game::cap",
+    "erase_approved_result": "fork_source::observe",
+    "erase_online_signing_interval": "fork_origin::classify",
+    "submit_identical_inputs": "fork_source::compare",
+    "use_unmatched_hash_reply": "fork_source::loss",
+    "waive_unattributed_compare": "fork_game::cell"
+  },
+  "signing_game_model_sha256": "e87d3eaa424b4a541ec23bf6ba3c9c2b98eb1fe3cd9b22ab280c7786930f2b27",
+  "staged_entry_sha256": "df79466b1b181fac4edd9bb7ecdec27bcf209e8a9b65fb244d708d182306bd93",
+  "strict_join": 820,
+  "strict_parent": 738,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

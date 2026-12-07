@@ -1,0 +1,347 @@
+--- a/application_frame.rs
++++ b/application_frame.rs
+@@ -11,7 +11,7 @@
+ pub enum Transfer<T> { Progress(T), Interrupted, Stopped }
+
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+-pub enum ReadStatus { Need(usize), FrameError, RecordLength, Ready, Taken, Stopped }
++pub enum ReadStatus { Need(usize), FrameError, RecordLength, ShortReceipt, Ready, Taken, Stopped }
+
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+ pub enum WriteStatus { Pending, Complete, Stopped }
+@@ -58,9 +58,18 @@
+         let n = offer::word(wire, 0);
+         if n < 1 || n > frame_cap(p) { ReadStatus::FrameError }
+         else if wire.len() < 4 + n { ReadStatus::Need((4 + n - wire.len()) as usize) }
++        else if p == Phase::Receipt && wire.len() == 4 + n && n < 32 { ReadStatus::ShortReceipt }
+         else if wire.len() != 4 + n || !record_length(p, n) { ReadStatus::RecordLength }
+         else { ReadStatus::Ready }
+     }
++}
++
++pub proof fn receipt_body_cut(header:Seq<u8>, body:Seq<u8>)
++    requires header.len() == 4, offer::word(header,0) == body.len(),
++    ensures cut(Phase::Receipt,header+body) == if body.len() == 0 || body.len() > 32 {ReadStatus::FrameError}
++        else if body.len() < 32 {ReadStatus::ShortReceipt} else {ReadStatus::Ready},
++{
++    assert(offer::word(header+body,0) == offer::word(header,0));
+ }
+
+ pub struct FrameRead {
+@@ -76,7 +85,7 @@
+     pub closed spec fn prefix(&self) -> Seq<u8> { if self.taken { self.past@ } else { self.bytes@ } }
+     pub closed spec fn valid(&self) -> bool {
+         self.prefix().len() <= 4 + frame_cap(self.phase)
+-            && (self.taken ==> self.bytes.len() == 0 && cut(self.phase, self.past@) == ReadStatus::Ready)
++            && (self.taken ==> self.bytes.len() == 0 && (cut(self.phase, self.past@) == ReadStatus::Ready || cut(self.phase,self.past@) == ReadStatus::ShortReceipt))
+     }
+     pub closed spec fn state(&self) -> ReadStatus {
+         if self.taken { ReadStatus::Taken } else if self.stopped { ReadStatus::Stopped }
+@@ -86,7 +95,10 @@
+     pub proof fn bounds(&self)
+         requires self.valid(),
+         ensures self.prefix().len() <= 4 + frame_cap(self.phase()),
+-            self.state() is Ready || self.state() is Taken ==> {
++            self.state() is ShortReceipt ==> self.phase()==Phase::Receipt && 5 <= self.prefix().len() < 36,
++            self.state() is Taken ==> self.prefix().len() == 4 + offer::word(self.prefix(),0)
++                && (record_length(self.phase(),self.prefix().len()-4) || (self.phase()==Phase::Receipt && 5 <= self.prefix().len() < 36)),
++            self.state() is Ready ==> {
+                 &&& self.prefix().len() == 4 + offer::word(self.prefix(), 0)
+                 &&& record_length(self.phase(), self.prefix().len() - 4)
+             },
+@@ -109,6 +121,7 @@
+         let declared = offer::read_word(&self.bytes, 0) as usize;
+         if declared == 0 || declared > cap(self.phase) { return ReadStatus::FrameError; }
+         if n < 4 + declared { return ReadStatus::Need(4 + declared - n); }
++        if matches!(self.phase, Phase::Receipt) && n == 4 + declared && declared < 32 { return ReadStatus::ShortReceipt; }
+         if n != 4 + declared || !eligible(self.phase, declared) { return ReadStatus::RecordLength; }
+         ReadStatus::Ready
+     }
+@@ -144,14 +157,15 @@
+     pub fn take(&mut self) -> (out: Option<Vec<u8>>)
+         requires old(self).valid(),
+         ensures final(self).valid(), final(self).phase() == old(self).phase(), final(self).prefix() == old(self).prefix(),
+-            out.is_some() == (old(self).state() is Ready),
++            out.is_some() == (old(self).state() is Ready || old(self).state() is ShortReceipt),
+             match out {
+                 Some(body) => final(self).state() == ReadStatus::Taken && body@ == old(self).prefix().skip(4)
+-                    && record_length(old(self).phase(), body.len() as int) && old(self).prefix() == frame(body@),
++                    && (if old(self).state() is ShortReceipt { old(self).phase()==Phase::Receipt && 1 <= body.len() < 32 }
++                        else {record_length(old(self).phase(), body.len() as int)}) && old(self).prefix() == frame(body@),
+                 None => *final(self) == *old(self),
+             },
+     {
+-        if !matches!(self.status(), ReadStatus::Ready) { return None; }
++        if !matches!(self.status(), ReadStatus::Ready | ReadStatus::ShortReceipt) { return None; }
+         let ghost wire = self.bytes@;
+         let ghost body = wire.skip(4);
+         let n = offer::read_word(&self.bytes, 0);
+--- a/application_lane.rs
++++ b/application_lane.rs
+@@ -151,7 +151,7 @@
+     pub closed spec fn stage(&self) -> Stage {
+         match self.state {
+             State::Read(p, r) => match r.state() {
+-                ReadStatus::Need(_) | ReadStatus::Ready => Stage::Reading(p), _ => Stage::Closed,
++                ReadStatus::Need(_) | ReadStatus::Ready | ReadStatus::ShortReceipt => Stage::Reading(p), _ => Stage::Closed,
+             },
+             State::Write(p, w) => match w.state() {
+                 WriteStatus::Pending => Stage::Writing(p), WriteStatus::Complete => Stage::Flushing(p),
+@@ -208,7 +208,7 @@
+     {
+         match &self.state {
+             State::Read(p, r) => match r.status() {
+-                ReadStatus::Need(_) | ReadStatus::Ready => Stage::Reading(*p), _ => Stage::Closed,
++                ReadStatus::Need(_) | ReadStatus::Ready | ReadStatus::ShortReceipt => Stage::Reading(*p), _ => Stage::Closed,
+             },
+             State::Write(p,w) => match w.status() {
+                 WriteStatus::Pending => Stage::Writing(*p), WriteStatus::Complete => Stage::Flushing(*p),
+@@ -329,11 +329,12 @@
+         true
+     }
+
+-    pub fn received<G: TrafficOracle, P: PublicProjection, H: Digest>(&mut self, sessions: &mut Sessions<G, P>) -> (active: bool)
++    pub fn received<G: TrafficOracle, P: PublicProjection, H: ReceiptOperations>(&mut self, sessions: &mut Sessions<G, P>, ops:&mut H, report:&mut Option<ReceiptWork>) -> (active: bool)
+         requires old(self).valid(), old(sessions).valid(),
+         ensures final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
+             final(self).held_response() == old(self).held_response(),
+-            active == (old(self).read_cut() == Some(ReadStatus::Ready)),
++            active == (old(self).read_cut() == Some(ReadStatus::Ready) || old(self).read_cut() == Some(ReadStatus::ShortReceipt)),
++            crate::application_lane::work_effect::<H>(Some(*old(self)),true,old(ops).work(),final(ops).work(),*final(report)),
+             addressed(old(sessions).applications(), final(sessions).applications(), old(self).side(), old(self).id()),
+             if !active {
+                 *final(self) == *old(self) && *final(sessions) == *old(sessions)
+@@ -346,7 +347,7 @@
+                 };
+                 if old(self).stage() == Stage::Reading(Phase::Receipt) {
+                     &&& *final(sessions) == *old(sessions)
+-                    &&& final(self).stage() == if body == H::hash(old(self).held_response().unwrap()) { Stage::Done } else { Stage::Closed }
++                    &&& final(self).stage() == if body.len() == 32 && body == H::hash(old(self).held_response().unwrap()) { Stage::Done } else { Stage::Closed }
+                 } else if !old(sessions).ready_for(ch, old(self).id()) {
+                     final(sessions).applications() == old(sessions).applications() && final(self).stage() == Stage::Closed
+                 } else {
+@@ -372,6 +373,7 @@
+                 }
+             },
+     {
++        *report = None;
+         let State::Read(phase, reader) = &mut self.state else { return false; };
+         let Some(body) = reader.take() else { return false; };
+         let p = *phase;
+@@ -382,8 +384,9 @@
+             Phase::Response => In::ReceiveResponse(body),
+             Phase::Receipt => {
+                 let ciphertext = self.response.as_ref().unwrap();
+-                let d = H::digest(ciphertext);
+-                if equal_digest(&body, &d) { self.state = State::Done; }
++                let (accepted, work) = check_service_receipt(ops,ciphertext,&body);
++                *report = Some(work);
++                if accepted { self.state = State::Done; }
+                 return true;
+             },
+         };
+--- a/application_scheduler.rs
++++ b/application_scheduler.rs
+@@ -5,7 +5,7 @@
+ pub mod application_lane;
+
+ use application_frame::{ReadStatus, Transfer};
+-use application_lane::{Digest, Lane, Side, Stage};
++use application_lane::{Digest, Lane, Side, Stage, ReceiptOp, ReceiptWork, ReceiptOperations};
+ use flight_sessions::first_read_pool::flight_stream as first;
+ use first::flight_history::{FirstFlight, PublicProjection, Routed};
+ use first::flight_history::query_driver::{Action, Call, Command, Feedback, Input};
+@@ -186,8 +186,8 @@
+             } else { current.stage() == Stage::Closed }
+         } else { current == previous },
+         Event::Dispatch if previous.stage() == Stage::Reading(Phase::Receipt)
+-            && previous.read_cut() == Some(ReadStatus::Ready) =>
+-                before == after && current.stage() == if previous.prefix().skip(4) == H::hash(previous.held_response().unwrap()) {
++            && (previous.read_cut() == Some(ReadStatus::Ready) || previous.read_cut() == Some(ReadStatus::ShortReceipt)) =>
++                before == after && current.stage() == if previous.prefix().skip(4).len() == 32 && previous.prefix().skip(4) == H::hash(previous.held_response().unwrap()) {
+                     Stage::Done
+                 } else { Stage::Closed },
+         Event::Flush(ok) => match previous.stage() {
+@@ -205,18 +205,21 @@
+     }
+ }
+
+-pub struct Scheduler<G: TrafficOracle, P: PublicProjection, H: Digest> {
++pub type Scheduler<G,P,H> = InstrumentedScheduler<G,P,application_lane::MeasuredDigest<H>>;
++
++pub struct InstrumentedScheduler<G: TrafficOracle, P: PublicProjection, H: Digest> {
+     sessions: Sessions<G,P>,
+     clients: Book,
+     services: Book,
+-    hash: std::marker::PhantomData<H>,
+-}
+-
+-impl<G: TrafficOracle, P: PublicProjection, H: Digest> Scheduler<G,P,H> where G::Reply: SecondReply {
++    meter: H,
++}
++
++impl<G: TrafficOracle, P: PublicProjection, H: ReceiptOperations> InstrumentedScheduler<G,P,H> where G::Reply: SecondReply {
+     pub closed spec fn valid(&self) -> bool {
+         self.sessions.valid() && self.clients.valid() && self.services.valid()
+             && self.clients.side == Side::Client && self.services.side == Side::Server
+     }
++    pub closed spec fn receipt_ops(&self) -> Seq<ReceiptOp> { self.meter.work() }
+     pub closed spec fn retains_handshake(&self, old: &Self) -> bool {
+         application_lane::same_handshake(&old.sessions, &self.sessions)
+     }
+@@ -261,18 +264,18 @@
+     }
+     pub fn new(game: G, epochs: usize, attempts: usize) -> (s: Self)
+         requires game.outputs().len()==0, game.exchanges().len()==0, game.applications().len()==0,
+-        ensures s.valid(), s.applications().len() == 0, s.capacity(Side::Client) == attempts, s.capacity(Side::Server) == epochs,
++        ensures s.valid(), s.receipt_ops().len() == 0, s.applications().len() == 0, s.capacity(Side::Client) == attempts, s.capacity(Side::Server) == epochs,
+             forall|side: Side,i:usize| #[trigger] s.position(side,i) == Position::Absent,
+     {
+         Self { sessions: Sessions::new(game,epochs,attempts), clients: Book::new(Side::Client,attempts),
+-            services: Book::new(Side::Server,epochs), hash: std::marker::PhantomData }
++            services: Book::new(Side::Server,epochs), meter:H::start() }
+     }
+
+     // Only public bootstrap operations are caller-controlled. Traffic asks and
+     // traffic feedback are driven by the actual backend response.
+     pub fn setup(&mut self, cmd: Command) -> (action: Action)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             (cmd matches Command::Ask(ch,_) && !(ch == Input::Start || ch == Input::Context || ch == Input::Prologue))
+                 ==> action == Action::Refused && *final(self) == *old(self),
+             (cmd matches Command::Feedback(ch,_,_) && !(ch == Input::Start || ch == Input::Context || ch == Input::Prologue))
+@@ -300,7 +303,7 @@
+
+     pub fn initiate(&mut self, id: usize) -> (out: Publication)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self), Side::Client, id),
+             match out {
+                 Publication::Started(call,row) => call.session == id && final(self).position(Side::Client,id)==Position::FirstWrite(row),
+@@ -326,7 +329,7 @@
+
+     pub fn write_first(&mut self, id: usize, transfer: first::Transfer<usize>) -> (out: SendResult)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Client,id),
+             !(old(self).position(Side::Client,id) is FirstWrite) ==> out == SendResult::Refused,
+             out is Stopped ==> final(self).position(Side::Client,id) == Position::Closed,
+@@ -346,7 +349,7 @@
+
+     pub fn first_flush(&mut self,id:usize,ok:bool) -> (applied:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Client,id),
+             applied == (old(self).position(Side::Client,id) == Position::FirstFlush),
+             applied ==> final(self).position(Side::Client,id) == if ok {
+@@ -361,7 +364,7 @@
+
+     pub fn open_responder(&mut self,id:usize) -> (ok:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             ok ==> final(self).position(Side::Server,id) == Position::FirstRead,
+     {
+@@ -373,7 +376,7 @@
+
+     pub fn read_first(&mut self,id:usize,event:first::Transfer<&[u8]>) -> (applied:bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             applied ==> old(self).position(Side::Server,id) == Position::FirstRead,
+     {
+@@ -385,7 +388,7 @@
+
+     pub fn respond(&mut self,id:usize) -> (out:Option<Routed<G::Reply>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).applications() == old(self).applications(),
++        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).receipt_ops() == old(self).receipt_ops(), final(self).applications() == old(self).applications(),
+             final(self).preserves_peers(old(self),Side::Server,id),
+             out matches Some(r) ==> r.call.context == id && r.call.channel == Input::ResponderFlight,
+             out matches Some(r) ==> (r.reply.is_some() ==> {
+@@ -459,9 +462,10 @@
+         }
+     }
+
+-    fn advance(book: &mut Book, sessions: &mut Sessions<G,P>, id: usize, event: Event) -> (out: Outcome)
++    fn advance(book: &mut Book, sessions: &mut Sessions<G,P>, id: usize, event: Event, ops:&mut H, report:&mut Option<ReceiptWork>) -> (out: Outcome)
+         requires old(book).valid(), old(sessions).valid(),
+         ensures final(book).valid(), final(sessions).valid(),
++            crate::application_lane::work_effect::<H>(old(book).lane(id),event is Dispatch,old(ops).work(),final(ops).work(),*final(report)),
+             final(book).side == old(book).side, final(book).limit == old(book).limit,
+             final(book).seats.len() == old(book).seats.len(),
+             forall|j:int| 0 <= j < old(book).seats.len() && j != id
+@@ -476,9 +480,10 @@
+                 && final(book).prefix(id) == old(book).prefix(id) + b@
+                 && b@ == old(book).wire(id).subrange(old(book).prefix(id).len() as int,final(book).prefix(id).len() as int)),
+             !(event is Dispatch || event is SendRecord || event is SendLength) ==> final(sessions).applications() == old(sessions).applications(),
+-            !(old(book).view(id) is Application) ==> out is Unavailable && *final(sessions) == *old(sessions)
++            !(old(book).view(id) is Application) ==> out is Unavailable && *final(ops) == *old(ops) && *final(sessions) == *old(sessions)
+                 && *final(book) == *old(book),
+     {
++        *report = None;
+         if id >= book.seats.len() || !matches!(book.seats[id],Seat::Application(_)) { return Outcome::Unavailable; }
+         assert(book.seats@[id as int].fits(book.side,id));
+         let Seat::Application(mut lane) = book.replace(id,Seat::Closed) else { return Outcome::Unavailable; };
+@@ -487,7 +492,7 @@
+             Event::Read(t) => Outcome::Applied(lane.read(t)),
+             Event::Flush(ok) => Outcome::Applied(lane.flush(ok)),
+             Event::ReceiptDecision(attempted) => Outcome::Applied(lane.receipt_decision(attempted)),
+-            Event::Dispatch => Outcome::Applied(lane.received::<G,P,H>(sessions)),
++            Event::Dispatch => Outcome::Applied(lane.received::<G,P,H>(sessions,ops,report)),
+             Event::SendRecord(plain, flag) => Outcome::Applied(lane.seal(sessions, plain, flag)),
+             Event::SendLength(n) => {
+                 let role = match lane.status() {
+@@ -506,7 +511,8 @@
+
+     pub fn step(&mut self, side: Side, id: usize, event: Event) -> (out: Outcome)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_capacity(old(self)), final(self).preserves_peers(old(self),side,id),
++        ensures final(self).valid(),
++            exists|info:Option<ReceiptWork>| #[trigger] crate::application_lane::work_effect::<H>(old(self).owned_lane(side,id),event is Dispatch,old(self).receipt_ops(),final(self).receipt_ops(),info), final(self).same_capacity(old(self)), final(self).preserves_peers(old(self),side,id),
+             final(self).retains_handshake(old(self)),
+             old(self).owned_lane(side,id) matches Some(l) ==> (final(self).owned_lane(side,id) matches Some(n)
+                 && effects::<H>(l,n,event,old(self).applications(),final(self).applications())),
+@@ -520,8 +526,31 @@
+             !(event is Dispatch || event is SendRecord || event is SendLength) ==> final(self).applications() == old(self).applications(),
+             !(old(self).position(side,id) is Application) ==> out is Unavailable && *final(self) == *old(self),
+     {
+-        if matches!(side,Side::Client) { Self::advance(&mut self.clients,&mut self.sessions,id,event) }
+-        else { Self::advance(&mut self.services,&mut self.sessions,id,event) }
+-    }
+-}
+-}
++        let mut report = None;
++        let out = self.observed_step(side,id,event,&mut report);
++        assert(crate::application_lane::work_effect::<H>(old(self).owned_lane(side,id),event is Dispatch,old(self).receipt_ops(),self.receipt_ops(),report));
++        out
++    }
++
++    pub fn observed_step(&mut self, side: Side, id: usize, event: Event, report:&mut Option<ReceiptWork>) -> (out: Outcome)
++        requires old(self).valid(),
++        ensures final(self).valid(),
++            crate::application_lane::work_effect::<H>(old(self).owned_lane(side,id),event is Dispatch,old(self).receipt_ops(),final(self).receipt_ops(),*final(report)), final(self).same_capacity(old(self)), final(self).preserves_peers(old(self),side,id),
++            final(self).retains_handshake(old(self)),
++            old(self).owned_lane(side,id) matches Some(l) ==> (final(self).owned_lane(side,id) matches Some(n)
++                && effects::<H>(l,n,event,old(self).applications(),final(self).applications())),
++            application_lane::addressed(old(self).applications(),final(self).applications(),side,id),
++            final(self).applications() != old(self).applications() ==> submitted(
++                event,old(self).position(side,id),old(self).prefix(side,id),final(self).applications().last().1),
++            out matches Outcome::Bytes(b) ==> (b.len() > 0 ==> event is Write
++                && final(self).prefix(side,id) == old(self).prefix(side,id) + b@
++                && b@ == old(self).writer_wire(side,id).subrange(old(self).prefix(side,id).len() as int,
++                    final(self).prefix(side,id).len() as int)),
++            !(event is Dispatch || event is SendRecord || event is SendLength) ==> final(self).applications() == old(self).applications(),
++            !(old(self).position(side,id) is Application) ==> out is Unavailable && *final(self) == *old(self),
++    {
++        if matches!(side,Side::Client) { Self::advance(&mut self.clients,&mut self.sessions,id,event,&mut self.meter,report) }
++        else { Self::advance(&mut self.services,&mut self.sessions,id,event,&mut self.meter,report) }
++    }
++}
++}

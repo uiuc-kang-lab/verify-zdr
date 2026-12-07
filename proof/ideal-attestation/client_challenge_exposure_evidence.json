@@ -1,0 +1,89 @@
+{
+  "executed": {
+    "approvals": [
+      "prior enrollment: approved",
+      "current: approved",
+      "equivalent reissue: approved",
+      "prior on repeated challenge: approved",
+      "wrong key: refused",
+      "wrong limit: refused",
+      "signature: refused",
+      "stale: refused",
+      "issuer denial: no issued offer"
+    ],
+    "client_start_cases": [
+      "one full buffer",
+      "unavailable resolver",
+      "error after partial buffer"
+    ],
+    "constructor_sha256": "ce55e20ef086389e65b223fd7b6d4c1d814d483ebb69254a7bfb19ef789c8e9a",
+    "source_fixture_sha256": "4574a1fe2685658d7250b54e39aeed5a118c8e366398267d9e36a6ffa5d3b026"
+  },
+  "finite_examples": {
+    "adaptive_stopped": 41,
+    "alphabet": 4,
+    "draws": 3,
+    "honest_collision": 40,
+    "same_after_duplicate_issuance": 41,
+    "single_draw_known": "1/4",
+    "single_draw_late_owner": "1",
+    "single_preannounced_value": 16,
+    "success_selected_all_match": {
+      "accepted": 1,
+      "matched": 1,
+      "whole_tickets": 4
+    },
+    "total": 64
+  },
+  "inputs_sha256": {
+    "proof/client-entropy/sampling.rs": "05370544bfb91e2f9623581f81843d03e4a5af15364d87aabcf477243815a4e1",
+    "proof/ideal-attestation/check_client_challenge_exposure.py": "00e16e359dbe8e5303775c946524d23dd9942304ba8caa3f88554e7eb8a0a07c",
+    "proof/ideal-attestation/check_issuer_offer_origin.py": "f275ddf0759e76aa64a6bd40d96ab4958f2c55c2022f4103c56c9ba1cec35326",
+    "proof/ideal-attestation/client_challenge_cardinality.rs": "9603f126cd9553606ad5b31be4093bdee232a04f922925914dac15a0d309676f",
+    "proof/ideal-attestation/client_challenge_exposure.rs": "59a62c54f93a06e25402247dc94d6c20772536e660567898d050cfe9260a6b6e",
+    "proof/ideal-attestation/client_challenge_fixture.rs": "68a3850d1f13b0ebb250ae347ec4630f6ffc3866fd9c11ff250d2494636ea8e2",
+    "proof/ideal-attestation/client_challenge_vectors.py": "327624335c5ae39ca38cd7098e5da43d41fdc44449879848f1810ee42e7d205b",
+    "proof/ideal-attestation/issuer_offer_origin_fixture.py": "0f031a3d58b16de2ef1f7b8e4dab9740dd5a4bebda648a10951f23c13ca0a61a",
+    "proof/ideal-attestation/issuer_offer_origin_vectors.rs": "8564a36f2787710f40611b8dd5f50ee54be2fb0d2300ca6d02e5f06291b5daad",
+    "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae"
+  },
+  "parents_sha256": {
+    "proof/client-entropy/evidence.json": "e3593e3fa10aee975499a1a9bdc4ffcb2f8f6327f9c391ddda9acc17a6ec0ce2",
+    "proof/client-entropy/sampling-evidence.json": "71f1869bea8b73f3c600986950c78f7fe75c1044dd4388013a20460c460b8310",
+    "proof/ideal-attestation/issuer_offer_origin_evidence.json": "8ab8ed53bc9f5cc85c3c293b156f00f5c4b37141d3d4672d77b71b74098271e9"
+  },
+  "semantic_controls": {
+    "approve_under_other_nonce": "assertion failed",
+    "birthday_only_for_all_origins": "postcondition not satisfied",
+    "charge_post_draw_owner_as_uniform": "postcondition not satisfied",
+    "count_duplicate_candidates": "postcondition not satisfied",
+    "discard_auxiliary_weight_on_risk": "postcondition not satisfied",
+    "discard_pre_draw_issuances": "postcondition not satisfied",
+    "ignore_announced_foreign_challenges": "postcondition not satisfied",
+    "keep_draw_index": "postcondition not satisfied",
+    "omit_public_caller_first_approvals": "postcondition not satisfied",
+    "omit_unlinked_first_approvals": "postcondition not satisfied",
+    "reuse_sampler_ordinal": "postcondition not satisfied",
+    "skip_nonmatching_continuation": "postcondition not satisfied"
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_joined": 644,
+  "strict_query_driver": 44,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "trusted_client_elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38"
+}

@@ -1,0 +1,35 @@
+(* V2 computational setup. The issuer operates on a binding made inside the
+   selected context. The private issuer state is shared by all issued epochs. *)
+type v2_seed_t [fixed].
+type v2_coins_t [fixed].
+type v2_state_t.
+type v2_result_t.
+type v2_cursor_t.
+fun v2_next(bitstring):v2_cursor_t [data].
+const v2_genesis:v2_cursor_t.
+equation forall label:bitstring; v2_next(label) <> v2_genesis.
+
+const v2_profile:bitstring.
+fun v2_anchor(v2_seed_t):bitstring.
+fun v2_initial(v2_seed_t,bitstring):v2_state_t.
+fun v2_admitted(bitstring,bitstring):bool.
+fun v2_deployment_input(bitstring):bitstring.
+fun v2_binding_input(bitstring,bitstring,bitstring):bitstring.
+fun v2_sha256(bitstring):bitstring.
+fun v2_step(v2_state_t,v2_coins_t,bitstring):v2_result_t.
+fun v2_after(v2_result_t):v2_state_t.
+fun v2_usable(v2_result_t):bool.
+fun v2_document(v2_result_t):bitstring.
+fun v2_offer(bitstring,bitstring,bitstring):bitstring.
+
+table v2_state(v2_cursor_t,v2_state_t).
+table v2_spent(v2_cursor_t).
+table v2_peer_used(bitstring).
+type v2_reply_t.
+fun v2_ready(bitstring,bitstring):v2_reply_t [data].
+const v2_refused:v2_reply_t.
+equation forall v2_left:bitstring,v2_right:bitstring; v2_ready(v2_left,v2_right) <> v2_refused.
+
+letfun v2_binding(challenge:bitstring,pk:G_t) =
+    v2_sha256(v2_binding_input(challenge,G_to_bitstring(pk),
+                              v2_sha256(v2_deployment_input(v2_profile)))).

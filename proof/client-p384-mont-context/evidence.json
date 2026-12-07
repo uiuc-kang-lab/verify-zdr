@@ -1,0 +1,1409 @@
+{
+  "arithmetic_unsat_checks": 8,
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "contexts": {
+    "field": {
+      "modulus_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+      "modulus_sign": 0,
+      "modulus_top": 6,
+      "n0_hex": "100000001",
+      "n0_high": 0,
+      "natural_rr_limbs": 5,
+      "ri": 384,
+      "rr_hex": "10000000200000000fffffffe000000000000000200000000fffffffe00000001",
+      "rr_sign": 0,
+      "rr_top": 6
+    },
+    "order": {
+      "modulus_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
+      "modulus_sign": 0,
+      "modulus_top": 6,
+      "n0_hex": "6ed46089e88fdc45",
+      "n0_high": 0,
+      "natural_rr_limbs": 6,
+      "ri": 384,
+      "rr_hex": "c84ee012b39bf213fb05b7a28266895d40d49174aab1cc5bc3e483afcb82947ff3d81e5df1aa4192d319b2419b409a9",
+      "rr_sign": 0,
+      "rr_top": 6
+    }
+  },
+  "decoder_library_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+  "group_fields": {
+    "a_is_minus3": 1,
+    "a_is_minus3_offset": 112,
+    "a_montgomery_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbfffffffc0000000000000003fffffffc",
+    "a_offset": 96,
+    "b_montgomery_hex": "cd08114b604fbff9b62b21f41f022094e3374bee94938ae277f2209b1920022ef729add87a4c32ec081188719d412dcc",
+    "b_offset": 104,
+    "field_context_offset": 120,
+    "field_one_offset": 128,
+    "one_montgomery_hex": "100000000ffffffffffffffff00000001",
+    "order_context_offset": 144,
+    "precomputation_pointer_is_null": true,
+    "precomputation_tag": 0
+  },
+  "inputs_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-mont-context/README.md": "02e2445ff25a759700e8e6c45173321cce771f8695f952694e52399d061b2445",
+    "proof/client-p384-mont-context/binding_context.py": "955e1999f0fa24c25410efa63ad7fd418c9938be10b46a4641ef8bd3627b4f3c",
+    "proof/client-p384-mont-context/check_context.py": "ca013ef979edd2d05c2252d6824df00f7c90739e9d6e5139af629a7b6b899b09",
+    "proof/client-p384-mont-context/linked_context.py": "d80ae6e92066b2560ad3989f51c4f95778ce0ddb46146879c14c5ec04510c39b",
+    "proof/client-p384-mont-context/neon.py": "9f334cae6c377e2ac1cd85e04f67663237ae5b784ada350177196112bcf7f16c",
+    "proof/client-p384-mont-context/public.c": "67f72da91c3953656a9589942d8e1ca7aa036caf60bd34ffdcb88fb90d2e79b3",
+    "proof/client-p384-mont-context/vectors_context.py": "118726e289842d0d8ce35b43896c8d8ff9e442ab38ae4bbc8e6646e440b6a1ae",
+    "proof/client-p384-remainder/proof.py": "93259e4ab0f8a5b07c2b8aadc84616ad80d498517020ac0cc0c655d1a9f88be6",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77"
+  },
+  "linked_execution": {
+    "field": {
+      "bn_ctx": {
+        "maximum_depth": 3,
+        "returned": 38,
+        "reused_with_capacity": 23
+      },
+      "instructions": 37806,
+      "intermediate_checks": {
+        "constructor": 2,
+        "inverse_arguments": 2,
+        "inverse_result": 2,
+        "padded_result": 2,
+        "quotient_arguments": 2,
+        "quotient_result": 2,
+        "remainder_arguments": 2,
+        "remainder_result": 2
+      },
+      "native_entries": {
+        "BN_CTX_end": 10,
+        "BN_CTX_free": 3,
+        "BN_CTX_get": 38,
+        "BN_CTX_new_ex": 1,
+        "BN_CTX_start": 10,
+        "BN_MONT_CTX_copy": 2,
+        "BN_MONT_CTX_new": 4,
+        "BN_MONT_CTX_set": 2,
+        "BN_abs_is_word": 2,
+        "BN_clear_free": 10,
+        "BN_copy": 20,
+        "BN_div": 6,
+        "BN_get_flags": 8,
+        "BN_is_bit_set": 190,
+        "BN_is_odd": 64,
+        "BN_is_one": 4,
+        "BN_is_zero": 142,
+        "BN_lshift": 2,
+        "BN_mod_inverse": 2,
+        "BN_nnmod": 2,
+        "BN_num_bits": 4,
+        "BN_num_bits_word": 12,
+        "BN_rshift": 62,
+        "BN_rshift1": 62,
+        "BN_set_bit": 4,
+        "BN_set_word": 2,
+        "BN_sub": 2,
+        "BN_sub_word": 2,
+        "BN_uadd": 126,
+        "BN_ucmp": 70,
+        "BN_usub": 66,
+        "BN_zero_ex": 44,
+        "CRYPTO_calloc": 26,
+        "CRYPTO_clear_free": 18,
+        "CRYPTO_free": 4,
+        "CRYPTO_malloc": 6,
+        "CRYPTO_malloc_array": 1,
+        "CRYPTO_zalloc": 27,
+        "bn_add_words": 148,
+        "bn_correct_top": 70,
+        "bn_div_fixed_top": 6,
+        "bn_div_words": 22,
+        "bn_expand2": 26,
+        "bn_init": 30,
+        "bn_lshift_fixed_top": 8,
+        "bn_mul_words": 22,
+        "bn_rshift_fixed_top": 4,
+        "bn_sub_words": 88,
+        "bn_wexpand": 216,
+        "int_bn_mod_inverse": 2,
+        "memcpy": 20,
+        "memset": 8
+      },
+      "provider_calls": {
+        "CRYPTO_clear_free": 18,
+        "CRYPTO_free": 4,
+        "CRYPTO_malloc": 6,
+        "CRYPTO_zalloc": 27,
+        "memcpy": 20,
+        "memset": 8,
+        "verified_bn_div_words_M64": 16
+      },
+      "public_calls_and_instructions": [
+        [
+          "BN_CTX_new_ex",
+          17
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_set",
+          18898
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_copy",
+          215
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_set",
+          18005
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_copy",
+          215
+        ],
+        [
+          "BN_CTX_free",
+          328
+        ]
+      ],
+      "relro_reads_within_writable_segments": [],
+      "supplemental_instruction_counts": {
+        "AddWithCarry": 64,
+        "SBFIZ Xd,Xn,#3,#32": 2,
+        "SUBS Wd,WZR,Wm": 6,
+        "csetm x9, lo": 16,
+        "dup v0.2d, x12": 2,
+        "dup v0.2d, x8": 16,
+        "dup v1.2d, x11": 2,
+        "dup v2.2d, x10": 2,
+        "dup v4.2d, x16": 2,
+        "ext v4.16b, v4.16b, v4.16b, #8": 6,
+        "ext v4.16b, v4.16b, v5.16b, #8": 6,
+        "ext v5.16b, v5.16b, v5.16b, #8": 12,
+        "ext v5.16b, v5.16b, v6.16b, #8": 6,
+        "ext v6.16b, v3.16b, v3.16b, #8": 6,
+        "mrs x10, nzcv": 16,
+        "mrs x9, nzcv": 32,
+        "msr nzcv, x10": 16,
+        "msr nzcv, x9": 32,
+        "ushl v16.2d, v6.2d, v2.2d": 6,
+        "ushl v4.2d, v4.2d, v0.2d": 6,
+        "ushl v5.2d, v5.2d, v0.2d": 6,
+        "ushl v7.2d, v5.2d, v2.2d": 6
+      }
+    },
+    "named_and_copied": {
+      "bn_ctx": {
+        "maximum_depth": 3,
+        "returned": 68,
+        "reused_with_capacity": 42
+      },
+      "instructions": 69642,
+      "intermediate_checks": {
+        "constructor": 2,
+        "inverse_arguments": 2,
+        "inverse_result": 2,
+        "padded_result": 2,
+        "quotient_arguments": 2,
+        "quotient_result": 2,
+        "remainder_arguments": 2,
+        "remainder_result": 2
+      },
+      "native_entries": {
+        "ASN1_OBJECT_free": 1,
+        "BN_CTX_end": 20,
+        "BN_CTX_free": 8,
+        "BN_CTX_get": 68,
+        "BN_CTX_new_ex": 2,
+        "BN_CTX_start": 20,
+        "BN_MONT_CTX_copy": 4,
+        "BN_MONT_CTX_free": 5,
+        "BN_MONT_CTX_new": 6,
+        "BN_MONT_CTX_set": 2,
+        "BN_abs_is_word": 2,
+        "BN_add": 1,
+        "BN_add_word": 1,
+        "BN_bin2bn": 6,
+        "BN_clear_free": 22,
+        "BN_cmp": 1,
+        "BN_copy": 54,
+        "BN_div": 12,
+        "BN_dup": 2,
+        "BN_free": 11,
+        "BN_get_flags": 8,
+        "BN_is_bit_set": 286,
+        "BN_is_negative": 3,
+        "BN_is_odd": 98,
+        "BN_is_one": 5,
+        "BN_is_zero": 217,
+        "BN_lshift": 2,
+        "BN_mod_add_quick": 2,
+        "BN_mod_inverse": 2,
+        "BN_mod_mul_montgomery": 8,
+        "BN_new": 28,
+        "BN_nnmod": 8,
+        "BN_num_bits": 7,
+        "BN_num_bits_word": 21,
+        "BN_rshift": 94,
+        "BN_rshift1": 94,
+        "BN_set_bit": 4,
+        "BN_set_negative": 1,
+        "BN_set_word": 3,
+        "BN_sub": 2,
+        "BN_sub_word": 2,
+        "BN_to_montgomery": 5,
+        "BN_uadd": 158,
+        "BN_ucmp": 103,
+        "BN_usub": 99,
+        "BN_value_one": 2,
+        "BN_zero_ex": 74,
+        "CRYPTO_calloc": 87,
+        "CRYPTO_clear_free": 39,
+        "CRYPTO_free": 30,
+        "CRYPTO_malloc": 13,
+        "CRYPTO_malloc_array": 2,
+        "CRYPTO_zalloc": 132,
+        "EC_GFp_mont_method": 1,
+        "EC_GROUP_copy": 2,
+        "EC_GROUP_dup": 2,
+        "EC_GROUP_free": 1,
+        "EC_GROUP_get_asn1_flag": 1,
+        "EC_GROUP_get_curve_name": 1,
+        "EC_GROUP_new_by_curve_name": 1,
+        "EC_GROUP_new_by_curve_name_ex": 1,
+        "EC_GROUP_new_curve_GFp": 1,
+        "EC_GROUP_set_curve": 1,
+        "EC_GROUP_set_curve_name": 1,
+        "EC_GROUP_set_generator": 1,
+        "EC_GROUP_set_seed": 1,
+        "EC_KEY_get0_group": 1,
+        "EC_KEY_set_group": 1,
+        "EC_POINT_copy": 3,
+        "EC_POINT_free": 1,
+        "EC_POINT_is_at_infinity": 1,
+        "EC_POINT_is_on_curve": 1,
+        "EC_POINT_new": 4,
+        "EC_POINT_set_Jprojective_coordinates_GFp": 1,
+        "EC_POINT_set_affine_coordinates": 1,
+        "OBJ_length": 1,
+        "OBJ_nid2obj": 1,
+        "bin2bn": 6,
+        "bn_add_words": 188,
+        "bn_correct_top": 118,
+        "bn_div_fixed_top": 12,
+        "bn_div_words": 30,
+        "bn_expand2": 87,
+        "bn_from_montgomery_word": 1,
+        "bn_init": 52,
+        "bn_lshift_fixed_top": 14,
+        "bn_mod_add_fixed_top": 2,
+        "bn_mul_add_words": 6,
+        "bn_mul_fixed_top": 1,
+        "bn_mul_mont": 7,
+        "bn_mul_mont_fixed_top": 8,
+        "bn_mul_normal": 1,
+        "bn_mul_words": 31,
+        "bn_rshift_fixed_top": 10,
+        "bn_sub_words": 132,
+        "bn_wexpand": 318,
+        "ec_precompute_mont_data": 1,
+        "int_bn_mod_inverse": 2,
+        "memcpy": 62,
+        "memset": 8,
+        "ossl_bn_get_libctx": 1,
+        "ossl_ec_GFp_mont_field_encode": 4,
+        "ossl_ec_GFp_mont_field_mul": 1,
+        "ossl_ec_GFp_mont_field_set_to_one": 1,
+        "ossl_ec_GFp_mont_field_sqr": 2,
+        "ossl_ec_GFp_mont_group_copy": 2,
+        "ossl_ec_GFp_mont_group_init": 3,
+        "ossl_ec_GFp_mont_group_set_curve": 1,
+        "ossl_ec_GFp_simple_group_copy": 2,
+        "ossl_ec_GFp_simple_group_init": 3,
+        "ossl_ec_GFp_simple_group_set_curve": 1,
+        "ossl_ec_GFp_simple_is_at_infinity": 1,
+        "ossl_ec_GFp_simple_is_on_curve": 1,
+        "ossl_ec_GFp_simple_point_copy": 3,
+        "ossl_ec_GFp_simple_point_finish": 1,
+        "ossl_ec_GFp_simple_point_init": 4,
+        "ossl_ec_GFp_simple_point_set_affine_coordinates": 1,
+        "ossl_ec_GFp_simple_set_Jprojective_coordinates_GFp": 1,
+        "ossl_ec_group_new_ex": 3
+      },
+      "provider_calls": {
+        "CRYPTO_clear_free": 39,
+        "CRYPTO_free": 30,
+        "CRYPTO_malloc": 13,
+        "CRYPTO_zalloc": 132,
+        "memcpy": 62,
+        "memset": 8,
+        "verified_bn_div_words_M64": 21,
+        "verified_six_word_bn_mul_mont": 7
+      },
+      "public_calls_and_instructions": [
+        [
+          "EC_GROUP_new_by_curve_name",
+          66284
+        ],
+        [
+          "EC_GROUP_dup",
+          1663
+        ],
+        [
+          "EC_KEY_set_group",
+          1693
+        ],
+        [
+          "EC_KEY_get0_group",
+          2
+        ]
+      ],
+      "relro_reads_within_writable_segments": [
+        [
+          "0x58dff8",
+          8
+        ],
+        [
+          "0x58e000",
+          4
+        ],
+        [
+          "0x58e008",
+          4
+        ],
+        [
+          "0x58fae8",
+          4
+        ],
+        [
+          "0x58fb08",
+          4
+        ],
+        [
+          "0x58fb28",
+          4
+        ],
+        [
+          "0x58fb48",
+          4
+        ],
+        [
+          "0x58fb68",
+          4
+        ],
+        [
+          "0x58fb88",
+          4
+        ],
+        [
+          "0x58fba8",
+          4
+        ],
+        [
+          "0x58fbc8",
+          4
+        ],
+        [
+          "0x58fbe8",
+          4
+        ],
+        [
+          "0x58fc08",
+          4
+        ],
+        [
+          "0x58fc28",
+          4
+        ],
+        [
+          "0x58fc48",
+          4
+        ],
+        [
+          "0x58fc50",
+          16
+        ],
+        [
+          "0x590710",
+          8
+        ],
+        [
+          "0x590760",
+          1
+        ],
+        [
+          "0x590764",
+          4
+        ],
+        [
+          "0x590768",
+          8
+        ],
+        [
+          "0x590780",
+          8
+        ],
+        [
+          "0x590788",
+          8
+        ],
+        [
+          "0x5907b0",
+          8
+        ],
+        [
+          "0x5907b8",
+          8
+        ],
+        [
+          "0x5907c8",
+          8
+        ],
+        [
+          "0x5907d8",
+          8
+        ],
+        [
+          "0x590818",
+          8
+        ],
+        [
+          "0x590820",
+          8
+        ],
+        [
+          "0x590858",
+          16
+        ],
+        [
+          "0x590878",
+          8
+        ],
+        [
+          "0x590888",
+          8
+        ],
+        [
+          "0x5a9c10",
+          4
+        ],
+        [
+          "0x5a9c14",
+          4
+        ],
+        [
+          "0x5a9c20",
+          4
+        ],
+        [
+          "0x5f3730",
+          8
+        ],
+        [
+          "0x5f3738",
+          8
+        ]
+      ],
+      "supplemental_instruction_counts": {
+        "AddWithCarry": 121,
+        "SBFIZ Xd,Xn,#3,#32": 3,
+        "SUBS Wd,WZR,Wm": 12,
+        "cmlt v4.2s, v4.2s, #0": 3,
+        "cmlt v5.2s, v5.2s, #0": 3,
+        "csetm x9, lo": 24,
+        "dup v0.2d, x12": 2,
+        "dup v0.2d, x8": 21,
+        "dup v0.2s, w9": 1,
+        "dup v1.2d, x11": 2,
+        "dup v1.2d, x8": 1,
+        "dup v2.2d, x10": 2,
+        "dup v2.2d, x9": 1,
+        "dup v4.2d, x16": 2,
+        "ext v4.16b, v4.16b, v4.16b, #8": 6,
+        "ext v4.16b, v4.16b, v5.16b, #8": 6,
+        "ext v5.16b, v5.16b, v5.16b, #8": 12,
+        "ext v5.16b, v5.16b, v6.16b, #8": 6,
+        "ext v6.16b, v3.16b, v3.16b, #8": 6,
+        "mrs x10, nzcv": 21,
+        "mrs x9, nzcv": 42,
+        "msr nzcv, x10": 21,
+        "msr nzcv, x9": 42,
+        "sshll v4.2d, v4.2s, #0": 3,
+        "sshll v5.2d, v5.2s, #0": 3,
+        "ushl v16.2d, v6.2d, v2.2d": 6,
+        "ushl v4.2d, v4.2d, v0.2d": 6,
+        "ushl v5.2d, v5.2d, v0.2d": 6,
+        "ushl v7.2d, v5.2d, v2.2d": 6
+      }
+    },
+    "order": {
+      "bn_ctx": {
+        "maximum_depth": 3,
+        "returned": 46,
+        "reused_with_capacity": 31
+      },
+      "instructions": 63606,
+      "intermediate_checks": {
+        "constructor": 2,
+        "inverse_arguments": 2,
+        "inverse_result": 2,
+        "padded_result": 2,
+        "quotient_arguments": 2,
+        "quotient_result": 2,
+        "remainder_arguments": 2,
+        "remainder_result": 2
+      },
+      "native_entries": {
+        "BN_CTX_end": 12,
+        "BN_CTX_free": 3,
+        "BN_CTX_get": 46,
+        "BN_CTX_new_ex": 1,
+        "BN_CTX_start": 12,
+        "BN_MONT_CTX_copy": 2,
+        "BN_MONT_CTX_new": 4,
+        "BN_MONT_CTX_set": 2,
+        "BN_abs_is_word": 2,
+        "BN_add": 2,
+        "BN_clear_free": 10,
+        "BN_copy": 20,
+        "BN_div": 8,
+        "BN_get_flags": 8,
+        "BN_is_bit_set": 382,
+        "BN_is_odd": 128,
+        "BN_is_one": 4,
+        "BN_is_zero": 272,
+        "BN_lshift": 2,
+        "BN_mod_inverse": 2,
+        "BN_nnmod": 4,
+        "BN_num_bits": 4,
+        "BN_num_bits_word": 20,
+        "BN_rshift": 126,
+        "BN_rshift1": 126,
+        "BN_set_bit": 4,
+        "BN_set_word": 2,
+        "BN_sub": 2,
+        "BN_sub_word": 2,
+        "BN_uadd": 190,
+        "BN_ucmp": 134,
+        "BN_usub": 132,
+        "BN_zero_ex": 52,
+        "CRYPTO_calloc": 29,
+        "CRYPTO_clear_free": 21,
+        "CRYPTO_free": 4,
+        "CRYPTO_malloc": 6,
+        "CRYPTO_malloc_array": 1,
+        "CRYPTO_zalloc": 30,
+        "bn_add_words": 218,
+        "bn_correct_top": 136,
+        "bn_div_fixed_top": 8,
+        "bn_div_words": 28,
+        "bn_expand2": 29,
+        "bn_init": 30,
+        "bn_lshift_fixed_top": 10,
+        "bn_mul_words": 28,
+        "bn_rshift_fixed_top": 6,
+        "bn_sub_words": 160,
+        "bn_wexpand": 354,
+        "int_bn_mod_inverse": 2,
+        "memcpy": 22,
+        "memset": 6
+      },
+      "provider_calls": {
+        "CRYPTO_clear_free": 21,
+        "CRYPTO_free": 4,
+        "CRYPTO_malloc": 6,
+        "CRYPTO_zalloc": 30,
+        "memcpy": 22,
+        "memset": 6,
+        "verified_bn_div_words_M64": 16
+      },
+      "public_calls_and_instructions": [
+        [
+          "BN_CTX_new_ex",
+          17
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_set",
+          31878
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_copy",
+          215
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_set",
+          30825
+        ],
+        [
+          "BN_MONT_CTX_new",
+          32
+        ],
+        [
+          "BN_MONT_CTX_copy",
+          215
+        ],
+        [
+          "BN_CTX_free",
+          328
+        ]
+      ],
+      "relro_reads_within_writable_segments": [
+        [
+          "0x5f3730",
+          8
+        ],
+        [
+          "0x5f3738",
+          8
+        ]
+      ],
+      "supplemental_instruction_counts": {
+        "AddWithCarry": 64,
+        "SBFIZ Xd,Xn,#3,#32": 2,
+        "SUBS Wd,WZR,Wm": 8,
+        "csetm x9, lo": 16,
+        "dup v0.2d, x12": 2,
+        "dup v0.2d, x8": 16,
+        "dup v1.2d, x11": 2,
+        "dup v2.2d, x10": 2,
+        "dup v4.2d, x16": 2,
+        "ext v4.16b, v4.16b, v4.16b, #8": 6,
+        "ext v4.16b, v4.16b, v5.16b, #8": 6,
+        "ext v5.16b, v5.16b, v5.16b, #8": 12,
+        "ext v5.16b, v5.16b, v6.16b, #8": 6,
+        "ext v6.16b, v3.16b, v3.16b, #8": 6,
+        "mrs x10, nzcv": 16,
+        "mrs x9, nzcv": 32,
+        "msr nzcv, x10": 16,
+        "msr nzcv, x9": 32,
+        "ushl v16.2d, v6.2d, v2.2d": 6,
+        "ushl v4.2d, v4.2d, v0.2d": 6,
+        "ushl v5.2d, v5.2d, v0.2d": 6,
+        "ushl v7.2d, v5.2d, v2.2d": 6
+      }
+    }
+  },
+  "linked_symbols": {
+    "ASN1_OBJECT_free": [
+      "0x39443c",
+      164,
+      "85049277c1ad2584fee1bcdf46939f463a49fed667ea5279ebfc092651009632"
+    ],
+    "BN_CTX_end": [
+      "0x3a2f38",
+      140,
+      "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+    ],
+    "BN_CTX_free": [
+      "0x3a2c8c",
+      400,
+      "083e70fc9b74cc402fa18a304043cb80c0f6c33482ecc17554edc05945d7fec9"
+    ],
+    "BN_CTX_get": [
+      "0x3a2fc4",
+      776,
+      "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+    ],
+    "BN_CTX_new_ex": [
+      "0x3a2b84",
+      68,
+      "e0ae56535c0b86903a38fe703e2328b9d4d95f1a536d8659b16375b8beeef89e"
+    ],
+    "BN_CTX_start": [
+      "0x3a2e1c",
+      284,
+      "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+    ],
+    "BN_MONT_CTX_copy": [
+      "0x3a8a90",
+      120,
+      "179bae042fd790010f6c253c947fe15167029e8aa574e7fd1af7cd5192de3a0e"
+    ],
+    "BN_MONT_CTX_free": [
+      "0x3a87f0",
+      88,
+      "edebb635f8ae34a33c77d724be8d56b020188cb8ceafeb5cccc03960caef8249"
+    ],
+    "BN_MONT_CTX_new": [
+      "0x3a8794",
+      92,
+      "23c53c8ef2a89e1d36026d3ec699c54ba51722d8da649495e453fb291368a287"
+    ],
+    "BN_MONT_CTX_set": [
+      "0x3a8848",
+      584,
+      "aa2297cbc16165fc67258ddd505333363e7c3b44076aa9a749b0fdb4b048d2c5"
+    ],
+    "BN_abs_is_word": [
+      "0x3a76f8",
+      56,
+      "2340bf24f26738886ce65470f286a666e3e8a82471c07206ca66ae6014c69bfe"
+    ],
+    "BN_add": [
+      "0x3a0880",
+      312,
+      "1c6e734e6c0cb1b05b173539c69d74d1da90058323ca8939a1793cc4502c05b9"
+    ],
+    "BN_add_word": [
+      "0x3aebd8",
+      280,
+      "d111bea426ac7ad16176a8280ba5f733be311d860dc2b4495300dfd4f0d10f0b"
+    ],
+    "BN_bin2bn": [
+      "0x3a690c",
+      12,
+      "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+    ],
+    "BN_bn2binpad": [
+      "0x3a6cc4",
+      24,
+      "a7f209e8d02f64fdcb5cf3373adb0a460c86898e1ec4da5cfc6b46eae9f6a003"
+    ],
+    "BN_clear_free": [
+      "0x3a63b4",
+      144,
+      "0b5a7f3295485e08f4bea682c34fa37ee21579ca4371c6a1dff5b151b94c6d09"
+    ],
+    "BN_cmp": [
+      "0x3a70b8",
+      172,
+      "cdbb7905b686e034a5391be7445689d516a0d4203fd92b432169fcd1666ec887"
+    ],
+    "BN_copy": [
+      "0x3a679c",
+      156,
+      "26e81606e53aa8b1442eeb4281f6d0ba262ca226efddad717620ec6c2a4409b9"
+    ],
+    "BN_div": [
+      "0x3a32d8",
+      240,
+      "cedabcdcba5a5ee2d3de6e34b2e487d56a73602b8ecf4ff815e80af95ca5f3c9"
+    ],
+    "BN_dup": [
+      "0x3a6670",
+      300,
+      "859dd0fdb77e3e7a70fffad830ca79ab21a732fbd72d381859cc3b63525ff736"
+    ],
+    "BN_free": [
+      "0x3a6450",
+      132,
+      "610199598c985a37adb835a7d53690799da91e3c0207f2be0139628f4a5016f1"
+    ],
+    "BN_get_flags": [
+      "0x3a6444",
+      12,
+      "b85fd5b66a4ee0e4046d24f85acad5ddd25949f66b836f9417c8641cf59f3f76"
+    ],
+    "BN_is_bit_set": [
+      "0x3a72cc",
+      48,
+      "0da0bd2c1f3f7ec1edc537518e6dd6e6eaefc56463c753712fec8dc6b0fb58c9"
+    ],
+    "BN_is_negative": [
+      "0x3a7834",
+      16,
+      "93c686e73715017328ce2e92033d3d9b75e63071e8efb377b38152725a99a32a"
+    ],
+    "BN_is_odd": [
+      "0x3a7810",
+      36,
+      "629c9af3ad90ab64edb2491db650267fbeaa38feeebe8e241426a7ffaaa1bc63"
+    ],
+    "BN_is_one": [
+      "0x3a7730",
+      52,
+      "d390d1ba0d1bede7ac0c4fb5af000b933491d3ef93fbafdc475575612c5fdd02"
+    ],
+    "BN_is_zero": [
+      "0x3a63a4",
+      16,
+      "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794"
+    ],
+    "BN_lshift": [
+      "0x3ad5fc",
+      104,
+      "e969637b3216c468d06b0ff307ad336b491d4b3a6c33dec0e36fea1cfdf18f33"
+    ],
+    "BN_mod_add_quick": [
+      "0x3a7c80",
+      52,
+      "0d7c0d177430f1091d1727510791b95679c13c4655d309f9581c23cf49706d47"
+    ],
+    "BN_mod_inverse": [
+      "0x3a5d1c",
+      224,
+      "f30963890958d39125a4cdbe59df9594e177ab57cdf1f15e5e08eca3b8b1b34d"
+    ],
+    "BN_mod_mul_montgomery": [
+      "0x3a8270",
+      48,
+      "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651"
+    ],
+    "BN_new": [
+      "0x3a64e0",
+      48,
+      "0474fb5d1ff3835b4e43c94ff4879938fd500e05d0d912b582ea7eca88074f12"
+    ],
+    "BN_nnmod": [
+      "0x3a7950",
+      188,
+      "80e9b52491eb1c663c2b303b34c03a8b2ad647533af7761e7e2e4bade8101f74"
+    ],
+    "BN_num_bits": [
+      "0x3a6224",
+      384,
+      "6ce90e83d7917b0abf8fe5e29a4d96a0662882332bd24c2621beacbf841690a1"
+    ],
+    "BN_num_bits_word": [
+      "0x3a61ac",
+      120,
+      "092b9bad27e9b7ac91da4f21736948d18842508f9df9bf2e6b34b77fab380e1b"
+    ],
+    "BN_rshift": [
+      "0x3ad844",
+      484,
+      "2817a9adcdda1a3e6b51cef4af7ba0c6da6cb0f817821f27672cd008e6ae6861"
+    ],
+    "BN_rshift1": [
+      "0x3ad4a4",
+      344,
+      "17da0d40e2785aa54e58d6c00c64c80f41776b2007b021294982cf29fddece79"
+    ],
+    "BN_set_bit": [
+      "0x3a7164",
+      192,
+      "3b7cd4185b18fbcdf24bd523765c57fb9a86c097d03837457adae70cafca8eb1"
+    ],
+    "BN_set_negative": [
+      "0x3a73e0",
+      32,
+      "d9098c78621f9d395bbda4ffaaffe87d5f4046e8f3c93fa24468faf1f1d812a1"
+    ],
+    "BN_set_word": [
+      "0x3a68b4",
+      88,
+      "7ccea28bca4ca03daf2525a079ae64ea0d6a0db11c77a3311d43b9e5e4f60b66"
+    ],
+    "BN_sub": [
+      "0x3a0b68",
+      320,
+      "d610af2def467d4cae5df66da2f7d66ced33e261bd33006d5af0b511e4794d61"
+    ],
+    "BN_sub_word": [
+      "0x3aecf0",
+      272,
+      "474d7be0174fdcf2d033d890bb91350aca333bfa6b70d6b22209d0826ea0a969"
+    ],
+    "BN_to_montgomery": [
+      "0x3a7844",
+      12,
+      "97e2185734fc396c688076474ccceebfbe3009e2612a070515d15f09dbe964aa"
+    ],
+    "BN_uadd": [
+      "0x3a09b8",
+      188,
+      "349ac2445bd351b952c16a7063f075ccd9d29bb49de6ae74af00e7d448da9487"
+    ],
+    "BN_ucmp": [
+      "0x3a6fec",
+      204,
+      "e2dd57409f58d76c9d1eaaf046e0255181a08be198db05e8147b011f3556ec98"
+    ],
+    "BN_usub": [
+      "0x3a0a74",
+      244,
+      "7b51affe03d4399f9dcbfe0997c0d732c1126f4f8be98282bb837f6e83294f31"
+    ],
+    "BN_value_one": [
+      "0x3a61a0",
+      12,
+      "9363dececeeb115b8ca30f01ba022a9f9a10a071454092ea658f518a373e2df3"
+    ],
+    "BN_zero_ex": [
+      "0x3a76ec",
+      12,
+      "ed365ed9a899e5630417bd6bd9226e08a5f900015916b56d9b5c5627abe184ee"
+    ],
+    "CRYPTO_calloc": [
+      "0x41f7c8",
+      116,
+      "04b3e29c990a35039133b30a62a49dc346775cb7ace6db7261580dac392e76cc"
+    ],
+    "CRYPTO_malloc_array": [
+      "0x41f754",
+      116,
+      "778b2b8dadc02848aa207889e7f9bb209dc7972be10059ae819668a1f5edd2be"
+    ],
+    "EC_GFp_mont_method": [
+      "0x3cc5c8",
+      12,
+      "da74756649e99c43758ac0f5491684e7dfa6ffc113ad7d3a35d28177cf39aa9a"
+    ],
+    "EC_GROUP_copy": [
+      "0x3c643c",
+      644,
+      "22f290485bbf0fd4731eb7d6beae3680661c7f1ca2299e434e90a95088d207d4"
+    ],
+    "EC_GROUP_dup": [
+      "0x3c6860",
+      88,
+      "808dc3bf2f22cac89a562c64bdaaa85108a6dfdd4585a15d5dee438ea1edabc8"
+    ],
+    "EC_GROUP_free": [
+      "0x3c62c8",
+      224,
+      "2a5d637047a5ffb52ec36b0e179594dd484edb4cf31b15cb8134645ec5b82a71"
+    ],
+    "EC_GROUP_get_asn1_flag": [
+      "0x3c6d6c",
+      8,
+      "a2e28d6b3f73d0b0251bc7d259573fb064536ce8240cdf9c1eb3c614e9c5fd54"
+    ],
+    "EC_GROUP_get_curve_name": [
+      "0x3c6d48",
+      8,
+      "1f31d5ff0e22c7c2e3b958e4e0186cb71a2e67a614d53dd8d744824fcd4b1d53"
+    ],
+    "EC_GROUP_new_by_curve_name": [
+      "0x3c0a68",
+      16,
+      "d03a538df39f7da9933d26cfde8f3f0313ac2048866e60a893efa9d278411f5c"
+    ],
+    "EC_GROUP_new_by_curve_name_ex": [
+      "0x3c0510",
+      1368,
+      "15c1ecdc220ce41db0f168cdb16fd8cc24ae653260767f6ef7b74a23a244aad6"
+    ],
+    "EC_GROUP_new_curve_GFp": [
+      "0x3c0de0",
+      136,
+      "3d769a1062c4bb5a0594157986293f95c50f74f48b3d1e027578b5c86d7f2971"
+    ],
+    "EC_GROUP_set_curve": [
+      "0x3c6e18",
+      84,
+      "3f0eb7026cd5d82bb7b29e72afcddcf0841df6a74977050b666603505cb9f02b"
+    ],
+    "EC_GROUP_set_curve_name": [
+      "0x3c6d38",
+      16,
+      "045a9d91d56e84f9f8d557473ae4ebf033ee0ec673ad571748eb7b1f0debffe6"
+    ],
+    "EC_GROUP_set_generator": [
+      "0x3c68b8",
+      504,
+      "dab13ab59705d2383e649b83150904375aa42bf272fa612b775bdf93f04bc962"
+    ],
+    "EC_GROUP_set_seed": [
+      "0x3c6d84",
+      132,
+      "7ec874fbd1d80fc0f0d2ad0838ad703e28263ec9afe61ea2931e826aa24af6ce"
+    ],
+    "EC_KEY_free": [
+      "0x3c4d28",
+      216,
+      "2af63c9a35ee79cdcc19487bb7f631464e4539d9206d9567844a919cafa16b65"
+    ],
+    "EC_KEY_get0_group": [
+      "0x3c5840",
+      8,
+      "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851"
+    ],
+    "EC_KEY_new": [
+      "0x3c4c8c",
+      16,
+      "6192a9298f9d566041d5b2bcf95c7c1a71a524f7260cd76f0641e17a9c21f039"
+    ],
+    "EC_KEY_set_group": [
+      "0x3c5848",
+      144,
+      "97ff53afa2e3fe4adb726e7dad74740d8d23fc6eedd52cb0d7c4d8a63aadf4a7"
+    ],
+    "EC_POINT_copy": [
+      "0x3c67a8",
+      184,
+      "a525b50f0d99f123ec0b097a452b60340126c43f84b83d907358121889f86e0e"
+    ],
+    "EC_POINT_free": [
+      "0x3c63a8",
+      68,
+      "01b804b28b2ae7ef4c521fda571294a561cc8e5eb1fa07cdfb84f47f5987020b"
+    ],
+    "EC_POINT_is_at_infinity": [
+      "0x3c7698",
+      164,
+      "df935ac3e79f245b21f471643a79d69e49d5c7ad945d08455fd6b3b894fad63a"
+    ],
+    "EC_POINT_is_on_curve": [
+      "0x3c74cc",
+      164,
+      "96de148e5a00060f86dd3b16e381f8d9809b10547df2479ecdc2f5c5262b9b37"
+    ],
+    "EC_POINT_new": [
+      "0x3c66c0",
+      232,
+      "2fe6f866673eaf4779065cf49bbc9da9e92a39d7202ac6400339e1371b02c3ba"
+    ],
+    "EC_POINT_set_Jprojective_coordinates_GFp": [
+      "0x3c734c",
+      168,
+      "122d4dda838d04418eff3cb8fe28a1b7bdc622aee10e724dd71a6265926e0bd8"
+    ],
+    "EC_POINT_set_affine_coordinates": [
+      "0x3c73f4",
+      216,
+      "eb11f7ec503b71a351a1fe7aa757a6a5e87519d492f9910fb6fa5a4367e56835"
+    ],
+    "OBJ_length": [
+      "0x43cdcc",
+      12,
+      "a73b5e890197e2c7a38c2667e85883fa7d0be2485f175a7d561d716ee7f00427"
+    ],
+    "OBJ_nid2obj": [
+      "0x43bdd8",
+      320,
+      "7685f864665b57a5b7c63ad7e68ac238ee480318da644441acedd9bdf2ae9f8d"
+    ],
+    "__libc_start_main": [
+      "0x55fc70",
+      84,
+      "f955c254991fa6f809ba74a20806c48398f15d3be43c077966ef94ff72f8cb17"
+    ],
+    "bin2bn": [
+      "0x3a6918",
+      940,
+      "d79cbfd0c8fc5bf4e4e0128f7f7c40ea629568b2f9662586d4ae607ce1d284d6"
+    ],
+    "bn_add_words": [
+      "0x3a109c",
+      244,
+      "b7ba6d1c37c084bf905196326335644061c0a529b7bfd23f6509feb288920320"
+    ],
+    "bn_correct_top": [
+      "0x3a728c",
+      64,
+      "092633abd04de0c3db3c23319716d41c97b601066a52aa6a32fe9e828d332d7b"
+    ],
+    "bn_div_fixed_top": [
+      "0x3a33c8",
+      1072,
+      "daafdf062a5323a9df1e3076d846eb8a8bf7fedc844a9870a7268a8ac140521b"
+    ],
+    "bn_div_words": [
+      "0x3a0f00",
+      412,
+      "09492b3b131db3fa5abb7ff99f5548c61b26fb873eb6da21cd3a2f7271008378"
+    ],
+    "bn_expand2": [
+      "0x3a6540",
+      304,
+      "b8dbf94b8acd2c75b56c0164f218035e2009c268c075fbd54741da3c7d4475eb"
+    ],
+    "bn_from_montgomery_word": [
+      "0x3a83d4",
+      676,
+      "29f31ff7e89f60ca7cb28910779637d3f85a08efc7eed9369c24dca24d684857"
+    ],
+    "bn_init": [
+      "0x3a64d4",
+      12,
+      "9d70e9d99db5161b2f87406cc92584479d5501e9a9e82c29b7d14f9081796355"
+    ],
+    "bn_lshift_fixed_top": [
+      "0x3ad664",
+      480,
+      "582f706f9797295a899b46e796285d9f54fa934d439b101b1f778f620ef427da"
+    ],
+    "bn_mod_add_fixed_top": [
+      "0x3a7ae0",
+      416,
+      "5bd85eba318de7e17f35bd6b24fcd9d93f692019f10eb0bbcb9de8bc6a12afc0"
+    ],
+    "bn_mul_add_words": [
+      "0x3a0ca8",
+      252,
+      "01cae2525688086d4a5bd507a6e03b199acf9be56d2cf5cef72a5eb965081b17"
+    ],
+    "bn_mul_fixed_top": [
+      "0x3ab618",
+      584,
+      "aad3f650c52ef1d52a74e43759a606da88bdc87ef2d888c1b10c71a285f11b52"
+    ],
+    "bn_mul_mont": [
+      "0x3a8ce0",
+      604,
+      "50484c3b766a26fabeaca59167d47ae2e68aff465cb6d26f700e19144927882f"
+    ],
+    "bn_mul_mont_fixed_top": [
+      "0x3a82a0",
+      308,
+      "d4f1a1647aeaa2418e22346f02f76a7a49a89f7368840cef697780a9e3afdd88"
+    ],
+    "bn_mul_normal": [
+      "0x3aaffc",
+      336,
+      "eda8297f0e46e9a61447deb922969929d77a66c1bb97a3a58db4d72cf0e2a80a"
+    ],
+    "bn_mul_words": [
+      "0x3a0da4",
+      208,
+      "d271901a0759453a1c7c08daf74ac2c9da073d637cad5d35f06b18ab6f21848f"
+    ],
+    "bn_rshift_fixed_top": [
+      "0x3ada28",
+      436,
+      "f125d734fdd28ef3f1807cf31d1abc983207707ed79479505c4efd9de2351d4f"
+    ],
+    "bn_sub_words": [
+      "0x3a1190",
+      252,
+      "9c0599203746ce43a69297cf0e46a8ea34a7657ba993b7d2c767f5a801d39360"
+    ],
+    "bn_wexpand": [
+      "0x3a6838",
+      20,
+      "e7c986c808fcd8adcd6d8a4667fd2d1f4f38dc5ed8da34bad5e65c9f1f3324b9"
+    ],
+    "ec_precompute_mont_data": [
+      "0x3c6bf0",
+      140,
+      "a6a73011f9372d7a0c0d823e2d1c587001f54b10bfbec1b4b3afa91a8672ff77"
+    ],
+    "int_bn_mod_inverse": [
+      "0x3a5430",
+      2284,
+      "2d0a1e50bafb73fc9bb18693cc3fc27e3fb6a8880a34f910261b321f3ff9518f"
+    ],
+    "ossl_bn_get_libctx": [
+      "0x3a32cc",
+      12,
+      "aa7ccee3bf5a6af47937dfea4b43cbc882f9447c7ecd03186163c0dc7608bd00"
+    ],
+    "ossl_ec_GFp_mont_field_encode": [
+      "0x3cca54",
+      88,
+      "b1db0186ed9d5dcaf936922226ddfd0c80e487f0fa492e3082be7441343132b2"
+    ],
+    "ossl_ec_GFp_mont_field_mul": [
+      "0x3cc888",
+      92,
+      "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25"
+    ],
+    "ossl_ec_GFp_mont_field_set_to_one": [
+      "0x3ccb04",
+      100,
+      "299794ceb86e0b391f9358a517b115efd0226159acb84bc3f9219d5effe1d819"
+    ],
+    "ossl_ec_GFp_mont_field_sqr": [
+      "0x3cc8e4",
+      88,
+      "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631"
+    ],
+    "ossl_ec_GFp_mont_group_copy": [
+      "0x3cc668",
+      148,
+      "06a9179b9f7b5aefdd336c5411afe378e87336c3867578073735c46f2cda9bff"
+    ],
+    "ossl_ec_GFp_mont_group_init": [
+      "0x3cc5d4",
+      36,
+      "e613b4bdd7b757e9eef08b76f9f811e240c9f7f6518a1b2a81b81513175db463"
+    ],
+    "ossl_ec_GFp_mont_group_set_curve": [
+      "0x3cc6fc",
+      396,
+      "3943ce60d2bb9249aead553349ec443579ceca68e396cdd23f6837a390bc3de2"
+    ],
+    "ossl_ec_GFp_simple_group_copy": [
+      "0x3d2da0",
+      92,
+      "e74221b1ef61145db182321e176cdff793565158940759ea642840e45e032719"
+    ],
+    "ossl_ec_GFp_simple_group_init": [
+      "0x3d2cd0",
+      112,
+      "14d723814a6ad7d9c091a8ea899b35dd970527bcfb17c49afda663fe301a3ed7"
+    ],
+    "ossl_ec_GFp_simple_group_set_curve": [
+      "0x3d2dfc",
+      444,
+      "b19bfa9d8a721db5a10ceb307fbb4b5ff09f187f18aa013fd75a5078ecb02455"
+    ],
+    "ossl_ec_GFp_simple_is_at_infinity": [
+      "0x3d419c",
+      8,
+      "8d57b612a22adf64ed364bb3de4523a9e9aa7d8b45f1127a0e5c18126e2fc469"
+    ],
+    "ossl_ec_GFp_simple_is_on_curve": [
+      "0x3d41a4",
+      664,
+      "e2115d455e5dcc12acc61a95cdd9030f9de28b9f2354832e321678c33b2fa4df"
+    ],
+    "ossl_ec_GFp_simple_point_copy": [
+      "0x3d33f0",
+      100,
+      "cbf600be3fbf56b4139c9110fe8ce7d75cb731c63b429cc55b5220295202b872"
+    ],
+    "ossl_ec_GFp_simple_point_finish": [
+      "0x3d3388",
+      48,
+      "51e645d0b663029e253fd63e32f28b7b2ad44ca555f3ec0c92f3d51a3bcd8cbf"
+    ],
+    "ossl_ec_GFp_simple_point_init": [
+      "0x3d3318",
+      112,
+      "bc5e06a1cc6388eef048831081c553977ff1cb81a1cf0aa228612a24a09cbad3"
+    ],
+    "ossl_ec_GFp_simple_point_set_affine_coordinates": [
+      "0x3d3474",
+      168,
+      "320cf24fd375fafdae9ea9d1302665908c893db52ec9b0190fb03865d37a5db1"
+    ],
+    "ossl_ec_GFp_simple_set_Jprojective_coordinates_GFp": [
+      "0x3d5b90",
+      376,
+      "f6a23df798160d96d68246ee392da67ac0f630fbba64a7664b4542b6805c0be2"
+    ],
+    "ossl_ec_group_new_ex": [
+      "0x3c6108",
+      376,
+      "2b42801f057932bb34a3b698ec5ec46bc8b5f99d1b2e2e3798c9406653705a18"
+    ],
+    "write": [
+      "0x5704e4",
+      52,
+      "76b392e50b0b3eab03cdf3941da7ddf66fc61db0187ef66227db8bbf1048f32c"
+    ]
+  },
+  "native": {
+    "cortex-a53": {
+      "bytes": 1764,
+      "observed_capacities": [
+        13,
+        6,
+        13,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6,
+        6
+      ],
+      "sha256": "dba879ec273a907fae05ab20c6399d6cac75c2126f27d383c8d3feac8312931a"
+    },
+    "max": {
+      "bytes": 1764,
+      "observed_capacities": [
+        13,
+        6,
+        13,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        3,
+        6,
+        6,
+        6,
+        6
+      ],
+      "sha256": "dba879ec273a907fae05ab20c6399d6cac75c2126f27d383c8d3feac8312931a"
+    }
+  },
+  "native_tool_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "parents_sha256": {
+    "proof/client-p384-mont-product/evidence.json": "d429f2a9ee1c44358ceb8289d22fceab5e8947ab767f852f69a14e79f4916d6e",
+    "proof/client-p384-order/evidence.json": "155e81afa8796e3cc5410f3ca2d7dd6985ec4d0ba5eb7dce312ca79b80a67882",
+    "proof/client-p384-wide-remainder/evidence.json": "711d7983da6dcf6754ddf7a38df0455e07b290dc1d0bf2ca6a0f4d662cdf173e"
+  },
+  "schema": 1,
+  "semantic_controls": [
+    "drop-first-correction-word",
+    "set-single-radix-instead-of-square",
+    "omit-fixed-top-field-padding",
+    "omit-copied-correction-word",
+    "omit-copied-radix-width"
+  ],
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "storage_model": {
+    "heap": "fresh distinct aligned increasing addresses, successful valid requests",
+    "initial_globals": "pinned initialized RO and file-backed GNU_RELRO contents, no mutable data reads",
+    "named_key_attachment": "fresh 104-byte zero storage with ordinary key method installed",
+    "native_key_origin": "EC_KEY_new using real linked allocation and initialization",
+    "opaque_storage": [
+      "CRYPTO_malloc",
+      "CRYPTO_zalloc",
+      "CRYPTO_clear_free",
+      "CRYPTO_free",
+      "memset",
+      "memcpy",
+      "memmove"
+    ],
+    "relative_to_concrete_addresses": true,
+    "scratch": "linked BN_CTX_new_ex/start/get/end/free with retained backing, repeated setup in same pool",
+    "unspecified_abi_inputs": "arbitrary GPRs, SIMD and NZCV; low D8..D15 and X19..X29 checked"
+  },
+  "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+}

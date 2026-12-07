@@ -1,0 +1,872 @@
+{
+  "certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/duplex-application-response/replay.py": "d473439d6018fb9f9bc29f49b705248a444341599b5c3b8c76b8644358a5b0ea",
+    "proof/two-client-access-observation/README.md": "a5c7bdf36ae35364909e6b1710243453a73b3dc650ab3ef1dea512859ee1101d",
+    "proof/two-client-access-observation/check.py": "f129a0cf57f659c03c3adc9a06cf46bafc95b6c745c5f4f1001d146473cdfc70"
+  },
+  "native_tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "parents_sha256": {
+    "proof/client-access-monitor/evidence.json": "8fc599cab1fc8b5120f77cb21cfe16b547df7b37fc4c50305caff5acbc65e5b1",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/paused-native-client/evidence.json": "49b6a121ce05bd818f2121241e1e5a9c4059af069dcbae949b707e3a3d583963"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "checkpoints": [
+        {
+          "checked_held_pcs": [
+            "0x5149b8",
+            "0xe00000"
+          ],
+          "cut": "first encrypt entry before its instruction",
+          "delivered_phases": [
+            1,
+            13
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal"
+            ],
+            []
+          ],
+          "public_word_length": 11
+        },
+        {
+          "checked_held_pcs": [
+            "0x5149bc",
+            "0xe00000"
+          ],
+          "cut": "first encrypt prologue executed",
+          "delivered_phases": [
+            2,
+            13
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal",
+              "encrypt"
+            ],
+            []
+          ],
+          "public_word_length": 12
+        },
+        {
+          "checked_held_pcs": [
+            "0x5149bc",
+            "0x5149bc"
+          ],
+          "cut": "both encrypt calls outstanding",
+          "delivered_phases": [
+            2,
+            2
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal",
+              "encrypt"
+            ],
+            [
+              "seal",
+              "encrypt"
+            ]
+          ],
+          "public_word_length": 24
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x5149bc"
+          ],
+          "cut": "first decrypt and second encrypt outstanding",
+          "delivered_phases": [
+            7,
+            2
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "seal",
+              "encrypt"
+            ]
+          ],
+          "public_word_length": 30
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x514534"
+          ],
+          "cut": "second decrypt entry before its instruction",
+          "delivered_phases": [
+            7,
+            6
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "open"
+            ]
+          ],
+          "public_word_length": 35
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x514538"
+          ],
+          "cut": "both decrypt calls outstanding",
+          "delivered_phases": [
+            7,
+            7
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "open",
+              "decrypt"
+            ]
+          ],
+          "public_word_length": 36
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            null
+          ],
+          "cut": "first decrypt still held after second client exit",
+          "delivered_phases": [
+            7,
+            11
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            []
+          ],
+          "public_word_length": 40
+        }
+      ],
+      "clients": [
+        {
+          "client_result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          },
+          "public_frame_sha256": [
+            "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+            "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+            "ae6e8341c7febf5218cf266d8414651970ba34425d4fcd6c1a111d61cdb0827c",
+            "41cd976a1e17794128904d88babf2c11ca1e982a44b44c7da3e22bed751f8c61",
+            "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          ],
+          "slot": 0
+        },
+        {
+          "client_result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_sha256": "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+          },
+          "public_frame_sha256": [
+            "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+            "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753",
+            "e5b2b5f9390ea9f99811bcc068e4a6564b5237b30e6a713ce8e44e5d67a6504a",
+            "7d291d324550bc8771f38f53a9338a69723c52c71490c766c62a3fa44409ad0b",
+            "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+          ],
+          "slot": 1
+        }
+      ],
+      "controls": {
+        "hide_first_encrypt_entry": "inconsistent public prefix",
+        "hide_first_switch_to_slot_1": "inconsistent public prefix",
+        "withhold_final_accept": "valid shorter prefix, one fewer acceptance",
+        "withhold_instruction_while_stopped_at_encrypt_entry": "valid shorter prefix, one fewer encrypt issue"
+      },
+      "emissions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        8,
+        9,
+        10,
+        11
+      ],
+      "public_word": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3686136
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3686136
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          3686580
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          3686580
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3692448
+        ],
+        [
+          1,
+          3692452
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3692448
+        ],
+        [
+          1,
+          3692452
+        ]
+      ]
+    },
+    "max": {
+      "checkpoints": [
+        {
+          "checked_held_pcs": [
+            "0x5149b8",
+            "0xe00000"
+          ],
+          "cut": "first encrypt entry before its instruction",
+          "delivered_phases": [
+            1,
+            13
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal"
+            ],
+            []
+          ],
+          "public_word_length": 11
+        },
+        {
+          "checked_held_pcs": [
+            "0x5149bc",
+            "0xe00000"
+          ],
+          "cut": "first encrypt prologue executed",
+          "delivered_phases": [
+            2,
+            13
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal",
+              "encrypt"
+            ],
+            []
+          ],
+          "public_word_length": 12
+        },
+        {
+          "checked_held_pcs": [
+            "0x5149bc",
+            "0x5149bc"
+          ],
+          "cut": "both encrypt calls outstanding",
+          "delivered_phases": [
+            2,
+            2
+          ],
+          "outstanding_per_slot": [
+            [
+              "seal",
+              "encrypt"
+            ],
+            [
+              "seal",
+              "encrypt"
+            ]
+          ],
+          "public_word_length": 24
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x5149bc"
+          ],
+          "cut": "first decrypt and second encrypt outstanding",
+          "delivered_phases": [
+            7,
+            2
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "seal",
+              "encrypt"
+            ]
+          ],
+          "public_word_length": 30
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x514534"
+          ],
+          "cut": "second decrypt entry before its instruction",
+          "delivered_phases": [
+            7,
+            6
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "open"
+            ]
+          ],
+          "public_word_length": 35
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            "0x514538"
+          ],
+          "cut": "both decrypt calls outstanding",
+          "delivered_phases": [
+            7,
+            7
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            [
+              "open",
+              "decrypt"
+            ]
+          ],
+          "public_word_length": 36
+        },
+        {
+          "checked_held_pcs": [
+            "0x514538",
+            null
+          ],
+          "cut": "first decrypt still held after second client exit",
+          "delivered_phases": [
+            7,
+            11
+          ],
+          "outstanding_per_slot": [
+            [
+              "open",
+              "decrypt"
+            ],
+            []
+          ],
+          "public_word_length": 40
+        }
+      ],
+      "clients": [
+        {
+          "client_result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          },
+          "public_frame_sha256": [
+            "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+            "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+            "ae6e8341c7febf5218cf266d8414651970ba34425d4fcd6c1a111d61cdb0827c",
+            "41cd976a1e17794128904d88babf2c11ca1e982a44b44c7da3e22bed751f8c61",
+            "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          ],
+          "slot": 0
+        },
+        {
+          "client_result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_sha256": "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+          },
+          "public_frame_sha256": [
+            "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+            "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753",
+            "e5b2b5f9390ea9f99811bcc068e4a6564b5237b30e6a713ce8e44e5d67a6504a",
+            "7d291d324550bc8771f38f53a9338a69723c52c71490c766c62a3fa44409ad0b",
+            "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+          ],
+          "slot": 1
+        }
+      ],
+      "controls": {
+        "hide_first_encrypt_entry": "inconsistent public prefix",
+        "hide_first_switch_to_slot_1": "inconsistent public prefix",
+        "withhold_final_accept": "valid shorter prefix, one fewer acceptance",
+        "withhold_instruction_while_stopped_at_encrypt_entry": "valid shorter prefix, one fewer encrypt issue"
+      },
+      "emissions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        0,
+        8,
+        9,
+        10,
+        11
+      ],
+      "public_word": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3686136
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3686136
+        ],
+        [
+          1,
+          5322952
+        ],
+        [
+          1,
+          5327288
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          3686580
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5323068
+        ],
+        [
+          1,
+          5323092
+        ],
+        [
+          1,
+          3686580
+        ],
+        [
+          1,
+          5322704
+        ],
+        [
+          1,
+          5326132
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3692448
+        ],
+        [
+          1,
+          3692452
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5322824
+        ],
+        [
+          1,
+          5322840
+        ],
+        [
+          1,
+          3692448
+        ],
+        [
+          1,
+          3692452
+        ]
+      ]
+    }
+  },
+  "public_word_format": "[0, slot] schedules a guest; [1, pc] records a watched instruction after single-step",
+  "runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "schema": 1,
+  "scope": {
+    "fresh_nitro_approval": false,
+    "local_controller_serializes_guest_execution": true,
+    "operational_observer_qualified": false,
+    "post_approval_fixture": true,
+    "simultaneously_live_guests_per_cpu": 2
+  },
+  "strict_monitor_obligations": 28
+}

@@ -1,0 +1,26 @@
+(* The fixed-base frame pointer and surviving callee-saved registers at
+   the real BL provide the scalar multiplier's complete entry contract. *)
+let CANDIDATE_FIXED_BASE_SCALAR_LIVE =
+ let saved=map dalek_saved_register [20;21;22;23] in
+ let live=prove(dalek_extend_ensures (concl CANDIDATE_FIXED_BASE_ENTRY) saved
+   (saved @ [`read X28 s=r28`;`read X29 s=word_add sp (word 352)`]),REPEAT GEN_TAC THEN
+DISCH_THEN(fun g-> let loc,rest=CONJ_PAIR g in
+    let norm=REWRITE_RULE[loc;WORD_ADD_ASSOC_CONSTS;GSYM WORD_ADD;GSYM WORD_SUB] in
+    STRIP_ASSUME_TAC(REWRITE_RULE[ALL;ALLPAIRS] rest) THEN REWRITE_TAC[GSYM WORD_ADD_ASSOC;GSYM WORD_ADD;ARITH_RULE `(a+b)+c=a+(b+c)`] THEN
+    CONV_TAC(DEPTH_CONV NUM_ADD_CONV) THEN ENSURES_INIT_TAC "s0" THEN
+    POP_ASSUM_LIST(fun hs -> let scalar,other=partition(fun h->is_eq(concl h) && rhs(concl h)=`raw:int256`) hs in
+      MAP_EVERY ASSUME_TAC scalar THEN MAP_EVERY MEMORY_SPLIT_TAC (0--4) THEN MAP_EVERY ASSUME_TAC (rev other)) THEN
+    ARM_STEPS_TAC CANDIDATE_FIXED_BASE_EXEC (1--6) THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[GSYM (ASSUME `table:int64=word(pc+18446744073709091508)`)]) THEN
+    ARM_STEPS_TAC CANDIDATE_FIXED_BASE_EXEC (7--19) THEN
+    MAP_EVERY(fun p -> MP_TAC(READ_MEMORY_MERGE_CONV 4 p) THEN ASM_REWRITE_TAC[] THEN DISCH_TAC)
+      [`read(memory :> bytes128 seed) s19`;`read(memory :> bytes128(word_add seed (word 16))) s19`] THEN
+    ARM_STEPS_TAC CANDIDATE_FIXED_BASE_EXEC (20--30) THEN ENSURES_FINAL_STATE_TAC THEN
+    REWRITE_TAC[CONJUNCT1 READ_MEMORY_BYTESIZED_SPLIT;dalek_clamped_scalar;WORD_ADD_ASSOC_CONSTS] THEN
+    ASM_REWRITE_TAC[] THEN RULE_ASSUM_TAC(CONV_RULE(DEPTH_CONV(WORD_NUM_RED_CONV ORELSEC NUM_RED_CONV)) o norm) THEN
+    REWRITE_TAC[loc;GSYM WORD_ADD;GSYM WORD_SUB] THEN CONV_TAC(DEPTH_CONV(WORD_NUM_RED_CONV ORELSEC NUM_RED_CONV)) THEN
+    ASM_REWRITE_TAC[GSYM WORD_ADD_ASSOC;GSYM WORD_ADD;ARITH] THEN REPEAT CONJ_TAC THEN CONV_TAC WORD_BLAST)) in
+ let actual=INST[`word 0xad5010:int64`,`table:int64`;`0xb4555c`,`pc:num`] (SPEC_ALL live) in
+ let here=prove(`word(0xb4555c+18446744073709091508):int64=word 0xad5010`,
+    REWRITE_TAC[GSYM VAL_EQ;VAL_WORD;DIMINDEX_64] THEN CONV_TAC NUM_REDUCE_CONV) in
+ GEN_ALL(REWRITE_RULE[here;ARITH]actual);;

@@ -1,0 +1,207 @@
+{
+  "channel_log_relation": "service_request_open_prefix::coherent",
+  "constructor": "service_request_open_prefix::serve",
+  "inputs_sha256": {
+    "proof/active-record-exchange/check.py": "94ea1573f8be4e4445b67b1262309811e41475c229a6432cf4b01b8ea41a76e8",
+    "proof/active-record-exchange/stage.py": "6993b6c33eeab08901c333e6fb7c2e807391f7426e235482783c9000059eca94",
+    "proof/interrupted-service-response/binding.py": "b88ed28fef26fb54dd4addc8e5c05562744588cd3a74d86befb11fea4bec5070",
+    "proof/offer-verifier-queries/erasure.py": "23a2472eb7d52ea57f29d788a89119a2bf9d4bfc2d6484d74f440e646037d258",
+    "proof/service-request-open-prefix/README.md": "3f1de8ea25516d34beb8ad093e5b8e97385032ab86407cc38343ee5ddefd5c73",
+    "proof/service-request-open-prefix/binding.py": "d03d4bbc86b13af7a44c3dd7a9d075a98636f26ee532a3efe1ba7e8fb8ca5a28",
+    "proof/service-request-open-prefix/check.py": "9be59ca8921dba822bc0061496b4e181084ad40f428685222bf7e9a69f49b3c7",
+    "proof/service-request-open-prefix/open.rs": "b628338d84a33f43ac6e954e48a56053bd218b76e7b865bb93fbf7e04ee802dc",
+    "proof/service-request-open-prefix/runtime.py": "5b08ccab4cbc326dbe6deb40b9a70371ff647de2d1a1ec8e2c82af4e5f3be59b",
+    "proof/service-request-open-prefix/stage.py": "9c39ca0e3ca1683b1973e0cbc02376c85ed5705b6e5019f504ad9e21258a7066",
+    "proof/service-request-open-prefix/vectors.rs": "95577f737b90865a71a954b98f9a8a92d992db5444497e6a71bf833f892ff4a6",
+    "tee/boundary/src/composition.rs": "d1377ecebbe265e9623bfe8606f644cf02936402146533f84d7b3da101e78a4a",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf"
+  },
+  "numerical_open": "service_request_open_prefix::numerical",
+  "opening_projection": "Retained::observation",
+  "paired_record": "service_request_open_prefix::paired_record",
+  "parents_sha256": {
+    "proof/active-record-exchange/evidence.json": "704166f98c8a4494888e52dcb6809134feeabe2b1e3056170d63bd56c43e1c8d"
+  },
+  "requires_handler_call": false,
+  "requires_peer_pair_or_relay": false,
+  "requires_response_emission": false,
+  "requires_well_formed_plaintext": false,
+  "return_projection": "Retained::ordinary",
+  "return_relation": "service_request_open_prefix::captured",
+  "return_type": "service_request_open_prefix::Retained",
+  "runtime": {
+    "composition_serve_mir_sha256": "5172117c186e4604132eff00003d9f278cec4e67ee3dd73fe901a55ab9a1ac89",
+    "local_composition_cases": {
+      "ordinary": [
+        "denied",
+        "short",
+        "invalid_record",
+        "seal_failure",
+        "response_sealed"
+      ],
+      "retaining": [
+        "denied",
+        "short",
+        "invalid_record",
+        "seal_failure",
+        "response_sealed"
+      ]
+    },
+    "qualified_core_result_names": {
+      "ordinary": 1,
+      "retaining": 6
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  },
+  "same_response_witness": "service_request_open_prefix::same_response",
+  "schema": 1,
+  "semantic_controls": {
+    "detach the sealed response from its service return": {
+      "diagnostics": [
+        "assertion failed",
+        "postcondition not satisfied"
+      ],
+      "function": "service_request_open_prefix::same_response"
+    },
+    "forget the open on a later service channel failure": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "function": "composition::serve"
+    },
+    "interpret the accepted request using the send key": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "function": "service_request_open_prefix::numerical"
+    },
+    "lose opens returning a short plaintext": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "function": "service_request_open_prefix::sample"
+    },
+    "require a handler call for every successful open": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "function": "composition::serve"
+    }
+  },
+  "service_erased_body_sha256": {
+    "actual_transport_capture": "d5e79125313ce6f80b3a40c0c24c9b14123a7d96f59ab28ac5a6eefe5b3978f4",
+    "composition::serve": "b9fe0c074c4721762876fd49c1363e169e4ebaa83d12e22f2c364867280a4710",
+    "effects::serve": "4ed1a78d027024728c50102becf5d5bea2406855e44808023fa0bb0296551281",
+    "interrupted_service_response::serve": "dba3aad7e53c60f613bfa12755632bf1701e8fd02fc6fbe830f08f98bf5381e2"
+  },
+  "source_entry": "interrupted_service_response::serve_retaining",
+  "source_transition": "service_request_open_prefix::transition",
+  "staged_modules_sha256": {
+    "active_record_exchange.rs": "71919c12986150a6af749ef1682ee79e412d514739703c8617329197dad87aae",
+    "agreement.rs": "eabda109ef4610591f2a35acea9d24cfacf0feeffdb3670538487132446fee99",
+    "artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "attestation_acceptance.rs": "be8f75ef94dc01ae2fdcd598841b88f6f0012cb5e1344578eeb8aa1f954dcfaa",
+    "attestation_der.rs": "9f08d6d46e65c904395420cd946e4dc8b9d635c13ed31adc82ff76ccf97ded53",
+    "attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "attestation_path.rs": "be08c9bda3951e11beaaa6469506a53675db19ec0e19eadc22ef9788406fe89c",
+    "attested_client_session.rs": "a6f3464e088c41156182cea6014e427c198208f16c62e4dd8e34ca55fc5fbcdc",
+    "binding_experiment.rs": "2e4fe2e6cbcf0b600ef1455fb56086400b989aa03cbba4bfba2a6048ace573ef",
+    "binding_game.rs": "f109b682d8f268ac425b281ac17e00a94227ee32b701a4d7725663a915745ccf",
+    "binding_monitor.rs": "3a447969b867cc5109bffb1b1a1fde70abb8cc535920638712f878bfa45fb83b",
+    "challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "client.rs": "d1450b9d2745d3e52cf23df531b9b30685b54c3b7b2ea511a9bf21e0fcd36b51",
+    "client_approval_query_origin.rs": "765341a580e8983f44c89cf612c7c9c6563802f73c2311e27af81d107c11f911",
+    "client_certificate_links.rs": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "client_cose_signature.rs": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "composition.rs": "9ecf03659009adc10b78bb16f32bedac3b49a389727c831df22008e9de6eb8a9",
+    "confidentiality.rs": "95722bff7c215e2b6968e33766e7b3104c431d210e270242bd560601b8cd0bf1",
+    "crypto_bridge.rs": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8",
+    "duplex_response.rs": "c3fcf61f1fc1ba5aaabaedd6d6407ce06927f8885cd1531a4aff3d7ec0b2a098",
+    "effects.rs": "11bcebd9b4a451dd09e1c3cd06ec89d0c76dc74f3e9016b893a651561ab88b91",
+    "entropy.rs": "f11a71fc9830ffaae4e5c1fb7ca5c665f52aff007587eef4a893bccdff34a1b4",
+    "entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "entropy_sampling.rs": "de494e06eacadd7474f52af7ec78480b3a1eef177b04a2ec1644c55a012a1056",
+    "field.rs": "3173e26e7075b31cdbf765bae4bfcd82036b271c07e188258238134f4e3472e9",
+    "finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "freshness.rs": "b9309228ea37cd68519390f83eaa5b5d7bae32ed95f12bf10af084acecca85f0",
+    "handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "incremental_signing_monitor.rs": "5ca7659f066055e16fad10dcabab9421112b1bec92521274011bce07a16e4185",
+    "interrupted_client_exchange.rs": "ac8a3319ccb21c093e5924dc796a8cebc7bbfc6efa1e82a18226beabe749e317",
+    "interrupted_client_frames.rs": "a7b3bd2a66e564eb32227925f1f0ff041e1d72dc50a3c80c64ebe23b23151c0d",
+    "interrupted_service_evidence.rs": "31c26fe31b8fec4ae28c1612c3bef417e37821c70be0a7e4d2c0fe03f5a0bba5",
+    "interrupted_service_response.rs": "ab230d2f89b8b49c7fb7945c100497224be7d52cd00daa1aabad53ca7e223d47",
+    "lib.rs": "2cc979e654722fedd020500a777714e546a8a7e1974b9a9a3365bcef7a188b9e",
+    "lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "monitored_client_session.rs": "0614862b6f7992b63ad6e9a0556afacfd698354ae98c82af24a44fe75958d2a0",
+    "monitored_owner_approval.rs": "d406ab43a5960d111b46145a238b4a295694e86bba85265538d4e44f9544dd2d",
+    "monitored_session_owner.rs": "bf8e9d6c59bc8a53a5e1af31f9eb472b4d2825942958feb131dd2e8a87488d08",
+    "monitored_signing_callback.rs": "e77530540108e43133cfef1397b0a3e7adc8dfcb8d5abdf2a2eab77cfd6c804e",
+    "monitored_signing_positions.rs": "7e3a1f3ddd57e4acf1dff8d05a2aea2c6915c9af359aa7b6ebc7ce9e4d9103a1",
+    "nitro_client.rs": "13db5d28ed8e9d8644310eb92061eb694c4ff86b18e4a4b066e7325f1f877b93",
+    "noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "noise_nk.rs": "c10bac1720f38399a3c8862a027811e1a23592e6fe6db36d80b376cbe43b7cb0",
+    "offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "offer_policy_fields.rs": "6cc1ab8e7e736320582a5b2b2180d4318856f75b71cd010a8419228e67d8ef55",
+    "offer_qualification.rs": "78fe92c98067b6a24ec972cff8db807bc803b8d5cdbc4abb60816ebf41256182",
+    "offer_query_budget.rs": "9f83db5e4c8a26c727e2ba3e8b14ffb2c8647e9a969b3ccdfe377bca98c56f21",
+    "offer_signing_history.rs": "7f614bce628fc919e3a209ce30f53665dc4479aa5d2e2b6a9d4870d432d4703d",
+    "offer_verifier_queries.rs": "b3a6fcc01004ca387be99c1ee488d114f763f4db56f35ba79ca92e4eda6fcbea",
+    "online_distribution.rs": "98d5cbc77c7494ec36f4ff31e1850c8b809f6a150e37f1a57919f6c0981507a4",
+    "online_entropy.rs": "411f921e17171c6a71f7371506bf6a9ecb361450351d7296032d77b08e975f72",
+    "online_extract.rs": "49f57817a832c6294d017c59cba7dcf73f31b8ea9064f69e68a9acdfe2cd0ef4",
+    "online_loss.rs": "15227e433e1fd4097fa14300dc640b803afb85721549a02becf752d7f0e07000",
+    "online_oracle.rs": "3321ac3be2c976f2ba37186caef0676db8b6514ce74f41c44a3e254454e51be9",
+    "online_policy.rs": "4cab4e0ddb39c5eb4a467ece8cac5d64860063c853451180f1bbb2e51aff2989",
+    "online_signing_adapter.rs": "0df37e403bd4b5acf2a37b2513fc4bfc20a8e79af264b68de0788f082f8092b9",
+    "owned_decision.rs": "e153d42328afaf72a64e76253de75c5f79baf7e25840d4f1dc6ae805a7589eff",
+    "owned_duplex_session.rs": "d8a3c0f98e2d9c832573fee19165d240d88ec909c84e00a4a77f2de01a71653f",
+    "owned_noise_exchange.rs": "a3e30ac331fa877ca605e79fc4a1840975bcb3c2d9115cb5438691cb8d0056dd",
+    "p384_signature.rs": "f3f3eff3affa24aa71b182f082acef2f374db1491689ea8a3b9311b77fd81b14",
+    "packaged_offer.rs": "685b25fea727ce76d72bdb6f2f3971ae032b02f0081b2f8222470273884f624f",
+    "packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a",
+    "policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6",
+    "public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "receipt_channel_trace.rs": "a3b52a47378b8b1f1885ef98e2ca02b0de2d6b06334f6a1b8c20aaaf76393171",
+    "receipt_demand.rs": "9e94d8ac961b0881c3116c36e484fa5667bc92f8b32b38b7d46d8ed79db40b66",
+    "receipt_experiment.rs": "125100c94e475deebf44852ed5e16738ec311b3be78e0e5b5d3e89ab1e1e0b45",
+    "receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "receipt_owner_advantage.rs": "337bcde4766224c073938bf5831cb138af40aea743c7766c87feb2c3620b70a0",
+    "receipt_owner_signing.rs": "2416c834acde25fc94c5d6d9c87e5dc0a086b574f83562a70a23d4231bc37fee",
+    "receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "receipt_registry_law.rs": "b5e641d4df59b2ff97980ab8eac9ecac5e9dadcafb7a50d6e2bcf23896cb3f43",
+    "receipt_schedule.rs": "210c520c19ddfa9cf14bd2bcca2865f5ab7d2beebb76fe19817bb42ce8e092a8",
+    "records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "release_policy_wire.rs": "8a6b8db8250ba57ecf78b6d71c12a0cfb5a127b8f16bb608b178db57826e46b1",
+    "report_trace.rs": "033dbc7887ec8eb4f8f0500b4c4cba611f0e956bff4ab1d82e31a01fdf35edb5",
+    "responder_reuse.rs": "7cd1517bd9ddd26603f4fec67ae2d0a25606a900e43ea0c56b6cd1ae0731dd93",
+    "server.rs": "7ed7fb371bfaca24ddca57c2aa2f0887d7b050675ab9810aa5505f0364526d5d",
+    "service_request_open_prefix.rs": "b628338d84a33f43ac6e954e48a56053bd218b76e7b865bb93fbf7e04ee802dc",
+    "signed_certificate_subject.rs": "892332ba8aa5f779c19464951565bd98882f569525cad7f0fff3d2455712975f",
+    "signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541",
+    "signing_key_identity.rs": "3096d411b9d987de51f0486fd8afe04fc246e4f3b4409ad50faf37e06ff8102d",
+    "signing_registry.rs": "d13e19e8fbe8a0ec8f9b290521e448b40176f9b52965db5a4ebe4473c04807e5",
+    "source_transport_handoff.rs": "396b1fbf82c769cfc845c9a41ca250824a1893e9935f5a9e8bc5987a9aa7aa2e",
+    "stdout.rs": "4da20eb00ed2a2c4be972ebf67acdb43619027c332991c20d7c5e13e8f8f98c7",
+    "stream.rs": "fa674669e00e5ba01f97cf1c95740d28bd84369e6d18699040a00bf6791bba9a",
+    "traffic.rs": "04dffce951009d374bc74fae86c438196d6044cb13462f13f10bbe372840a177",
+    "traffic_application.rs": "c1ef786729aec99bde15f9d461f30eb8dd0b64ea0fba3b6412d28ec8f66efcee",
+    "transcript.rs": "ffb4815d2614cfb82217b5cbd811cf5e181fbd12c25708080453cc491aa9f9a7",
+    "verifier_query_bounds.rs": "58bab4722c507d3bbdf9c5c23139ee8d0d86451b7ffe41d4a4a1c3b8b0c048ec"
+  },
+  "strict_verus_obligations": 1026,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "unchanged_client_and_service_return": true,
+  "verus_threads": 1
+}

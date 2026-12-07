@@ -1,0 +1,55 @@
+{
+  "article_sha256": {
+    "check.py": "836ee081c775a08b9eda912c916d462c2587acf1838699205d07fb8051c10bb2",
+    "reader.py": "f624d090d41512b67f00d80af32e279f38c39574cd176a92ea5d56b0750a3709",
+    "replay.py": "20f9257f3d63882f0b3c181e1327aafecc1b63387a6ae6eb35fc0de81e753ef8",
+    "stream.rs": "07bf375b480a5c78145747b6edc83fb503d11a1285a23b6691b6d46db02353f3"
+  },
+  "executable_checks": {
+    "chunk_limits": [
+      1,
+      3,
+      95,
+      1048576
+    ],
+    "exact_hash_and_crc_streams": 8,
+    "partial_consumer_rejected": true
+  },
+  "formal_controls": {
+    "missing_later_ramdisk": "assert(n==",
+    "omitted_kernel": "assert(r==",
+    "swapped_ramdisks": "assert(r=="
+  },
+  "inputs_sha256": {
+    "tee/release/eif_measurements.py": "b8f2b3253a1e658beed0527468515e1c887e3a3f903d31b782bb0b46b2d61500",
+    "tee/release/eif_payloads.py": "8651f9133ea76187969fcba15c2a474d2a4037e6309baf46c63c023b5527201c"
+  },
+  "lowered_route_sha256": "9e295c5807bee448856941c5323287651bb1096b49b87021e1a836e8107c2b95",
+  "schema": "eif-measurement-stream-v1",
+  "scope": {
+    "all_finite_partitions": true,
+    "deployment_artifact_verified": false,
+    "format": "aarch64 EIF v4",
+    "hardware_measurement_observed": false,
+    "hash_and_io_contracts": true,
+    "inputs": [
+      "whole EIF",
+      "CRC excluding stored CRC",
+      "PCR0",
+      "PCR1",
+      "PCR2"
+    ]
+  },
+  "source_controls": {
+    "changed_pcr_extension": "rejected",
+    "omitted_crc_header": "rejected",
+    "omitted_section_completion": "rejected",
+    "skipped_payload_accounting": "rejected"
+  },
+  "strict_obligations": 12,
+  "theorem": "signed_measurements",
+  "tools_sha256": {
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

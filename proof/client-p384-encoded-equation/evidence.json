@@ -1,0 +1,78 @@
+{
+  "callback_cutpoints_replayed": 33,
+  "callback_pc": "0x3cb934",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "client_source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "closed": [
+    "WIRE_KEY_DECODE",
+    "P384_SIGNATURE_WITNESS_UNIQUE",
+    "P384_CALLBACK_UNIQUE_WITNESS",
+    "ENCODED_ES384_REJECTS",
+    "ENCODED_ES384_ACCEPTS_IFF",
+    "ENCODED_ES384_NATIVE_ROWS",
+    "ES384_SPLIT_APPEND",
+    "ES384_SPLIT_POSITION",
+    "RAW_ES384_REJECTS_LENGTH",
+    "RAW_ES384_ACCEPTS_IFF"
+  ],
+  "generated_callback_article_sha256": "0eb8a8819f0833dd9970a69c1b4ae13f7dd4d0be8dad384f9cdc3bb0e2d0ecdb",
+  "hol": {
+    "cardinality": "n_384",
+    "closed": [
+      "NATIVE_BE_BOUND",
+      "EQUATION_FACTOR",
+      "EQUATION_REMOVE_INVERSE",
+      "EQUATION_UNIQUE_ROOT",
+      "EQUATION_SCALAR_INVERSE",
+      "ECDSA_NATIVE_ACCEPTS_IFF_WITNESS",
+      "NATIVE_ROW_STATUS",
+      "ECDSA_SELECTED_P384",
+      "LINKED_CALLBACK_IS_EQUATION",
+      "LINKED_CALLBACK_P384_WITNESS"
+    ],
+    "generator": "G_384",
+    "proof_article_sha256": "13445acf22bdd3a035de5de7bba4d86e8b6b1a91594791af104da84dcb73f752",
+    "stock_curve_files_sha256": {
+      "EC/computegroup.ml": "4a18ea646f99cd26c5016c05670dcb7ae868c09530f44aa8640db4fe862c21b7",
+      "EC/excluderoots.ml": "c248f7afaf9cb752e6b74372dec029bf6b6463d6ba878d0985407b37ddd76ce0",
+      "EC/nistp384.ml": "9f0250df8cd8b381ff8e2e123a0b24b5f6af527e8e7ef3bc984d5a7665a74899",
+      "EC/weierstrass.ml": "20bc62162bbb6b880f3850ace7c843e69c04b9a50b127d64b88e9946b51f9610"
+    },
+    "stock_group": "p384_group",
+    "stock_source_files": 2201
+  },
+  "key_getter_return": "0x3cb98c",
+  "ordered_component_imports": [
+    "0x38f6a4",
+    "0x38f6e4"
+  ],
+  "parents_sha256": {
+    "proof/client-p384-equation/evidence.json": "b45e4e97b2b03bdcd22dd6a5e9716c85a53c76ef325f634a3a4af0f97d382f6a",
+    "proof/client-p384-import/evidence.json": "3dae8fc081ab686233e295532df5b682a4a5246256472926ee568cb638c7733c",
+    "proof/client-p384-key-copy/evidence.json": "216cfa137fbdf91320aba9b2c87312ec10d3dad38cbb79ae93ff3c756cb5d557",
+    "proof/client-p384-sec1-math/evidence.json": "fa040bc8684eb4604854bf2d90a33d8ac30fde22b801e1a13a99f801b688caa4"
+  },
+  "schema": 1,
+  "sources_sha256": {
+    "proof/client-p384-encoded-equation/check.py": "51863519d0df102e5b9ac9f59c2fc567fef2ceaa3a22519373946b1239d3ed84",
+    "proof/client-p384-encoded-equation/encoded.ml": "4153aec6c3854e28add6ce54b0879f206b5920a6e63cefc4c60d9e48109302f3",
+    "proof/client-p384-encoded-equation/raw_signature.ml": "b8e3a237899d436fcd0b80130175b2cf13907aa8aae3ec81f89076ca1a1c006a",
+    "proof/client-p384-equation/equation.ml": "067fc21f496b6ea613b7649c3407236633be2951c5cb6d73fcfa5c5ba4b847e1",
+    "proof/client-p384-equation/kernel.py": "65074b690717e6aba994fd7f934c666407d4ad4d26dfb94b66e320ce8acaaa3e",
+    "proof/client-p384-equation/native_join.py": "f585b79fdc2a50907bf9ac59bbffd8dbe9abd862bdc9792669d20d61ed396de4",
+    "proof/client-p384-equation/schedule.ml": "19d23fc091a4625cb1fb0721fcf8c93c6f74e4a716d3e8f6856f9d2bb650c0c1",
+    "proof/client-p384-inverse/inverse.ml": "3ded65cb8d0a5dca509c62f287832d435ac50ea0dc4d93d82543b234aedca8c8",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-point-mul/horner.ml": "f867702ff632657a1386bb3f34839880ecaf31f9b8d20e4f45f9a9eadfd0e784",
+    "proof/client-p384-sec1-math/bytes.ml": "3d3ab4d24f8f73f1a50a62c60653603dc052b4c6e2e027d440b0e7b8c81b5456",
+    "proof/client-p384-sec1-math/curve.ml": "06c6adc991ecb8e37486e32542c46a39dba360bc53711fd35f6ef6e41e4a5270",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/equation.py": "154a87e2f4ee9251ef1cf8b6102e73f5f3f59adac0fe6885d28d531fa0314a13",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91"
+  },
+  "wire_signature_splitter": {
+    "address": "0x51f008",
+    "bytes": 40,
+    "sha256": "746819fc1496b542a94b26d758f4898d2c3449e31410ac9d1282c26bbb9d5558"
+  }
+}

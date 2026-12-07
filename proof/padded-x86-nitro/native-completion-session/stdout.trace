@@ -1,0 +1,100 @@
+close(3<\x2f\x70\x72\x6f\x63\x2f\x33\x35\x30\x38\x37\x34\x2f\x6d\x61\x70\x73>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__close_nocancel+0x7) [0x52d277]
+ > /dev/shm/fv-zdr-native-client/nitro-client(_IO_new_file_close_it+0x62) [0x4f2352]
+ > /dev/shm/fv-zdr-native-client/nitro-client(_IO_new_fclose+0x1e8) [0x4dca28]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__pthread_getattr_np+0x243) [0x4fa733]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x317) [0x49b9c7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+close(3<\x2f\x64\x65\x76\x2f\x73\x68\x6d\x2f\x66\x76\x2d\x7a\x64\x72\x2d\x70\x61\x64\x64\x65\x64\x2d\x78\x38\x36\x2f\x63\x6c\x69\x65\x6e\x74\x2d\x70\x6f\x6c\x69\x63\x79\x2e\x6a\x73\x6f\x6e>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__libc_close+0x19) [0x52c399]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::fs::read::inner+0x261) [0x4a05e1]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0x36b) [0x1caffb]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+close(4<\x2f\x64\x65\x76\x2f\x72\x61\x6e\x64\x6f\x6d<char 1:8>>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__libc_close+0x19) [0x52c399]
+ > /dev/shm/fv-zdr-native-client/nitro-client(getrandom::backends::use_file::open_or_wait+0x142) [0x4618f2]
+ > /dev/shm/fv-zdr-native-client/nitro-client(getrandom::backends::linux_android_with_fallback::use_file_fallback+0x98) [0x461718]
+ > /dev/shm/fv-zdr-native-client/nitro-client(<snow::resolvers::default::OsRng as snow::types::Random>::try_fill_bytes+0x8f) [0x45c43f]
+ > /dev/shm/fv-zdr-native-client/nitro-client(<confined_tee::channel::ClientStart>::new+0x41) [0x45b691]
+ > /dev/shm/fv-zdr-native-client/nitro-client(confined_nitro::protocol::connect_nitro::<std::net::tcp::TcpStream>+0x2d) [0x1cfc9d]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xa2f) [0x1cb6bf]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+fcntl(0<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x30\x5d>, F_DUPFD_CLOEXEC, 3) = 5<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x30\x5d>
+ > /dev/shm/fv-zdr-native-client/nitro-client(__fcntl64_nocancel_adjusted+0x20) [0x52d370]
+ > /dev/shm/fv-zdr-native-client/nitro-client(fcntl+0x42) [0x52c742]
+ > /dev/shm/fv-zdr-native-client/nitro-client(<std::os::fd::owned::BorrowedFd>::try_clone_to_owned+0x20) [0x48c570]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xada) [0x1cb76a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+close(5<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x30\x5d>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__libc_close+0x19) [0x52c399]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::read_prompt::<std::fs::File>+0x1ff) [0x1c9aaf]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xb2c) [0x1cb7bc]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+fcntl(1<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x31\x5d>, F_DUPFD_CLOEXEC, 3) = 5<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x31\x5d>
+ > /dev/shm/fv-zdr-native-client/nitro-client(__fcntl64_nocancel_adjusted+0x20) [0x52d370]
+ > /dev/shm/fv-zdr-native-client/nitro-client(fcntl+0x42) [0x52c742]
+ > /dev/shm/fv-zdr-native-client/nitro-client(<std::os::fd::owned::BorrowedFd>::try_clone_to_owned+0x20) [0x48c570]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::release_response::<std::fs::File, nitro_client::run::{closure#1}>+0x4d) [0x1c9b2d]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xcd8) [0x1cb968]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+write(5<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x31\x5d>, "\x48\x65\x6c\x6c\x6f\x21", 6) = 6
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(write+0x15) [0x52d265]
+ > /dev/shm/fv-zdr-native-client/nitro-client(<std::fs::File as core::io::write::Write>::write+0xe) [0x4a26ee]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::release_response::<std::fs::File, nitro_client::run::{closure#1}>+0xb0) [0x1c9b90]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xcd8) [0x1cb968]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+close(5<\x70\x69\x70\x65\x3a\x5b\x31\x33\x35\x35\x39\x31\x31\x5d>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__libc_close+0x19) [0x52c399]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::release_response::<std::fs::File, nitro_client::run::{closure#1}>+0x16f) [0x1c9c4f]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xcd8) [0x1cb968]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
+close(3<TCP:[127.0.0.1:47164->127.0.0.1:36821]>) = 0
+ > /dev/shm/fv-zdr-native-client/nitro-client(__internal_syscall_cancel+0x67) [0x4f9937]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__syscall_cancel+0xc) [0x4f995c]
+ > /dev/shm/fv-zdr-native-client/nitro-client(__libc_close+0x19) [0x52c399]
+ > /dev/shm/fv-zdr-native-client/nitro-client(nitro_client::main+0xd8a) [0x1cba1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>+0x2) [0x1caa1a]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start::<()>::{closure#0}+0x8) [0x1cac78]
+ > /dev/shm/fv-zdr-native-client/nitro-client(std::rt::lang_start_internal+0x517) [0x49bbc7]
+ > /dev/shm/fv-zdr-native-client/nitro-client(main+0x24) [0x1cc404]
+ > No DWARF information found
++++ exited with 0 +++

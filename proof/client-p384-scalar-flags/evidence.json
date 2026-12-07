@@ -1,0 +1,146 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/client-p384-scalar-flags/README.md": "3034d5553b4c780a707734b8f5e09eb00796abbc8616a25c7348ebba9fe0e131",
+    "proof/client-p384-scalar-flags/check_flags.py": "65bdc264a8b1c4b3d2308f956ad8975790ba3c01368ff938e28cec41136a2f94",
+    "proof/client-p384-scalar-flags/fixture.S": "f3553b973c8152b418c4fc15e10fe6306a9a487282029797c0f84c0e1b169ca7",
+    "proof/client-p384-scalar-flags/flagged.py": "f93fe317474399f3a0a1b6b860fb8921a567681a464415148f344fe98685f216",
+    "proof/client-p384-scalar-flags/objects.rs": "613a4e8649957e37707ed5529ece3e01984cde9c9c975c60e6d9cf41b3399932"
+  },
+  "internal_bit_length_call": "0x3b5888",
+  "linked_symbols": {
+    "BN_num_bits": {
+      "address": "0x3a6224",
+      "bytes": 384,
+      "sha256": "6ce90e83d7917b0abf8fe5e29a4d96a0662882332bd24c2621beacbf841690a1"
+    },
+    "bn_compute_wNAF": {
+      "address": "0x3b57f0",
+      "bytes": 604,
+      "sha256": "3ce0a20fb28002481f09e8d9719351a0927966f14e8be6a3a39d4055b5b32c9b"
+    },
+    "ossl_ec_wNAF_mul": {
+      "address": "0x3c8f90",
+      "bytes": 2880,
+      "sha256": "6de00eb9d5fab28be716f81965c2635fdc47f36627ca7d851ffe49c75cc3f7c8"
+    }
+  },
+  "native_controls": {
+    "count only active words in branch continuation": "satisfiable symbolic negation",
+    "count spare word after selecting high limb": "concrete counterexample",
+    "lower selected top bit": "concrete counterexample",
+    "move wrap one iteration later": "concrete counterexample",
+    "return the final spare-word sum for zero": "concrete counterexample"
+  },
+  "native_obligations_per_solver": {
+    "capacity_step": {
+      "before_high": 12,
+      "high": 12,
+      "past_high": 12,
+      "zero": 12
+    },
+    "entry": {
+      "empty_capacity": 7,
+      "flagged_nonempty_storage": 14,
+      "ordinary_zero": 5
+    },
+    "first_discarded_u32_wrap": 13,
+    "flagged_exit": {
+      "False": 2,
+      "True": 2
+    },
+    "leading_limb_intervals": 65,
+    "replayed_ordinary_positive": {
+      "1": 7,
+      "2": 7,
+      "3": 7,
+      "4": 7,
+      "5": 7,
+      "6": 7
+    }
+  },
+  "original_recoding_rows": [
+    {
+      "bit_length_call": "0x3c9218",
+      "destination": "lengths[0]",
+      "index": 0,
+      "point": "public Q",
+      "recoder_call": "0x3c9298",
+      "scalar": "u2"
+    },
+    {
+      "bit_length_call": "0x3c9218",
+      "destination": "lengths[1]",
+      "index": 1,
+      "point": "generator G",
+      "recoder_call": "0x3c9298",
+      "scalar": "u1"
+    }
+  ],
+  "parents_sha256": {
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e",
+    "proof/client-p384-wnaf/evidence.json": "51a664ca145303a32a4e1004a218267f711d01d29e4197bc70df4d5d935dcb5c"
+  },
+  "public_vectors": {
+    "archived_u2_u1_values": 12,
+    "bit_length_and_recoder_calls_each_per_cpu": 2388,
+    "complete_public_output_sha256": {
+      "cortex-a53": "e7a4a18a9e1faca7b6d8729a910fea193cf9909885e0f1487d500ef20b3e5550",
+      "max": "e7a4a18a9e1faca7b6d8729a910fea193cf9909885e0f1487d500ef20b3e5550"
+    },
+    "distinct_public_magnitudes": 398,
+    "input_sha256": "316aa08b8d660da5fafcb2d544a57fbaeefa01bfe609a314b28dc03e1b796af5",
+    "largest_executed_capacity_limbs": 128,
+    "paired_flag_values": [
+      0,
+      4
+    ],
+    "rows_per_cpu": 1194
+  },
+  "schema": 1,
+  "scope": {
+    "capacity_limbs": [
+      0,
+      2147483647
+    ],
+    "exports": [
+      "objects::native_recoder",
+      "objects::flags_agree"
+    ],
+    "flag_clearance_required": false,
+    "flag_mask": 4,
+    "maximum_signed_digit_bytes": 385,
+    "requires_readable_capacity_when_flagged": true,
+    "requires_top_le_capacity": true,
+    "top_limbs": [
+      0,
+      6
+    ]
+  },
+  "source_controls": {
+    "claim a strictly shorter flagged digit array": "semantic proof failure",
+    "discard wrapping semantics for zero-top scans": "semantic proof failure",
+    "drop high bit from mathematical bit length": "semantic proof failure",
+    "feed the count of all spare limbs back to the caller": "semantic proof failure"
+  },
+  "strict_joined_verus_obligations": 30,
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

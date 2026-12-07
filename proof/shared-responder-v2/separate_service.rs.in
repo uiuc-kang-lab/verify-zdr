@@ -1,0 +1,169 @@
+// The independently addressed server reads, decrypts and validates its own received record.
+pub struct ServiceReceipt<'run>{
+    ctx:usize,digest:[u8;32],brand:SourceBrand<'run>,
+}
+impl<'run> ServiceReceipt<'run>{
+    pub closed spec fn address(&self)->usize{self.ctx}
+    pub closed spec fn expected(&self)->[u8;32]{self.digest}
+
+    pub fn accept<I:Io>(self,ctx:usize,io:&mut I)->(out:Result<(),super::super::Error>)
+        ensures final(io).observed()==old(io).observed(),
+            ctx!=self.address() ==> *final(io)==*old(io) && out==Err(super::super::Error::Protocol),
+            out.is_ok()==(ctx==self.address() && final(io).received()==old(io).received()+frame(self.expected()@)),
+    {
+        if ctx!=self.ctx{return Err(super::super::Error::Protocol);}
+        let mut receipt=[0u8;32];
+        let read=read_frame(io,&mut receipt,32);
+        proof {
+            if io.received()==old(io).received()+frame(self.expected()@) {
+                let before=old(io).received();let expected=frame(self.expected()@);
+                let wire=choose|v:Seq<u8>| io.received()==before+v && frame_read(read,v,receipt@,32);
+                assert(before+wire==io.received());
+                assert((before+wire).skip(before.len() as int) =~= wire);
+                assert((before+expected).skip(before.len() as int) =~= expected);
+                assert(wire==expected);
+                assert(offer::word_bytes(32u32)==seq![0u8,0u8,0u8,32u8]) by(compute);
+                assert(offer::word(wire,0)==32);
+                assert(read==Ok(32));
+                assert(receipt@ =~= wire.skip(4));
+                assert(receipt =~= self.digest);
+            }
+        }
+        let n=read?;
+        if n!=32{return Err(super::super::Error::Protocol);}
+        assert(receipt@.take(32) =~= receipt@);
+        if crate::same_digest(&receipt,&self.digest){Ok(())}else{Err(super::super::Error::Protocol)}
+    }
+}
+
+pub struct ServiceStreamReport<'run,K:nk::Primitives,H:Handler>{
+    pub result:Result<ServiceReceipt<'run>,super::super::Error>,
+    start:Ghost<Ready<K,H>>,handler:Ghost<H>,request:Ghost<Option<Seq<u8>>>,clear:Ghost<Option<Seq<u8>>>,
+    attempt:Ghost<Option<(Seq<u8>,Seq<u8>)>>,input:Ghost<Seq<u8>>,read:Ghost<Option<Result<usize,super::super::Error>>>,output:Ghost<Seq<u8>>,writes:Ghost<Calls>,
+}
+impl<'run,K:nk::Primitives,H:Handler> ServiceStreamReport<'run,K,H>{
+    pub closed spec fn source(&self)->Ready<K,H>{self.start@}
+    pub closed spec fn after(&self)->H{self.handler@}
+    pub closed spec fn request_wire(&self)->Option<Seq<u8>>{self.request@}
+    pub closed spec fn request_plain(&self)->Option<Seq<u8>>{self.clear@}
+    /// Ciphertext attempted on the response socket and its selected cleartext record.
+    pub closed spec fn response_attempt(&self)->Option<(Seq<u8>,Seq<u8>)>{self.attempt@}
+    pub closed spec fn received(&self)->Seq<u8>{self.input@}
+    pub closed spec fn read_result(&self)->Option<Result<usize,super::super::Error>>{self.read@}
+    pub closed spec fn sent(&self)->Seq<u8>{self.output@}
+    pub closed spec fn write_calls(&self)->Calls{self.writes@}
+    pub closed spec fn returned(&self)->Result<ServiceReceipt<'run>,super::super::Error>{self.result}
+    pub open spec fn write_result(&self)->Result<(),super::super::Error>{
+        match self.returned(){Ok(_)=>Ok(()),Err(e)=>Err(e)}
+    }
+}
+
+pub open spec fn stream_invocation<K:nk::Primitives,H:Handler>(w:Ready<K,H>,wire:Seq<u8>,clear:Seq<u8>,after:H)->bool {
+    &&& w.channel().incoming(wire)==Some(clear) && records::request_valid(clear,w.limits().0 as usize)
+    &&& exists|produced:Seq<u8>,code:Completion|
+        after.calls()==w.producer().calls().push((clear.skip(9),produced,code))
+        && w.producer().allowed(clear.skip(9),produced,code)
+}
+pub open spec fn stream_response<K:nk::Primitives,H:Handler>(w:Ready<K,H>,wire:Seq<u8>,clear:Seq<u8>,after:H,
+    cipher:Seq<u8>,response:Seq<u8>)->bool {
+    &&& stream_invocation(w,wire,clear,after)
+    &&& w.channel().outgoing(cipher,response)
+    &&& exists|produced:Seq<u8>,code:Completion|
+        after.calls()==w.producer().calls().push((clear.skip(9),produced,code))
+        && w.producer().allowed(clear.skip(9),produced,code)
+        && composition::response_for(clear,produced,code,response,w.limits().1 as usize)
+}
+
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler> SourceAuthorized<'run,S,K,H>{
+    pub fn serve_stream<I:Io>(self,ctx:usize,io:&mut I)->(out:ServiceStreamReport<'run,K,H>)
+        requires self.valid(),
+        ensures ({let w=self.finished().worker();
+            &&& out.source()==w && out.after().ready()
+            &&& source_record::<S,K,H>(self.finished().original(),w,self.finished().first(),self.finished().second())
+            &&& ctx!=self.finished().address().0 ==> out.returned()==Err(super::super::Error::Protocol) && *final(io)==*old(io)
+            &&& final(io).received()==old(io).received()+out.received() && final(io).observed()==old(io).observed()+out.sent()
+            &&& out.read_result() matches Some(result) ==> exists|buffer:Seq<u8>| buffer.len()==61466 && frame_read(result,out.received(),buffer,61466usize)
+            &&& out.read_result() matches Some(Err(e)) ==> out.returned()==Err(e) && out.request_wire().is_none()
+            &&& out.read_result().is_none() ==> out.received().len()==0 && out.request_wire().is_none()
+            &&& out.request_wire().is_some()==(out.read_result() matches Some(Ok(_)))
+            &&& out.request_wire() matches Some(bytes) ==> out.received()==frame(bytes) && ctx==self.finished().address().0
+            &&& out.request_plain().is_some()==(out.after().calls()!=w.producer().calls())
+            &&& out.request_plain() matches Some(clear) ==> out.request_wire().is_some() && stream_invocation(w,out.request_wire().unwrap(),clear,out.after())
+            &&& out.response_attempt() matches Some((cipher,response)) ==> ({
+                &&& out.request_plain().is_some() && stream_response(w,out.request_wire().unwrap(),out.request_plain().unwrap(),out.after(),cipher,response)
+                &&& 26<=cipher.len()<=61440+26 && out.sent().is_prefix_of(frame(cipher))
+                &&& writes(cipher,out.sent(),61440+26,out.write_result(),out.write_calls())
+                &&& out.write_calls().len()==3 && out.write_calls().last()==Call::Flush(false) ==> out.sent()==frame(cipher) && out.returned()==Err(super::super::Error::Io)
+            })
+            &&& out.response_attempt().is_none() ==> out.sent().len()==0 && out.write_calls().len()==0 && out.returned().is_err()
+            &&& out.returned() matches Ok(wait) ==> out.response_attempt().is_some() && wait.address()==ctx
+                && wait.expected()==S::digest(out.response_attempt().unwrap().0) && out.sent()==frame(out.response_attempt().unwrap().0)
+        }),
+    {
+        let mut worker=self.completed.worker;
+        let ghost before=worker;
+        let mut out=ServiceStreamReport{result:Err(super::super::Error::Protocol),start:Ghost(before),handler:Ghost(worker.function),
+            request:Ghost(None),clear:Ghost(None),attempt:Ghost(None),input:Ghost(Seq::empty()),read:Ghost(None),output:Ghost(Seq::empty()),writes:Ghost(Seq::empty())};
+        if ctx!=self.completed.ctx || worker.req>61440 || worker.resp>61440{return out;}
+        let mut incoming=vec![0u8;61440+26];
+        let read=read_frame(io,&mut incoming,61440+26);
+        out.read=Ghost(Some(read));
+        proof {
+            let used=choose|v:Seq<u8>| io.received()==old(io).received()+v && frame_read(read,v,incoming@,61466usize);
+            assert(used =~= io.received().skip(old(io).received().len() as int));
+            assert(incoming@.len()==61466 && frame_read(read,used,incoming@,61466usize));
+            assert(exists|buffer:Seq<u8>| buffer.len()==61466 && frame_read(read,used,buffer,61466usize));
+        }
+        out.input=Ghost(io.received().skip(old(io).received().len() as int));
+        let n=match read{Ok(n)=>n,Err(e)=>{out.result=Err(e);return out;}};
+        let wire=&incoming[..n];
+        out.request=Ghost(Some(wire@));
+        if n<25 || n>worker.req as usize+25{return out;}
+        let mut request=vec![0u8;n-16];let mut response=vec![0u8;worker.resp as usize+10];
+        let mut cipher=vec![0u8;worker.resp as usize+26];let mut gate=Gate::new();
+        let sealed=composition::serve(&mut gate,&mut worker.transport,&mut worker.function,wire,
+            &mut request,&mut response,&mut cipher,worker.req as usize,worker.resp as usize);
+        out.handler=Ghost(worker.function);
+        proof{
+            if worker.function.calls()!=before.producer().calls(){
+                let (a,b,c)=choose|a:Seq<u8>,b:Seq<u8>,c:Completion|
+                    before.channel().incoming(wire@)==Some(a) && records::request_valid(a,before.limits().0 as usize)
+                    && worker.function.calls()==before.producer().calls().push((a.subrange(9,a.len() as int),b,c))
+                    && before.producer().allowed(a.subrange(9,a.len() as int),b,c);
+                assert(a.skip(9) =~= a.subrange(9,a.len() as int));
+                assert(stream_invocation(before,wire@,a,worker.function));
+            }
+        }
+        out.clear=Ghost(if worker.function.calls()!=before.producer().calls(){before.channel().incoming(wire@)}else{None});
+        let count=match sealed{Ok(n)=>n,Err(e)=>{out.result=Err(super::super::Error::Channel(e));return out;}};
+        let payload=&cipher[..count];
+        let ghost plain=response@.take(count as int-16);
+        proof {
+            let (a,b,c)=choose|a:Seq<u8>,b:Seq<u8>,c:Completion|
+                before.channel().incoming(wire@)==Some(a) && records::request_valid(a,before.limits().0 as usize)
+                && worker.function.calls()==before.producer().calls().push((a.subrange(9,a.len() as int),b,c))
+                && before.producer().allowed(a.subrange(9,a.len() as int),b,c)
+                && worker.transport.sent()==before.channel().sent().push(plain)
+                && composition::response_for(a,b,c,plain,before.limits().1 as usize);
+            assert(a.skip(9) =~= a.subrange(9,a.len() as int));
+            assert(out.clear@==Some(a));
+            assert(stream_response(before,wire@,a,worker.function,payload@,plain));
+        }
+        out.attempt=Ghost(Some((payload@,plain)));
+        let ghost start=io.log();
+        let wrote=write_frame(io,payload,61440+26);
+        proof {
+            let bytes=io.observed().skip(old(io).observed().len() as int);
+            let k=choose|k:int| 0<=k<=frame(payload@).len() && io.observed()==old(io).observed()+frame(payload@).take(k);
+            assert(bytes =~= frame(payload@).take(k));
+            assert(bytes.is_prefix_of(frame(payload@)));
+        }
+        out.output=Ghost(io.observed().skip(old(io).observed().len() as int));
+        out.writes=Ghost(io.log().skip(start.len() as int));
+        out.result=match wrote{
+            Ok(())=>Ok(ServiceReceipt{ctx,digest:S::sha256(payload),brand:self.completed.brand}),
+            Err(e)=>Err(e),
+        };
+        out
+    }
+}

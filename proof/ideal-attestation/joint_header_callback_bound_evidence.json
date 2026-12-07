@@ -1,0 +1,144 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/callback_private_loss.rs": "f49f070bdec981e4f84aacd40bf5fd86d6772b592b001bfa0bc6b19465a0e656",
+    "proof/ideal-attestation/callback_private_loss_vectors.py": "ed7076c854a86a4350e235b08acf149912ec2313414f6b89948bac0fbcb2ebf1",
+    "proof/ideal-attestation/check_callback_private_loss.py": "0d14addf637e594adc7705c94407eef1103fba144751d6bf9df3c21762089417",
+    "proof/ideal-attestation/check_header_robust_calibration.py": "ce1f0876b4282543dd51a860a3287fdd276299f0a309f6f166bd0a69363e0b37",
+    "proof/ideal-attestation/check_joint_header_callback_bound.py": "afa1994fb4e5436a8e940ba0d389c0c3a9b2bb87999631ec1d8e3981ba6f8ce6",
+    "proof/ideal-attestation/header_robust_calibration.rs": "63f3451dbe400e8b5ae47c1bdea5214b00fc2b9f62b33baaf95fe685c0567f86",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/joint_header_callback_bound_frames.rs": "44c551bec13b06cf315c37e84bce3d73dd2e6d4197fba0554c6372c47e774fc8",
+    "proof/ideal-attestation/joint_header_callback_bound_vectors.py": "11f7c8df6510562d3b6c56069ac4fba11e53ca112d6a41667cd3db096a55521e"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/callback_private_loss_evidence.json": "7837d6751c08c02ad289b659fc8efaa59541716caca60657643e1cf2149fe2d9",
+    "proof/ideal-attestation/header_robust_calibration_evidence.json": "9781817768490398a5c7f821fc4b41c73f2c4481b1bb610add08d038af5efb7a"
+  },
+  "semantic_controls": {
+    "allow_timing_only_without_comparability": "precondition not satisfied",
+    "compare_distinct_game_samplers": "postcondition not satisfied",
+    "credit_unreached_private_events": "assertion failed",
+    "drop_game_gap": "postcondition not satisfied",
+    "drop_ideal_arm": "postcondition not satisfied",
+    "drop_unlisted_public_keys": "postcondition not satisfied",
+    "erase_partial_coverage_error": "precondition not satisfied",
+    "lose_unspent_coin_multiplicity": "postcondition not satisfied",
+    "omit_private_fallback_class": "assertion failed"
+  },
+  "staged_experiment_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "4b10086e71e563514124032d9bb5462c0206c42606075b2f050995385a5ed1fe",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/ideal-attestation/header_public_groups.rs": "e20848e3c5cb43369a219320ae1f3a2bca40fa41ca17735f2aef3e04379a4f86",
+    "proof/ideal-attestation/header_robust_calibration.rs": "63f3451dbe400e8b5ae47c1bdea5214b00fc2b9f62b33baaf95fe685c0567f86",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a",
+    "proof/ideal-attestation/joint_addressed_projection.rs": "4095dafa102e0b23089fc9610ac158464c2c9c071f30e1434cffb8590b332f4c",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/noise-packets/application_frame.rs": "9fafcded34f7eb3bce3ae97970ae8d165fe0b99b1fed0fc5cb210f811196d731",
+    "proof/noise-packets/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_joined_article": 310,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "finite_experiments": [
+      {
+        "application_cap": 0,
+        "arm_caps": [
+          0,
+          0
+        ],
+        "arms": [
+          {},
+          {}
+        ],
+        "depth": 0,
+        "game_accepts": [
+          0,
+          0
+        ],
+        "game_gap": 0,
+        "source_accepts": [
+          0,
+          0
+        ],
+        "total_weight": 12
+      },
+      {
+        "application_cap": 33788,
+        "arm_caps": [
+          16438,
+          16390
+        ],
+        "arms": [
+          {
+            "calibrated_upper": 7168,
+            "coincident": 1984,
+            "collision": 896,
+            "different_qualified": 1648,
+            "header_misses": 1728,
+            "left_withheld": 1939,
+            "other_private": 1648,
+            "other_public": 1120,
+            "public": 3824,
+            "right_withheld": 1043,
+            "stopped": 12000,
+            "timing": 518,
+            "unlisted_public": 976
+          },
+          {
+            "calibrated_upper": 7168,
+            "coincident": 2048,
+            "collision": 816,
+            "different_qualified": 1680,
+            "header_misses": 1728,
+            "left_withheld": 2035,
+            "other_private": 1536,
+            "other_public": 1168,
+            "public": 3840,
+            "right_withheld": 1043,
+            "stopped": 12048,
+            "timing": 518,
+            "unlisted_public": 944
+          }
+        ],
+        "depth": 3,
+        "game_accepts": [
+          25600,
+          26560
+        ],
+        "game_gap": 960,
+        "source_accepts": [
+          27904,
+          28672
+        ],
+        "total_weight": 49152
+      }
+    ],
+    "ordinary_frames": [
+      "0 1 00 01",
+      "0 2 001a 0100",
+      "230 1 01 01",
+      "230 2 0100 0100"
+    ]
+  }
+}

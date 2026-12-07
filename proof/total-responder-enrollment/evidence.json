@@ -1,0 +1,136 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/total-responder-enrollment/README.md": "876360efe2c97cac01de58137950c6ae9bd3c851e748baa0211c4f09bb97aeeb",
+    "proof/total-responder-enrollment/check.py": "401d90be5d4cabba20102c855c4a71fadf9cfc3c0be665ad8d6563749ca02cff",
+    "proof/total-responder-enrollment/enrollment.rs": "35de0062918d03730d1ba0dadc1e05e747c0c89c4460116e069dd72bd7b032bb",
+    "proof/total-responder-enrollment/stage_enrollment.py": "343439bcbfa72c5fcf80fab49e32de708f5be7f4aad187f1f11f3086cb95b0c2",
+    "proof/total-responder-enrollment/vectors.rs": "33a203fc96045f91d09bea88f55fdb6ea9cb66e8c389bab4c2e8028b0e388fe9"
+  },
+  "parents_sha256": {
+    "proof/generated-responder-commit/evidence.json": "fe81874fc1f5cb8bcc3b3a901a6d06a5052ecd8690551c345ba184963e885f7e",
+    "proof/total-public-rank/evidence.json": "f03940b8f2127348eda64ba65dc5abb575e11ac27970273e9efe345974f1a992"
+  },
+  "runtime": {
+    "all_consumed_slices_checked": true,
+    "archive_identities": {
+      "A": {
+        "changed": "ec1ed57b41d2d287812f926ca9f75ae13b5c02927925281ff299b8ed0da8a3ae",
+        "charged_offsets": 48,
+        "checked_offsets": 53,
+        "first": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+        "first_charged": 5,
+        "mixed_loss": 7,
+        "mixed_total": 12,
+        "second": "a03d1a217bce771e8a8d185102b9bbddcd2529d27446b7241c93e3e2c6c560ca"
+      },
+      "B": {
+        "changed": "6f3625912ca65a7986e882408ed048eb2be2fa10dc9ccab332dae5e54c076862",
+        "charged_offsets": 48,
+        "checked_offsets": 53,
+        "first": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+        "first_charged": 5,
+        "mixed_loss": 7,
+        "mixed_total": 12,
+        "second": "860f54e07ecaeb9ffd4f8772a632fb263fcba5f641e29da3a033b5cf36fe975f"
+      }
+    },
+    "draws": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4294967295",
+      "4294967296",
+      "79228162514264337593543950338",
+      "340282366920938463463374607431768211455"
+    ],
+    "group_histogram": {
+      "1": 38,
+      "2": 4,
+      "4": 54
+    },
+    "masses": [
+      1,
+      3,
+      17,
+      2147483648,
+      2147483649,
+      4294967295
+    ],
+    "native_reexecution": false,
+    "old_u32_refusals_per_pair": 16,
+    "pairings": 4,
+    "per_pair": 96,
+    "positive_u128_refusals": 0,
+    "retains_prior": true,
+    "zero_stopped_bad_first_and_no_rank": true
+  },
+  "schema": "total-responder-enrollment-v1",
+  "scope": {
+    "changes_executable_parent": false,
+    "deployment_probability": null,
+    "install": "enrollment::install",
+    "mass_bits": 32,
+    "observer": "enrollment::Ticket::observe",
+    "positive_rank_refusal": false,
+    "production_entropy": null,
+    "public_draw_exposed_independently": false,
+    "rank_draw_bits": 128,
+    "receive": "enrollment::receive",
+    "requires_key_session_and_schedule_coupling": true,
+    "same_public_driver": true,
+    "same_residue": true,
+    "single_joint_statistical_cost": "j*(T-j)/(T*2^128)",
+    "writer": "enrollment::Ticket::prepare",
+    "zero_priority": [
+      "Stopped",
+      "NoFlight",
+      "NoRank"
+    ]
+  },
+  "semantic_controls": {
+    "change_observer_rank": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "enrollment::observe"
+    },
+    "claim_zero_rounding": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "enrollment::one_draw"
+    },
+    "refuse_before_noise": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "enrollment::receive"
+    },
+    "replace_writer_rank": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "enrollment::prepare"
+    },
+    "truncate_high_bits": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "enrollment::new"
+    },
+    "wrong_initial_child": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "generated_commit::receive"
+    }
+  },
+  "source_revision": "5ca03e946168beade9ad06aa389fb75a768bcad5",
+  "source_writer": "c3053e78a0ddd867cd302a8c068648fe506a06a79f27100fa2bca5f778168ede",
+  "staged_entry": "1fb34c93a865b8ec0f67bfb47da3ea4097b0d6a099c90bb345b6a08aa294eaa3",
+  "staged_rank": "ca4d9fabf407f902f6880bedd40c6b8d37c5099c1561f690084c94a914aed38f",
+  "staged_writer": "c021ba500e33d1f2c72b027218914facbb33879485b74ab55f3aaa7161cb9697",
+  "strict_join": 494,
+  "strict_parent_application": 1065,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

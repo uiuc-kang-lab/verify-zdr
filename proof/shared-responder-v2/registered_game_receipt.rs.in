@@ -1,0 +1,145 @@
+use application_scheduler::flight_sessions::Out as OriginalReply;
+
+verus! {
+/// The key projection is erased. The registered finish supplies it from the original receiver.
+pub struct GameReceipt {
+    pub check: ReceiptCheck,
+    receive_key: Ghost<Seq<u8>>,
+}
+
+impl<'b> Registered<'b> {
+    pub fn observe_game_receipt<C:client::Primitives,G:TrafficOracle,P:PublicProjection,D:Digest,X:Primitives,A:Handler>(
+        &self,ledger:&mut Ledger<'b,G,P,D,X,A>,
+    )->(out:GameReceipt) where G::Reply:SecondReply,
+        requires self.valid(),old(ledger).valid(),
+        ensures final(ledger).valid(),final(ledger).log()==old(ledger).log(),out.certified::<X,C>(),
+            !old(ledger).base().matches(self.grant()) ==> *final(ledger)==*old(ledger),
+            (out.result() is Installed)==(old(ledger).base().matches(self.grant()) &&
+                mixed_receipt::receipt_origin::installs(*old(ledger),*final(ledger),self.grant().seat())),
+            out.result() matches ReceiptCheck::Installed{ciphertext,returned,expected:_,equal:_,installation} ==> ({
+                let s=self.grant().seat();let b=old(ledger).base().view().at(s);
+                let a=final(ledger).base().view().at(s);let event=a.applications().last();
+                &&& installation@.grant()==self.grant() && installation@.identity()==self.identity()
+                &&& out.key()==b.receiver().receive_key() && application_scheduler::opened_response::<X>(out.key(),ciphertext@,b.id(),b.limit())
+                &&& ciphertext@==b.prefix(application_scheduler::application_lane::Side::Client).skip(4)
+                &&& a.receipt_wire()==installation@.observed().wire()
+                &&& a.applications()==b.applications().push(event)
+                &&& event.0.channel==application_scheduler::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver::Input::InitiatorReceive
+                &&& (event.0.session,event.0.context)==self.grant().address()
+                &&& event.1 matches application_scheduler::flight_sessions::In::ReceiveResponse(v) && v@==ciphertext@
+                &&& event.2==OriginalReply::Receipt(returned)
+            }),
+    {
+        let key=Ghost(ledger.base().view().at(self.grant().seat()).receiver().receive_key());
+        let check=self.observe_receipt::<C,G,P,D,X,A>(ledger);
+        GameReceipt{check,receive_key:key}
+    }
+}
+
+impl GameReceipt {
+    pub closed spec fn result(&self)->ReceiptCheck { self.check }
+    pub closed spec fn key(&self)->Seq<u8> { self.receive_key@ }
+    pub open spec fn certified<K:Primitives,C:client::Primitives>(&self)->bool {
+        &&& self.result().certified::<C>()
+        &&& self.result() matches ReceiptCheck::Installed{ciphertext,..} ==>
+            K::open_model(self.key(),0,Seq::empty(),ciphertext@).is_some()
+    }
+
+    /// Exact condition for the recorded port result to implement the issued rule at this cell.
+    pub proof fn source_output<K:Primitives,C:client::Primitives>(&self,used:bool)
+        requires self.certified::<K,C>(),self.result() is Installed,
+        ensures ({
+            let input=self.result()->Installed_ciphertext@;let digest=self.result()->Installed_returned;
+            let origin=self.result()->Installed_installation@.observed();
+            let t=issued_receipt_term::selected::<K,C>(used,0,self.key(),input);
+            let typed=issued_receipt_term::typed::<K,C>(used,0,self.key(),input);
+            &&& t.spent && t.attempted_open==!used
+            &&& t.plaintext==if used {None}else{K::open_model(self.key(),0,Seq::empty(),input)}
+            &&& (typed==OriginalReply::Receipt(digest))==(!used && self.result()->Installed_equal)
+            &&& (t.wire==Some(origin.wire()))==(!used && self.result()->Installed_equal)
+        }),
+    {
+        let input=self.result()->Installed_ciphertext@;let digest=self.result()->Installed_returned;
+        let origin=self.result()->Installed_installation@.observed();
+        let typed=issued_receipt_term::typed::<K,C>(used,0,self.key(),input);
+        issued_receipt_term::output_law::<K,C>(used,0,self.key(),input,typed);
+        assert(confined_boundary::offer::word_bytes(32)==seq![0u8,0,0,32]) by(compute);
+        assert(origin.wire()==seq![0u8,0,0,32]+digest@);
+        if !used && origin.wire()==seq![0u8,0,0,32]+C::digest(input)@ {
+            assert(origin.wire().skip(4) =~= C::digest(input)@);
+            assert(origin.wire().skip(4) =~= digest@);
+            assert(digest =~= C::digest(input));
+        }
+    }
+
+    /// The real V2 read calls and the application port identify the compared ciphertext.
+    pub proof fn compare_read<'p,'b,K:Primitives,C:client::Primitives,N:RawPort,R:ApplicationRoute,H:Checkpoint>(
+        &self,app:&Sessions<'p,C,N,R,H,Deferred<'b>>,socket:&OpenSocket,
+    )
+        requires self.certified::<K,C>(),self.result() is Installed,app.valid(),
+            connected(*app,socket.address(),self.result()->Installed_installation@.identity()),
+            app.seats()[socket.address() as int].account() is Active,
+            app.seats()[socket.address() as int].account()->Active_0.receipt_write().is_some(),
+        ensures ({
+            let obs=self.result()->Installed_installation@;let w=app.seats()[socket.address() as int].account()->Active_0;
+            let reader=w.reader();let payload=reader.wire().skip(4);let ack=w.ack().unwrap();let i=ack.cut().len()-1;
+            let wire=w.receipt_write().unwrap().wire();let g=obs.grant();
+            &&& reader.calls()==seq![reader.header(),(payload.len(),payload,true)]
+            &&& payload==w.response().unwrap().ciphertext() && ack.digest()==C::digest(payload)
+            &&& 0<=i<app.log().len() && app.log()[i]==ack.cut().last()
+            &&& app.log()[i].0==Call{channel:Input::InitiatorReceive,session:g.address().0,context:g.address().1}
+            &&& app.log()[i].1 matches Payload::Deliver(v) && v@==payload
+            &&& app.log()[i].2 matches Answer::Receipt(d) && d@==ack.digest()@
+            &&& wire==seq![0u8,0,0,32]+C::digest(payload)@
+            &&& (wire==obs.observed().wire())==(self.result()->Installed_returned==C::digest(payload))
+            &&& payload==self.result()->Installed_ciphertext@ ==> ((wire==obs.observed().wire())==self.result()->Installed_equal)
+        }),
+    {
+        let n=socket.address();let obs=self.result()->Installed_installation@;obs.compare_order(app,socket);
+        let seat=app.seats()[n as int];let w=seat.account()->Active_0;let reader=w.reader();
+        assert(seat.valid::<C>(app.log()));assert(w.valid::<C>());
+        let cipher=w.response().unwrap().ciphertext();let ack=w.ack().unwrap();
+        assert(owned_application::passed(reader,cipher,61466));
+        assert(confined_boundary::offer::word_bytes(cipher.len() as u32).len()==4);
+        assert(reader.wire().skip(4) =~= cipher);
+        assert(reader.body(true)==(cipher.len(),cipher,true));
+        assert(ack.valid::<C,H>(w.order(),w.grant().unwrap(),w.response().unwrap()));
+        let i=ack.cut().len()-1;
+        assert(ack.cut().is_prefix_of(app.log()));
+        assert(app.log()[i]==ack.cut()[i]);
+    }
+
+    /// Apply to the returned write from an actual registered step, for any partial transfer.
+    pub proof fn written_bytes<'p,'b,K:Primitives,C:client::Primitives,N:RawPort,R:ApplicationRoute,H:Checkpoint>(
+        &self,app:&Sessions<'p,C,N,R,H,Deferred<'b>>,socket:&OpenSocket,ret:&mixed_receipt::Return,
+    )
+        requires self.certified::<K,C>(),self.result() is Installed,app.valid(),
+            connected(*app,socket.address(),self.result()->Installed_installation@.identity()),
+            app.seats()[socket.address() as int].account() is Active,
+            app.seats()[socket.address() as int].account()->Active_0.receipt_write().is_some(),
+            ret.exact(socket.address(),app.receipt_window(socket.address())),
+        ensures ret matches mixed_receipt::Return::Write{address,offered,raw,bytes} ==> ({
+            let w=app.seats()[socket.address() as int].account()->Active_0;let wr=w.receipt_write().unwrap();
+            let body=w.reader().wire().skip(4);let start=wr.cursor() as int;let end=start+bytes.len();
+            let old_wire=self.result()->Installed_installation@.observed().wire();
+            &&& address==socket.address() && end<=36 && offered==wr.limit()-start
+            &&& bytes@==(seq![0u8,0,0,32]+C::digest(body)@).subrange(start,end)
+            &&& (end<=4 || (body==self.result()->Installed_ciphertext@ && self.result()->Installed_equal))
+                ==> bytes@==old_wire.subrange(start,end)
+            &&& raw matches mixed_receipt::RawWrite::Error(_) ==> bytes.len()==0
+        }),
+    {
+        self.compare_read::<K,C,N,R,H>(app,socket);
+        let w=app.seats()[socket.address() as int].account()->Active_0;
+        let wr=w.receipt_write().unwrap();let start=wr.cursor() as int;let old_wire=self.result()->Installed_installation@.observed().wire();
+        if let mixed_receipt::Return::Write{raw,bytes,..}=ret {
+            let end=start+bytes.len();
+            assert(app.receipt_writer(socket.address())==Some(wr));
+            assert(wr.valid());
+            assert(bytes@ =~= wr.wire().subrange(start,end));
+            assert(confined_boundary::offer::word_bytes(32)==seq![0u8,0,0,32]) by(compute);
+            if end<=4 {assert(old_wire.subrange(start,end) =~= wr.wire().subrange(start,end));}
+        }
+    }
+}
+}

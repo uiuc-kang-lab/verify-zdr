@@ -1,0 +1,193 @@
+{
+  "immutable_aws_replay": {
+    "cabundle_then_leaf_validity_seconds": [
+      [
+        1572269285,
+        2519044085
+      ],
+      [
+        1679818855,
+        1681550455
+      ],
+      [
+        1679939458,
+        1680436257
+      ],
+      [
+        1679968850,
+        1680055250
+      ],
+      [
+        1680004557,
+        1680015360
+      ]
+    ],
+    "document_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "inclusive_freshness_seconds": [
+      1680004531,
+      1680004860
+    ],
+    "inclusive_path_window": [
+      1680004557,
+      1680015360
+    ],
+    "intersection_seconds": [
+      1680004557,
+      1680004860
+    ],
+    "original_signed_cose_preimage_verified": true,
+    "original_single_instant_path_and_freshness_agreements": 304,
+    "outside_freshness_by_one_second_and_overflow_rejected": true,
+    "outside_path_by_one_second_rejected": true,
+    "reversed_path_window_rejected": true,
+    "root_is_first_der": true,
+    "root_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "service_document_result": "Document",
+    "timestamp_ms": 1680004560937
+  },
+  "inputs_sha256": {
+    "proof/attestation-clock-window/README.md": "f3a3b4165ff54572882578e91e3ebe05f319ead02cd5524abd7a23b11238f05e",
+    "proof/attestation-clock-window/archive.rs": "abe4682f21ba87f9048d12dba8be23b56320b1115013072c6bcc6f3400d73151",
+    "proof/attestation-clock-window/check.py": "357d89672c6a19997f0347e69a717ea90695a557d79e49f271665dc4197a5833",
+    "proof/attestation-clock-window/window.rs": "df1cb942be619bc62c9fe29c936d8a10f65af0ffcee03b6fa522b3bd8254bf32",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/examples/verify-public-offer/approval.rs": "9c40731f2408150fd24769db73cf7914dfd3d53ad4bfcf34303b93f87a38651a",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "tee/nitro/tests/fixtures/aws-attestation/provenance.json": "13c5c0d2ca5bb21ceb920502b79c796ef6d6387173f10d1c0b67419533195adb"
+  },
+  "parents_sha256": {
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb"
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "accept reversed path interval": {
+      "diagnostics": [
+        "invariant not satisfied before loop"
+      ],
+      "theorem": "attestation_path::verify_window"
+    },
+    "drop early observer bound": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "theorem": "clock_window::fresh_at"
+    },
+    "drop late observer bound": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "theorem": "clock_window::fresh_at"
+    },
+    "drop upper CA validity": {
+      "diagnostics": [
+        "invariant not satisfied at end of loop body"
+      ],
+      "theorem": "attestation_path::verify_window"
+    },
+    "drop upper leaf validity": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "theorem": "attestation_path::verify_window"
+    },
+    "omit same output binding": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "theorem": "clock_window::qualified_at"
+    },
+    "omit upper COSE freshness": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "theorem": "attestation_acceptance::verify_window"
+    },
+    "replace original offer bytes": {
+      "diagnostics": [
+        "precondition not satisfied"
+      ],
+      "theorem": "clock_window::qualified_at"
+    },
+    "trust a clock that may go backwards": {
+      "diagnostics": [
+        "precondition not satisfied"
+      ],
+      "theorem": "clock_window::bracketed_read"
+    },
+    "use unconnected signature authority": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "theorem": "clock_window::retimed_path"
+    }
+  },
+  "staged_boundary_sha256": {
+    "agreement.rs": "eabda109ef4610591f2a35acea9d24cfacf0feeffdb3670538487132446fee99",
+    "artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "attestation_acceptance.rs": "5092a9610da6e6a7a21b41382cf362c891dcef99685687df310fd4f73d87abd9",
+    "attestation_der.rs": "9f08d6d46e65c904395420cd946e4dc8b9d635c13ed31adc82ff76ccf97ded53",
+    "attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "attestation_path.rs": "8ab553da3701c3ab2ce144e446761a7b88ded6249dd6cc463da263aaa5b51a4a",
+    "binding_experiment.rs": "2e4fe2e6cbcf0b600ef1455fb56086400b989aa03cbba4bfba2a6048ace573ef",
+    "binding_game.rs": "f109b682d8f268ac425b281ac17e00a94227ee32b701a4d7725663a915745ccf",
+    "binding_monitor.rs": "3a447969b867cc5109bffb1b1a1fde70abb8cc535920638712f878bfa45fb83b",
+    "challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "client.rs": "7ab4cf7af8751b186513d766492b600381937cd2e4833f3dccb18d3930b25f51",
+    "clock_window.rs": "df1cb942be619bc62c9fe29c936d8a10f65af0ffcee03b6fa522b3bd8254bf32",
+    "composition.rs": "d1377ecebbe265e9623bfe8606f644cf02936402146533f84d7b3da101e78a4a",
+    "confidentiality.rs": "95722bff7c215e2b6968e33766e7b3104c431d210e270242bd560601b8cd0bf1",
+    "crypto_bridge.rs": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8",
+    "effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "entropy.rs": "f11a71fc9830ffaae4e5c1fb7ca5c665f52aff007587eef4a893bccdff34a1b4",
+    "entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "entropy_sampling.rs": "de494e06eacadd7474f52af7ec78480b3a1eef177b04a2ec1644c55a012a1056",
+    "finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "freshness.rs": "60b8de1198ec4ac23c29643e5358d96b8e27e0e97c973745df3666d1ced7db6a",
+    "handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "lib.rs": "b88dba9c492484cb79470a5aa07deb8c5e83b17dc5d3ff91817485571847130c",
+    "lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "nitro_client.rs": "205509c608d60365706090011a90f3c2708a64769e17dbf3f998775ff8de119d",
+    "noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf",
+    "offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "offer_qualification.rs": "941177747ff3291065a3734baf67df188f1033bff6d441ba5d1c1cfa39a9cc82",
+    "online_distribution.rs": "98d5cbc77c7494ec36f4ff31e1850c8b809f6a150e37f1a57919f6c0981507a4",
+    "online_entropy.rs": "411f921e17171c6a71f7371506bf6a9ecb361450351d7296032d77b08e975f72",
+    "online_extract.rs": "49f57817a832c6294d017c59cba7dcf73f31b8ea9064f69e68a9acdfe2cd0ef4",
+    "online_loss.rs": "15227e433e1fd4097fa14300dc640b803afb85721549a02becf752d7f0e07000",
+    "online_oracle.rs": "3321ac3be2c976f2ba37186caef0676db8b6514ce74f41c44a3e254454e51be9",
+    "online_policy.rs": "4cab4e0ddb39c5eb4a467ece8cac5d64860063c853451180f1bbb2e51aff2989",
+    "p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37",
+    "packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a",
+    "policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6",
+    "public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "receipt_channel_trace.rs": "a3b52a47378b8b1f1885ef98e2ca02b0de2d6b06334f6a1b8c20aaaf76393171",
+    "receipt_demand.rs": "9e94d8ac961b0881c3116c36e484fa5667bc92f8b32b38b7d46d8ed79db40b66",
+    "receipt_experiment.rs": "125100c94e475deebf44852ed5e16738ec311b3be78e0e5b5d3e89ab1e1e0b45",
+    "receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "receipt_schedule.rs": "210c520c19ddfa9cf14bd2bcca2865f5ab7d2beebb76fe19817bb42ce8e092a8",
+    "records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "responder_reuse.rs": "7cd1517bd9ddd26603f4fec67ae2d0a25606a900e43ea0c56b6cd1ae0731dd93",
+    "server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541",
+    "stdout.rs": "4da20eb00ed2a2c4be972ebf67acdb43619027c332991c20d7c5e13e8f8f98c7",
+    "stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "transcript.rs": "ffb4815d2614cfb82217b5cbd811cf5e181fbd12c25708080453cc491aa9f9a7"
+  },
+  "strict_boundary_and_interval": 700,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

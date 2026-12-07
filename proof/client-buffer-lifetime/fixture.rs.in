@@ -1,0 +1,159 @@
+// All data and callbacks in this portable fixture are public and synthetic.
+// The recording wrappers log normal entry and return around the original owner.
+extern crate zeroize as real_zeroize;
+extern crate owner_life;
+use std::{cell::RefCell, io::{self,Read,Write}, ops::{Deref,DerefMut}};
+
+#[path="PRODUCTION_MEMORY"] mod memory;
+use owner_life::{Event,Owner};
+
+#[derive(Clone,Copy,Debug,PartialEq)]
+enum PathCase { ReadError, LargeInput, Utf8Error, TokenError, Oversize, EffectError,
+    InvalidCode, ShortRecord, LongErrorRecord, Rejected, Cancelled, Failed, OutputError, Success }
+
+thread_local! {
+    static CASE: RefCell<PathCase> = const { RefCell::new(PathCase::Success) };
+    static LOG: RefCell<Vec<(u8,Event)>> = const { RefCell::new(Vec::new()) };
+}
+fn case()->PathCase { CASE.with(|v| *v.borrow()) }
+fn emit(id:u8,e:Event) {LOG.with(|v| v.borrow_mut().push((id,e)));}
+fn fault()->io::Error { io::Error::other("public fixture error") }
+
+struct Observed<T> {id:u8,inner:Option<T>}
+impl<T> Observed<T> {
+    fn new(id:u8,n:usize,inner:T)->Self {
+        emit(id,Event::Allocate(n.try_into().unwrap()));
+        Self{id,inner:Some(inner)}
+    }
+}
+impl<T> Drop for Observed<T> {
+    fn drop(&mut self) {
+        emit(self.id,Event::BeginDrop);
+        drop(self.inner.take());
+        emit(self.id,Event::FinishDrop);
+    }
+}
+struct Zeroizing<T:real_zeroize::Zeroize>(Observed<real_zeroize::Zeroizing<T>>);
+impl<T:real_zeroize::Zeroize> Zeroizing<T> {
+    fn new_for(id:u8,extent:usize,inner:T)->Self {
+        Self(Observed::new(id,extent,real_zeroize::Zeroizing::new(inner)))
+    }
+}
+impl<T:real_zeroize::Zeroize> Deref for Zeroizing<T> {
+    type Target=T;
+    fn deref(&self)->&T {self.0.inner.as_ref().unwrap()}
+}
+impl<T:real_zeroize::Zeroize> DerefMut for Zeroizing<T> {
+    fn deref_mut(&mut self)->&mut T {self.0.inner.as_mut().unwrap()}
+}
+struct SecretBuffer(Observed<memory::SecretBuffer>);
+impl SecretBuffer {
+    fn new_for(id:u8,len:usize)->Self {Self(Observed::new(id,len,memory::SecretBuffer::new(len)))}
+    fn len(&self)->usize {self.0.inner.as_ref().unwrap().len()}
+    fn as_slice(&self)->&[u8] {self.0.inner.as_ref().unwrap().as_slice()}
+    fn as_mut_slice(&mut self)->&mut[u8] {self.0.inner.as_mut().unwrap().as_mut_slice()}
+}
+const RESPONSE_HEADER:usize=10;
+const MAX_INPUT:usize=16384;
+const MAX_NEW_TOKENS:usize=256;
+const MAX_RECORD_BYTES:usize=61466;
+#[derive(Debug)] enum Error {Protocol}
+enum ServiceError {Rejected}
+enum Failure {Length}
+struct Checked<I>(I);
+impl<I> Checked<I> {fn new(x:I)->Self {Self(x)}}
+struct StreamIo<S>(S);
+struct ReceiptHash;
+struct Session(u32,u32);
+impl Session {
+    fn into_established(self)->Self {self}
+    fn limits(&self)->(u32,u32) {(self.0,self.1)}
+}
+type ClientSession=Session;
+fn failed<T>(_:T)->io::Error {fault()}
+fn effect_failed(_:effects::Error)->io::Error {fault()}
+struct PromptSource<I>(I);
+
+// Substitute only these I/O and crypto effects. The buffer owner operations
+// in request, encode_request and from_adapter_parts below are production Rust.
+mod effects {
+    use super::*;
+    pub enum Error {Channel(Failure),Other}
+    pub struct Report {pub result:Result<(u8,usize),Error>}
+    pub fn request<I,T,D>(_:&mut I,_:T,id:&[u8;8],_:&[u8],_:&mut[u8],_:&mut[u8],_:&mut[u8],plain:&mut[u8])->Report {
+        let (code,n)=match case() {
+            PathCase::EffectError=>return Report{result:Err(Error::Other)},
+            PathCase::InvalidCode=>(4,10),PathCase::ShortRecord=>(0,9),PathCase::LongErrorRecord=>(2,11),
+            PathCase::Rejected=>(1,10),PathCase::Cancelled=>(2,10),PathCase::Failed=>(3,10),
+            _=>(0,plain.len()),
+        };
+        plain[..n].fill(53);
+        plain[0]=2;
+        plain[1..9].copy_from_slice(id);
+        if n>=10 {plain[9]=code;}
+        Report{result:Ok((code,n))}
+    }
+}
+mod confined_boundary {
+    pub mod prompt {
+        use super::super::*;
+        pub fn read_to_limit<I:Read>(reader:&mut PromptSource<I>,out:&mut[u8])->io::Result<Option<usize>> {
+            if case()==PathCase::ReadError {return Err(fault());}
+            let used=reader.0.read(out)?;
+            Ok(if used==out.len() {None} else {Some(used)})
+        }
+    }
+}
+RESPONSE_TYPE
+mod protocol { use super::*;
+REQUEST_FUNCTION
+ENCODE_FUNCTION
+}
+READ_PROMPT
+fn release_response<W:Write>(status:ResponseStatus,_body:&[u8],open:impl FnOnce()->io::Result<W>)->io::Result<()> {
+    emit(4,Event::Observe);
+    if status!=ResponseStatus::Complete {return Err(fault());}
+    let _=open()?;
+    if case()==PathCase::OutputError {Err(fault())} else {Ok(())}
+}
+fn run_suffix(reader:io::Cursor<Vec<u8>>,tokens:usize,mut stream:io::Cursor<Vec<u8>>,session:Session)
+    ->Result<(),Box<dyn std::error::Error>> {
+CLI_SUFFIX
+}
+#[cfg(negative_use_after_move)]
+fn invalid_move(b:SecretBuffer)->usize {let _owner=Response::from_adapter_parts(b,0);b.len()}
+#[cfg(negative_escape_borrow)]
+fn invalid_borrow(r:Response)->&'static[u8] {r.body()}
+
+fn trial(kind:PathCase,size:usize,max_response:usize) {
+    CASE.with(|c|*c.borrow_mut()=kind);
+    LOG.with(|l|l.borrow_mut().clear());
+    let mut input=vec![b'x';size];
+    if kind==PathCase::Utf8Error {input[0]=0xff;}
+    let max_request=if kind==PathCase::Oversize {0}else{16392};
+    let r=run_suffix(io::Cursor::new(input),if kind==PathCase::TokenError {0}else{1},
+                     io::Cursor::new(Vec::new()),Session(max_request,max_response as u32));
+    assert_eq!(r.is_ok(),kind==PathCase::Success);
+    let log=LOG.with(|l|l.borrow().clone());
+    let mut owners=[Owner::Unborn;5];
+    for (id,e) in &log {
+        let slot=&mut owners[*id as usize];
+        *slot=owner_life::step(*slot,*e).expect("an owner was credited more than once or moved after drop");
+    }
+    assert!(owners.iter().all(|s|matches!(s, Owner::Unborn|Owner::Released(_))));
+    let compact=log.iter().map(|(id,e)|match e {
+        Event::Allocate(n)=>format!("a{id}:{n}"), Event::BeginDrop=>format!("b{id}"),
+        Event::FinishDrop=>format!("f{id}"), Event::MoveToResponse=>format!("m{id}"),
+        Event::Observe=>format!("o{id}"),
+    }).collect::<Vec<_>>().join(",");
+    println!("{kind:?} {size} {max_response} {compact}");
+}
+fn main() {
+    use PathCase::*;
+    for kind in [ReadError,LargeInput,Utf8Error,TokenError,Oversize,EffectError,InvalidCode,ShortRecord,
+                 LongErrorRecord,Rejected,Cancelled,Failed,OutputError,Success] {
+        trial(kind, if kind==LargeInput {16385}else{16}, 32);
+    }
+    trial(Success,0,0);
+    trial(Success,16384,61440);
+}

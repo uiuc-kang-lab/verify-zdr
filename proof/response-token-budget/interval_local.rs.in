@@ -1,0 +1,371 @@
+use std::cell::{Cell, RefCell};
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+use response_token_budget::{interval_policy, public_sizing_driver as sizing};
+
+#[derive(Debug, PartialEq)]
+enum PublicReturn {
+    ResponseBytes { socket: usize, requested: usize, bytes: Vec<u8> },
+    ResponseAck { socket: usize, applied: bool },
+    ReceiptFrame { socket: usize, bytes: Vec<u8> },
+}
+
+struct Transcript {
+    wire_returns: Vec<PublicReturn>,
+    first_ciphertext_bytes: usize,
+    first_prefix: Vec<u8>,
+    second_prefix: Vec<u8>,
+    private_records: [Vec<u8>; 2],
+}
+
+macro_rules! sample {
+    (real, $driver:ident, $app:expr, $journal:expr, $deadlines:expr, $poll:expr, $word:expr, $cursor:expr) => {{
+        let (outcome, bytes, delivered, _) =
+            sizing::source_step(&mut $driver, $app, $journal, $deadlines, $poll, $word).expect("public selection");
+        (outcome, bytes, delivered)
+    }};
+    (comparison, $driver:ident, $app:expr, $journal:expr, $deadlines:expr, $poll:expr, $word:expr, $cursor:expr) => {{
+        match sizing::step(&mut $driver, $app, $journal, $poll, $cursor) {
+            sizing::Step::Returned(outcome, bytes, delivered, _) => (outcome, bytes, delivered),
+            _ => panic!("expected addressed public selection"),
+        }
+    }};
+}
+
+macro_rules! check_cursor {
+    (real, $cursor:expr, $consumed:expr) => { assert_eq!($cursor.consumed(), 0); };
+    (comparison, $cursor:expr, $consumed:expr) => { assert_eq!($cursor.consumed(), $consumed); };
+}
+
+fn check_public_reads(reads: &[sizing::Public]) {
+    assert_eq!(reads.len(), 2);
+    assert_eq!((reads[0].socket, reads[0].enabled, reads[0].width, reads[0].bytes.as_slice()),
+               (0, true, 2, &[0u8, 0][..]));
+    assert_eq!((reads[1].socket, reads[1].enabled, reads[1].width, reads[1].bytes.as_slice()),
+               (1, true, 4, &[0u8, 0, 0, 26][..]));
+}
+
+macro_rules! check_stop {
+    (real, $driver:ident, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr) => {{
+        assert!(sizing::source_step(&mut $driver, $app, $journal, $deadlines, Some(0), 0).is_none());
+        check_public_reads($driver.reads());
+    }};
+    (comparison, $driver:ident, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr) => {{
+        assert!(matches!(sizing::step(&mut $driver, $app, $journal, Some(0), $cursor), sizing::Step::Stopped));
+        check_public_reads($driver.reads());
+        assert_eq!(($cursor).consumed(), 32);
+        // A fresh policy still has a next action, but only three unused bits.
+        let mut fresh = sizing::Driver::new(sizing::RegisteredPair);
+        assert!(matches!(sizing::step(&mut fresh, $app, $journal, Some(0), $cursor), sizing::Step::Exhausted));
+        assert!(fresh.reads().is_empty());
+        assert_eq!(($cursor).consumed(), 32);
+    }};
+}
+
+// Record actual response transfers and acknowledgments in caller order.
+// Each next read uses only the accumulated public header or remaining frame size.
+macro_rules! progress {
+    ($app:ident, $log:ident, $socket:expr, $count:expr) => {{
+        let requested = $count;
+        let bytes = $app.progress($socket, Lane::Response, requested);
+        $log.push(PublicReturn::ResponseBytes { socket: $socket, requested, bytes: bytes.clone() });
+        bytes
+    }};
+}
+
+macro_rules! acknowledge {
+    ($app:ident, $log:ident, $socket:expr) => {{
+        let applied = $app.returned($socket, Lane::Response, true);
+        $log.push(PublicReturn::ResponseAck { socket: $socket, applied });
+        applied
+    }};
+}
+
+macro_rules! finish_frame {
+    ($app:ident, $log:ident, $socket:expr, $context:expr, $prefix:expr, $ciphertext:expr) => {{
+        let mut header = $prefix.clone();
+        $log.push(PublicReturn::ResponseBytes { socket: $socket, requested: header.len(), bytes: header.clone() });
+        if header.len() < 4 {
+            assert!(!acknowledge!($app, $log, $socket));
+            header.extend(progress!($app, $log, $socket, 4 - header.len()));
+        }
+        let length = u32::from_be_bytes(header.as_slice().try_into().unwrap()) as usize;
+        assert!((26..=61466).contains(&length));
+        assert!(acknowledge!($app, $log, $socket));
+        let mut body = Vec::new();
+        while body.len() < length {
+            let count = (length - body.len()).min(8);
+            let fragment = progress!($app, $log, $socket, count);
+            assert_eq!(fragment.len(), count);
+            body.extend(fragment);
+        }
+        assert!(acknowledge!($app, $log, $socket));
+        assert!(acknowledge!($app, $log, $socket));
+        assert_eq!(body, $ciphertext);
+        let frame = [header, body].concat();
+        assert!(matches!(receive(&mut $app, Place::Client($socket), &frame), ReadEnd::Packet(ResultKind::Published)));
+        let receipt = wire(&mut $app, $socket, Lane::Receipt, Some(true));
+        $log.push(PublicReturn::ReceiptFrame { socket: $socket, bytes: receipt.clone() });
+        check_receipt(&frame, &receipt);
+        assert!(matches!(receive(&mut $app, Place::Receipt($context), &receipt), ReadEnd::Receipt(true)));
+    }};
+}
+
+macro_rules! exercise_interval {
+    ($mode:ident, $app:ident, $journal:ident, $deadlines:ident, $audit:ident, $sinks:ident) => {{
+        let bits: [bool; 35] = std::array::from_fn(|i| i == 13 || i == 15);
+        let mut cursor = response_token_budget::fair_cursor::Cursor::new(&bits);
+        let mut driver = sizing::Driver::new(sizing::RegisteredPair);
+        let mut wire_returns = Vec::new();
+        let calls = $audit.borrow().raw_calls;
+        let (outcome, first_prefix, delivered) = sample!($mode, driver, &mut $app, &mut $journal, &mut $deadlines,
+                                                            Some(1), 5, &mut cursor);
+        check_cursor!($mode, cursor, 16);
+        assert_eq!(outcome, Some(ResultKind::Published));
+        assert_eq!(first_prefix, [0, 0]);
+        assert!(!delivered);
+        assert_eq!($audit.borrow().raw_calls, calls + 1);
+        let (context, operand, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+        assert_eq!(context, 1);
+        assert_eq!(ciphertext.len(), operand.len() + 16);
+        finish_frame!($app, wire_returns, 0, 1, first_prefix, ciphertext);
+        assert!($sinks.iter().all(|s| s.borrow().is_empty()));
+
+        let before_second = $audit.borrow().raw_calls;
+        let (outcome, second_prefix, delivered) = sample!($mode, driver, &mut $app, &mut $journal, &mut $deadlines,
+                                                             Some(0), 0, &mut cursor);
+        check_cursor!($mode, cursor, 32);
+        assert_eq!(outcome, Some(ResultKind::Published));
+        assert_eq!(second_prefix, [0, 0, 0, 26]);
+        assert!(delivered);
+        assert_eq!($audit.borrow().raw_calls, before_second + 1);
+        assert_eq!($sinks[0].borrow().len(), 1);
+        assert!($sinks[1].borrow().is_empty());
+        let (other_context, _, other_ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+        assert_eq!(other_context, 0);
+        finish_frame!($app, wire_returns, 1, 0, second_prefix, other_ciphertext);
+        assert!(!$app.complete(0).0);
+        assert!($app.complete(1).0);
+        assert!(!$app.complete(1).0);
+        assert_eq!($sinks[0].borrow().len(), 1);
+        assert_eq!($sinks[1].borrow().len(), 1);
+        let before_short = $audit.borrow().raw_calls;
+        check_stop!($mode, driver, &mut $app, &mut $journal, &mut $deadlines, &mut cursor);
+        assert_eq!($audit.borrow().raw_calls, before_short);
+        let first = $sinks[0].borrow()[0].clone();
+        let second = $sinks[1].borrow()[0].clone();
+        assert_eq!(&first[..10], &[2,0,0,0,0,0,0,0,0,0]);
+        assert!(first.len() > 10);
+        assert_eq!(second, [2,0,0,0,0,0,0,0,0,2]);
+        Transcript { wire_returns, first_ciphertext_bytes: ciphertext.len(), first_prefix, second_prefix, private_records: [first, second] }
+    }};
+}
+
+#[derive(Debug, PartialEq)]
+struct HeaderTrial {
+    wire_returns: Vec<PublicReturn>,
+    returned: [u8; 4],
+    private: Vec<u8>,
+}
+
+enum HeaderSource {
+    Interval(u16),
+    Recorded(Option<u16>),
+}
+
+// Native test host for one issued socket-zero header read.
+struct HeaderHost;
+impl mixed::MixedHost for HeaderHost {
+    type A = ();
+    type AView = ();
+    type Config = ();
+    fn select(&self, past: &[mixed::Past], signal: &[u8]) -> mixed::Move<()> {
+        let enabled = match signal {
+            [0] if past.is_empty() => false,
+            [4] if past.is_empty() || (past.len() == 1 && past[0].signal == [0]) => true,
+            _ => panic!("unexpected header fixture history or signal"),
+        };
+        mixed::Move::At(mixed::Action::Submit(0, enabled, 4))
+    }
+}
+
+macro_rules! direct_header {
+    (real, $app:expr, $journal:expr, $deadlines:expr, $input:expr) => {{
+        match $input {
+            HeaderSource::Interval(word) => {
+                let (status, bytes, delivered, _) = interval_policy::real_sample(
+                    $app, $journal, $deadlines, 0, true, None, 4, 256, 61440, word);
+                assert_eq!(status, Some(ResultKind::Published));
+                (bytes, delivered)
+            }
+            HeaderSource::Recorded(label) => {
+                let env = MixedCommand(Some((4, None)));
+                let mut driver = mixed::Driver::new(HeaderHost);
+                let out = match label {
+                    None => mixed::source_recorded_unit(&env, &mut driver, $app, $journal, $deadlines).0,
+                    Some(word) => mixed::source_recorded(&env, &mut driver, $app, $journal, $deadlines, word).0,
+                };
+                let (issued, status) = out.expect("issued header submission");
+                assert_eq!(issued.command.signal, [4]);
+                assert_eq!(issued.command.poll, None);
+                assert!(matches!(issued.action, mixed::Move::At(mixed::Action::Submit(0, true, 4))));
+                let mixed::Status::Returned(mixed::Return::Bytes(bytes), delivered) = status else {
+                    panic!("expected submitted header bytes");
+                };
+                assert_eq!(driver.reads().len(), 1);
+                let past = &driver.reads()[0];
+                assert_eq!(past.signal, issued.command.signal);
+                assert!(matches!(past.action, mixed::Action::Submit(0, true, 4)));
+                assert!(matches!(&past.returned, mixed::Return::Bytes(seen) if seen == &bytes));
+                (bytes, delivered)
+            }
+        }
+    }};
+    (comparison, $app:expr, $journal:expr, $deadlines:expr, $word:expr) => {{
+        let bits: [bool; 16] = std::array::from_fn(|i| ($word >> (15 - i)) & 1 != 0);
+        let (status, bytes, delivered, _) = response_token_budget::fair_word::committed_sample(
+            $app, $journal, 0, true, None, 4, 256, 61440, &bits);
+        assert_eq!(status, Some(ResultKind::Published));
+        (bytes, delivered)
+    }};
+}
+
+macro_rules! exercise_nonpublication {
+    ($app:ident, $journal:ident, $deadlines:ident, $audit:ident, $sinks:ident, $expected:expr) => {{
+        let mut driver = mixed::Driver::new(HeaderHost);
+        assert!(!$audit.borrow().quiet);
+        let raw_before = $audit.borrow().raw_calls;
+        let inputs_before = $audit.borrow().response_inputs.len();
+        let sends_before = $audit.borrow().response_rows.len();
+        let seals_before = $audit.borrow().seals.len();
+        for (index, signal) in [0u8, 4].into_iter().enumerate() {
+            let enabled = index == 1;
+            if enabled { $audit.borrow_mut().quiet = true; }
+            let env = MixedCommand(Some((signal, None)));
+            let (issued, result) = mixed::source_recorded_unit(
+                &env, &mut driver, &mut $app, &mut $journal, &mut $deadlines).0.expect("issued header submission");
+            assert_eq!(issued.command.signal, [signal]);
+            assert_eq!(issued.command.poll, None);
+            assert!(matches!(issued.action, mixed::Move::At(mixed::Action::Submit(0, on, 4)) if on == enabled));
+            assert!(matches!(result, mixed::Status::Returned(mixed::Return::Bytes(bytes), false) if bytes.is_empty()));
+            assert_eq!(driver.reads().len(), index + 1);
+            let past = &driver.reads()[index];
+            assert_eq!(past.signal, [signal]);
+            assert!(matches!(past.action, mixed::Action::Submit(0, on, 4) if on == enabled));
+            assert!(matches!(&past.returned, mixed::Return::Bytes(bytes) if bytes.is_empty()));
+            assert_eq!($audit.borrow().raw_calls, raw_before + index);
+            assert_eq!($audit.borrow().response_inputs.len(), inputs_before + index);
+            assert_eq!($audit.borrow().response_rows.len(), sends_before);
+            assert_eq!($audit.borrow().seals.len(), seals_before);
+            assert!($app.progress(0, Lane::Response, 4).is_empty());
+            assert!($app.progress(0, Lane::Receipt, 4).is_empty());
+            assert!(!$app.complete(0).0);
+            assert!($sinks.iter().all(|sink| sink.borrow().is_empty()));
+        }
+        let audit = $audit.borrow();
+        let (context, operand) = audit.response_inputs.last().expect("quiet query");
+        assert_eq!(*context, 1);
+        assert_eq!(operand.as_slice(), $expected);
+    }};
+}
+
+macro_rules! exercise_direct_header {
+    ($mode:ident, $word:expr, $app:ident, $journal:ident, $deadlines:ident, $audit:ident, $sinks:ident) => {{
+        let before = $audit.borrow().raw_calls;
+        let (bytes, delivered) = direct_header!(
+            $mode, &mut $app, &mut $journal, &mut $deadlines, $word);
+        let returned: [u8; 4] = bytes.as_slice().try_into().expect("four bytes returned on the initial read");
+        assert!(!delivered);
+        assert_eq!($audit.borrow().raw_calls, before + 1);
+        let (context, operand, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+        assert_eq!(context, 1);
+        assert_eq!(ciphertext.len(), operand.len() + 16);
+        assert_eq!(u32::from_be_bytes(returned) as usize, ciphertext.len());
+        let mut wire_returns = Vec::new();
+        finish_frame!($app, wire_returns, 0, 1, bytes, ciphertext);
+        assert!($app.complete(0).0);
+        assert!(!$app.complete(0).0);
+        assert_eq!($sinks[0].borrow().len(), 1);
+        assert!($sinks[1].borrow().is_empty());
+        let private = $sinks[0].borrow()[0].clone();
+        assert_eq!(&private[..10], &[2,0,0,0,0,0,0,0,0,0]);
+        HeaderTrial { returned, wire_returns, private }
+    }};
+}
+
+#[derive(Clone, Copy)]
+enum Case { Registered, Signaled, Mixed }
+
+include!("signaled_sessions.rs");
+include!("mixed_sessions.rs");
+include!("storage_sessions.rs");
+include!("profiled_common.rs");
+
+pub(super) fn trials(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment) {
+    assert_eq!(interval_policy::decision(0, 256, 61440, 5).selected(), Some(5));
+    let real = source_world::run(weights, model, d, Case::Registered);
+    let committed = comparison_world::run(weights, model, d, Case::Registered);
+    assert_eq!(committed.first_ciphertext_bytes, 31);
+    assert_eq!(real.private_records[0].len() + 16, real.first_ciphertext_bytes);
+    assert_eq!(real.private_records, committed.private_records);
+    assert_eq!(real.first_prefix, committed.first_prefix);
+    assert_eq!(real.second_prefix, committed.second_prefix);
+    let first_difference = real.wire_returns.iter().zip(&committed.wire_returns)
+        .position(|(left, right)| left != right).expect("different returned response frame lengths");
+    assert_eq!(first_difference, 2);
+    for (arm, tail) in [(&real, 32), (&committed, 31)] {
+        assert_eq!(arm.wire_returns[first_difference],
+                   PublicReturn::ResponseBytes { socket: 0, requested: 2, bytes: vec![0, tail] });
+        assert!(matches!(arm.wire_returns[1], PublicReturn::ResponseAck { socket: 0, applied: false }));
+    }
+    println!("interval request_tokens=2 stock_ceiling=256 prefixes=0000,0000001a receipts=4 private_body_bytes={} public_words=5,0 cross_polls=empty,delivered driver=stopped fresh_driver=exhausted first_wire_difference=socket0:header_tail:0020/001f",
+             real.private_records[0].len() - 10);
+    let signaled_real = source_world::run(weights, model, d, Case::Signaled);
+    let signaled_committed = comparison_world::run(weights, model, d, Case::Signaled);
+    for (old, new) in [(&real, &signaled_real), (&committed, &signaled_committed)] {
+        assert_eq!(new.private_records, old.private_records);
+        assert_eq!(new.first_prefix, old.first_prefix);
+        assert_eq!(new.second_prefix, old.second_prefix);
+        assert_eq!(new.first_ciphertext_bytes, old.first_ciphertext_bytes);
+    }
+    println!("signaled host=Echo signals=000102,010104,ee private_polls=1,0 pending_polls=empty,empty outer_frames=2 receipts=4 private_deliveries=4");
+    let mixed_real = source_world::run(weights, model, d, Case::Mixed);
+    let mixed_committed = comparison_world::run(weights, model, d, Case::Mixed);
+    for (old, new) in [(&real, &mixed_real), (&committed, &mixed_committed)] {
+        assert_eq!(new.first_ciphertext_bytes, old.first_ciphertext_bytes);
+        assert_eq!(new.private_records, old.private_records);
+        assert_eq!(new.first_prefix, old.first_prefix);
+        assert_eq!(new.second_prefix, old.second_prefix);
+    }
+    println!("mixed host=FrameReader rows=12 advertised_body_reads={}/{} receipt_lane_bytes=36 addressed_poll_row=10 receipts=4 private_deliveries=4",
+             mixed_real.first_ciphertext_bytes, mixed_committed.first_ciphertext_bytes);
+    let bounded = comparison_world::storage(weights, model, d, StorageMode::Bounded);
+    let on_demand = comparison_world::storage(weights, model, d, StorageMode::OnDemand);
+    assert_eq!(bounded, on_demand);
+    assert_eq!(bounded.private, committed.private_records);
+    println!("comparison_storage same_public_private_rows={} draws=7,5 skipped_wire_offer=b6c1 stopped=true exhausted=true authenticated_receipts=4 private_deliveries=4",
+             bounded.rows.len());
+    let source = source_world::header(weights, model, d, HeaderSource::Interval(0));
+    assert_eq!(source.returned, 32u32.to_be_bytes());
+    assert_eq!(source.private, real.private_records[0]);
+    assert_eq!(source.private.len() - 10, 6);
+    for (word, expected) in [(6u16, 32u32), (36871, 32), (5, 31)] {
+        let chosen = comparison_world::header(weights, model, d, word);
+        assert_eq!(chosen.returned, expected.to_be_bytes());
+        assert_eq!(chosen.private, source.private);
+    }
+    println!("direct_header socket=0 context=1 read=4 cap=61440 ceiling=256 real=32 comparison=6:32,36871:32,5:31 published=4 receipts=4 private_body_bytes=6");
+    let unit = source_world::header(weights, model, d, HeaderSource::Recorded(None));
+    assert_eq!(unit, source);
+    for label in [0u16, u16::MAX] {
+        let legacy = source_world::header(weights, model, d, HeaderSource::Recorded(Some(label)));
+        assert_eq!(legacy, unit);
+    }
+    println!("source_recorded header=00000020 unit=true labels=0,65535 matched_wire_returns={} authenticated_receipts=3 private_deliveries=3",
+             unit.wire_returns.len());
+    source_world::nonpublication(weights, model, d, &unit.private);
+    println!("source_nonpublication socket=0 receipt_context=1 disabled_queries=0 quiet_queries=1 returned_bytes=0,0 response_frames=0 receipt_frames=0 private_deliveries=0");
+}

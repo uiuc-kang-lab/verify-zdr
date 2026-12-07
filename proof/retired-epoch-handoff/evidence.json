@@ -1,0 +1,103 @@
+{
+  "article_sha256": {
+    "alias.rs": "c4fa54f1ce3f210bb8b1375755a50432fb19b1ececc65700e7edcfc2dd0fa5c8",
+    "check.py": "633b359ddce8c59f58a61e242677dcf5d2828832167d4b48c20cdd1e204d8786",
+    "ledger.rs": "05cd7efbb068ec39177bf1929ea497b1302e761eafd2783ea48c5326e2f6251b",
+    "vectors.rs": "e5fcf37cc1105cd133b5f1a5bdfef22e22271da190ee5817d1a8ca3853ed1fec"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "negative_controls": [
+    "omit_partial_last_page",
+    "credit_surviving_reference",
+    "credit_clear_entry",
+    "accept_different_pfn",
+    "allow_same_va_to_hide_another_retired_frame",
+    "accept_wrong_lease",
+    "ignore_unknown_suffix",
+    "ignore_foreign_rewrite",
+    "watch_only_first_alias",
+    "release_without_external_access_conditions"
+  ],
+  "parents_sha256": {
+    "proof/cancelled-worker-lifetime/evidence.json": "999d72c3d740efb7b75e69ed881d4380b01b85f7bb13b51c64c8c130399dbab1",
+    "proof/guest-worker-anonymous-pte/evidence.json": "ede10d97e60679ce7ce24672d15a4fa04dfdd6ea70bf1f1abe593d5f661b5a98",
+    "proof/guest-worker-exit-mm/evidence.json": "486504612744cd1441451ba01b48ecb4ac4834a3531d25c90e16c3682030acb9",
+    "proof/guest-worker-page-release/evidence.json": "84e56c7fad081a7f36626f669d85c475c97aa9618fce2548498c84a350d54c54",
+    "proof/guest-worker-present-pte/evidence.json": "8404c15f4dec467b0a7b577015cb83a7966d23de79b0a3cdd6b246832647c68d",
+    "proof/retired-frame-translations/evidence.json": "8b1aada3323ee754a9b4596941acc59d3f8b714d8b23c04c15bc9f21ba4631a1"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "retired-epoch-handoff-v1",
+  "scope": {
+    "arch_alias_horizon": "after removal supplying the singleton batch until pre-handoff cut",
+    "candidate": "ledger::check",
+    "checks_each_byte_and_stopped_prefix": true,
+    "deployment_safe_reassignment": false,
+    "duplicate_pfns_share_clear": true,
+    "hold_theorem": "ledger::hold_without_clear",
+    "number_of_va_pages": [
+      2,
+      3
+    ],
+    "observed_cancellation_or_reallocation": false,
+    "page_bytes": 4096,
+    "physical_erasure": false,
+    "requires_actual_milestones_and_complete_inventory": true,
+    "requires_all_alias_model_premises": true,
+    "requires_separate_other_epoch_material_disposition": true,
+    "requires_separate_other_vmid_privileged_and_dma_custody": true,
+    "retired_bytes": 8168,
+    "theorem": "alias::release_at_cut",
+    "user_va_bits": 39,
+    "witness": "alias::parked_witness"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "translation_module_sha256": "297a2af7729bae1da9cc077281a44bafe88766062d6d846a91d32561e466f536",
+  "vectors": {
+    "framed": {
+      "accepted": 768,
+      "minimum_edge_bytes": 8,
+      "rejected_variations": 13824,
+      "stopped_before_completion": 9202,
+      "three_page_alignments": 254,
+      "two_page_alignments": 2
+    },
+    "original": {
+      "accepted": 768,
+      "minimum_edge_bytes": 8,
+      "rejected_variations": 13824,
+      "stopped_before_completion": 9202,
+      "three_page_alignments": 254,
+      "two_page_alignments": 2
+    }
+  },
+  "verified": 24
+}

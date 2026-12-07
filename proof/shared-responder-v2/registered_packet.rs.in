@@ -1,0 +1,36 @@
+// Private to the external continuation. An opened packet carries the material
+// from its own issued responder and the ciphertext read on that connection.
+struct OpenedPacket { assignment:Assignment, material:Material, second:Vec<u8>, wire:Vec<u8>, plain:Vec<u8> }
+impl ExternalReady {
+    fn open_packet<K:Aead>(mut self, primitive:&mut K)->(out:Option<OpenedPacket>)
+        requires self.valid(),
+        ensures out.is_some()==({
+            let wire=self.prefix().skip(4);
+            self.state()==ReadState::Ready && 25<=wire.len()<=65535 && K::open_model(self.material().rx(),0,Seq::empty(),wire).is_some()
+        }),
+        out matches Some(p) ==> p.assignment==self.assignment() && p.material==self.material()
+            && p.second@==p.material.second() && self.prefix()==application_frame::frame(p.wire@) && self.prefix().skip(4)==p.wire@
+            && K::open_model(p.material.rx(),0,Seq::empty(),p.wire@)==Some(p.plain@),
+    {
+        OPEN_PACKET
+        Some(OpenedPacket{assignment:self.assignment,material:self.material,second:packet,wire,plain})
+    }
+}
+impl OpenedPacket {
+    fn seal_grant<K:Aead>(self,mut primitive:K,grant:ExternalGrant)->(out:Option<ExternalWriter>)
+        requires self.second@==self.material.second(),
+            K::open_model(self.material.rx(),0,Seq::empty(),self.wire@)==Some(self.plain@),
+        ensures out.is_some()==(grant.who()==self.assignment.owner && grant.binding()==self.assignment.session
+            && grant.transcript()==seq![self.material.first(),self.material.second()] && grant.wire()==self.wire@
+            && grant.request()==self.plain@ && 10<=grant.record().len()<=application_frame::RESPONSE_BODY+10),
+            out matches Some(w) ==> w.valid() && w.assignment()==self.assignment && w.cursor()==0
+                && w.ciphertext()==K::seal_model(self.material.tx(),0,Seq::empty(),grant.record())
+                && w.wire()==application_frame::frame(w.ciphertext()),
+    {
+        let packet=self.second;
+        let wire=self.wire;
+        let plain=self.plain;
+        let empty:[u8;0]=[];assert(empty@ =~= Seq::<u8>::empty());
+        SEAL_GRANT
+    }
+}

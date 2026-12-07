@@ -1,0 +1,87 @@
+{
+  "native_execution": "fragmented request, response and receipt reads, five receipt schedules and an overlapping stopped server read",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "packet_fixture_execution": "both fixed bits, two overlapping clients, byte-for-byte stock requests, responses and receipts, owner-bound private completions, refusal schedules and selected-checkpoint inference, rejection and cancellation",
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "accept_failed_complete_read",
+    "dispatch_before_return",
+    "ignore_response_origin",
+    "receipt_before_server_flush",
+    "release_without_own_digest",
+    "skip_header_limit"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "selected_source": {
+    "staged_boundary_sha256": "0f284d87420f94d9f22be4a613f430e2fe85d66862a16038de7d7b73dd3d04aa",
+    "verified": 765
+  },
+  "source_sha256": {
+    "proof/shared-responder-v2/application_input_steps.rs.in": "eb0bd006265d5c9c9d0e552dfe3a332ac4c5019f2f8271c6e2113ef728184946",
+    "proof/shared-responder-v2/application_read.rs": "9942510e308f970ba5795c7dd880df8e9f2b22f86e42b47c9ce79af7493bfe4b",
+    "proof/shared-responder-v2/application_read_origin.rs.in": "bb0cf8424b3cbbc4f632a6f79cd8122c1b46b524b760f1ae373afbff4785eed2",
+    "proof/shared-responder-v2/application_read_projection.rs": "34298553c9df50e2013dd289490f5c401599ef1a8fd8aabadb3339c553ad75b5",
+    "proof/shared-responder-v2/application_read_vectors.rs": "d9279b5bb9936202312411b91b1758c3e16dc2e0344b2e207d32f38648a65b5d",
+    "proof/shared-responder-v2/check_application_reads.py": "90cf98162c58d8d88ca364f48919cd1d4a4f3a7ff47ba90dde7bb0a1ded81da4",
+    "proof/shared-responder-v2/owned-application-evidence.json": "e6884bf476d85de34f9f217623effa50f01695fa7423bdcc19d48bc1cdb9519f",
+    "proof/shared-responder-v2/stage_application_reads.py": "42940b819a34a34a15ef46f6d0cb1996105fe8fa12a586d84cce74f942883d8e"
+  },
+  "staged_source_sha256": {
+    "application_frame": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "approved_first": "4e750091133fe6dced93bce3c82921a892947e2adc75259b41c46416362b37a8",
+    "client_stream": "85f13d2cf26f963d6684ac26d6abed4a46083588a0910c1dfa5fa66bacf84574",
+    "client_stream_io": "db0793ebda51697b23f197193c08d54ebb2d108e99b6b8950572168263a8aa7e",
+    "confined_boundary": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "confined_inference": "78002b5ef505da8f86fdbc9fccc764b36d47d43d75872d7b243562e6e4365fc5",
+    "confined_producer": "778e826650bc689ce27dd1ce3706f3ad1fdb0fe858e40ec6c5390718797ea225",
+    "external_continuation": "2cd822363fa48026d29e15bc3a063a88777f8fb83278ad2a32f4873ff5fcb154",
+    "issued_inputs": "1d54dad1c6ec0c344b04f8c180c19068b2e19c7ba5ed79c49cb36d8104f8bbc3",
+    "issued_outputs": "3b14d37a04f2bd047fbd3afe4e3b278a1640990d5147452437ad2b3466e274cd",
+    "owned_application": "34c3b73d39eb042bbebca193f4bac3421edf96a89dbd87947267349a245ab2fb",
+    "public_external": "2c6d79fe1c2ab25393b487badebae1bc570cdacde81fe47b4b27d0cf06868de6",
+    "query_driver": "d831403ce49c20190c82d99bb1e3b38ef3ccdc4b7c25436440b7651b155ada67",
+    "run_custody": "a4d0823cc3999825aa256b3d599e5ca323923205ed47c6f2c2d6246871791883",
+    "tokenizer_std_specs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878",
+    "wire_origin": "347d8eb997024936675e6752d130af790bd5dce176b5e613343699a1b064dec1"
+  },
+  "staged_trees_sha256": {
+    "approved_first": "7d825f20ffd95e0897a205a469d5046331c09b4d64aa0378c52eb6f76643ec21",
+    "confined_boundary": "277477b2fbb1b8601c88c03b8c55f9b2f9ab625ce13e24790f27bdf81fa0bac0",
+    "external_continuation": "4025f1727efed005e9bebbec82eae09287a170388770d977cb45d10554e65b63",
+    "owned_application": "97f288fdd8b9ed9cc65aced24ceaadf2ea3224e5abd19de8d8b5ddcbb7e49135",
+    "public_external": "2ec0432ced2c736479df45c06a3c19b3b3e746169298853e3f2b55f340f6fb9b",
+    "run_custody": "36d52f6a0ad90ba3017d1ffb43ee44de4abe6caa1df960293e91d66cd310d487"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 14,
+    "client_stream_io": 14,
+    "confined_boundary": 699,
+    "confined_inference": 444,
+    "confined_producer": 25,
+    "external_continuation": 193,
+    "issued_inputs": 8,
+    "issued_outputs": 23,
+    "owned_application": 62,
+    "public_external": 198,
+    "query_driver": 50,
+    "run_custody": 17,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  }
+}

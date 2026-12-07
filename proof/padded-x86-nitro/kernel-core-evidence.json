@@ -1,0 +1,70 @@
+{
+  "audit_paths": [
+    "off",
+    "quit",
+    "unavailable",
+    "record"
+  ],
+  "boot_hook_records": {
+    "capability": 18,
+    "selinux": 209,
+    "yama": 4
+  },
+  "elf_sha256": "4cf3908bce27ae331654f949f47132586a342ac475807d0ef79e3ca3ec5d22a2",
+  "hook_table_protection": {
+    "clear_mask": 66,
+    "page_size": 4096,
+    "pages": 4608,
+    "start": "0xffffffff81000000"
+  },
+  "inputs_sha256": {
+    "bootstrap-evidence.json": "6429b0315ccf3f89ae77f79c56c3f9c6201d4c38c42bf94ca813ea6382770dc8",
+    "entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "hardening-evidence.json": "7bed7672cfc48979013efaf9550ac6aa1a27d68eade7fa2283dcd618940322fa",
+    "hardening.py": "577868c961caffb485f80aa2f2a280fb166b617bdee9bacea34233192392fb0e",
+    "kernel_core.py": "17b7c80e1366d468ef58be361a3d0dcb7117fc0d84f77c6406d933d64a896f84",
+    "stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2",
+    "worker_lifetime.py": "21959097456560daddc3e464d7945bab035b1332da1fe59682dfda59b35207ea"
+  },
+  "kernel_sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd",
+  "possible_cpus": 2,
+  "refusal_paths": 6,
+  "registration_orders": 16,
+  "rejected_changes": [
+    "0xffffffff811760bc: disabled audit entered record path",
+    "0xffffffff814c5808: built-in hook suppressed generic prctl",
+    "0xffffffff814f76bc: built-in hook suppressed generic prctl",
+    "0xffffffff812eed60: kernel failed to clear dumpability",
+    "0xffffffff8107e85a: different inherited mm flags",
+    "0xffffffff81369155: core path entered dump preparation",
+    "retain writable hook table mappings"
+  ],
+  "security_task_prctl_result": -38,
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f",
+  "symbols": {
+    "__do_sys_prctl": "0xffffffff810a0f20",
+    "__x64_sys_prctl": "0xffffffff810a17b0",
+    "__x86_return_thunk": "0xffffffff81a39de0",
+    "audit_core_dumps": "0xffffffff811760b0",
+    "audit_log_end": "0xffffffff8116b200",
+    "audit_log_format": "0xffffffff8116b510",
+    "audit_log_start": "0xffffffff8116b670",
+    "audit_log_task": "0xffffffff81171910",
+    "cap_task_prctl": "0xffffffff814c55f0",
+    "change_page_attr_set_clr": "0xffffffff810735e0",
+    "copy_process": "0xffffffff810800d0",
+    "do_coredump": "0xffffffff81369080",
+    "dup_mm.constprop.0": "0xffffffff8107fc50",
+    "dup_mmap": "0xffffffff8107f600",
+    "kernel_init": "0xffffffff81a2e460",
+    "mark_rodata_ro": "0xffffffff8106b3e0",
+    "mm_init": "0xffffffff8107e700",
+    "run_init_process": "0xffffffff81001010",
+    "security_add_hooks": "0xffffffff82a438f0",
+    "security_task_prctl": "0xffffffff814cb260",
+    "set_dumpable": "0xffffffff812eed40",
+    "set_memory_ro": "0xffffffff81074280",
+    "x64_sys_call": "0xffffffff81001de0",
+    "yama_task_prctl": "0xffffffff814f7560"
+  }
+}

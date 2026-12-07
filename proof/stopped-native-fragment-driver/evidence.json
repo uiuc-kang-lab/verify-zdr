@@ -1,0 +1,135 @@
+{
+  "fragment_module_verified": 14,
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/stopped-native-fragment-driver/README.md": "2b00b641e7d9fc5c7fa05d390662dfd878946b6b9505980ed2c74652027da678",
+    "proof/stopped-native-fragment-driver/check.py": "70ff44a640ab2f755d2bd0a6cd40cfdccbeb99450ae94c9983d8c4b1b6244a6d",
+    "proof/stopped-native-fragment-driver/fragment.rs": "63c5b60e57d440dc915c981a162c9265fe0cc77359c3d71eb6ff6a88d230cceb",
+    "proof/stopped-native-fragment-driver/native.py": "ed6a8cf362bd176b34039acb96f0e8aa256f5c2d968f2244e6d04def9186912e",
+    "proof/stopped-native-fragment-driver/runner.rs": "8c09767af031227cb9ede45409d6b316efe95dd997fb7236c9238a5fa16b4463"
+  },
+  "literal_parent_obligations": 275,
+  "native": {
+    "cortex-a53": {
+      "complete_controls": 1,
+      "observation_comparisons": 2460,
+      "participating_responders": [
+        "framed",
+        "original"
+      ],
+      "proper_eof_offsets": 52,
+      "retained_first_frame_sha256": "ad64578de54a698837186c0712614574bd93b3075960361e73258ae735481a4e",
+      "same_syscall_word_sha256": "1e27e78f9de47226b9b647b213bfe8258579b0f052efbe2e424c30d4921edf2a",
+      "source_after_eof_calls": 0,
+      "unit_weight_final_errors": {
+        "exact/byte": 0,
+        "exact/one_read": 0,
+        "exact/prior": 0,
+        "exact/run": 0,
+        "fifth/byte": 48,
+        "fifth/one_read": 0,
+        "fifth/prior": 0,
+        "fifth/run": 48,
+        "last/byte": 1,
+        "last/one_read": 0,
+        "last/prior": 0,
+        "last/run": 1
+      }
+    },
+    "max": {
+      "complete_controls": 1,
+      "observation_comparisons": 2460,
+      "participating_responders": [
+        "framed",
+        "original"
+      ],
+      "proper_eof_offsets": 52,
+      "retained_first_frame_sha256": "ad64578de54a698837186c0712614574bd93b3075960361e73258ae735481a4e",
+      "same_syscall_word_sha256": "1e27e78f9de47226b9b647b213bfe8258579b0f052efbe2e424c30d4921edf2a",
+      "source_after_eof_calls": 0,
+      "unit_weight_final_errors": {
+        "exact/byte": 0,
+        "exact/one_read": 0,
+        "exact/prior": 0,
+        "exact/run": 0,
+        "fifth/byte": 48,
+        "fifth/one_read": 0,
+        "fifth/prior": 0,
+        "fifth/run": 48,
+        "last/byte": 1,
+        "last/one_read": 0,
+        "last/prior": 0,
+        "last/run": 1
+      }
+    }
+  },
+  "native_tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "parents_sha256": {
+    "proof/model-decoder/second_flight_ingress_evidence.json": "514166ee0f0e7ea465e8fa4f4f723858f1881d4273a5dac2bb511678dd6c78d6",
+    "proof/native-partial-handshake-stop/evidence.json": "f4cfedd36011593aaa2ed29714e9180066b272bef6e796586e8b61db1a32af10",
+    "proof/observed-full-byte-driver/evidence.json": "6025bbcfec1ab54c5e19533780011c578461bea15e487e0293b7eaf4e89df38e"
+  },
+  "schema": "stopped-native-fragment-driver-v1",
+  "scope": {
+    "application_error": "literal_observation::errors",
+    "external_feedback_law": null,
+    "first": "fragment_driver::stopped",
+    "global_terminal_on_eof": false,
+    "mass": "fragment_driver::counted",
+    "on_eof": "addressed returned zero",
+    "pending_emits": 0,
+    "phase": "client second-flight positive-demand reads",
+    "production_probability": null,
+    "public_cursor": "fragment_driver::Cursor::on_return",
+    "same_row_fragment_shape_required": true
+  },
+  "semantic_controls": {
+    "advance_an_extra_byte": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "on_return"
+    },
+    "borrow_a_foreign_reference": {
+      "diagnostic": "precondition not satisfied",
+      "method": "counted"
+    },
+    "charge_unseen_tail": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "stopped"
+    },
+    "hide_read_payload": {
+      "diagnostic": "assertion failed",
+      "method": "stopped"
+    },
+    "mark_owner_eof_as_global_terminal": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "eof_visible"
+    },
+    "turn_eof_into_pending": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "on_return"
+    },
+    "use_body_demand_in_header": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "predict"
+    }
+  },
+  "source_revision": "86d0e6e399c220f20587f1c726e7d7534bd7c314",
+  "staged_entry_sha256": "b78965ac03a19b88eb65b64b107954c924481cb0bde57494a59b93efaf6f8b55",
+  "strict_literal_and_fragment": true,
+  "strict_scheduler": 318,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

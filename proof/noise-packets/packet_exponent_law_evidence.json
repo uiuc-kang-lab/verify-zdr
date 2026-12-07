@@ -1,0 +1,51 @@
+{
+  "conditional_upper": {
+    "Pcoll1rand": "1/3618502788666131106986593281521497120414687020801267626233049500247285301248",
+    "Pcoll2rand": "1/3618502788666131106986593281521497120414687020801267626233049500247285301248"
+  },
+  "exact_collision_calls": [
+    "Pcoll1rand(Z_t)",
+    "Pcoll2rand(Z_t)"
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/noise-packets/check_packet_exponent_law.py": "eed612c5ebd2f60c05e899c3157e74bf9039acc5f8773f5ff7bf90351756d302",
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/packet_exponent_law.rs": "56eaa3c96be166d1f2cde048eba4056dd8c7d66092fee358f4afb9ce1025ea38",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "tee/boundary/src/entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "tee/boundary/src/noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "tee/boundary/src/public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0"
+  },
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "parents_sha256": {
+    "proof/noise-packets/packet_advantage_bound_evidence.json": "6b051f9173000e6a8e2baba35617d8eac1ab6ab0c89763d7741ddf399695b981"
+  },
+  "semantic_controls": {
+    "admit_another_residue": {
+      "diagnostic": "assertion failed",
+      "function": "decode"
+    },
+    "count_reflected_exponents": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "diagonal_reverse"
+    },
+    "discard_removed_bits": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "raw_forward"
+    },
+    "wrap_at_curve_order": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "encode"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_exponent_law": 10,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

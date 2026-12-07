@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "purpose": "Cache and partial-block transport in the linked RustCrypto ChaCha20 AArch64 stream wrapper.",
+  "proof_source_commit": "e153ea09b4148150dbb4763762097d70a37da8f1",
+  "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+  "whole_application_proved": false,
+  "kernel_replay": {
+    "closed_theorem_count": 9,
+    "decoded_stream_wrapper_instructions": 227,
+    "bound_function_symbols": [
+      "aead_stream_apply"
+    ],
+    "receipt_sha256": "cdc83a443dd29d503bccefb10bc26b64a15723840159ade057e2d2b68ab6ffca",
+    "local_receipt_path": "target/static-stream-transport/receipt.json",
+    "kernel_log_sha256": "b04073d30ff0ed1ea8774a092110419f87aa3631cc6ef0c095ebb6c08dc1dea2",
+    "s2n_bignum_commit": "3ab28d28cda13171b41b572cb97091d9737810b9",
+    "six_class_model_patch_sha256": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+    "stream_model_patch_sha256": "4a191c28ee591ee9acfa82594bc48ff9d5317962fd6bb49fcfeaff4d4ec1de48",
+    "statement_sha256": {
+      "ARM_STREAM_UZP1_8B_LANES": "e226cbf30119ecbaafe4df0811af30e2c8e61af72694e0d60c2a2a86b13ccc43",
+      "ARM_STREAM_LDR_S_POST": "39bfe2956d3d220677b690997e47c0acfecc485537acb82fe041052fa7d0e7bd",
+      "CANDIDATE_CHACHA20_STREAM_CACHE_ENTRY_BOUNDED": "af1918d0abba60a5affe4bc25d6cfe7e42150c3af3745fe4013fa3a066edb9be",
+      "CANDIDATE_CHACHA20_CACHED_TO_BULK": "12d50ec0192b1f1537fe8478be46f86cee0c6cae8d73874bd8a768d03dd76858",
+      "CANDIDATE_CHACHA20_CACHED_TO_CURSOR": "5dfcee25aa2b7ecf91e65149a2c7fd33ba1af7e2d5747605badccafdd55e963a",
+      "CANDIDATE_CHACHA20_STREAM_TAIL": "57cdf6222195962ceb4d389149c8a5e5dd8e53e66452fd41a4db48c54e2409a0",
+      "ARM_STREAM_TAIL_DECODE": "ca2d9f810de35ff8bc5ac54b28ae2d79acbbc6b5b2ba8cb248cb4b5f71a71b30",
+      "ARM_STREAM_TAIL_DECODE_BOUNDARIES": "82345eca9c173211a8f890c102297658a898461e0e0236754a6ddba7c8ace6d5",
+      "ARM_STREAM_LINKED_CLEANUP_BYTES": "c1cf40a01875a118aa8285f84536538c8d5c7c3b99fe1edc21ef8631c73664d0"
+    },
+    "source_sha256": {
+      "experiments/static-sha256/arm-model/candidate-aarch64.patch": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+      "experiments/static-sha256/arm-model/lock.json": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+      "experiments/static-sha256/arm-model/stream-lock.json": "4e855b59a5feede8a52664d6839a7c411aadf90ea72058cdc9be8eed0632fcd1",
+      "experiments/static-sha256/arm-model/stream-tail.patch": "4a191c28ee591ee9acfa82594bc48ff9d5317962fd6bb49fcfeaff4d4ec1de48",
+      "experiments/static-sha256/arm-model/stream_checks.ml": "b518b501dec9887fc70cd765efbc244fe0168e2716cda6ef632c66e8481471a6",
+      "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+      "experiments/static-sha256/chacha_stream_tail.ml": "3a0b321f6a3e5e165ad0f328f06ff1f27f4e370620c634cc60a1b329efcf16d2",
+      "experiments/static-sha256/check_integration.py": "5574cd2375a54abbfdc39a53d543be78593020d9b8a0766aa2003b95596937d1",
+      "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+      "experiments/static-sha256/check_stream_model.py": "404cd29c57afadb1c0551c6ba6241c14d18df761efe0ecf05c8361316f1bc493",
+      "experiments/static-sha256/check_stream_transport.py": "7f8cee4854375c3fb4ee42503be1b85a16fa598b4222c4d1995905ae77deeb52",
+      "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+      "experiments/static-sha256/primitive-layout.json": "5c0ea837320cdd3c7a2d60f18347a91058f9ed44bc6de97bc66f21f5421cc9a4",
+      "experiments/static-sha256/stream_bytes.ml": "f4b6b49ebb0621db86ae75d4b486809b0dae595712a3bc7c2663a9f6f04356d2",
+      "experiments/static-sha256/stream_cached_prefix.ml": "4bc259f1466e88df633322b55914cb1bf3a74dceb37f92478fb59e201188fa76"
+    }
+  },
+  "independent_checks": {
+    "original_elf_stream_calls": 576,
+    "poststate_bytes_checked_per_call": 1008,
+    "instruction_mutation_mismatches": 8,
+    "assembled_instruction_encodings": 5,
+    "qemu_instruction_fixtures": 35,
+    "source_sha256": {
+      "check_stream_vectors.py": "8f9cd5e11ce5fd78c1c7b3ed20b3b84c7ec1b8d5b91268af7c1221f2da6247bc",
+      "stream_vectors.S": "6c41aae5cc95820e5b23cb4e9669f8d8c248c87b926c5efd8ffb242e8ce4b550",
+      "arm-model/check_stream_instructions.py": "b02e1374232fa07de91b531f582ee1937c59f3eb56b5b17f52d21e84dee04180"
+    }
+  },
+  "independent_main_retarget": {
+    "cold_receipt_sha256": "cdc83a443dd29d503bccefb10bc26b64a15723840159ade057e2d2b68ab6ffca",
+    "repository_input_count": 21,
+    "repository_input_sha256": {
+      "experiments/static-sha256/arm-model/candidate-aarch64.patch": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+      "experiments/static-sha256/arm-model/lock.json": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+      "experiments/static-sha256/arm-model/stream-lock.json": "4e855b59a5feede8a52664d6839a7c411aadf90ea72058cdc9be8eed0632fcd1",
+      "experiments/static-sha256/arm-model/stream-tail.patch": "4a191c28ee591ee9acfa82594bc48ff9d5317962fd6bb49fcfeaff4d4ec1de48",
+      "experiments/static-sha256/arm-model/stream_checks.ml": "b518b501dec9887fc70cd765efbc244fe0168e2716cda6ef632c66e8481471a6",
+      "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+      "experiments/static-sha256/chacha_stream_tail.ml": "3a0b321f6a3e5e165ad0f328f06ff1f27f4e370620c634cc60a1b329efcf16d2",
+      "experiments/static-sha256/check_integration.py": "5574cd2375a54abbfdc39a53d543be78593020d9b8a0766aa2003b95596937d1",
+      "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+      "experiments/static-sha256/check_stream_model.py": "404cd29c57afadb1c0551c6ba6241c14d18df761efe0ecf05c8361316f1bc493",
+      "experiments/static-sha256/check_stream_transport.py": "7f8cee4854375c3fb4ee42503be1b85a16fa598b4222c4d1995905ae77deeb52",
+      "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+      "experiments/static-sha256/primitive-layout.json": "5c0ea837320cdd3c7a2d60f18347a91058f9ed44bc6de97bc66f21f5421cc9a4",
+      "experiments/static-sha256/stream_bytes.ml": "f4b6b49ebb0621db86ae75d4b486809b0dae595712a3bc7c2663a9f6f04356d2",
+      "experiments/static-sha256/stream_cached_prefix.ml": "4bc259f1466e88df633322b55914cb1bf3a74dceb37f92478fb59e201188fa76",
+      "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+      "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+      "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+      "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+      "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+      "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba"
+    },
+    "regenerated_elf_slices_and_proof_helpers_sha256": {
+      "aead_stream_apply.bin": "958b6357045f4c64624b53b93ab0009873ff5b3910d7c809fd2ce0e938f28288"
+    },
+    "directory_normalized_hol_driver_sha256": "1ecae1cd6056505d21fb0b2db59cb827b7b0f4b9e724c06a9c82281aee5da36a",
+    "directory_normalized_expanded_hol_code_sha256": "92a916dc80f4d61a89d43dfadd748e09e919bbad35dd993429e703d10c51bd57",
+    "compared_bytes": 2045932,
+    "normalization": "The comparison normalizes the repository and temporary proof-directory prefixes and the inline loader's independently recomputed input.ml digest. Every remaining byte of the generated HOL driver and expanded proof source matches the completed cold run.",
+    "verification": "Rebound the ELF and re-expanded the kernel input under the cold run's authenticated model. The recorded kernel run supplies the theorem results."
+  }
+}

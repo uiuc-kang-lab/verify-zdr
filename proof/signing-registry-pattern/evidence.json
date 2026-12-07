@@ -1,0 +1,53 @@
+{
+  "allows_different_key_types": true,
+  "inputs_sha256": {
+    "proof/application-issuance-coupling/law.rs": "35ba8eaa081971a840fd9df32901e6deb3617cca489c16df80a12e5c907d6784",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/receipt-owner-advantage/check.py": "fcd02e8133c92a41eb3fb4d6bdcbff89d13c372cef81f682d27f87b45f4b691b",
+    "proof/receipt-owner-advantage/registry_law.rs": "bc564e3c7fda7931c18152f61aa276ca05bb26d8dcb3ae3d45494ac0bc0e3446",
+    "proof/signing-registry-pattern/advantage.rs": "5bd23431a5849583340f671178be1576b8182bc3d300fa1195a161ee8a0aebf1",
+    "proof/signing-registry-pattern/check.py": "00676c694820da8ca8287cc73a3f54f5deb7c2f4e1f0ab8fc78dac02d269d62c",
+    "proof/signing-registry-pattern/pattern.rs": "2734fb9a74a7b1351242fd19e3d2870367eda9e7ebf9cac443c50871cd51014f",
+    "tee/boundary/src/receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a"
+  },
+  "observed_fields": [
+    "operation order",
+    "signer equality",
+    "signed input equality",
+    "signed input length",
+    "signature length",
+    "verification result"
+  ],
+  "observer": "binding_experiment::score",
+  "parents_sha256": {
+    "proof/application-issuance-coupling/evidence.json": "3e49bc611040ee367adc76fb12e8661eadc79ef51e9f6727ecf3e4ce0deee082",
+    "proof/receipt-owner-advantage/evidence.json": "7bf1b71ca176dbe237dae592823929c302c8f6aba8add20bbd26f9cfc7aa067e"
+  },
+  "projected_event": "receipt_registry_law::loses",
+  "requires_faithful_online_game_realization": true,
+  "schema": 1,
+  "semantic_controls": {
+    "collapse distinct signed inputs": "tables",
+    "collapse distinct signer identities": "tables",
+    "credit an uncertified source population": "partial_application",
+    "invert a verification answer": "tables",
+    "name an earlier item by a later occurrence": "at",
+    "omit pattern discrepancy": "application"
+  },
+  "strict_verus_obligations": 833,
+  "theorems": [
+    "prefix",
+    "preserves_missing",
+    "application",
+    "contraction",
+    "partial_application",
+    "distinct_roots"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

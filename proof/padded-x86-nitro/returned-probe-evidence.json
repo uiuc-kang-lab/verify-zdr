@@ -1,0 +1,156 @@
+{
+  "verified": 26,
+  "controls": [
+    "accept_crossed_route",
+    "assume_any_leading_byte",
+    "erase_outer_signal_frame",
+    "forget_other_pending_calls",
+    "map_would_block_to_eof",
+    "turn_interruption_into_restart"
+  ],
+  "architecture": "x86_64",
+  "signals": {
+    "interrupt": [
+      [
+        "enter",
+        "original"
+      ],
+      [
+        "suspend",
+        "original"
+      ],
+      [
+        "signal",
+        "SIGUSR1"
+      ],
+      [
+        "restore",
+        "original",
+        "EINTR"
+      ],
+      [
+        "enter",
+        "sibling"
+      ],
+      [
+        "exit",
+        "sibling",
+        "EOF"
+      ]
+    ],
+    "restart": [
+      [
+        "enter",
+        "original"
+      ],
+      [
+        "suspend",
+        "original"
+      ],
+      [
+        "signal",
+        "SIGUSR1"
+      ],
+      [
+        "restore",
+        "original",
+        "restart"
+      ],
+      [
+        "enter",
+        "original"
+      ],
+      [
+        "exit",
+        "original",
+        "00"
+      ]
+    ]
+  },
+  "pending": [
+    [
+      "enter",
+      "slow",
+      [
+        "slow"
+      ]
+    ],
+    [
+      "enter",
+      "fast",
+      [
+        "fast",
+        "slow"
+      ]
+    ],
+    [
+      "exit",
+      "fast",
+      "EAGAIN",
+      [
+        "slow"
+      ]
+    ],
+    [
+      "enter",
+      "fast",
+      [
+        "fast",
+        "slow"
+      ]
+    ],
+    [
+      "exit",
+      "fast",
+      "EOF",
+      [
+        "slow"
+      ]
+    ],
+    [
+      "exit",
+      "slow",
+      "00",
+      []
+    ]
+  ],
+  "request_header": "00004025",
+  "calls": [
+    [
+      1,
+      2,
+      "EAGAIN"
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      4,
+      256,
+      4
+    ],
+    [
+      1,
+      2,
+      0
+    ]
+  ],
+  "reconstructed": [
+    "EAGAIN",
+    "00",
+    "EOF"
+  ],
+  "sources": {
+    "interrupted_probe.py": "4a4a4c5dd185d092bfb5cb17fa413536b2705eb5e2428caf8fbe3a1d83d5b5a7",
+    "returned_probe.py": "d9ae97397470388a38a7264ad066766604cb6231a40189f9bac584de7b3d697d",
+    "pending_probe.py": "f7d8fbfad65f3e0527e6bc4158401bc9a7b22915df0bade0d8c6c0520ca500db",
+    "observer.rs": "c2ad9f527b285cd51a1019193f4579c5d7a60cf7b48c8436e4f481543d8834b4",
+    "public-frames.bin": "893d5cc23004b6e17064ca3e40f6be53f66499ae7cfd04cd1c729177eac8e8dd",
+    "readiness-evidence.json": "e993decff81d10918c00df18e93dbf8c4fe45188fab6c043ea59f0a3e88b75a4",
+    "readiness_application.rs": "4c2817982b9e03892688f07d0b01b2b17da418d110bedd3b095e7d1c20e6fa5f",
+    "readiness.rs": "cb035036cdd23ce0efee596e5c1efd0955a3d3ad8813e44ee1fc584d4805109c",
+    "returned_probe.rs": "e33890172aede8fd256cc150d9e591d5ec7b088662ac55ce772827a2bceabe37"
+  }
+}

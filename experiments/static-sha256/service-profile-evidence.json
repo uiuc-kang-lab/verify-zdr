@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "scope": "ARM64 static SHA-256 Nitro service candidate. Build and loader identity only.",
+  "whole_application_proved": false,
+  "approved_eif": false,
+  "target": "aarch64-unknown-linux-musl",
+  "package": "confined-nitro",
+  "binary": "nitro-service",
+  "features": [
+    "service"
+  ],
+  "default_features": false,
+  "reference_source": "3e0d1b273e13c2bdf89dd61f09420a4d40e2971e",
+  "reference_linked_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+  "stripped_bytes": 10034240,
+  "loads": [
+    {
+      "address": "0x200000",
+      "flags": 4,
+      "file_bytes": 9393792,
+      "memory_bytes": 9393792,
+      "stripped_sha256": "88f599f5d09151b664ebf07e0d3db7826f45a31a8642f3587067e9e3868bdc1d"
+    },
+    {
+      "address": "0xb05680",
+      "flags": 5,
+      "file_bytes": 615864,
+      "memory_bytes": 615864,
+      "stripped_sha256": "3dbc2ee20ae6879c787a45dbeb5f3946a98adcdf055f691c6fcaf33742ca0a56"
+    },
+    {
+      "address": "0xbabc38",
+      "flags": 6,
+      "file_bytes": 20328,
+      "memory_bytes": 21448,
+      "stripped_sha256": "d1fe25c00221849011cd47925600bac6284255dc25fa437f4185bc8c363e417f"
+    },
+    {
+      "address": "0xbc0ba0",
+      "flags": 6,
+      "file_bytes": 2944,
+      "memory_bytes": 9289,
+      "stripped_sha256": "9baa0cfdbaed6ea9aac152412a5f203ba46d645658cbb0323f5d16bf2159adf8"
+    }
+  ],
+  "fresh_builds": [
+    {
+      "source_revision": "a5474d49332533444c68190ec4734bc8a1974560",
+      "patched_tree": null,
+      "candidate_linked_sha256": "704a9082f8f999db145221cb14719f1cab36b33a74a868bfa3c365cac3a4460e",
+      "binding_sha256": "9626f33bcc86c80627bd31787139575043116618db0671629156f2cfd3f95f3d",
+      "stripped_sha256": "2d86906790623a987399e7ee7b9b50dcf0cc455bbe80d19e1fcd873038eee5fb",
+      "boundary_verus_verified": 354,
+      "boundary_verus_errors": 0
+    },
+    {
+      "source_revision": "77093db7f3a009de9fc6ca6e049058835ff86333",
+      "patched_tree": "f7594c9826afba6eba4990d2d47080eb51a33975",
+      "candidate_linked_sha256": "704a9082f8f999db145221cb14719f1cab36b33a74a868bfa3c365cac3a4460e",
+      "binding_sha256": "9626f33bcc86c80627bd31787139575043116618db0671629156f2cfd3f95f3d",
+      "stripped_sha256": "2d86906790623a987399e7ee7b9b50dcf0cc455bbe80d19e1fcd873038eee5fb",
+      "boundary_verus_verified": 389,
+      "boundary_verus_errors": 0
+    },
+    {
+      "source_revision": "7f1e12ae8fcd6b9fb33f212842f2c2970d80076e",
+      "patched_tree": "7d62804311d32e86bc6c7c7c109ec78028d66bf6",
+      "candidate_linked_sha256": "704a9082f8f999db145221cb14719f1cab36b33a74a868bfa3c365cac3a4460e",
+      "binding_sha256": "9626f33bcc86c80627bd31787139575043116618db0671629156f2cfd3f95f3d",
+      "stripped_sha256": "2d86906790623a987399e7ee7b9b50dcf0cc455bbe80d19e1fcd873038eee5fb",
+      "boundary_verus_verified": 444,
+      "boundary_verus_errors": 0
+    }
+  ],
+  "toolchain": {
+    "rustc": [
+      "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "binary: rustc",
+      "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+      "commit-date: 2026-11-09",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.100.0",
+      "LLVM version: 23.1.5"
+    ],
+    "cc": [
+      "Debian clang version 19.1.7 (3+b1)"
+    ]
+  },
+  "input_sha256": {
+    "candidate.patch": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+    "service-profile.json": "411b494490ae68fb365b0d7fefd1d9077178a9278dd066dbb4fbda032a424c1f",
+    "profile_rustc.py": "62888ee9d1c087b3ae377e8bc93dbd629b5d02a13812f8939441337d61e1bbf9",
+    "rebuild_service.sh": "b6060cab1b598dc19a1306d55c4f1245f89f60e902dec401e32b03797aa77d50",
+    "check_service_profile.py": "d61b37247fe47a1d431dbb42b3c5beee2a1220f04a97d60c9882f9076c9e5698"
+  },
+  "runtime_vectors": {
+    "candidate_linked_sha256": "704a9082f8f999db145221cb14719f1cab36b33a74a868bfa3c365cac3a4460e",
+    "qemu_cases": {
+      "x25519": 61,
+      "encrypt": 58,
+      "decrypt": 58,
+      "reject": 313
+    }
+  },
+  "negative_control": {
+    "case": "candidate with two changed panic-source line numbers",
+    "rejected_stripped_sha256": "09dab472eea6d04eb2c78a237268c19d2100d97a19ec857889701354d6007149"
+  }
+}

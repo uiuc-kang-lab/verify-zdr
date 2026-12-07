@@ -1,0 +1,355 @@
+// Compiled with the enrolled continuation and with the public-model continuation.
+use ::application_frame as issued_frame;
+use query_driver::{Call,Input};
+use issued_outputs::{Inbox,Private,PrivateView,Pending,Flushed,Material as IssuedMaterial,Setup};
+use wire_origin::{IssuedOracle,Payload,Owner};
+
+verus! {
+pub type Exchange=(issued_inputs::Event,Option<issued_outputs::Reply>);
+pub type Backend<G>=Relay<GameAdapter<Replies<G,Inbox>>>;
+
+pub trait ApplicationRoute: Sized + sealed::Route {
+    type Provider:server::Primitives;
+    type Selection;
+    type Epoch;
+    type Peer;
+    spec fn configured(&self)->bool;
+    spec fn eligible(&self,w:Seq<u8>)->bool;
+    spec fn issued(e:Self::Epoch)->IssuedEpoch;
+    spec fn prepared(&self,e:Self::Epoch)->bool;
+    spec fn allowed(e:Self::Epoch,choice:Self::Selection)->bool;
+    spec fn linked(e:Self::Epoch,choice:Self::Selection,m:IssuedMaterial,p:Self::Peer)->bool;
+
+    fn issue<G:RawPort>(&self,r:&mut Backend<G>,ch:[u8;32])
+        ->(out:(Option<(usize,GameAnswer)>,Option<Self::Epoch>))
+        requires self.configured(),old(r).valid(),
+        ensures final(r).valid(),final(r).oracle().held()==old(r).oracle().held(),
+            wire_origin::passage(old(r).oracle(),final(r).oracle(),match out.0 {Some((_,a))=>Some(a),None=>None}),
+            out.0.is_some()==(!wire_origin::stopped(old(r).log()) && wire_origin::admission(old(r).schedule())),
+            match out.0 {
+                None=>final(r).log()==old(r).log(),
+                Some((id,a))=>final(r).log()==old(r).log().push((query_driver::Call{
+                    channel:query_driver::Input::Context,context:id,session:0},Payload::Issue(wire_origin::cursor(old(r).log()),ch),a)),
+            },
+            out.1.is_some()==(out.0 matches Some((_,GameAnswer::Ready(w))) && self.eligible(w@)),
+            out.1 matches Some(e) ==> {
+                let x=Self::issued(e);
+                &&& self.prepared(e) && x.valid::<Self::Provider>() && x.challenge()==ch
+                &&& x.at()==old(r).log().len() && x.exchange()==final(r).oracle().journal()[x.at() as int]
+                &&& out.0 matches Some((id,GameAnswer::Ready(w))) && x.context()==id && x.offer()==w@
+            };
+    fn connect(e:Self::Epoch,choice:Self::Selection,f:Flushed)->(p:Option<Self::Peer>)
+        requires Self::usable(e),
+        ensures p.is_some()==(Self::issued(e).context()+1==f.material().context && Self::allowed(e,choice)),
+                p matches Some(v) ==> Self::linked(e,choice,f.material(),v);
+    spec fn usable(e:Self::Epoch)->bool;
+    proof fn prepared_usable(&self,e:Self::Epoch)
+        requires self.prepared(e), ensures Self::usable(e);
+}
+
+pub open spec fn born<R:ApplicationRoute>(e:R::Epoch,id:usize,log:Seq<Exchange>)->bool {
+    let x=R::issued(e);
+    &&& R::usable(e) && x.valid::<R::Provider>() && x.context()==id
+    &&& x.at()<log.len() && x.exchange()==log[x.at() as int]
+}
+pub open spec fn released(row:Exchange,id:usize,first:wire_origin::Flight,m:IssuedMaterial)->bool {
+    let (e,y)=row;
+    &&& e.port==query_driver::Input::ResponderFlight && e.address==query_driver::Address::Session((id+1) as u128,1)
+    &&& e.value==issued_inputs::Value::Peer(first@.take(32),first@.skip(32))
+    &&& m.context==id+1 && m.first==first
+    &&& issued_outputs::interpret(e,y)==(issued_outputs::AnswerView::External(m.second@),Some(issued_outputs::external(m)))
+    &&& y matches Some(issued_outputs::Reply::Second(p,issued_outputs::Status::Leak(rx,tx)))
+        && p.point@+p.tag@==m.second@ && rx==m.receive && tx==m.send
+}
+
+pub struct Writing<R:ApplicationRoute> {
+    epoch:Option<R::Epoch>, pending:Pending, route:Ghost<R>, prefix:Ghost<Seq<Exchange>>, id:Ghost<usize>, first:Ghost<wire_origin::Flight>,
+}
+impl<R:ApplicationRoute> Writing<R> {
+    pub closed spec fn epoch(&self)->Option<R::Epoch> {self.epoch}
+    pub closed spec fn route(&self)->R {self.route@}
+    pub closed spec fn source(&self)->Seq<Exchange> {self.prefix@}
+    pub closed spec fn id(&self)->usize {self.id@}
+    pub closed spec fn first(&self)->wire_origin::Flight {self.first@}
+    pub closed spec fn material(&self)->IssuedMaterial {self.pending.material()}
+    pub closed spec fn writer(&self)->issued_frame::FrameWrite {self.pending.writer()}
+    pub open spec fn provenance(&self)->bool {
+        let xs=self.source();
+        &&& xs.len()>0 && released(xs.last(),self.id(),self.first(),self.material())
+        &&& self.epoch() matches Some(e) ==> born::<R>(e,self.id(),xs.drop_last()) && self.route().prepared(e)
+    }
+    pub closed spec fn valid(&self)->bool {self.pending.valid() && self.provenance()}
+    pub fn pending(&self)->(v:&[u8]) requires self.valid(),
+        ensures v@==if self.writer().state()==issued_frame::WriteStatus::Pending {
+            self.writer().wire().subrange(self.writer().cursor() as int,self.writer().limit())}else{Seq::empty()},
+    {self.pending.pending()}
+    pub fn advance(&mut self,t:issued_frame::Transfer<usize>)->(b:&[u8])
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).provenance(),final(self).source()==old(self).source(),final(self).route()==old(self).route(),
+            final(self).epoch()==old(self).epoch(),final(self).material()==old(self).material(),
+            final(self).id()==old(self).id(),final(self).first()==old(self).first(),
+            final(self).writer().prefix()==old(self).writer().prefix()+b@,
+            b@==old(self).writer().wire().subrange(old(self).writer().cursor() as int,final(self).writer().cursor() as int),
+            t is Interrupted ==> final(self).writer()==old(self).writer(),
+    {self.pending.advance(t)}
+
+    pub fn flush(self,ok:bool,choice:R::Selection)->(p:Option<R::Peer>)
+        requires self.valid(),
+        ensures p.is_some()==(ok && self.epoch().is_some() && R::allowed(self.epoch().unwrap(),choice) && self.writer().state()==issued_frame::WriteStatus::Complete),
+            p matches Some(peer) ==> self.provenance() && R::linked(self.epoch().unwrap(),choice,self.material(),peer)
+                && self.writer().prefix()==issued_frame::frame(self.material().second@),
+    {
+        let f=self.pending.flush(ok)?;
+        let e=self.epoch?;
+        R::connect(e,choice,f)
+    }
+}
+
+pub type Seats<E>=Seq<(usize,Option<E>)>;
+pub open spec fn occupied<E>(s:Seats<E>,i:int,id:usize)->bool {
+    0<=i<s.len() && s[i].0==id && s[i].1.is_some()
+}
+fn locate<E>(seats:&[(usize,Option<E>)],id:usize)->(i:Option<usize>)
+    ensures i matches Some(k) ==> occupied(seats@,k as int,id),
+            i.is_some()==(exists|k:int| #[trigger] occupied(seats@,k,id)),
+{
+    let mut i=0;
+    while i<seats.len()
+        invariant i<=seats.len(),forall|k:int| 0<=k<i ==> !#[trigger] occupied(seats@,k,id),
+        decreases seats.len()-i,
+    {
+        if seats[i].0==id && seats[i].1.is_some() {assert(occupied(seats@,i as int,id));return Some(i);}
+        i+=1;
+    }
+    None
+}
+
+pub struct Run<G:RawPort,R:ApplicationRoute> {
+    relay:Backend<G>, route:R, seats:Vec<(usize,Option<R::Epoch>)>, setup:Option<Setup>,
+}
+impl<G:RawPort,R:ApplicationRoute> Run<G,R> {
+    pub closed spec fn relay(&self)->Backend<G> {self.relay}
+    pub open spec fn raw(&self)->Seq<Exchange> {self.relay().oracle().journal()}
+    pub closed spec fn slots(&self)->Seats<R::Epoch> {self.seats@}
+    pub closed spec fn route(&self)->R {self.route}
+    pub closed spec fn setup(&self)->Option<Setup> {self.setup}
+    pub open spec fn seated(r:R,s:Seats<R::Epoch>,xs:Seq<Exchange>)->bool {
+        forall|i:int| 0<=i<s.len() ==> ((#[trigger] s[i]).1 matches Some(e) ==> born::<R>(e,s[i].0,xs) && r.prepared(e))
+    }
+    pub open spec fn unique(s:Seats<R::Epoch>)->bool {
+        forall|i:int,j:int,id:usize| i<j && #[trigger] occupied(s,i,id) ==> !#[trigger] occupied(s,j,id)
+    }
+    pub open spec fn valid(&self)->bool {
+        &&& Self::unique(self.slots())
+        &&& self.slots().len()<=query_driver::calls(wire_origin::charged(self.relay().log()),Input::Context)
+        &&& self.relay().valid() && self.route().configured() && self.relay().oracle().held().is_none()
+        &&& self.raw().len()>0 && Self::seated(self.route(),self.slots(),self.raw())
+        &&& (match self.setup() {Some(s)=>Some(PrivateView::Boot(s)),None=>None})
+            ==issued_outputs::interpret(self.raw()[0].0,self.raw()[0].1).1
+    }
+    pub proof fn storage_bound(&self)
+        requires self.valid(), ensures self.slots().len()<=self.relay().limits().0,
+    { self.relay.resources(); }
+
+    proof fn count_step(before:wire_origin::Log,after:wire_origin::Log,at:Call)
+        requires after==before.push(after.last()),after.last().0==at,
+        ensures query_driver::calls(wire_origin::charged(after),Input::Context)
+            ==query_driver::calls(wire_origin::charged(before),Input::Context)+if at.channel==Input::Context {1nat}else{0nat},
+    {
+        assert(wire_origin::charged(after) =~= wire_origin::charged(before).push(at));
+        query_driver::submitted_count(wire_origin::charged(before),at,Input::Context);
+    }
+    proof fn extend(r:R,s:Seats<R::Epoch>,xs:Seq<Exchange>,ys:Seq<Exchange>)
+        requires Self::seated(r,s,xs),xs.is_prefix_of(ys),
+        ensures Self::seated(r,s,ys),
+    {
+        assert forall|i:int| 0<=i<s.len() implies ((#[trigger] s[i]).1 matches Some(e) ==> born::<R>(e,s[i].0,ys) && r.prepared(e)) by {
+            if let Some(e)=s[i].1 {assert(xs[R::issued(e).at() as int]==ys[R::issued(e).at() as int]);}
+        }
+    }
+    pub fn new(game:G,route:R,epochs:usize,clients:usize)->(s:Self)
+        requires game.sent().len()==0,route.configured(),
+        ensures s.valid(),s.route()==route,s.slots().len()==0,s.raw().len()==1,
+    {
+        let mut relay=Relay::new(GameAdapter::new(Replies::new(game,Inbox::new())),epochs,clients);
+        proof {issued_outputs::issued_public::history(&relay);}
+        let ghost xs=relay.oracle().journal();
+        let ghost row=xs.last();
+        assert(xs[0]==row);
+        assert(row.0.port==query_driver::Input::Start);
+        let startup=relay.withdraw();
+        let setup=match startup {
+            Some(Private::Boot(s))=>Some(s),
+            None=>None,
+            Some(Private::External(_))=>unreachable!(),
+        };
+        Run{relay,route,seats:Vec::new(),setup}
+    }
+    pub fn issue(&mut self,ch:[u8;32])->(out:Option<(usize,GameAnswer)>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).route()==old(self).route(),final(self).setup()==old(self).setup(),
+            out.is_some()==(!wire_origin::stopped(old(self).relay().log()) && wire_origin::admission(old(self).relay().schedule())),
+            match out {None=>final(self).raw()==old(self).raw(),Some(_)=>final(self).raw()==old(self).raw().push(final(self).raw().last())},
+            match out {
+                None=>final(self).relay().log()==old(self).relay().log(),
+                Some((id,a))=>final(self).relay().log()==old(self).relay().log().push((Call{
+                    channel:Input::Context,context:id,session:0},Payload::Issue(wire_origin::cursor(old(self).relay().log()),ch),a)),
+            },
+            if eligible_offer(old(self).route(),out) {
+                let (id,a)=out.unwrap();let w=a->Ready_0;
+                let e=final(self).slots().last().1.unwrap();
+                &&& final(self).slots()==old(self).slots().push((id,Some(e)))
+                &&& final(self).route().prepared(e) && R::issued(e).challenge()==ch && R::issued(e).offer()==w@
+                &&& R::issued(e).at()==old(self).raw().len()
+            } else { final(self).slots()==old(self).slots() },
+    {
+        let ghost xs=self.raw();
+        let (reply,epoch)=self.route.issue(&mut self.relay,ch);
+        proof {
+            if reply.is_some() {Self::count_step(old(self).relay.log(),self.relay.log(),self.relay.log().last().0);}
+            issued_outputs::issued_public::history(&old(self).relay);
+            assert(xs.is_prefix_of(self.raw()));
+            Self::extend(self.route(),self.slots(),xs,self.raw());
+        }
+        if let Some(e)=epoch {
+            let id=match &reply {Some((id,_))=>*id,None=>unreachable!()};
+            proof {
+                self.route.prepared_usable(e);
+                assert(born::<R>(e,id,self.raw()));
+                issued_outputs::issued_public::history(&self.relay);
+                self.relay.resources();
+                let log=self.relay.log();
+                let calls=wire_origin::charged(log);
+                let last=log.len()-1;
+                assert(calls[last]==log[last].0);
+                assert forall|i:int| !#[trigger] occupied(self.slots(),i,id) by {
+                    if occupied(self.slots(),i,id) {
+                        let earlier=R::issued(self.slots()[i].1.unwrap()).at() as int;
+                        assert(earlier<last);
+                        assert(xs[earlier]==self.raw()[earlier]);
+                        assert(calls[earlier]==log[earlier].0);
+                        assert(self.raw()[earlier].0.address==issued_inputs::replica(log[earlier].0));
+                        assert(log[earlier].0.context==id);
+                    }
+                }
+            }
+            self.seats.push((id,Some(e)));
+            proof {
+                assert forall|i:int,j:int,k:usize| i<j && #[trigger] occupied(self.slots(),i,k)
+                    implies !#[trigger] occupied(self.slots(),j,k) by {
+                    if occupied(self.slots(),j,k) {
+                        assert(occupied(old(self).slots(),i,k));
+                        if j<old(self).slots().len(){assert(occupied(old(self).slots(),j,k));}
+                    }
+                }
+            }
+        }
+        reply
+    }
+
+    pub fn enroll(&mut self,id:usize)->(out:Option<usize>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).route()==old(self).route(),final(self).setup()==old(self).setup(),
+            final(self).raw()==old(self).raw(),final(self).relay().log()==old(self).relay().log(),final(self).slots()==old(self).slots(),
+            out==if wire_origin::stopped(old(self).relay().log()) {None} else {
+                match old(self).relay().schedule().eval(query_driver::Command::Attempt(id)).1 {
+                    query_driver::Action::Enrolled(i)=>Some(i),_=>None}},
+    {self.relay.enroll(id)}
+
+    pub fn traffic(&mut self,id:usize,arg:Payload,owner:Option<usize>)->(out:(Option<(GameAnswer,Owner)>,Option<Writing<R>>))
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).route()==old(self).route(),final(self).setup()==old(self).setup(),
+            out.0.is_some()==wire_origin::permitted(old(self).relay().schedule(),old(self).relay().log(),id,arg,owner),
+            out.1.is_some()==(out.0 matches Some((GameAnswer::External(_),_))),
+            match out.0 {
+                None=>final(self).raw()==old(self).raw() && final(self).relay().log()==old(self).relay().log(),
+                Some((a,o))=>{
+                    let at=final(self).relay().log().last().0;
+                    &&& final(self).raw()==old(self).raw().push(final(self).raw().last())
+                    &&& final(self).relay().log()==old(self).relay().log().push((at,arg,a))
+                    &&& o==match (arg,a) {(Payload::Receive(ct),GameAnswer::Quiet)=>
+                        wire_origin::grant(wire_origin::visible(old(self).relay().log()),at.context,ct@),_=>Owner::Missing}
+                },
+            },
+            match out.1 {
+                None=>final(self).slots()==old(self).slots(),
+                Some(w)=>{
+                    let slots=old(self).slots();
+                    &&& w.valid() && w.provenance() && w.route()==old(self).route() && w.source()==final(self).raw() && w.id()==id && w.writer().cursor()==0
+                    &&& arg==Payload::Peer(w.first()) && out.0==Some((GameAnswer::External(w.material().second),Owner::Missing))
+                    &&& forall|k:int| !#[trigger] occupied(final(self).slots(),k,id)
+                    &&& w.epoch().is_some()==(exists|k:int| #[trigger] occupied(slots,k,id))
+                    &&& match w.epoch() {
+                        None=>final(self).slots()==slots,
+                        Some(e)=>exists|k:int| #[trigger] occupied(slots,k,id) && slots[k]==(id,Some(e))
+                            && final(self).slots()==slots.update(k,(id,None)),
+                    }
+                },
+            },
+    {
+        let ghost xs=self.raw();
+        let reply=self.relay.traffic(id,arg,owner);
+        proof {
+            if reply.is_some() {Self::count_step(old(self).relay.log(),self.relay.log(),self.relay.log().last().0);}
+            issued_outputs::issued_public::history(&self.relay);
+            assert(xs.is_prefix_of(self.raw()));
+            Self::extend(self.route(),self.slots(),xs,self.raw());
+        }
+        let ghost ys=self.raw();
+        let ghost row=ys.last();
+        let item=self.relay.withdraw();
+        let p=match item {Some(Private::External(p))=>p,None=>return (reply,None),Some(Private::Boot(_))=>unreachable!()};
+        let ghost at=self.relay.log().last().0;
+        let ghost first=arg->Peer_0;
+        proof {
+            assert(row.0.port==at.channel && row.0.value==issued_inputs::tuple(arg));
+            assert(row.0.address==issued_inputs::replica(at));
+            assert(p.material().first@ =~= first@);
+            assert(arg is Peer);
+            assert(at.channel==query_driver::Input::ResponderFlight && at.context==id);
+            assert(issued_outputs::interpret(row.0,row.1).1==Some(issued_outputs::external(p.material())));
+            assert(row.0.address==query_driver::Address::Session((id+1) as u128,1));
+            assert(p.material().first==first);
+            assert(issued_outputs::interpret(row.0,row.1).0==issued_outputs::AnswerView::External(p.material().second@));
+            assert(row.1 matches Some(issued_outputs::Reply::Second(packet,issued_outputs::Status::Leak(rx,tx)))
+                && packet.point@+packet.tag@==p.material().second@ && rx==p.material().receive && tx==p.material().send);
+            assert(released(row,id,first,p.material()));
+            assert(ys.drop_last() =~= xs);
+            assert(reply.is_some());
+            let (a,o)=reply.unwrap();
+            assert(issued_outputs::view(a)==issued_outputs::interpret(row.0,row.1).0);
+            assert(a is External);
+            assert(a->External_0 =~= p.material().second);
+            assert(o==Owner::Missing);
+        }
+        let found=locate(&self.seats,id);
+        let epoch=match found {
+            Some(i)=>{
+                let e=self.seats[i].1.take();
+                proof {
+                    let prev=old(self).slots();
+                    assert(self.slots() =~= prev.update(i as int,(id,None)));
+                    assert(occupied(prev,i as int,id));
+                    assert(prev[i as int]==(id,e));
+                    assert(e.is_some());
+                    assert forall|j:int,k:int,c:usize| j<k && #[trigger] occupied(self.slots(),j,c)
+                        implies !#[trigger] occupied(self.slots(),k,c) by {
+                        if occupied(self.slots(),k,c) {assert(occupied(prev,j,c));assert(occupied(prev,k,c));}
+                    }
+                    assert forall|j:int| !#[trigger] occupied(self.slots(),j,id) by {
+                        if occupied(self.slots(),j,id) {assert(occupied(prev,j,id));}
+                    }
+                    assert(exists|k:int| #[trigger] occupied(prev,k,id) && prev[k]==(id,e)
+                        && self.slots()==prev.update(k,(id,None)));
+                }
+                e
+            },
+            None=>None,
+        };
+        (reply,Some(Writing{epoch,pending:p,route:Ghost(self.route()),prefix:Ghost(ys),id:Ghost(id),first:Ghost(first)}))
+    }
+}
+pub open spec fn eligible_offer<R:ApplicationRoute>(r:R,out:Option<(usize,GameAnswer)>)->bool {
+    out matches Some((_,GameAnswer::Ready(w))) && r.eligible(w@)
+}
+}

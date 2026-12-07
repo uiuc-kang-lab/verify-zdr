@@ -1,0 +1,7 @@
+# Delivery receipt for an authenticated padded response
+
+The client operation opens a complete response frame using the retained request ID and public response cap. On success it hashes all bytes following the four-byte frame header, including the tag, and writes the framed 32-byte digest using the checked effect writer. It returns the private record only after the writer succeeds. The returned record equals the original record inside the authenticated padded plaintext. Every unsuccessful return clears all caller output storage. [Operations](receipt.rs) · [Checked frame I/O](../../tee/boundary/src/effects.rs)
+
+A failed write can expose a prefix of the 36-byte receipt, including the entire frame if the final flush fails. The proof permits those observations and still withholds private output on failure. The service operation takes the particular response frame the caller retained, reads one frame with a 32-byte limit, and accepts only if its full digest matches. Associating that retained frame with the service's actual send and accounting for scheduler decisions across both peers are caller obligations.
+
+Run `python3 -B proof/padded-delivery-receipt/check.py /graph/applications/exports` in the pinned environment. The verifier rejected changes that hash the outer header, leave private output intact on a receipt error, or ignore the digest received by the service. [Evidence](evidence.json)

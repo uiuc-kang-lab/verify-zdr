@@ -1,0 +1,345 @@
+diff --git a/tee/nitro/src/bin/service.rs b/tee/nitro/src/bin/service.rs
+index 951a52b..d6a2f0f 100644
+--- a/tee/nitro/src/bin/service.rs
++++ b/tee/nitro/src/bin/service.rs
+@@ -7,7 +7,6 @@ fn run(mut nsm: confined_nitro::nsm::Nsm) -> Result<(), Box<dyn std::error::Erro
+     use confined_nitro::{
+         config::{Manifest, PORT},
+         inference,
+-        nsm::NsmResolver,
+         protocol,
+     };
+     use confined_tee::artifacts::authenticate_private_copy;
+@@ -64,7 +63,7 @@ fn run(mut nsm: confined_nitro::nsm::Nsm) -> Result<(), Box<dyn std::error::Erro
+     if !fp_environment::valid() {
+         return Err("floating-point environment".into());
+     }
+-    protocol::serve_model(&mut stream,identity,&mut nsm,Box::new(NsmResolver),&mut producer)?;
++    protocol::serve_model_static_sha256(&mut stream,identity,&mut nsm,&mut producer)?;
+     Ok(())
+ }
+
+diff --git a/tee/nitro/src/protocol.rs b/tee/nitro/src/protocol.rs
+index 0fd2326..8ec5592 100644
+--- a/tee/nitro/src/protocol.rs
++++ b/tee/nitro/src/protocol.rs
+@@ -89,9 +89,29 @@ pub fn serve_producer(
+ pub fn serve_model<F:FnMut()->bool>(
+     stream:&mut(impl Read+Write),identity:DeploymentIdentity,provider:&mut impl EvidenceProvider,
+     resolver:BoxedCryptoResolver,producer:&mut confined_producer::Producer<'_,F>,
++)->io::Result<()> {
++    let primitives = server_primitives(provider,resolver).map_err(failed)?;
++    serve_model_session(stream, identity, primitives, producer)
++}
++
++/// Fixed SHA256 profile for the Nitro service's NSM resolver.
++#[cfg(all(feature="service", target_os="linux"))]
++pub fn serve_model_static_sha256<F:FnMut()->bool>(
++    stream:&mut(impl Read+Write),identity:DeploymentIdentity,provider:&mut impl EvidenceProvider,
++    producer:&mut confined_producer::Producer<'_,F>,
++)->io::Result<()> {
++    let primitives = static_sha256_server_primitives(provider,Box::new(crate::nsm::NsmResolver))
++        .map_err(failed)?;
++    serve_model_session(stream, identity, primitives, producer)
++}
++
++#[cfg(feature="service")]
++fn serve_model_session<F:FnMut()->bool>(
++    stream:&mut(impl Read+Write),identity:DeploymentIdentity,
++    mut primitives:impl confined_boundary::server::Primitives,
++    producer:&mut confined_producer::Producer<'_,F>,
+ )->io::Result<()> {
+     let deployment=[identity.executable,identity.model,identity.tokenizer,identity.configuration];
+-    let mut primitives=server_primitives(provider,resolver).map_err(failed)?;
+     let mut offer=vec![0;MAX_OFFER_BYTES];
+     let mut incoming=vec![0;MAX_RECORD_BYTES];
+     let mut request=SecretBuffer::new(CHANNEL.max_request_bytes as usize+9);
+diff --git a/tee/src/channel.rs b/tee/src/channel.rs
+index 027774b..c0b0a1d 100644
+--- a/tee/src/channel.rs
++++ b/tee/src/channel.rs
+@@ -246,17 +246,26 @@ impl ServerHandshake {
+ }
+
+ #[doc(hidden)]
+-pub struct ServerPrimitives<'a, P> {
++pub struct ServerPrimitives<'a, P, H: snow::types::Hash + ?Sized = dyn snow::types::Hash> {
+     provider: &'a mut P,
+-    primitives: Option<NoisePrimitives>,
++    primitives: Option<NoisePrimitives<H>>,
+ }
+ #[doc(hidden)]
+ pub fn server_primitives<P>(provider:&mut P,resolver:BoxedCryptoResolver)->Result<ServerPrimitives<'_,P>,Error> {
+     Ok(ServerPrimitives { provider,primitives:Some(NoisePrimitives::new(resolver).ok_or(Error::Crypto)?) })
+ }
+-impl<P: EvidenceProvider> checked_server::Primitives for ServerPrimitives<'_, P> {
++#[doc(hidden)]
++pub fn static_sha256_server_primitives<P>(
++    provider: &mut P,
++    resolver: BoxedCryptoResolver,
++) -> Result<ServerPrimitives<'_, P, impl snow::types::Hash>, Error> {
++    let primitives = NoisePrimitives::new_static_sha256(resolver).ok_or(Error::Crypto)?;
++    Ok(ServerPrimitives { provider, primitives: Some(primitives) })
++}
++
++impl<P: EvidenceProvider, H: snow::types::Hash + ?Sized> checked_server::Primitives for ServerPrimitives<'_, P, H> {
+     type Private = NoiseSecret;
+-    type Handshake = NoiseHandshake;
++    type Handshake = noise_nk::Handshake<NoisePrimitives<H>>;
+     fn generate(&mut self) -> Option<(Self::Private, [u8; 32])> {
+         self.primitives.as_mut()?.keypair()
+     }
+@@ -268,7 +277,7 @@ impl<P: EvidenceProvider> checked_server::Primitives for ServerPrimitives<'_, P>
+         private: Self::Private,
+         _key: &[u8; 32],
+         binding: &[u8; 32],
+-    ) -> Option<NoiseHandshake> {
++    ) -> Option<Self::Handshake> {
+         Some(noise_nk::Handshake::responder(self.primitives.take()?, private, binding))
+     }
+     fn evidence(&mut self, binding: &[u8; 32]) -> Option<Vec<u8>> {
+diff --git a/tee/src/noise.rs b/tee/src/noise.rs
+index 5bf9988..f3c92a4 100644
+--- a/tee/src/noise.rs
++++ b/tee/src/noise.rs
+@@ -8,7 +8,7 @@
+ use confined_boundary::{noise_nk,noise_encoding};
+ use snow::{
+     params::{CipherChoice, DHChoice, HashChoice},
+-    resolvers::BoxedCryptoResolver,
++    resolvers::{BoxedCryptoResolver, CryptoResolver, DefaultResolver},
+     types::{Cipher, Dh, Hash, Random},
+ };
+ use zeroize::Zeroizing;
+@@ -20,17 +20,31 @@ impl noise_nk::Secret for Secret {
+ impl Secret {
+     pub fn from_bytes(bytes: &[u8; 32]) -> Self { Self(Zeroizing::new(*bytes)) }
+ }
+-pub struct Primitives {
++pub struct Primitives<H: Hash + ?Sized = dyn Hash> {
+     rng: Box<dyn Random>,
+     dh: Box<dyn Dh>,
+-    hash: Box<dyn Hash>,
++    hash: Box<H>,
+     cipher: Box<dyn Cipher>,
+ }
+ impl Primitives {
+     pub fn new(resolver: BoxedCryptoResolver) -> Option<Self> {
++        Self::resolve(resolver, |r| r.resolve_hash(&HashChoice::SHA256))
++    }
++
++    /// Fixed-profile server route. The supplied resolver provides RNG, DH and cipher.
++    pub fn new_static_sha256(resolver: BoxedCryptoResolver) -> Option<Primitives<impl Hash>> {
++        Primitives::resolve(resolver, |_| Some(DefaultResolver::sha256()))
++    }
++}
++
++impl<H: Hash + ?Sized> Primitives<H> {
++    fn resolve(
++        resolver: BoxedCryptoResolver,
++        resolve_hash: impl FnOnce(&dyn CryptoResolver) -> Option<Box<H>>,
++    ) -> Option<Self> {
+         let rng = resolver.resolve_rng()?;
+         let dh = resolver.resolve_dh(&DHChoice::Curve25519)?;
+-        let hash = resolver.resolve_hash(&HashChoice::SHA256)?;
++        let hash = resolve_hash(resolver.as_ref())?;
+         let cipher = resolver.resolve_cipher(&CipherChoice::ChaChaPoly)?;
+         if dh.name() != "25519" || dh.pub_len() != 32 || dh.priv_len() != 32 || dh.dh_len() != 32
+             || hash.name() != "SHA256" || hash.hash_len() != 32 || hash.block_len() != 64
+@@ -43,7 +57,7 @@ impl Primitives {
+         noise_nk::generate_keypair(self)
+     }
+ }
+-impl noise_nk::Primitives for Primitives {
++impl<H: Hash + ?Sized> noise_nk::Primitives for Primitives<H> {
+     type Secret = Secret;
+     fn import(&mut self, bytes: &[u8; 32]) -> Secret { Secret::from_bytes(bytes) }
+     fn generate(&mut self) -> Option<Secret> {
+@@ -57,7 +71,8 @@ impl noise_nk::Primitives for Primitives {
+         self.hash.input(right);
+         let mut result = Zeroizing::new([0; 32]);
+         self.hash.result(&mut result[..]);
+-        Secret(result)
++        // Copy into the return value so that the separate result scratch is dropped and wiped.
++        Secret::from_bytes(&result)
+     }
+     fn public(&mut self, private: &Secret) -> [u8; 32] {
+         let clamped = Zeroizing::new(noise_encoding::clamp(&private.0));
+diff --git a/tee/tests/static_sha256.rs b/tee/tests/static_sha256.rs
+new file mode 100644
+index 0000000..597442e
+--- /dev/null
++++ b/tee/tests/static_sha256.rs
+@@ -0,0 +1,144 @@
++//! The dynamic client and concrete server use the actual checked Noise engine.
++use confined_boundary::noise_nk::{self, Primitives as _, Secret as _};
++use confined_tee::noise::{Primitives as Current, Secret};
++use snow::{
++    params::{CipherChoice, DHChoice, HashChoice},
++    resolvers::{CryptoResolver, DefaultResolver},
++    types::{Cipher, Dh, Hash, Random},
++};
++
++struct FixedRandom([u8; 32]);
++impl Random for FixedRandom {
++    fn try_fill_bytes(&mut self, out: &mut [u8]) -> Result<(), snow::Error> {
++        if out.len() != 32 {
++            return Err(snow::Error::Rng);
++        }
++        out.copy_from_slice(&self.0);
++        Ok(())
++    }
++}
++struct FixedResolver([u8; 32]);
++impl CryptoResolver for FixedResolver {
++    fn resolve_rng(&self) -> Option<Box<dyn Random>> {
++        Some(Box::new(FixedRandom(self.0)))
++    }
++    fn resolve_dh(&self, choice: &DHChoice) -> Option<Box<dyn Dh>> {
++        DefaultResolver.resolve_dh(choice)
++    }
++    fn resolve_hash(&self, choice: &HashChoice) -> Option<Box<dyn Hash>> {
++        DefaultResolver.resolve_hash(choice)
++    }
++    fn resolve_cipher(&self, choice: &CipherChoice) -> Option<Box<dyn Cipher>> {
++        DefaultResolver.resolve_cipher(choice)
++    }
++}
++fn current(seed: u8) -> Current {
++    Current::new(Box::new(FixedResolver([seed; 32]))).unwrap()
++}
++
++fn candidate(seed: u8) -> Current<impl Hash> {
++    Current::new_static_sha256(Box::new(FixedResolver([seed; 32]))).unwrap()
++}
++
++#[test]
++fn fixed_and_dynamic_digests_match_after_repeated_resets() {
++    let mut fixed = candidate(1);
++    let mut dynamic = current(1);
++    let expected = [
++        0xba, 0x78, 0x16, 0xbf, 0x8f, 0x01, 0xcf, 0xea, 0x41, 0x41, 0x40, 0xde, 0x5d,
++        0xae, 0x22, 0x23, 0xb0, 0x03, 0x61, 0xa3, 0x96, 0x17, 0x7a, 0x9c, 0xb4, 0x10,
++        0xff, 0x61, 0xf2, 0x00, 0x15, 0xad,
++    ];
++    assert_eq!(fixed.hash(b"a", b"bc").bytes(), &expected);
++    let key = Secret::from_bytes(&[0x39; 32]);
++    for len in [0, 1, 55, 56, 63, 64, 65, 119, 120, 127, 128, 129, 257, 4096] {
++        let message: Vec<u8> = (0..len).map(|i| i as u8).collect();
++        let reference = dynamic.hash(&message, &[]);
++        for split in 0..=len {
++            assert_eq!(fixed.hash(&message[..split], &message[split..]).bytes(), reference.bytes());
++        }
++        assert_eq!(noise_nk::hmac(&mut fixed, &key, &message).bytes(),
++                   noise_nk::hmac(&mut dynamic, &key, &message).bytes());
++        let pair = noise_nk::hkdf(&mut fixed, &key, &message);
++        let reference = noise_nk::hkdf(&mut dynamic, &key, &message);
++        assert_eq!(pair.0.bytes(), reference.0.bytes());
++        assert_eq!(pair.1.bytes(), reference.1.bytes());
++    }
++}
++
++#[test]
++fn dynamic_client_and_concrete_server_match_existing_wire_bytes() {
++    for seed in 1..=4 {
++        for len in [0, 1, 64, 257, 65519] {
++            let plain = vec![seed; len];
++            let private = [seed + 17; 32];
++            let binding = [seed + 33; 32];
++            let expected = exchange(current(seed), current(seed + 1), &private, &binding, &plain);
++            let actual = exchange(current(seed), candidate(seed + 1), &private, &binding, &plain);
++            assert_eq!(actual, expected);
++        }
++    }
++}
++
++fn exchange<P: noise_nk::Primitives, Q: noise_nk::Primitives>(
++    initiator: P,
++    mut responder: Q,
++    private_bytes: &[u8; 32],
++    binding: &[u8; 32],
++    plain: &[u8],
++) -> ([u8; 48], [u8; 48], Vec<u8>, Vec<u8>) {
++    let private = responder.import(private_bytes);
++    let public = responder.public(&private);
++    let server = noise_nk::responder(responder, private, binding);
++    let mut first = [0; 48];
++    let mut second = [0; 48];
++    let client = noise_nk::initiate(initiator, &public, binding, &mut first).unwrap();
++    let mut server = noise_nk::finish_responder(server, &first, &mut second).unwrap();
++    let mut client = noise_nk::finish_initiator(client, &second).unwrap();
++    let mut request = vec![0; plain.len() + 16];
++    assert_eq!(
++        client.seal_once(plain, &mut request).unwrap(),
++        request.len()
++    );
++    let mut recovered = vec![0; plain.len()];
++    assert_eq!(
++        server.open_once(&request, &mut recovered).unwrap(),
++        plain.len()
++    );
++    assert_eq!(&recovered, plain);
++    let mut response = vec![0; plain.len() + 16];
++    assert_eq!(
++        server.seal_once(plain, &mut response).unwrap(),
++        response.len()
++    );
++    assert_eq!(
++        client.open_once(&response, &mut recovered).unwrap(),
++        plain.len()
++    );
++    assert_eq!(&recovered, plain);
++    // The production engine permits each direction only once.
++    assert!(client.seal_once(plain, &mut request).is_err());
++    (first, second, request, response)
++}
++
++#[test]
++fn candidate_checked_channel_rejects_and_wipes_failed_plaintext() {
++    let mut primitive = candidate(2);
++    let private = noise_nk::Primitives::import(&mut primitive, &[3; 32]);
++    let public = noise_nk::Primitives::public(&mut primitive, &private);
++    let server = noise_nk::responder(primitive, private, &[4; 32]);
++    let mut first = [0; 48];
++    let mut second = [0; 48];
++    let client = noise_nk::initiate(current(1), &public, &[4; 32], &mut first).unwrap();
++    let mut server = noise_nk::finish_responder(server, &first, &mut second).unwrap();
++    let mut client = noise_nk::finish_initiator(client, &second).unwrap();
++    let mut request = [0; 48];
++    client.seal_once(&[5; 32], &mut request).unwrap();
++    let valid = request;
++    request[47] ^= 1;
++    let mut output = [0xa5; 64];
++    assert!(server.open_once(&request, &mut output).is_err());
++    assert_eq!(output, [0; 64]);
++    assert!(server.open_once(&valid, &mut output).is_err());
++    assert_eq!(output, [0; 64]);
++}
+diff --git a/tee/vendor/snow/src/resolvers/default.rs b/tee/vendor/snow/src/resolvers/default.rs
+index 9d5cbce..0e450c9 100644
+--- a/tee/vendor/snow/src/resolvers/default.rs
++++ b/tee/vendor/snow/src/resolvers/default.rs
+@@ -67,6 +67,14 @@ impl Random for OsRng {
+ #[derive(Default)]
+ pub struct DefaultResolver;
+
++impl DefaultResolver {
++    /// The concrete SHA256 provider used by this resolver, including its cleanup hooks.
++    #[cfg(feature = "use-sha2")]
++    pub fn sha256() -> Box<impl Hash> {
++        Box::<HashSHA256>::default()
++    }
++}
++
+ impl CryptoResolver for DefaultResolver {
+     fn resolve_rng(&self) -> Option<Box<dyn Random>> {
+         #[cfg(feature = "use-getrandom")]
+@@ -93,7 +101,7 @@ impl CryptoResolver for DefaultResolver {
+     fn resolve_hash(&self, choice: &HashChoice) -> Option<Box<dyn Hash>> {
+         match *choice {
+             #[cfg(feature = "use-sha2")]
+-            HashChoice::SHA256 => Some(Box::<HashSHA256>::default()),
++            HashChoice::SHA256 => Some(Self::sha256()),
+             #[cfg(feature = "use-sha2")]
+             HashChoice::SHA512 => Some(Box::<HashSHA512>::default()),
+             #[cfg(feature = "use-blake2")]

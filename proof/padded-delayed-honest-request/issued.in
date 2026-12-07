@@ -1,0 +1,14 @@
+verus! {
+pub(crate) fn delayed_roles<P:Primitives>(s:crate::flights::Second<P>,socket:usize)
+    ->(out:Option<(crate::client::Established<Channel<P>>,Ready<P>)>)
+    requires s.approved().valid(),s.kept().session()==s.approved().session(),s.kept().transcript()==seq![s.approved().first(),s.packet()],
+    ensures out matches Some((c,r)) ==> s.flight().socket()==socket && c.valid() && c.approval()==s.approved().approval()
+        && c.transport().session()==r.transport().session() && c.transport().transcript()==r.transport().transcript()
+        && r.transport()==s.kept() && r.request_limit()==16392 && r.response_limit()==61440 && c.approval().max_request==16392 && c.approval().max_response==61440,
+{
+    s.public().fragment(socket,2,0,0)?;
+    let (c,channel)=crate::flights::finish(s)?.into_private_roles();let(q,r)=c.limits();
+    if q!=16392 || r!=61440{return None;}
+    Some((c,Ready{channel,request_cap:q,response_cap:r}))
+}
+}

@@ -1,0 +1,197 @@
+{
+  "parents": {
+    "anonymous_responder_link": {
+      "dependencies": [
+        "tokenizer_std_specs",
+        "confined_inference",
+        "confined_boundary",
+        "confined_producer",
+        "query_driver",
+        "wire_origin",
+        "issued_inputs",
+        "application_frame",
+        "issued_outputs",
+        "external_continuation",
+        "public_external",
+        "run_custody",
+        "approved_first",
+        "client_stream_io",
+        "client_stream",
+        "owned_application",
+        "responder_origin",
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment",
+        "joint_port_delivery"
+      ],
+      "exports_sha256": {
+        "anonymous_responder_link.vir": "6af7421dd4fdc9832ea3651de00c73a95a9edd492b9f312bb1bbb278d1368de1",
+        "libanonymous_responder_link.rlib": "c191d063a4cc25a8a522beee3c84db0f21b039f5b833a77bb262a36906886913"
+      },
+      "source_tree_sha256": "a6c3b5f139d73620a7f53a3d0c299f6afd142385ed1c376284d16c925531a836",
+      "verified": 5
+    },
+    "application_scheduler": {
+      "dependencies": [
+        "ideal_port_boundary"
+      ],
+      "exports_sha256": {
+        "application_scheduler.vir": "a74a87efc921fe121298939ab2b59d40f00fc88c582d577dc37bd2e19df71e60",
+        "libapplication_scheduler.rlib": "589da04e51d499c73f22a3ad414467454d94d9909d5d1a0401d439c1dc8e2d9d"
+      },
+      "source_tree_sha256": "287eb2b50442595ad8bb53b836e42620fdc83a4d5d1ce5c774958d234aabf849",
+      "verified": 273
+    },
+    "cli_input": {
+      "dependencies": [
+        "confined_boundary",
+        "confined_inference",
+        "owned_application"
+      ],
+      "exports_sha256": {
+        "cli_input.vir": "428ee623cd498b7adfd2cb296976652f3de50b36bdde170f0227df747eb06654",
+        "libcli_input.rlib": "c5e3f66f8af2fed3c7f114b51031990a9f43f4a24e099af89345d2fbddfe67cc"
+      },
+      "source_tree_sha256": "40d04a9c6cc90c68ab128b89c8cbb5fdc9a29549d1effcb144e4b55821318bb0",
+      "verified": 13
+    },
+    "independent_private": {
+      "dependencies": [
+        "tokenizer_std_specs",
+        "confined_inference",
+        "confined_boundary",
+        "confined_producer",
+        "query_driver",
+        "wire_origin",
+        "issued_inputs",
+        "application_frame",
+        "issued_outputs",
+        "external_continuation",
+        "public_external",
+        "run_custody",
+        "approved_first",
+        "client_stream_io",
+        "client_stream",
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment",
+        "joint_port_delivery",
+        "owned_application",
+        "cli_input"
+      ],
+      "exports_sha256": {
+        "independent_private.vir": "b807402a7b86fcf5298600a1e89ff84ab846af18bb36def39cad20df4d29d3de",
+        "libindependent_private.rlib": "d1d3e2dbd8f600985c84db372b3068b9137f80b8440b5b49ad01b1796c7a9435"
+      },
+      "source_tree_sha256": "529049018582080a1ecb2c78a363e70ab73d432c8abf85bb76c28bfed8c41f1e",
+      "verified": 14
+    },
+    "issued_responder_terms": {
+      "dependencies": [
+        "confined_boundary",
+        "query_driver",
+        "wire_origin",
+        "issued_inputs",
+        "application_frame",
+        "issued_outputs",
+        "external_continuation",
+        "responder_origin",
+        "tokenizer_std_specs",
+        "confined_inference",
+        "confined_producer",
+        "public_external",
+        "run_custody",
+        "approved_first",
+        "client_stream_io",
+        "client_stream",
+        "owned_application",
+        "anonymous_responder_link",
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment",
+        "joint_port_delivery"
+      ],
+      "exports_sha256": {
+        "issued_responder_terms.vir": "35793fc7f9a526ea78d11578cbd4806ddea6b2fd00c6779fc4735fe13010b5e8",
+        "libissued_responder_terms.rlib": "d0a804e985d6db76ec6006e6c5e87d593ca000bcccc9a3aa0b6222bba93200dd"
+      },
+      "source_tree_sha256": "5b3ee4110b7d605f5a31aa9597ecdec08409954be6343f296b380b62b1a98c3d",
+      "verified": 5
+    },
+    "joint_port_delivery": {
+      "dependencies": [
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment"
+      ],
+      "exports_sha256": {
+        "joint_port_delivery.vir": "48e379f3250efa072351bfd3ec2967876fa19b8d857e271a4c00c15773d6b1ec",
+        "libjoint_port_delivery.rlib": "538aafb7c338a3bada13ebe7a45356b3f8ae9e617659b14b496db9d07d520234"
+      },
+      "source_tree_sha256": "c1856da82a7732e9e327a1c3c35681e2a664db31e1423cfcdca7efaf97230385",
+      "verified": 2
+    },
+    "mixed_receipt": {
+      "dependencies": [
+        "tokenizer_std_specs",
+        "confined_inference",
+        "confined_boundary",
+        "confined_producer",
+        "query_driver",
+        "wire_origin",
+        "issued_inputs",
+        "application_frame",
+        "issued_outputs",
+        "external_continuation",
+        "public_external",
+        "run_custody",
+        "approved_first",
+        "client_stream_io",
+        "client_stream",
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment",
+        "joint_port_delivery",
+        "owned_application",
+        "cli_input",
+        "independent_private"
+      ],
+      "exports_sha256": {
+        "libmixed_receipt.rlib": "b8c93891da6b046c7c92ca733e6828f9a7d8d04d8dd9f0f574f0603d33f13b73",
+        "mixed_receipt.vir": "ae3c95d80699234995eb38640fd802ca89b50578da7711de99eae77e0bde6117"
+      },
+      "source_tree_sha256": "f83b2323d0c177c55109de34d393f9ecc7bc7a372f843de27ff9bfe54325e1c2",
+      "verified": 14
+    },
+    "owned_application": {
+      "dependencies": [
+        "tokenizer_std_specs",
+        "confined_inference",
+        "confined_boundary",
+        "confined_producer",
+        "query_driver",
+        "wire_origin",
+        "issued_inputs",
+        "application_frame",
+        "issued_outputs",
+        "external_continuation",
+        "public_external",
+        "run_custody",
+        "approved_first",
+        "client_stream_io",
+        "client_stream",
+        "ideal_port_boundary",
+        "application_scheduler",
+        "joint_environment",
+        "joint_port_delivery"
+      ],
+      "exports_sha256": {
+        "libowned_application.rlib": "c76e31cf797ef1b9a477d20899fe7e710da246ad571707196ac17713e7a8c300",
+        "owned_application.vir": "3bc86131953dd8d203e31a6b93ba624e4c106665ec2fd5ccde0c0ffc6b6639a3"
+      },
+      "source_tree_sha256": "c20a309e24c036306751d59dde129303432bfead6d0af6700862a6c2b76c6a48",
+      "verified": 218
+    }
+  },
+  "predecessor_sha256": "8bfefaa08b46a9043d3e88982c17e6de2585e7884ea043490c1af9e91c70582a"
+}

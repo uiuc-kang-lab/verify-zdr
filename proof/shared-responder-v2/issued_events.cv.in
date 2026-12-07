@@ -1,0 +1,36 @@
+event v2_live(v2_cursor_t,v2_state_t).
+event v2_advance(v2_cursor_t,v2_state_t,v2_cursor_t,G_t,bitstring,bitstring,v2_coins_t,v2_result_t,v2_state_t).
+event v2_requested(v2_cursor_t,G_t,bitstring,bitstring,v2_result_t).
+event v2_published(v2_cursor_t,G_t,bitstring,bitstring,v2_result_t,bitstring,bitstring).
+event v2_registered(v2_cursor_t,G_t,bitstring).
+event v2_first(v2_cursor_t,G_t,bitstring,G_t,bitstring).
+event v2_claim(v2_cursor_t,G_t,bitstring,G_t,bitstring,G_t).
+event v2_split(v2_cursor_t,G_t,bitstring,G_t,bitstring,G_t,bitstring,key_t,key_t).
+event v2_sent(v2_cursor_t,G_t,bitstring,G_t,bitstring,G_t,bitstring,key_t,key_t,counter_t,bitstring,bitstring).
+event v2_opened(v2_cursor_t,G_t,bitstring,G_t,bitstring,G_t,bitstring,key_t,key_t,counter_t,bitstring,bitstring).
+
+query prev:v2_cursor_t,prior:v2_state_t,id:v2_cursor_t,pk:G_t,ch:bitstring,pr:bitstring,
+      draw:v2_coins_t,issuedv:v2_result_t,after:v2_state_t;
+  inj-event(v2_advance(prev,prior,id,pk,ch,pr,draw,issuedv,after)) ==>
+    inj-event(v2_live(prev,prior)) && pr=v2_binding(ch,pk) &&
+    issuedv=v2_step(prior,draw,pr) && after=v2_after(issuedv).
+query id:v2_cursor_t,pk:G_t,ch:bitstring,pr:bitstring,issuedv:v2_result_t,wc:bitstring,wo:bitstring;
+  inj-event(v2_published(id,pk,ch,pr,issuedv,wc,wo)) ==>
+    inj-event(v2_requested(id,pk,ch,pr,issuedv)) && v2_usable(issuedv) &&
+    wc=packet_frame(ch) && wo=packet_frame(v2_offer(G_to_bitstring(pk),v2_profile,v2_document(issuedv))).
+query id:v2_cursor_t,pk:G_t,pr:bitstring,ei:G_t,t1:bitstring;
+  event(v2_first(id,pk,pr,ei,t1)) ==> event(v2_registered(id,pk,pr)).
+query id:v2_cursor_t,pk:G_t,pr:bitstring,ei:G_t,t1:bitstring,actual:G_t;
+  inj-event(v2_claim(id,pk,pr,ei,t1,actual)) ==> inj-event(v2_registered(id,pk,pr)) && actual=pk.
+query id:v2_cursor_t,pk:G_t,pr:bitstring,ei:G_t,t1:bitstring,er:G_t,t2:bitstring,kr:key_t,ks:key_t;
+  event(v2_split(id,pk,pr,ei,t1,er,t2,kr,ks)) ==> event(v2_claim(id,pk,pr,ei,t1,pk)).
+query id:v2_cursor_t,pk:G_t,pr:bitstring,ei:G_t,t1:bitstring,er:G_t,t2:bitstring,kr:key_t,ks:key_t,
+      n:counter_t,ct:bitstring,msg:bitstring;
+  event(v2_sent(id,pk,pr,ei,t1,er,t2,kr,ks,n,ct,msg)) ==>
+    event(v2_split(id,pk,pr,ei,t1,er,t2,kr,ks)) && n=counter_0 &&
+    ct=enc(msg,empty_bitstring,ks,counter_to_nonce(n)).
+query id:v2_cursor_t,pk:G_t,pr:bitstring,ei:G_t,t1:bitstring,er:G_t,t2:bitstring,kr:key_t,ks:key_t,
+      n:counter_t,ct:bitstring,msg:bitstring;
+  event(v2_opened(id,pk,pr,ei,t1,er,t2,kr,ks,n,ct,msg)) ==>
+    event(v2_split(id,pk,pr,ei,t1,er,t2,kr,ks)) && n=counter_0 &&
+    dec(ct,empty_bitstring,kr,counter_to_nonce(n))=injbot(msg).

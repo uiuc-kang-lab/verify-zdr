@@ -1,0 +1,54 @@
+{
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-branch-reserve-optimum/check.py": "9f833501c6d3f1770834c85d34693bf6e7637a96e31f486a6381f717898b5d55",
+    "proof/padded-v2-branch-reserve-optimum/optimum.rs": "c2901524c945fbfb680db5c8589fbb1a55d48ceae14c731539fdaabd8e545f52",
+    "proof/padded-v2-branch-reserve-optimum/readout.rs": "f60952d7b38ef6c82fc312bd5a80661ae2a0471d84433e6f50eefc76d68f9240",
+    "proof/padded-v2-serial-release-bound/branch_audit.py": "e31aee5b4a7da616388a7996b04d29568878f1f0fdfc06b2a17e84a8cdf83515",
+    "proof/padded-v2-transport-columns/evidence.json": "9b442204a29938b4ef1485aa2e9a0634932827e804e8b762d4a234155b9746f7",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f",
+    "proof/response-token-budget/adaptive_law.rs": "d1bc80b78f32f0a06349b22bfb3228a4a9a10c6add3500426c26769ad2e17085"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "use_the_most_favorable_legal_action",
+      "target": "minimum_at_action"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "award_credit_when_action_authority_is_missing",
+      "target": "boundary_modes"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "ignore_the_timing_block",
+      "target": "blocked_or_missing_credit_zero"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 62
+}

@@ -1,0 +1,127 @@
+{
+  "checked_growth_masks": 16,
+  "checker_and_tools_sha256": {
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "request_wire.py": "ddfc1204772a43c05718a3a1764492d13f829e6a6561d05d3c76241d5416dc5b",
+    "triton.cpython-313-x86_64-linux-gnu.so": "40a129c9507ffc82610689ac23ace9d78ced87b994a01dc440334998b5f17318"
+  },
+  "document_sha256": "145128f085c2a899d151ba8d83be2e9b8223d7e44063b304c4e0a26b7e30f1d7",
+  "rejected_changes": {
+    "changed_device_command": "0x2252c",
+    "changed_field_name": "0x4aa0cf",
+    "wrong_returned_length": "0x21a95",
+    "zero_extend_descriptor": "0xa44a3"
+  },
+  "request": {
+    "allocations": [
+      [
+        "alloc",
+        0,
+        8
+      ],
+      [
+        "realloc",
+        8,
+        16
+      ],
+      [
+        "realloc",
+        16,
+        32
+      ],
+      [
+        "realloc",
+        32,
+        64
+      ],
+      [
+        "realloc",
+        64,
+        128
+      ],
+      [
+        "free",
+        32,
+        0
+      ],
+      [
+        "zeroed",
+        0,
+        12288
+      ]
+    ],
+    "instructions": 1655,
+    "syscall_pc": "0xa44cf",
+    "wire_bytes": 77
+  },
+  "response": {
+    "allocations": [
+      [
+        "alloc",
+        0,
+        8
+      ],
+      [
+        "realloc",
+        8,
+        16
+      ],
+      [
+        "realloc",
+        16,
+        32
+      ],
+      [
+        "realloc",
+        32,
+        64
+      ],
+      [
+        "realloc",
+        64,
+        128
+      ],
+      [
+        "free",
+        32,
+        0
+      ],
+      [
+        "zeroed",
+        0,
+        12288
+      ],
+      [
+        "alloc",
+        0,
+        4493
+      ],
+      [
+        "free",
+        12288,
+        0
+      ],
+      [
+        "free",
+        128,
+        0
+      ]
+    ],
+    "document_bytes": 4493,
+    "instructions": 1655,
+    "provider_result": "0x21aa1",
+    "raw_response_bytes_zero_at_free": 12288,
+    "response_instructions": 36756,
+    "syscall_pc": "0xa44cf",
+    "wire_bytes": 77
+  },
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+}

@@ -1,0 +1,242 @@
+{
+  "aarch64_tools": {
+    "capstone": {
+      "native_library_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+      "version": "5.0.6"
+    },
+    "triton": {
+      "native_library_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+      "version": "1.0.0rc4"
+    }
+  },
+  "binary_semantic_controls": {
+    "accept_unrelated_child": {
+      "check": "symbolic machine theorem wait_for_original_pid",
+      "pc": "0x4106f8"
+    },
+    "change_linux_restart_command": {
+      "check": "symbolic machine theorem reboot_linux_x2",
+      "pc": "0x410714"
+    },
+    "ignore_nonzero_exit_byte": {
+      "check": "symbolic machine theorem status_exit_byte",
+      "pc": "0x41070c"
+    },
+    "keep_line_delimiter": {
+      "check": "wrong ordinary /cmd vector",
+      "pc": "0x410ca0"
+    },
+    "replace_exec_environment_with_argv": {
+      "check": "symbolic machine theorem child_execvpe_x2",
+      "pc": "0x4107a8"
+    },
+    "retry_negative_wait": {
+      "check": "symbolic machine theorem negative_wait_is_fatal",
+      "pc": "0x4106f0"
+    },
+    "second_fork_after_reboot": {
+      "check": "refork possible",
+      "pc": "0x410738"
+    }
+  },
+  "cuts": {
+    "exec_return_fatal": "0x4107c8",
+    "fork_error_fatal": "0x4108b8",
+    "matched_status_all_returning_arms_reach": "0x410718",
+    "ordinary_cmd_register_preservation_nodes": 145,
+    "reboot_return_ret": "0x410738",
+    "wait_error_fatal": "0x410868"
+  },
+  "exec_examples": [
+    {
+      "execve_entries": [
+        [
+          "/service",
+          [
+            "/service"
+          ]
+        ]
+      ],
+      "path": "direct_kernel_entry"
+    },
+    {
+      "execve_entries": [
+        [
+          "/service",
+          [
+            "/service"
+          ]
+        ]
+      ],
+      "path": "returned_ENOENT"
+    },
+    {
+      "execve_entries": [
+        [
+          "/service",
+          [
+            "/service"
+          ]
+        ],
+        [
+          "/bin/sh",
+          [
+            "/bin/sh",
+            "/service"
+          ]
+        ]
+      ],
+      "path": "returned_ENOEXEC"
+    },
+    {
+      "execve_entries": [],
+      "path": "default_sh_search"
+    }
+  ],
+  "graph": {
+    "edges": 443,
+    "end_exclusive": "0x41094c",
+    "fork_wait_exec_reboot_pcs": [
+      "0x4106d4",
+      "0x4106ec",
+      "0x4107b4",
+      "0x410718"
+    ],
+    "generated_graph_sha256": "024b710158c4b6877cddb9940c16c6f66154f1bcea890f0618b6f13ce979de9e",
+    "libc_fork_alternative_calls_to_clone_helper": [
+      "0x46c618",
+      "0x46c6bc",
+      "0x46c740"
+    ],
+    "nodes": 427,
+    "post_fork_parent_child_return_mask_sizes": [
+      78,
+      40,
+      31,
+      8
+    ],
+    "staged_verus_sha256": "68b210ed9787acdec3ddb34e9c2acc747703e8a4321be79127fc937abb1e8b92",
+    "start": "0x4102a0"
+  },
+  "init": {
+    "build_id": "5207a47405337803a28f26249471425c3618157e",
+    "bytes": 738616,
+    "entry": "0x410980",
+    "git_blob": "4825177283ee249df32fc07e129805380fe62a64",
+    "sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d",
+    "upstream_commit": "536dca352e130e23bb39b6227753c91ad702048d"
+  },
+  "literal_checks": {
+    "exec_fallback_and_search": 9,
+    "fatal_libc_exit": 6,
+    "fork_wrapper": 5,
+    "line_vector_before_root_switch": 13,
+    "static_c_main_entry": 9,
+    "wait4_wrappers": 6
+  },
+  "parents_sha256": {
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da"
+  },
+  "schema": "nitro-bootstrap-supervision-v1",
+  "scope": {
+    "kernel_restart_outcome": null,
+    "max_clone_per_ordinary_libc_fork": 1,
+    "max_pid1_fork_calls": 1,
+    "measurement_performed_by_article": false,
+    "negative_wait_is_fatal": true,
+    "ordinary_cmd": "/service",
+    "physical_disposal": null,
+    "reboot_command": 19088743,
+    "reboot_return_main_status": 0,
+    "wait_any_child": true,
+    "waits_for_original_pid": true
+  },
+  "selector_checks": {
+    "negative_cases_each": 5,
+    "profiles": [
+      "framed",
+      "original"
+    ]
+  },
+  "service_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "source_sha256": {
+    "check.py": "c063655e8567b248797c51706e5ecb70916d4daa95ad12d514599635a6b4e1e5",
+    "controls.py": "3f838ad2f6b468d4006abd9eb5ef38935327b0e53bbcefd79e23c3993447a983",
+    "image.py": "9a17e902e0ce8285a6a994d1e69e3e18e88d9a38ab6f01b2582ab48055d1b708",
+    "machine.py": "ebf6ee07392eeb1a374f3412fee2251801cf2fc65420e7742d4867ab1f9a1a3f",
+    "selection.py": "fb052259a09c4ec4b5b2a99038e0943a0567b042f668760caad271c477765208",
+    "supervision.rs": "5dc1bc8b2113c4f671a718b6b5566af41ad4fd352546fb1b1a678d03ce877d69"
+  },
+  "strict_verified": 6,
+  "symbolic_arm_obligations": [
+    "fork_zero_to_child",
+    "retain_exact_kernel_child_pid",
+    "fork_signed_error",
+    "negative_wait_is_fatal",
+    "wait_for_original_pid",
+    "status_low_seven",
+    "status_exit_byte",
+    "putenv_failure_is_fatal",
+    "wait_adapter_x1",
+    "wait_adapter_x2",
+    "wait_adapter_x3",
+    "wait_any_signed_pid",
+    "wait4_ordinary_x0",
+    "wait4_ordinary_x1",
+    "wait4_ordinary_x2",
+    "wait4_ordinary_x3",
+    "wait4_ordinary_x8",
+    "wait4_cancel_x0",
+    "wait4_cancel_x1",
+    "wait4_cancel_x2",
+    "wait4_cancel_x3",
+    "wait4_cancel_x8",
+    "wait4_ordinary_EINTR_returns_minus_one",
+    "wait4_ordinary_EINTR_fatal",
+    "wait4_cancel_EINTR_returns_minus_one",
+    "wait4_cancel_EINTR_fatal",
+    "fopen_env_path",
+    "fopen_cmd_path",
+    "parse_original_env_handle",
+    "parse_original_cmd_handle",
+    "retain_parsed_cmd_vector",
+    "retain_parsed_env_vector",
+    "reboot_linux_x0",
+    "reboot_linux_x1",
+    "reboot_linux_x2",
+    "reboot_linux_x8",
+    "returned_reboot_main_status_zero",
+    "returned_to_saved_main_caller",
+    "clone_linux_x0",
+    "clone_linux_x1",
+    "clone_linux_x2",
+    "clone_linux_x3",
+    "clone_linux_x8",
+    "null_command_vector_uses_sh",
+    "null_environment_selects_default",
+    "child_execvpe_x0",
+    "child_execvpe_x1",
+    "child_execvpe_x2",
+    "child_execvpe_pc",
+    "only_ENOEXEC_uses_interpreter"
+  ],
+  "verus_semantic_controls": {
+    "omit_propagation_check": {
+      "diagnostic": "invariant not satisfied",
+      "theorem": "certify"
+    },
+    "remove_trace_premise": {
+      "diagnostic": "assertion failed",
+      "theorem": "one_fork"
+    }
+  },
+  "verus_tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

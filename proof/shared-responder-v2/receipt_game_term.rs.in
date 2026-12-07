@@ -1,0 +1,111 @@
+//! Local byte interpretation of the issued initiator's receive branch.
+//! `used` is the counter-zero table cell for this context and initiator attempt.
+use application_scheduler::flight_sessions::Out;
+use confined_boundary::client;
+use ideal_port_boundary::noise_nk as nk;
+use vstd::prelude::*;
+#[cfg(verus_keep_ghost)]
+use {confined_boundary::{effects,offer},ideal_port_boundary::noise_nk::Secret,
+     issued_inputs::{Event,Value},issued_outputs::{AnswerView,Reply},query_driver::{Address,Input},
+     wire_origin::Payload};
+
+verus! {
+
+pub ghost struct Transition {
+    pub spent:bool, pub attempted_open:bool, pub plaintext:Option<Seq<u8>>, pub wire:Option<Seq<u8>>,
+}
+
+/// Both bit specializations use the same source branch. The digest and frame
+/// have unconstrained byte-string codomains here, as in the original game.
+pub open spec fn receive<K:nk::Primitives>(used:bool,counter:u64,key:Seq<u8>,cipher:Seq<u8>,
+    digest:spec_fn(Seq<u8>)->Seq<u8>,frame:spec_fn(Seq<u8>)->Seq<u8>)->Transition {
+    if @counter@ != 0 || used {
+        Transition{spent:used,attempted_open:false,plaintext:None,wire:None}
+    } else {
+        let plain=@open@;
+        Transition{spent:true,attempted_open:true,plaintext:plain,
+            wire:match plain {Some(_)=>Some(@wire@),None=>None}}
+    }
+}
+
+pub open spec fn selected<K:nk::Primitives,C:client::Primitives>(used:bool,counter:u64,key:Seq<u8>,cipher:Seq<u8>)->Transition {
+    receive::<K>(used,counter,key,cipher,|c:Seq<u8>| C::digest(c)@,|b:Seq<u8>| effects::frame(b))
+}
+pub open spec fn typed<K:nk::Primitives,C:client::Primitives>(used:bool,counter:u64,key:Seq<u8>,cipher:Seq<u8>)->Out {
+    if selected::<K,C>(used,counter,key,cipher).wire.is_some(){Out::Receipt(C::digest(cipher))}else{Out::Silent}
+}
+
+/// Instrument an already returned open with the selected 32-byte digest.
+pub fn after_open<C:client::Primitives>(accepted:bool,ciphertext:&[u8])->(out:Out)
+    ensures out==if accepted {Out::Receipt(C::digest(ciphertext@))}else{Out::Silent},
+{
+    if accepted {Out::Receipt(C::sha256(ciphertext))}else{Out::Silent}
+}
+
+/// Caller supplies the addressed receive key and its actual counter-table cell.
+/// The portable selected primitive accepts frames between 16 and 65535 bytes.
+pub fn receive_typed<K:nk::Primitives,C:client::Primitives>(used:&mut bool,counter:u64,k:&mut K,
+    key:&K::Secret,cipher:&[u8],plain:&mut [u8])->(out:Out)
+    requires (!*old(used) && counter==0) ==> 16<=cipher.len()<=65535 && old(plain).len()>=cipher.len()-16,
+    ensures ({let t=selected::<K,C>(*old(used),counter,key.view(),cipher@);
+        &&& *final(used)==t.spent && out==typed::<K,C>(*old(used),counter,key.view(),cipher@)
+        &&& final(plain).len()==old(plain).len()
+        &&& !t.attempted_open ==> final(plain)@==old(plain)@
+        &&& t.plaintext matches Some(p) ==> p==final(plain)@.take(cipher.len()-16) && p.len()==cipher.len()-16
+    }),
+{
+    if counter!=0 || *used {return Out::Silent;}
+    *used=true;
+    let ad:&[u8]=&[];
+    assert(ad@ =~= Seq::<u8>::empty());
+    let n=k.open(key,0,ad,cipher,plain);
+    proof {
+        let t=selected::<K,C>(*old(used),counter,key.view(),cipher@);
+        assert(t.plaintext==K::open_model(key.view(),0,Seq::empty(),cipher@));
+        if let Some(length)=n {
+            assert(length<=plain.len());
+            assert(t.plaintext==Some(plain@.take(length as int)));
+            assert(plain@.take(length as int).len()==length);
+        }
+    }
+    after_open::<C>(n.is_some(),cipher)
+}
+
+/// Necessity and sufficiency for the local selected return, including refusals.
+pub proof fn output_law<K:nk::Primitives,C:client::Primitives>(used:bool,counter:u64,key:Seq<u8>,cipher:Seq<u8>,returned:Out)
+    requires returned==typed::<K,C>(used,counter,key,cipher),
+    ensures ({let t=selected::<K,C>(used,counter,key,cipher);
+        &&& t.spent==(used || counter==0) && t.attempted_open==(!used && counter==0)
+        &&& t.plaintext==if !used && counter==0 {K::open_model(key,0,Seq::empty(),cipher)}else{None}
+        &&& (returned is Receipt)==t.plaintext.is_some()
+        &&& (returned is Silent)==t.wire.is_none()
+        &&& returned matches Out::Receipt(d) ==> d==C::digest(cipher) && t.wire==Some(seq![0u8,0,0,32]+d@)
+    }),
+{
+    assert(offer::word_bytes(32)==seq![0u8,0,0,32]) by(compute);
+}
+
+/// The existing issued input encoder supplies the three 1-based indices and
+/// counter zero. A faithful raw delivery is interpreted by the existing decoder.
+pub proof fn normalized<K:nk::Primitives,C:client::Primitives>(event:Event,used:bool,key:Seq<u8>,body:Vec<u8>,raw:Option<Reply>)
+    requires issued_inputs::faithful(event),event.origin.1==Payload::Deliver(body),
+        match (selected::<K,C>(used,0,key,body@).wire,raw) {
+            (Some(b),Some(Reply::Receipt(w)))=>w@==b, (None,None)=>true,_=>false,
+        },
+    ensures ({let call=event.origin.0;let actual=issued_outputs::interpret(event,raw);
+        &&& call.channel==Input::InitiatorReceive
+        &&& event.address==Address::Message((call.context+1) as u128,(call.session+1) as u128,1)
+        &&& event.value==Value::Receive(0,body@) && actual.1.is_none()
+        &&& actual.0==match typed::<K,C>(used,0,key,body@) {Out::Receipt(d)=>AnswerView::Receipt(d@),_=>AnswerView::Quiet}
+    }),
+{
+    let out=typed::<K,C>(used,0,key,body@);
+    output_law::<K,C>(used,0,key,body@,out);
+    if let Some(Reply::Receipt(w))=raw {
+        let d=C::digest(body@);
+        assert(w@==seq![0u8,0,0,32]+d@);
+        assert(w@[0]==0 && w@[1]==0 && w@[2]==0 && w@[3]==32);
+        assert(w@.skip(4) =~= d@);
+    }
+}
+}

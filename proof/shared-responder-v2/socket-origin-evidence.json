@@ -1,0 +1,133 @@
+{
+  "erased_production_bodies_sha256": {
+    "effects::read_frame": "d96070f21dfcf033ef18f377d87f1b979115f17a037a8cf0e2872fdc043c8489",
+    "effects::write_frame": "655e97b5b74ed111170d2dde1dd9617fa3dffc66dabda68006521174916c68fc",
+    "noise_nk::finish_responder": "daa94b793b40e5e513a9e637d058649bbdecce22f34269b28f31d7cacd3c6e09",
+    "noise_nk::open_once": "ade3944d7cc8b3356cf076860bc20c3dd5c7fc40f9dcbe808fa1c1d486c6ebf0",
+    "noise_nk::seal_once": "8882282b6f368f737c9bc366aaf43a333b8300b52b69b1ea1b499a4ddb2a15e8",
+    "server::encode": "b17c4c22b4ff59eab3726e11b35f2e717e92a1be83104675d3b4b1197f1e0e9a",
+    "server::finish": "2e6d81e65e9992b806e18039693ef911239a3cd67a26fb4389c148bdd1debd80",
+    "server::start": "2880b7c4a5b6ae82f19c7dd809d2491b585c9068ddfa3769a5f5f14914dba983"
+  },
+  "exercised_raw_admission": [
+    "ContextCall::parts",
+    "ResponderCall::parts"
+  ],
+  "exercised_trees_sha256": {
+    "committed_application": "2c87e00573ff55e6d3bf49bedde885bf126b66d002703ebadb2bcfb3be56a5ca",
+    "confined_boundary": "15e96b50fc416d58d149120ad8b985b0f33444eab875d0485f877489a8fc974d",
+    "issued_outputs": "e159c5b8fe7f9a1c7c1077a462ba14ef47eb6f105e293102138c3a2c0b77b0bc",
+    "owned_application": "3fc31fad8abd04ff49ce798c9f47ac7e4842423cb37096345866cf189577f576",
+    "run_custody": "e159c5b8fe7f9a1c7c1077a462ba14ef47eb6f105e293102138c3a2c0b77b0bc"
+  },
+  "native_execution": [
+    "335 raw submissions matched the Context and ResponderFlight admission rules",
+    "Certified sockets waited for the returning flush and matched the registered release in both variants",
+    "Both roster loans certified reverse completions and rejected swapped seats for the same owner and context",
+    "Joined registered sockets completed under both dispatchers",
+    "both dispatchers routed identical handshakes to their own enrolled workers, waited for pending enrollment and completed a concurrent honest receipt",
+    "registered submission at authenticated arrival, seven refusal schedules per dispatcher, and a foreign enrollment still usable",
+    "four paired external sockets, first differing byte at offset 11, different route eligibility and two receipts under independently supplied keys",
+    "both socket dispatchers completed interleaved honest, registered and public-model receipts and rejected all 53 failed second-flight prefixes",
+    "paired poll histories and addressed records through pre-poll rejection, first, middle and final cancellation, and a stop past the natural return",
+    "public predictions across eight overlapping client calls, five stopped headers and three paired checkpoint returns",
+    "fragmented request, response and receipt reads, five receipt schedules and an overlapping stopped server read",
+    "both fixed bits, two overlapping clients, byte-for-byte stock requests, responses and receipts, owner-bound private completions, refusal schedules and selected-checkpoint inference, rejection and cancellation"
+  ],
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "accept_other_session",
+    "accept_stale_cursor",
+    "attach_foreign_closed_row",
+    "different_host_rules",
+    "discard_raw_point",
+    "force_registered",
+    "handoff_wrong_destination",
+    "issue_in_context_zero",
+    "one_based_as_local",
+    "reserve_wrong_source_context",
+    "respond_to_other_first",
+    "return_other_challenge",
+    "return_other_first",
+    "select_wrong_socket_context",
+    "unallocated_attempt",
+    "wrong_slot_context"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/check_socket_origin.py": "6715d1fbaf1a7940182d2ff8ee0295501dc35f20a1c52891cdbc2763fd95ec15",
+    "proof/shared-responder-v2/external_grant_witness.rs.in": "54ed3370b90bdd8a7fd6724d9710dd48378515fc49f6ae79faa234f74bb0b0b4",
+    "proof/shared-responder-v2/guarded_publish_app.rs.in": "79bde829de82bfb6aa8d61138fc5d422efed1bacb9c59dc31a41cbe5ea7709e5",
+    "proof/shared-responder-v2/guarded_publish_boundary.rs.in": "1d20385a49c2af9cbf366b8571f23af96a4c243c83edf8190f0fed2c0a26ebfe",
+    "proof/shared-responder-v2/guarded_publish_custody.rs.in": "44a7d67feeff054e91f7a079b022a327dd7656d0b53892e648591ac716337d7e",
+    "proof/shared-responder-v2/guarded_publish_flight.rs.in": "55a18d70d60c5cf20fad8175c9f67a6821a841ce2b24c8f9f307c5e8870e822a",
+    "proof/shared-responder-v2/guarded_publish_result.rs.in": "1142f636fc06f49108b6c6453b16a90a2b10148117e038f5484ce42f7306364e",
+    "proof/shared-responder-v2/issuer_submission.rs": "6a0729f199c001a413acdac963d48406f312e72fbb9c4603ee01d5ad039322f2",
+    "proof/shared-responder-v2/issuer_submission_vectors.rs": "352d0b6f04c21ff34abbaeeff2bf44e90bfc912f61b86b7b8fab0fd43455f8c5",
+    "proof/shared-responder-v2/paired_measured_flight.rs.in": "17a6fc5fd98639743faf66337440a25f864fc4145d066ebdd492a04be568a393",
+    "proof/shared-responder-v2/published_flight_calls.rs.in": "3ceb9ff9fbe015413bf564d40f96706b64a07f1d945fd03ede4d80410b915891",
+    "proof/shared-responder-v2/returned-socket-write-evidence.json": "66cd06aa734729b366caf1e1ecebbc58652f1603d2eeb441c8d73dcacfbd7d0c",
+    "proof/shared-responder-v2/source_seat_identity.rs.in": "176e00bfcad47fd25ba6801d7470f823a9aa4c8eddc9e418a840d4834c92a717",
+    "proof/shared-responder-v2/source_seat_probe.rs.in": "f1cb56c059259d959f178feeae0acf3e9ef1ebd9a8da4763071fa4e30e1f62e9",
+    "proof/shared-responder-v2/source_seat_route.rs.in": "fc5d2209b4d269d86fffa1123111e30d7b4be1b944b535c10bfb51330d70f2f5",
+    "proof/shared-responder-v2/source_seat_socket.rs.in": "575e3f1d65851eafe45a43f7dd524467cbbc039c192965a62d470e858fd8de89",
+    "proof/shared-responder-v2/source_seat_vectors.rs.in": "49f6ba5c647d072a4f8ebd8e944f20c03da571ccb8a1c78a4c0fa875aa411553",
+    "proof/shared-responder-v2/stage_certified_socket.py": "3b8f98df298cae58968de2c1613d236060f4638580c194995198454d1d9d395f",
+    "proof/shared-responder-v2/stage_guarded_publish.py": "c821dd5df11dd29b9c62ab24294a7b1e171776b0673e3ffe8903cc30a488b207",
+    "proof/shared-responder-v2/stage_issuer_submission.py": "b0a375506bfc8fd2946a6d28daf888664e13ff7f0318f35093e18920ab90c41a",
+    "proof/shared-responder-v2/stage_paired_flight.py": "1a80bc6ae6950d82c0fc05c981c2e60a7b4956f6e6e584e3ecff227781c1760b",
+    "proof/shared-responder-v2/stage_socket_origin.py": "06b4d3ca3ff245d70b0b9231704e9cb64e66860cff72a5f91c1d2bbbc42aada2"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 15,
+    "client_stream_io": 14,
+    "committed_application": 152,
+    "confined_boundary": 727,
+    "confined_inference": 464,
+    "confined_producer": 27,
+    "external_continuation": 197,
+    "issued_inputs": 8,
+    "issued_outputs": 31,
+    "owned_application": 132,
+    "public_external": 199,
+    "query_driver": 50,
+    "run_custody": 21,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  },
+  "verified_additions": {
+    "committed_application": 9,
+    "confined_boundary": 7,
+    "issued_outputs": 7,
+    "owned_application": 9,
+    "run_custody": 2
+  },
+  "verified_trees_sha256": {
+    "committed_application": "858548b7e56232a72c05dad895694d0630231d37a51d9453cff7f94000a7f37e",
+    "confined_boundary": "15e96b50fc416d58d149120ad8b985b0f33444eab875d0485f877489a8fc974d",
+    "issued_outputs": "24db13888508fe17906d5092b31dc2891a32334f661880f1fff8af241a3de638",
+    "owned_application": "cf01074010a9e25d745c9feb671f563069ace55140c620fdfef0172be1b09cb5",
+    "run_custody": "24db13888508fe17906d5092b31dc2891a32334f661880f1fff8af241a3de638"
+  },
+  "verified_typed_source_operations": [
+    "ContextCall::issue",
+    "ResponderCall::respond"
+  ]
+}

@@ -1,0 +1,9 @@
+// All three values were public inputs or output of this same registered initiator's start.
+impl<'run,K:nk::Primitives> ExternalInitiator<'run,K>{
+    pub closed spec fn delivery(&self)->(usize,[u8;32],[u8;48]){
+        (self.ctx,self.pending.session.key,self.pending.first)
+    }
+    pub fn delivery_binding(&self)->(v:(usize,[u8;32],[u8;48]))
+        ensures v==self.delivery(),v.0==self.address().0,v.1==self.start().binding().key,v.2@==self.start().flight(),
+    {(self.ctx,self.pending.session.key,self.pending.first)}
+}

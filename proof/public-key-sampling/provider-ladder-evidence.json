@@ -1,0 +1,89 @@
+{
+  "archive_sha256": "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be",
+  "article_sha256": "d2e57250371b9de938744166ecbd2c745ddb1049c5ec861f7d746a1d7dc08b2a",
+  "closed_statements_sha256": {
+    "DALEK_PUBLIC_AFFINE": "6d664f98eeff61776a50479ff624c0f544b583cb5d8d07a4f61a3005a1acbe80",
+    "DALEK_PUBLIC_FOUR_BITS": "dc37fde89a924653628e5e2b8d72f7f7e6d5d32b360d2aca140c2bacde2a5e02",
+    "DALEK_PUBLIC_INVERSION": "1b98e10b1c2c87a662a6f0ddc88bb610bfc4c353afb53282afff5365fa316f1b",
+    "DALEK_PUBLIC_LADDER_BIT": "b8585e24917f94bb58786944dd691ce699077c4bf34303b8183c92bf277db595",
+    "DALEK_PUBLIC_ORIENTED_STEP": "49bfbbc4fe2fa13372f18031eae8fc3469b5bbe73c6d16b466589b063ec2c4ad",
+    "DALEK_PUBLIC_PREFIX_STEP": "9aeaa4dd517af2599260e7b996e2e037161d835928821edc58542ff9281509a0",
+    "DALEK_PUBLIC_PROJECTION": "1ff898e8fb6255ac66d89243c36327e99dadb90072fd89207d8033c2ca73c4f8",
+    "DALEK_PUBLIC_ROUTER_MEMBERSHIP": "298a0bbfd9c8fe33f8b2ebab69df694005311134d7359aad4d6fc15e4f2f1e5c",
+    "DALEK_PUBLIC_SOURCE_STEP": "7cbabef94daedad640c6fbe6da6c1cb69accb2e976a97fa8b04fba64fb101233"
+  },
+  "crate": "curve25519-dalek-4.1.3",
+  "crate_sources_sha256": {
+    "src/backend/serial/u64/constants.rs": "fa72dc113456cfbe5d34f144e89e1bbe2976b1016b09a278fe1e4b3fda57ab6f",
+    "src/field.rs": "75fa7d6055d1f19aa9e4a2d231c6f2d4a74dfa62f0eb7e49a40b45462f709a01",
+    "src/montgomery.rs": "49a75524b05076d053c67b49f9e9f082fb0c5ec9c723acc8e73611f3c955a812"
+  },
+  "extracted_field_model_sha256": "4af413da3edb6e2f71cae60762b11068aec6194ea2c6355f7f16bb21628931f6",
+  "inputs_sha256": {
+    "experiments/static-sha256/dalek_ladder_loop.ml": "fa1b882a0c5fd3acf44d1432d7fbdb08e6ac06283e7a27c42b6cfad8dddb3efa",
+    "experiments/static-sha256/dalek_pow_chain.ml": "cbfd614416a1fbdec8e46bad63c6226f39680c6033e3dadd83cbb39b436a0773",
+    "experiments/static-sha256/dalek_quotient.ml": "885dfc1ac75b7c93843dfb900ea8b03254de2cb63e995bf64087f14ec00594af",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/noise-packets/flight-history-evidence.json": "b9d0ceb34064cf12a7164e487ce4ac5272affc8b75d269c556df73e4a0ddb943",
+    "proof/noise-packets/flight_history_vectors.rs": "48917fb439db15b17da2eb46898ad0456141c164ac6161e9f00a997e5ae9b011",
+    "proof/public-key-sampling/check_provider_ladder.py": "b6889577c38283ec6bef5af568b45805bb82a3cfe5803b48242d917fb8c1da0e",
+    "proof/public-key-sampling/provider_ladder.py": "65eb3f0704b48c2d50a3cbd778b793e38efe2d3a30053e69ce5c8dfa2df76267",
+    "proof/public-key-sampling/public-class-evidence.json": "69e75b618aa52b83750886bf92fdd94882616b2f61907bbf8d097421bff3fb4e",
+    "proof/public-key-sampling/rfc7748_canonical_peer.ml": "122ff270c33fc73b7d5e57b1f2df156f1c467a684fee6f32f8e21bf2a7b31cca",
+    "proof/public-key-sampling/rfc7748_public_class.ml": "5a159249e50a6b06065f94a3f5845ca83d91742ac7a2f0dbc786cceb1ed65cef",
+    "proof/public-key-sampling/rfc7748_public_provider.ml": "6366db01f3e7cb779217ec582a08d3e0c68772a45fccff419c3143b483659e6e",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58"
+  },
+  "negative_controls": {
+    "branch": {
+      "source_rejection": "changed public bit iterator or swap order"
+    },
+    "coefficient": {
+      "article_sha256": "4df543b5c52c1f213d907d3e0cbe30aba74136638ab2c83d8a99d0258f5b0aae",
+      "failed_at": "DALEK_PUBLIC_SOURCE_STEP"
+    },
+    "inverse": {
+      "article_sha256": "2c773f8a496de13f4d926907db96643e38d1579bcb0c9082856f6d23dc9421a4",
+      "failed_at": "DALEK_PUBLIC_INVERSION"
+    },
+    "scalar": {
+      "article_sha256": "18dfa4a34110130868867a43a2b14c80ce00baa751b891c6eedd20b8121d7a17",
+      "failed_at": "DALEK_PUBLIC_FOUR_BITS"
+    }
+  },
+  "operations_per_projection": {
+    "conditional_point_pair_swaps": 5,
+    "inversion": {
+      "mul": 11,
+      "square": 254
+    },
+    "one_round": {
+      "add": 4,
+      "mul": 6,
+      "square": 4,
+      "sub": 4
+    },
+    "rounds": 4,
+    "total_field_operations": {
+      "add": 16,
+      "mul": 36,
+      "square": 270,
+      "sub": 16
+    }
+  },
+  "staged_ocaml_source_sha256": "e3be5d3836505966cd130c8ade6d4e5082e46520bf2b2bb540fd391dedb998da",
+  "stock_curve_kernel": {
+    "bytecode_sha256": "8d6200f38afdfa23ee223feda5ef8fb03cb3980c4e8bc1703bb06723bc8caa43",
+    "entry": "EC/x25519.ml",
+    "independent_bytecode_rebuild_matched": true,
+    "kernel_executable_sha256": "3b77bd396fe26783544d8fbc194c6b09272d9f55cd1feb8fed7d8928436c9e81",
+    "reexpanded_source_sha256": "178b7631203d678fd5df3dea83743e7294a0a42ad157f62a41e0162859614052"
+  },
+  "transcript_sha256": {
+    "coefficient": "f54fe46131c6334e84f432e8b4ca64b01b495ca672bacff2756c66395443b06c",
+    "inverse": "0fb71997a23e02f0dee93287412a849febd6539b9b18b23822c64c087dad8f22",
+    "qualified": "0dd78c3a8b682c016e0ea3e90bae3be440de5b22ebe44ec852b6f2b7098a9ba2",
+    "scalar": "743956f07f26799c685c1cfdc1ee4dbedc7bf6d654be9448eabc5aa771e0ba33"
+  },
+  "whole_application_proved": false
+}

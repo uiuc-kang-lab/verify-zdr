@@ -1,0 +1,48 @@
+struct ReceiptDigest;
+impl Digest for ReceiptDigest {fn digest(bytes:&[u8])->[u8;32]{super::Sha256::digest(bytes)}}
+// Drive the pinned measured service and preserve exactly the offer it flushed.
+pub(super) fn connection(deployment:[[u8;32];4],q:u32,r:u32)
+    ->(super::Lane,owned::ExternalGrant,Vec<u8>)
+{
+    let mut roster=owned::Roster::new(vec![false,true]);
+    let epoch=measured::provision(BindingProvider,deployment,q,r);
+    let (service,peer)=owned::enroll(&mut roster,1,epoch,Toy::local(0x19),Function).unwrap();
+    let ch=[0x48;32];
+    let network=Network{
+        input:frame(&ch).into(),written:vec![],peer:Some(peer),pending:None,ticket:None,
+        first:[0;48],second:[0;48],session:Session{key:[0;32],binding:[0;32]},
+    };
+    let mut io=Offered{network,offer:vec![]};
+    let mut owner=owned::connect(service,&mut io).result.unwrap();
+    let ticket=io.network.ticket.unwrap();
+    let request=ticket.ciphertext().to_vec();
+    let grant=owned::external_grant(&mut owner,ticket,&request).unwrap();
+    (super::Lane{challenge:ch,offer:io.offer,first:io.network.first,second:io.network.second,
+                 rx:0x51,tx:0x62,mode:super::Outcome::Release},grant,request)
+}
+
+pub(super) fn check(mut peer:external_continuation::IssuedPeer,grant:owned::ExternalGrant,request:&[u8],allowed:bool){
+    let input=frame(request);
+    let mut pos=0;
+    while let ReadStatus::Need(n)=peer.read_status(){
+        let n=n.min(9);
+        assert!(peer.read(Transfer::Progress(&input[pos..pos+n])));
+        pos+=n;
+    }
+    assert_eq!(pos,input.len());
+    let writer=peer.answer(Toy{seed:0,check_keys:true},grant);
+    assert_eq!(writer.is_some(),allowed);
+    let Some(mut writer)=writer else{return};
+    let mut sent=Vec::new();
+    while writer.status()==WriteStatus::Pending{
+        let n=writer.pending().len().min(7);
+        sent.extend_from_slice(writer.advance(Transfer::Progress(n)));
+    }
+    let sealed=[b"\x02owner-id\0mine".as_slice(),&[0xac;16]].concat();
+    assert_eq!(sent,frame(&sealed));
+    let mut receipt=writer.finish(true).unwrap();
+    for part in [&32u32.to_be_bytes()[..],&ReceiptDigest::digest(&sealed)] {
+        assert!(receipt.read(Transfer::Progress(part)));
+    }
+    assert!(receipt.accept::<ReceiptDigest>());
+}

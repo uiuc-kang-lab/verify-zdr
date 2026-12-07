@@ -1,0 +1,17 @@
+[package]
+name = "noise-profile-correspondence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+confined-tee = { path = "../../../tee" }
+confined-boundary = { path = "../../../tee/boundary" }
+sha2 = "=0.10.9"
+zeroize = "=1.8.2"
+snow = { path = "../../../tee/vendor/snow", default-features = false, features = ["default-resolver", "use-chacha20poly1305", "use-curve25519", "use-sha2", "use-getrandom"] }
+
+[patch.crates-io]
+snow = { path = "../../../tee/vendor/snow" }

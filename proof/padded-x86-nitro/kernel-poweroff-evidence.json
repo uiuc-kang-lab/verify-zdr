@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "capable": false,
+      "initial_pid_namespace": true,
+      "legacy_hook": false,
+      "nonempty_chain": false,
+      "outcome": "EPERM"
+    },
+    {
+      "capable": true,
+      "initial_pid_namespace": false,
+      "legacy_hook": false,
+      "nonempty_chain": false,
+      "outcome": "namespace_exit"
+    },
+    {
+      "capable": true,
+      "initial_pid_namespace": true,
+      "legacy_hook": false,
+      "nonempty_chain": false,
+      "outcome": "machine_halt"
+    },
+    {
+      "capable": true,
+      "initial_pid_namespace": true,
+      "legacy_hook": true,
+      "nonempty_chain": false,
+      "outcome": "machine_power_off"
+    },
+    {
+      "capable": true,
+      "initial_pid_namespace": true,
+      "legacy_hook": false,
+      "nonempty_chain": true,
+      "outcome": "machine_power_off"
+    },
+    {
+      "capable": true,
+      "initial_pid_namespace": true,
+      "legacy_hook": true,
+      "nonempty_chain": true,
+      "outcome": "machine_power_off"
+    }
+  ],
+  "controls": [
+    "invert_missing_legacy_hook",
+    "drop_cpu_halt",
+    "register_legacy_for_wrong_operation"
+  ],
+  "elf_sha256": "4cf3908bce27ae331654f949f47132586a342ac475807d0ef79e3ca3ec5d22a2",
+  "halt_feature_paths_per_cpu": 3,
+  "inputs_sha256": {
+    "entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "hardening.py": "577868c961caffb485f80aa2f2a280fb166b617bdee9bacea34233192392fb0e",
+    "kernel-core-evidence.json": "b1d21473cd77b7e1e5cfc3985a419f4b2825f48d5666f3d3dff7898b71fb7b2e",
+    "kernel_core.py": "17b7c80e1366d468ef58be361a3d0dcb7117fc0d84f77c6406d933d64a896f84",
+    "kernel_poweroff.py": "9de81f2d7e2d8ac5662c2d550be35c50785122cb29a0efa7472ca9f8efeb4c6c",
+    "stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2",
+    "worker-lifetime-evidence.json": "5c79fda5c3e6e3550b92d799d5250347ecb625431f39486b30f2b0eebdd50ba3",
+    "worker_lifetime.py": "21959097456560daddc3e464d7945bab035b1332da1fe59682dfda59b35207ea"
+  },
+  "kernel_sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd",
+  "native_halt_cpus": [
+    0,
+    1
+  ],
+  "native_poweroff_combinations": 6,
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+}

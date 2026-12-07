@@ -1,0 +1,114 @@
+{
+  "callee": "0x38f3ec",
+  "checker_sha256": "1ab7fd08c72a16b3a9263de4234263a5ed2a4af6a55532fe7b1c8aefc2e202d9",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "parent_evidence_sha256": "b1da23377b8a32395910fe41a0a59e75458107eebd4e329b76a74d7146b2b706",
+  "parent_source_sha256": "717eb5111a0dbda03607c7e270e1370e5986441aa8a84f14fbd0c97f767e37d0",
+  "return": "0x3831ac",
+  "schema": 1,
+  "signature_call": "0x3831a8",
+  "staged_source_sha256": "d2d0c751f0673f7adc2989826e08aa237b21bc94579202a828a95db9f7e3759f",
+  "triton": "1.0.0rc4",
+  "widths": {
+    "49": {
+      "cases": {
+        "approve": {
+          "batches": {
+            "Bitwuzla": 60,
+            "Z3": 60
+          },
+          "conditions": 2080,
+          "endpoint": "0x384ee8",
+          "instruction_trace_sha256": "f5e4fb936ca12e721e6489c8323c83f8cd55c524d152e465dfdb9057bf38e383",
+          "steps": 2238,
+          "witness": {
+            "Bitwuzla": "sat",
+            "Z3": "sat"
+          }
+        },
+        "signature_rejected": {
+          "batches": {
+            "Bitwuzla": 41,
+            "Z3": 41
+          },
+          "conditions": 1101,
+          "endpoint": "0x383440",
+          "instruction_trace_sha256": "4c0282adf8761bc7d18fe6e055e24d11972e72142748f8a3401d1ae6d607bf40",
+          "steps": 883,
+          "witness": {
+            "Bitwuzla": "sat",
+            "Z3": "sat"
+          }
+        }
+      },
+      "semantic_controls": {
+        "forced_other_point_width": {
+          "obligation": "path key width",
+          "pc": "0x3830b8"
+        },
+        "shifted_digest": {
+          "obligation": "hash-result bytes",
+          "pc": "0x3831a0"
+        },
+        "swapped_key_descriptor": {
+          "obligation": "borrowed certified point",
+          "pc": "0x383198"
+        },
+        "swapped_signature_descriptor": {
+          "obligation": "input signature pointer",
+          "pc": "0x38319c"
+        }
+      }
+    },
+    "97": {
+      "cases": {
+        "approve": {
+          "batches": {
+            "Bitwuzla": 60,
+            "Z3": 60
+          },
+          "conditions": 2080,
+          "endpoint": "0x384ee8",
+          "instruction_trace_sha256": "f5e4fb936ca12e721e6489c8323c83f8cd55c524d152e465dfdb9057bf38e383",
+          "steps": 2238,
+          "witness": {
+            "Bitwuzla": "sat",
+            "Z3": "sat"
+          }
+        },
+        "signature_rejected": {
+          "batches": {
+            "Bitwuzla": 41,
+            "Z3": 41
+          },
+          "conditions": 1101,
+          "endpoint": "0x383440",
+          "instruction_trace_sha256": "4c0282adf8761bc7d18fe6e055e24d11972e72142748f8a3401d1ae6d607bf40",
+          "steps": 883,
+          "witness": {
+            "Bitwuzla": "sat",
+            "Z3": "sat"
+          }
+        }
+      },
+      "semantic_controls": {
+        "forced_other_point_width": {
+          "obligation": "path key width",
+          "pc": "0x3830b8"
+        },
+        "shifted_digest": {
+          "obligation": "hash-result bytes",
+          "pc": "0x3831a0"
+        },
+        "swapped_key_descriptor": {
+          "obligation": "borrowed certified point",
+          "pc": "0x383198"
+        },
+        "swapped_signature_descriptor": {
+          "obligation": "input signature pointer",
+          "pc": "0x38319c"
+        }
+      }
+    }
+  }
+}

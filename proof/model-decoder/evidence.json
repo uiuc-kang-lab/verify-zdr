@@ -1,0 +1,131 @@
+{
+  "service_profiles": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "qemu_profiles": {
+        "max": {
+          "cases": {
+            "weights": 18,
+            "context": 4,
+            "cache": 12,
+            "success": 6
+          },
+          "both_clear_routes": "simd",
+          "cache_bytes_seeded_and_checked": 947781632
+        },
+        "cortex-a53": {
+          "cases": {
+            "weights": 18,
+            "context": 4,
+            "cache": 12,
+            "success": 6
+          },
+          "both_clear_routes": "zva",
+          "cache_bytes_seeded_and_checked": 947781632
+        }
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "qemu_profiles": {
+        "max": {
+          "cases": {
+            "weights": 18,
+            "context": 4,
+            "cache": 12,
+            "success": 6
+          },
+          "both_clear_routes": "simd",
+          "cache_bytes_seeded_and_checked": 947781632
+        },
+        "cortex-a53": {
+          "cases": {
+            "weights": 18,
+            "context": 4,
+            "cache": 12,
+            "success": 6
+          },
+          "both_clear_routes": "zva",
+          "cache_bytes_seeded_and_checked": 947781632
+        }
+      }
+    }
+  ],
+  "decoder_sha256": "197c2ada2ba2a373df6b67ff0465a6551a7925809bd0fd15fc44f6e8a25d3846",
+  "model_shape_literal_le": "00000e47000000001c00000000000000",
+  "production_call_sha256": "729021edb7956872c21a517e168e8b4b9df42fd12d6816d3021fa3a719dfbd9d",
+  "conditional_memset_address": "0xb8d3b0",
+  "kernel_judgments": [
+    "CANDIDATE_BF16_WEIGHT_ERROR",
+    "CANDIDATE_BF16_CONTEXT_ERROR",
+    "CANDIDATE_BF16_CACHE_ERROR",
+    "CANDIDATE_BF16_VALIDATED",
+    "CANDIDATE_BF16_CACHE_CLEAR_CALL",
+    "CANDIDATE_BF16_ACTIVATION_CLEAR_CALL",
+    "CANDIDATE_BF16_DESCRIPTOR_RETURN",
+    "CANDIDATE_BF16_SERVICE_CALL"
+  ],
+  "kernel_checks": {
+    "closed_conclusions": true,
+    "no_hypotheses": true,
+    "axiom_whitelist_passed": true
+  },
+  "solver": {
+    "sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "feasible_paths": 4,
+    "guard_and_result_queries_unsat": 8,
+    "native_semantic_mutations_with_sat_counterexamples": [
+      "accept-wrong-weight-length",
+      "allow-capacity-zero",
+      "wrong-cache-stride",
+      "swap-context-tag",
+      "wrong-cache-tag",
+      "short-cache-clear",
+      "wrong-activation-start",
+      "wrong-activation-length",
+      "borrow-cache-as-model",
+      "lose-cache-length",
+      "wrong-return-capacity",
+      "corrupt-saved-lr"
+    ]
+  },
+  "pinned_revisions": {
+    "s2n_bignum": "3ab28d28cda13171b41b572cb97091d9737810b9",
+    "hol_light": "096417cac706ff0818f739bbc19f2ed499e43283"
+  },
+  "proof_inputs": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/integration-layout.json": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "proof/model-decoder/caller.ml": "a5d758d8469b5cca2c76251ede98615b95ddd79e0552e29197e005dfd7aeb716",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_kernel.py": "c347316eaaa61e99acb30f8a5b84d0f94ad418e312e92318fb65e839e6bcb0cf",
+    "proof/model-decoder/decoder.ml": "fce7316461765ee6ef71e23137d6881e067c0601f22fc399c758999d2c9cc5ca",
+    "proof/model-decoder/fixture.S": "d8914750b8a13036a385e079f9143a1bdff5ce17ed66f87d72ded880484584c5",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/vectors.py": "7af071e922da40e70341fb75ad8d1794969a77061800fd5e995bdcfc933f19b0",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/layered_cache.rs": "c6ac50d788280e5c921e886e68335db80b0631bcec2b2b92809cf8b53649bc9b",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "tee/nitro/src/inference.rs": "f3774486931bb1218b9590fd869132440fcdccab0e8d69750802b4b00e39a731",
+    "tee/producer/src/lib.rs": "c3dba1ced2603b4c436ef08fa3b10f34591a958f59101e5a2e7491618342f179"
+  },
+  "standalone_stock_kernel": {
+    "matched_upstream_sources": {
+      "hol_light": {
+        "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+        "matched_ml_files": 980,
+        "matched_source_manifest_sha256": "7f26033288a0077a309ec4dcdcdf19f3922ff768de906db4b6936dc40a75fca1"
+      },
+      "s2n_bignum": {
+        "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+        "matched_ml_files": 416,
+        "matched_source_manifest_sha256": "5ad28600f9a5dbadba2c86500eb02ecf6ddff02919432e427024d850c86963e2"
+      }
+    },
+    "prebuilt_base_source_sha256": "c6c2977b294b6cb0211baf1da44d36f8ba131cda936bf8bc628831e0e7a14a2c",
+    "audited_closed_theorems": 8,
+    "normalized_statement_transcript_sha256": "30c79a59744b3f8f8ca62b44b3eee5f41d9c4583d84d880ebddd3648b99d9e53"
+  }
+}

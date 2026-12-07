@@ -1,0 +1,47 @@
+{
+  "captured_example": {
+    "absolute_accept_probability_gap_upper": "45/224",
+    "absolute_gap_tickets_upper": 45,
+    "common_multiple": 56,
+    "fair_bit_guess_success_upper": "269/448",
+    "oriented_guess_correct_tickets_upper": 269,
+    "oriented_guess_total_tickets": 448,
+    "positive_seeds": [
+      {
+        "case_sha256": "da6cef899ddd3cd57873b52aac32466a387157074ae9d1802ae1cbba5bf0e619",
+        "conditional_cost": 3,
+        "conditional_tickets": 7,
+        "seed": "captured setup",
+        "seed_weight": 1,
+        "ticket_factor": 8
+      },
+      {
+        "case_sha256": "57ce3e6b87d53f67897348165e219449642d0b2c4536c1efdf93a9a402c5dcc6",
+        "conditional_cost": 1,
+        "conditional_tickets": 8,
+        "seed": "closed prefix",
+        "seed_weight": 3,
+        "ticket_factor": 21
+      }
+    ],
+    "schema": "fv-zdr-conditional-policy-mixture-v1",
+    "seed_weight": 4,
+    "weight_per_arm": 224
+  },
+  "input_controls": {
+    "omit_capture": "the recorded policy mixture requires captures for a live acquisition",
+    "swap_captured_status": "weighted acquired public records differ from the supplied capture"
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_recorded_application_replay.py": "6d5063ac8a47fea6e042b305bc73c905bfd3047f09984b76bd220593178d6e48",
+    "proof/ideal-attestation/check_recorded_policy_mixture.py": "a9143b98796c07848a986478f5a02a6f72ab9f91d870da83ec9a42e13e70ce61",
+    "proof/ideal-attestation/policy_mixture.py": "0fdf097387be9d5b1038f30179ff3424d55281242efca97f7575bab1212809cb",
+    "proof/ideal-attestation/recorded_policy_mixture.py": "149dfb51d541369520d50b2c9a2d5bb05a829d326f73ee9adfee59459c0fa78c",
+    "proof/ideal-attestation/recorded_setup_export_samples.json": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82",
+    "proof/ideal-attestation/replay_recorded_application.py": "4d985659cb5f573f1a789a08a15ac798fb897d7a8a7753802bd153558a3eeb3e"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/policy_mixture_evidence.json": "0d4f84e5c777bd411b1fb4b17c20d42d520d73cc95097d9ee6a532d4ac2f3781",
+    "proof/ideal-attestation/recorded_application_replay_evidence.json": "a9708c508d4558e69c8f62c0b95a9ea722c3d9365df6f9b36b7a578ce6694806"
+  }
+}

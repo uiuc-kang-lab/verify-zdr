@@ -1,0 +1,208 @@
+{
+  "examples": {
+    "no_matched_open_without_packet": "17/32",
+    "profiles": {
+      "framed": {
+        "archived_native": {
+          "cpus": [
+            "cortex-a53",
+            "max"
+          ],
+          "per_observed_run": {
+            "outcome": "root_rejection",
+            "signed_preimage_bytes": 0,
+            "started": 1,
+            "submitted_p384_checks": 0
+          },
+          "production_weight": null
+        },
+        "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+        "first_refusal_weight": [
+          2,
+          3
+        ],
+        "native": {
+          "maximum_single_preimage": 16297,
+          "maximum_started_per_run": 2,
+          "source_dispatch_ceiling": 34,
+          "source_signed_bytes_ceiling": 65362
+        },
+        "separate_registry_signed_counts": {
+          "#sign_raw": 2,
+          "Nissue": 2,
+          "Nkey": 2,
+          "Nverify": 35
+        },
+        "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+        "signed_counts": {
+          "#c_N_init_recv": 1,
+          "#c_N_init_send_config": 1,
+          "#c_N_resp_recv": 1,
+          "#c_N_resp_send_config": 1,
+          "#c_config_initiator": 1,
+          "#c_init2resp_recv": 1,
+          "#c_resp2init_recv": 1,
+          "n_C": 2,
+          "n_M": 1,
+          "n_S": 3
+        },
+        "signed_multiplicities": {
+          "dh_extract_units": 4,
+          "hmac_expansion_units": 20,
+          "hmac_oracle_calls": 40
+        },
+        "test_application_upper": "23/32",
+        "test_packet_allowance": 5,
+        "unpriced_application_upper": null,
+        "weight_per_arm": 16
+      },
+      "original": {
+        "archived_native": {
+          "cpus": [
+            "cortex-a53",
+            "max"
+          ],
+          "per_observed_run": {
+            "outcome": "root_rejection",
+            "signed_preimage_bytes": 0,
+            "started": 1,
+            "submitted_p384_checks": 0
+          },
+          "production_weight": null
+        },
+        "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+        "first_refusal_weight": [
+          2,
+          3
+        ],
+        "native": {
+          "maximum_single_preimage": 16297,
+          "maximum_started_per_run": 2,
+          "source_dispatch_ceiling": 34,
+          "source_signed_bytes_ceiling": 65362
+        },
+        "separate_registry_signed_counts": {
+          "#sign_raw": 2,
+          "Nissue": 2,
+          "Nkey": 2,
+          "Nverify": 35
+        },
+        "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+        "signed_counts": {
+          "#c_N_init_recv": 1,
+          "#c_N_init_send_config": 1,
+          "#c_N_resp_recv": 1,
+          "#c_N_resp_send_config": 1,
+          "#c_config_initiator": 1,
+          "#c_init2resp_recv": 1,
+          "#c_resp2init_recv": 1,
+          "n_C": 2,
+          "n_M": 1,
+          "n_S": 3
+        },
+        "signed_multiplicities": {
+          "dh_extract_units": 4,
+          "hmac_expansion_units": 20,
+          "hmac_oracle_calls": 40
+        },
+        "test_application_upper": "23/32",
+        "test_packet_allowance": 5,
+        "unpriced_application_upper": null,
+        "weight_per_arm": 16
+      }
+    },
+    "rejected": [
+      "after-return signature",
+      "altering guard denominator",
+      "boolean wire length",
+      "duplicate ordinary row",
+      "duplicate verifier entry",
+      "inventing signed enrollment T",
+      "missing fifth HMAC tester",
+      "missing original dummy run",
+      "missing registry all-game correspondence",
+      "other-profile prices",
+      "oversized preimage",
+      "positive return missing COSE dispatch",
+      "postulated first-refusal masses",
+      "unchecked ineligible command size",
+      "unjoined registry price",
+      "unknown native refinement"
+    ]
+  },
+  "formal": {
+    "ordinary_packet_port": {
+      "counter_only_cut_after_forwards": 4,
+      "first_refusal_weights": [
+        2,
+        7
+      ],
+      "forwarded_sha256": "fc46b6cc3c0f324d253af831783875e50a44236d8667a7f991d1a948acfeec1e",
+      "per_arm_weight": 11,
+      "same_public_prefix_and_answers": true,
+      "signed_counts": {
+        "#c_N_init_recv": 1,
+        "#c_N_init_send_config": 1,
+        "#c_N_resp_recv": 1,
+        "#c_N_resp_send_config": 1,
+        "#c_config_initiator": 1,
+        "#c_init2resp_recv": 1,
+        "#c_resp2init_recv": 1,
+        "n_C": 1,
+        "n_M": 1,
+        "n_S": 1
+      }
+    },
+    "original_dispatch_stage_sha256": {
+      "driver_guard.rs": "37505c247589d9e6d6ffd0561a39ad4cf2a04e4c00cf864b754c6217ec7eaa59",
+      "packet_environment_arguments.rs": "3e90eaf6719fa216a91ac95c7352da9e7545eeaf0f3411356815c4cb3372be27",
+      "query_driver.rs": "29b3ecd27c624bd68d8ac4a3714564c1ed3dbe56fd6c0635b64bae47e443f97b",
+      "witness.rs": "5452150d86e233d12f9cf29dddb10578e2b0dba30258580c95e825001b85690d"
+    },
+    "parent_obligations": 73,
+    "proof_mutations": {
+      "admit one extra counted submit": "specification rejected",
+      "cap checks ineligible asks": "specification rejected",
+      "lifetime restart after a cut": "specification rejected",
+      "skip last first-refusal body byte": "specification rejected",
+      "wrong packet input component": "specification rejected"
+    },
+    "strict_obligations": 84,
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  },
+  "inputs_sha256": {
+    "proof/release-workload-estimate/README.md": "19198fc41e703e988d545e83a00071ee8aaf41245747a29961661bbaffa7fbce",
+    "proof/release-workload-estimate/application_workload.py": "772183c3e9cd7b3fa48c3aef9c3f86656fee9f84d7b758dc5cd41686524f7515",
+    "proof/release-workload-estimate/check.py": "75bad65a4561dfef802c337547c4564da1a37a53c53bc1e603965b54ec33dcfa",
+    "proof/release-workload-estimate/dispatch.rs": "44bd19f2c37eb32c957924d7ba7146beb282d9cd7e7e274209a6c232b0ab3959",
+    "proof/release-workload-estimate/fixtures.py": "131a825462b07eba591ca3fdfecbb4c7b9d0b65dbc0a43099f79445fbc2cacd1",
+    "proof/release-workload-estimate/guard.rs": "d4d77628879d72e13dd14690aedb33ae19517b647401abd70230fa1f1e362e7a",
+    "proof/release-workload-estimate/population.py": "c8d4f76b1709ddb45c8507df50a7fff65a7cf1930ddc9ea53312d9f13e850c66",
+    "proof/release-workload-estimate/vectors.rs": "067f0654223dcf1160ffeff4be8d14050c5b8131b9aeab224077878466db6931"
+  },
+  "parents_sha256": {
+    "proof/native-reference-approval/evidence.json": "e11fe4de4cfbe815922ba02160d169d42b5ba24a532f0e607c211bbb1cc2faea",
+    "proof/noise-packets/application_risk_evidence.json": "7926c1b1b52fc1fa7b183fcd4768a2f9c023956c6453542d525063ae39d1fcdc",
+    "proof/offer-verifier-budget/evidence.json": "c3c96cee7ffb9c467198aa5d7c8441084f33d747fef61908754bb24611a44793",
+    "proof/packet-odh-extract/evidence.json": "426129773c5ac41b308ff6468ff7fd6fa5ba6702c95e6c77e755465ab9cb394f",
+    "proof/packet-uniform-size-guard/evidence.json": "18ec66930e6e171eb239b65fc90358cb12a3b3bca15e065762a01ff530ea00a0",
+    "proof/signing-registry-budget/evidence.json": "7bb12a7092f14b77b84cc42054d18e78cf17e4aae44ecdc55fa0dfd8b7bd68f2"
+  },
+  "production_probability": null,
+  "proof_source_commit": "933e73703aeeaf98eb89aea757964583dce63365",
+  "registry_event_added_to_application": false,
+  "schema": "fv-zdr-release-workload-estimate-v1",
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "selected_resource_sources_sha256": {
+    "proof/noise-packets/application_risk_calculator.py": "fefe836fdc7c0489cf77c8806d9d93912ce8c9b890a75501390592a07648d65a",
+    "proof/packet-odh-extract/price_odh.py": "01941a9b2d543dd12105c5651035275d516eda08388a0a64c5bbec84a6e7739a",
+    "proof/packet-resource-frontier/risk_calls.py": "b8ffed4b55fc6b16f19b0a3f3d5b01a3a07ad9cecb0002ecc7cdf0923fe0af26",
+    "proof/packet-uniform-size-guard/vectors.rs": "dd36f07265c16bf59aa3e5ce70ed4be3211d9d8bd30ec19ef25fa2b3c881ed90",
+    "proof/signing-registry-budget/calculator.py": "586ca4ef63894114ed168fdcedf8d636f26576d9cc42a848e8c3c86776fdb3f6"
+  }
+}

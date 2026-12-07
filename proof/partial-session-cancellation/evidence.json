@@ -1,0 +1,106 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/partial-session-cancellation/README.md": "2118652082b55619c376998647dd25d7dd02acf087da1fb1af90f2feea3f50a0",
+    "proof/partial-session-cancellation/check.py": "1d9c6e2dc8ec5b32b0542bfa9beeac2adb3264d5bd5d2f30a3da83da8a8aa257",
+    "proof/partial-session-cancellation/isolation.rs": "faad17c013cadd2b4dfcebab2e6fe1d30da2c49cceae959c3a87a827197fa68a",
+    "proof/partial-session-cancellation/lifetime_stage.py": "0fb1efd03532d8bcddc5edbd4a5b494c5e705d9f9621ce071c5842d95a45bc6e",
+    "proof/partial-session-cancellation/vectors.rs": "ef3af4034d343ee7654fba15e3560ef355506efc308ac5d3625c6baf3661eb0d"
+  },
+  "parents_sha256": {
+    "proof/overlapping-packet-arbiter/evidence.json": "761c237ddfd962349e686110bb53b0b51a19ed8897982ac417f19d4240de9792"
+  },
+  "preserved_original_method_bodies": {
+    "application_lane.rs": 14,
+    "application_scheduler.rs": 50,
+    "flight_sessions.rs": 14
+  },
+  "runtime": {
+    "client_second_prefixes": 52,
+    "completed_frame_controls": 2,
+    "fixture": "104 partial EOF cuts; 104 rejected early dispatches; 104 foreign responder flights and finishes; 2 ready flights survived the stop probe",
+    "foreign_initiator_finishes": 104,
+    "foreign_responder_flights": 104,
+    "frame_bytes": 52,
+    "new_stopped_owner_calls": 0,
+    "premature_dispatches_without_call": 104,
+    "server_first_prefixes": 52
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "schema": "partial-session-cancellation-v1",
+  "scope": {
+    "address": "side and initiator attempt or responder context",
+    "arbitrary_finite_suffix": true,
+    "cancellation": "terminal stopped transfer on an incomplete inbound handshake frame",
+    "interrupted_transfer": "retryable; pending read remains",
+    "physical_socket_or_process_cleanup": null,
+    "production_probability": null,
+    "quota_requires_served_operation": true,
+    "retains_prior_game_calls": true
+  },
+  "semantic_controls": {
+    "erase_genuine_prior_calls": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "isolation_over_schedule"
+    },
+    "forbid_even_foreign_calls": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "isolated_step"
+    },
+    "ignore_client_EOF": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "interrupt_flight"
+    },
+    "ignore_server_EOF": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "interrupt_flight"
+    },
+    "process_EOF_when_quota_stopped": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "tick"
+    },
+    "treat_retry_as_client_EOF": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "interrupt_flight"
+    }
+  },
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "2df276d3ce96f186662a486234160e66540b677086bad308d01a0aed989c9250",
+    "application_scheduler.rs": "ec739d192ad12f6e2efc37e5687a24e0c2441cb92ed10842cdf11d930eda9a99",
+    "first_read_pool.rs": "ea8d16ce86498f5f15a338ed25c1145d3989bf5b746ffef5cf3b80c4c63cff54",
+    "flight_history.rs": "4ecf4c0efa2d5ca82fabce331e78c1e14132f948740983c1acdc8ee1446a7a06",
+    "flight_sessions.rs": "f55a72cf36ab3f2ea351e79348eace3a7b0d766395ac1940d6674f0ffba4f51d",
+    "flight_stream.rs": "247056339a4f8e298efee7b5dd6384621d97d815acd41ffeac0918c65d4d6252",
+    "pending.rs": "2f8d97eebf9411adda1084c40a5d118208034605ed208f874c04b94ab362ce50",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c"
+  },
+  "strict_verus": 311,
+  "theorems": [
+    "Scheduler::interrupt_flight",
+    "Scheduler::isolated_step",
+    "Scheduler::isolation_over_schedule",
+    "Scheduler::perform_observed_entered",
+    "Quota::tick",
+    "Worker::execute"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

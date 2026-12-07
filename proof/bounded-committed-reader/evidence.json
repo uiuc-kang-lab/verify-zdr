@@ -1,0 +1,66 @@
+{
+  "fixture": {
+    "four_lane_stress": {
+      "byte_steps": 802,
+      "capacity_per_lane": 7,
+      "committed": 407,
+      "final_unread": 12,
+      "notices": 501,
+      "returned": 395
+    },
+    "tcp_archive": {
+      "cases": 53,
+      "committed_bytes": 2756,
+      "notices": 818,
+      "read_bytes": 2756
+    }
+  },
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/bounded-committed-reader/bounded.rs": "b0d87c59c1fe801deff8fd1072e396644420db45e9c8c5b55f9bb5e19205eeed",
+    "proof/bounded-committed-reader/check.py": "be4ac527294599ea7ac79bc3d12d0cc24ec9d3b0b4b73d244462ace7316f761c",
+    "proof/bounded-committed-reader/replay_cases.py": "c968a6817a6c1ba191532a0bfddef7aea4b7dc3dc849193d11bce0b8d95e6a1c",
+    "proof/bounded-committed-reader/ring.rs": "de0404455ff2178f2d6f0bbb12df9c36d81fee060a9d501620288bcb24ac5cd3",
+    "proof/bounded-committed-reader/runner.rs": "12e33c8df2925c71199471e7f256271cb50d17ee5c9ef40c09b0bbf823f923b8",
+    "proof/stopped-committed-reader/check.py": "994fc2a9d351c9b042d311bca839a52e43039c1cda3a329c7bd3baa82a054a41",
+    "proof/stopped-committed-reader/cursor.rs": "e01b7642add6df1e9e351941c0ff9e142466768255dbdc593831cb40c950e176",
+    "proof/stopped-committed-reader/observer.rs": "c2ad9f527b285cd51a1019193f4579c5d7a60cf7b48c8436e4f481543d8834b4"
+  },
+  "negative_controls": {
+    "charge_returned_bytes_only": "bounded::cost",
+    "early_eof": "bounded::apply",
+    "other_direction": "bounded::dispatch",
+    "overwrite_old_backlog": "ring::append",
+    "read_from_slot_zero": "ring::drain",
+    "skip_copy_after_wrap": "ring::index"
+  },
+  "packet_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "parents_sha256": {
+    "proof/committed-tcp-reader/evidence.json": "f4c3617e584b7f0668af6f44854e6973f0155c0bfa885bc21f99cf89b7c56108",
+    "proof/stopped-committed-reader/evidence.json": "34795b1483093e063dc0adf5f91cf909ebc6b0e0f1948b86462c52a4b0609351"
+  },
+  "schema": "bounded-committed-reader/v1",
+  "scope": {
+    "all_prefixes": "bounded::protocol_input_budget",
+    "allocates_in_step": false,
+    "copy_iterations": "2 * consumed + unread across registered lanes",
+    "deployment_time": null,
+    "includes_original_ciphertext_generation": false,
+    "max_from_delivered_budget": "2 * b + sum of provisioned lane capacities",
+    "needs_ordinary_preallocated_storage": true,
+    "needs_valid_receiver_commitment": true,
+    "returns": "bounded::dispatch",
+    "routing": "direct public lifetime and direction index"
+  },
+  "strict_join": 101,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

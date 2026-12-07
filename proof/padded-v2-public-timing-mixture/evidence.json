@@ -1,0 +1,51 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-public-timing-mixture/check.py": "95f54396be1b2e48aceae3f9e9d4095169e727a054551ac1a2877db93e76efae",
+    "proof/padded-v2-public-timing-mixture/mixture.rs": "f7f3b2fd69994e8ce4108a76f07ed3b1dd23b7c7762e11254ebdab69a9184d6a",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "replace_midpoint_with_lower_endpoint",
+      "target": "midpoint_controls_every_test"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "always_charge_the_same_endpoint",
+      "target": "endpoint_lower_bound"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "include_the_rank_at_the_fast_threshold",
+      "target": "public_rank_realizes_midpoint"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 13
+}

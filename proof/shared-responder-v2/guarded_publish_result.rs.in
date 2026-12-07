@@ -1,0 +1,9 @@
+/// The measured worker is consumed by a successful row installation. Only
+/// the status and physical observations survive outside the protected queue.
+pub struct InstalledWrite {
+    pub installed:bool, pub calls:Ghost<enrollment_io::Calls>, pub observed:Ghost<Seq<u8>>,
+}
+impl InstalledWrite {
+    fn refused()->(out:Self) ensures !out.installed,out.calls@.len()==0,out.observed@.len()==0,
+    {Self{installed:false,calls:Ghost(Seq::empty()),observed:Ghost(Seq::empty())}}
+}

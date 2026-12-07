@@ -1,0 +1,231 @@
+{
+  "inputs_sha256": {
+    "proof/retained-observer-reader/check.py": "ef9a6bbf3f83162aec728529436c15c094f502dbadbb2657517168b615aca697"
+  },
+  "negative_controls": [
+    "independent offer byte",
+    "empty other lane",
+    "over-demand count",
+    "short output then retry",
+    "EOF without half-close",
+    "undersize lane then retry"
+  ],
+  "parents_sha256": {
+    "proof/bounded-committed-reader/evidence.json": "a8c26ed8e6cdcc8769ef76a8c97595438834ed84fccce11a2471a32c3249f4c0",
+    "proof/observer-reference-offers/evidence.json": "d9d05e91ca257881b2621a4e2c2a369220f2c77d85d6af215b52ef98fe18db0a"
+  },
+  "profiles": {
+    "framed": {
+      "capacity_per_lane": 1348,
+      "committed_bytes": 1615,
+      "copy_loop_steps": 3230,
+      "final_local_eof": true,
+      "phases": [
+        "challenge",
+        "offer",
+        "first",
+        "second",
+        "request",
+        "response",
+        "receipt"
+      ],
+      "positive_receives": 14,
+      "prefixes_notices_returned_unread": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          32
+        ],
+        [
+          5,
+          36,
+          0
+        ],
+        [
+          8,
+          40,
+          1344
+        ],
+        [
+          10,
+          1384,
+          0
+        ],
+        [
+          13,
+          1388,
+          48
+        ],
+        [
+          15,
+          1436,
+          0
+        ],
+        [
+          18,
+          1440,
+          48
+        ],
+        [
+          20,
+          1488,
+          0
+        ],
+        [
+          23,
+          1492,
+          47
+        ],
+        [
+          25,
+          1539,
+          0
+        ],
+        [
+          28,
+          1543,
+          36
+        ],
+        [
+          30,
+          1579,
+          0
+        ],
+        [
+          33,
+          1583,
+          32
+        ],
+        [
+          35,
+          1615,
+          0
+        ],
+        [
+          38,
+          1615,
+          0
+        ]
+      ],
+      "returned_bytes": 1615,
+      "signed_offer_sha256": "01fc633eb57f6021cab92565f5c75e85d90310407722b5452bbdfac3c3e21029"
+    },
+    "original": {
+      "capacity_per_lane": 1348,
+      "committed_bytes": 1615,
+      "copy_loop_steps": 3230,
+      "final_local_eof": true,
+      "phases": [
+        "challenge",
+        "offer",
+        "first",
+        "second",
+        "request",
+        "response",
+        "receipt"
+      ],
+      "positive_receives": 14,
+      "prefixes_notices_returned_unread": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          32
+        ],
+        [
+          5,
+          36,
+          0
+        ],
+        [
+          8,
+          40,
+          1344
+        ],
+        [
+          10,
+          1384,
+          0
+        ],
+        [
+          13,
+          1388,
+          48
+        ],
+        [
+          15,
+          1436,
+          0
+        ],
+        [
+          18,
+          1440,
+          48
+        ],
+        [
+          20,
+          1488,
+          0
+        ],
+        [
+          23,
+          1492,
+          47
+        ],
+        [
+          25,
+          1539,
+          0
+        ],
+        [
+          28,
+          1543,
+          36
+        ],
+        [
+          30,
+          1579,
+          0
+        ],
+        [
+          33,
+          1583,
+          32
+        ],
+        [
+          35,
+          1615,
+          0
+        ],
+        [
+          38,
+          1615,
+          0
+        ]
+      ],
+      "returned_bytes": 1615,
+      "signed_offer_sha256": "86ddfcccbcf5254139ab88bb694c50e655d45ee9b4ff2e95c5902149fd237be1"
+    }
+  },
+  "schema": "retained-observer-fixed-reader-v1",
+  "scope": {
+    "captured_actor": "two loopback TCP sockets of the fixture forwarding observer",
+    "commit_schedule": "one independent peer frame before first positive receive in its phase",
+    "deployment_distribution": null,
+    "eof_schedule": "logical half-close just before the pending final local read",
+    "half_close_observed": false,
+    "kernel_backlog_observed": false,
+    "release_client_or_live_nitro": false,
+    "uses_observer_sends_as_peer_receipts": false
+  },
+  "strict_fixed_reader_obligations": 101
+}

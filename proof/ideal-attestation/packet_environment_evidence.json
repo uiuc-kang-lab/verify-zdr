@@ -1,0 +1,81 @@
+{
+  "generated_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_packet_environment.py": "e9b99830d4397184bf4782498b5372e0d60e82f551aa14e96d625859d03643ac",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_game_evidence.json": "2f53583720454890682e3726bd58b05328c716314e2529ca6039316b301b2bea",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/packet_environment.rs": "33a80f4b74b6e0e0a283df0099d74aad4a3e3ff6c4376471e2584e2cd58bbce9",
+    "proof/ideal-attestation/packet_environment_arguments.rs": "3e90eaf6719fa216a91ac95c7352da9e7545eeaf0f3411356815c4cb3372be27",
+    "proof/ideal-attestation/packet_environment_schedule.rs": "46ee297173c027a9cdc0e15135faa46b453eca40fb07d6a824f58bd8dfe52e48",
+    "proof/ideal-attestation/packet_environment_vectors.rs": "90a2a78e165f3eaec1410ba44607c52e6cd1c72f62642692b431303968f1d505",
+    "proof/ideal-attestation/packet_environment_witness.rs": "ef88291887f40db6a29eaaf91679605ee9661890d71636fca96225f284fa58be",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/query-driver-evidence.json": "ccc763ce1b36ae09b8f0bb7824bb48aa03a98eade48e956aa6b626a9d81375e2",
+    "proof/noise-packets/query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a"
+  },
+  "runtime": "two fixed arms; private adaptive context 0/1; 10 typed routed submissions per arm; silent returns charged; retries refused",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "scope": "Public scheduled invocations, including silent submissions, for any finite adaptive private environment and one fixed packet oracle per arm. The oracle marginals, efficient simulation and computational advantage remain separate.",
+  "semantic_controls": {
+    "discard_private_delivery": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "planned_round"
+    },
+    "drop_private_history": {
+      "diagnostic": "assertion failed",
+      "function": "follow"
+    },
+    "drop_queue_submission": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "dispatch"
+    },
+    "ignore_private_command": {
+      "diagnostic": "precondition not satisfied",
+      "function": "follow"
+    },
+    "route_to_root": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "dispatch"
+    },
+    "submit_twice": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "dispatch"
+    },
+    "suppress_silent_charge": {
+      "diagnostic": "assertion failed",
+      "function": "follow"
+    },
+    "swap_ciphertext_and_send_tuple": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "dispatch"
+    }
+  },
+  "staged_driver_sha256": "0d369fbcec845cef47cd3b7fcd170bc6da5ee09d703d34cfeae81260710d04ba",
+  "strict_verified": {
+    "confined_boundary": 682,
+    "joint_game": 42,
+    "packet_environment": 9,
+    "query_driver": 43
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "typed_inputs": {
+    "c_N_init_recv": "(counter_rcvd:counter_t,ciphertext_data_rcvd:bitstring)",
+    "c_N_init_send_config": "(plaintext_data_0:bitstring,use_original:bool,counter:counter_t)",
+    "c_N_resp_recv": "(counter_rcvd:counter_t,ciphertext_data_rcvd:bitstring)",
+    "c_N_resp_send_config": "(plaintext_0:bitstring,use_original:bool,counter:counter_t)",
+    "c_config_initiator": "()",
+    "c_init2resp_recv": "(E_i_pub_rcvd:G_t,payload1_enc_rcvd:bitstring)",
+    "c_new_context": "()",
+    "c_public_prologue": "(prologue:bitstring,challenge:bitstring,offer:bitstring)",
+    "c_resp2init_recv": "(E_r_pub_rcvd:G_t,payload2_enc_rcvd:bitstring)",
+    "c_start": "()"
+  }
+}

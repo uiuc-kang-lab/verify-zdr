@@ -1,0 +1,30 @@
+# Public owner priority among ready packet replies
+
+The two pinned honest relay profiles release complete first frames on responder lanes 1 then 0 and observe second frames on lanes 0 then 1. The earlier FIFO delivery proof supplies a counterexample on this span. This controller admits both observations when the two original worker results are available at the delivery decision. It has one algorithm for all representable handle counts and needs no recorded event indices, seed, private packet contents or future releases when choosing a reply.
+
+## Online policy
+
+The original board admits at most one outstanding job per public owner. A single worker selects jobs in release order. At most two slots may hold a completed answer or an in-flight worker call. If a waiting handle can use a free slot, the controller serves it. With a pair of stored answers it delivers the lower public owner first. Control precedes clients, clients precede servers, and each role uses ascending lane number. The earlier release breaks ties. Once it delivers either member of a pair, the remaining member has priority over all newer work, including intervening arrivals. With one available answer and a blocked second worker it immediately delivers the available one when polled. With no eligible work it waits. The policy never delays a lone ready answer merely in case a lower-numbered owner appears.
+
+The source `ReadyPriority` implements #402's `Selector`, which feeds its result to the original `Causal::turn` and retains the original worker and quota internally. `ReadyBoard` supplies the incremental split-phase implementation. It owns the original board, hands its real job to the worker, checks the original completion at store, and delivers the actual buffered result. The row invariant derives that each row's owner is the owner in that handle's earlier release mark and that each candidate for comparison has a genuine stored result. `advance` proves its choice equals the full selector on the actual management trace. Release refusal changes nothing; the delivered result can be a genuine quota stop.
+
+The bookkeeping fold accepts either ready member of an earlier pair, which suffices to reconstruct older pending slots. The controller constrains every new decision by owner priority. Replay can resume from a structurally valid externally ordered prefix, while reproducing the whole policy history requires that its previous decisions also followed the policy. A malformed structural prefix makes the selector wait. The original board enforces owner admission and worker completion provenance.
+
+`ready_pair` applies at every admitted two-ready prefix. It identifies both next deliveries and shows that an admitted release between them preserves the owed sibling. Repeating that result, or using the explicit owed-state transition, covers any finite string of admitted releases. `blocked_reply` identifies the earlier delivery and subsequent wait while the other worker has not returned. `closed_turn` applies the original worker's actual operation, extends its return ledger and leaves the public surface unchanged on service. A delivery extends the surface with that handle's saved reply. Use the same worker throughout split execution and route its outstanding completion back to the matching board.
+
+## Resources and applicability
+
+Let R be admitted releases, S genuine stored completions, D deliveries and A the zero-or-one in-flight count. The checked capacity is S−D+A ≤ 2. With no later releases, the remaining number of selection, store and delivery marks is 3R−2S−D−A. Each of these marks decreases it by one. At a closed boundary the number of remaining non-waiting turns is 2R−S−D, provided the worker returns and turns continue. The controller cannot impose a wall-clock deadline on a blocked call.
+
+The incremental scheduling decision takes a constant number of word operations and at most two indexed reads of retained public row owners. It retains three usize counts, one worker bit and an optional owed handle in addition to the original board. Its scheduling work for T management marks and K turns is O(T+K) word operations. The compatibility selector scans the finite prefix once and, for a ready pair, scans it at most twice more for the owners. It takes O(T) time per turn and constant work space. Machine indices and vector sizes must be representable. The source board retains rows and marks, checks owner conflicts on admission, and retains queued inputs and results. Full simulation also needs costs for those operations, the challenger, packet bytes and the public driver, plus a bound on polling.
+
+Admission, the controller's own selection and delivery, and its genuine worker-return notifications are the information used by the manager. A deployed simulator still needs an allowed management interface and the joint law of arrivals, readiness, polling and cutoff. The archives expose ordinary relay reads and completed writes. They do not identify a hidden native service order or establish that both replies were ready at a particular unobserved instant. CPU profiles are fixtures rather than independent deployment samples.
+
+## Replay
+
+```bash
+source scripts/env.sh
+PYTHONDONTWRITEBYTECODE=1 python3 proof/ready-delivery-scheduler/replay.py
+```
+
+Use `--source-root` for a separate complete checkout and `--work` for scratch. The stage pins #411, reuses its original source software and adds this controller. The pinned renderer checks the archived public inputs are identical on both profiles. Each profile gets a fresh run using its first-frame write groups and a separate comparison to its own archived ordered second-frame bytes. No software branch chooses a handle by consulting the expected second-frame events. The fixture's deterministic packet oracle returns archived per-lane bytes. Its one feasible model service order is 1 then 0. The checker also runs the original closed selector on both possible release orders, a held worker that changes the order of observed replies, an intervening higher-priority owner, a genuine quota stop and malformed history. The receipt reports the checked public span only.

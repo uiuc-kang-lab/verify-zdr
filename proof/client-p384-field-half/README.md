@@ -1,0 +1,24 @@
+# P-384 halving in selected point addition
+
+On the generic chord path, the selected ARM64 client obtains a normalized field representative `T` from the modular subtraction at `0x3d3cd8`. The next instructions write the destination point's Y coordinate as `T/2` for even T and `(T+p)/2` for odd T. These divisions are exact. The coordinate lies in `[0,p)` and its double is congruent to T modulo the P-384 prime. This equation is preserved by Montgomery decoding. The point-addition parent's four generic chord programs consume this field half in their final step. [Point-addition theorem](../client-p384-point-add/README.md) · [Numerator subtraction](../client-p384-field-sub/README.md)
+
+The machine checker continuously executes the original call path from `0x3d3cdc` to the cleanup entry at `0x3d3d1c` whenever the reached subtraction succeeded and the caller provides sufficient limb capacity. It checks the actual Y descriptor, sign, physical top and every written word under both Z3 and Bitwuzla. T ranges over all canonical six-limb field values, including zero and all shorter widths. The proof splits each normalized width by parity and by the reachable seventh-carry branches. In the three-limb interval, the first odd T requiring that carry is `2^384-p`. The numerator there is exactly `2^384` and Y is `2^383`.
+
+| Component | Native behavior covered |
+| --- | --- |
+| `BN_is_odd` and the point caller | The original top/low-word check selects addition only for an odd representative. The addition receives the actual scratch BIGNUM twice and the field BIGNUM from the caller's stack. The subsequent right shift receives the destination point's Y slot and the same scratch object. |
+| `BN_add` and `bn_add_words` | The positive, in-place odd lift requests seven words, selects operands by their real tops, executes the original low-word addition, propagates the carry through the high tail and writes the seventh word and the normalized top. The proof covers both physical operand orders. |
+| `BN_rshift1` | For independent normalized nonnegative inputs from zero to seven words, all live output words equal the unsigned integer quotient by two. A high word equal to one drops the top by one. Zero clears top and sign. The checker covers exact in-place use and distinct objects with disjoint backing, including the original four-lane vector iteration at widths five through seven. |
+| `bn_wexpand` | With adequate capacity, the native fast path returns the original descriptor with unchanged storage. With insufficient capacity, it tail-calls `bn_expand2` with the original output and requested count. Separate call proofs allow that expansion to relocate storage while preserving initialized live input limbs and metadata. A reported allocation failure propagates to a zero success flag. |
+
+The caller needs live, nonwrapping buffers and a valid frame. Odd T requires seven writable words for the temporary regardless of its eventual top. A separate Y requires as many writable words as the normalized numerator; an in-place shift requires no additional allocation. No spare input words are read. The callee checks model successful slow expansion using the ordinary allocator and ABI contract. Allocator internals, noncanonical or signed inputs, partially overlapping distinct allocations, and other point operations are outside this result. The continuous adequate-capacity proof executes every reached callee, including addition, word carries, SIMD shift, and zero handling.
+
+The machine checker shares the existing symbolic storage, pointer-separation and two-solver interface. It binds explicit Arm register-transfer rules to the six exact condition-flag save/restore opcodes and the eleven SIMD duplication, extraction, lane-shift and lane-accumulation opcodes. The integer proof independently checks exact halving, the carry threshold and multiplication by an arbitrary decoder factor in strict Verus. The checker regenerates the source for the pinned, closed HOL Light article from the point parent's actual generic paths and verifies its digest. [Arm transfer checks](half_native.py) · [Integer proof](field.rs) · [Parent HOL source](../client-p384-point-add/group.ml)
+
+The executable fixtures call the original linked ARM64 routines on public field boundaries, individual limb boundaries, lane patterns and the encoded numerators of the parent's five generic projective examples. They compare intermediate and returned bytes, tops and signs against integer arithmetic on both `cortex-a53` and `max`. The parent’s complete point-addition fixture runs again on both CPUs and its public outputs must match the frozen receipt. These software results make no claim about an operator release or a running enclave.
+
+```sh
+source scripts/env.sh
+python -B proof/client-p384-field-half/check_half.py "$CLIENT" --verus "$ZDR_VERUS" \
+  --clang "$CLANG" --lld "$LLD" --qemu "$QEMU" --check
+```

@@ -1,0 +1,81 @@
+{
+  "key_preparation": {
+    "constructor": "0x56ee0",
+    "entry": "0x57850",
+    "output_words": 24,
+    "symbolic_key_bits": 256,
+    "rejected_mutations": [
+      "0x990144",
+      "0x98fec0",
+      "0x57859"
+    ]
+  },
+  "multiplier": {
+    "instructions": 543,
+    "products": 28,
+    "checked_coefficients": 5,
+    "max_coefficients": [
+      12105675705359007765,
+      9799832713862053905,
+      7493989722365100045,
+      5188146730868146185,
+      2882303739371192325
+    ],
+    "rejected_mutations": [
+      "0x57aef",
+      "0x57745"
+    ]
+  },
+  "square": {
+    "instructions": 543,
+    "products": 28,
+    "checked_coefficients": 5
+  },
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f",
+  "instructions_after_square": 644,
+  "limb_bounds": [
+    67108863,
+    67109024,
+    67108895,
+    67108863,
+    67108864
+  ],
+  "native": {
+    "keys_and_messages": 291,
+    "message_lengths": [
+      0,
+      1,
+      15,
+      16,
+      17,
+      31,
+      32,
+      33,
+      34,
+      47,
+      48,
+      49,
+      63,
+      64,
+      65,
+      127,
+      128,
+      129,
+      257,
+      16405,
+      61454
+    ],
+    "rfc8439_tag": "a8061dc1305136c6c22b8baf0c0127a9"
+  },
+  "linear_identity_coefficients": 14,
+  "empty_message_tag_verified": true,
+  "rejected_mutation": "0x55178",
+  "inputs_sha256": {
+    "poly1305_init.py": "0afe499841e627094308bdfd52ad7968aebfe7a9e612d548ec5e728bc349e9e2",
+    "poly1305_product.py": "d818d77c9879d14fb9e56b07efa5cc7f244e06f445ef8ed2bc8da832f4a0bdbf",
+    "poly1305_key.py": "def0e9a2c2c49593ec624d42071d650688fb1182f9a2235423071386ac6316ff",
+    "chacha_block.py": "a4fc1b16e68af56eea562e4bb9918422185f893c333d37249a3182c10e122012",
+    "entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2"
+  }
+}

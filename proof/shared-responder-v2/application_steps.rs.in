@@ -1,0 +1,432 @@
+verus! {
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>> Sessions<'p,C,G,R,H,P>{
+    pub closed spec fn hub(&self)->Sockets<'p,C,G,R>{self.hub}
+    pub open spec fn log(&self)->Log{self.hub().clients().log()}
+    pub closed spec fn seats(&self)->Seq<Seat<P,H>>{self.seats@}
+    pub closed spec fn handler(&self)->H{self.handler}
+    pub closed spec fn servers(&self)->Seq<Server>{self.servers@}
+    pub closed spec fn server_book(xs:Seq<Server>)->bool{
+        forall|i:int| 0<=i<xs.len() ==> (#[trigger] xs[i]).sound()
+    }
+    pub open spec fn valid(&self)->bool {
+        &&& self.hub().valid() && self.handler().ready() && self.seats().len()==self.hub().slots().len()
+        &&& (forall|i:int| 0<=i<self.seats().len() ==> {
+            let s=#[trigger] self.seats()[i];
+            &&& s.valid::<C>(self.log()) && (s.account() matches Account::Active(w) ==> w.order().socket()==i)
+        })
+        &&& Self::server_book(self.servers())
+    }
+    proof fn keep(&self,old_state:&Self,skip:Option<usize>)
+        requires old_state.valid(),old_state.log().is_prefix_of(self.log()),self.seats().len()==old_state.seats().len(),
+            forall|i:int| 0<=i<self.seats().len() && skip!=Some(i as usize) ==> #[trigger] self.seats()[i]==old_state.seats()[i],
+        ensures forall|i:int| 0<=i<self.seats().len() && skip!=Some(i as usize) ==> {
+            let s=#[trigger] self.seats()[i];s.valid::<C>(self.log()) && (s.account() matches Account::Active(w) ==> w.order().socket()==i)
+        },
+    {
+        assert forall|i:int| 0<=i<self.seats().len() && skip!=Some(i as usize) implies ({
+            let s=#[trigger] self.seats()[i];s.valid::<C>(self.log()) && (s.account() matches Account::Active(w) ==> w.order().socket()==i)
+        }) by {
+            assert(self.seats()[i]==old_state.seats()[i]);
+            if let Account::Active(w)=self.seats()[i].account() {
+                assert forall|j:int| 0<=j<w.cut().len() implies w.cut()[j]==self.log()[j] by {assert(w.cut()[j]==old_state.log()[j]);}
+            }
+        }
+    }
+    proof fn establish(&self)
+        requires self.hub().valid(),self.handler().ready(),self.seats().len()==self.hub().slots().len(),
+            forall|i:int| 0<=i<self.seats().len() ==> {let s=#[trigger] self.seats()[i];s.valid::<C>(self.log()) && (s.account() matches Account::Active(w) ==> w.order().socket()==i)},
+            Self::server_book(self.servers()),
+        ensures self.valid(),{}
+    pub fn new(game:G,route:R,handler:H,epochs:usize,attempts:usize)->(s:Self)
+        requires game.sent().len()==0,route.configured(),handler.ready(),
+        ensures s.valid(),s.seats().len()==0,s.handler()==handler,
+    {Self{hub:Sockets::new(game,route,epochs,attempts),seats:Vec::new(),servers:Vec::new(),handler}}
+    pub fn open(&mut self,checker:C,policy:policy::Policy<'p>,nonce:[u8;32],capacity:usize,port:P)->(socket:usize)
+        requires old(self).valid(),ensures final(self).valid(),socket==old(self).seats().len(),
+            final(self).seats().len()==socket+1,final(self).seats()[socket as int].port()==port,
+            final(self).seats()[socket as int].home()==port.address(),final(self).seats()[socket as int].account() is Idle,
+            final(self).seats().drop_last()==old(self).seats(),final(self).log()==old(self).log(),
+    {
+        let socket=self.hub.open(checker,policy,nonce,capacity);
+        let ghost home=port.address();let ghost initial=port.delivered();
+        self.seats.push(Seat{port,home:Ghost(home),initial:Ghost(initial),account:Account::Idle});
+        assert(self.seats().drop_last() =~= old(self).seats());proof{self.establish();}socket
+    }
+    pub fn io(&mut self,socket:usize,action:client_stream_io::Action)->(r:Option<client_stream_io::Event>)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),final(self).log()==old(self).log(),
+    {let out=self.hub.io(socket,action);proof{self.establish();}out}
+    pub fn drive(&mut self,socket:usize)->(moved:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),old(self).log().is_prefix_of(final(self).log()),
+    {let m=self.hub.drive(socket);proof{self.keep(old(self),None);self.establish();}m}
+    pub fn phase(&self,socket:usize)->(p:Option<client_stream_io::Phase>)
+        ensures p==if socket<self.hub().slots().len(){Some(self.hub().slots()[socket as int].view().phase)}else{None},
+    {self.hub.phase(socket)}
+    pub fn issue(&mut self,nonce:[u8;32])->(r:Option<(usize,Answer)>)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),old(self).log().is_prefix_of(final(self).log()),
+    {
+        let out=self.hub.issue(nonce);
+        if let Some((context,Answer::Ready(body)))=&out {
+            if let Some(offer)=confined_boundary::offer::decode(body){
+                self.servers.push(Server{context:*context,maximum:offer.max_request,second:None,used:false});
+            }
+        }
+        proof{self.keep(old(self),None);self.establish();}out
+    }
+    fn server(&self,ctx:usize)->(out:Option<usize>)
+        ensures out matches Some(i) ==> i<self.servers().len() && self.servers()[i as int].id()==ctx,
+    {
+        let mut i=0;
+        while i<self.servers.len() invariant i<=self.servers.len(),decreases self.servers.len()-i,{
+            if self.servers[i].context==ctx{return Some(i);}i+=1;
+        }None
+    }
+    pub fn peer(&mut self,ctx:usize,first:[u8;48])->(out:Outcome)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),old(self).log().is_prefix_of(final(self).log()),
+    {
+        let Some(i)=self.server(ctx) else{return Outcome::Waiting;};
+        let a=self.hub.responder(ctx,first);
+        proof{self.keep(old(self),None);self.establish();}
+        match a {
+            Some(Answer::Protected(f))=>{self.servers[i].second=Some(SentFlight{bytes:f,writer:Write::new(&f)});Outcome::Published},
+            Some(Answer::Quiet)=>Outcome::Silent,None=>Outcome::Waiting,_=>Outcome::Disagreement,
+        }
+    }
+    pub fn second_bytes(&mut self,ctx:usize,n:usize)->(out:Vec<u8>)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),final(self).log()==old(self).log(),
+    {
+        let mut bytes=Vec::new();
+        if let Some(i)=self.server(ctx){if let Some(w)=&mut self.servers[i].second {bytes.extend_from_slice(w.writer.progress(n));}}
+        bytes
+    }
+    pub fn second_return(&mut self,ctx:usize,ok:bool)->(applied:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats()==old(self).seats(),final(self).log()==old(self).log(),
+    {
+        let Some(i)=self.server(ctx) else{return false;};
+        let Some(w)=&mut self.servers[i].second else{return false;};
+        w.writer.returned(ok)
+    }
+    pub fn submit(&mut self,socket:usize)->(out:Outcome)
+        requires old(self).valid(),ensures final(self).valid(),final(self).seats().len()==old(self).seats().len(),
+            old(self).log().is_prefix_of(final(self).log()),
+            forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            out==Outcome::Published ==> {
+                let seat=final(self).seats()[socket as int];let w=seat.account()->Active_0;
+                &&& socket<old(self).seats().len() && seat.account() is Active && old(self).seats()[socket as int].account() is Idle
+                &&& seat.home()==old(self).seats()[socket as int].home()
+                &&& w.order().cut()==final(self).log() && w.order().cut().len()==old(self).log().len()+1
+                &&& seat.port().submitted()==old(self).seats()[socket as int].port().submitted().push((w.order().id(),w.order().request().skip(9)))
+                &&& w.order().approval()==old(self).hub().clients().approvals()[w.order().ep().attempt as int].accepted
+                &&& w.order().finish()==old(self).hub().slots()[socket as int].binding().finish_at.unwrap()
+            },
+    {
+        let Some(ep)=self.hub.connected(socket) else {return Outcome::Waiting;};
+        if !matches!(self.seats[socket].account,Account::Idle){return Outcome::Waiting;}
+        if let Some(digest)=H::MODEL {
+            if !policy::same_bytes(&digest,&ep.model) {
+                self.seats[socket].account=Account::Ended(None);
+                return Outcome::Refused;
+            }
+            assert(ep.model =~= digest);
+        }
+        let seat=&mut self.seats[socket];
+        let Some(s)=seat.port.read() else{seat.account=Account::Ended(None);proof{self.keep(old(self),Some(socket));self.establish();}return Outcome::Refused;};
+        seat.account=Account::Ended(None);
+        let ghost d=self.hub.clients().approvals()[ep.attempt as int];
+        let ghost first=self.hub.slots()[socket as int].binding().first_at.unwrap();
+        let ghost finish=self.hub.slots()[socket as int].binding().finish_at.unwrap();
+        if !owned_records::buffers_ok(s.buffers,s.body.len(),ep.response){return Outcome::Refused;}
+        let Some(record)=owned_records::encode(&s.id,&s.body,ep.request) else{return Outcome::Refused;};
+        let mut copy=Vec::new();copy.extend_from_slice(&record);assert(copy@ =~= record@);
+        let out=self.hub.packet(ep.attempt,Payload::Request(copy,false),None);
+        let ghost log=self.hub.clients().log();
+        let result=match out {
+            Some((Answer::Cipher(ct),_))=>{
+                proof {
+                    let raw=self.hub.clients().raw().last();
+                    assert(issued_outputs::interpret(raw.0,raw.1).0==issued_outputs::AnswerView::Cipher(ct@));
+                    assert(issued_outputs::ciphertext(raw.1.unwrap()->Request_0,ct@,raw.1.unwrap()->Request_2@,record@));
+                    assert(log[first]==old(self).log()[first]);
+                    assert(log[finish]==old(self).log()[finish]);
+                    assert(log[finish].1 matches Payload::Finish(f) && f@==ep.second@);
+                    assert(log[finish].1->Finish_0 =~= ep.second);
+                    assert(log[finish].1==Payload::Finish(ep.second));
+                    assert(record@.skip(9) =~= s.body@);
+                    assert(record@.subrange(1,9) =~= s.id@);
+                }
+                let writer=Write::new(ct.as_slice());
+                let order=Order{ep,socket,home:seat.home,id:s.id,request:record,cipher:ct,cut:Ghost(log),finish:Ghost(finish),first:Ghost(first),approval:Ghost(d.accepted)};
+                assert(order.valid());
+                seat.account=Account::Active(Work{order,request_write:writer,grant:None,response:None,response_write:None,
+                    ack:None,receipt_write:None,second_flush:Ghost(None),tried:false,answered:false});
+                Outcome::Published
+            },
+            Some((Answer::Quiet,_))=>Outcome::Silent,None=>Outcome::Waiting,_=>Outcome::Disagreement,
+        };
+        proof {self.keep(old(self),Some(socket));}
+        result
+    }
+    fn owner(&self,ctx:usize,attempt:usize)->(which:Option<usize>)
+        ensures which matches Some(i) ==> i<self.seats().len() && {
+            let a=self.seats()[i as int].account();
+            &&& a is Active && a->Active_0.order().ep().context==ctx && a->Active_0.order().ep().attempt==attempt
+        },
+    {
+        let mut i=0;
+        while i<self.seats.len() invariant i<=self.seats.len(),decreases self.seats.len()-i,{
+            if let Account::Active(w)=&self.seats[i].account {
+                if w.order.ep.context==ctx && w.order.ep.attempt==attempt{return Some(i);}
+            }
+            i+=1;
+        }None
+    }
+    // Called with the peer's entire framed payload after a successful read.
+    // A server observes its second-flight flush independently of the client's write.
+    pub fn server_receive(&mut self,ctx:usize,bytes:Vec<u8>)->(out:Outcome)
+        requires old(self).valid(),
+        ensures final(self).valid(),old(self).log().is_prefix_of(final(self).log()),final(self).handler()==old(self).handler(),
+            out==Outcome::Granted ==> exists|i:int| 0<=i<final(self).seats().len() && {
+                let a=(#[trigger] final(self).seats()[i]).account(); let w=a->Active_0;
+                &&& a is Active && w.grant()==Some(final(self).log()) && w.order().ep().context==ctx && w.order().ciphertext()==bytes@
+            },
+    {
+        let Some(i)=self.server(ctx) else{return Outcome::Waiting;};
+        let server=&mut self.servers[i];
+        let Some(sent)=&server.second else{return Outcome::Waiting;};
+        if server.used || !matches!(sent.writer.status(),Part::Done){return Outcome::Waiting;}
+        let second=sent.bytes;let ghost flushed=sent.writer;
+        proof {assert(old(self).servers()[i as int].sound());}
+        server.used=true;
+        if bytes.len()<25 || bytes.len()>61466 || bytes.len()-25>server.maximum as usize{return Outcome::Refused;}
+        let mut game=Vec::new();game.extend_from_slice(&bytes);assert(game@ =~= bytes@);
+        let reply=self.hub.packet(ctx,Payload::Receive(game),None);
+        proof {self.keep(old(self),None);self.establish();}
+        let attempt=match reply {
+            Some((Answer::Quiet,Owner::One(a)))=>a,
+            Some((Answer::Quiet,Owner::Missing))=>return Outcome::Silent,
+            None=>return Outcome::Waiting,_=>return Outcome::Disagreement,
+        };
+        let Some(socket)=self.owner(ctx,attempt) else{return Outcome::Disagreement;};
+        let ghost log=self.log();
+        let Account::Active(w)=&mut self.seats[socket].account else{unreachable!()};
+        if w.grant.is_some() || !policy::same_bytes(w.order.cipher.as_slice(),&bytes){return Outcome::Disagreement;}
+        proof {
+            assert(log.take(log.len()-1) =~= old(self).log());
+            assert(wire_origin::grants_at(log,log.len()-1,ctx,attempt));
+            assert(w.order.cut().is_prefix_of(old(self).log()));
+            assert(certified_grant(w.order,log));
+        }
+        if !policy::same_bytes(&second,&w.order.ep.second){return Outcome::Disagreement;}
+        assert(second =~= w.order.ep.second);
+        w.second_flush=Ghost(Some(flushed));
+        w.grant=Some(Ghost(log));
+        proof {self.keep(old(self),Some(socket));self.establish();
+            assert(self.seats()[socket as int].account()->Active_0.grant()==Some(log));}
+        Outcome::Granted
+    }
+    pub fn respond(&mut self,socket:usize)->(out:Outcome)
+        requires old(self).valid(),
+        ensures final(self).valid(),old(self).log().is_prefix_of(final(self).log()),
+            forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            out==Outcome::Published ==> {
+                let w=final(self).seats()[socket as int].account()->Active_0;let p=w.response().unwrap().produced();
+                &&& socket<final(self).seats().len() && w.response().is_some() && w.response().unwrap().cut()==final(self).log()
+                &&& p.before()==old(self).handler() && p.valid(w.order().request(),w.order().ep().response)
+                &&& final(self).handler().calls()==old(self).handler().calls().push((w.order().request().skip(9),p.output(),p.completion()))
+            },
+    {
+        if socket>=self.seats.len(){return Outcome::Waiting;}
+        let Account::Active(w)=&mut self.seats[socket].account else{return Outcome::Waiting;};
+        if w.grant.is_none() || w.answered{return Outcome::Waiting;}
+        let ghost before=self.hub.clients().log();
+        w.answered=true;
+        let ep=w.order.ep;
+        let p=owned_records::produce(&mut self.handler,&w.order.request,ep.response);
+        let mut bytes=Vec::new();bytes.extend_from_slice(p.bytes_ref());assert(bytes@ =~= p.bytes());
+        let reply=self.hub.packet(ep.context,Payload::Response(bytes,false),Some(ep.attempt));
+        let ghost log=self.hub.clients().log();
+        let outcome=match reply {
+            Some((Answer::Cipher(ct),_))=>{
+                proof {
+                    let row=self.hub.clients().raw().last();
+                    assert(issued_outputs::interpret(row.0,row.1).0==issued_outputs::AnswerView::Cipher(ct@));
+                    assert(issued_outputs::ciphertext(row.1.unwrap()->Response_0,ct@,row.1.unwrap()->Response_2@,p.bytes()));
+                    assert(w.grant().unwrap()==w.cut());
+                    let g=w.grant().unwrap();
+                    assert forall|j:int| 0<=j<g.len() implies g[j]==log[j] by {assert(g[j]==before[j]);}
+                }
+                w.response_write=Some(Write::new(ct.as_slice()));
+                w.response=Some(Published{produced:p,cipher:ct,cut:Ghost(log)});
+                Outcome::Published
+            },
+            Some((Answer::Quiet,_))=>Outcome::Silent,None=>Outcome::Waiting,_=>Outcome::Disagreement,
+        };
+        proof {self.keep(old(self),Some(socket));self.establish();}
+        outcome
+    }
+
+    pub fn client_receive(&mut self,socket:usize,bytes:Vec<u8>)->(out:Outcome)
+        requires old(self).valid(),
+        ensures final(self).valid(),old(self).log().is_prefix_of(final(self).log()),
+            forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            out==Outcome::Published ==> {
+                let w=final(self).seats()[socket as int].account()->Active_0;
+                &&& w.ack().is_some() && w.ack().unwrap().cut()==final(self).log() && w.response().unwrap().ciphertext()==bytes@
+                &&& w.ack().unwrap().digest()==C::digest(bytes@)
+                &&& final(self).seats()[socket as int].port()==old(self).seats()[socket as int].port()
+            },
+    {
+        if socket>=self.seats.len(){return Outcome::Waiting;}
+        let Account::Active(w)=&mut self.seats[socket].account else{return Outcome::Waiting;};
+        if w.tried || !matches!(w.request_write.status(),Part::Done){return Outcome::Waiting;}
+        let ep=w.order.ep;
+        let Some(bound)=self.hub.connected(socket) else{return Outcome::Disagreement;};
+        if bound.attempt!=ep.attempt || bound.context!=ep.context {return Outcome::Disagreement;}
+        w.tried=true;
+        if bytes.len()<26 || bytes.len()>ep.response as usize+26{return Outcome::Refused;}
+        let mut submitted=Vec::new();submitted.extend_from_slice(&bytes);assert(submitted@ =~= bytes@);
+        let ghost before=self.hub.clients().log();
+        let reply=self.hub.packet(ep.attempt,Payload::Deliver(submitted),None);
+        let ghost log=self.hub.clients().log();
+        let result=match reply {
+            Some((Answer::Receipt(d),_))=>{
+                if let Some(r)=&w.response {
+                    if policy::same_bytes(&bytes,r.cipher.as_slice()) &&
+                        records::validate_response(r.produced.bytes_ref(),&w.order.id,ep.response as usize).is_some() {
+                        let digest=C::sha256(&bytes);
+                        if policy::same_bytes(&d,&digest) {
+                            proof {
+                                assert(r.cut()==w.cut());
+                                assert forall|j:int| 0<=j<r.cut().len() implies r.cut()[j]==log[j] by {assert(r.cut()[j]==before[j]);}
+                            }
+                            let ack=Acknowledged{digest,cut:Ghost(log)};
+                            assert(r.valid(w.order,w.grant().unwrap()));
+                            assert(r.cut().len()<log.len());
+                            assert(log.last().0==Call{channel:Input::InitiatorReceive,context:ep.context,session:ep.attempt});
+                            assert(log.last().1 matches Payload::Deliver(v) && v@==r.ciphertext());
+                            assert(log.last().2 matches Answer::Receipt(d) && d@==ack.digest()@);
+                            assert(ack.digest()==C::digest(r.ciphertext()));
+                            assert(ack.valid::<C,H>(w.order,w.grant().unwrap(),*r));
+                            w.ack=Some(ack);
+                            w.receipt_write=Some(Write::new(&digest));Outcome::Published
+                        }else{Outcome::Disagreement}
+                    }else{Outcome::Disagreement}
+                }else{Outcome::Disagreement}
+            },
+            Some((Answer::Quiet,_))=>Outcome::Silent,None=>Outcome::Waiting,_=>Outcome::Disagreement,
+        };
+        assert(w.valid::<C>());
+        assert(w.cut().is_prefix_of(log));
+        proof {self.keep(old(self),Some(socket));self.establish();}
+        result
+    }
+
+    pub fn progress(&mut self,socket:usize,output:Output,n:usize)->(bytes:Vec<u8>)
+        requires old(self).valid(),ensures final(self).valid(),final(self).log()==old(self).log(),
+            forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            socket<old(self).seats().len() ==> final(self).seats()[socket as int].port()==old(self).seats()[socket as int].port(),
+            bytes.len()>0 ==> {let old_writer=old(self).seats()[socket as int].writer(output);let wr=old_writer.unwrap();
+                &&& old_writer.is_some()
+                &&& bytes.len()==n && bytes@==wr.wire().subrange(wr.cursor() as int,wr.cursor()+n)},
+    {
+        let mut bytes=Vec::new();
+        if socket>=self.seats.len(){return bytes;}
+        if let Account::Ended(tail)=&mut self.seats[socket].account {
+            if let (Output::Response,Some(w))=(output,tail) {
+                let piece=w.progress(n);bytes.extend_from_slice(piece);assert(bytes@ =~= piece@);
+            }
+            return bytes;
+        }
+        let Account::Active(w)=&mut self.seats[socket].account else{return bytes;};
+        let b=match output {
+            Output::Request=>w.request_write.progress(n),
+            Output::Response=>{let Some(wr)=&mut w.response_write else{return bytes;};wr.progress(n)},
+            Output::Receipt=>{let Some(wr)=&mut w.receipt_write else{return bytes;};wr.progress(n)},
+        };
+        bytes.extend_from_slice(b);assert(bytes@ =~= b@);
+        bytes
+    }
+    pub fn returned(&mut self,socket:usize,output:Output,ok:bool)->(applied:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).log()==old(self).log(),
+            forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            socket<old(self).seats().len() ==> final(self).seats()[socket as int].port()==old(self).seats()[socket as int].port(),
+            (socket<old(self).seats().len() && old(self).seats()[socket as int].account() is Active) ==> ({
+                let a=old(self).seats()[socket as int].account()->Active_0.writer(output);
+                let b=final(self).seats()[socket as int].account()->Active_0.writer(output);
+                &&& final(self).seats()[socket as int].account() is Active && b.is_some()==a.is_some()
+                &&& (applied && !ok ==> b.unwrap().part()==Part::Failed)
+                &&& ((b matches Some(wr) && wr.part()==Part::Done) ==> (a.unwrap().part()==Part::Done || a.unwrap().part()==Part::Flush && applied && ok))
+            }),
+    {
+        if socket>=self.seats.len(){return false;}
+        if let Account::Ended(tail)=&mut self.seats[socket].account {
+            if let (Output::Response,Some(w))=(output,tail) {return w.returned(ok);}
+            return false;
+        }
+        let Account::Active(w)=&mut self.seats[socket].account else{return false;};
+        match output {
+            Output::Request=>w.request_write.returned(ok),
+            Output::Response=>{let Some(wr)=&mut w.response_write else{return false;};wr.returned(ok)},
+            Output::Receipt=>{let Some(wr)=&mut w.receipt_write else{return false;};wr.returned(ok)},
+        }
+    }
+    pub fn complete(&mut self,socket:usize)->(result:(bool,Ghost<Option<PrivateResult<H>>>))
+        requires old(self).valid(),ensures final(self).valid(),final(self).log()==old(self).log(),
+            result.0==result.1@.is_some(),forall|i:int| 0<=i<old(self).seats().len() && i!=socket ==> #[trigger] final(self).seats()[i]==old(self).seats()[i],
+            !result.0 ==> final(self).seats()==old(self).seats(),
+            result.1@ matches Some(value) ==> {
+                let s=old(self).seats()[socket as int];let t=final(self).seats()[socket as int];let o=value.order();
+                &&& value.valid::<C>() && value.receipt().cut().is_prefix_of(final(self).log())
+                &&& o.socket()==socket && o.home()==s.home() && s.home()==t.port().address() && t.account() is Ended
+                &&& t.writer(Output::Response)==s.writer(Output::Response)
+                &&& s.port().submitted().last()==(o.id(),o.request().skip(9)) && t.port().submitted()==s.port().submitted()
+                &&& t.port().delivered()==s.port().delivered().push(value.response().produced().bytes())
+                &&& value.response().produced().valid(o.request(),o.ep().response)
+            },
+    {
+        if socket>=self.seats.len(){return (false,Ghost(None));}
+        let s=&mut self.seats[socket];
+        let Account::Active(w)=&s.account else{return (false,Ghost(None));};
+        let Some(writer)=&w.receipt_write else{return (false,Ghost(None));};
+        if !matches!(writer.status(),Part::Done){return (false,Ghost(None));}
+        assert(writer.part()==Part::Done);
+        assert(w.receipt_write().unwrap().part()==Part::Done);
+        let ghost snapshot=*w;
+        assert(w.valid::<C>());
+        assert(w.ack().is_some());
+        assert(w.ack().unwrap().valid::<C,H>(w.order(),w.grant().unwrap(),w.response().unwrap()));
+        let mut prior=Account::Ended(None);std::mem::swap(&mut s.account,&mut prior);
+        let Account::Active(w)=prior else{unreachable!()};
+        assert(w==snapshot);
+        assert(w.receipt_write().unwrap().part()==Part::Done);
+        let ghost expected_writer=w.receipt_write().unwrap();
+        let value=PrivateResult{order:w.order,grant:w.grant.unwrap(),response:w.response.unwrap(),receipt:w.ack.unwrap(),flush:w.receipt_write.unwrap(),request_flush:w.request_write,second_flush:Ghost(w.second_flush@.unwrap())};
+        assert(value.receipt().valid::<C,H>(value.order(),value.grant(),value.response()));
+        assert(value.flush()==expected_writer);
+        assert(value.flush().valid());
+        assert(value.flush().part()==Part::Done);
+        assert(value.flush().wire()==confined_boundary::effects::frame(value.receipt().digest()@));
+        assert(value.request_flush().valid());
+        assert(value.request_flush().part()==Part::Done);
+        assert(value.request_flush().wire()==confined_boundary::effects::frame(value.order().ciphertext()));
+        assert(value.valid::<C>());
+        assert(value.receipt().cut().is_prefix_of(old(self).log()));
+        assert(value.order().home()==s.home());
+        s.account=Account::Ended(w.response_write);
+        let witness=Ghost(Some(value));
+        s.port.complete(value);
+        (true,witness)
+    }
+
+}
+impl Server {
+    pub closed spec fn id(&self)->usize{self.context}
+    pub closed spec fn sound(&self)->bool{self.second matches Some(s) ==> s.writer.valid() && s.writer.wire()==confined_boundary::effects::frame(s.bytes@)}
+}
+}
+verus! {
+impl<H:Checkpoint> Work<H> {
+    pub open spec fn writer(&self,output:Output)->Option<Write>{
+        match output{Output::Request=>Some(self.request_write()),Output::Response=>self.response_write(),Output::Receipt=>self.receipt_write()}
+    }
+}
+}

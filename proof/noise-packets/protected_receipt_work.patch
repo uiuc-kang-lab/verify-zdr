@@ -1,0 +1,228 @@
+--- a/application_lane.rs
++++ b/application_lane.rs
+@@ -165,6 +165,8 @@
+         &&& self.side == Side::Client ==> self.protected
+         &&& (self.response matches Some(v) ==> self.side == Side::Server
+             && frame::record_length(Phase::Response, v.len() as int))
++        &&& (self.response.is_some() ==> match self.state { State::Read(p,_) => p==Phase::Receipt,
++               State::Write(p,_) => p==Phase::Response, State::Closed | State::Done => true, _ => false })
+         &&& match self.state {
+             State::Read(p, r) => r.valid() && r.phase() == p && self.side == read_side(p)
+                 && self.protected && (p == Phase::Receipt ==> self.response.is_some()),
+@@ -312,7 +314,8 @@
+
+     pub fn receipt_decision(&mut self, attempted: bool) -> (active: bool)
+         requires old(self).valid(),
+-        ensures final(self).valid(), final(self).same_owner(old(self)), active == (old(self).stage() is ReceiptDecision),
++        ensures final(self).held_response()==old(self).held_response(),
++            final(self).valid(), final(self).same_owner(old(self)), active == (old(self).stage() is ReceiptDecision),
+             if active {
+                 if attempted {
+                     final(self).stage() == Stage::Writing(Phase::Receipt)
+@@ -408,7 +411,9 @@
+         &mut self, sessions: &mut Sessions<G,P>, plaintext: Vec<u8>, use_original: bool,
+     ) -> (active: bool)
+         requires old(self).valid(), old(sessions).valid(),
+-        ensures final(sessions).applications() != old(sessions).applications() ==> final(sessions).applications().last().0.channel == final(sessions).applications().last().1.channel_spec(),
++        ensures !(final(sessions).applications()!=old(sessions).applications() &&
++        final(self).stage()==Stage::Writing(Phase::Response)) ==> final(self).held_response()==old(self).held_response(),
++            final(sessions).applications() != old(sessions).applications() ==> final(sessions).applications().last().0.channel == final(sessions).applications().last().1.channel_spec(),
+             final(self).valid(), final(self).same_owner(old(self)), same_handshake(old(sessions), final(sessions)),
+             active == (old(self).stage() is RequestInput || old(self).stage() is ResponseInput),
+             addressed(old(sessions).applications(), final(sessions).applications(), old(self).side(), old(self).id()),
+@@ -569,3 +574,16 @@
+     }
+ }
+ }
++
++verus! {
++impl Lane {
++    pub proof fn receipt_has_response(&self)
++        requires self.valid(), self.stage()==Stage::Reading(Phase::Receipt),
++        ensures self.held_response().is_some(),
++    {}
++    pub proof fn before_request(&self)
++        requires self.valid(), self.stage()==Stage::Reading(Phase::Request),
++        ensures self.held_response().is_none(),
++    {}
++}
++}
+--- a/application_scheduler.rs
++++ b/application_scheduler.rs
+@@ -156,6 +156,8 @@
+ ) -> bool {
+     use application_frame::Phase;
+     &&& current.same_owner(&previous)
++    &&& !(after != before && matches!(event, Event::SendRecord(_,_) | Event::SendLength(_)) &&
++            current.stage()==Stage::Writing(Phase::Response)) ==> current.held_response()==previous.held_response()
+     &&& (after != before ==> {
+         let (_, input, output) = after.last();
+         match input {
+@@ -562,7 +564,9 @@
+ impl<G: TrafficOracle, P: PublicProjection, H: Digest> Scheduler<G,P,H> where G::Reply: SecondReply {
+     fn consume_request(&mut self, ctx: usize) -> (r: Option<Vec<u8>>)
+         requires old(self).valid(),
+-        ensures final(self).valid(),
++        ensures final(self).retained(ctx)==old(self).retained(ctx),
++            final(self).receipt_ops()==old(self).receipt_ops(),
++            final(self).valid(),
+             r.is_none() ==> final(self).applications() == old(self).applications(),
+             r matches Some(v) ==> {
+                 let entry = final(self).applications().last();
+@@ -579,7 +583,7 @@
+         let Seat::Application(l) = &self.services.seats[ctx] else { return None; };
+         let Some(ciphertext) = l.ready_request() else { return None; };
+         let Seat::Application(mut lane) = self.services.replace(ctx,Seat::Closed) else { return None; };
+-        lane.received::<G,P,H>(&mut self.sessions);
++        let mut report=None; lane.received::<G,P,application_lane::MeasuredDigest<H>>(&mut self.sessions,&mut self.meter,&mut report);
+         let consumed = matches!(lane.status(),Stage::ResponseInput);
+         self.services.replace(ctx,Seat::Application(lane));
+         if consumed { Some(ciphertext) } else { None }
+@@ -684,7 +688,8 @@
+
+     pub fn own(scheduler:Scheduler<G,P,H>)->(s:Self)
+         requires scheduler.valid(),
+-        ensures s.valid(),s.applications()==scheduler.applications(),
++        ensures s.machine()==scheduler,
++            s.valid(),s.applications()==scheduler.applications(),
+     { Self {inner:scheduler} }
+
+     pub fn status(&self,side:Side,id:usize)->(p:Position)
+@@ -721,7 +726,12 @@
+         mode:ReleaseMode, max_request:usize,max_response:usize)
+         requires old(self).valid(),old(endpoint).producer().ready(),
+             old(endpoint).crypto().endpoint()==confined_boundary::handshake::Endpoint::Server,
+-        ensures final(self).valid(),final(endpoint).id()==old(endpoint).id(),
++        ensures old(endpoint).spent() ==> *final(self)==*old(self) && *final(endpoint)==*old(endpoint),
++            final(self).machine().receipt_ops()==old(self).machine().receipt_ops(),
++            final(self).machine().retained(old(endpoint).id()) == match returned_response(old(self).applications(),final(self).applications()) {
++                Some(c)=>Some(c), None=>old(self).machine().retained(old(endpoint).id()),
++            },
++            final(self).valid(),final(endpoint).id()==old(endpoint).id(),
+             final(endpoint).producer().ready(), final(endpoint).crypto().session()==old(endpoint).crypto().session(),
+             final(endpoint).crypto().endpoint()==old(endpoint).crypto().endpoint(),
+             final(endpoint).crypto().transcript()==old(endpoint).crypto().transcript(),
+@@ -836,13 +846,13 @@
+ pub struct ProtectedConversation<G:TrafficOracle,P:PublicProjection,H:Digest,C:Transport,T:Transport,A:Handler> {
+     owner:ServiceOwner<G,P,H>, client:C, service:ServiceEndpoint<T,A>,
+     attempt:usize, request_id:[u8;8], max_request:usize,max_response:usize,
+-    pending:Option<PrivateResponse>, released:bool,
++    pending:Option<PrivateResponse>, released:bool, origin:Ghost<Option<int>>,
+ }
+
+ impl<G:TrafficOracle,P:PublicProjection,H:Digest,C:Transport,T:Transport,A:Handler>
+ ProtectedConversation<G,P,H,C,T,A> where G::Reply:SecondReply {
+     pub closed spec fn valid(&self)->bool {
+-        (!self.released || self.pending.is_some()) &&
++        self.origin_valid() && (!self.released || self.pending.is_some()) &&
+         (match &self.pending { Some(p) => records::response_valid(p.record@,self.request_id@,self.max_response)
+             && p.record@.len()>=10 && p.status==p.record@[9] && (p.status!=0 ==> p.record@.len()==10), None=>true }) &&
+         self.owner.valid() && self.max_request<=61440 && self.max_response<=61440 && self.service.producer().ready()
+@@ -889,8 +899,12 @@
+             !matches!(s.status(Side::Server,context),Position::Application(Stage::Reading(application_frame::Phase::Request))) {
+             return None;
+         }
++        proof {
++            assert(s.services.seats@[context as int].fits(Side::Server,context));
++            s.owned_lane(Side::Server,context).unwrap().before_request();
++        }
+         Some(PrivateOwner{conversation:Self{owner:ServiceOwner::own(s),client,service:ServiceEndpoint::new(context,service,handler),
+-            attempt,request_id:id,max_request,max_response, pending:None,released:false}})
++            attempt,request_id:id,max_request,max_response, pending:None,released:false,origin:Ghost(None)}})
+     }
+
+     pub fn status(&self,side:Side)->(p:Position) requires self.valid(), ensures p==self.position(side),
+@@ -915,7 +929,21 @@
+                 (event is Dispatch && !(side==Side::Server &&
+                 old(self).position(side)==Position::Application(Stage::Reading(application_frame::Phase::Receipt)))))
+                 ==> o==Outcome::Unavailable && *final(self)==*old(self),
+-    {
++    { let mut report=None; self.observed_wire(side,event,&mut report) }
++    pub fn observed_wire(&mut self,side:Side,event:Event,report:&mut Option<ReceiptWork>)->(o:Outcome)
++        requires old(self).valid(),
++        ensures final(self).valid(), old(self).observed(final(self),side,event,*final(report)),final(self).id()==old(self).id(),
++            final(self).applications()==old(self).applications(),final(self).pending()==old(self).pending(),
++            final(self).released()==(old(self).released() || (side==Side::Client && event==Event::Flush(true)
++                && old(self).position(Side::Client)==Position::Application(Stage::Flushing(application_frame::Phase::Receipt))
++                && o==Outcome::Applied(true) && old(self).pending().is_some()
++                && final(self).position(Side::Client)==Position::Application(Stage::Done))),
++            (event is ReceiptDecision || event is SendRecord || event is SendLength ||
++                (event is Dispatch && !(side==Side::Server &&
++                old(self).position(side)==Position::Application(Stage::Reading(application_frame::Phase::Receipt)))))
++                ==> o==Outcome::Unavailable && *final(self)==*old(self),
++    {
++        *report=None;
+         match &event {
+             Event::Write(_)|Event::Read(_)|Event::Flush(_)=>{},
+             Event::Dispatch if matches!(side,Side::Server) && matches!(self.status(side),
+@@ -924,10 +952,29 @@
+         }
+         let flush=matches!(side,Side::Client) && matches!(event,Event::Flush(true)) && matches!(self.status(side),
+             Position::Application(Stage::Flushing(application_frame::Phase::Receipt)));
+-        let out=self.owner.inner.step(side,if matches!(side,Side::Client){self.attempt}else{self.service.context},event);
++        let out=self.owner.inner.observed_step(side,if matches!(side,Side::Client){self.attempt}else{self.service.context},event,report);
+         if flush && matches!(out,Outcome::Applied(true)) && self.pending.is_some() &&
+             matches!(self.status(Side::Client),Position::Application(Stage::Done)) {
+             self.released=true;
++        }
++        proof {
++            let oldc=old(self);
++            let ctx=oldc.service.id();
++            assert(self.retained()==oldc.retained());
++            if let Some(w)=*report {
++                assert(side==Side::Server && event is Dispatch);
++                let lane=oldc.service_lane().unwrap();
++                assert(oldc.owner.inner.services.seats@[ctx as int].fits(Side::Server,ctx));
++                assert(lane.valid() && lane.stage()==Stage::Reading(application_frame::Phase::Receipt));
++                lane.receipt_has_response();
++                assert(oldc.retained().is_some() && oldc.origin().is_some());
++                let bytes=oldc.retained().unwrap();
++                let body=oldc.prefix(Side::Server).skip(4);
++                assert(self.work_log()==application_lane::receipt_trace::<application_lane::MeasuredDigest<H>>(oldc.work_log(),bytes,body));
++                assert(self.work_log()==application_lane::receipt_trace::<H>(oldc.work_log(),bytes,body));
++                assert(self.position(Side::Server)==Position::Application(
++                    if body.len()==32 && body==H::hash(bytes) {Stage::Done} else {Stage::Closed}));
++            } else {assert(self.work_log()==oldc.work_log());}
+         }
+         out
+     }
+@@ -966,6 +1013,11 @@
+             Self::service_release(old(self),final(self),mode),
+     {
+         self.owner.serve(&mut self.service,mode,self.max_request,self.max_response);
++        proof {
++            if returned_response(old(self).applications(),self.applications()).is_some() {
++                self.origin=Ghost(Some(self.applications().len()-1));
++            }
++        }
+         proof {
+             let before=old(self).applications();
+             let after=self.applications();
+@@ -1027,7 +1079,7 @@
+         let Seat::Application(l)=&s.clients.seats[id] else {return;};
+         let Some(cipher)=l.ready_response() else {return;};
+         let Seat::Application(mut lane)=s.clients.replace(id,Seat::Closed) else {return;};
+-        lane.received::<G,P,H>(&mut s.sessions);
++        let mut report=None; lane.received::<G,P,application_lane::MeasuredDigest<H>>(&mut s.sessions,&mut s.meter,&mut report);
+         if matches!(lane.status(),Stage::ReceiptDecision) {
+             let mut plain=vec![0u8;cipher.len().saturating_sub(16)];
+             let count=self.client.open(&cipher,&mut plain).ok();
+@@ -1102,6 +1154,18 @@
+                 old(self).view().position(s)==Position::Application(Stage::Reading(application_frame::Phase::Receipt)))))
+                 ==> o==Outcome::Unavailable && final(self).view()==old(self).view(),
+     {self.inner.wire(s,e)}
++    pub fn observed_wire(&mut self,s:Side,e:Event,report:&mut Option<ReceiptWork>)->(o:Outcome) requires old(self).view().valid(),
++        ensures final(self).view().valid(), old(self).view().observed(&final(self).view(),s,e,*final(report)),final(self).view().applications()==old(self).view().applications(),
++            final(self).view().pending()==old(self).view().pending(),
++            final(self).view().released()==(old(self).view().released() || (s==Side::Client && e==Event::Flush(true)
++                && old(self).view().position(s)==Position::Application(Stage::Flushing(application_frame::Phase::Receipt))
++                && o==Outcome::Applied(true) && old(self).view().pending().is_some()
++                && final(self).view().position(s)==Position::Application(Stage::Done))),
++            (e is ReceiptDecision || e is SendRecord || e is SendLength ||
++                (e is Dispatch && !(s==Side::Server &&
++                old(self).view().position(s)==Position::Application(Stage::Reading(application_frame::Phase::Receipt)))))
++                ==> o==Outcome::Unavailable && final(self).view()==old(self).view(),
++    {self.inner.observed_wire(s,e,report)}
+     pub fn finish(&mut self) requires old(self).view().valid(),
+         ensures final(self).view().valid(),final(self).view().released()==old(self).view().released(),
+             final(self).view().pending()!=old(self).view().pending() ==> {

@@ -1,0 +1,29 @@
+verus! {
+impl<'brand,G:TrafficOracle,P:PublicProjection,H:Digest,X:ResidentPrimitives,A:Handler> Ledger<'brand,G,P,H,X,A>
+    where G::Reply:SecondReply,
+{
+    /// Snapshot the public packet at this slot without borrowing any private transport.
+    pub fn receipt_sample(&self,k:usize)->(sample:Option<application_lane::ReceiptSample>)
+        requires self.valid(),
+        ensures if self.base().view().active(k){
+            let row=self.base().view().at(k);
+            application_lane::sample_matches(sample,row.response_ready(),
+                row.position(Side::Client)==Position::Application(Stage::Writing(application_frame::Phase::Receipt)),
+                row.prefix(Side::Client),row.receipt_wire())
+        }else{sample.is_none()},
+    {
+        let store=&self.inner.store;
+        if k>=store.rows.len(){return None;}
+        let entry=&store.rows[k];
+        if entry.private.is_none(){return None;}
+        let s=store.scheduler.as_ref().unwrap();
+        let attempt=entry.attempt;
+        assert(SharedConversations::fits(store.entries()[k as int],store.machine()));
+        assert(store.at(k).attempt_id()==attempt);
+        if attempt>=s.clients.seats.len(){return None;}
+        let Seat::Application(l)=&s.clients.seats[attempt] else{return None;};
+        assert(s.clients.seats@[attempt as int].fits(Side::Client,attempt));
+        l.sample_receipt()
+    }
+}
+}

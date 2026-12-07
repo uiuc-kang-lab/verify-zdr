@@ -1,0 +1,20 @@
+verus! {
+pub proof fn fresh_start(e:usize,a:usize)
+    ensures Snapshot::empty(e,a).eval(Command::Ask(Input::Start,0)).1
+        ==Action::Forward(Call{channel:Input::Start,context:0,session:0}),
+{}
+
+pub proof fn issued_budget(xs:Seq<Call>,e:nat,c:nat)
+    requires calls(xs,Input::Prologue)==0,forall|ch:Input| #[trigger] calls(xs,ch)<=cap(ch,e,c),
+    ensures xs.len()<=1+e+4*client_cap(e,c)+3*e,
+{totals(xs);resource_bound(xs,e,c,xs.len());}
+
+pub proof fn submitted_count(xs:Seq<Call>,at:Call,ch:Input)
+    ensures calls(xs.push(at),ch)==calls(xs,ch)+if at.channel==ch {1nat} else {0},
+{extend_calls(xs,at,ch);}
+
+pub proof fn submitted_address(s:Snapshot,at:Call,id:usize,ch:Input)
+    requires s.eval(Command::Ask(ch,id)).1==Action::Forward(at),
+    ensures at.channel==ch,lane(at)==id,!client(ch) ==> at.session==0 && at.context==id,
+{}
+}

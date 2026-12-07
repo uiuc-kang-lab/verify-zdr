@@ -1,0 +1,21 @@
+    let established=session.into_established();
+    let (q,r)=established.limits();
+    let (q,r)=(q as usize,r as usize);
+    let mut original=SecretBuffer::new(q+9);
+    let mut send_scratch=SecretBuffer::new(q+13);
+    let mut request_wire=vec![0;q+33];
+    let pending=established.padded_send(&[0;8],body,original.as_mut_slice(),send_scratch.as_mut_slice(),
+        &mut request_wire).ok_or_else(||effect_failed(effects::Error::Protocol))?;
+    let mut io=Checked::new(StreamIo(stream));
+    effects::write_frame(&mut io,&request_wire[4..],q+29).map_err(effect_failed)?;
+    let mut response_wire=vec![0;r+34];
+    let mut receive_scratch=SecretBuffer::new(r+14);
+    let mut plaintext=SecretBuffer::new(r+10);
+    let result=pending.read_and_deliver::<_,ReceiptHash>(&mut io,&mut response_wire,receive_scratch.as_mut_slice(),
+        plaintext.as_mut_slice());
+    let confined_boundary::client::ReadResult::Delivered(code,n)=result else {
+        return Err(effect_failed(effects::Error::Protocol));
+    };
+    let mut exact=SecretBuffer::new(n);
+    exact.as_mut_slice().copy_from_slice(&plaintext.as_slice()[..n]);
+    Response::from_adapter_parts(exact,code).map_err(failed)

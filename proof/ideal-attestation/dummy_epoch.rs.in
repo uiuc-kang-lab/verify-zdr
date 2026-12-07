@@ -1,0 +1,90 @@
+// Inside the measured_prelude module, which alone owns Established.transport.
+pub mod dummy_epoch {
+use super::*;
+use crate::{length_dummy as dummy, noise_nk::{self as nk, Channel, Primitives}};
+#[cfg(verus_keep_ghost)]
+use crate::packet_game as packet;
+
+verus! {
+pub struct Ready<C:Primitives> {
+    established:Established<Channel<C>>, request:u32, response:u32,
+}
+impl<C:Primitives> Ready<C> {
+    pub closed spec fn channel(&self)->Channel<C> {self.established.state()}
+    pub closed spec fn limits(&self)->(u32,u32) {(self.request,self.response)}
+}
+
+// Only the start operation can construct this handle. Its limits and protected
+// channel belong to the same provisioned epoch and completed public exchange.
+pub fn start<I:Io,C:Primitives,P:server::Primitives<Handshake=nk::Handshake<C>>>(
+    epoch:Epoch<P>, io:&mut I,
+)->(report:Report<Result<Ready<C>,Error>,Channel<C>>)
+    ensures permitted_trace(report.events@), trace_of(old(io).observed(),final(io).observed(),report.events@),
+        match report.result {
+            Ok(ready)=> report.events@.len()==2 && ready.limits()==epoch.limits()
+                && final(io).observed()==old(io).observed()+framed(report.events@)
+                && established::<P>(ready.channel(),report.events@[0].bytes(),report.events@[1].bytes(),
+                    final(io).received().skip(old(io).received().len() as int),
+                    epoch.release(),epoch.limits().0,epoch.limits().1),
+            Err(_)=>true,
+        },
+{
+    let (request,response)=(epoch.request,epoch.response);
+    let prelude=respond(epoch,io);
+    match prelude.result {
+        Err(e)=>Report {result:Err(e),events:prelude.events},
+        Ok(established)=>Report {result:Ok(Ready{established,request,response}),events:prelude.events},
+    }
+}
+
+// The only application input from the caller is the public response body
+// length. Plaintext opened from the peer's wire is held inside this function.
+pub open spec fn response<C:Primitives>(ready:Ready<C>,body:nat)->Seq<u8> {
+    packet::packet_frame(C::seal_model(ready.channel().send_key(),0,Seq::empty(),
+        dummy::dummy(dummy::Role::Response,body+10)))
+}
+pub open spec fn admitted<C:Primitives>(ready:Ready<C>,incoming:Seq<u8>,base:Seq<u8>)->bool {
+    exists|ct:Seq<u8>| incoming==base+frame(ct) && 33<=ct.len()<=25+ready.limits().0
+        && #[trigger] ready.channel().incoming(ct)==Some(dummy::dummy(dummy::Role::Request,(ct.len()-16) as nat))
+}
+pub fn answer<I:Io,C:Primitives>(ready:Ready<C>,io:&mut I,body:usize)->(result:Result<(),Error>)
+    ensures
+        final(io).observed()!=old(io).observed() || result is Ok ==>
+            body<=ready.limits().1 && body<=61440 && admitted(ready,final(io).received(),old(io).received()),
+        extension(old(io).observed(),final(io).observed(),response(ready,body as nat)),
+        result is Ok ==> final(io).observed()==old(io).observed()+response(ready,body as nat),
+{
+    let ghost base=io.observed();
+    let ghost read_base=io.received();
+    let ghost full=response(ready,body as nat);
+    proof {assert(full.take(0) =~= Seq::<u8>::empty());assert(extension(base,base,full));}
+    if body>61440 || body>ready.response as usize || ready.request>61440 {
+        return Err(Error::Protocol);
+    }
+    let mut transport=ready.established.transport;
+    let mut wire=[0u8;61440+25];
+    let size=match read_frame(io,&mut wire,ready.request as usize+25) {Ok(n)=>n,Err(e)=>return Err(e)};
+    if size<33 {return Err(Error::Protocol);}
+    let cipher=&wire[..size];
+    let mut private=[0u8;61440+9];
+    let length=match transport.open_once(cipher,&mut private[..size-16]) { Ok(n)=>n,Err(e)=>return Err(Error::Channel(e)) };
+    if length!=size-16 {return Err(Error::Protocol);}
+    let expected=dummy::from_length(dummy::Role::Request,length);
+    if !policy::same_bytes(&private[..length],expected.as_slice()) {return Err(Error::Protocol);}
+    proof {
+        assert(ready.channel().incoming(cipher@)==Some(expected@));
+        assert(io.received()==read_base+frame(cipher@));
+        assert(admitted(ready,io.received(),read_base));
+    }
+    let mut output=[0u8;61440+30];
+    let end=match dummy::send(dummy::Role::Response,&mut transport,body+26,&mut output) {
+        Ok(n)=>n,Err(e)=>return Err(Error::Channel(e)),
+    };
+    let framed=&output[..end];
+    proof {assert(framed@==full);}
+    if !io.write_all(framed) {return Err(Error::Io);}
+    if !io.flush() {return Err(Error::Io);}
+    Ok(())
+}
+}
+}

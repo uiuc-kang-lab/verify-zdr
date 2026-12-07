@@ -1,0 +1,82 @@
+verus! {
+pub struct CertifiedOutput<'run,T>{ value:T,address:(usize,usize),run:core::marker::PhantomData<&'run mut &'run ()> }
+impl<'run,T> CertifiedOutput<'run,T>{
+    pub closed spec fn value(&self)->T{self.value}
+    pub closed spec fn address(&self)->(usize,usize){self.address}
+}
+impl<'run> CertifiedOutput<'run,ExternalWriter>{
+    pub fn status(&self)->(v:application_frame::WriteStatus)
+        requires self.value().valid(),ensures v==self.value().writer_state(),{self.value.status()}
+    pub fn pending(&self)->(b:&[u8]) requires self.value().valid(),{self.value.pending()}
+    pub fn advance(&mut self,t:application_frame::Transfer<usize>)->(b:&[u8])
+        requires old(self).value().valid(),
+        ensures final(self).address()==old(self).address(),final(self).value().valid(),
+            final(self).value().assignment()==old(self).value().assignment(),final(self).value().wire()==old(self).value().wire(),
+            final(self).value().ciphertext()==old(self).value().ciphertext(),
+            b@==old(self).value().wire().subrange(old(self).value().cursor() as int,final(self).value().cursor() as int),
+    {self.value.advance(t)}
+    pub fn finish(self,ok:bool)->(out:Option<CertifiedOutput<'run,ExternalReceipt>>)
+        requires self.value().valid(),ensures out.is_some()==(ok && self.value().writer_state()==application_frame::WriteStatus::Complete),
+            out matches Some(r) ==> r.address()==self.address() && r.value().valid() && r.value().ciphertext()==self.value().ciphertext()
+                && r.value().assignment()==self.value().assignment(),
+    {let receipt=self.value.finish(ok)?;Some(CertifiedOutput{value:receipt,address:self.address,run:self.run})}
+}
+impl<'run> CertifiedOutput<'run,ExternalReceipt>{
+    pub fn status(&self)->(v:application_frame::ReadStatus)
+        requires self.value().valid(),ensures v==self.value().state(),{self.value.status()}
+    pub fn read(&mut self,t:application_frame::Transfer<&[u8]>)->(active:bool)
+        requires old(self).value().valid(),
+        ensures final(self).address()==old(self).address(),final(self).value().valid(),
+            final(self).value().assignment()==old(self).value().assignment(),final(self).value().ciphertext()==old(self).value().ciphertext(),
+            active==(old(self).value().state() is Need),
+            t matches application_frame::Transfer::Progress(b) ==> (active && 0<b.len()<=old(self).value().state()->Need_0
+                ==> final(self).value().prefix()==old(self).value().prefix()+b@),
+    {self.value.read(t)}
+    pub fn accept<D:application_lane::Digest>(self)->(yes:bool)
+        requires self.value().valid(),ensures yes==(self.value().state() is Ready && self.value().prefix().skip(4)==D::hash(self.value().ciphertext())),
+    {self.value.accept::<D>()}
+}
+
+impl IssuedPeer {
+    /// The issued socket opens the actual frame before presenting it to its certificate.
+    pub fn answer_certified<'run,A:Aead,S:server::Primitives<Handshake=confined_boundary::noise_nk::Handshake<K>>,
+        K:Aead,H:EnrolledHandler,D:Aead>(self,slot:usize,mut primitive:A,cert:enrollment::SourceAuthorized<'run,S,K,H>,t:enrollment::Ticket<D>)
+        ->(out:(Option<CertifiedOutput<'run,ExternalWriter>>,Ghost<(enrollment::Ready<K,H>,Option<Seq<u8>>)>))
+        requires self.valid(),cert.valid(),t.minted(),
+        ensures ({let p=self;let v=cert.finished();let before=v.worker();let (after,record)=out.1@;let wire=p.prefix().skip(4);
+            let admitted=p.state()==ReadState::Ready && 25<=wire.len()<=65535 && p.epoch().context()==v.address().0
+                && matches_issued_request::<A,D>(t,p.assignment(),p.source(),wire) && enrollment::matches(before,t,wire);
+            &&& !admitted ==> after==before && record.is_none() && out.0.is_none()
+            &&& after.consumed()==admitted
+            &&& after.producer().calls()!=before.producer().calls() ==> admitted && enrollment::invocation(before,t,wire,after.producer())
+            &&& out.0.is_some()==(record matches Some(r) && 10<=r.len()<=application_frame::RESPONSE_BODY+10)
+            &&& record.is_some() ==> after.consumed() && after.producer().calls()!=before.producer().calls()
+            &&& out.0 matches Some(bound) ==> ({let w=bound.value();
+                &&& bound.address()==(slot,p.epoch().context()) && admitted && w.valid() && w.assignment()==p.assignment() && w.cursor()==0
+                &&& w.wire()==application_frame::frame(w.ciphertext()) && authorized_write::<A,K,H,D>(before,after,t,p.source(),w,record.unwrap())
+            })
+        }),
+    {
+        let ghost before=cert.finished().worker();
+        let Some(p)=self.ready.open_packet(&mut primitive) else {return (None,Ghost((before,None)));};
+        let (grant,Ghost(after))=cert.grant_packet(p.assignment.context,t,p.assignment.owner,p.assignment.session,
+            &p.material.first,&p.second,&p.wire,&p.plain);
+        let Some(scoped)=grant else {return (None,Ghost((after,None)));};
+        let ghost g=scoped.grant();
+        proof {
+            let (buf,end)=choose|buf:Seq<u8>,end:confined_boundary::Completion|
+                after.producer().calls()==before.producer().calls().push((p.plain@.skip(9),buf,end))
+                && before.producer().allowed(p.plain@.skip(9),buf,end)
+                && enrolled_composition::response_for(p.plain@,buf,end,g.record(),before.limits().1 as usize);
+            assert(after.producer().calls().len()==before.producer().calls().len()+1);
+        }
+        let ghost record=g.record();
+        let at=(slot,p.assignment.context);
+        let out=p.seal_grant(primitive,scoped);
+        let ghost snapshot=out;
+        proof {if let Some(w)=snapshot {assert(authorized_write::<A,K,H,D>(before,after,t,self.source(),w,record));}}
+        let response=match out {Some(writer)=>Some(CertifiedOutput{value:writer,address:at,run:core::marker::PhantomData}),None=>None};
+        (response,Ghost((after,Some(record))))
+    }
+}
+}

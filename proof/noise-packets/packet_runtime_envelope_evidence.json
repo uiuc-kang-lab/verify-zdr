@@ -1,0 +1,69 @@
+{
+  "alias_count": 35,
+  "coefficient_forms": 72,
+  "distinct_operation_costs": 1310,
+  "exact_and_interval_fixtures": [
+    {
+      "attempts": 4,
+      "commands": null,
+      "epochs": 0,
+      "interval_bounds_sha256": "09eb9dfef7522e5fd90ac27eec588c425ac5bb508bc81c3afd7d516f81be532c",
+      "point_bounds_sha256": "18902107ce303f8e0624ecee97462de9626f5ec9794a608115b273b1e4471910"
+    },
+    {
+      "attempts": 0,
+      "commands": 0,
+      "epochs": 1,
+      "interval_bounds_sha256": "09eb9dfef7522e5fd90ac27eec588c425ac5bb508bc81c3afd7d516f81be532c",
+      "point_bounds_sha256": "18902107ce303f8e0624ecee97462de9626f5ec9794a608115b273b1e4471910"
+    },
+    {
+      "attempts": 1,
+      "commands": 2,
+      "epochs": 1,
+      "interval_bounds_sha256": "d1dfd4310bd1dc28387e9feffbd9b8e7ff4c68507ee1ccb18fee50f129be2dc4",
+      "point_bounds_sha256": "f9145fa34f96cbef7831a4e059b125350b22fec63e39f4ea720b7dc50ef9a7dc"
+    },
+    {
+      "attempts": 7,
+      "commands": 3,
+      "epochs": 4,
+      "interval_bounds_sha256": "d47e6f5c7cacdefd8b7b79b0d2ca6d911f4736c7efe88af15c5442272ccb5037",
+      "point_bounds_sha256": "655c77e888c248875f01b9f9f00c1f9b202e93395b40546d4dce79095750d863"
+    }
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "generated_sha256": "12fe5bfd1c22d974f6f493f7cb3e89de6c418f4ec420353a503774bde4aba537",
+  "input_controls": {
+    "alter_query_cap": "different signed packet game, alias definitions or resource caps",
+    "discard_game_cost": "operation cost domain changed",
+    "inverted_interval": "inverted cost interval for time",
+    "missing_estimate": "expected a nonnegative integer or fraction written as a string"
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/check_packet_runtime_envelope.py": "a55f34567b289ac542dc6a784702ac544d22d07e27678488f29652add102f587",
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/packet_runtime_envelope.py": "39f0fa472bf5ae2fc870470b4f69579c6580a3a41897a192080bfdb25d6e6ea6",
+    "proof/noise-packets/packet_runtime_envelope.rs": "1d9ec1263c95a215a0ab8081d040c711575f648fd61a298e0fb581bbe69c2388",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/packet_advantage_bound_evidence.json": "6b051f9173000e6a8e2baba35617d8eac1ab6ab0c89763d7741ddf399695b981"
+  },
+  "semantic_controls": {
+    "lose_constant_subtraction": "postcondition not satisfied",
+    "omit_cost_of_final_operation": "postcondition not satisfied",
+    "price_a_negative_cap_at_upper": "postcondition not satisfied",
+    "sum_both_lower_branches": "postcondition not satisfied"
+  },
+  "strict_generated_proof": 219,
+  "strict_interval_proof": 11,
+  "summands": 1809,
+  "time_aliases_sha256": "e1bb7bc89f4121b9ef34ef1c3833cc65b66265adfe406a97ae58c9e9d5589def",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

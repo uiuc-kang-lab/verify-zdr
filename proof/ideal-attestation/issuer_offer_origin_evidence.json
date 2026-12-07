@@ -1,0 +1,107 @@
+{
+  "cryptoverif": {
+    "default_cvl_sha256": "70789e037bcecdfd0ea40c410b1cc2ac519d87bb7c80b790c2b0ffc091d5dbff",
+    "issuance": {
+      "bound": "Psha384(time_3) + Psha384(time_2) + Nleaf * Psign(time_1, Nissue)",
+      "controls": {
+        "expose-signing-seed": "79776e149931191f9117301d2647fa9831fd5cb0b9e5988cc4e493dcb8ea8ed2",
+        "log-different-bytes": "81a2912ca033b287f6fe4047edf67d985acd3865c9128d430227f0a8153cfeba",
+        "verify-different-bytes": "f1d57bd8d8a9732c0d100f2f39dcd564d96f32ea8843f82c478fe70f2ec6c11e"
+      },
+      "log_sha256": "11cd15059166addfa66217b205661e7fab609e969e52b830e317e4a406e4c80f",
+      "time_definitions": {
+        "time_1": "#issue * time(([1,Nissue], [1,Nleaf])) + #issue * time(H, maxlength(game 4: msg)) + #verify * time(H, maxlength(game 4: inp)) + #verify * time(([1,Ncheck], [1,Nleaf])) + time + (Nleaf * Ncheck - 1) * time(check, maxlength(game 4: s)) + (Nleaf * Nissue - Nissue) * time(sign_r) + (Nleaf - 1) * time(skgen) + (Nleaf - 1) * time(pkgen)",
+        "time_2": "time + time(game 5) = time + (Nleaf + #issue + #verify * Nissue + #verify) * time(pkgen) + #issue * time(([1,Nissue], [1,Nleaf])) + #issue * time(H, maxlength(game 5: msg)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * Nissue * time(check, maxlength(game 5: si1)) + #verify * time(H, maxlength(game 5: inp)) + #verify * time(([1,Ncheck], [1,Nleaf]))",
+        "time_3": "time + time(game 7) = time + (Nleaf + #issue + #verify * Nissue + #verify) * time(pkgen) + #issue * time(([1,Nissue], [1,Nleaf])) + #issue * time(H, maxlength(game 7: msg)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * time(H, maxlength(game 7: inp)) + #verify * Nissue * time(check, maxlength(game 7: s)) + #verify * time(([1,Ncheck], [1,Nleaf]))"
+      },
+      "version": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub"
+    },
+    "joint_alarm": {
+      "bound": "Psha384(time_4) + Psha384(time_3) + Nleaf * Psign(time_2, Nissue) + 2 * Nleaf^2 * Pkeycoll + Psha256(time_1)",
+      "controls": {
+        "compare-only-one-input": "6f018f3638c22d6cc87d6bdb45509656eb70cb39fec175f13d67899b983067c8",
+        "expose-leaf-seed": "3e1eb220b434499709de8138eac70780e545a8b1a3e4513ec03b8b29568403be",
+        "verify-unrelated-message": "bb754c18e040aab030718e824d15911c552bf8b14bf4a2ee1d7f799bf29dc949"
+      },
+      "log_sha256": "57c351c586f77254a2d23b297735c54f5f25928181d6975262b8a39ea3292ea8",
+      "time_definitions": {
+        "time_1": "time + time(game 2) = time + Nleaf * time(pkgen) + #issue * time(sign_r) + #issue * time(skgen) + #issue * time(H, maxlength(game 2: raw)) + #verify * time(check, maxlength(game 2: s)) + #verify * time(H, maxlength(game 2: inp)) + #verify * #issue * time(= bitstring, maxlength(game 2: signatures_2), maxlength(game 2: inp)) + #verify * time(([1,Ncheck], [1,Nleaf])) + Npair * time(H256, maxlength(game 2: y)) + Npair * time(H256, maxlength(game 2: x)) + Npair * time(<> bitstring, maxlength(game 2: x), maxlength(game 2: y)) + Npair * time(([1,Npair]))",
+        "time_2": "#issue * time(H, maxlength(game 9: raw)) + #verify * time(H, maxlength(game 9: inp)) + #verify * Nissue * time(= bitstring, maxlength(game 9: raw), maxlength(game 9: inp)) + #verify * time(([1,Ncheck], [1,Nleaf])) + time + (Nleaf * Ncheck - 1) * time(check, maxlength(game 9: s)) + (Nleaf * Nissue - Nissue) * time(sign_r) + (Nleaf - 1) * time(skgen) + (Nleaf - 1) * time(pkgen)",
+        "time_3": "time + time(game 10) = time + (Nleaf + #verify * Nissue) * time(pkgen) + #issue * time(H, maxlength(game 10: raw)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * Nissue * time(check, maxlength(game 10: si1)) + #verify * time(H, maxlength(game 10: inp)) + #verify * Nissue * time(= bitstring, maxlength(game 10: raw), maxlength(game 10: inp)) + #verify * time(([1,Ncheck], [1,Nleaf]))",
+        "time_4": "time + time(game 12) = time + (Nleaf + #verify * Nissue) * time(pkgen) + #issue * time(H, maxlength(game 12: raw)) + #issue * time(sign_r) + #issue * time(skgen) + #verify * time(H, maxlength(game 12: inp)) + #verify * Nissue * time(check, maxlength(game 12: s)) + #verify * Nissue * time(= bitstring, maxlength(game 12: raw), maxlength(game 12: inp)) + #verify * time(([1,Ncheck], [1,Nleaf]))"
+      },
+      "version": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub"
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "executed": [
+    "prior enrollment: approved",
+    "current: approved",
+    "equivalent reissue: approved",
+    "prior on repeated challenge: approved",
+    "wrong key: refused",
+    "wrong limit: refused",
+    "signature: refused",
+    "stale: refused",
+    "issuer denial: no issued offer"
+  ],
+  "inputs_sha256": {
+    "proof/attested-receipt/check.py": "870b9a0d1fcbb153a43fba6fb420975cdaa62aebad9edf4f269603b9f5e46a23",
+    "proof/binding-monitor/check.py": "05dd4b896215007e7ffbaf9902ecf5950e746bb8602571eef0752df5a4283a18",
+    "proof/binding-monitor/monitor.cv": "e87d3eaa424b4a541ec23bf6ba3c9c2b98eb1fe3cd9b22ab280c7786930f2b27",
+    "proof/ideal-attestation/check_issuer_offer_origin.py": "f275ddf0759e76aa64a6bd40d96ab4958f2c55c2022f4103c56c9ba1cec35326",
+    "proof/ideal-attestation/check_public_context_bootstrap.py": "2a0a60bc9b684d635e44aa63e08d8b118050ce2fcf5d725c6a0be268193e4456",
+    "proof/ideal-attestation/issuer_offer_origin.rs": "85e55dd8d4b18728de47a180b4a2244f3043b43c0ab44649237d5607c86480f6",
+    "proof/ideal-attestation/issuer_offer_origin_fixture.py": "0f031a3d58b16de2ef1f7b8e4dab9740dd5a4bebda648a10951f23c13ca0a61a",
+    "proof/ideal-attestation/issuer_offer_origin_vectors.rs": "8564a36f2787710f40611b8dd5f50ee54be2fb0d2300ca6d02e5f06291b5daad",
+    "proof/signed-report/check.py": "6124eb82b2effd33cd25a83ba9d258db4413b0bb2d6bdf0dd953a5b3fa594b00",
+    "proof/signed-report/issuance.cv": "f55d980866994ca6a28ab666733adcfe6d5d6bc64559ae9a4cd77f7ec53abeba",
+    "tee/boundary/src/attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "tee/boundary/src/attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "tee/boundary/src/attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "tee/boundary/src/binding_game.rs": "f109b682d8f268ac425b281ac17e00a94227ee32b701a4d7725663a915745ccf",
+    "tee/boundary/src/binding_monitor.rs": "3a447969b867cc5109bffb1b1a1fde70abb8cc535920638712f878bfa45fb83b",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "tee/boundary/src/preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "tee/boundary/src/receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "tee/boundary/src/receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "tee/boundary/src/signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "tee/boundary/src/signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/public_context_bootstrap_evidence.json": "6a89065d06600fa323c972e0381290e970903cc813c7dcb3d30ebf1651b8853d"
+  },
+  "semantic_controls": {
+    "approve_sent_instead_of_received": "assertion failed",
+    "associate_unrelated_leaf": "assertion failed",
+    "audit_received_header_as_evidence": "assertion failed",
+    "compare_identical_configuration": "assertion failed",
+    "double_charge_game": "postcondition not satisfied",
+    "erase_unlinked_alarm": "postcondition not satisfied",
+    "ignore_distinct_limits": "postcondition not satisfied",
+    "ignore_foreign_reservation_book": "assertion failed",
+    "omit_a_returned_issuance": "assertion failed",
+    "prior_index_is_current": "postcondition not satisfied"
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_issuer_offer_origin": 554,
+  "strict_query_driver": 44,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

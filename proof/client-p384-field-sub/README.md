@@ -1,0 +1,24 @@
+# P-384 subtraction at the native point methods
+
+For canonical field representatives `0 ≤ A,D < p`, the successful ARM64 `BN_mod_sub_quick(out,A,D,p)` stores the normalized, nonnegative residue `(A−D) mod p` and returns one. Here `p = 2^384 − 2^128 − 2^96 + 2^32 − 1`. The destination may be separate or alias either input. Equal inputs may be represented by separate BIGNUMs or by the same object. The modulus has its own stable descriptor and storage.
+
+The pinned point-addition method has five calls to this routine and the doubling method has four. The point-inversion method also tail-calls the unsigned subtraction proved here. For a nonzero encoded Y it computes `p−Y` in place, which represents the field negation. The checker reads every original call target and binds the method hashes to the earlier point-multiplication article. [Point methods](../client-p384-point-mul/README.md) · [Evidence](evidence.json)
+
+| Original operation | Checked result |
+| --- | --- |
+| `BN_sub` at `0x3a0b68` | For nonnegative inputs it compares their magnitudes, passes the larger one first to `BN_usub`, and sets the sign on return. Equal inputs execute the original zeroing helper. |
+| `BN_usub` at `0x3a0a74` | Requests storage for the larger input's limb count and reloads both input pointers after expansion. Its `bn_sub_words` call writes the overlapping low words and returns their borrow. The native tail loop propagates the borrow through the larger operand. Its descending scan stores the exact normalized top and clears the sign. |
+| `BN_mod_sub_quick` at `0x3a7efc` | Returns a nonnegative difference immediately. A negative difference reaches `BN_add(out,out,p)` with operands of opposite signs. Its `BN_ucmp` selects `BN_usub(out,p,out)` because the magnitude of the difference is strictly below p. The two subtraction passes apply to the actual output object even when the first pass overwrites an input. |
+| Normalized comparison | The checker replays the existing nine `BN_ucmp` queries for up to six limbs. The wrapper uses only the sign and zero of its signed return. The comparison covers the ordinary and flag-4 paths. [Comparator proof](../client-p384/SCALARS.md) |
+
+**Arithmetic and representation.** The two-solver instruction checks cover every overlapping length from zero through six, both destination aliases, arbitrary symbolic limbs, every high-tail length and incoming borrow, and every possible normalized limb count. At each actual low-word store the machine proof checks the stored difference and its outgoing borrow. At an unrolled boundary with two physical borrow fragments it proves both are binary and their sum is the next single borrow. The next instruction sequence accepts any such split. The Verus induction `field::overlap_words` sums the per-word equations. The native high-tail cut gives the packed remaining words and final borrow. The Verus theorem `field::unsigned` joins these two equations and proves that ordered inputs cannot leave a final borrow. `field::field_sub` derives the exact residue from the two ordered-subtraction contracts and the comparison outcomes. `field::invert_y` applies the same proof to the point-inversion alias. Arithmetic values, normalized metadata and the actual branch arguments form the interface between Verus and the linked instruction semantics.
+
+The successful `bn_wexpand` contract supplies writable capacity for the requested number of limbs and preserves active values even if it moves an aliased backing array. Ordinary AAPCS64 calls, valid normalized BIGNUM descriptors and live nonwrapping, suitably aligned storage are premises. Distinct live objects have separate backing allocations. The symbolic cuts also check zero return from either failed expansion, without promising a specific destination value after failure. An ordered `BN_usub` is sufficient along the modular correction route. Standalone field shifts and unrelated signed-addition paths have separate obligations. The theorem concerns this software artifact.
+
+**Replay.** The executable calls the original field routine with both comparison flag values and every supported alias mode, then checks the output's sign, physical top and all 48 big-endian bytes. Public vectors exercise equality, negative corrections, borrow chains, zero, limb boundaries and ordinary and Montgomery representations of archived certificate points. A separate set calls the actual unsigned inversion helper in place. Both `cortex-a53` and `max` run the original linked segments unchanged. The machine proof reuses the pinned conditional-invert rule for the exact instruction in `bn_sub_words`. [Shared instruction rule](../client-p384-field-add/native.py)
+
+```sh
+source scripts/env.sh
+python -B proof/client-p384-field-sub/check.py "$CLIENT" --verus "$ZDR_VERUS" \
+  --clang "$CLANG" --lld "$LLD" --qemu "$QEMU" --check
+```

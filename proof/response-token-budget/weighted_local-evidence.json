@@ -1,0 +1,82 @@
+{
+  "adaptive_quiet_by_arm": [
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      false
+    ]
+  ],
+  "adaptive_words_by_socket": [
+    1,
+    0
+  ],
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "cargo_target": "late-recipient",
+  "eligible_ranks": 93,
+  "executions": [
+    "words=[1, 0] ranks=[5, 0] withheld_per_arm=2 stock_socket=0 stock_status=published stock_header=[0, 0, 0, 31] poll_socket=1 cancelled_private_status=2 frames_per_arm=2 receipts_per_arm=2 private_records_per_arm=2",
+    "words=[2, 0] ranks=[5, 0] withheld_per_arm=2 stock_socket=0 stock_status=silent stock_header=[] poll_socket=1 cancelled_private_status=2 frames_per_arm=1 receipts_per_arm=1 private_records_per_arm=1",
+    "adaptive words=[1, 0] quiet=false:false real_commands=[Some(0), Some(1), None] committed_commands=[Some(0), Some(1), None] real_widths=[4, 4] committed_widths=[4, 4] real_private=[(1, 0)] committed_private=[(1, 0)]",
+    "adaptive words=[1, 0] quiet=true:true real_commands=[Some(0), None] committed_commands=[Some(0), None] real_widths=[0] committed_widths=[0] real_private=[] committed_private=[]",
+    "adaptive words=[1, 0] quiet=true:false real_commands=[Some(0), None] committed_commands=[Some(0), Some(1), None] real_widths=[0] committed_widths=[4, 4] real_private=[] committed_private=[(1, 0)]",
+    "Weighted one-token rounds completed on separately addressed selected Qwen sessions"
+  ],
+  "fixed_words_by_socket": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "generated_sha256": {
+    "main.rs": "34f81e247054fb5ccef56d017cde7c9b6b01d5e1d863d421b97222c110b56ba6",
+    "profiled_comparison_arm.rs": "a38e0b454fdeb67ce245a75fc081b527217de00bba11f7489f49f28f243fba3f",
+    "profiled_real_arm.rs": "6f3f0bff715ebc3ea69ee4f5438bb065285c3417c22e96fbafd655c63e3277a2",
+    "profiled_sessions.rs": "d0fc60ac67692ca989c633ae1407faeb2299525d568df7af9b181a9407cad790",
+    "weighted_adaptive.rs": "e733de6595db1d85782424256c06e9a57f73097eca99a76f09ef3133d792ad31"
+  },
+  "local_policy_evidence_sha256": "eaee0c81b380476da7d6b780a299e5fcf6195e05e1cc192b1514d450e1b9ae1b",
+  "public_rank_tickets": [
+    0,
+    5,
+    5
+  ],
+  "rank_word_counts": {
+    "0": 21846,
+    "5": 43690
+  },
+  "registry_packages": 38,
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_id_hex": "0000000000000000",
+  "response_cap": 61440,
+  "schema": "selected-one-token-weighted-joint-rounds/v1",
+  "scope": "Each arm runs two fixed schedules and three schedules that use only public read readiness. The third readiness schedule supplies different game returns to the two arms. Actual framed writes, private recipient status and digests are checked against the same-arm authenticated inputs. These are finite local functional cases.",
+  "selected_model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "sessions_per_arm": 10,
+  "socket_to_context": [
+    1,
+    0
+  ],
+  "source_sha256": {
+    "round_law.rs": "7d19012fc6e00c0e2822f3c198dbf3f8efa8e412f04d4cef909d59d5ce5cdff4",
+    "weighted.rs": "0ff437b64fc8b3518894ba641e3834dae8380938b677874171eac691534a12d1",
+    "weighted_adaptive.rs.in": "e733de6595db1d85782424256c06e9a57f73097eca99a76f09ef3133d792ad31",
+    "weighted_local.py": "83abaa36d011682c001bbe81637de1cafc88f8633ec03fb43a8d63013c148251",
+    "weighted_local.rs.in": "d0fc60ac67692ca989c633ae1407faeb2299525d568df7af9b181a9407cad790"
+  },
+  "token_ceiling": 1,
+  "withheld_calls_per_arm": 4
+}

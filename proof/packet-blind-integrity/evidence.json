@@ -1,0 +1,158 @@
+{
+  "finite": {
+    "repeated_tag": "1/8",
+    "same_nonce": "1/2",
+    "stop_after_malformed": "0",
+    "switch_nonce": "15/64"
+  },
+  "input_controls": [
+    "swap_calls",
+    "boolean_leaf",
+    "unrelated_workload",
+    "unknown_primitive",
+    "free_runtime_advantage"
+  ],
+  "inputs_sha256": {
+    "proof/packet-blind-integrity/README.md": "b91e5e733bc62477e1ae8ee62317e88549ba4e3e8b3a7cdad3ec32b206a37b6a",
+    "proof/packet-blind-integrity/blind.rs": "4ebe12d6ea93f873cbe23eb0b9a33f3c04cec3c57e4fa6bcbbcc944e6abb7ad2",
+    "proof/packet-blind-integrity/cases.py": "88398a81f24a875a5bdefe56610f4c4e0496516b9ad8dd85b9e997b04175dcec",
+    "proof/packet-blind-integrity/check.py": "6e5e56ff797ee41379764204f410f1188198d630c607b90795d8d260a632c06f",
+    "proof/packet-blind-integrity/estimate.py": "eaa725f7c00760ada0715d46039297beee0dbdd9ee2c1c6efdcb4e259ca35f75",
+    "proof/packet-blind-integrity/primitive.rs": "b508af94f6ea24000e91adde541c5983a29798b715af2f7f07606448922e5b45",
+    "proof/packet-blind-integrity/radix.rs": "e93a0970d37d04b877d993ab6f57ea9245b0e636188b5d9967c5a71f15faa4b2",
+    "proof/packet-blind-integrity/reduction.rs": "0f0e5452947f420dfb384174915611f8a4a173f6aceb6ea691b1f401205df3a3",
+    "proof/packet-blind-integrity/tester.py": "08ae3c23c885bf5b3d7a76ebcd151b38048cd85a4487c68a82bc8aa5f5442f2a",
+    "proof/packet-blind-integrity/wire.rs": "0b4e986a8b94ac46b49734b61010e8bfd4be4049b4256dfb38fc6bba9f109856",
+    "proof/packet-blind-integrity/zero.rs": "fbdd203e16688593618a6d2a83d8102c73d427bff29d5f94b292d4a3266d86eb"
+  },
+  "parents_sha256": {
+    "proof/duplex-traffic-keys/evidence.json": "d51019c5cf156b84c844d59d55c8c53cb8c7ee8b6971962bdd1a30a35c09c068",
+    "proof/model-decoder/transport-open-complete-evidence.json": "4905e5fa73b7849daf2bf0761d6ef7a412d69fa4be5d2fd17bc8fff03c21e6d8",
+    "proof/packet-resource-frontier/evidence.json": "04c9530ff174321e1d384d4efc646b0e0a18a2785399f73f97fe73b72a0def22"
+  },
+  "primitive": "ChaCha20-IETF-20-rounds/block-counter-0/first-32-bytes/256-bit-uniform-key/96-bit-nonce-RF",
+  "rfc8439": {
+    "accepted_tag": "1ae10b594f09e26a7e902ecbd0600691",
+    "ad_bytes": 12,
+    "block0_prefix": "7bac2b252db447af09b67a55a4e955840ae1d6731075d9eb2a9375783ed553ff",
+    "mac_blocks": 10,
+    "plaintext_bytes": 114,
+    "rfc8439_section": "2.8.2",
+    "tester": [
+      true,
+      2,
+      1,
+      10
+    ]
+  },
+  "schema": "packet-blind-integrity-v1",
+  "scope": {
+    "adaptive_repeated_nonce_and_early_stop": true,
+    "block_bytes_used": 32,
+    "block_counter": 0,
+    "block_zero_prf_advantage": null,
+    "deployment_laws_and_time_costs": null,
+    "encrypt_queries": 0,
+    "exact_transport_join": "first nonce zero, empty AD, original numeric open",
+    "key_corruption": false,
+    "nonce_bits": 96,
+    "source_method_cross_prover": true,
+    "tag_bits": 128,
+    "uniform_key_bits": 256
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": [
+    "discard_later_acceptance",
+    "drop_ad_mac_section",
+    "drop_high_radix_digit",
+    "erase_computational_cost",
+    "free_last_guess",
+    "read_multiplier_as_pad",
+    "reverse_nonce_high_words",
+    "truncate_uniform_pad"
+  ],
+  "source_domain": {
+    "input_files": {
+      "proof/duplex-traffic-keys/traffic.rs": "04dffce951009d374bc74fae86c438196d6044cb13462f13f10bbe372840a177",
+      "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+      "tee/Cargo.toml": "7213c4e94e04bd5fe8bc3c3fd7a679f6404b0eee4840e74a86e627c98a10c732",
+      "tee/vendor/snow/src/resolvers/default.rs": "a078dacda900e172a35277a0afd8b64a3c7d96b44af6b2d2ff3f160129d26a64"
+    },
+    "integrity_equivalence_body_sha256": "7f9afa62de5829fe7ba4d25736238ac4ae3f6befb63fe0cc34bc985faf9607e7",
+    "primitive_library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "provider_crates": {
+      "chacha20poly1305": {
+        "cargo_archive_sha256": "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35",
+        "member_sha256": "70f718a5fd9296f08b16fe42496103033b0150d7cfbb9baca012e2fb51fe8d4a",
+        "path": "src/cipher.rs",
+        "version": "0.10.1"
+      },
+      "poly1305": {
+        "cargo_archive_sha256": "8159bd90725d2df49889a078b54f4f79e87f1f8a8444194cdca81d38f5393abf",
+        "member_sha256": "fd77a8c9b0b35bb1514d8ce812caa2c89b8a1ccccb2394558e8471fb3201bf74",
+        "path": "src/backend/soft.rs",
+        "version": "0.8.0"
+      }
+    }
+  },
+  "source_revision": "dae3a14d4127450168540d3ba01689b4b132a961",
+  "staged_numeric_excerpt_sha256": "9c9d009cf47abe6dc7d7f3ef96cd71a3cbcbc41aa952774c28ff814142769b96",
+  "strict_verus_obligations": 71,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "worked": {
+    "block_zero_coefficient": 12,
+    "conditional_subtotal": "4083388403051261561560495289181218543139/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "encryption_exposed_coefficient": 18,
+    "illustrative_block_advantage": "1/1267650600228229401496703205376",
+    "illustrative_max64_mac_blocks": [
+      24,
+      6,
+      4,
+      6,
+      4
+    ],
+    "illustrative_total_with_block_bounds": "548063118082476997377643373829101421552193246755/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "leaf_coefficient_queries_ad_bytes": [
+      [
+        0,
+        4,
+        4,
+        32
+      ],
+      [
+        23,
+        2,
+        1,
+        32
+      ],
+      [
+        24,
+        2,
+        1,
+        0
+      ],
+      [
+        25,
+        2,
+        1,
+        32
+      ],
+      [
+        26,
+        2,
+        1,
+        0
+      ]
+    ],
+    "remaining_original_coefficient": 102,
+    "remaining_strict_sum_for_example_target": "55213970774324510299478046898212120231205820515801531946011012571851229/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "tag_denominator": 340282366920938463463374607431768211456,
+    "tag_units": 24,
+    "weighted_ideal_upper": "3/42535295865117307932921825928971026432"
+  }
+}

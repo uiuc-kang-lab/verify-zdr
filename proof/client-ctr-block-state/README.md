@@ -1,0 +1,33 @@
+# Private CTR-DRBG output, next state and P-384 scalar support
+
+For the selected ARM64 verifier’s 48-byte private draw, the original AES-256 CTR-DRBG uses **six consecutive counter blocks under one key**. The first three encrypted blocks become the buffer imported by the P-384 blinder. The next two become the new 256-bit key, and the sixth becomes the new 128-bit counter. A successful return includes both cipher-context rekeys. With the usual AES block-permutation contract, the first three blocks are pairwise distinct. This changes the interpretation of the independent-byte benchmark for this provider. [Native block and state proof](blocks.py) · [Original private import](../client-p384-retained-draw/README.md) · [Receipt](evidence.json)
+
+## Consequences for the actual range reader
+
+Let `B = 2^128`. At a returning draw the reader interprets the three ciphertext blocks as the big-endian radix-`B` digits of a scalar. Zero and scalar one both have repeated digits. Neither can come from the successful one-key generator path. **The zero-triggered outer restart is therefore unreachable, regardless of the distribution of the native key or counter.** The reader compares at most 99 imports. If the first 99 are all over-range, the 100th returning attempt terminates without a comparison. Earlier provider/import failure also terminates. This gives a deterministic limit of 100 returning attempts under the native block contract. A blocked call can still prevent a return. [Source history and 48-byte import](support.rs)
+
+There are `T = B(B−1)(B−2)` ordered triples of distinct blocks. For the P-384 field prime `p`, precisely `O = 2^96−2^32−1` of them encode values at least `p`. The three radix-`B` digits of `p` are `B−1`, `B−2` and `B−2^96+2^32−1`. In a distinct triple at or above that threshold the first two digits must be `B−1,B−2` and the final digit is at most `B−3`. The Verus proof constructs inverse rank/unrank maps for all ordered distinct triples and identifies the exact interval for over-range tickets. Rank zero encodes `B+2`. [Bijection and threshold](support.rs)
+
+| Outcome at draw horizon `n` | Under complete, conditionally uniform distinct triples |
+| --- | --- |
+| Conditional on retaining a scalar | Each of the `T−O` supported in-range scalars has mass `1/(T−O)`. This conditional distribution requires positive retention probability. |
+| Still waiting | `(O/T)^n` for `n≤99`, then zero. |
+| Range exhausted | Zero before draw 100, then exactly `(O/T)^99 < 2^(−28512)`. |
+
+The counting proof sums the **original byte-import transition** over the ranked tickets, retains terminal suffix multiplicity and checks that retained, exhausted and waiting outcomes partition all tickets at every finite horizon. Scalars with repeated blocks have zero mass. The uniformity statement refers to the reachable three-distinct-block alphabet of the conditional input model. Establishing an actual deployed distribution over initialized keys, counters and reseeds is a separate problem. [Finite native-consumer masses](sampling.rs)
+
+For a single fresh uniformly random permutation evaluated on three distinct inputs, the outputs follow uniform sampling without replacement. The exact total-variation distance of that law from three independent uniform 128-bit blocks is `(3B−2)/B²`. The event that a triple contains a repeated block attains the distance. The machine check bounds the difference for arbitrary counts of distinct and repeated outcomes and checks equality for the complementary event. The distinctness and 100-attempt conclusions require only a permutation. The probability table requires the uniform distinct-triple law conditional on each still-live history. A real AES key, a shared ideal permutation after previously observed evaluations, or rekeying derived from the same six AES blocks does not by itself supply that law. [Support and distance proof](support.rs)
+
+## Native scope and replays
+
+The original constructor stores the actual `drbg_ctr_generate` callback in the common DRBG method slot. From the live common dispatch cut, the callback receives its private instance, the same 48-byte output and empty additional input. Common success increments the 32-bit generation count modulo its width. Failure marks the error state. The checker follows the real `drbg_ctr_generate`, `ctr_update`, `memset` and `memcpy` instructions on symbolic state and output buffers with Z3 and Bitwuzla. The counter addition includes big-endian 128-bit wrap. It covers every low-32-bit starting counter through the ordinary 48-byte call, a block ending exactly at the boundary, and both possible split-call layouts (32+16 and 16+32). Both derivation-function settings reach the same no-additional-input update. The checker verifies the exact cipher arguments, output length checks, all three ECB input counters, stored key/counter bytes, rekeys and final return. Seven ordinary failure routes cover a rejected IV setup, zero or short cipher reports and rejected rekeys. Partial updates require their own failure semantics. [Implementation proof](blocks.py)
+
+The universal native result uses valid live objects, the selected ready provider, a valid separated stack/output, consistent stored and effective AES keys, and scoped EVP cipher contracts. Its six encrypted values are symbolic. Effective ECB/CTR correctness and successful key installation for arbitrary inputs remain primitive contracts. A separate original-code fixture initializes real AES/EVP contexts with known public starting `K,V` and invokes the real generator **twice** with the same updated contexts. Seven public states per CPU cover ordinary counters, complete wrap and the three low-word boundary layouts. On each call the fixture compares all 48 output bytes and the actual stored next key and counter with an independent AES implementation. For each of six public archived signatures on Cortex-A53 and Max, the native register trace also identifies the same 48-byte algorithm callback, its AES-256 width and both rekeys. The receipt contains public fixture digests and archive identities. [Public state fixture](public.S) · [Independent oracle and archive observer](fixtures.py)
+
+```sh
+python -B proof/client-ctr-block-state/check.py --check \
+    --elf "$TRUSTED_CLIENT" --verus "$VERUS" --z3 "$Z3" --clang "$CLANG" \
+    --lld "$LLD" --qemu "$QEMU_AARCH64" --work "$PROOF_SCRATCH"
+```
+
+The optional `--source` selects a full repository from a sparse worktree. The positive consumer proof verifies the complete composed crate with `--no-cheating`; negative controls check the mutated function or the concrete instruction on a copy. Seeds, timing, deployed release approval and the security advantage of the actual DRBG remain outside this proof.

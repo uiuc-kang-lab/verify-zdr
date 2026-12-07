@@ -1,0 +1,36 @@
+# Retired decoder bytes from worker receipt decision to connected close
+
+On both qualified ARM64 services, **a matched receipt preserves all 8,168 bytes of the retired decoder interval, including all 88 previously established zeros, through entry to the connected-close instruction.** The worker drops the actual Noise provider, frees the request and response owners, returns from the protocol, resets the decoder and destroys the workspace on this path. This is an architectural preservation result for the original code under the ordinary allocator, NSM and kernel conditions below. It credits zero additional erased bytes. [Machine receipt](evidence.json) · [Response-I/O entry snapshot](../retired-decoder-response-write/README.md) · [Final reset and workspace drop](../decoder-return-lifetime/README.md)
+
+| Stable allocator page size | Matched receipt | Ordinary write/read error, short receipt or digest mismatch | Earlier zero bytes retained on these failures |
+| --- | ---: | ---: | ---: |
+| 4 KiB | 8,168 bytes | 8,072 bytes | 64 of 88 |
+| 16 KiB | 8,168 bytes | 7,880 bytes | 56 of 88 |
+| 64 KiB | 8,168 bytes | 7,688 bytes | 0 of 88 established |
+
+The failed-path column is a lower bound on an exact contiguous prefix. With W equal to the protocol’s live SP, the original interval is `[W−8840,W−672)`. Its verified failure prefixes end at `W−768`, `W−960` and `W−1152` respectively. A smaller prefix leaves the remaining byte values undetermined. If the relevant mallocng class already has an active group with a nonzero available-slot mask at each of the small allocations, failed cleanup also preserves all 8,168 bytes and all 88 zeros. The calculation makes no assumption about the probability of finding such a slot.
+
+## Same worker and provider
+
+The ELF’s relocation-protected Nitro resolver table selects its NSM random source, Curve25519 DH and ChaChaPoly cipher, with the SHA-256 owner produced directly. The successful constructor writes the seven words that make up those four owners. Its original worker copy is checked with **56 arbitrary symbolic bytes**. The earlier same-invocation proof carries the provider through responder construction, Noise Split, request open and response seal. Replaying that actual interpreter adds checks that the provider words and the cleared moved-from flag are still present at both response transfer calls and at the decision. This covers all 66 sealed response/receipt cases from that proof in each ELF. The original frame error branches, read-result slot and 32-byte receive area are separate from these owner slots. The constructor and transfer proofs retain their ordinary ABI and object separation contracts. [Native constructor and callback bindings](bindings.py) · [Same-owner replays](owners.py) · [Native transport handoff](../model-decoder/service_transport_handoff.md)
+
+At `0xb05da4`, `0xb05de8` and `0xb05d38` the worker enters cleanup with the earlier snapshot. The actual channel destructor borrows the table-bearing provider at offset 224. The checker resolves all three indirect drops from their RELRO entries, follows the NSM RNG's original close (including an ordinary error return), and checks the 32-byte DH, 112-byte hash and 32-byte cipher wipes. These are stores to live heap objects. The 64-byte channel wipe writes to the worker's live channel. The original seven-word owner was consumed earlier, so the optional drop guarded by the original source slot is skipped. On success the protocol returns zero and the session takes its reset arm. [Per-routine control and store traversal](continuation.py)
+
+The error path creates a 27-byte message, a 24-byte string object and a 40-byte custom I/O error below protocol SP. After restoring the session's `0x880`-byte frame displacement, the session allocates an eight-byte box. The small Rust size/alignment pairs all select the linked ordinary malloc. Its direct stores, child-frame sizes, ordinary exit registers and indirect store operands are checked for the native allocation, group, metadata, mmap and mprotect routines. The retirement result then composes with the earlier common reset-to-close theorem at the matching success or error cut. [Allocator footprint](allocator.py) · [Data operands and syscall arguments](allocation_inputs.py)
+
+## Recursive allocation policy
+
+The only recursive slot-allocation edge passes the selected parent class at `0xb88130`. The checker verifies that the class, stride, page and count-selection instructions dominate that call. It executes the linked policy for all 48 size classes and all relevant unsigned usage counts. During the policy the slot count is positive and at most 32. Its three unsigned comparisons with usage have cutoffs no larger than 128, so 129 represents the entire higher tail. It checks the actual physical-class tables, one-slot adjustment and half-page gate against the earlier allocator proof. The resulting finite graph bounds consecutive recursive allocations by four, six and eight group frames for these error classes on the respective page sizes. Each frame can retain 96 bytes. The outer allocator and helper calls determine the remaining depth. Each ordinary frame write preserves every byte below that depth. The array queries prove this property for arbitrary input bytes and satisfiable initial domains. [Native group-count selection and reaching definitions](group_policy.py)
+
+## Conditions and replay
+
+The proof covers a normally returning, response-sealed invocation in the selected service image with the corresponding earlier decoder snapshot. The worker must execute exclusively with valid, disjoint live owners, stack, allocator arena, trusted TLS and kernel-managed mappings. The allocator metadata must be initialized and correctly describe slot headers, lists, indices, mappings and the stable page size. Error allocations must return successfully. The kernel follows the ordinary AArch64 ABI for close, brk, mmap, mprotect, munmap and futex. The logger must stay disabled at the NSM close, the active AIO count must remain zero there, and the syscall must return ordinarily without a nonlocal cancellation. Both global cells have zero initial ELF values. Stability during a particular deployment is an external premise. The cutoff precedes the connected close, process disposal and any later stack reuse. The proof reads immutable executables and uses no live secrets, running guest or attestation fixture.
+
+Run with Python 3.12, Capstone 5.0.6, `triton-library==1.0.0rc4`, and Z3 4.16.0. The original ELF hashes to `dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d` and the inbound-framed ELF to `d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded`. From the repository root run
+
+```sh
+python3 -B proof/worker-lifetime-continuation/check.py \
+  "$ORIGINAL_SERVICE_ELF" "$FRAMED_SERVICE_ELF" --z3 "$Z3"
+```
+
+The default command must reproduce the canonical receipt byte for byte. For a sparse checkout `--source-root` can point to a complete checkout containing the pinned predecessor files. Eight independent semantic controls per image change a destructor table, constructor copy, cleanup owner, logger guard, allocator class, frame restore, compiled count calculation or metadata guard.

@@ -1,0 +1,419 @@
+{
+  "arm64_x25519": {
+    "archive_manifest": {
+      "path": "target/crypto-reuse-curves/full-native-stack-64MiB/archive-manifest.json",
+      "sha256": "c682eb171b4364cb120f5a25d55c8d2a61c71e785ee9a975835854ae2af9169e"
+    },
+    "checker": {
+      "path": "proof/crypto-reuse/curves/check.py",
+      "sha256": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb"
+    },
+    "checker_exit_code": 0,
+    "fresh_hol_and_native_build": true,
+    "independent_validation": {
+      "passed": true,
+      "path": "target/crypto-reuse-curves/full-native-stack-64MiB/independent-validation.json",
+      "sha256": "ae1c0b9d5f1d6bdc2ed74d6d4075b9f5e0c8a98a89b9e196fcbfe295c8a72867"
+    },
+    "lock": {
+      "path": "proof/crypto-reuse/curves/lock.json",
+      "sha256": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3"
+    },
+    "logs": {
+      "hol-build.log": "fd4c8d30c40051cafb2a6104fa93cb0fdb51175641d89790bf2e624f87346434",
+      "hol-clean.log": "a3ae4285599f72618a6d2f68df21ff53aad5c2dc8fae3033c5515c0ad8f8be1b",
+      "proof-build.log": "64796df05711387c07a73947a0919d04f29d2959db4aa9c82f0607acbe92a1a0",
+      "proof-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "x25519-proof.log": "15d2a019df6071d804f233e37001ec99f9ea1bbeaab38e754b5f9431c7ee5952"
+    },
+    "native_soft_stack_bytes": 67092480,
+    "object_sha256": "6d16a251e1dd411cee4eba181a65321af1ea9b584fefe7a8cc237bf05525881c",
+    "object_target": "aarch64-unknown-linux-gnu",
+    "proof_executable_sha256": "4a1775283d27e310e1e2025379e884da6bcbc08442942d1124243836add9fd9a",
+    "receipt": {
+      "path": "target/crypto-reuse-curves/full-native-stack-64MiB/receipt.json",
+      "sha256": "adcc4486a94f0f69c259c4e0a5031a0155d9463782f625cf66bfebcf87448759"
+    },
+    "scope": "Upstream ARM64 X25519 object proof only; no production linkage or erasure theorem",
+    "seconds": 3930.154,
+    "source_revisions": {
+      "hol_light": "096417cac706ff0818f739bbc19f2ed499e43283",
+      "s2n_bignum": "3ab28d28cda13171b41b572cb97091d9737810b9"
+    },
+    "status": "local-upstream-replay-passed",
+    "step_timeout_seconds": 7200,
+    "theorems": [
+      "CURVE25519_X25519_BYTE_SUBROUTINE_CORRECT",
+      "CURVE25519_X25519_BYTE_SUBROUTINE_SAFE"
+    ],
+    "upstream_axiom_footer_completed": true
+  },
+  "candidate_adapter_tests": {
+    "receipt": {
+      "path": "proof/crypto-reuse/adapter/target/bridge-validation/receipt.json",
+      "sha256": "63bc72d2d014e1d2e96782953b8dd6527c2f89f0f24d85b22dd065c09161660f"
+    },
+    "runtime_log": {
+      "path": "proof/crypto-reuse/adapter/target/bridge-validation/runtime.log",
+      "sha256": "82db7c58a255ea213e0553b034f7b04698d63dd7add6768bba690793d89107ef"
+    },
+    "runtime_tests_passed": 13,
+    "scope": "Local native macOS compatibility tests exercising the production NK core with candidate primitives; ordinary Rust adapter implementations do not discharge the Verus native-primitive contracts. No upstream machine-theorem integration is established.",
+    "separate_from_required_gate": true,
+    "source_hashes": {
+      "proof/crypto-reuse/adapter/src/lib.rs": "4459483bbe1ffcc3942cb857f765e7214340b23880aaa96f174768f5e6faa227",
+      "proof/crypto-reuse/adapter/tests/bridge.rs": "0efbfdeaeb8f3582bd5f312ffc09b0ba5c7355af3956fe1f4792d32c45ef532a",
+      "proof/crypto-reuse/adapter/tests/compatibility.rs": "56b9e56004c61d253207b4cb5b71570a03cb46c023ea641f2787d388268738c0",
+      "tee/boundary/src/crypto_bridge.rs": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8"
+    }
+  },
+  "candidate_buffer_bridge": {
+    "included_in_recorded_gate": true,
+    "receipt": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/tee/boundary/target/crypto-bridge-regressions/receipt.json",
+      "sha256": "303d82107115b547fb60472946baec9c04ce1e5f6e8b402b25347730092e8cba"
+    },
+    "scope": "Source buffer adaptation conditional on native AEAD, wipe and Rust allocation contracts; no machine or cryptographic implementation proof.",
+    "semantic_mutations_rejected": 17,
+    "source_sha256": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8",
+    "verified_obligations": 4
+  },
+  "chacha20poly1305": {
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "checker": {
+      "path": "proof/crypto-reuse/check.py",
+      "sha256": "f644b0b0568c54b5dcd00599f630bd08c3b339c4a5a485960ed97b0a2d33ced6"
+    },
+    "checks": [
+      {
+        "exit_code": 0,
+        "log": "ChaCha20Poly1305-proof-library.log",
+        "log_sha256": "021c010d38e6e14add81b4bb8bca3cca0c25fdb60472cfa234a8202260a714a7",
+        "seconds": 1007.335,
+        "stage": "proof-library"
+      },
+      {
+        "config_sha256": "f1d79dcc700106cba64ed8537a4e3372297252cda7cbd1bd5e4eb222339d604f",
+        "exit_code": 0,
+        "kernel_accepted": true,
+        "log": "ChaCha20Poly1305-comparator-000.log",
+        "log_sha256": "fd5913ab7ce90e50653f83996428d4e91e229e56f3df725bebc7f932e91d1339",
+        "partition": 0,
+        "seconds": 835.825,
+        "stage": "comparator",
+        "theorems": [
+          "ChaCha20Poly1305.Statements.chacha20poly1305_encrypt_writes_ciphertext_with_tag"
+        ]
+      },
+      {
+        "config_sha256": "58979aa03fd1c4b57415f206e864ea44db031673afebf0d1c72d02c41290cd5c",
+        "exit_code": 0,
+        "kernel_accepted": true,
+        "log": "ChaCha20Poly1305-comparator-001.log",
+        "log_sha256": "3035f59e38733e89e3bed8bdfee781c2ed7525d8b1e6108dc788852d3d286825",
+        "partition": 1,
+        "seconds": 182.263,
+        "stage": "comparator",
+        "theorems": [
+          "ChaCha20Poly1305.Statements.chacha20poly1305_decrypt_writes_plaintext_or_rejects_tag"
+        ]
+      },
+      {
+        "config_sha256": "f316b0c0e1a77e8f7da6f26f2dbd8ca62b374a2fa7941f0f1ceb4ecb132d5cd1",
+        "exit_code": 0,
+        "kernel_accepted": true,
+        "log": "ChaCha20Poly1305-comparator-002.log",
+        "log_sha256": "1634f78df295258a6315670a61f555058399e276e0cedf597f5e1ed6e9406fc2",
+        "partition": 2,
+        "seconds": 808.251,
+        "stage": "comparator",
+        "theorems": [
+          "ChaCha20Poly1305.Statements.chacha20poly1305_encrypt_in_place_writes_ciphertext_with_tag_or_rejects_buffer_without_room"
+        ]
+      },
+      {
+        "config_sha256": "9ab0e8777919d9416d9d2a248ac1ec40a8827bb34fed2b7731cebafbd42d1da3",
+        "exit_code": 0,
+        "kernel_accepted": true,
+        "log": "ChaCha20Poly1305-comparator-003.log",
+        "log_sha256": "6f8edb05612be6b74157f37b1af104e51f7f5d327edda0d970ba42f826dfa3c4",
+        "partition": 3,
+        "seconds": 156.384,
+        "stage": "comparator",
+        "theorems": [
+          "ChaCha20Poly1305.Statements.chacha20poly1305_decrypt_in_place_writes_plaintext_or_rejects_tag"
+        ]
+      }
+    ],
+    "extraction_reproduced": false,
+    "lean_version": "Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "limitations": [
+      "Local comparator uses fake-landrun; upstream's isolated CI is not reproduced.",
+      "Kernel replay checks the actual exported challenge. Its correspondence to pinned source assumes faithful local elaboration and intact compiled artifacts and Lake cache/trace state; a fresh isolated challenge rebuild is not established.",
+      "Theorems concern the pinned upstream wrapper bytes and their stated machine/call hypotheses.",
+      "No deployed-service adapter, ELF mapping, erasure, or service security theorem is established.",
+      "Lean kernel, comparator, exporter, machine specification, and host execution remain trusted."
+    ],
+    "lock": {
+      "path": "proof/crypto-reuse/upstream.lock.json",
+      "sha256": "9340c38278f2b811482302ee2a31e6e6d17589ad4031507b83bcf68606ee8cb4"
+    },
+    "mode": "local-development-unsandboxed",
+    "operational_evidence_index": {
+      "path": "target/crypto-reuse-chacha-guarded-two-workers/operational-evidence/evidence-index.json",
+      "sha256": "88c721579d7082f39cc43028021c6405115c1ed0fa875223c435213fb0d2fb88"
+    },
+    "per_theorem": true,
+    "profile": {
+      "architecture": "x86_64",
+      "cpu": "x86-64-v1",
+      "layout": "upstream-fixed-address-image",
+      "target": "x86_64-unknown-none"
+    },
+    "receipt": {
+      "path": "target/crypto-reuse-chacha-guarded-two-workers/check-receipt.json",
+      "sha256": "57c34efc6bd575d386243bea787c639230cff8f665bee832b5fcd0f45aeb61df"
+    },
+    "receipt_revalidation": {
+      "exit_code": 0,
+      "path": "target/crypto-reuse-chacha-guarded-two-workers/operational-evidence/receipt-verification.json",
+      "sha256": "2070455a7ab48ceec331b53a7a5703ba32461b04688716a032c82dc8593d3e73"
+    },
+    "repository_revisions": {
+      "ChaCha20Poly1305/x86": "3c37036cd3d8c4d04e79a6e5407cb16fded40fa7",
+      "ChaCha20Poly1305/x86proofs": "fad43a0776d25cab5fe7bc04cb156095b1a1a308",
+      "comparator": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+      "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+      "upstream": "8aa4609b671d14e960a83ad790b0373b8cac14a4"
+    },
+    "requested_lean_num_threads": "2",
+    "scope": "upstream-wrapper-only",
+    "seconds": 2997.886,
+    "status": "local-upstream-replay-passed"
+  },
+  "computational_noise": {
+    "claims": "Left/right bit secrecy and two injective message correspondences for the single-key corruption model and a separate no-compromise multi-context model with independent static keys and public contexts.",
+    "computational_bounds": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/computational-bounds.txt",
+      "sha256": "f223375df2123d1fa02a36ad630302591dd6e60af94ae476c941bbec5260ddb5"
+    },
+    "context_computational_bounds": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/context-computational-bounds.txt",
+      "sha256": "d5b966863526df0ffb30ce20420829bd5a1afbc425317fa223cb75a56d65c99c"
+    },
+    "full_application_simulator_or_numerical_bound": false,
+    "implementation_refinement": "checked byte schedule, framing, HMAC/HKDF construction and state transitions; native primitive implementations and computational typed-byte instantiation remain unproved",
+    "models": {
+      "adapted_model": {
+        "log": {
+          "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/nk-zdr.log",
+          "sha256": "55bc5a1a2f76e80482871cad8fc5ea2b50e4d7ba73c1c22e0629875f768b04ae"
+        },
+        "proof": {
+          "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/nk-zdr.proof.txt",
+          "sha256": "f3b56c70e0231ca975cf1496355ce235b024b5a5d73e473af7f7d7a731ce08f0"
+        },
+        "queries": [
+          "bit_secrecy",
+          "initiator_receives",
+          "responder_receives"
+        ]
+      },
+      "multi_context_model": {
+        "log": {
+          "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/nk-contexts.log",
+          "sha256": "64637985920b04fda270a8b735072d808465b1c0e134e55de13779411a2099c7"
+        },
+        "proof": {
+          "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/nk-contexts.proof.txt",
+          "sha256": "076503881fe29c78d8a6da0c355543b040c069a9f312799f4aab85996060f5dc"
+        },
+        "queries": [
+          "bit_secrecy",
+          "initiator_receives",
+          "responder_receives"
+        ]
+      }
+    },
+    "receipt": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/noise/check-receipt.json",
+      "sha256": "e3cfe424f4770b92c21d61b8c00fe4c6faf0fd6ad67cdae4791b8a25a3ba5706"
+    },
+    "scope": "single-context-corruption-model-and-independent-key-public-context-NK-model",
+    "status": "pass"
+  },
+  "current_source_or_release_authorized": false,
+  "deployed_service_authorized": false,
+  "fresh_specification_reference": {
+    "comparison": {
+      "path": "target/crypto-reuse-reference/comparisons/artifact-comparison-20261127T085613304452Z.json",
+      "sha256": "1e0bb7432ae5744c6072dcc2ff8f9c6bcef6cf4d98159c6baaf9a26ca4654e38"
+    },
+    "dependency_and_compiled_import_audits_passed": true,
+    "differing_artifacts": 0,
+    "empty_initial_artifact_cache": true,
+    "evidence_index": {
+      "path": "target/crypto-reuse-reference/evidence-index.json",
+      "sha256": "11133e32a3a596c9d4b51f6b174f44796834d83db9ced9d96cff13194cdeb23c"
+    },
+    "fresh_source_only_build": true,
+    "ignored_suffixes": [
+      ".trace",
+      ".setup.json"
+    ],
+    "manifest": {
+      "path": "target/crypto-reuse-reference/reference-manifest.json",
+      "sha256": "f7771f91e8dd9a48139c2352eed3091482323eed65a0a1840ace066e24d74e23"
+    },
+    "matched_artifacts": 5796,
+    "missing_artifacts": 0,
+    "scope": "supplemental local specification-closure comparison; no solution kernel replay or isolated CI claim",
+    "status": "all-reference-artifacts-match",
+    "suites": [
+      "Sha2",
+      "ChaCha20Poly1305"
+    ]
+  },
+  "historical_local_software_gate": {
+    "all_exit_zero": true,
+    "allow_dirty": true,
+    "evidence_manifest": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/evidence-manifest.json",
+      "sha256": "05e831578b3000bae9c26b97e1f3373dd313df168b00dfaa24e9d7eb0080eef6"
+    },
+    "historical_audit": {
+      "path": "target/crypto-reuse-status/audit.json",
+      "sha256": "5b689bcdb6a32e704b96aad05e3e60919ae4d5932d2d65d6ecfe285cf19f0adc"
+    },
+    "logs": {
+      "boundary-proof": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/boundary-proof.log",
+        "sha256": "e5f5ed07550d577c5ff20f007d7d63f04788c23c9158d810c3c66f78ef1e6cfb"
+      },
+      "concrete-producer-proof": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/concrete-producer-proof.log",
+        "sha256": "0a9e19c688aec2d7eec23391a3f6468736230c72070106e99dd91451665c5c03"
+      },
+      "crypto-erasure-release": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/crypto-erasure-release.log",
+        "sha256": "e7a95f6f13e40aa2d11e1f0720bf26d933f69a2d3196288e79aec5c0073b4f89"
+      },
+      "root-proof": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/root-proof.log",
+        "sha256": "1393fad4a6223bcf6da061dc9b2bd222371a5683bee18deb2a72b1d037f06afb"
+      },
+      "root-tests": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/root-tests.log",
+        "sha256": "a55d8d4dc53a5cfecc070eb35ffc6fdfd319a783f7f3a482d922d8ea78fe218e"
+      },
+      "tee-tests": {
+        "path": "target/tee-release-crypto-reuse-final-20261127/logs/tee-tests.log",
+        "sha256": "073a7150a5fccfaea655b50f0bde4ac3575a7e1a1829c2d98cf71fd2217a55c7"
+      }
+    },
+    "packaged_files_rehashed_by_recorded_audit": 617,
+    "real_model_included": false,
+    "receipt": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/check-receipt.json",
+      "sha256": "49979cbe590fcefa678fdece488c499b7414f66b3307a7fcb9ee484f787ac337"
+    },
+    "required_groups": 40,
+    "runtime": {
+      "failed": 0,
+      "ignored_real_model_tests": 1,
+      "note": "The six optimized erasure executions rerun erasure cases in the release profile. The total counts executions across profiles, not 255 distinct test definitions. Separate candidate-adapter tests are excluded.",
+      "optimized_erasure_passed": 6,
+      "root_passed": 95,
+      "tee_passed": 154,
+      "total_passing_executions": 255
+    },
+    "scope": "Historical unsigned local gate for its recorded dirty source snapshot. It is not a clean release, current-source acceptance, real-model result, Nitro acceptance or full application proof.",
+    "signed_release": false,
+    "source_obligations": {
+      "boundary": 302,
+      "concrete_producer": 10,
+      "note": "Counts are checked obligations, not a theorem about the full executable or a security-strength score. Producer verification rechecks the imported root and boundary obligations; those are counted only once.",
+      "root": 419,
+      "total_excluding_rechecked_imports": 731
+    },
+    "source_snapshot": {
+      "dirty": true,
+      "head": "2f5991e19da1c41bc39a18ac8993ed81e5080ec3",
+      "inventoried_files": 4014,
+      "sha256": "6956c51b91202de240efa1de40ed464f91f3f1efbc1979584df82a360794b239"
+    },
+    "status": "local-development-check-passed"
+  },
+  "interpretation": [
+    "Records completed or interrupted local checks at the recorded snapshot; it does not validate later source, tool or dependency changes.",
+    "The complete receipts, logs, compiled artifacts and external tools are generated evidence outside a fresh clone. Hashes identify those records if supplied; hashes alone do not prove that a replay occurred.",
+    "This summary is unsigned and is not consumed as proof acceptance by any repository checker. Reproduce and validate full receipts to establish a new accepted snapshot.",
+    "Upstream wrapper/object proofs do not establish production backend linkage, caller preconditions, complete erasure, P-384 ECDSA correctness, the application security theorem or Nitro acceptance.",
+    "The local software gate, supplemental adapter tests and upstream replay suites are distinct historical runs with their own source/tool/artifact bindings. The gate source inventory predates later documentation and generated-cache cleanup; its hash is preserved, not refreshed."
+  ],
+  "kind": "historical-evidence-summary",
+  "not_an_acceptance_receipt": true,
+  "recorded_date": "2026-11-27",
+  "schema": "zdr.crypto-reuse-historical-summary.v1",
+  "service_machine_pilot": {
+    "artifact_sha256": "6798e7d5b921437bbe61c2147e55ba8528de4e237bfb3e6afce6a97b6d49541f",
+    "certified_function_count": 8,
+    "certified_instruction_bytes": 68,
+    "coverage": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/service-machine/coverage.json",
+      "sha256": "a0fe2519a56d0c8b8914b9edd170ef32eea613c94e1f57a54b50b2d9a79a409f"
+    },
+    "default_build": {
+      "artifact_sha256": "4605380afe99606cb1060fc5666370e4e72f4095810d6ea5c243984f1d90a655",
+      "certified_bytes": 0
+    },
+    "profile": "machine-assurance",
+    "report": {
+      "path": "target/tee-release-crypto-reuse-final-20261127/proof-evidence/target/service-machine/report.json",
+      "sha256": "499d734d6a3156362282403f30a28451853841f3c39d91190d0db36d070ca168"
+    },
+    "scope": "Exact selected arithmetic leaves only, conditional on the recorded instruction/FP/ABI/model assumptions. No call-site, native-library or whole-service executable refinement.",
+    "target": "aarch64-unknown-linux-musl",
+    "total_executable_file_bytes": 611096,
+    "uncovered_function_count": 1710,
+    "whole_program_complete": false
+  },
+  "sha2": {
+    "checker": {
+      "path": "proof/crypto-reuse/check.py",
+      "sha256": "f644b0b0568c54b5dcd00599f630bd08c3b339c4a5a485960ed97b0a2d33ced6"
+    },
+    "completed_kernel_comparisons": 0,
+    "lock": {
+      "path": "proof/crypto-reuse/upstream.lock.json",
+      "sha256": "9340c38278f2b811482302ee2a31e6e6d17589ad4031507b83bcf68606ee8cb4"
+    },
+    "mode": "local-development-unsandboxed",
+    "observed_peak_tree_footprint_bytes": 21477194272,
+    "partial_report": {
+      "path": "target/crypto-reuse-sha2-explicit-premises/partial-report.json",
+      "sha256": "e9ebcb7b62a32d198e8f3e3b0c2f335074d50ced98d2045f2ea4b7a97911a9dd"
+    },
+    "process_tree_footprint_cap_bytes": 21474836480,
+    "proof_library_completed": false,
+    "proof_library_exit_code": -15,
+    "proof_library_log": {
+      "path": "target/crypto-reuse-sha2-explicit-premises/Sha2-proof-library.log",
+      "sha256": "a5e801dc279b5932de0802a87de22875b7ca07db1b4c4e86f5dcea8f02884024"
+    },
+    "required_theorem_count": 12,
+    "resource_stop_evidence_index": {
+      "path": "target/crypto-reuse-sha2-explicit-premises/resource-stop-evidence/evidence-index.json",
+      "sha256": "dce18242d4876e7052498ebb399ada7305ba958a2fba30d391de05ff9c7b0c56"
+    },
+    "scope": "upstream-wrapper-only",
+    "status": "resource-incomplete",
+    "stopped_module": "Sha2.Proofs.Common.SHA512.Compression.Values.Refinement.Part52",
+    "successful_receipt_exists": false,
+    "upstream_revision": "8aa4609b671d14e960a83ad790b0373b8cac14a4"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "scope": "Executable tokenizer algorithm refinement and ordinary-return logical cleanup",
+  "verifier": "Verus\n  Version: 0.2026.11.22.1ce6a59\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.100.0-aarch64-apple-darwin (overridden by environment variable RUSTUP_TOOLCHAIN)",
+  "no_cheating": true,
+  "extra_std_premise": "core::str::from_utf8 exact bytes and UTF-8 validity; opaque Utf8Error type",
+  "stdlib_export": {
+    "name": "stdlib-premises",
+    "exit_code": 0,
+    "seconds": 0.4252138752490282,
+    "verified": 0,
+    "errors": 0,
+    "log_sha256": "ac38eb7ec194153b4a9c8a0fe622fb1451adbaf12e25b4e6ceea174956f16b4b"
+  },
+  "stdlib_note": "Exporting premises does not prove their validity.",
+  "stdlib_import_sha256": {
+    "std.vir": "b4fc6d44f397dd5d23e98bd6df301c35d91960b2af40205fb497bc23f1f20dad",
+    "libtokenizer_std_specs.rlib": "8175659ddb94f981de7a3da8f7c4547a02d83bf318e5698fa09430530899e404"
+  },
+  "baseline": {
+    "name": "baseline",
+    "exit_code": 0,
+    "seconds": 8.246982709039003,
+    "verified": 131,
+    "errors": 0,
+    "log_sha256": "8b09c0b6f07ff08dd34137884d11491afe289b4389fd5bdebdfffb1bb3331dd1"
+  },
+  "mutations_rejected": [
+    {
+      "name": "append-retains-old-output",
+      "exit_code": 1,
+      "seconds": 9.377327375113964,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "3d9c98876805ede3b2dd42482dea97f0c7591ce640d669168d3ce8a0ba088c0e"
+    },
+    {
+      "name": "formatter-omits-current-user",
+      "exit_code": 1,
+      "seconds": 8.89769983291626,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "6dec603acf8247bd0d9e25919ef4a2d888bebb779a3c510ff581792346eb8ee7"
+    },
+    {
+      "name": "formatter-retains-old-tail",
+      "exit_code": 1,
+      "seconds": 8.673068000003695,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "b40058fd02c25257f3ae7c80f05701fd45bbd5a8e22df6b90b6dddfbd88a9f11"
+    },
+    {
+      "name": "formatter-retains-partial-error-output",
+      "exit_code": 1,
+      "seconds": 21.734815292060375,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "cd03abd47d9c82354c43e9143b02af109f654f20227e0c990a4ea18ae3a7d70d"
+    },
+    {
+      "name": "bpe-substitutes-byte-token",
+      "exit_code": 1,
+      "seconds": 19.148317208047956,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "8918e9f933d6f8ec4ffb68cc2bbbff422517479fbe298777850c383c5dcb31d1"
+    },
+    {
+      "name": "bpe-changes-rank-tie-order",
+      "exit_code": 1,
+      "seconds": 9.39793916605413,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "376beed42d67681efcac3fa307d7e1e1d5682d62db8c19e7e5e630b68cb30870"
+    },
+    {
+      "name": "bpe-retains-old-output",
+      "exit_code": 1,
+      "seconds": 14.497703665867448,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "0291fbdf124a1f2c44f17bd0f0e23691af4ae93adaa9f07100588961cc4775c9"
+    },
+    {
+      "name": "encoder-retains-old-output-tail",
+      "exit_code": 1,
+      "seconds": 14.142577500082552,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "c0e37eb7eb2ee50ff072cdf19df347c7e733edbd17fb134b5408cfcf7d10a72d"
+    },
+    {
+      "name": "encoder-retains-scratch",
+      "exit_code": 1,
+      "seconds": 9.015307916793972,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "f7e2d7386f6455bc7510d24f54ea2685d58dc636d83c606673048613d879a317"
+    },
+    {
+      "name": "encoder-retains-normalized-input",
+      "exit_code": 1,
+      "seconds": 11.170883166138083,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "06fef4cf3e4a5fb996646e201630ccdf4781e1675a7a8b826841b0df93aeb55a"
+    },
+    {
+      "name": "encoder-retains-partial-error-output",
+      "exit_code": 1,
+      "seconds": 8.601939999964088,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "72c873e458418fce062d3490458b159ee1ab107927893d850ffff3733dda8570"
+    },
+    {
+      "name": "normalizer-substitutes-current-scalar",
+      "exit_code": 1,
+      "seconds": 10.583847207948565,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "59717ce7f272b94fe715e2e4cf14e10487f9684df89d577a34e906c85c6181ea"
+    },
+    {
+      "name": "normalizer-reuses-decomposition-scratch",
+      "exit_code": 1,
+      "seconds": 7.436490041669458,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "7d065fa1c5b2ef78f15603220ff429d42b253f84a4f9c9f7ae7df65d54fae265"
+    },
+    {
+      "name": "pieces-substitutes-character-category",
+      "exit_code": 1,
+      "seconds": 8.743210124783218,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "0b45bfc23723d6684bf5543b52f42e53c5b50a6fbed6cbfd3820950415727256"
+    },
+    {
+      "name": "decode-substitutes-current-token",
+      "exit_code": 1,
+      "seconds": 7.733250624965876,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "b8e83f8d4c9d37a6e611a702a6a36814d1a7468b17b753368ef309a1a59dc443"
+    },
+    {
+      "name": "decode-retains-output-on-finish-error",
+      "exit_code": 1,
+      "seconds": 7.6663965419866145,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "5c5d24176eacdc66e67103a6238c189818739739b8e6fc289a94960e9f9c56e1"
+    },
+    {
+      "name": "decode-finish-retains-pending-state",
+      "exit_code": 1,
+      "seconds": 9.975060832686722,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "e281dcf8234b64b10744b69b860798db03ab9e8bfe536cf5ce98964a8cedc7d3"
+    },
+    {
+      "name": "decode-finish-changes-replacement-character",
+      "exit_code": 1,
+      "seconds": 6.974554166197777,
+      "verified": 130,
+      "errors": 1,
+      "log_sha256": "f90e71bd585739f6378a6899e391f25884a33fa4ee865ae6bc73a75b0c60ef02"
+    }
+  ],
+  "source_snapshot_sha256": {
+    "models/tokenizer/byte_tokens.bin": "686aa5b5be47b58e8b4eee7a5632994d9e3dd851c3f69b7ddfabc39e19aa755a",
+    "models/tokenizer/bytes.bin": "4e3242346035668c802100111e09ede417620d50a60fe016571e4c484b9dab58",
+    "models/tokenizer/combining.bin": "1111f73fb6239513897a7a36afb4c7e410435a73641c0cb127084db228900fd2",
+    "models/tokenizer/compositions.bin": "0366c65468904421ab7a6a76cfede59b28c60e77d0e907bbed24d4b644b8765f",
+    "models/tokenizer/decompositions.bin": "30bc388f9049a3fdad8f434db64cebd461742d8287a50081949de2d0908c4aee",
+    "models/tokenizer/letters.bin": "fc823051ccd84f636b863e48781554319f3133f9dc91cf1a8901958bd2b29bfe",
+    "models/tokenizer/manifest.json": "f352da6ccb59c0a327c7bd4d18e7349dac8d856aeee7a227a6cfe1c0c813e4c2",
+    "models/tokenizer/merges.bin": "e3dcb6e4e7a417785a096e08010417b871e0d610b7996545fab5326fb8095750",
+    "models/tokenizer/numbers.bin": "f8ed666282ef0130aaf54d764f8746814c913f94b1d8916a30a75acc758fb89a",
+    "models/tokenizer/offsets.bin": "2458ea59d55269abd734d7db37ada3b38563c13796a62c8c9bfc752c7b864a03",
+    "models/tokenizer/spaces.bin": "e4881dd20399b9a2ec0f4114353958533fd61c17ff04ee2cb6fe391f1c3101ea",
+    "proof/stdlib/README.md": "f18c771a20e45937eb9ed5270ae77c774a7e307e957515928748a033e4068c8c",
+    "proof/stdlib/src/lib.rs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878",
+    "src/tokenizer.rs": "feee24439ee4f926f86100dedcb2d8129d1cac8ec15d5da20b2265c4fd896d0c",
+    "src/tokenizer_bpe.rs": "94703e68630894e0c1603dc0d30cdcfafa93ef0cd352648370c42ea78443fd93",
+    "src/tokenizer_core.rs": "4e8d01e0dda99017b08a2c58a51b874ee63d2790700fadfd736de7662aac12d9",
+    "src/tokenizer_decode.rs": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+    "src/tokenizer_encode.rs": "4e78f3883ad8eb3a5ad403a847b1c6dc1ed59c5b066eb4beca65e2e9ef6c2fe9",
+    "src/tokenizer_format.rs": "a4344865603522c438fd8757e4c44ed72b8cef410204fce12c18676af79d4d88",
+    "src/tokenizer_isolation.rs": "fbc369af66d59f684913be67bde4c0b259a7386d5d75939eb35f6f67447de48f",
+    "src/tokenizer_normalization.rs": "5c5e4fa76ca6020f01189ed5d3dd96aabd348dc8855e66cd67c174aa8df8b91d",
+    "src/tokenizer_pieces.rs": "6657bbfd89278f2d141bf0079cd421648b3c144194c3d3c2d939976f0dd5b1be",
+    "src/tokenizer_tables.rs": "f8f896dab25407cb382f7a95fb745317e369fec68dabcf89773a28669e7e81bc",
+    "src/tokenizer_utf8.rs": "ca3b5f0cca91e4f1cffcd5f86384576bd8e6dfbce2a26db5b6fc4ed3c5eb3af8",
+    "tokenizer_harness.rs": "8e75f9862e08f96c507556b0253dec799d8e75d01d2aaa5fe058b2ea21ad0005"
+  },
+  "gate_script_sha256": "f0df17dcc1243b4b210f1c2b783f4d0e8691170e2262e01e6e12726f7ac699b3",
+  "provenance_note": "Exact proof input snapshot; not compiler-to-binary attestation.",
+  "excluded": [
+    "Hugging Face semantic equivalence",
+    "physical erasure",
+    "timing and memory-access side channels",
+    "OS and compiler correctness"
+  ]
+}

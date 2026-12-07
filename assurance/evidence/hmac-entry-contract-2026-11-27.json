@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "Compiled ARM64 HMAC entry-to-return pad zeroing under two native hash contracts",
+  "source_commit": "39225a060d30c45a4dde60e61b4588198a65d0c0",
+  "recorded_date": "2026-11-27",
+  "mode": "--hmac-entry-contract",
+  "whole_application_proved": false,
+  "native_hash_contract_discharged": false,
+  "cleanup_suffix_trace_proved": false,
+  "accepted_replay": {
+    "service_sha256": "d9533e8f5cb17af4d9a3c3b3c18bb5847e57b85b37e3fc247526f99e22fca662",
+    "receipt_local_path": "target/hmac-entry-verified/receipt.json",
+    "receipt_sha256": "8332392736f7f3ea577d9dcb57e75d6fada0cb415c64c0f2a5717e069cdc260d",
+    "proof_log_sha256": "5630f3f35671c76795b724b1931f145c8abfe6f0f489b324dbb12e16b45f248f",
+    "closed_theorem_count": 13,
+    "statement_sha256": {
+      "CLEAR_BYTES_SUBROUTINE_CORRECT": "6cba1bb41e44453b9c2043dda1b67155514165be2ab29eaea5919aafa1a59d04",
+      "CLEAR_BYTES_SUBROUTINE_SAFE": "39317cbbee196b1239eaa2493b787f12a19553417c709a177f8173d74b6dac29",
+      "NOISE_WIPE_SUBROUTINE_CORRECT": "18e052509f537f8c6780c6cc6bac08d529fca96e24e1b0f08366ccd8768098a2",
+      "NOISE_WIPE_SUBROUTINE_SAFE": "da86dda73a728429c7903737670fd847282917b29e1c318f61aa084d6d759387",
+      "HMAC_FIRST_HASH_CALL": "76b3a8b486119b1f04d3b35ae100a1c24a8600b1b4f4e7c2cc9d22ce3fe4f5db",
+      "HMAC_SECOND_HASH_CALL": "018129912d178e96f21c16a0ca73041b3ad9957cb86883487f5235e20d63892c",
+      "HMAC_INNER_WIPE_CALL": "330170bec0f324ae8c9c8cd23a5799fde75ea2104ad2f12af79dd84c45f0c089",
+      "HMAC_OUTER_WIPE_CALL": "5dd0afe8866b3a73b497909cac9c5556e7e8e93e67062591af178450c845c605",
+      "HMAC_EPILOGUE_ACCESSES": "721459566ae8eca8f63c2c101165114ef4084e45d753cb3ad8079f09b0d56d2d",
+      "HMAC_INNER_WIPE_ZERO": "872b8d21c0819535cfc78f58415e758af4e6551c11fd7c82b0169fa6a838e84b",
+      "HMAC_OUTER_WIPE_ZERO": "d03ccd04e95871a38196ae5cb40a1ed9a9d91f0201a0413f04e431f2e8e7b013",
+      "HMAC_POSTHASH_PADS_ZERO": "47fd027170ab83ec32aa64987993b4895010fc76607464abbefe4be89130f230",
+      "HMAC_SUBROUTINE_PADS_ZERO": "48cf4bbae8510c77c017c297e3f1bde1f5d0300713aba513cbb304599bde29c7"
+    },
+    "seconds": 370.496,
+    "helper_and_wipe_adapter_bytes": 36,
+    "conditional_hmac_caller_bytes": 292,
+    "callee_contract": "For each of the two actual hash argument tuples, a call from the stated domain returns normally, re-establishes the domain and writes only its 32-byte destination and supplied private stack and hash-state regions. The domain must be stable across caller-local changes.",
+    "conditional_result": "From HMAC entry with the domain, ABI and separation premises, both 64-byte pads are zero at normal return, SP and X19/X20/FP/LR are restored, and other changes respect the stated frame."
+  },
+  "supplemental_validation": {
+    "native_checker_tests": 51,
+    "release_gate_unit_tests": 23,
+    "release_channel_and_crypto_erasure_tests": 24,
+    "release_runtime_log_sha256": "98674a48bf67bc8422dfe2d5d7bd8ed9630a87132977e365f1cbd606e18c908e",
+    "inventory_negative_fixtures_rejected": 7,
+    "synthetic_ret_witness": {
+      "source": "proof/native-wipe/diagnostics/ret_hash.ml",
+      "source_sha256": "a7f1fc7a94625e678be2eeedc3bed62dc5697df554173d3d68e8f635b8c62d7d",
+      "whole_caller_instance": "WITNESS_HMAC_INSTANCE",
+      "inhabited_entry_state": "WITNESS_HMAC_NONEMPTY",
+      "scope": "Separate development replay. With a single RET at the hash address, HOL discharged both hash contracts, domain stability and address separation, and exhibited a joint initial state with all required instructions and registers. The stub returns without computing a digest.",
+      "kernel_axiom_check": true
+    },
+    "development_mutation": "Allowing the hash an additional 8-byte write at sp+168 left the saved return-address equality unproved on first-hash return.",
+    "full_release_gate": false,
+    "nitro_hardware": false
+  }
+}

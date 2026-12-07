@@ -1,0 +1,7 @@
+# A stopped read on the issuing service
+
+The service consumes a responder session whose handshake has finished. It checks the input buffer width against the request cap from that session. On an incorrect capacity it reads nothing. On a short read it consumes exactly the received prefix of the fixed frame. Neither path calls the handler or writes a response. All normal returns clear the request and response plaintext buffers and the two private scratch buffers.
+
+After a full read, the service authenticates the frame, calls the handler on the decoded body, seals the selected response, writes its frame and reads the receipt on the same stream. A confirmed result identifies the full request and framed receipt in the inbound stream, and the full response frame in the outbound stream. The response is authorized by the handler called on the authenticated request. A failed response write can emit a prefix, including the whole frame on flush failure, and reads no receipt. A refused receipt follows a full response write. Its exact consumed prefix requires the receipt-reader contract. [Service method](service.rs) · [Checked handler](../padded-handler/README.md) · [Receipt confirmation](../padded-confirmed-response/README.md)
+
+Run `python3 -B proof/padded-server-read/check.py /graph/applications/exports` in the pinned proof environment. The checker compiles the method within the original issued-session module. The controls bypass the input read, retain private response bytes, or confirm without sending. [Verification evidence](evidence.json)

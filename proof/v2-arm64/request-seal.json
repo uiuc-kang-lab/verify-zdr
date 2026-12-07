@@ -1,0 +1,964 @@
+{
+  "capstone": "5.0.7",
+  "changed_native_instructions": {
+    "0x513994": {
+      "revised": "adr x5, #0x5f0b00",
+      "routine": "client_writer_seal",
+      "stock": "adr x5, #0x5f0ae0"
+    },
+    "0x5139a8": {
+      "revised": "bl #0x571374",
+      "routine": "client_writer_seal",
+      "stock": "bl #0x571354"
+    },
+    "0x514a08": {
+      "revised": "bl #0x56c310",
+      "routine": "client_snow_encrypt",
+      "stock": "bl #0x56c2f0"
+    },
+    "0x514d78": {
+      "revised": "adr x3, #0x5f0bc8",
+      "routine": "client_snow_encrypt",
+      "stock": "adr x3, #0x5f0ba8"
+    },
+    "0x514d88": {
+      "revised": "bl #0x575d64",
+      "routine": "client_snow_encrypt",
+      "stock": "bl #0x575d44"
+    },
+    "0x514d98": {
+      "revised": "adr x3, #0x5f0b30",
+      "routine": "client_snow_encrypt",
+      "stock": "adr x3, #0x5f0b10"
+    },
+    "0x514da0": {
+      "revised": "adr x4, #0x5f0be0",
+      "routine": "client_snow_encrypt",
+      "stock": "adr x4, #0x5f0bc0"
+    },
+    "0x514dac": {
+      "revised": "bl #0x574efc",
+      "routine": "client_snow_encrypt",
+      "stock": "bl #0x574edc"
+    },
+    "0x514db4": {
+      "revised": "adr x3, #0x5f0bf8",
+      "routine": "client_snow_encrypt",
+      "stock": "adr x3, #0x5f0bd8"
+    },
+    "0x514dc4": {
+      "revised": "bl #0x575d64",
+      "routine": "client_snow_encrypt",
+      "stock": "bl #0x575d44"
+    },
+    "0x517220": {
+      "revised": "bl #0x56c4a0",
+      "routine": "client_detached_encrypt",
+      "stock": "bl #0x56c480"
+    },
+    "0x517230": {
+      "revised": "bl #0x56c310",
+      "routine": "client_detached_encrypt",
+      "stock": "bl #0x56c2f0"
+    },
+    "0x517298": {
+      "revised": "bl #0x56c4a0",
+      "routine": "client_detached_encrypt",
+      "stock": "bl #0x56c480"
+    },
+    "0x5172a8": {
+      "revised": "bl #0x56c310",
+      "routine": "client_detached_encrypt",
+      "stock": "bl #0x56c2f0"
+    },
+    "0x517400": {
+      "revised": "adr x3, #0x5f0e10",
+      "routine": "client_stream_apply",
+      "stock": "adr x3, #0x5f0df0"
+    },
+    "0x517408": {
+      "revised": "adr x4, #0x5f0e30",
+      "routine": "client_stream_apply",
+      "stock": "adr x4, #0x5f0e10"
+    },
+    "0x517414": {
+      "revised": "bl #0x574efc",
+      "routine": "client_stream_apply",
+      "stock": "bl #0x574edc"
+    }
+  },
+  "checker_sha256": "f57fd22a6d2cb8954ba9c7bf2a7d3aaceb97e0e30e2e0bb02e35b7c53f3a3e43",
+  "common_constants": {
+    "cipher_table": [
+      "0x5f0d50",
+      "0x5f0d70"
+    ],
+    "encrypt": "0x5149b8",
+    "set": "0x514518",
+    "sigma": "0x201200",
+    "zero_key": "0x22e340"
+  },
+  "handoff_checker_sha256": "2ef8084ae7adf252bed675b4743dc846e14d1f45a565859406f548212bcabdac",
+  "hol_statement_sha256": {
+    "CANDIDATE_CHACHA20_BLOCK": "84dfeb558112ec1926f1039e1ce5ac5d78abb32d6390d0883c408580066eace1",
+    "CANDIDATE_CHACHA20_BULK_SUBROUTINE": "e3cebd8f5f9bca7cb615b3b9710077a63d04c2b20913ff75eb9a27c28de0a3ed",
+    "CANDIDATE_MEMSET_BOUNDED_ZERO": "321a7a7d5a07efee95fd67571f02e3be7df9372939a998b22ae18bc8eade7a54",
+    "CANDIDATE_MUSL_MEMCPY": "4dc928682da493ec3eaeaaf0160757a7ccba071de5f784f04d8d1065071ae12e",
+    "CANDIDATE_POLY1305_FINAL_WRAPPER": "ad9c1bb5289ae62ded5fc90c9beeaca3d74f10a494f42018336326940fcdba26",
+    "CANDIDATE_POLY1305_KEY": "c5556b536083d50ba75cf6bd3fedc775579748b0d25ff40724b3e3c56a1acab0",
+    "CANDIDATE_POLY1305_PROC_BLOCK": "3a19a72df750178abcb42fb986e70a6b98b78492f4a742971ee44f62f31205b7",
+    "POLY1305_FULL_BLOCK_MAC": "f0ab0cb199fcac19baadc142103fa97cb1f54fd4d8506a668e0f6089a671f1bc"
+  },
+  "lengths": {
+    "maximum_plaintext": 61449,
+    "maximum_wire_body": 61465,
+    "minimum_plaintext": 9,
+    "minimum_wire_body": 25,
+    "tag_bytes": 16
+  },
+  "queries_sha256": {
+    "normalized": "fbd88beb9662032338a62de530159c4e210b0f4120388e581851653e32f3264b",
+    "original": "9f22367648d2b4eee4132925821ea513ea4753f44c3dfe3d52f3e8dfe2aa27e6"
+  },
+  "ranges": {
+    "aead_stream_drop": {
+      "bytes": 264,
+      "identical": true,
+      "pc": "0x5163d8",
+      "sha256": "46cddd156a7938d6fb583fe4dd6160517ff721efa47e272655121c328e3d488c"
+    },
+    "chacha_apply": {
+      "bytes": 872,
+      "identical": true,
+      "pc": "0x5169f0",
+      "sha256": "e009a91482ca56fd355ee80d32b8065591b6f4d8d3f6967c37facb8fc8bac547"
+    },
+    "chacha_block": {
+      "bytes": 576,
+      "identical": true,
+      "pc": "0x5167b0",
+      "sha256": "2e239bf89f6db39896fd7d6fe347adff33f4286b6f18c95f7f2c1cb3dc53eec8"
+    },
+    "client_detached_encrypt": {
+      "bytes": 572,
+      "identical": false,
+      "pc": "0x51711c",
+      "sha256": "fe69f985a63af1aaa5fb3eb3137678b4d97a27d5d960569035c61cd9d391121d"
+    },
+    "client_snow_cipher_set": {
+      "bytes": 12,
+      "identical": true,
+      "pc": "0x514518",
+      "sha256": "3b4bc34bedd6d840037c059855533bb5d6f788ccdc27a1a9ae1210b506a94a0b"
+    },
+    "client_snow_encrypt": {
+      "bytes": 1040,
+      "identical": false,
+      "pc": "0x5149b8",
+      "sha256": "5014f5955502d55f615781d7601edad4e3d34e193b2e5a74303521bbe20f7952"
+    },
+    "client_stream_apply": {
+      "bytes": 908,
+      "identical": false,
+      "pc": "0x51736c",
+      "sha256": "c83a695c426de3c3736b57e98a3259aa84b350691169b82d849ec2078e1a2f3a"
+    },
+    "client_writer_seal": {
+      "bytes": 228,
+      "identical": false,
+      "pc": "0x5138c8",
+      "sha256": "67afcad8f720909232785c0701cfb07b7f753b51d4cdf6f02b1d066daa65a801"
+    },
+    "memcpy": {
+      "bytes": 396,
+      "identical": true,
+      "pc": "0x56c310",
+      "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    },
+    "memset": {
+      "bytes": 260,
+      "identical": true,
+      "pc": "0x56c4a0",
+      "sha256": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49"
+    },
+    "poly_block": {
+      "bytes": 292,
+      "identical": true,
+      "pc": "0x5179e0",
+      "sha256": "853b5584c763ee23260d1047dd2e3dbc2be8ad362502e3c5c8b28b38dfea68ae"
+    },
+    "poly_final": {
+      "bytes": 292,
+      "identical": true,
+      "pc": "0x517b44",
+      "sha256": "7067c76063f061652389642fd4be93042d7fb9f116608e7a02589ad223e6a442"
+    },
+    "poly_finalize": {
+      "bytes": 56,
+      "identical": true,
+      "pc": "0x517b04",
+      "sha256": "6aff1e489c3f5111cc1f32006ddd75045ff36c036a37b9862b4e27897c717500"
+    },
+    "poly_key": {
+      "bytes": 96,
+      "identical": true,
+      "pc": "0x517c68",
+      "sha256": "03fca5dc0c8a7a5acc19c311bc9cdbc8e188f45ddb6b9817e5e2da5d5c69cf3d"
+    },
+    "poly_proc": {
+      "bytes": 8,
+      "identical": true,
+      "pc": "0x517b3c",
+      "sha256": "8a4f7cbda0c1f67952658f138cc2c3be35ed8391d3577f49fa02735c6da26b81"
+    }
+  },
+  "residual_contracts": [
+    "Established fresh T1 channel and serialized input from the pinned same-client caller",
+    "Aligned live stack, disjoint live source and output of exactly input length plus 16",
+    "Ordinary return from the linked arithmetic and memory-copy leaves under their HOL preconditions",
+    "Allocation, scheduling and transmission after the seal follow separate interfaces"
+  ],
+  "revised_client_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "revised_request_handoff_sha256": "3da5b1e568217e0987f237a75b6b4ef8184cfe17f79678a446a1a9f178310d62",
+  "schema": "fv-zdr-revised-arm64-client-request-seal/v1",
+  "snow_queries": {
+    "blocks_empty.reachable": "sat",
+    "blocks_empty.route": "unsat",
+    "blocks_empty.setup": "unsat",
+    "blocks_start.reachable": "sat",
+    "blocks_start.route": "unsat",
+    "blocks_start.setup": "unsat",
+    "copy_plaintext.arguments": "unsat",
+    "copy_plaintext.reachable": "sat",
+    "copy_plaintext.route": "unsat",
+    "copy_plaintext.stack": "unsat",
+    "counter_zero_block.args": "unsat",
+    "counter_zero_block.constants": "unsat",
+    "counter_zero_block.cursor": "unsat",
+    "counter_zero_block.key": "unsat",
+    "counter_zero_block.key_aliases": "unsat",
+    "counter_zero_block.nonce": "unsat",
+    "counter_zero_block.reachable": "sat",
+    "counter_zero_block.route": "unsat",
+    "counter_zero_block.writes": "unsat",
+    "counter_zero_block.zero_input": "unsat",
+    "detached_call.args": "unsat",
+    "detached_call.counter": "unsat",
+    "detached_call.fresh": "unsat",
+    "detached_call.initial_constant": "unsat",
+    "detached_call.key_erasure": "unsat",
+    "detached_call.nonce": "unsat",
+    "detached_call.payload_key": "unsat",
+    "detached_call.reachable": "sat",
+    "detached_call.route": "unsat",
+    "detached_call.unchanged_authenticator": "unsat",
+    "detached_call.writes": "unsat",
+    "detached_return.abi": "unsat",
+    "detached_return.checked_wipe": "unsat",
+    "detached_return.reachable": "sat",
+    "detached_return.route": "unsat",
+    "detached_success.args": "unsat",
+    "detached_success.reachable": "sat",
+    "detached_success.route": "unsat",
+    "detached_success.status": "unsat",
+    "finalize_tag.args": "unsat",
+    "finalize_tag.reachable": "sat",
+    "finalize_tag.route": "unsat",
+    "finalize_tag.whole_state": "unsat",
+    "length_block.args": "unsat",
+    "length_block.reachable": "sat",
+    "length_block.rfc": "unsat",
+    "length_block.route": "unsat",
+    "no_padding.reachable": "sat",
+    "no_padding.route": "unsat",
+    "no_padding.writes": "unsat",
+    "one_time_key.args": "unsat",
+    "one_time_key.bytes": "unsat",
+    "one_time_key.reachable": "sat",
+    "one_time_key.route": "unsat",
+    "pad_prefix.args": "unsat",
+    "pad_prefix.reachable": "sat",
+    "pad_prefix.route": "unsat",
+    "pad_suffix.args": "unsat",
+    "pad_suffix.reachable": "sat",
+    "pad_suffix.route": "unsat",
+    "padded_block.args": "unsat",
+    "padded_block.exact_range": "unsat",
+    "padded_block.reachable": "sat",
+    "padded_block.route": "unsat",
+    "payload_stream.arguments": "unsat",
+    "payload_stream.no_external_writes": "unsat",
+    "payload_stream.reachable": "sat",
+    "payload_stream.route": "unsat",
+    "payload_too_large.reachable": "sat",
+    "payload_too_large.route": "unsat",
+    "payload_too_large.writes": "unsat",
+    "poly_block.args": "unsat",
+    "poly_block.reachable": "sat",
+    "poly_block.route": "unsat",
+    "poly_last.advances": "unsat",
+    "poly_last.reachable": "sat",
+    "poly_last.route": "unsat",
+    "poly_next.advances": "unsat",
+    "poly_next.reachable": "sat",
+    "poly_next.route": "unsat",
+    "short_tag_space.reachable": "sat",
+    "short_tag_space.route": "unsat",
+    "short_tag_space.writes": "unsat",
+    "tag_and_return.abi": "unsat",
+    "tag_and_return.key_aliases": "unsat",
+    "tag_and_return.only_tag_store": "unsat",
+    "tag_and_return.reachable": "sat",
+    "tag_and_return.returned": "unsat",
+    "tag_and_return.route": "unsat",
+    "unexpected_detached_error.reachable": "sat",
+    "unexpected_detached_error.route": "unsat",
+    "unexpected_detached_error.writes": "unsat"
+  },
+  "snow_smt_solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "solver_libraries_sha256": {
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528"
+  },
+  "staged_verifiers_sha256": {
+    "client_request_seal.py": "c14a3629c1f3249c9921a62f1cad12070edf37152a1e36da59d2ff7cbbb66cb9",
+    "client_response_open.py": "c9c21260791dcd586b0585c7dce9e23e77b18f29463390a84d00bdc5a40032b4"
+  },
+  "stock_checker_capstone": "5.0.6",
+  "stock_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "stock_seal_sha256": "b8db9284f91820c903d97b022c660e430a4e799827dfafb68ce150ae5302055f",
+  "total_checked_conditions": 12014,
+  "total_unsat_batches": {
+    "Bitwuzla": 500,
+    "Z3": 500
+  },
+  "traces": {
+    "chacha/block_zero_key": {
+      "address_and_instruction_sha256": "c4cffcc546252c47f108b546daeacc16e934c96b45d8e94e8c87ed274fd19f68",
+      "instructions": 82,
+      "obligations": 118,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    },
+    "chacha/drop_stream": {
+      "address_and_instruction_sha256": "0c15f489526f498e7ec052ac3cc247119039ed7a8cd3de58338c4270b1a492b2",
+      "instructions": 66,
+      "obligations": 141,
+      "unsat_batches": {
+        "Bitwuzla": 3,
+        "Z3": 3
+      }
+    },
+    "chacha/payload_tail/0": {
+      "address_and_instruction_sha256": "5f0405988b2eb8ee1397a5ca41eb4c3cac953f9dab3e2724db628b496868b0f8",
+      "instructions": 31,
+      "obligations": 87,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    },
+    "chacha/payload_tail/1": {
+      "address_and_instruction_sha256": "545a38d198d6506f5068118b1cb7a23639d1edaf937ff212b93670650a6c04b3",
+      "instructions": 51,
+      "obligations": 131,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/10": {
+      "address_and_instruction_sha256": "27dc0f782e473f1d64aeaba189f708bc6011fbe24555bd511a8e07478744a324",
+      "instructions": 86,
+      "obligations": 154,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/11": {
+      "address_and_instruction_sha256": "2e95efb7731772861aec936380c26e3799416f795da300d4a04d6022d4f7c513",
+      "instructions": 92,
+      "obligations": 159,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/12": {
+      "address_and_instruction_sha256": "10e9bcfbb5c90f96758977e2d376bdfe7badee223bb2db9f42f3ea39922f548c",
+      "instructions": 77,
+      "obligations": 152,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/13": {
+      "address_and_instruction_sha256": "4e52fcd90dc864481c8912cd0ff0530938959168013bb343f71c2a6bac09a805",
+      "instructions": 89,
+      "obligations": 157,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/14": {
+      "address_and_instruction_sha256": "50104fc2b914e7d2c50cd70f6a4a0739bd23aae84c7a699b5123415001dfb168",
+      "instructions": 95,
+      "obligations": 162,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/15": {
+      "address_and_instruction_sha256": "2a4cb32c31de3ced2fcb9b899fa94d0188c20d86ed5cb6b674881f25dacef2e5",
+      "instructions": 101,
+      "obligations": 167,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/16": {
+      "address_and_instruction_sha256": "69158da0d827505a46ea943549f083b9d2806cd8b17a69a7048e759afd82ef30",
+      "instructions": 56,
+      "obligations": 148,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/17": {
+      "address_and_instruction_sha256": "d8260efc0bcd566d74508c9d7a2dd8aef88f3478fca585fc74fc3ab757822c82",
+      "instructions": 69,
+      "obligations": 154,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/18": {
+      "address_and_instruction_sha256": "d5e6853deb3a4349732ffe31ddcde53ac67259c43f2eafd29ee989276dc101f6",
+      "instructions": 75,
+      "obligations": 159,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/19": {
+      "address_and_instruction_sha256": "2e7cecd712f6b7317209941254806cc42fa5e31b00d84c3e8c6bf227428c0e62",
+      "instructions": 81,
+      "obligations": 164,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/2": {
+      "address_and_instruction_sha256": "2e4288a08b61c3b1b9cf173e779d7389c760f90cda46e140875afc15e9417562",
+      "instructions": 57,
+      "obligations": 136,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/20": {
+      "address_and_instruction_sha256": "9fb62085c5cc098a611e092e8b92ac3ad6583daf6bcde3b66056dd2ba76cbfda",
+      "instructions": 75,
+      "obligations": 158,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/21": {
+      "address_and_instruction_sha256": "0cee7997cdec6fa41ec1be621d0c15732a7b94767647e311fb3c170258287e37",
+      "instructions": 87,
+      "obligations": 163,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/22": {
+      "address_and_instruction_sha256": "1b8b323a02d29b9feb7b35d768ed0e6f00f5f159777e8f8b8591208f23ed0966",
+      "instructions": 93,
+      "obligations": 168,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/23": {
+      "address_and_instruction_sha256": "8f127d21c98d9a4612d40f5711ceb3d561352e05e0a5562d0c37c2ead3451eca",
+      "instructions": 99,
+      "obligations": 173,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/24": {
+      "address_and_instruction_sha256": "21b471e4de3f20b93ad46da4de209dff00e90852ac8f967750a4a1d65c65ce32",
+      "instructions": 84,
+      "obligations": 166,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/25": {
+      "address_and_instruction_sha256": "b3125182e7a32a9535f41a3a1ee0ec4c6b377035472630de1c6005e6d8884748",
+      "instructions": 96,
+      "obligations": 171,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/26": {
+      "address_and_instruction_sha256": "c43db7ec8104881fa39ac463e0de04e8d5ac192d21df973d8c92b6a310e13003",
+      "instructions": 102,
+      "obligations": 176,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/27": {
+      "address_and_instruction_sha256": "ce4f0e714b43b14a64c90b8d349b66ad48b946f540b7aae30eafc0e8927af785",
+      "instructions": 108,
+      "obligations": 181,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/28": {
+      "address_and_instruction_sha256": "4aed2315f296888019aa10a7bdbe7cf732e0c149528cbe47e9683f8922c8833f",
+      "instructions": 93,
+      "obligations": 174,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/29": {
+      "address_and_instruction_sha256": "7851b87400adccbab868b0d1462206568fa66c2482293a246d9b51739cd56e16",
+      "instructions": 105,
+      "obligations": 179,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/3": {
+      "address_and_instruction_sha256": "a1c45d9ac64e4c43e292d4b999e2577fa00fc6b6839da1e93ff4568f286ab1fd",
+      "instructions": 63,
+      "obligations": 141,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/30": {
+      "address_and_instruction_sha256": "f80dd60e1a9f9ca11a8820e492aaec0868aa9069892a9e214573216ed81c7625",
+      "instructions": 111,
+      "obligations": 184,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/31": {
+      "address_and_instruction_sha256": "e7109c5578cd38c8be1855593c354b37bd6649d6f2d9c785b30c824a757584f7",
+      "instructions": 117,
+      "obligations": 189,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/32": {
+      "address_and_instruction_sha256": "5c85ea65dcbffce1b362194f65a2004c4b7939562728891529f6b7c5a9dfb67e",
+      "instructions": 65,
+      "obligations": 168,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/33": {
+      "address_and_instruction_sha256": "d899ab4fd83826b949a3a520f331be316c199d9c03a06f7c9a82711d204f432f",
+      "instructions": 78,
+      "obligations": 174,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/34": {
+      "address_and_instruction_sha256": "2fc84c7dfb3d4060fbac764174d1a6f960d4a6c2727457a6a16ae0ef51e575ba",
+      "instructions": 84,
+      "obligations": 179,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/35": {
+      "address_and_instruction_sha256": "5f62c54bfd2d272a1e8618f7b2e420481794dbef87df69a63899857bdf0dfb82",
+      "instructions": 90,
+      "obligations": 184,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/36": {
+      "address_and_instruction_sha256": "661a3aa2eac66be9521d96d2fc9bd0425961ea2df0655c46780774bd98c06248",
+      "instructions": 84,
+      "obligations": 178,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/37": {
+      "address_and_instruction_sha256": "e96ab9ae9b4a4bbb59843d18f6b2ef612d213e0720506f8638c1591c942e2b96",
+      "instructions": 96,
+      "obligations": 183,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/38": {
+      "address_and_instruction_sha256": "d0f8c0cccea191143c81a4b99827f82164e6ae6cb372b444c66b4565256e00c7",
+      "instructions": 102,
+      "obligations": 188,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/39": {
+      "address_and_instruction_sha256": "dc19777765d23821d9f2e38be07b4366b172d27919b541319434fece7a379c70",
+      "instructions": 108,
+      "obligations": 193,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/4": {
+      "address_and_instruction_sha256": "0c6e79824d5722a81f6713fd6c6530d67cbbbe9ca20d62292253507df2aca217",
+      "instructions": 59,
+      "obligations": 136,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/40": {
+      "address_and_instruction_sha256": "1b1383a2681b9548e3495a5187c0b20f65a160fc425fcb0cf27d02e42e58f6b9",
+      "instructions": 93,
+      "obligations": 186,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/41": {
+      "address_and_instruction_sha256": "4d9e4f63aceebcdb963dd248f3b55ccf5032d30c37fa2e0de20d292bd4ff7af2",
+      "instructions": 105,
+      "obligations": 191,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/42": {
+      "address_and_instruction_sha256": "9bcc0afd704c06094bcb093335209175dd5f7a3df1a13465cf60c42ae0c3ccaa",
+      "instructions": 111,
+      "obligations": 196,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/43": {
+      "address_and_instruction_sha256": "635546d9df0700dd69d3d96483d6cd47201f201fe855357ae9c6539f0a5ab776",
+      "instructions": 117,
+      "obligations": 201,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/44": {
+      "address_and_instruction_sha256": "eeb67429a732beaa228e2517a684568fb34b1b8c2b7c0c2607ccacb1724dc260",
+      "instructions": 102,
+      "obligations": 194,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/45": {
+      "address_and_instruction_sha256": "d14c23e05d3b74e60f4ccf2b72f9dc48f7b9b6b7dc8cac479e5554c8e3b5d352",
+      "instructions": 114,
+      "obligations": 199,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/46": {
+      "address_and_instruction_sha256": "0fc8f661c247d0dff6b751aee6d4e16f492b3bb90c2ef24e4450d573930512bf",
+      "instructions": 120,
+      "obligations": 204,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/47": {
+      "address_and_instruction_sha256": "8c85f7864c04e3dad43f3aa7ef1492e5d45c485a7f1b526122457fa8dcf618c2",
+      "instructions": 126,
+      "obligations": 209,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/48": {
+      "address_and_instruction_sha256": "f5bf3e852f145ff7fcc617c7279cb36275c29118cb9c80277a663e6e01603430",
+      "instructions": 74,
+      "obligations": 188,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/49": {
+      "address_and_instruction_sha256": "04c794b774151ee9ac27fc87f69827e34f76ee19ec17c5ed569c7d8946decd89",
+      "instructions": 87,
+      "obligations": 194,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/5": {
+      "address_and_instruction_sha256": "be3009076653afd73ea2bfff8210ce7c63b1cd195fb56d807f2fef940f53a0c8",
+      "instructions": 71,
+      "obligations": 141,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/50": {
+      "address_and_instruction_sha256": "ad93995a5de0015775aaf92aefd772dba0f1e29e40e5cbf97e3b32c9afedcf6d",
+      "instructions": 93,
+      "obligations": 199,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/51": {
+      "address_and_instruction_sha256": "231de3b015d2a04cc7845f7cfa5fc09cdf1c478b42df35806c5f85d7b29a0ece",
+      "instructions": 99,
+      "obligations": 204,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/52": {
+      "address_and_instruction_sha256": "86414c56cdf9a70b7e55f403b65f8fbe690d6fbff0237959d08b6655de6b893b",
+      "instructions": 93,
+      "obligations": 198,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/53": {
+      "address_and_instruction_sha256": "5b28cadc4e9dcdd004e4f8255cd360eb5a44564e5d55653810d0422eabd92021",
+      "instructions": 105,
+      "obligations": 203,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/54": {
+      "address_and_instruction_sha256": "1df7ddfd8cb844e220b451ad12b8ad49dce46254cb52be518ca363cbd06e667d",
+      "instructions": 111,
+      "obligations": 208,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/55": {
+      "address_and_instruction_sha256": "6528373202c1f7756401559e1c9f86259451187f84c69387c5bfe4852d0a421e",
+      "instructions": 117,
+      "obligations": 213,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/56": {
+      "address_and_instruction_sha256": "f631083977c137d4d488cb55b9c21f8f286b969b7e90a2f8c163cd4048920816",
+      "instructions": 102,
+      "obligations": 206,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/57": {
+      "address_and_instruction_sha256": "6d89516d7d42f69e9ac7db3e347078cfc0eef9bd2bd2d29f0e1ec60909424a36",
+      "instructions": 114,
+      "obligations": 211,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/58": {
+      "address_and_instruction_sha256": "8344cfe7571bcf820cbb4ea032f1689d462fcb99e2bf55752be97d869be12153",
+      "instructions": 120,
+      "obligations": 216,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/59": {
+      "address_and_instruction_sha256": "f9a42a6cac8f80f76931671f2fe98a66f9e72a54555107894d155a88dec50c55",
+      "instructions": 126,
+      "obligations": 221,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/6": {
+      "address_and_instruction_sha256": "89d581c11f233f424f75321e573921b2a02334853ca3c84eef15927c45da0b78",
+      "instructions": 77,
+      "obligations": 146,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/60": {
+      "address_and_instruction_sha256": "e6c46d77a1a9364efb23c6157eb25ebec67ba42f5ec18c8427d1ee201cf70d9f",
+      "instructions": 111,
+      "obligations": 214,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/61": {
+      "address_and_instruction_sha256": "3c3aaf254328dbed9db77c7bb796c397a81f1378f80ac57f5e45e091e6189273",
+      "instructions": 123,
+      "obligations": 219,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/62": {
+      "address_and_instruction_sha256": "d74feced6adf65bed1cba998369a2b1b69c250ce725ca3d1894b1227af34b4d6",
+      "instructions": 129,
+      "obligations": 224,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/63": {
+      "address_and_instruction_sha256": "0a748a6943394e5cf199268fb3e55accb13439ac862147f8e687d61404d5b302",
+      "instructions": 135,
+      "obligations": 229,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    "chacha/payload_tail/7": {
+      "address_and_instruction_sha256": "50add158904df6b64dfa7b3954c281966d943f14e59aaa12b06ea25150ba77f9",
+      "instructions": 83,
+      "obligations": 151,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/payload_tail/8": {
+      "address_and_instruction_sha256": "3b97d78fec6cc6cae135f698bd427f3acaf1262b5b8255bb6e252a1e71d10798",
+      "instructions": 68,
+      "obligations": 144,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "chacha/payload_tail/9": {
+      "address_and_instruction_sha256": "25e62b8eb5092e468d580ca69ebd5dfe55653267ffe5a691c4e0a6a3a75f069b",
+      "instructions": 80,
+      "obligations": 149,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    "chacha/zero_bulk": {
+      "address_and_instruction_sha256": "7dc46eb1520f7e90dc616be8dd0c9d5ce81c44af71746715962ce64b17a744fb",
+      "instructions": 17,
+      "obligations": 89,
+      "unsat_batches": {
+        "Bitwuzla": 3,
+        "Z3": 3
+      }
+    },
+    "public/exact_count": {
+      "address_and_instruction_sha256": "9116c066bf41b52a5d7a38664c7902c708ccb0bc7ddf3f27d6ced4ddad8bcb08",
+      "instructions": 66,
+      "obligations": 148,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "public/wrong_count": {
+      "address_and_instruction_sha256": "a4c4bcd6f42bc114640ddace09ed954327fee9008e1c6de89353b2ddeff5c71f",
+      "instructions": 55,
+      "obligations": 124,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    }
+  },
+  "triton": "1.0.0rc4",
+  "z3_executable_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+}

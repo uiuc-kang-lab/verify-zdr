@@ -1,0 +1,928 @@
+{
+  "client_elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "controls": {
+    "drop received count": {
+      "pc": "0x383660",
+      "required_failure": "exact cursor advance"
+    },
+    "emit short body": {
+      "pc": "0x383698",
+      "required_failure": "short record drops state before reader"
+    },
+    "host endian length": {
+      "pc": "0x383608",
+      "required_failure": "all and only admitted"
+    },
+    "mislabel EOF": {
+      "pc": "0x3838e8",
+      "required_failure": "transport failure"
+    },
+    "retry fatal status": {
+      "pc": "0x383650",
+      "required_failure": "EINTR retries"
+    },
+    "truncated tag pointer": {
+      "pc": "0x3837e8",
+      "required_failure": "reader handoff argument 4"
+    },
+    "wrong EINTR kind": {
+      "pc": "0x3072fb",
+      "required_failure": "wrong Interrupted identity"
+    },
+    "wrong frame error": {
+      "pc": "0x383618",
+      "required_failure": "invalid declared frame"
+    },
+    "wrong receive suffix": {
+      "pc": "0x38363c",
+      "required_failure": "recvfrom suffix argument 1"
+    },
+    "wrong short return": {
+      "pc": "0x383ec8",
+      "required_failure": "returned failure class"
+    },
+    "wrong socket operation": {
+      "pc": "0x565a8c",
+      "required_failure": "Linux recvfrom"
+    }
+  },
+  "errors": {
+    "epilogue": "0x383408",
+    "original_ret": "0x383428",
+    "short_completed_body": [
+      4,
+      2
+    ],
+    "zero_or_oversize_length": [
+      4,
+      2
+    ],
+    "zero_or_terminal_errno": [
+      3,
+      2
+    ]
+  },
+  "native_cases": {
+    "body/checked/eintr/cold": {
+      "address_and_instruction_sha256": "00f4e99c04fe0ac6f00594c8ab0be9e0b38fd031366e4403f8ef0b17ad726601",
+      "instructions": 166,
+      "obligations": 107,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/eintr/installed": {
+      "address_and_instruction_sha256": "f064f6763f47148e326a31f7a63b5a8f71dff43ecf40d4ec486a5cdf25cba251",
+      "instructions": 159,
+      "obligations": 107,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/other_error/cold": {
+      "address_and_instruction_sha256": "52b8f20f2d1aa6582f9bb8456d345b83da22ce466c144352c654a2da6874a86d",
+      "instructions": 162,
+      "obligations": 110,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/other_error/installed": {
+      "address_and_instruction_sha256": "7c8d265b8e720c41829d6b79ae1720f16f4f2fb75f93e3329e650492ab1a01d9",
+      "instructions": 155,
+      "obligations": 110,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/progress/installed": {
+      "address_and_instruction_sha256": "48a3c3e1e0254e7ce8429639e38bb257cd0e9a88b21970356c97179e8234b901",
+      "instructions": 94,
+      "obligations": 96,
+      "unsat_batches": {
+        "Bitwuzla": 63,
+        "Z3": 63
+      }
+    },
+    "body/checked/table_error/cold": {
+      "address_and_instruction_sha256": "d7d2024fc358c3a3fb846dc69f281b8ac07d8fda82937aa9ce45dfbf3721e3f3",
+      "instructions": 164,
+      "obligations": 113,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/table_error/installed": {
+      "address_and_instruction_sha256": "c04b887f671c0d067ae7a83a01647c40ad6153ebd41665a2a25870b2c2fd20a4",
+      "instructions": 157,
+      "obligations": 113,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/checked/zero/installed": {
+      "address_and_instruction_sha256": "233f4cb1db7249a697846637c72d14b7180cab921105215f7aa70651a4e04fef",
+      "instructions": 95,
+      "obligations": 90,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "body/direct/eintr/cold": {
+      "address_and_instruction_sha256": "1554deeccf209a42f3e73d3f79973d0e31747858fa415643a54f0c7d5b06067e",
+      "instructions": 151,
+      "obligations": 111,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/eintr/installed": {
+      "address_and_instruction_sha256": "040ab6d41e5181aaa3da2dfbac91cff4b58389c2ac974bb407aeb6dd6191f963",
+      "instructions": 144,
+      "obligations": 111,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/other_error/cold": {
+      "address_and_instruction_sha256": "892328740eae2740d7f748d8579ad514258be9848297e053e85c439cb247c5f8",
+      "instructions": 151,
+      "obligations": 108,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/other_error/installed": {
+      "address_and_instruction_sha256": "970508892e514c99528aa7185a02e2d7dcecedb294fa9f825b93c4d5b48b82c6",
+      "instructions": 144,
+      "obligations": 108,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/progress/installed": {
+      "address_and_instruction_sha256": "c0381cdf96a1cfc7a685cbd814d7466119f7cb1bfbb868f49c5ef4535a138ded",
+      "instructions": 83,
+      "obligations": 94,
+      "unsat_batches": {
+        "Bitwuzla": 64,
+        "Z3": 64
+      }
+    },
+    "body/direct/table_error/cold": {
+      "address_and_instruction_sha256": "4f7caa8075f33152f18c20c3127682daa2643377921395e49ed0b628d8cc840c",
+      "instructions": 153,
+      "obligations": 111,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/table_error/installed": {
+      "address_and_instruction_sha256": "4e9a4b81c610e3311621405528d57de1b32f8fd6a4963fd26dfd6ad1ad146bb9",
+      "instructions": 146,
+      "obligations": 111,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "body/direct/zero/installed": {
+      "address_and_instruction_sha256": "8d8f518c34b86552dc83ec3f362dd78b5fde3f9175d3c0d8dce50bb644ffb99f",
+      "instructions": 84,
+      "obligations": 89,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "header/checked/eintr/cold": {
+      "address_and_instruction_sha256": "8601e991b04dfa6b1afd00bba959d6976bf1349e555a3a36fcfbea1853a60801",
+      "instructions": 166,
+      "obligations": 62,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/eintr/installed": {
+      "address_and_instruction_sha256": "63118f8bbdaae12b6dfa5dd5c98142cb5c4627de5bad61a3ac6d768f8cbdd87c",
+      "instructions": 159,
+      "obligations": 62,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/other_error/cold": {
+      "address_and_instruction_sha256": "8a856d61f8e59f4608090270f6450f316f1cab0d4d900ef246471db5672ba662",
+      "instructions": 162,
+      "obligations": 65,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/other_error/installed": {
+      "address_and_instruction_sha256": "f574ad5dc7d96dbd2f7c1177e3d12ba221ad562f6bcfffcdaca3ff0594b09fb5",
+      "instructions": 155,
+      "obligations": 65,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/progress/installed": {
+      "address_and_instruction_sha256": "9f1e7a03da29272f6b45482305c7e52b7588858dfb21521eabd83de6765ba1ea",
+      "instructions": 94,
+      "obligations": 51,
+      "unsat_batches": {
+        "Bitwuzla": 14,
+        "Z3": 14
+      }
+    },
+    "header/checked/table_error/cold": {
+      "address_and_instruction_sha256": "8558bb8421fa2a5cd2c3d5441612f2e97464d5284b418af6a19625eec9c4fda0",
+      "instructions": 164,
+      "obligations": 68,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/table_error/installed": {
+      "address_and_instruction_sha256": "1a3704b30b2a174fb94ba89bc71cb76f4c3abdc10005156e98098bb76d265374",
+      "instructions": 157,
+      "obligations": 68,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/checked/zero/installed": {
+      "address_and_instruction_sha256": "c805afed4f8165112b434e1c40b090072ec40560cea975f74d90d989aa105a78",
+      "instructions": 95,
+      "obligations": 45,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "header/direct/eintr/cold": {
+      "address_and_instruction_sha256": "ec77f7874a7ecbbfcc86ba998daa280b27a920c5f6bad0d4cdf380543d0cc9ad",
+      "instructions": 151,
+      "obligations": 66,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/eintr/installed": {
+      "address_and_instruction_sha256": "0084c9544618228f76637093e91462aef50ac11c5622ceb07bad276f21617faa",
+      "instructions": 144,
+      "obligations": 66,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/other_error/cold": {
+      "address_and_instruction_sha256": "8f2f14fe31464992dc3162a657351e8966d3d9abf57176591b75356292a28675",
+      "instructions": 151,
+      "obligations": 63,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/other_error/installed": {
+      "address_and_instruction_sha256": "918d332d3444d5e1c2c9d5d9bf5c7b7765986f61e4b751948767dcf55c1920ef",
+      "instructions": 144,
+      "obligations": 63,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/progress/installed": {
+      "address_and_instruction_sha256": "b4c60682b3eb970e2a1f24a090e532985d789d03d1ddc1d00cfaeeba2b748e74",
+      "instructions": 83,
+      "obligations": 49,
+      "unsat_batches": {
+        "Bitwuzla": 13,
+        "Z3": 13
+      }
+    },
+    "header/direct/table_error/cold": {
+      "address_and_instruction_sha256": "56434cd7938aff01b3bf8b1329dff1e46230e2daafb575bc11bb269769c89863",
+      "instructions": 153,
+      "obligations": 66,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/table_error/installed": {
+      "address_and_instruction_sha256": "2243eebe5d9c32054827f8205717505686522bf23aca16d6d5268aae7efec75b",
+      "instructions": 146,
+      "obligations": 66,
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "header/direct/zero/installed": {
+      "address_and_instruction_sha256": "99d015c93fc1bdbc1d0c25da562091164c407ee6eaa847e421b68914fb609ec2",
+      "instructions": 84,
+      "obligations": 44,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    }
+  },
+  "observed_caller_cuts": [
+    "0x3835b4",
+    "0x384398"
+  ],
+  "qemu": {
+    "framed/cortex-a53/changed_tag": {
+      "received_bytes": 52,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/eof_body": {
+      "received_bytes": 35,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "framed/cortex-a53/eof_header": {
+      "received_bytes": 2,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "framed/cortex-a53/exact": {
+      "received_bytes": 52,
+      "result": "channel"
+    },
+    "framed/cortex-a53/length_0": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_1": {
+      "received_bytes": 5,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_2147483648": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_31": {
+      "received_bytes": 35,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_4294967295": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_47": {
+      "received_bytes": 51,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/cortex-a53/length_49": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/changed_tag": {
+      "received_bytes": 52,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/eof_body": {
+      "received_bytes": 35,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "framed/max/eof_header": {
+      "received_bytes": 2,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "framed/max/exact": {
+      "received_bytes": 52,
+      "result": "channel"
+    },
+    "framed/max/length_0": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_1": {
+      "received_bytes": 5,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_2147483648": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_31": {
+      "received_bytes": 35,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_4294967295": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_47": {
+      "received_bytes": 51,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "framed/max/length_49": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/changed_tag": {
+      "received_bytes": 52,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/eof_body": {
+      "received_bytes": 35,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "original/cortex-a53/eof_header": {
+      "received_bytes": 2,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "original/cortex-a53/exact": {
+      "received_bytes": 52,
+      "result": "channel"
+    },
+    "original/cortex-a53/length_0": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_1": {
+      "received_bytes": 5,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_2147483648": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_31": {
+      "received_bytes": 35,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_4294967295": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_47": {
+      "received_bytes": 51,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/cortex-a53/length_49": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/changed_tag": {
+      "received_bytes": 52,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/eof_body": {
+      "received_bytes": 35,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "original/max/eof_header": {
+      "received_bytes": 2,
+      "result": [
+        3,
+        2
+      ]
+    },
+    "original/max/exact": {
+      "received_bytes": 52,
+      "result": "channel"
+    },
+    "original/max/length_0": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_1": {
+      "received_bytes": 5,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_2147483648": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_31": {
+      "received_bytes": 35,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_4294967295": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_47": {
+      "received_bytes": 51,
+      "result": [
+        4,
+        2
+      ]
+    },
+    "original/max/length_49": {
+      "received_bytes": 4,
+      "result": [
+        4,
+        2
+      ]
+    }
+  },
+  "qualification_sha256": {
+    "client-open-evidence.json": "95ea223b6819d76158c7e0a0f838bebfa9a16b8aec73127366e0c1212471a945",
+    "client-second-evidence.json": "38a1946f06c63320d1d995bc837c3da4dbfb1a847c352d511166d35c701c27d3",
+    "first_flight_client_evidence.json": "fb144f445ddbb7bc9cd7af16598552e736fc646d0582545c61fdfd8841a67ddc",
+    "first_flight_verdict_evidence.json": "fcd389e2b7d82e169a2f3445a8a6ecb3ee41441edcd3d804d939c38fd71e346d",
+    "framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d"
+  },
+  "reader_handoff": {
+    "body_stack_offset": 2016,
+    "declared_lengths_read": [
+      1,
+      48
+    ],
+    "peer_range": [
+      0,
+      32
+    ],
+    "reader": "0x384398",
+    "reader_return": "0x3837f0",
+    "required_length": 48,
+    "start": "0x3835b4",
+    "tag_branch_statement_sha256": "9c7bc657d6947f815145a1fae3dfb1bbf35e07f15ca170945f28c2230e4c9e77",
+    "tag_range": [
+      32,
+      48
+    ]
+  },
+  "scope": "A normal live Started, bounded nonnegative fd, valid stack and disjoint writable objects; Linux returns the next stream bytes on progress and writes no data on zero/error. Ordinary noncancelled execution and drop/deallocation. Identifying the same bytes across endpoints requires faithful ordered delivery.",
+  "services": {
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "first_flight_verdict_row_sha256": "e25c982837df5f3d90b1b89b5ac19792512f25878fe47ff3c9472907aaf5f092",
+      "frame_machine_report_sha256": "096df01ece32ceb94b2fa40c12712b46958de03881ec627379a4c00abd6b9220",
+      "header_hex": "00000030",
+      "reply_bytes": 48
+    },
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "first_flight_verdict_row_sha256": "c1eef0ba14201c299de43b36c2b6d8ad248ade87228ffab67917510306786595",
+      "frame_machine_report_sha256": "b8d83a63e619d69726a6d8d66a2c6eb56ec07faa07c1b9a3dd82d4df0d148ce2",
+      "header_hex": "00000030",
+      "reply_bytes": 48
+    }
+  },
+  "socket_operation": "recvfrom(fd, base+cursor, length-cursor, 0, NULL, NULL)",
+  "source_inputs_sha256": {
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/check_boundaries.py": "5b8015871eb6f97b118c0f811463df5e0dbf925a07085f888391bc6e62e75846",
+    "experiments/static-sha256/check_client_hkdf.py": "0720e84a4db0f7adde2554d1e9fd2f9aaaa64fcf29dc84dddf0fff29e455a6fb",
+    "experiments/static-sha256/check_client_hmac.py": "0bddf26de840872e108351d62378550b0ee95f76f5c233adc13f01fa76fe8302",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/check_client_second_crypto.py": "3153ff585942e5905bb7ce5af52232d92e5565214673ea109cc7e25a380e653c",
+    "experiments/static-sha256/check_client_writer_native.py": "fa23dbed2775aff3f74c05e70bca4b939f12f4ebe73e8c3f8bbf8a85c523561f",
+    "experiments/static-sha256/check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "experiments/static-sha256/check_edwards.py": "d79df9106c1a1900b9c8e2fcd0c16593bec30e596ab9db18b9ec8c2f3c06200b",
+    "experiments/static-sha256/check_edwards_group.py": "acc2ec9cd1f6ce55c35f51a03c8884d8bebcbe42bb233ca352bf3f5be00978ed",
+    "experiments/static-sha256/check_edwards_provider.py": "6422a2e6077543ee4e7233662a2da790fc5d1a4424ce73a2be77b816aa9f0459",
+    "experiments/static-sha256/check_edwards_scalar.py": "057eb3dfcc8ac5524a35ab8a7e28a52bfea193cbfeaf9ea372d3df0887a4a03f",
+    "experiments/static-sha256/check_edwards_selector.py": "97aa04a1406cbdc7a36c79200de2106ec30503c231479ebead255cfb9d3d7c16",
+    "experiments/static-sha256/check_edwards_standard.py": "7e4a4812671ff091a40ebae8050a0021e9f7d782f782d46375a1f9d5089590c6",
+    "experiments/static-sha256/check_edwards_table.py": "15f7ac5b9d22f22e1998bbc82bc7b6b4f2f1e71b3cd3f030cd788b6f97df61d9",
+    "experiments/static-sha256/check_handshake.py": "cca2c68eec6b8f7e7e05ca7b12e1e41b740ef890f472306683a36f35b3d96214",
+    "experiments/static-sha256/check_handshake_public.py": "9b4749167c0a97f846ecc8ef2c2ae6fcebe86a3d30a75d0f67728b33d21da4a0",
+    "experiments/static-sha256/check_handshake_verified.py": "f07e429a1acf6c2a0c394de91883eb66443e624204f53166cf915a8fdfe38ffa",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_reader_public.py": "2f34fa95d191adc29e05d105c8b4ffa93a06b0cb500de09599c2d8eaf25a1e37",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/check_responder_initial_vectors.py": "fac789e22b65d188a56c473b789ca9025d9843fbf36680fa7f301b5da56eeaa5",
+    "experiments/static-sha256/check_writer_public.py": "4b77e3ef12bd9a5e5755a7749b7cd6d8c9d4672d2304a34eec14ef657f89886d",
+    "experiments/static-sha256/client-hkdf-layout.json": "99d84acec794e1616c7020429d828872554811c00ddd814c16db3faeb7715679",
+    "experiments/static-sha256/client-initial-layout.json": "5409fcb02fee787151b46d48c37935f8f7fe00ee715e9df51a895136e13935e9",
+    "experiments/static-sha256/client-initial-sha-layout.json": "986baeb55ba11255dd8450040ef3d61f508e315510dfb0a07286d65babbfce33",
+    "experiments/static-sha256/client-writer-layout.json": "59273cf82a5306c0af9887d7978820cd2a05d226d38360cc101381d10eca0799",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/client_initiate_record_vectors.S": "4460678523688ca8f7376776d6aced6bff6eab690433954ea7a987c32372ed98",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "experiments/static-sha256/responder-initial-layout.json": "05044fa616ae0039e31be82ae16d69d5e8e62fd8c3e4bfdea2aa8c16b34a91b1",
+    "proof/client-approval/approval.py": "717eb5111a0dbda03607c7e270e1370e5986441aa8a84f14fbd0c97f767e37d0",
+    "proof/client-approval/signature_range.py": "031918bc7207120bebc7a6a55a216a2b77dc78f3e8701c44897d40875ee3cc49",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/check_client_second.py": "d1fea4645f2a4d51a14b14db7663ed2e28066d71d51fc2336de28f02a56fbd8c",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_finished_channel.py": "f744727325ba4c95ca54167f8ef63cd7bfcba5b7c5cca441f69356ccaca886c2",
+    "proof/model-decoder/check_first_flight_client.py": "f5f73af8df7005f19d8125f3914a2c3cdded032c8754281aecf36d2541feda56",
+    "proof/model-decoder/check_second_flight_ingress.py": "1603bea4fa1d059e9e8446f204541d868e74df43aec20ef8d46358bb016f061c",
+    "proof/model-decoder/client-second-layout.json": "2a509dcde68aa77ae6e67bb2efee80273c0d8d8bc1bd34b851e03bba0c85f055",
+    "proof/model-decoder/client_second_machine.py": "af672707fdc8899c36ce22b92c372a961b10f092ac6912037728305a36ec5737",
+    "proof/model-decoder/client_second_socket.S": "a20fc13dc1c83b001a4432232479c677e353c5a2e908e17aecaf3bdad2762381",
+    "proof/model-decoder/client_second_vectors.py": "df4e2304f245a165ead4c3e0ab476aa48bcc926b40e10f2feb5a9c5013dd39fb",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/finish_byte_machine.py": "8b1469cb6b075e1e7fd10342e1bbb260acbbec40bee7c95bb5d3b92675e0b951",
+    "proof/model-decoder/finish_leaf_abi.py": "1842a7ad3a4143645da4e60019b377889a911e79f4f8dbc501d7020d63f9308f",
+    "proof/model-decoder/finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49",
+    "proof/model-decoder/first_flight_client.py": "59a68cb415f899dc0dd32147e2056d631be1d72375f124dc547b8f04abb82fcf",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/responder-owner-client-layout.json": "bcfc117bb7aabfd12cb94573436eb51dafe699a0c9af269ff7023780a237f7c6",
+    "proof/model-decoder/responder_owner_machine.py": "32a2bb52cd1b2af42af483852fa5356601214bbe7f12a8f2f5539f0cf2e72492",
+    "proof/model-decoder/responder_owner_service.S": "f3d44acc1a98f0f8fc3ebc2123572caee74d27b6cc8e1557fcdfc900abe3d83b",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/second_flight_ingress.py": "75a715cdb36195b8b3db150719146743c90c54cc869060f50978f548cc42d8e0",
+    "proof/model-decoder/second_flight_ingress_handoff.py": "d1239fa531c3ff23be401ba61916341eb54442ba38cb9f4a1a526159073a1ced",
+    "proof/model-decoder/second_flight_ingress_runtime.S": "c3422d2e435b4b8d3e4a5039e714368993527d6712e44f76167e2877bcc2b235",
+    "proof/model-decoder/second_flight_ingress_vectors.py": "349e9e0cf46d96cd093dee90da8e6924edd28d490895354b244697215bd40c3b",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/test_binding.py": "c14c139a950e75a6b4d58588c3131326e1373ac6b7f9611990b68846f81709f9",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "proof/offer-wire/machine.py": "887170cb682a1551c885e9343e2852eeb3ad58fc9ba1f3bd86af48424a0eefb7"
+  },
+  "syscall": 207,
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "transitions": {
+    "admitted": {
+      "address_and_instruction_sha256": "8ceb520777609cab19f80e1badc135e37d53948fc1b92ad3d29fc48bacf13e62",
+      "instructions": 7,
+      "obligations": 5,
+      "unsat_batches": {
+        "Bitwuzla": 2,
+        "Z3": 2
+      }
+    },
+    "complete_exact": {
+      "address_and_instruction_sha256": "3d64bf3573646dfd483342835a20d55ee044504b882b1e4c2aaecd368c435749",
+      "instructions": 247,
+      "obligations": 855,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "initialize": {
+      "address_and_instruction_sha256": "b6d10a0f56275496e05fc0d2e46e3f42cb06cf1cf8da0a66dd104d97c1e0fc0b",
+      "instructions": 8,
+      "obligations": 13,
+      "unsat_batches": {
+        "Bitwuzla": 2,
+        "Z3": 2
+      }
+    },
+    "invalid": {
+      "address_and_instruction_sha256": "c9ae57afff8cd7d7a7357af27053f2cbab77525d20d2170465ca74560ba5226e",
+      "instructions": 10,
+      "obligations": 5,
+      "unsat_batches": {
+        "Bitwuzla": 3,
+        "Z3": 3
+      }
+    },
+    "invalid_header/00": {
+      "address_and_instruction_sha256": "36578eb3ae66a67aaa3d5b15b6e0b864e6912694cd55b7608490989822364bf7",
+      "instructions": 16,
+      "obligations": 23,
+      "unsat_batches": {
+        "Bitwuzla": 2,
+        "Z3": 2
+      }
+    },
+    "invalid_header/01": {
+      "address_and_instruction_sha256": "1be88d9c97a2acbe54fee06944fc352fbb7272113bc508914633187738a42161",
+      "instructions": 20,
+      "obligations": 27,
+      "unsat_batches": {
+        "Bitwuzla": 4,
+        "Z3": 4
+      }
+    },
+    "invalid_header/10": {
+      "address_and_instruction_sha256": "031165509c131f3c012833e9da143a536a391421a0187d2441c5a7d01785be14",
+      "instructions": 19,
+      "obligations": 27,
+      "unsat_batches": {
+        "Bitwuzla": 4,
+        "Z3": 4
+      }
+    },
+    "invalid_header/11": {
+      "address_and_instruction_sha256": "85290b405569254b0f3ad5483b9fc1ad4ade4deb2363202aedd031ce1cadb7f8",
+      "instructions": 23,
+      "obligations": 31,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "io_error/00": {
+      "address_and_instruction_sha256": "36578eb3ae66a67aaa3d5b15b6e0b864e6912694cd55b7608490989822364bf7",
+      "instructions": 16,
+      "obligations": 23,
+      "unsat_batches": {
+        "Bitwuzla": 2,
+        "Z3": 2
+      }
+    },
+    "io_error/01": {
+      "address_and_instruction_sha256": "1be88d9c97a2acbe54fee06944fc352fbb7272113bc508914633187738a42161",
+      "instructions": 20,
+      "obligations": 27,
+      "unsat_batches": {
+        "Bitwuzla": 4,
+        "Z3": 4
+      }
+    },
+    "io_error/10": {
+      "address_and_instruction_sha256": "031165509c131f3c012833e9da143a536a391421a0187d2441c5a7d01785be14",
+      "instructions": 19,
+      "obligations": 27,
+      "unsat_batches": {
+        "Bitwuzla": 4,
+        "Z3": 4
+      }
+    },
+    "io_error/11": {
+      "address_and_instruction_sha256": "85290b405569254b0f3ad5483b9fc1ad4ade4deb2363202aedd031ce1cadb7f8",
+      "instructions": 23,
+      "obligations": 31,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "short/00": {
+      "address_and_instruction_sha256": "9bc836d9cd6f521684641704a3ad28f20b2a929e7589606ad3ee547f6f0ca290",
+      "instructions": 113,
+      "obligations": 507,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "short/01": {
+      "address_and_instruction_sha256": "8328af19ce42748f6d15b88390d494e6c4033e4e5337c4852128bf2c6d2e2b4f",
+      "instructions": 117,
+      "obligations": 509,
+      "unsat_batches": {
+        "Bitwuzla": 9,
+        "Z3": 9
+      }
+    },
+    "short/10": {
+      "address_and_instruction_sha256": "65b1ccd856de2fd10ec92ae71f2696af1fe805d122ff2c7903d5ac2ad885886a",
+      "instructions": 117,
+      "obligations": 510,
+      "unsat_batches": {
+        "Bitwuzla": 11,
+        "Z3": 11
+      }
+    },
+    "short/11": {
+      "address_and_instruction_sha256": "5a8f312cf87a7e178ab11eadf3fd4896baaff68aee89d00290ab448ad282d165",
+      "instructions": 121,
+      "obligations": 512,
+      "unsat_batches": {
+        "Bitwuzla": 11,
+        "Z3": 11
+      }
+    }
+  },
+  "triton": "1.0.0rc4"
+}

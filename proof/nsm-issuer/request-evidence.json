@@ -1,0 +1,205 @@
+{
+  "inputs_sha256": {
+    "check.py": "c6efaf80025dd45152ee6d6b2ebc5080518160672c961672c7381cca1606185c",
+    "check_request.py": "026fab658e6d420cf2738514cf93e1f0264838ead5e0060e9ebce82f35c1b621",
+    "growth-layout.json": "70a9ec4f8b3177f4fc1d6ccffc652974ba1986525a0535d4dfbf1201e90e7cc2",
+    "layout.json": "58273d101b57fef5fbb8c04321f9640cc80c1a649e5c146ac62a61fceedd3a8a",
+    "request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "wire-layout.json": "293e8a6c4114557ced6ad54f34e4137ec93e0aa538c1c340f40ca27ab4162a22",
+    "wire.ml": "eeca620bb6c504fee45a28e82efa0ac4df427b4f97d26cb56470ae3eecfccddf",
+    "wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "writer-layout.json": "d30f8d8b74e4ccf82097bf0cfcd4b9b7a9e3c13b931020af039e9e249a745b4a"
+  },
+  "profiles": {
+    "framed": {
+      "cli_output_sha256": "2463e300f0ec49a3f650c413373322db9b19709ee96f06ddf141c2ac56e9f894",
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "cli_output_sha256": "fb9f34bb6c239fe98634b07dd4d39bcdc30dd67bf8a7107a142e27573028ebc7",
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "runtime_wheel_sha256": "e0f828c8c1c037ccf8881d1b9e2a8565791e31d1594bd548b168bbfddcc653a5",
+  "shared_result": {
+    "allocations": [
+      [
+        11596244,
+        32
+      ],
+      [
+        11596244,
+        8
+      ],
+      [
+        11596252,
+        16
+      ],
+      [
+        11596252,
+        32
+      ],
+      [
+        11596252,
+        64
+      ],
+      [
+        11596252,
+        128
+      ],
+      [
+        11596256,
+        12288
+      ]
+    ],
+    "allocator_calls": [
+      [
+        11596244,
+        11614688
+      ],
+      [
+        11596244,
+        11772760
+      ],
+      [
+        11596252,
+        11772732
+      ],
+      [
+        11596252,
+        11772732
+      ],
+      [
+        11596252,
+        11772732
+      ],
+      [
+        11596252,
+        11772732
+      ],
+      [
+        11596248,
+        11616120
+      ],
+      [
+        11596256,
+        11616276
+      ]
+    ],
+    "canonical_definition_sha256": "a0fa60c258bf078139daf3e8c3e995afce4637d7aea9fd65271f9a999980d57c",
+    "controls": {
+      "absent_option_is_true": {
+        "at": "0x5ef84d",
+        "rejected_by": "append byte 64"
+      },
+      "conditional_on_unspecified_argument": {
+        "at": "0xb139c0",
+        "rejected_by": "unproved next PC"
+      },
+      "interchanged_binding_halves": {
+        "at": "0xb13a04",
+        "rejected_by": "unproved append byte 26"
+      },
+      "short_response_allocation": {
+        "at": "0xb14008",
+        "rejected_by": "allocation size"
+      },
+      "wrong_variant_name": {
+        "at": "0x5ef691",
+        "rejected_by": "append byte 2"
+      }
+    },
+    "cutpoints": [
+      11745392,
+      11616040,
+      11616276
+    ],
+    "entry": "0xb139a4",
+    "executed_code_sha256": "cdaed1c68cd15fa38a9b00c018ad706ba21201d9aa64ad62414e2f96ca34098a",
+    "instructions": 1565,
+    "path_predicates": 61,
+    "solver_batches": {
+      "Bitwuzla": 34,
+      "Z3": 34
+    },
+    "stack_bytes": 1040,
+    "stopped_before": "0xb891ac",
+    "symbolic_conditions": 3316,
+    "trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e",
+    "triton_version": "1.0.0rc4",
+    "witnessed_reallocation_patterns": 16,
+    "writer_calls": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        8,
+        1
+      ],
+      [
+        2,
+        8,
+        11
+      ],
+      [
+        13,
+        16,
+        1
+      ],
+      [
+        14,
+        16,
+        1
+      ],
+      [
+        15,
+        16,
+        9
+      ],
+      [
+        24,
+        32,
+        2
+      ],
+      [
+        26,
+        32,
+        32
+      ],
+      [
+        58,
+        64,
+        1
+      ],
+      [
+        59,
+        64,
+        5
+      ],
+      [
+        64,
+        64,
+        1
+      ],
+      [
+        65,
+        128,
+        1
+      ],
+      [
+        66,
+        128,
+        10
+      ],
+      [
+        76,
+        128,
+        1
+      ]
+    ]
+  }
+}

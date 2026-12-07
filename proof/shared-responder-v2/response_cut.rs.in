@@ -1,0 +1,54 @@
+pub open spec fn response_due(&self,socket:usize)->bool {
+    socket<self.seats().len() && (self.seats()[socket as int].account() matches Account::Active(w)
+        && w.grant().is_some() && !w.attempted_response())
+}
+
+fn response_ready(&self,socket:usize)->(due:bool)
+    ensures due==self.response_due(socket),
+{
+    if socket>=self.seats.len() {return false;}
+    match &self.seats[socket].account {
+        Account::Active(w)=>w.grant.is_some() && !w.answered,
+        _=>false,
+    }
+}
+
+// This accounts for both rejected game submissions and terminal responses.
+// The private handler runs once on a due activation before the protected lane
+// decides whether it can submit a Response.
+pub open spec fn response_call(&self,prior:&Self,socket:usize,out:Outcome)->bool {
+    let charged=prior.response_due(socket);
+    &&& self.valid()
+    &&& self.flights()==prior.flights()
+    &&& self.seats().len()==prior.seats().len()
+    &&& (forall|i:int| 0<=i<prior.seats().len() && i!=socket ==>
+        #[trigger] self.seats()[i]==prior.seats()[i])
+    &&& prior.log().is_prefix_of(self.log()) && prior.raw().is_prefix_of(self.raw())
+    &&& prior.log().len()<=self.log().len()<=prior.log().len()+1
+    &&& self.raw().len()-prior.raw().len()==self.log().len()-prior.log().len()
+    &&& self.handler().calls().len()==prior.handler().calls().len()+(if charged {1int}else{0})
+    &&& (!charged ==> self.hub()==prior.hub() && self.handler()==prior.handler() && self.servers()==prior.servers()
+        && self.seats()==prior.seats() && out==Outcome::Waiting)
+    &&& (charged ==> {
+        let w=self.seats()[socket as int].account()->Active_0;
+        let original=prior.seats()[socket as int].account()->Active_0;
+        &&& self.seats()[socket as int].account() is Active && w.attempted_response()
+        &&& w.order().ep()==original.order().ep() && w.order().request()==original.order().request()
+        &&& w.order().cut()==original.order().cut() && w.grant()==original.grant()
+        &&& (out==Outcome::Waiting)==(self.log()==prior.log())
+        &&& (self.log().len()>prior.log().len() ==> {
+            let row=self.log().last();
+            &&& row.0==Call{channel:Input::ResponderSend,context:w.order().ep().context,session:0}
+            &&& (row.1 matches Payload::Response(v,false) && OPERAND_VALID)
+            &&& (out==Outcome::Published)==(row.2 is Cipher)
+            &&& (out==Outcome::Silent)==(row.2==Answer::Quiet)
+        })
+    })
+    &&& (out==Outcome::Published ==> {
+        let w=self.seats()[socket as int].account()->Active_0;
+        let r=w.response().unwrap();
+        &&& self.seats()[socket as int].account() is Active && w.response().is_some()
+        &&& r.cut()==self.log() && r.valid(w.order(),w.grant().unwrap())
+        &&& r.produced().before()==prior.handler()
+    })
+}

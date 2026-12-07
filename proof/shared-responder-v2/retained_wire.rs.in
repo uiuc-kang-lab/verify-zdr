@@ -1,0 +1,245 @@
+// Protected honest application code. Only the measured handshake is a
+// public responder port. The authorized length source receives no plaintext.
+pub(crate) mod retained_wire {
+use super::*;
+use crate::{length_dummy as dummy, noise_nk::{self as nk,Channel},records};
+use alloc::vec;
+
+verus! {
+pub trait Release {
+    spec fn answers(&self)->Seq<Option<usize>>;
+    fn take(&mut self)->(length:Option<usize>)
+        ensures final(self).answers()==old(self).answers().push(length);
+}
+
+// The digest type is fixed by the provisioned service. Write and read use the
+// ordinary boundary routines, including both individual writes and the flush.
+fn finish<I:Io,P:server::Primitives>(io:&mut I,ct:&[u8])->(result:Result<(),Error>)
+    requires 26<=ct@.len()<=61466,
+    ensures confirmed::<P>(ct@,final(io).received().skip(old(io).received().len() as int),
+        final(io).observed().skip(old(io).observed().len() as int),
+        final(io).log().skip(old(io).log().len() as int),result),
+        prefix_calls(old(io).log(),final(io).log()), prefix(old(io).received(),final(io).received()), prefix(old(io).observed(),final(io).observed()),
+{
+    let ghost h=io.log();
+    let ghost rx=io.received();
+    let ghost tx=io.observed();
+    assert(rx.take(rx.len() as int) =~= rx);
+    if let Err(e)=write_frame(io,ct,61440+26) {
+        assert(io.received().skip(rx.len() as int) =~= Seq::<u8>::empty());
+        assert(io.observed().take(tx.len() as int) =~= tx);
+        return Err(e);
+    }
+    proof {
+        assert(io.observed().take(tx.len() as int) =~= tx);
+        completed_write(ct@,io.observed().skip(tx.len() as int),61466,io.log().skip(h.len() as int));
+        assert(io.log() =~= h+committed(ct@));
+    }
+    let mut receipt=[0u8;32];
+    let read=read_frame(io,&mut receipt,32);
+    proof {
+        let w=io.received().skip(rx.len() as int);
+        assert(io.received().take(rx.len() as int) =~= rx);
+        assert(io.log().skip(h.len() as int) =~= committed(ct@)+reads(w,32,32,read));
+        assert(io.log().take(h.len() as int) =~= h);
+    }
+    let received=match read {Ok(n)=>n,Err(e)=>return Err(e)};
+    let digest=P::sha256(ct);
+    proof {
+        let w=io.received().skip(rx.len() as int);
+        assert(w =~= frame(receipt@.take(received as int)));
+        if received==32 {
+            assert(receipt@.take(32) =~= receipt@);
+            assert(w.skip(4) =~= receipt@);
+            assert(frame(digest@).skip(4) =~= digest@);
+        }
+    }
+    if received!=32 || !crate::same_digest(&receipt,&digest) {return Err(Error::Protocol);}
+    Ok(())
+}
+
+pub open spec fn canonical<C:nk::Primitives>(ch:Channel<C>,w:Seq<u8>,q:u32)->bool {
+    &&& size_ok(w,q)
+    &&& ch.incoming(w.skip(4))==Some(dummy::dummy(dummy::Role::Request,(w.len()-20) as nat))
+}
+pub open spec fn ciphertext<C:nk::Primitives>(ch:Channel<C>,body:nat)->Seq<u8> {
+    C::seal_model(ch.send_key(),0,Seq::empty(),dummy::dummy(dummy::Role::Response,10+body))
+}
+
+// Ghost witnesses identify the exact frame read before a release, and the
+// receipt bytes read after a successful response flush.
+pub struct Cut { pub request:Seq<u8>,pub response:Option<nat> }
+pub open spec fn synthetic<P:server::Primitives,C:nk::Primitives>(ch:Channel<C>,q:u32,r:u32,
+    rx:Seq<u8>,tx:Seq<u8>,ops:Calls,releases:Seq<Option<usize>>,cut:Cut,result:Result<(),Error>)->bool {
+    let w=cut.request;
+    let fresh=!ch.failed() && !ch.receive_used() && !ch.send_used();
+    &&& fresh && canonical(ch,w,q) ==> releases.len()==1
+    &&& fresh && releases.len()==1 && releases[0].is_some() && releases[0].unwrap()<=r ==> cut.response==Some(releases[0].unwrap() as nat)
+    &&& releases.len()<=1
+    &&& releases.len()==1 ==> canonical(ch,w,q)
+    &&& match cut.response {
+        None=>rx==w && tx.len()==0 && stopped(w,ops,q,result),
+        Some(n)=>{
+            let ct=ciphertext(ch,n);
+            &&& releases==seq![Some(n as usize)] && n<=r && ct.len()==26+n
+            &&& ops.len()>=request_ops(w).len() && rx.len()>=w.len()
+            &&& rx.take(w.len() as int)==w && ops.take(request_ops(w).len() as int)==request_ops(w)
+            &&& confirmed::<P>(ct,rx.skip(w.len() as int),tx,ops.skip(request_ops(w).len() as int),result)
+        },
+    }
+}
+pub struct End { pub result:Result<(),Error>, pub cut:Ghost<Cut> }
+
+// Called by the trusted session runner only. Input, release and response use
+// the same stream and the same consumed transport throughout this call.
+fn exchange<I:Io,P:server::Primitives,C:nk::Primitives,L:Release>(
+    sealed:Established<Channel<C>>,io:&mut I,length:&mut L,q:u32,r:u32,
+)->(out:End)
+    requires q<=61440,r<=61440,
+    ensures prefix_calls(old(io).log(),final(io).log()),prefix(old(io).received(),final(io).received()),
+        prefix(old(io).observed(),final(io).observed()),
+        old(length).answers()==final(length).answers().take(old(length).answers().len() as int),
+        synthetic::<P,C>(sealed.state(),q,r,
+            final(io).received().skip(old(io).received().len() as int),
+            final(io).observed().skip(old(io).observed().len() as int),
+            final(io).log().skip(old(io).log().len() as int),
+            final(length).answers().skip(old(length).answers().len() as int),out.cut@,out.result),
+{
+    let ghost past=length.answers();
+    assert(past.take(past.len() as int) =~= past);
+    let ghost rx=io.received();
+    let ghost tx=io.observed();
+    let ghost h=io.log();
+    let mut wire=vec![0u8;61440+26];
+    let read=read_frame(io,&mut wire,61440+26);
+    let ghost request=io.received().skip(rx.len() as int);
+    let cut=Ghost(Cut{request,response:None});
+    proof {
+        assert(io.log().take(h.len() as int) =~= h);
+        assert(io.received().take(rx.len() as int) =~= rx);
+        assert(io.observed().take(tx.len() as int) =~= tx);
+        assert(io.log().skip(h.len() as int) =~= request_ops(request));
+        assert(io.observed().skip(tx.len() as int) =~= Seq::<u8>::empty());
+    }
+    let size=match read {Ok(n)=>n,Err(e)=>return End{result:Err(e),cut}};
+    if size<25 || size>q as usize+25 {return End{result:Err(Error::Protocol),cut};}
+    proof {
+        assert(request =~= frame(wire@.take(size as int)));
+        assert(request.skip(4) =~= wire@.take(size as int));
+        dummy::envelopes((size-16) as nat,q as usize);
+    }
+    let mut ch=sealed.transport;
+    let mut private=vec![0u8;size-16];
+    let n=match ch.open_once(&wire[..size],&mut private) {
+        Ok(n)=>n,Err(e)=>return End{result:Err(Error::Channel(e)),cut},
+    };
+    assert(private@.take(n as int) =~= private@);
+    assert(sealed.state().incoming(request.skip(4))==Some(private@));
+    if n!=size-16 || !records::validate_request(&private,q as usize) {
+        return End{result:Err(Error::Channel(Failure::Protocol)),cut};
+    }
+    let expected=dummy::from_length(dummy::Role::Request,n);
+    if !policy::same_bytes(&private,&expected) {return End{result:Err(Error::Protocol),cut};}
+    proof {
+        assert(request =~= frame(wire@.take(size as int)));
+        assert(request.skip(4) =~= wire@.take(size as int));
+        assert(private@.take(n as int) =~= private@);
+        assert(canonical(sealed.state(),request,q));
+    }
+    let released=length.take();
+    assert(length.answers().take(past.len() as int) =~= past);
+    assert(length.answers().skip(past.len() as int) =~= seq![released]);
+    let body=match released {
+        Some(n) if n<=r as usize=>n,_=>return End{result:Err(Error::Protocol),cut},
+    };
+    let mut framed=[0u8;61440+30];
+    let end=match dummy::send(dummy::Role::Response,&mut ch,body+26,&mut framed) {
+        Ok(n)=>n,Err(e)=>return End{result:Err(Error::Channel(e)),cut},
+    };
+    let ghost c=ciphertext(sealed.state(),body as nat);
+    assert(framed@.take(end as int)==crate::packet_game::packet_frame(c));
+    assert(crate::packet_game::packet_frame(c).skip(4) =~= c);
+    let ct=&framed[4..end];
+    proof {
+        assert(ct@ =~= ciphertext(sealed.state(),body as nat));
+    }
+    let ghost read_end=io.received();
+    let ghost op_end=io.log();
+    let result=finish::<I,P>(io,ct);
+    proof {
+        assert(io.log().take(h.len() as int) =~= h);
+        assert(io.received().take(rx.len() as int) =~= rx);
+        assert(io.log().skip(h.len() as int).take(request_ops(request).len() as int) =~= request_ops(request));
+        assert(io.log().skip(h.len() as int).skip(request_ops(request).len() as int) =~= io.log().skip(op_end.len() as int));
+        assert(io.received().skip(rx.len() as int).take(request.len() as int) =~= request);
+        assert(io.received().skip(rx.len() as int).skip(request.len() as int) =~= io.received().skip(read_end.len() as int));
+    }
+    End{result,cut:Ghost(Cut{request,response:Some(body as nat)})}
+}
+// The witness is an erased projection for the proof. Neither the public
+// scheduler nor the length source can recover the channel or request from it.
+pub struct Used<C:nk::Primitives> {
+    pub channel:Channel<C>,pub offer:Seq<u8>,pub second:Seq<u8>,
+    pub input:Seq<u8>,pub output:Seq<u8>,pub ops:Calls,pub cut:Cut,
+}
+pub struct SessionEnd<C:nk::Primitives> { pub result:Result<(),Error>,pub used:Ghost<Option<Used<C>>> }
+
+pub fn run<I:Io,P:server::Primitives<Handshake=nk::Handshake<C>>,C:nk::Primitives,L:Release>(
+    epoch:Epoch<P>,io:&mut I,length:&mut L,
+)->(out:SessionEnd<C>)
+    ensures match out.used@ {
+        None=>out.result.is_err() && final(length).answers()==old(length).answers(),
+        Some(u)=> {
+            let caps=epoch.limits();
+            let rx=final(io).received().skip(u.input.len() as int);
+            let tx=final(io).observed().skip(u.output.len() as int);
+            let ops=final(io).log().skip(u.ops.len() as int);
+            let releases=final(length).answers().skip(old(length).answers().len() as int);
+            &&& !u.channel.failed() && !u.channel.receive_used() && !u.channel.send_used()
+            &&& u.output==old(io).observed()+frame(u.offer)+frame(u.second)
+            &&& prefix(u.input,final(io).received()) && prefix(u.output,final(io).observed()) && prefix_calls(u.ops,final(io).log())
+            &&& u.ops==old(io).log()+handshake_calls(u.input.skip(old(io).received().len() as int).skip(4).take(32),
+                u.offer,u.channel.transcript()[0],u.second)
+            &&& prefix(old(io).received(),u.input)
+            &&& established::<P>(u.channel,u.offer,u.second,u.input.skip(old(io).received().len() as int),epoch.release(),caps.0,caps.1)
+            &&& synthetic::<P,C>(u.channel,caps.0,caps.1,rx,tx,ops,releases,u.cut,out.result)
+            &&& explained::<P>(caps.0,caps.1,ops,match u.cut.response {Some(n)=>Some(ciphertext(u.channel,n)),None=>None},out.result)
+        },
+    }
+{
+    let (q,r)=(epoch.request,epoch.response);
+    if q>61440 || r>61440 {return SessionEnd{result:Err(Error::Protocol),used:Ghost(None)};}
+    let pre=respond(epoch,io);
+    let sealed=match pre.result {
+        Err(e)=>return SessionEnd{result:Err(e),used:Ghost(None)},Ok(s)=>s,
+    };
+    let ghost input=io.received();let ghost output=io.observed();let ghost history=io.log();
+    let ghost offer=pre.events@[0].bytes();let ghost second=pre.events@[1].bytes();
+    proof {
+        reveal_with_fuel(framed,3);
+        assert(pre.events@.drop_last().drop_last() =~= Seq::<Emission<Channel<C>>>::empty());
+        assert(framed(pre.events@) =~= frame(offer)+frame(second));
+        assert(output =~= old(io).observed()+frame(offer)+frame(second));
+    }
+    let end=exchange::<I,P,C,L>(sealed,io,length,q,r);
+    let ghost w=end.cut@.request;
+    let ghost ops=io.log().skip(history.len() as int);
+    let ghost rx=io.received().skip(input.len() as int);
+    let ghost tx=io.observed().skip(output.len() as int);
+    proof {
+        match end.cut@.response {
+            None=>before_reply::<P>(q,r,ops,end.result,w),
+            Some(n)=>{
+                let ct=ciphertext(sealed.state(),n);
+                let rs=request_ops(w);
+                let tail=ops.skip(rs.len() as int);
+                assert(ops =~= rs+tail);
+                after_reply::<P>(q,r,ops,end.result,w,ct,rx.skip(w.len() as int),tx,tail);
+            }
+        }
+    }
+    SessionEnd{result:end.result,used:Ghost(Some(Used{channel:sealed.state(),offer,second,input,output,ops:history,cut:end.cut@}))}
+}
+
+}
+}

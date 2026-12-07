@@ -1,0 +1,78 @@
+/// The retained value and its true size are available only in erased proofs.
+pub open spec fn pending(&self,socket:usize)->Option<Produced<H>> {
+    if socket<self.seats().len() {
+        match self.seats()[socket as int].account() {Account::Active(w)=>w.prepared(),_=>None}
+    } else {None}
+}
+fn has_prepared(&self,socket:usize)->(present:bool)
+    ensures present==self.pending(socket).is_some(),
+{
+    if socket>=self.seats.len() {return false;}
+    match &self.seats[socket].account {Account::Active(w)=>w.prepared.is_some(),_=>false}
+}
+
+pub open spec fn preparation(&self,prior:&Self,socket:usize,did:bool)->bool {
+    &&& self.valid() && did==prior.response_due(socket)
+    &&& self.hub()==prior.hub() && self.flights()==prior.flights() && self.servers()==prior.servers()
+    &&& self.seats().len()==prior.seats().len()
+    &&& (forall|i:int| 0<=i<prior.seats().len() && i!=socket ==> #[trigger] self.seats()[i]==prior.seats()[i])
+    &&& (!did ==> *self==*prior)
+    &&& (did ==> {
+        let w=self.seats()[socket as int].account()->Active_0;
+        let initial=prior.seats()[socket as int].account()->Active_0;
+        let p=self.pending(socket).unwrap();
+        &&& self.seats()[socket as int].account() is Active && self.pending(socket).is_some()
+        &&& w.order()==initial.order() && w.grant()==initial.grant() && w.attempted_response()
+        &&& self.seats()[socket as int].port()==prior.seats()[socket as int].port()
+        &&& w.request_write()==initial.request_write() && w.response().is_none()
+        &&& p.before()==prior.handler() && p.valid(w.order().request(),w.order().ep().response)
+        &&& self.handler().calls()==prior.handler().calls().push((w.order().request().skip(9),p.output(),p.completion()))
+    })
+}
+
+/// Run one eligible private producer and retain its genuine result on its own
+/// authenticated seat. It stays there even if another seat invokes the handler.
+pub fn prepare_response(&mut self,socket:usize)->(did:bool)
+    requires old(self).valid(),
+    ensures final(self).preparation(old(self),socket,did), PREDICTION_KEPT
+{
+    if !self.response_ready(socket) {return false;}
+    let Account::Active(w)=&mut self.seats[socket].account else{unreachable!()};
+    w.answered=true;
+    let p=owned_records::produce(&mut self.handler,&w.order.request,w.order.ep.response);
+    w.prepared=Some(p);
+    proof {self.keep(old(self),Some(socket));self.establish();}
+    true
+}
+
+pub open spec fn prepared_return(&self,prior:&Self,socket:usize,out:Outcome)->bool {
+    &&& self.valid() && self.handler()==prior.handler() && self.flights()==prior.flights()
+    &&& self.seats().len()==prior.seats().len() && self.servers()==prior.servers()
+    &&& (forall|i:int| 0<=i<prior.seats().len() && i!=socket ==> #[trigger] self.seats()[i]==prior.seats()[i])
+    &&& prior.log().is_prefix_of(self.log()) && prior.raw().is_prefix_of(self.raw())
+    &&& prior.log().len()<=self.log().len()<=prior.log().len()+1
+    &&& self.raw().len()-prior.raw().len()==self.log().len()-prior.log().len()
+    &&& (prior.pending(socket).is_none() ==> *self==*prior && out==Outcome::Waiting)
+    &&& (prior.pending(socket) matches Some(p) ==> {
+        let w=self.seats()[socket as int].account()->Active_0;
+        let initial=prior.seats()[socket as int].account()->Active_0;
+        &&& self.seats()[socket as int].account() is Active && self.pending(socket).is_none()
+        &&& w.attempted_response() && w.order().ep()==initial.order().ep() && w.order().request()==initial.order().request()
+        &&& w.order().cut()==initial.order().cut() && w.grant()==initial.grant()
+        &&& w.order().socket()==initial.order().socket() && w.order().ciphertext()==initial.order().ciphertext()
+        &&& self.seats()[socket as int].port()==prior.seats()[socket as int].port()
+        &&& (out==Outcome::Waiting)==(self.log()==prior.log())
+        &&& (self.log().len()>prior.log().len() ==> {
+            let row=self.log().last();
+            &&& row.0==Call{channel:Input::ResponderSend,context:w.order().ep().context,session:0}
+            &&& (row.1 matches Payload::Response(v,false) && v@==SUBMISSION_OPERAND)
+            &&& (out==Outcome::Published)==(row.2 is Cipher)
+            &&& (out==Outcome::Silent)==(row.2==Answer::Quiet)
+        })
+        &&& (out==Outcome::Published ==> {
+            let r=w.response().unwrap();
+            &&& w.response().is_some() && r.produced()==p && r.cut()==self.log()
+            &&& r.valid(w.order(),w.grant().unwrap())
+        })
+    })
+}

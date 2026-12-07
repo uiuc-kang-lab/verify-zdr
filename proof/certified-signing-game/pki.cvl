@@ -1,0 +1,20 @@
+type keyseed [large, fixed].
+type pkey [bounded].
+type skey [bounded].
+type signature.
+type hashkey [large, fixed].
+type digest384 [fixed].
+proba Psign.
+proba Pkeycoll.
+proba Psha384.
+expand UF_CMA_proba_signature(keyseed,pkey,skey,digest384,signature,skgen,pkgen,sign,check,Psign,Pkeycoll).
+expand CollisionResistant_hash_1(hashkey,bitstring,digest384,H,hash_oracle,Psha384).
+fun subject(bitstring):pkey.
+
+letfun authorized_child(k:pkey,tbs:bitstring) = subject(tbs) = k.
+letfun issue(hk:hashkey,seed:keyseed,m:bitstring) = sign(H(hk,m),skgen(seed)).
+letfun valid_path(hk:hashkey,root:pkey,c:bitstring,cs:signature,d:bitstring,ds:signature,m:bitstring,ms:signature) =
+  if check(H(hk,c),root,cs) then
+    if check(H(hk,d),subject(c),ds) then check(H(hk,m),subject(d),ms)
+    else false
+  else false.

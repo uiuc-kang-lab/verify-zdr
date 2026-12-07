@@ -1,0 +1,70 @@
+{
+  "article_threads": 1,
+  "exports_sha256": {
+    "base.vir": "fa40ab19f49adf50b6ad73f7d4c6d87c93c7edd40939a976950a690d16635205",
+    "confined_boundary.vir": "12ad78ef44daf26f19fdff2ab08c910976f45425ec22f64e620d39c8a3f1ea9b",
+    "libconfined_boundary.rlib": "e6a2c2766dc322c8c56b1fdd99e2e35430948a233de7aa8e87de3057eeaae674",
+    "libprivacy_base.rlib": "26aa3f4a23cb79a33bf275fbd2c0078ce4a7c9272fb03f436971d1979ad1ff8f",
+    "libroster.rlib": "a35af267dbf3af6927aa4372cfe5b98732d2e4943ca305d946c8322c73ebe7b4",
+    "roster.vir": "51f89d9a070f32468383ed0ba2f5491b59aa147d834c67635f3fe1196ed9f59e"
+  },
+  "inputs_sha256": {
+    "proof/padded-first-ddh-weighted-transfer/check.py": "d445e6245f5779e1ec3b5742e0741ad980aba5b5cddfdd3ac45856d5cea21e88",
+    "proof/padded-first-ddh-weighted-transfer/original.rs": "9b8672edc4781f26d106196aa723258dd71da4ca43b418dc1368457cd61b83fb",
+    "proof/padded-first-ddh-weighted-transfer/sum_tools.rs": "fda7f98d3da93e222610430967cb5001ce073ba9fb7a2da502d687810b2270d8",
+    "proof/padded-first-ddh-weighted-transfer/weighted.rs": "0c720f935779aa719a746f6e15a3566ea77d0ac90f02f3d48dae627f2a7fd581",
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-public-salt-extract/evidence.json": "e28608581125894d3694d14debfba7ab993783d04a41d12515f0c68f98309444",
+    "proof/padded-public-salt-extract/extract.rs": "55908fe0a29b4c32478f193118c12d517ca1d7f5509ab54a03e4e26cbcb50ff5",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-source-bracket-credit/evidence.json": "d5b1f723536d5db028bfc53d2199d36896adaff9945697d8f546e0683451d682",
+    "proof/public-key-sampling/quotient-evidence.json": "8f845f14e3e64c5f0799aa02eda45b4039a36d26de9a22dbde4e23f110c3f453",
+    "proof/public-key-sampling/rfc7748_quotient.ml": "3e5fddb390003f284041badfaa0ee2ff2bf592293f0f74b8cbbd0888e1032ec8",
+    "proof/public-key-sampling/rfc7748_quotient_bytes.ml": "78630972c0a422412709d8b0bac5267aefa8aaac2a355eef976e9c67b4cb3778",
+    "proof/x25519-signed-class-variation/check.py": "e0ef88c2edd94b37ebb44401acaca28190a55b4f21a7590c803b16572ac783f1",
+    "proof/x25519-signed-class-variation/evidence.json": "323d56056dd7bad8e26ff8ad25177c30aa2c0368d9ae5980869158e912797c56",
+    "proof/x25519-signed-class-variation/variation.rs": "ed679b1fe666b496c4df5ce6d3e838be9a45186f732b55c7d012ead68f10a080",
+    "tee/boundary/src/public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "replace_original_weights_with_equal_context_weights",
+      "target": "weighted_transfer"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "charge_one_DDH_endpoint",
+      "target": "weighted_transfer"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "substitute_the_next_original_reference_ticket",
+      "target": "reached_leaf"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 71
+}

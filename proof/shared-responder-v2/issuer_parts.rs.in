@@ -1,0 +1,39 @@
+// One exclusive borrow of each existing component permits private application
+// progress while the enrolled source uses this dispatcher's own roster.
+struct IssuerParts<'run,'held,A,S:measured_server::Primitives,K:nk::Primitives,F:Handler>{
+    source:owned::SourceLoan<'run,'held>,app:&'held mut A,rows:&'held mut Vec<(usize,Enrollment<S,K,F>)>,
+}
+impl<'run,'held,A,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>
+    IssuerParts<'run,'held,A,S,K,F>{
+    closed spec fn roster(&self)->owned::Roster{self.source.actual()}
+    closed spec fn application(&self)->A{*self.app}
+    closed spec fn rows(&self)->Seq<(usize,Enrollment<S,K,F>)>{self.rows@}
+    #[verifier::prophetic]
+    closed spec fn returned_roster(self)->owned::Roster{self.source.returned()}
+    #[verifier::prophetic]
+    closed spec fn returned_app(self)->A{*final(self.app)}
+    #[verifier::prophetic]
+    closed spec fn returned_rows(self)->Seq<(usize,Enrollment<S,K,F>)>{final(self.rows)@}
+    fn scheduler(&mut self)->(r:&mut A)
+        ensures *r==old(self).application(),*final(r)==final(self).application(),
+            final(self).roster()==old(self).roster(),final(self).rows()==old(self).rows(),
+    {self.app}
+    fn allocate(&mut self,owner:usize,epoch:measured::Epoch<S>,k:K,handler:F,challenge:[u8;32])
+        ->(out:Option<(owned::SourceQueued<'run,S,F>,owned::Peer<K>)>)
+        requires handler.ready(),
+        ensures final(self).application()==old(self).application(),final(self).rows()==old(self).rows(),
+            final(self).roster().list()==old(self).roster().list(),
+            final(self).roster().serial() as int==old(self).roster().serial() as int+if out.is_some(){1int}else{0int},
+            out.is_some()==(owner<old(self).roster().list().len() && old(self).roster().list()[owner as int]
+                && old(self).roster().serial()<u64::MAX),
+            out matches Some((q,p)) ==> q.enrolled().who()==(owned::Label{client:owner,attempt:old(self).roster().serial()})
+                && p.who()==q.enrolled().who() && q.enrolled().producer()==handler && q.enrolled().configured()==epoch && q.challenge()==challenge,
+    {self.source.allocate(owner,epoch,k,handler,challenge)}
+    fn certify(&self,seat:owned::SourceSeat<'run>,v:owned::SourceCompleted<'run,S,K,F>)
+        ->(out:Option<owned::SourceAuthorized<'run,S,K,F>>)
+        requires owned::source_record::<S,K,F>(v.original(),v.worker(),v.first(),v.second()),v.original().producer().ready(),
+        ensures out.is_some()==(v.address()==seat.address() && owned::roster_authorizes(self.roster(),v.worker().who())),
+            out matches Some(a) ==> a.valid() && a.finished()==v && a.members()==self.roster().list()
+                && a.serial()==self.roster().serial() && a.finished().address()==seat.address(),
+    {self.source.certify(seat,v)}
+}

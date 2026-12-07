@@ -1,0 +1,32 @@
+pub fn canonical_cases(d:&Deployment){
+    use confined_boundary::effects::{Io,measured_prelude::{self as measured,owned}};
+    struct Sink(usize,usize);
+    impl Io for Sink{
+        fn read_exact(&mut self,_:&mut[u8])->bool{panic!("unexpected read")}
+        fn write_all(&mut self,b:&[u8])->bool{self.0+=b.len();true}
+        fn flush(&mut self)->bool{self.1+=1;true}
+    }
+    struct Private;
+    impl Handler for Private{fn invoke(&mut self,_:&[u8],_:&mut[u8])->Completion{panic!("unexpected invocation")}}
+    for swap in [false,true]{
+        let mut issuer_a=Marker{count:0,refuse:false};let mut issuer_b=Marker{count:0,refuse:false};
+        let ep_a=channel::server_primitives(&mut issuer_a,Box::new(DefaultResolver)).unwrap();
+        let ep_b=channel::server_primitives(&mut issuer_b,Box::new(DefaultResolver)).unwrap();
+        let client_a=noise::Primitives::new(Box::new(Coins(32))).unwrap();
+        let client_b=noise::Primitives::new(Box::new(Coins(36))).unwrap();
+        let mut run=APP_CRATE::Enrollments::new(17u32,vec![false,true]);
+        let mut io=Sink(0,0);
+        let expected=owned::with_source_rows(|factory|APP_CRATE::canonical_probe(&mut run,factory,
+            (measured::provision(ep_a,*d,256,256),client_a,Private),
+            (measured::provision(ep_b,*d,256,256),client_b,Private),
+            |client,w|{
+                let o=confined_boundary::offer::decode(w).unwrap();
+                let mut first=[0u8;48];let _i=owned::begin(client,o.key,o.evidence[..32].try_into().unwrap(),&mut first).unwrap();
+                first
+            },&mut io,swap));
+        assert_eq!(expected,(!swap,!swap,19));
+        assert_eq!(io.1,4);assert!(io.0>104);
+        drop(run);
+        assert_eq!(issuer_a.count,1);assert_eq!(issuer_b.count,1);
+    }
+}

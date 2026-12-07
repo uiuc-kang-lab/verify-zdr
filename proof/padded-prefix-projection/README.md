@@ -1,0 +1,7 @@
+# Executable public packet prefix
+
+For a ciphertext of at most `u32::MAX` bytes and a cut within its framed length, `project` returns exactly the first `cut` bytes of the authenticated packet model’s `packet_frame`. For cuts zero through four it derives only the requested big-endian length bytes from slice metadata. For larger cuts its body loop receives only the first `cut - 4` ciphertext bytes. The routine reserves space for the requested output and writes each output byte once. [Observer](projection.rs) · [Packet frame](../../tee/boundary/src/packet_game.rs)
+
+The verified counts are `min(cut, 4)` generated header bytes, `cut - min(cut, 4)` copied ciphertext bytes, and `cut` total output writes. They count source operations. Processor time, allocator behavior, encryption, and construction of the input ciphertext fall outside this accounting. The caller supplies the public observation cut.
+
+Run `python3 -B proof/padded-prefix-projection/check.py EXPORTS` in the pinned Verus environment with the authenticated boundary exports used by the packet-submission qualifier. The checker verifies and compiles the observer, exercises 28 native calls against independently framed bytes, and confirms rejection of suffix substitution, a reversed header byte, and incorrect body or output counts. The independent framing in the native test supplies its expected value. [Checker](check.py) · [Native cases](native.rs) · [Receipt](evidence.json)

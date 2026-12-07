@@ -1,0 +1,28 @@
+    pub(crate) fn acknowledge<'b,'p,'m,'w,C:client::Primitives,G:RawPort,V:measured_server::Primitives,D:ModelDigest,
+        H:Checkpoint,P:PrivatePort<H>>(&mut self,slot:usize,
+        parts:&mut IssuerParts<'run,'b,Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F>)->(ok:bool)
+        requires old(parts).application().valid(),
+        ensures final(parts).application().valid(),final(parts).roster()==old(parts).roster(),final(parts).rows()==old(parts).rows(),
+            ok==(slot<old(self).records().len() && (old(self).records()[slot as int] matches Row::Bound(ctx,Some(t),_)
+                && t.address()==(slot,ctx) && (old(parts).application().flights().at(ctx) matches Some(f) && f.phase()==FlightPhase::Flush))),
+            if !ok {final(self).records()==old(self).records() && final(parts).application()==old(parts).application()}
+            else {let r=old(self).records()[slot as int];let ctx=r->Bound_0;
+                let at=final(parts).application().flights().at(ctx).unwrap();let before=old(parts).application().flights().at(ctx).unwrap();
+                &&& final(self).records()==old(self).records().update(slot as int,Row::Bound(ctx,None,r->Bound_2))
+                &&& final(parts).application().flights().at(ctx).is_some() && at.phase()==FlightPhase::Flushed
+                &&& at.origin()==before.origin() && at.offset()==before.offset()
+                &&& returned_socket_write::keeps(old(parts).application().flights(),final(parts).application().flights(),ctx)
+                &&& final(parts).application().log()==old(parts).application().log() && final(parts).application().seats()==old(parts).application().seats()
+            },
+    {
+        if slot>=self.rows.len(){return false;}
+        let Row::Bound(ctx,Some(token),_)=&self.rows[slot] else{return false;};
+        let ctx=*ctx;
+        if !token.belongs(slot,ctx) || !matches!(parts.app.external_phase(ctx),Some(FlightPhase::Flush)){return false;}
+        let mut held=Row::Closed;
+        core::mem::swap(&mut self.rows[slot],&mut held);
+        let Row::Bound(_,Some(token),cert)=held else{unreachable!()};
+        token.spend(parts);
+        self.rows.set(slot,Row::Bound(ctx,None,cert));
+        true
+    }

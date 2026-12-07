@@ -1,0 +1,572 @@
+{
+  "boundary_verified": 682,
+  "controls": [
+    "omit_unenrolled_mass",
+    "omit_packet_price",
+    "start_on_short_first_flight",
+    "charge_early_stop",
+    "ignore_left_probe_races",
+    "ignore_right_probe_races",
+    "lose_background_event_order",
+    "forget_publication_at_a_later_stop",
+    "publish_on_the_seal_marker",
+    "accept_another_workers_marker",
+    "treat_unobserved_acceptance_as_impossible",
+    "take_both_model_columns_from_real",
+    "count_unobserved_model_histories",
+    "discard_reached_policy_difference",
+    "use_sibling_final_octet_as_confirmation",
+    "ignore_adaptive_history_on_right",
+    "advance_another_receipt",
+    "publish_at_internal_verdict",
+    "infer_local_return_from_credit",
+    "ignore_unresolved_receipt_outcomes",
+    "confirm_from_forwarding_only",
+    "use_real_population_scale_twice",
+    "discard_no_subtree_cost",
+    "ignore_opposing_prefix_residuals",
+    "drop_joint_history_residual",
+    "treat_every_prefix_split_as_free",
+    "reverse_surplus_predicate",
+    "discard_exterior_test",
+    "use_left_denominator_twice",
+    "ignore_row_mass_change",
+    "ignore_crossed_observations",
+    "give_each_seed_pair_one_tape",
+    "omit_context_weight",
+    "omit_physical_issuer_risk",
+    "reuse_discarded_byte",
+    "drop_unconsumed_tail",
+    "ignore_issuer_challenge",
+    "accept_crossed_second_flight",
+    "seal_request_with_response_key",
+    "omit_interleaved_issuer_risk",
+    "discard_pending_grants_on_packet"
+  ],
+  "exports_sha256": {
+    "base.vir": "635a88c137c38bedbccece22c6e36b91d197b84af82f56107758b68827da8086",
+    "confined_boundary.vir": "fdb0fb231e70741e2c6c50c7434c8c212272705aa5e1b6b5a4bfab18a3e36a00",
+    "libconfined_boundary.rlib": "86437eaea3c2930a58080b648a98c58b33d22fc838237a875a90237af31767f1",
+    "libprivacy_base.rlib": "53c0a82990fc0e47470f6991faca506742c309bb6255e66acb4da17b26bbfde4",
+    "libroster.rlib": "46d8d54873557c62c58f91e613298ddd55cd11f530fab31e2d815b1a27d39e17",
+    "roster.vir": "a3446bb5b4ebeb02837e872762f560ff5a67e6167b69aea1ca3474dafba37edd"
+  },
+  "flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "inputs_sha256": {
+    "proof/client-entropy/sampling.rs": "05370544bfb91e2f9623581f81843d03e4a5af15364d87aabcf477243815a4e1",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/issued-responder-flight/accepted.rs": "9dac14901cf404374eff68b6bb14bcbbdaebbe4444ec281f9a48a7af122b79fb",
+    "proof/nsm-failed-issuance/prefix.rs": "7cce45a03d4e3d873c82fea6b656a59f33245730669a000a0926e638498705c8",
+    "proof/nsm-failed-issuance/projection.py": "1660394a20d3b99e2163dcb9d21b77e4233d047dfe1f5821c48efefa93343af0",
+    "proof/padded-arm64/service.in": "5ffcead9faf00da4d24dd8af8100daaeb4eb564bbbe297767bdfd15f18ee40d1",
+    "proof/padded-causal-exhaustion/application.rs": "c3e41aefb4330e1769efa8c90db1bd9f20f58bdccb22a052b3d035f37ed0e381",
+    "proof/padded-causal-exhaustion/exhaustion.rs": "2e5834a79a1ae0743ea225d5fbea9237b2530618f8cbcd5bf63eaf26c577a531",
+    "proof/padded-causal-exhaustion/failed.rs": "910615d5b7bc9e66199bc4f5401a086839cf4870a96fa7ca94f8f2e30e0d7696",
+    "proof/padded-causal-exhaustion/stage.py": "64e7d646e8cbf90fa900b9b851a90c5f4f5ea1ef286eb6e556d27e1664cb2e07",
+    "proof/padded-channel-operations/operations.rs": "3e2c83fbae4c0f9401b2cb2e98a8468d7fdaf8346e6556023da28f3551df637e",
+    "proof/padded-continuation-port/buffer.rs": "75158599a39b6c875ac7fc0202f518366b4a2d41fa6a06a64d9d2de714d78656",
+    "proof/padded-continuation-port/check.py": "86770af4b2dbefa9da5ccaa57b70395ff0e0fa462b3a90ff71cdee2710cd5ef1",
+    "proof/padded-continuation-port/split.rs": "d98f3083d30f552d0d1970607fd674243585c372047afd59ab81d1206da2f07c",
+    "proof/padded-continuation-registry/registry.rs": "1674b2fa6407ffadeabfd40dfcd1572a2f6f0d12af90a59ba2a6ef3c6b31273f",
+    "proof/padded-cutoff-schedule/native.py": "7242d55253e4e80a7ae0bb4d8e290d7e50d2742814c6325cdea5414dede82a61",
+    "proof/padded-delayed-honest-request/delayed.rs": "2803203ec233edb73a876745ef6c7d8ebb8df977b7700970e8391c48af3deaa3",
+    "proof/padded-delayed-request/delayed.rs": "0904f0be713233e44e93ef28d02aa197ddcb6c657993f7906e4e8a2539c5bdf7",
+    "proof/padded-delivery-receipt/receipt.rs": "510e220664247fb11936e7b82fffbb112c2578a404845bdd3f3794aec7bc5d80",
+    "proof/padded-eager-confirmation/confirmation.rs": "7d5c4bc3abf47772eb4b65a101b8c7f1c668b5356a3193aec21a0960566b2fdb",
+    "proof/padded-eager-confirmation/stage.py": "6b10c8c438b236282319365a2815e453f5d38056329547c4b636eececb191320",
+    "proof/padded-eager-simulator/advantage.rs": "9f9889150f07eebd3b8d75393a41c37b3798357a4889f500aae6dcff180c7307",
+    "proof/padded-eager-simulator/check.py": "14ab56136da419afaad4cafb16d2ccf0af4708fd2a64cfb604493a01c9c037a5",
+    "proof/padded-eager-simulator/eager.rs": "6c38dd5dd6b229a572a734b9fb90c68866949fd0baa905d45b5eca7b68c37bdc",
+    "proof/padded-exact-fill-order/order.rs": "a95d3961f60f072665e1f1644ca46d461137dbbac92a9e9dee1007aaf394bcf3",
+    "proof/padded-exponent-sampling/tickets.rs": "89244a460d5865ec295888395d6b267e687bb1388dabe35b1c2221491d67a4bd",
+    "proof/padded-interleaved-application/check.py": "faacab932560e37959b08b55b5c8dcafbcd6052e46aaf5ad87e91b2769d59147",
+    "proof/padded-interleaved-application/frame_backend.rs": "413e70bfb1009b321d68b712a5481eb6d58092e705aae38d1391df5cedd54bf9",
+    "proof/padded-interleaved-application/interleaved.rs": "937be60d1e7185add4eabf6be311f87b846580f39361d4c2abfac25518a8a7ce",
+    "proof/padded-interleaved-application/retry.rs": "ec507e4a02e90697fcd6d8bdae3f1e517d66333ed502666d58d8e1a89aee0268",
+    "proof/padded-interleaved-roster/hybrid.rs": "411d38d3fc1a7ec8dac6023942cc76a9a5d5cfbaddb20fd2b377d3b94ebbcc7b",
+    "proof/padded-interleaved-roster/machine.rs": "d38b417cca5abca20103f8c4abe544e15211b4608df79dc2cce680ef6a537383",
+    "proof/padded-interleaved-roster/normalized.rs": "7a3e366d5a16461d754d22074c352e82b1e2b036bc3c514453f0677d5969c7bf",
+    "proof/padded-interleaved-roster/tester.rs": "713c6b47cdac65971daab1f7358375d01e8847040f0061e83850bfd0030419f0",
+    "proof/padded-joint-receipts/joint_view.rs": "ec2ac2a72ad2c5bbe429c67183c936489809c31fb08bf4078f4cd7cce653856d",
+    "proof/padded-joint-receipts/service.rs": "8387a60e8726a3d2e5f9a97e347400357c0e98968f262df1d8f5e6cf4b40ea49",
+    "proof/padded-joint-schedule/application.rs": "043790e1f4b982c61bf7648ae3bcc21f8f28f7141b688e1af63d5d7d2ce287df",
+    "proof/padded-joint-schedule/bound.rs": "ae9c4edcaf734622a27cf63a01adfddd2585eb587264e466aa60e12af652a579",
+    "proof/padded-joint-schedule/check.py": "3e4fd9003645d167c8df99e6e552e5035e8113ec0022afb44896c041f7e6e8e2",
+    "proof/padded-joint-schedule/ideal.rs": "c6f627a89da29317e4f07a709b3d6afb339d7d030f1f462a93e0c445d25375c9",
+    "proof/padded-joint-schedule/network_ideal.rs": "0073e828d3e7f1f0052d5108d4dcc38067ac3858d5631e3468cf46842be803ec",
+    "proof/padded-joint-schedule/population.rs": "a9d1e0c311b51b18083b934d3b8aa4e809bfcd0ab058969bfd880649d0d14017",
+    "proof/padded-joint-schedule/public_frames.rs": "49dcee07288617f58e498d58065c35f57db2f17df1082a818a6ef68db1a6ea71",
+    "proof/padded-joint-schedule/schedule.rs": "c2997611c7cf933caff9e3d78c2a6f329f4ef1ca7ce156aee8f5f6ed7d62cc24",
+    "proof/padded-mixed-roster/mixed.rs": "68c703c9b7b2d9317f253af965af1df932987d49d183528fe8b1be3761af36a6",
+    "proof/padded-mixed-roster/price.rs": "cb03ab76023ba4a4d49200fc54eabb9e45a631de1aa88ecb7456b0480b46bd45",
+    "proof/padded-mixed-roster/work.rs": "7b7b593458c030315f2246d7e4f939b57a6b4188634a8363314771551f1c7b63",
+    "proof/padded-mixed-wait-application/actors.rs": "89ba13b1228a4263058fad7887ea9817256546d03f3268c4891b09552e69a54e",
+    "proof/padded-mixed-wait-application/application.rs": "f32de0639279c46022636339fbb7f6045f6592f00446a336ee5e119526cbb0db",
+    "proof/padded-mixed-wait-application/observer.rs": "8bfe6ecf00073d4ac7f49dfcce17b5e8abb054cb83fbbf12cd6e82835bddd698",
+    "proof/padded-mixed-wait-application/stage.py": "9162fe98a8343e6645e89a66a62f10e0a63b4f6cf9cec28802a5ca3acc365517",
+    "proof/padded-native-row-keys/keys.rs": "6f872c0d3ca906a706f507b6a68c52f30309790b65cb28b5dbc1bfe10c470a94",
+    "proof/padded-native-row-keys/raw.rs": "c244dbe2072fc503f20ac8591510da7de9c9f29a7d9754f274bc523fe13534e7",
+    "proof/padded-native-row-keys/stage.py": "711677f61cd5dbc5d8d5a19f5de27ef19ea7fe5ec825ae984d924db40d535ccd",
+    "proof/padded-original-demand/check.py": "7b0f3b80811cf1f46df4d7a2cbf6122cde60b8f67f2206f691095871d058f0d9",
+    "proof/padded-original-demand/demand.rs": "e172914d298a815b94a56050fcbd1d1a745641a42e507c16acc68c83bff2ce51",
+    "proof/padded-outstanding-read/check.py": "6cc8fba160f140cbcde7158f61eebeddabf600f68d644adf39fb51f01f195b48",
+    "proof/padded-outstanding-read/native.rs": "58fe6276766b660ffcb1f19d1d5170932a878d6752ae7ad55ec07ab42d581dbd",
+    "proof/padded-outstanding-read/pending.rs": "f52d45cdec4ab58724e001ac90f5c67d2c2cbe02e20b711c0de74400f4bf5eaf",
+    "proof/padded-prefix-projection/projection.rs": "fd636a8193f28a58433212f608cb205e7391224c76a6e7278692612031416862",
+    "proof/padded-private-return/check.py": "abdd85bbebcfd8133a837101b9d43b14a6aeb7e2277095cfb43a02c28b382486",
+    "proof/padded-private-return/private_return.rs": "8dcb12df2a93ab23853592f806d466966627152e38f0947d1962d701e7841d9c",
+    "proof/padded-profile-binding/stage.py": "83ff9af0bc2c70e49f1c60562cf7e6ca745f0ca82ecf3fefe5b2375cda418674",
+    "proof/padded-rank-entropy/rank.rs": "1794517144bd21739b8b9200a7119891b83bc1737767be13d070d4d9ed5f948a",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-rank-joint-law/law.rs": "027567e0ddda4d6fe298f936612c4525477d8f04981b54f502f121152a76c8ec",
+    "proof/padded-raw-application/check.py": "e7de526d925931216c43f16594440922486ac312c5152a6d72a45daeffbef326",
+    "proof/padded-raw-application/join.rs": "34f21efac393ed2718805bc68d8e6e4a5b83125a66cdcd6dd8e7e7a24b1b6570",
+    "proof/padded-raw-application/stage.py": "7b0954ec57e20d797282f0c9313582bd7ba280cee607da16e0a45c7ae59635e4",
+    "proof/padded-raw-exterior/exterior.rs": "a4eac31b7ca4fca7d844e0fb7f5029d01dc4451d36d2b04a6799f6477a4ed291",
+    "proof/padded-raw-history/check.py": "fd18f29c78db0fc19617b8ba13abb1d8850d6cbafdb8ea1988d55dfdaeafd1de",
+    "proof/padded-raw-history/experiment.rs": "8553e35f536bbe966c3f6b275fcc3fac78b565ad1d216abcc723b8cf7da2a1b0",
+    "proof/padded-raw-history/history.rs": "c49efe7c9d1bcb735ccca20cdf9cfe22f58f6a4c49ebf6fd73038fe514252c0c",
+    "proof/padded-raw-history/source.rs": "e2d0040cd94b8985336011bd4a92c1787db339a08623e758c0c68ef619c517a5",
+    "proof/padded-raw-return-driver/check.py": "462f40f84702bc2792285710cf0a6e3a0cc433c05c509394c1b49f033ca9dfa2",
+    "proof/padded-raw-return-driver/driver.rs": "9877fee2b1de94175a8fd1dd09f788b077c188241bbb64634b760ff766958a5e",
+    "proof/padded-receipt-read/observation.rs": "f99ee077ac7e505510fbd5adb5f522eb7a612272f70874b3f4a5eab463cc3d92",
+    "proof/padded-record/codec.rs": "9471e26dd2282bf044789b65f18bbd6bb4e53040f513d42662c70ab9b183b001",
+    "proof/padded-registry-reads/check.py": "7ce3e0f1cb9bd88c7af193035ae9782d20f2dfc46f1c5679730ebc9d79db0fa3",
+    "proof/padded-registry-reads/reads.rs": "c44abd096c334dc093dd276874240451f390af475b4cf9fb2c9364ace603a995",
+    "proof/padded-retry-application/retry.rs": "29ed0ff4d66967516e10b98fee4a0f4e198e0cb33fdfba297e06f13bea56929c",
+    "proof/padded-retry-selector/selector.rs": "11651723d9d030e2a635018f2cb14e03dbe9a09e6aded236f53bcdcd0dcbb94c",
+    "proof/padded-roster-advantage/application.rs": "bc6debb8f88e47554dad71d7105150dc3a18aed1557d5497543ab732711740af",
+    "proof/padded-roster-advantage/prices.rs": "d0bfbdaf839cb530df2cfd73dbd276888b287561a4a7613724e91f1c3a717283",
+    "proof/padded-roster-delivery/check.py": "9211b3e2fc8cc326584cd5379bcb1e3020c0fd4cb89d0b26b34e06dc634deb98",
+    "proof/padded-roster-delivery/delivery.rs": "f33dcabbf7d0f311bb556a30cd1d4c064ad47d883e4627baedc8b6a1cddf5049",
+    "proof/padded-roster-sampler/factor.rs": "5ea57141af180dae343022df9ccc5471126242178a583bdaf7b3ef0aa2a80aed",
+    "proof/padded-sampled-handshake/sampled.rs": "4c84248c960df973840283238bb396ac7ebbf76b9dfeddf5df2407d519cdeb81",
+    "proof/padded-second-mix/second_mix.rs": "8ede98d446b609ff41341d32895798ca7f8c23aa39a6099dc1c2624f7eea4e7a",
+    "proof/padded-service-handshake/evidence.json": "6377abd39f4bbdc8f775fce81fea21f70c6146c645a80ecc6feb9366194ba8ad",
+    "proof/padded-simulator-activation/activation.rs": "89c5b7f31a01803fb6487f1ac0ff771ae43bd9b4ceaf26862f3afb7db704ee74",
+    "proof/padded-simulator-flights/flights.rs": "fd7bc136e46a3c5de08533c9f98a12e12e81984d8f6c578c2083f0fc092078e5",
+    "proof/padded-simulator-flights/operands.rs": "df578e9012e121cddc7ae3c571127f4c1016a5be6d8a64ca274a843f9aac5ef5",
+    "proof/padded-simulator-flights/valid.rs": "46011d967c8cea19029029defce7f3b38fa8fd96070dcf9b2b0eef8afb003d0d",
+    "proof/padded-simulator-offer/check.py": "aede309f61aaac53206c4fc3041970501cac9272434cc64bba870b28e8201766",
+    "proof/padded-simulator-offer/offer.rs": "1bed7161492b757f2d7dfc5c3be277ce7a777907c4b86ec123e971c5f36e54e8",
+    "proof/padded-simulator-offer/provider.rs": "980c5469b9afc8a8707c3d4107c3b330dae33997feae92de6e529a72ca6564b9",
+    "proof/padded-simulator-port/accessor.rs": "ba81792543768866d09dcf5d10131bd3ac0a18171280afb7310e30c0b925552b",
+    "proof/padded-simulator-port/port.rs": "4ed032c648ec7f8e7816e3e89547c140291e3ff4cb10fe053bba3326629aacaf",
+    "proof/padded-simulator-reader/driver.rs": "08ad560dbac2a0cce93d63f6935a0328fdf60b9bd8dae2745e4811a1f4056d47",
+    "proof/padded-simulator-reader/reader.rs": "23e82ada7f9bcd7f521acae2f819b0ef80f49ad117e53ac3f1851a3782e3a01d",
+    "proof/padded-simulator-session/buffer.in": "17b6409db276910bf86040c369a89db7c49c8d57c609eb700a7fddd78d3f86ea",
+    "proof/padded-simulator-session/client.in": "da41f6fec561ca493c5b696decb623ef2d5101e1c924f462320cf6147b3bc3a8",
+    "proof/padded-simulator-session/session.rs": "6c2e90db7ec88322e3feab579d458fc9a0bc6febca91200d464cdd9aada524d5",
+    "proof/padded-simulator-traffic/generator.rs": "201964b5dae58fd08b9807d83ce3d63d14c8fcd44fd739f90c956172f2f31c73",
+    "proof/padded-simulator-traffic/slots.rs": "cfed586bdb513a2c1589048192a780d036fe7fcd97dd8a55e7d02be643e68e01",
+    "proof/padded-successor-nitro/returned_prefix.rs": "a3f33fe0f6819f07d6ebdb6f5e5a32b945f8fc9515ed8f87199aef72e73277b3",
+    "proof/padded-trial-sampler/sampler.rs": "cd13b5811f005a5026c84e94b11e759269fbef526bb9aa443289313cb3ba54d4",
+    "proof/padded-trial-sampler/wide.rs": "6133349cfbd36acae6df4c50d24de26da6205e6681cbaefd9b69c198256739ea",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f",
+    "proof/padded-wait-experiment/check.py": "1afb3d607a854a19155f79478c63e01404df1beb58a9c60946e7099d2d877e1c",
+    "proof/padded-wait-experiment/timed.rs": "88e2b7e5b8e0ee19da939c3d8eb7f9dc858ecb08ec8d474704f217fcdf64fef9",
+    "proof/padded-worker-population/online.rs": "f85465696caacbe4cdda5990b87bfaa38427bf2b6898d9ee3d612a6f2ea105f4",
+    "proof/padded-x86-nitro/adaptive_history.rs": "dd7b8b9750477e3cc8f1d0df9c60d70b3679edd489a7d8a5077782317a7eaab4",
+    "proof/padded-x86-nitro/addressed_receipt.rs": "41c8848ebebf73b8f1aa641955295d40f56bb2fc2ce4e4a9533ddf415f440d57",
+    "proof/padded-x86-nitro/continuation.py": "36104d1718d8825daae67d3909df54688973d56e43566b24ea5270e98578c31a",
+    "proof/padded-x86-nitro/continuation.rs": "ca94f2a3df0444227f378a01f41cb7738d0651f2aef3ae52c9b19850c1af44f9",
+    "proof/padded-x86-nitro/device_rows.rs": "f9ca5757ebd8ecc2680fced55068a6699fa50623d2cf8661c9d9fd2fa978bfed",
+    "proof/padded-x86-nitro/entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "proof/padded-x86-nitro/exposure.rs": "a3aef5b8c55681c29a073cc1729beec3afc231314bd61e5066d4da090a8849c9",
+    "proof/padded-x86-nitro/hardening.py": "577868c961caffb485f80aa2f2a280fb166b617bdee9bacea34233192392fb0e",
+    "proof/padded-x86-nitro/history_laws.rs": "16259231e619a9397a9f03a4bc5b8d7dd84c25ee6cb713bcc544eefa1b254423",
+    "proof/padded-x86-nitro/issuer_schedule.rs": "fc1a288f4a613b9c4ce20baca08783a84b3311068cd9dafd931c86321be21f35",
+    "proof/padded-x86-nitro/kernel-dequeue-evidence.json": "5cad7fd6ffff6d471ddabedbe4f22bcffb505e223b24b4a4a87e82574923b063",
+    "proof/padded-x86-nitro/kernel-receipt-return-evidence.json": "c4667b7e7b0cdd78a8c7baeedc2695584fe888a5037ce0a281c2f0308621d27b",
+    "proof/padded-x86-nitro/kernel_core.py": "17b7c80e1366d468ef58be361a3d0dcb7117fc0d84f77c6406d933d64a896f84",
+    "proof/padded-x86-nitro/kernel_dequeue.py": "9080ac370808be8a4ef639dc1e344b51266ba3feb8d06710bfa0e216a4a17544",
+    "proof/padded-x86-nitro/kernel_receipt_return.py": "d8b07f7cbcd4608c8c709d02c268438b926675b32d6949f78f1a25bb62131f5a",
+    "proof/padded-x86-nitro/launch.rs": "822eafe6eb8a3b57ab579a19236d4746d44523a7ca12aa898869e722ad8d949d",
+    "proof/padded-x86-nitro/native_noise_flights.py": "3f6cd99cf9ee4aece471dac4c712550348b1e0c2e79ede2b497a6b93b5122d88",
+    "proof/padded-x86-nitro/overlap.rs": "be0124224de8da460b3d0a8dae82fa9ba665267dfd862f0044bab9212378f156",
+    "proof/padded-x86-nitro/packet-session-evidence.json": "09fae6aee1ee4c2db3a5bec6fcb3bf0fe296d7c4145911377a9565d6c73c899c",
+    "proof/padded-x86-nitro/packet-session/public-frames.bin": "e9bd3424da23e9956fb7435f3a18f155221e977897a40fadf88adb0f1ffe9478",
+    "proof/padded-x86-nitro/packet_session.py": "813f1464cc9a869709a660a83ee38143a0413032ff0f36af8e68beb571e2b6cf",
+    "proof/padded-x86-nitro/paired-receipt-evidence.json": "52130d9bcf0b5e07d8e574b5b8cab35ba99c5da05a47982e72967ff1f91b5459",
+    "proof/padded-x86-nitro/paired_receipt.py": "3caf184f2ebe061d984ba3bb5f70211f04ce85ea4361dc3b8244df0d005c0fc6",
+    "proof/padded-x86-nitro/paired_receipt_cases.py": "16fb4bf79867f0687eca809917d48d620254e50501047707b4a7cc00a39c7b38",
+    "proof/padded-x86-nitro/partial_receipt.rs": "e264ae8826102a2dc7b95dc326e41f25db2e1b3307252cf22e633eff31e72afc",
+    "proof/padded-x86-nitro/pending-response-evidence.json": "ec4a7c1af9f4e67ad610161bb5bfb904f725daac6debf007cfb61c3d9e695171",
+    "proof/padded-x86-nitro/pending_response.py": "9867e431fcd37d4df97f37a021fee055ed98814cbd2dbb8e1f30c7e3f1723061",
+    "proof/padded-x86-nitro/readiness-accepted/cleanup.log": "dd454280ff800c772677d433441e1f3df12107f53e91b08710f59de7c10329ae",
+    "proof/padded-x86-nitro/readiness-accepted/launch.json": "959e19a7865340d0d73ec161eb99112e10c32ecf595c500f9f02922aa67ee996",
+    "proof/padded-x86-nitro/readiness-accepted/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/readiness-accepted/public-frames.bin": "893d5cc23004b6e17064ca3e40f6be53f66499ae7cfd04cd1c729177eac8e8dd",
+    "proof/padded-x86-nitro/readiness-accepted/readiness.json": "6ee66f500937030181b266f16d8160c9c9c36f56cacfb691bc0af2982d0c9ae5",
+    "proof/padded-x86-nitro/readiness-accepted/result.json": "7dbbaa144d148f732516e23ba7e4793d74d95f4f236e814f0f781fb6d9f89ad2",
+    "proof/padded-x86-nitro/readiness-accepted/socket-returns.json": "b7af23234cd01dd3e6a36746ca1eac73f3b86bcb6e995e434802f90efefbc1ee",
+    "proof/padded-x86-nitro/readiness-accepted/summary.json": "ca23d8dbb1309b324864388f6307f81c7b5b184063957407b8314d69115b08da",
+    "proof/padded-x86-nitro/readiness-evidence.json": "e993decff81d10918c00df18e93dbf8c4fe45188fab6c043ea59f0a3e88b75a4",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/cleanup.log": "4b6999786788a470db035972c7d194b03744f6a41da4b470e44aa8deda524b00",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/launch.json": "93988213c440b337a479cb31ed3b004b88d947a41954aa659de842f3bde6e087",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/public-frames.bin": "c01985469a38f600fbdcdade38873b07aabc49237ab4282efdde42bc636eff18",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/readiness.json": "e341dc509342f7b173c665f75aff01e7effd248719ca0ed964276aac5b2ba69d",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/result.json": "4b8e65674179b7c5ec74b64f4d6a66101152eff216f854a29043cc2882509135",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/socket-returns.json": "a3303d2f1d1f3126ace4314d08ea37995cc616c61003f8c327dc00059b531dee",
+    "proof/padded-x86-nitro/readiness-invalid-utf8/summary.json": "d713c7671171bfcddf5272ce9cbfe41baa49be72ef170eb4528c3fede26907df",
+    "proof/padded-x86-nitro/readiness.rs": "cb035036cdd23ce0efee596e5c1efd0955a3d3ad8813e44ee1fc584d4805109c",
+    "proof/padded-x86-nitro/readiness_application.rs": "4c2817982b9e03892688f07d0b01b2b17da418d110bedd3b095e7d1c20e6fa5f",
+    "proof/padded-x86-nitro/readiness_cases.py": "c2b20c25bcbdf31d4ade591c3f43ad087ca7d3127ce2cfc02b04afe6f6255111",
+    "proof/padded-x86-nitro/receipt-confirm-evidence.json": "d92f1dbf9a73660e2765faa7822a9783785b549863e7ab0357ed9b3171834218",
+    "proof/padded-x86-nitro/receipt-cut-evidence.json": "7c4d615b9506121d4b1d6138d22efa1a2f7109aacc301e6e23e51b80d67ac3c2",
+    "proof/padded-x86-nitro/receipt-cut-session/launch.json": "11de963b7ff223693071c98b595525d1b50dbfda908850edba6bfde091cb48a6",
+    "proof/padded-x86-nitro/receipt-cut-session/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/receipt-cut-session/public-frames.bin": "373ee16d114a26fcdabad161f150cea67dfc2b34f2e682705290b18c6a45f4c9",
+    "proof/padded-x86-nitro/receipt-cut-session/relay.trace.179736.xz": "bbb2fecf358c44e7fbca45e7b8de90d4c1d15ea85601ddeee6607ed7bcb407f8",
+    "proof/padded-x86-nitro/receipt-cut-session/relay.trace.179817.xz": "6f87f4c6e1fcadb6985400aec0211c46838cd63fedacb0463bef3aa7d26f8c32",
+    "proof/padded-x86-nitro/receipt-cut-session/result.json": "70ae9d1fc089870953430fbf9522dc5588b847968311bbd4ed7d5973367a689e",
+    "proof/padded-x86-nitro/receipt-cut-session/socket-returns.json": "2f01efbc2292bbfb5cebc1b513e27338383929f63698c5ddcf22835bab0960ff",
+    "proof/padded-x86-nitro/receipt-cut-session/summary.json": "d284990122430ae742c2292a2a0fd56a1c6c07c11764ffc097298b51e6b8c5fb",
+    "proof/padded-x86-nitro/receipt_cases.py": "8968bd64adeb992a4c7d7f1ee5f030d7f6c8657e43a7fb9490eeaa0d420928c3",
+    "proof/padded-x86-nitro/receipt_laws.rs": "e21274f929e9ac389ca2b995d813aa47bdb91b235d35f0ffce0152c223637e86",
+    "proof/padded-x86-nitro/receipt_reference.rs": "63fca44c440bf46332c141da344eb840f6b2afa2fa857ff516b3e6cf81340839",
+    "proof/padded-x86-nitro/relay-session-evidence.json": "ddba5e61d4894fffa247ab91dd1a21deec5ae26c5dd7f0cf229005adbb9bd78d",
+    "proof/padded-x86-nitro/relay-session/launch.json": "02bd5c325870a76b0594f1c342cedd0d26457ca00c015c598e2c0b498e3008b9",
+    "proof/padded-x86-nitro/relay-session/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/relay-session/public-frames.bin": "f7328e77c7e3e441c9e34c240a87785ea48dc8e4064386abe6659e6431fce60e",
+    "proof/padded-x86-nitro/relay-session/relay.trace.133918.xz": "80cdd5bb467a18e7cda02b524461f0d5bf64aa7a0a2eaab84f835edf61f269bc",
+    "proof/padded-x86-nitro/relay-session/relay.trace.134018.xz": "4a3d36116dd2b8e5ba6a1ea2e6beb9d6da7c51e88c70b54f971d6c3b4cd6f9da",
+    "proof/padded-x86-nitro/relay-session/result.json": "f08723422d9dc10669edd6d11ba8d6cda007f348cf51975ba4b9563b06d368b4",
+    "proof/padded-x86-nitro/relay-session/socket-returns.json": "2bee99e5237201d94250d791fbd9197beea40dfe074a2ffa58b84cbc299e9f10",
+    "proof/padded-x86-nitro/relay-session/summary.json": "5b7f7f6d0ba286217248ada9dfbef4c5776fa4cf2c913b384c4cca6a2234c4d7",
+    "proof/padded-x86-nitro/relay_session.py": "2be0eb1fce4d2305d2e32e26c23cc087bf1ab6733f887f1fadec4c178692989b",
+    "proof/padded-x86-nitro/response_dispatch.rs": "b0cb7183f31214391f07247f0618362bd011ec7e890b619955dfcf562c024e77",
+    "proof/padded-x86-nitro/stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2",
+    "proof/padded-x86-nitro/timed_issuer.rs": "41adafd2f4010184cb72f734140a21e9b8738bbc3fc0cd9bf80d31aeff40af3b",
+    "proof/shared-responder-v2/forward.rs": "be3ae7c3d74d66938b94ad04ef303d661ed261ef1b4c9e1267e106505010f7dc",
+    "proof/shared-responder-v2/issued_outputs.rs": "393b3cfd4d8d08b12cb2cb0edb25588e94543c8d25ff24969ff26d80d001e61d",
+    "proof/stopped-committed-reader/observer.rs": "c2ad9f527b285cd51a1019193f4579c5d7a60cf7b48c8436e4f481543d8834b4",
+    "proof/v3-application-length/application_length.rs": "e92e6a5c2b84207aba4dc20debdb8da01c937888bf396ddbfdc8f10698406005",
+    "proof/v3-length-experiment/experiment.rs": "75b2fe2e2a363b60accacedece86107bbe452373bba3236ad49064e671c11e6f",
+    "proof/v3-receipt-completion/receipt.rs": "e2eca15e6972646fb81cf2955d8a01bcdf85b6672fabef3875f3f07cb2ec68ea",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "tee/boundary/src/preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "tee/boundary/src/server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821"
+  },
+  "paired_receipts": {
+    "native_0_crossed": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Pending",
+        "Confirmed"
+      ],
+      [
+        "Refused",
+        "Confirmed"
+      ]
+    ],
+    "native_0_honest": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Pending",
+        "Confirmed"
+      ],
+      [
+        "Confirmed",
+        "Confirmed"
+      ]
+    ],
+    "native_0_shutdown": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Pending",
+        "Confirmed"
+      ],
+      [
+        "Refused",
+        "Confirmed"
+      ]
+    ],
+    "native_1_crossed": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Refused"
+      ]
+    ],
+    "native_1_honest": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Confirmed"
+      ]
+    ],
+    "native_1_shutdown": [
+      [
+        "Pending",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Pending"
+      ],
+      [
+        "Confirmed",
+        "Refused"
+      ]
+    ]
+  },
+  "probe_cuts": {
+    "accepted": [
+      {
+        "charged": false,
+        "cuts": [
+          0,
+          0,
+          0
+        ],
+        "fallback": "WouldBlock",
+        "observed": "WouldBlock"
+      },
+      {
+        "charged": true,
+        "cuts": [
+          0,
+          0,
+          1
+        ],
+        "fallback": "WouldBlock",
+        "observed": "Byte(0)"
+      },
+      {
+        "charged": false,
+        "cuts": [
+          0,
+          1,
+          1
+        ],
+        "fallback": "Byte(0)",
+        "observed": "Byte(0)"
+      },
+      {
+        "charged": false,
+        "cuts": [
+          1,
+          1,
+          1
+        ],
+        "fallback": "Byte(0)",
+        "observed": "Byte(0)"
+      }
+    ],
+    "invalid-utf8": [
+      {
+        "charged": false,
+        "cuts": [
+          0,
+          0,
+          0
+        ],
+        "fallback": "WouldBlock",
+        "observed": "WouldBlock"
+      },
+      {
+        "charged": true,
+        "cuts": [
+          0,
+          0,
+          1
+        ],
+        "fallback": "WouldBlock",
+        "observed": "Eof"
+      },
+      {
+        "charged": true,
+        "cuts": [
+          0,
+          1,
+          1
+        ],
+        "fallback": "WouldBlock",
+        "observed": "Eof"
+      },
+      {
+        "charged": false,
+        "cuts": [
+          1,
+          1,
+          1
+        ],
+        "fallback": "Eof",
+        "observed": "Eof"
+      }
+    ]
+  },
+  "receipt_observations": {
+    "packet-session-recvmsg-replay": {
+      "closed_after": "Refused",
+      "closed_before": "Refused",
+      "still_open": "Pending"
+    },
+    "receipt-cut-session": {
+      "confirmed_feasible": false,
+      "forwarded": 35,
+      "pending_feasible": true,
+      "refusal_feasible": true
+    },
+    "relay-session": {
+      "confirmed_feasible": true,
+      "forwarded": 36,
+      "pending_feasible": true,
+      "refusal_feasible": true
+    }
+  },
+  "roster_verified": {
+    "joined": 316,
+    "primitive_base": 131
+  },
+  "staged_sha256": {
+    "activation.rs": "b46e6a64f6f70cb15d2db0647b276e164ef4b9c65646ba2464d9eaae8cbd43d9",
+    "actors.rs": "89ba13b1228a4263058fad7887ea9817256546d03f3268c4891b09552e69a54e",
+    "adaptive_history.rs": "dd7b8b9750477e3cc8f1d0df9c60d70b3679edd489a7d8a5077782317a7eaab4",
+    "addressed.rs": "31d0984cdfe70708a7e3439cf9e88fe5055f493f2b29caf9e90e8f50d521dd91",
+    "addressed_receipt.rs": "d53d3bb6a9f78150713bb6af1a27ce1e27bda7f2dd5b5d7316a1ac2a92d4025b",
+    "advantage.rs": "ff7f3ff6bf4bad6b341f7ea2b7fa0b126a8c24a5559435639db8cba7a0f1fac9",
+    "application.rs": "043790e1f4b982c61bf7648ae3bcc21f8f28f7141b688e1af63d5d7d2ce287df",
+    "client.rs": "cd7aee7ef2552c1fb6c1339440942ee4f0120a6a063b5fd3a0c06bc84c224d58",
+    "confirmation.rs": "4ac86db3e0dda4bf6300a9ae39abefccf0bc29a069e49d01ea3b48922a9203a0",
+    "continuation.rs": "ca94f2a3df0444227f378a01f41cb7738d0651f2aef3ae52c9b19850c1af44f9",
+    "delayed.rs": "0904f0be713233e44e93ef28d02aa197ddcb6c657993f7906e4e8a2539c5bdf7",
+    "delivery.rs": "f33dcabbf7d0f311bb556a30cd1d4c064ad47d883e4627baedc8b6a1cddf5049",
+    "demand.rs": "e172914d298a815b94a56050fcbd1d1a745641a42e507c16acc68c83bff2ce51",
+    "device_rows.rs": "f9ca5757ebd8ecc2680fced55068a6699fa50623d2cf8661c9d9fd2fa978bfed",
+    "driver.rs": "08ad560dbac2a0cce93d63f6935a0328fdf60b9bd8dae2745e4811a1f4056d47",
+    "dynamic_retry.rs": "ec507e4a02e90697fcd6d8bdae3f1e517d66333ed502666d58d8e1a89aee0268",
+    "eager.rs": "08ccb69d5987786285479ae44f89049e05248aa5588a676482bf753c359042fa",
+    "exhausted_application.rs": "c3e41aefb4330e1769efa8c90db1bd9f20f58bdccb22a052b3d035f37ed0e381",
+    "exhaustion.rs": "2e5834a79a1ae0743ea225d5fbea9237b2530618f8cbcd5bf63eaf26c577a531",
+    "exposure.rs": "a3aef5b8c55681c29a073cc1729beec3afc231314bd61e5066d4da090a8849c9",
+    "exterior.rs": "a4eac31b7ca4fca7d844e0fb7f5029d01dc4451d36d2b04a6799f6477a4ed291",
+    "factor.rs": "5ea57141af180dae343022df9ccc5471126242178a583bdaf7b3ef0aa2a80aed",
+    "failed.rs": "910615d5b7bc9e66199bc4f5401a086839cf4870a96fa7ca94f8f2e30e0d7696",
+    "flights.rs": "1a84823a6794e4e87dc21eb9a26d89610be735337b2e2fdbc7e4c75f15d8690d",
+    "flights/session.rs": "0644a4796eef5446d63d3db1107cfa4feb4b25d1962e4cc584e7a6ba4c0448ea",
+    "flights/session/split.rs": "4a314d549ae11e21f836ac706f0ed670c66c380107541350385f80f6b6d39aa9",
+    "flights/session/split/registry.rs": "1674b2fa6407ffadeabfd40dfcd1572a2f6f0d12af90a59ba2a6ef3c6b31273f",
+    "forward.rs": "be3ae7c3d74d66938b94ad04ef303d661ed261ef1b4c9e1267e106505010f7dc",
+    "frame_backend.rs": "413e70bfb1009b321d68b712a5481eb6d58092e705aae38d1391df5cedd54bf9",
+    "generator.rs": "201964b5dae58fd08b9807d83ce3d63d14c8fcd44fd739f90c956172f2f31c73",
+    "history_laws.rs": "16259231e619a9397a9f03a4bc5b8d7dd84c25ee6cb713bcc544eefa1b254423",
+    "hybrid.rs": "411d38d3fc1a7ec8dac6023942cc76a9a5d5cfbaddb20fd2b377d3b94ebbcc7b",
+    "ideal.rs": "c6f627a89da29317e4f07a709b3d6afb339d7d030f1f462a93e0c445d25375c9",
+    "interleaved.rs": "937be60d1e7185add4eabf6be311f87b846580f39361d4c2abfac25518a8a7ce",
+    "issued_outputs.rs": "282dafbcd3e4b8302bdaef43f5f7df091b171f5f1f91cc58274b8800ae887bad",
+    "joint_law.rs": "027567e0ddda4d6fe298f936612c4525477d8f04981b54f502f121152a76c8ec",
+    "joint_view.rs": "7f7ca328abbd479252d9529980a5f1853da407d2df2c0cc80c23ca7733d29551",
+    "keys.rs": "fcfd2d62cc9be5bfdebad898e9a88abdfdeed98b782561fd32faae6bde973a8f",
+    "launch.rs": "822eafe6eb8a3b57ab579a19236d4746d44523a7ca12aa898869e722ad8d949d",
+    "lib.rs": "e833e4e87f20ff10290c39d9b53835931408b1eca91ef829840a6c14b0c20bbb",
+    "linux.rs": "05370544bfb91e2f9623581f81843d03e4a5af15364d87aabcf477243815a4e1",
+    "machine.rs": "d38b417cca5abca20103f8c4abe544e15211b4608df79dc2cce680ef6a537383",
+    "mixed.rs": "68c703c9b7b2d9317f253af965af1df932987d49d183528fe8b1be3761af36a6",
+    "mixed_application.rs": "f32de0639279c46022636339fbb7f6045f6592f00446a336ee5e119526cbb0db",
+    "native.rs": "7023d93985442c20899822a069fee01ede7956ade8df18cdd35a3c69e23b1984",
+    "native_return.rs": "938e4ec14daafcccfd08a246ee9931974a8d34e26f94b2d098e5dc723b148f39",
+    "native_rows.rs": "c244dbe2072fc503f20ac8591510da7de9c9f29a7d9754f274bc523fe13534e7",
+    "network_ideal.rs": "0073e828d3e7f1f0052d5108d4dcc38067ac3858d5631e3468cf46842be803ec",
+    "nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "normalized.rs": "7a3e366d5a16461d754d22074c352e82b1e2b036bc3c514453f0677d5969c7bf",
+    "observer.rs": "8bfe6ecf00073d4ac7f49dfcce17b5e8abb054cb83fbbf12cd6e82835bddd698",
+    "offer_buffer.rs": "5967ebd40da96561b31780b98a38fea7e4efd20389ea10c32daae14c60618843",
+    "online.rs": "f85465696caacbe4cdda5990b87bfaa38427bf2b6898d9ee3d612a6f2ea105f4",
+    "operands.rs": "df578e9012e121cddc7ae3c571127f4c1016a5be6d8a64ca274a843f9aac5ef5",
+    "operations.rs": "3e2c83fbae4c0f9401b2cb2e98a8468d7fdaf8346e6556023da28f3551df637e",
+    "order.rs": "a95d3961f60f072665e1f1644ca46d461137dbbac92a9e9dee1007aaf394bcf3",
+    "overlap.rs": "be0124224de8da460b3d0a8dae82fa9ba665267dfd862f0044bab9212378f156",
+    "partial_receipt.rs": "e264ae8826102a2dc7b95dc326e41f25db2e1b3307252cf22e633eff31e72afc",
+    "pending.rs": "f52d45cdec4ab58724e001ac90f5c67d2c2cbe02e20b711c0de74400f4bf5eaf",
+    "population.rs": "a9d1e0c311b51b18083b934d3b8aa4e809bfcd0ab058969bfd880649d0d14017",
+    "preimage.rs": "c54e034561c4acc91ac1f9872f6a18ada826631b995abd0fe1abeb7b973f4069",
+    "price.rs": "cb03ab76023ba4a4d49200fc54eabb9e45a631de1aa88ecb7456b0480b46bd45",
+    "prices.rs": "d0bfbdaf839cb530df2cfd73dbd276888b287561a4a7613724e91f1c3a717283",
+    "projection.rs": "fd636a8193f28a58433212f608cb205e7391224c76a6e7278692612031416862",
+    "provider.rs": "c42da1dfe5e020d8ea4fadadeb36618af6821f11d9e6fc0460eb9b2ee9d8d45d",
+    "public_frames.rs": "49dcee07288617f58e498d58065c35f57db2f17df1082a818a6ef68db1a6ea71",
+    "rank.rs": "1794517144bd21739b8b9200a7119891b83bc1737767be13d070d4d9ed5f948a",
+    "raw_application.rs": "34f21efac393ed2718805bc68d8e6e4a5b83125a66cdcd6dd8e7e7a24b1b6570",
+    "raw_driver.rs": "9877fee2b1de94175a8fd1dd09f788b077c188241bbb64634b760ff766958a5e",
+    "raw_experiment.rs": "8553e35f536bbe966c3f6b275fcc3fac78b565ad1d216abcc723b8cf7da2a1b0",
+    "raw_history.rs": "c49efe7c9d1bcb735ccca20cdf9cfe22f58f6a4c49ebf6fd73038fe514252c0c",
+    "raw_source.rs": "e2d0040cd94b8985336011bd4a92c1787db339a08623e758c0c68ef619c517a5",
+    "reader.rs": "23e82ada7f9bcd7f521acae2f819b0ef80f49ad117e53ac3f1851a3782e3a01d",
+    "readiness_application.rs": "53e8b2df179225568b557a78242cc71a8ed77f0aea0dfd4150357610e1207b9a",
+    "reads.rs": "c44abd096c334dc093dd276874240451f390af475b4cf9fb2c9364ace603a995",
+    "receipt.rs": "510e220664247fb11936e7b82fffbb112c2578a404845bdd3f3794aec7bc5d80",
+    "receipt_laws.rs": "802c96eb65ac7bec1b12c641c4fe562dda9f44e92c49d3ee54612faa1e78d5cb",
+    "receipt_reference.rs": "63fca44c440bf46332c141da344eb840f6b2afa2fa857ff516b3e6cf81340839",
+    "response_dispatch.rs": "b0cb7183f31214391f07247f0618362bd011ec7e890b619955dfcf562c024e77",
+    "returned_prefix.rs": "a3f33fe0f6819f07d6ebdb6f5e5a32b945f8fc9515ed8f87199aef72e73277b3",
+    "returned_receipt.rs": "adf93e6dbdd3963375634827082df03d46f4c48334e42d9e1991a4134323df9d",
+    "sampled.rs": "ce471b3d31065ec9b3ca8bda5e6c59a9d171acd520662decffd50e839b0ade6d",
+    "sampler.rs": "e6799ad504e70577216da15d24e6470b5fd2a7092d652dfda410f36c5ee1bfb2",
+    "schedule.rs": "c2997611c7cf933caff9e3d78c2a6f329f4ef1ca7ce156aee8f5f6ed7d62cc24",
+    "selector.rs": "11651723d9d030e2a635018f2cb14e03dbe9a09e6aded236f53bcdcd0dcbb94c",
+    "server.rs": "bfeea92bd179444f5041efd98d77b6650dd12e1814751dd72fe2e2adb9148291",
+    "service.rs": "14a8e300a372042cfd37111574d0eb6523ba5e9ad9603675334c4cc40711009a",
+    "slots.rs": "cfed586bdb513a2c1589048192a780d036fe7fcd97dd8a55e7d02be643e68e01",
+    "stops.rs": "14cac908f98ce5e70ab2a4ae85cb849a2b590963c1bd10518330b769192799aa",
+    "tester.rs": "713c6b47cdac65971daab1f7358375d01e8847040f0061e83850bfd0030419f0",
+    "tickets.rs": "26bf1f0ed59b4f833f0259c8023e9f0a5ff4e34c21b39724a52db10c4cbaa9b4",
+    "timed.rs": "4586a1633b71510d423b019b4c3de5f100b5011447c98366c8d914e72eb77f85",
+    "timed_issuer.rs": "4ac02a21bd55605efe97ee4f442846ca8d57c493fd2d190f408d9561719eab9d",
+    "wide.rs": "6133349cfbd36acae6df4c50d24de26da6205e6681cbaefd9b69c198256739ea",
+    "wire_port.rs": "10ecae31460971a7e4d9e90fdd94e6fe341bc4d502aa676b814d0636ed2ce2cf",
+    "work.rs": "7b7b593458c030315f2246d7e4f939b57a6b4188634a8363314771551f1c7b63"
+  },
+  "toolchain": {
+    "platform": {
+      "arch": "x86_64",
+      "os": "linux"
+    },
+    "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+      "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+      "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+      "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "version.json": "14307e68875774c7e2ddc8303434b8a475bcda9ae9d84415fffa3a686f16b2dc",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 997
+}

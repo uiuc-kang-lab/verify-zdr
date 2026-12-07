@@ -1,0 +1,38 @@
+type CertifiedOutput<'run,T> = external_continuation::CertifiedOutput<'run,T>;
+impl<'run,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler> CertifiedSocket<'run,S,K,F>{
+    closed spec fn valid(&self)->bool {
+        let c=self.source.certificate();let v=c.finished();let p=self.peer;let w=v.worker();
+        &&& c.valid() && p.valid() && self.source.address().1==v.address().0 && p.epoch().context()==v.address().0
+        &&& p.assignment().owner==w.who() && p.epoch().session()==w.channel().session()
+        &&& w.channel().transcript()==seq![p.source().first@,p.source().second@]
+    }
+    fn read_status(&self)->(v:external_continuation::application_frame::ReadStatus)
+        requires self.valid(),ensures v==self.peer.state(),{self.peer.read_status()}
+    fn read(&mut self,t:external_continuation::application_frame::Transfer<&[u8]>)->(active:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).source==old(self).source,
+            final(self).peer.epoch()==old(self).peer.epoch(),final(self).peer.source()==old(self).peer.source(),
+            final(self).peer.assignment()==old(self).peer.assignment(),active==(old(self).peer.state() is Need),
+            t matches external_continuation::application_frame::Transfer::Progress(b) ==> (active && 0<b.len()<=old(self).peer.state()->Need_0
+                ==> final(self).peer.prefix()==old(self).peer.prefix()+b@),
+    {self.peer.read(t)}
+    fn answer<A:nk::Primitives,D:nk::Primitives>(self,primitive:A,t:owned::Ticket<D>)
+        ->(out:(Option<CertifiedOutput<'run,external_continuation::ExternalWriter>>,Ghost<(owned::Ready<K,F>,Option<Seq<u8>>)>))
+        requires self.valid(),t.minted(),
+        ensures ({let p=self.peer;let c=self.source.certificate();let before=c.finished().worker();let (after,record)=out.1@;let wire=p.prefix().skip(4);
+            let admitted=p.state() is Ready && 25<=wire.len()<=65535 && external_continuation::matches_issued_request::<A,D>(t,p.assignment(),p.source(),wire)
+                && owned::matches(before,t,wire);
+            &&& !admitted ==> after==before && record.is_none() && out.0.is_none()
+            &&& after.consumed()==admitted
+            &&& after.producer().calls()!=before.producer().calls() ==> admitted && owned::invocation(before,t,wire,after.producer())
+            &&& record.is_some() ==> after.consumed() && after.producer().calls()!=before.producer().calls()
+            &&& out.0.is_some()==(record matches Some(r) && 10<=r.len()<=external_continuation::application_frame::RESPONSE_BODY+10)
+            &&& out.0 matches Some(protected) ==> ({let writer=protected.value();
+                &&& protected.address()==self.source.address() && admitted && c.valid() && writer.valid() && writer.assignment()==p.assignment()
+                &&& writer.assignment().owner==before.who() && writer.cursor()==0 && writer.wire()==external_continuation::application_frame::frame(writer.ciphertext())
+                &&& external_continuation::authorized_write::<A,K,F,D>(before,after,t,p.source(),writer,record.unwrap())
+            })
+        }),
+    {
+        self.peer.answer_certified(self.source.slot,primitive,self.source.auth,t)
+    }
+}

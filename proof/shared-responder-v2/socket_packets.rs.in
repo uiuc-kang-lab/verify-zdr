@@ -1,0 +1,47 @@
+verus! {
+#[derive(Clone,Copy,PartialEq,Eq,Debug)]
+pub struct Endpoint {pub attempt:usize,pub context:usize,pub request:u32,pub response:u32,pub model:[u8;32],pub second:Flight}
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute> Sockets<'p,C,G,R> {
+    pub fn connected(&self,id:usize)->(out:Option<Endpoint>)
+        requires self.valid(),
+        ensures out.is_some()==(id<self.slots().len() && self.slots()[id as int].view().phase==Phase::Connected),
+            out matches Some(ep) ==> {
+                let a=ep.attempt;let s=self.slots()[id as int];let d=self.clients().approvals()[a as int];
+                &&& s.binding().attempt==Some(a) && a<self.clients().approvals().len() && d.valid::<C>()
+                &&& ep.second@==s.view().input
+                &&& ep.model==d.accepted.deployment@[1]
+                &&& ep.context==d.source().context && (ep.request,ep.response)==(d.accepted.max_request,d.accepted.max_response)
+            },
+    {
+        let s=self.sockets.get(id)?;
+        if !matches!(s.stream.phase(),Phase::Connected){return None;}
+        let a=s.attempt.unwrap();
+        proof {assert(self.clients.approvals()[a as int].valid::<C>());}
+        Some(Endpoint{second:s.stream.finished_flight(),model:s.policy.deployment[1],attempt:a,context:self.clients.context_of(a),request:s.caps.0,response:s.caps.1})
+    }
+
+    // The application owns this hub. This port is for application packets only.
+    pub fn packet(&mut self,id:usize,p:Payload,owner:Option<usize>)->(out:Option<(Answer,wire_origin::Owner)>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).slots()==old(self).slots(),final(self).clients().approvals()==old(self).clients().approvals(),
+            out.is_some()==(matches!(p,Payload::Request(..)|Payload::Receive(_)|Payload::Response(..)|Payload::Deliver(_))
+                && wire_origin::permitted(old(self).clients().run().relay().schedule(),old(self).clients().log(),id,p,owner)),
+            match out {None=>final(self).clients().log()==old(self).clients().log(),Some((a,o))=>{
+                let at=final(self).clients().log().last().0;let row=final(self).clients().raw().last();
+                &&& final(self).clients().log()==old(self).clients().log().push((at,p,a)) && at.channel==p.port()
+                &&& (query_driver::client(at.channel) ==> id<old(self).clients().approvals().len() && at.session==id
+                    && at.context==old(self).clients().approvals()[id as int].source().context)
+                &&& (!query_driver::client(at.channel) ==> at.context==id && at.session==0)
+                &&& row.0.address==issued_inputs::replica(at) && row.0.port==at.channel && row.0.value==issued_inputs::tuple(p)
+                &&& issued_outputs::interpret(row.0,row.1).0==issued_outputs::view(a)
+                &&& o==match (p,a) {(Payload::Receive(ct),Answer::Quiet)=>wire_origin::grant(wire_origin::visible(old(self).clients().log()),id,ct@),
+                    _=>wire_origin::Owner::Missing}
+            }},
+    {
+        if !matches!(p,Payload::Request(..)|Payload::Receive(_)|Payload::Response(..)|Payload::Deliver(_)){return None;}
+        let out=self.clients.forward(id,p,owner).0;
+        proof {self.other_slots(old(self),None);}
+        out
+    }
+}
+}

@@ -1,0 +1,94 @@
+{
+  "inputs_sha256": {
+    "assurance/security-experiment.md": "33d9b9b5f6d37de523eea65d0c4211c25aa4d55a51ac637ca22d5b25b1d083a9",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/request-header-source-view/README.md": "46cedfcf0b582d52707d853ba6e138910a7ef7b0d1a61497b09422fdc5e47f52",
+    "proof/request-header-source-view/article.rs": "a3bd5cbfef5cc8923bbaff72c20d02f234210d1d9105108f24f036a1888ecccf",
+    "proof/request-header-source-view/check.py": "0bece8e1a64a201b15a55f06004650dae662e21cbb0b5af7db1b4bfa5b68378a",
+    "proof/request-header-source-view/cuts.rs": "bc41eb8eb6834adb72f3190d1f9aa68cee2c0cf695bab91a0ac6155d42e2f908",
+    "proof/request-header-source-view/law.rs": "7af25fa694b526a45c3540a4622d82f14b4b567ce81678a979dd15d519e68ba7",
+    "proof/request-header-source-view/menu.rs": "fdff08be3e020d2c24970329ec5ec0fdea91dffc9ab64fb37fd68837e4624896",
+    "proof/request-header-source-view/request.rs": "f29b423fa38a0e48a7b317e11216c87b7c56c65d8af89017d8de7631010c451b",
+    "proof/request-header-source-view/stage.py": "4c4f9def055d9d10ad6860f79fd30373d07b81edf7346ee524c2676457a6d172",
+    "proof/request-header-source-view/vectors.rs": "1d25de81d99f2d49673b5418a4332a5db9b0dc809d01f71eb3ca7af0c1d7a1b0",
+    "proof/request-header-source-view/writer.rs": "cc920219b558f1c4c496cd802ec8316d5c33993b1f7a45fe91867bac32ead3bd",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/Cargo.toml": "40e69d1fb0120565494b927e017b6032b71addeb02b4f76b98ecf884b19d7946",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/composition.rs": "d1377ecebbe265e9623bfe8606f644cf02936402146533f84d7b3da101e78a4a",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "parents_sha256": {
+    "proof/causal-ideal-submission/evidence.json": "ce64af7d63ca82545168e839aeb68dadbc2b6752d8dad9812dee5480ed691a09"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "request-header-source-view/v1",
+  "scope": {
+    "after": "authenticated client Connect; original request seal succeeds",
+    "body_demand_requires_four_header_bytes": true,
+    "first_logical_demand": 4,
+    "native_timing_and_queue_law": null,
+    "nonreturn_fabricated": false,
+    "observed_header_cuts": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_fixed_view_release_bound": "min(8192,M*cap(k))/8192; cap=[8192,8192,8192,256,1]",
+    "private_delivery_assumed_equal": false,
+    "private_draw_bits": 13,
+    "recorded_raw_transfer_returns_only": true,
+    "returned_eligible_frame_has_first_demand": true,
+    "selected_max_encoded_request": 16392,
+    "trusted_client_allocation_visible_to_relay": null,
+    "universal_prior_traffic_length_event": null,
+    "v1_epsilon": null
+  },
+  "semantic_controls": {
+    "claim fourth byte from high-byte bucket": "assertion failed",
+    "count full payload at first header issue": "postcondition not satisfied",
+    "credit an unanswered cut": "postcondition not satisfied",
+    "ignore earlier public history": "assertion failed",
+    "misclassify zero-progress boundary": "postcondition not satisfied",
+    "remove a legitimate release class": "postcondition not satisfied",
+    "send full bytes again after short write": "assertion failed",
+    "skip header on an admitted frame": "postcondition not satisfied",
+    "treat one tag byte as a body byte": "postcondition not satisfied"
+  },
+  "source_revision": "279fc3e1f5bbef11b948aebfa6fb34c3a780a3e8",
+  "staged_writer_sha256": "55e07aaf8a838fc61ccd9618229b514a082d97e47de7bdd5db7c9427ba297a6a",
+  "strict_verus": {
+    "confined_boundary": 682,
+    "header_view": 36,
+    "joint_environment": 34
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "original_and_specialized_writer_pairs": 99,
+    "private_choices": 8192,
+    "range_and_cut_checks": 1228660,
+    "single_release_best_hits_by_cut": [
+      8192,
+      8192,
+      8192,
+      256,
+      1
+    ],
+    "two_release_exact_third_byte_hits": 512
+  }
+}

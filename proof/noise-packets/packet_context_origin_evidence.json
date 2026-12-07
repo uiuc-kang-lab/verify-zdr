@@ -1,0 +1,58 @@
+{
+  "erased_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "exact_queries": {
+    "advertisement": "forall fo, fc, ofr, ch, pr, ctx: bitstring, pk: G_t; inj-event(setup_registered(ctx, pk, pr, ch, ofr, fc, fo)) ==> (inj-event(key_announced(ctx, pk)) && (fc = packet_frame(ch)) && (fo = packet_frame(ofr)))",
+    "initiator": "forall ofr, ch, pr, ctx, session: bitstring, pk: G_t; event(first_sent(session, ctx, pk, pr, ch, ofr)) ==> event(setup_registered(ctx, pk, pr, ch, ofr, packet_frame(ch), packet_frame(ofr)))",
+    "receipt": "forall ofr, ch, pr, ctx, session: bitstring, pk: G_t; event(receipt_reached(session, ctx, pk, pr, ch, ofr)) ==> event(first_sent(session, ctx, pk, pr, ch, ofr))",
+    "responder": "forall actual, pk: G_t, ofr, ch, pr, ctx: bitstring; event(responder_opened(ctx, pk, pr, ch, ofr, actual)) ==> (event(setup_registered(ctx, pk, pr, ch, ofr, packet_frame(ch), packet_frame(ofr))) && (actual = pk))"
+  },
+  "ghost_controls": {
+    "mislabel_announced_context": {
+      "model_sha256": "4668b7be56a51d609250c358744c71d6c618431635fa40cc8196b36fe942c76f",
+      "unproved": [
+        "advertisement"
+      ]
+    },
+    "mislabel_receipt_attempt": {
+      "model_sha256": "caf3737670ab8daff6fca340a49771c7f6f7245c0f64253fb3f8a0c37d87f12a",
+      "unproved": [
+        "receipt"
+      ]
+    },
+    "record_challenge_as_offer": {
+      "model_sha256": "c0b97fb26a37f1ddb6f42921ee3bdb258e8fee85a85de12ded89af4099a886fc",
+      "unproved": [
+        "initiator",
+        "receipt"
+      ]
+    },
+    "record_peer_key_as_responder": {
+      "model_sha256": "4578610e9e981d4d6d74ec91f2e02a71c11dffed79d54ba6d762485fb4da267b",
+      "unproved": [
+        "responder"
+      ]
+    },
+    "swap_recorded_frames": {
+      "model_sha256": "6ddad5063cc6eb992f8cb55cc16bc61fc57aa1469acbee4a2547b216b104ecd7",
+      "unproved": [
+        "advertisement",
+        "initiator",
+        "responder"
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_packet_context_origin.py": "05ab9ec5f25a441464c12ecc759ac5fdcb862548175088790092f01125c86cdf",
+    "proof/noise-packets/prepare_dummy_game.py": "a86bee6da00441aa90f4b9cfb658437a9f0de8f706fa20601df702893332a7cd",
+    "proof/noise-packets/prepare_packets.py": "a66017e85a6aac4310d3a4e546a9a68fcad7b542637a2dc2576d58d415a10f78",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a"
+  },
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "monitored_game_sha256": "484e132fcd6c25e242110a53686c1cb191df6ee86f122237e551aa0f252b0549",
+  "parents_sha256": {
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/packet_advantage_bound_evidence.json": "6b051f9173000e6a8e2baba35617d8eac1ab6ab0c89763d7741ddf399695b981"
+  },
+  "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+}

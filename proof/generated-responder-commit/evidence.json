@@ -1,0 +1,168 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/committed-tcp-reader/tcp_reader.py": "df35bdca294cfe7536e00dcdeab185869880769b4745113588c5d7620c607ea2",
+    "proof/generated-responder-commit/README.md": "a5c4365df59bf98a4703f7f585960ca0f78bb11e8943735d0b121ee19d1ce910",
+    "proof/generated-responder-commit/check.py": "e9ac6b9d9da70d1bd56aca470fa6c0c0089d23371ef1221e211970d93a02bf7b",
+    "proof/generated-responder-commit/emit.rs": "c3053e78a0ddd867cd302a8c068648fe506a06a79f27100fa2bca5f778168ede",
+    "proof/generated-responder-commit/gen_stage.py": "980046dd3c55c0f9d6fd3d27b737d25824bf1c7655afc2eff55f8c1e0518f613",
+    "proof/generated-responder-commit/generate.rs": "1de5981643c34394c0a5e9b40f13a5425a595a4e5cc37a7461054edc09860efe",
+    "proof/generated-responder-commit/samples.py": "55ae830ed033d8941fc703f4bc1c780096324fda13ea23534fbd047a292fc5a7",
+    "proof/generated-responder-commit/vectors.rs": "2285579127c435a20f007d2cab6371e06ce3277e2215333d303b011641e9486f",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/src/memory.rs": "bdf1aa5957703507b24229716bed46301ae82f058d1d47693e0f625334a9a780",
+    "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6"
+  },
+  "parents_sha256": {
+    "proof/committed-tcp-reader/evidence.json": "f4c3617e584b7f0668af6f44854e6973f0155c0bfa885bc21f99cf89b7c56108",
+    "proof/noise-packets/response_authority_evidence.json": "90db643daa137c8c531d7ed66074a31f2466c830d1f0a398c446431c5fee8a5b",
+    "proof/noise-packets/source_transport_handoff_evidence.json": "58d45950b5ca9794e322d9f8fb0aefd4b5e6d6787405ea8827d9fb5519b0e8a7",
+    "proof/stopped-ring-schedule/evidence.json": "e5954946018583154f1f762319df78afb1e2049b2e45a5492f3d4a35a914a9fd"
+  },
+  "runtime": {
+    "closed_lane": true,
+    "cutoff_suppresses_retry": true,
+    "destinations": [
+      1,
+      3
+    ],
+    "early_table_end": true,
+    "grouping": [
+      2,
+      2,
+      13,
+      35
+    ],
+    "identities": {
+      "A": {
+        "changed": "ec1ed57b41d2d287812f926ca9f75ae13b5c02927925281ff299b8ed0da8a3ae",
+        "charged_offsets": 48,
+        "checked_offsets": 53,
+        "first": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+        "first_charged": 5,
+        "mixed_loss": 7,
+        "mixed_total": 12,
+        "second": "a03d1a217bce771e8a8d185102b9bbddcd2529d27446b7241c93e3e2c6c560ca"
+      },
+      "B": {
+        "changed": "6f3625912ca65a7986e882408ed048eb2be2fa10dc9ccab332dae5e54c076862",
+        "charged_offsets": 48,
+        "checked_offsets": 53,
+        "first": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+        "first_charged": 5,
+        "mixed_loss": 7,
+        "mixed_total": 12,
+        "second": "860f54e07ecaeb9ffd4f8772a632fb263fcba5f641e29da3a033b5cf36fe975f"
+      }
+    },
+    "ordinary_native_reexecution": false,
+    "registry_packages": 29,
+    "rejected_draw": true,
+    "rejected_short_first": true,
+    "rejected_wrong_destination": true,
+    "same_code_retry_after_full": true,
+    "source_rust_reexecuted": true
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": "generated-responder-commit-v1",
+  "scope": {
+    "commit": "generated_commit::Writer::tick",
+    "entry": "generated_commit::Setup::receive",
+    "external_ciphertext_input": false,
+    "framed_bytes": 52,
+    "generator": "generated_flight::generate",
+    "loss": "schedule_loss::unit",
+    "production_key_law": null,
+    "production_probability": null,
+    "read": "generated_commit::read",
+    "requires_session_and_key_coupling": true,
+    "source": "noise_nk::finish_responder",
+    "whole_simulator_time": null
+  },
+  "semantic_controls": {
+    "consume_on_full": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "generated_commit::tick"
+    },
+    "different_ephemeral": {
+      "diagnostic": "precondition not satisfied",
+      "function": "generated_flight::generate"
+    },
+    "false_frame_length": {
+      "diagnostic": "assertion failed",
+      "function": "generated_flight::generate"
+    },
+    "forget_actual_draw": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "noise_nk::finish_recorded"
+    },
+    "publish_scratch_tail": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "generated_commit::read"
+    },
+    "skip_gate": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "generated_commit::tick"
+    },
+    "waive_different_bytes": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "generated_commit::payload_charge"
+    }
+  },
+  "source_revision": "81865440169310e3f77ae65c3e5979c616960300",
+  "staged_sha256": {
+    "application_prefix.rs": "9a632b1776a7ea2c93e4127a52e5b85bba9fbf6a2caaf60871ae12af66aa396f",
+    "bounded.rs": "b0d87c59c1fe801deff8fd1072e396644420db45e9c8c5b55f9bb5e19205eeed",
+    "composition.rs": "2d6366a5277262696be10bd2aa71cb18e2af146006a517b9230e2ca4006cc8eb",
+    "credit.rs": "509cd8595a705edabacb5281008b71d8965a277ebf9cc5854a497d94b7f8156c",
+    "current_capacity.rs": "e6e530b645ac604374d9935350a47296318df3b32b1b4162624a839df5dd9fe6",
+    "current_drive.rs": "f980f082bb5edba06036b91cb86a5054a57e4bfd5f9d618cfa3feb7c84680ff8",
+    "current_transfer.rs": "7010e5f7d6484e76b27657bc8ac7afbce417cebfb65785b748d94fdd0860faa8",
+    "cursor.rs": "e01b7642add6df1e9e351941c0ff9e142466768255dbdc593831cb40c950e176",
+    "effects.rs": "41109bb72833793429aa83d247c66fa4f5d57c8c6d69162658b6fef5e6210f7f",
+    "fixture.rs": "45d2e3c45d60a73af47f857bf29971e05217efbe9a4e9802a6ebe4e652ab47d2",
+    "fragment_driver.rs": "a112846901699abe1e09ad88e220661029e49145f7bbda4440386fc85602b44a",
+    "freshness.rs": "bf98bae31eb802d49ffca2ca27a2ca09207fcf2011e71123e2f389d9934f0854",
+    "handshake.rs": "fb6cd400ec8905960da60827fde20ff699439c2c29c9e19bc6e4e3d7494c8136",
+    "joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "lib.rs": "356b54cb3f66898647e7375d305e127f9207ac52e4e19e050dfd1e7bb051e0bf",
+    "literal_arithmetic.rs": "797006ca86344f7d221e06edf41ddede971bebbdc3a93b3e9c8fc91c7ab36b8a",
+    "literal_decoder.rs": "ea213a169402f39e2f7a223aadf739ed0951b74c2baaf5e0155e5007276fee87",
+    "literal_observation.rs": "14ac54e263a66267cc1adcbd0755b1e68867240c489f38c70e685f1c546cecce",
+    "literal_receipt.rs": "c28b345e16fcd89507ef588cd9497930b4d9bb1fbdfcce28abd92b230a414999",
+    "multiplexed_session_relay.rs": "46bbd055c5bc5dab35fd495bb4e346ba256114546ebac71564f19fcad7011592",
+    "noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "noise_nk.rs": "9c73e460403bc42ac9bc86141d9b9627adbe87e2b34a6f06a90800b5c96f86d8",
+    "observer.rs": "c2ad9f527b285cd51a1019193f4579c5d7a60cf7b48c8436e4f481543d8834b4",
+    "offer.rs": "e53771cfa7cc97cb24b6b61d07598ef5bf1c55e1af834cd1d68a83ad6a7c74eb",
+    "parent_common.rs": "34ba17cb7457761bd74a1ae502cad0dee310d0c2ae51eb2ff8d52a2aeadbe13d",
+    "parent_distance.rs": "6f10c94c7cb60187f58ffec3d3beb548849cafbc33efc9d40c5ff621f505e118",
+    "parent_driver.rs": "e8975d7401ab00f5ea5e431c4ffabe38bed64ad83ce3c3da9f3919fe040bb0f2",
+    "parent_entropy.rs": "b40a5fcb5263be2806650a2765cbdbd358a347fe114bb24e80312d1d16df93b0",
+    "parent_law.rs": "427d1fdc285635bbf3971e86a7d731dbe5eaeede8df5f94a8c05d9dd0752bc8f",
+    "prefix_budget.rs": "6b047ec9012234d881ca1dba164a0e396d30cc92b26c9c4afa2a6777bef84817",
+    "prefix_interface.rs": "d5167b67c086b6fc3767951efb88a8cff80b9d71f7b679f5c9b3728a9914bed5",
+    "reader_compare.rs": "407c45167a999c20ce64f95a91ebdbf5c61c738ba426824d8526187d8eed3fda",
+    "reader_diagnostic.rs": "ff448d81ee591dfca0daff3a567a5ee1099be18a5a141211d942dcef6c684f0b",
+    "reader_physical.rs": "7a2eb6df9137a22e8c03142501a21cf74f4d91ffb2f1f95b9784be4089dc2f22",
+    "ring.rs": "de0404455ff2178f2d6f0bbb12df9c36d81fee060a9d501620288bcb24ac5cd3",
+    "root.rs": "fc62466b3bac192594e26ec4cc89ba28ca3826766402a364a61911f92345bebe",
+    "stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "this_emit.rs": "c3053e78a0ddd867cd302a8c068648fe506a06a79f27100fa2bca5f778168ede",
+    "this_generate.rs": "1de5981643c34394c0a5e9b40f13a5425a595a4e5cc37a7461054edc09860efe"
+  },
+  "strict_join": 464,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

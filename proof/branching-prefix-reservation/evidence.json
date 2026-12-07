@@ -1,0 +1,170 @@
+{
+  "comparison_arms_sha256": {
+    "native": {
+      "cortex-a53": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6",
+      "max": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6"
+    },
+    "snow": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6"
+  },
+  "inputs_sha256": {
+    "proof/branching-prefix-reservation/README.md": "6ff370534751ad55c6065a17cb67776339b787320a7bb0a733f75815b16719c1",
+    "proof/branching-prefix-reservation/application.rs": "2217e43d2d93c402cef26baa0b748795b8c65d5f6294136ad3e2a471aa84160a",
+    "proof/branching-prefix-reservation/check.py": "d8d33d749cc77bef0d99706e6b1efb409e7128eee9c764fdef0e960b9f1d1ac7",
+    "proof/branching-prefix-reservation/fixtures.py": "8c9b9cbccc0318f168821be76310ef6813e6f9a5cb758992de28eab30dbfd924",
+    "proof/branching-prefix-reservation/reservation.rs": "8f7ca6b9230dd5a1bcbc291eedb2d7646edb54f9f0e1782fbcbfe2ca1fb4d574",
+    "proof/branching-prefix-reservation/root.rs": "fc62466b3bac192594e26ec4cc89ba28ca3826766402a364a61911f92345bebe",
+    "proof/branching-prefix-reservation/rounding.rs": "83a9c9e563ec344ad0a17ce80476bd3da39d6f0e46ebc7e0e062293c336052d6"
+  },
+  "parents_sha256": {
+    "proof/application-prefix-coupling/evidence.json": "b676c584822cb5946132c21d93d5e5bf4961352580b0c87cd7a12f8e25a38473",
+    "proof/final-byte-prefix-credit/evidence.json": "b4dee2dc81445fa938745591a72c6cd91e6ab48142315d166ce19da5998618b6"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "attachment_masses": [
+        6,
+        12
+      ],
+      "conditional_authentic_probability": "1/6",
+      "early_stop_rule_terminal_exhausted": [
+        3,
+        1,
+        2
+      ],
+      "equalized_root_unscaled_credit": 12,
+      "equalized_root_weight": 12,
+      "half_half_unscaled_capacities": [
+        0,
+        2
+      ],
+      "incoming": 1,
+      "mixed_nodes": 3,
+      "never_stop_rule_terminal_exhausted": [
+        0,
+        4,
+        2
+      ],
+      "original_denominator": 12,
+      "prior_events": 36,
+      "refined_authentic_accepts": 1,
+      "refined_denominator": 72,
+      "refined_incoming": 6,
+      "refinement": 6,
+      "unequal_numerator_costs_over_nine": [
+        6,
+        12,
+        18
+      ],
+      "whole_experiment_authentic_share": "1/72"
+    },
+    "max": {
+      "attachment_masses": [
+        6,
+        12
+      ],
+      "conditional_authentic_probability": "1/6",
+      "early_stop_rule_terminal_exhausted": [
+        3,
+        1,
+        2
+      ],
+      "equalized_root_unscaled_credit": 12,
+      "equalized_root_weight": 12,
+      "half_half_unscaled_capacities": [
+        0,
+        2
+      ],
+      "incoming": 1,
+      "mixed_nodes": 3,
+      "never_stop_rule_terminal_exhausted": [
+        0,
+        4,
+        2
+      ],
+      "original_denominator": 12,
+      "prior_events": 36,
+      "refined_authentic_accepts": 1,
+      "refined_denominator": 72,
+      "refined_incoming": 6,
+      "refinement": 6,
+      "unequal_numerator_costs_over_nine": [
+        6,
+        12,
+        18
+      ],
+      "whole_experiment_authentic_share": "1/72"
+    }
+  },
+  "schema": "branching-prefix-reservation-v1",
+  "scope": {
+    "always_sufficient_positive_factor": "L",
+    "application_cost": [
+      "left header/callback",
+      "one middle epsilon",
+      "right header/callback"
+    ],
+    "arbitrary_unequal_kernel_zero_cost": false,
+    "fixed_public_seed": true,
+    "full_root_factor": 1,
+    "matched_root_stopped_cost": 0,
+    "measured_deployment_weights": false,
+    "prefix_certificate": "prefix_application::cert",
+    "prefix_residual": "prefix_application::lost",
+    "production_probability": null,
+    "requires_matching_next_laws_on_live_prefixes": true,
+    "rounding_shortfall_numerator_per_listed_edge_at_most": "L*R-1",
+    "whole_subtree_refinement": "F*m=b*L"
+  },
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "semantic_controls": {
+    "borrow_one_extra_ticket": {
+      "diagnostic": "requires not satisfied",
+      "theorem": "application_prefix::rounding::largest"
+    },
+    "forget_active_exhaustion": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "branching_root::sufficient"
+    },
+    "hide_exhausted_words": {
+      "diagnostic": "assertion failed",
+      "theorem": "application_prefix::branching::includes"
+    },
+    "omit_equal_conditional_rates": {
+      "diagnostic": "requires not satisfied",
+      "theorem": "application_prefix::branching::capacity"
+    },
+    "omit_right_stopped_law": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "branching_application::complete"
+    },
+    "reserve_unscaled_event_mass": {
+      "diagnostic": "assertion failed",
+      "theorem": "application_prefix::branching::branching"
+    },
+    "use_incompatible_ticket_units": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "application_prefix::branching::attachment"
+    }
+  },
+  "source_revision": "5e160489abc473f634f18ede260ca845c3e4ea77",
+  "staged_certificate_sha256": "9a632b1776a7ea2c93e4127a52e5b85bba9fbf6a2caaf60871ae12af66aa396f",
+  "staged_entry_sha256": "a4cc6fd197404fa5c13c3d7063090bb2178c4a3956a8d5847ed55fc70e2b4401",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_finite_certificate": 170,
+  "strict_joint_application": 444,
+  "theorem": "branching_application::complete",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

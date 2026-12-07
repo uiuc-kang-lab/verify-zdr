@@ -1,0 +1,256 @@
+{
+  "checker_sha256": {
+    "capture.py": "d92ac8ca848bfd3895cd0de4f8a502ce6b809e4d39bc178d1925da8c8315a130",
+    "host_capture.py": "6f0884d737c79a354a85637f444cc1668e9712f4a6f99f7e79c8ebcdf33f83dc",
+    "native-client-build.json": "a503b9c0748b3d74ab03667578cf25b338cecb30853a49702a6072872423b7c2",
+    "native_client_session.py": "f376d289df6af1fc80a85afc88826e8b788059cc87992763d245497829a30a49",
+    "native_write_dispatch.py": "ce514e074c611b9ea9f29e7813bb595e022b767c69d2c58cc1df70ae103520d8",
+    "replay_session.py": "e170cca5422515d4992c24de5c90875b815707ce0beee03334d98c278ded4265"
+  },
+  "crossed_challenges_rejected": 2,
+  "dispatch_controls_per_run": [
+    "changed request PC",
+    "different descriptor",
+    "short ciphertext return"
+  ],
+  "elf": {
+    "aws_root_der_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "aws_root_virtual_address": "0xacafe",
+    "entry": "0x1c97c0"
+  },
+  "native_client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+  "runs": [
+    {
+      "accepted_window": [
+        1796216692,
+        1796216692
+      ],
+      "answer": "Hello!",
+      "approval": {
+        "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+        "offer_receipt": {
+          "challenge": "30e926e92120902bc2a6c484f201dc5d1680da88ef1800dc0e225693f440569b",
+          "max_request_bytes": 16392,
+          "max_response_bytes": 61440,
+          "offer_sha256": "a58fe8d052cc5770a846b001856e288e45be9eead877b2c10a19bb8b3ca077c0",
+          "policy_sha256": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+          "responder_key": "dd534a6346b955be31542654b2c617ef0237cb317362327680c7212e450a2767",
+          "verification_time": 1796216692,
+          "version": 1
+        },
+        "service_profile": "padded",
+        "verifier_sha256": "5b4ca10beb84cab5ee444945055f9ef37ae36568590f51095e32cee8aee08675"
+      },
+      "archive_sha256": {
+        "cleanup.log": "ce6f51daa7d4f43f90fc056030aefb6848124a36fe68534931188780eb316b10",
+        "client.trace": "72b0639ea0afbd06618ed9f0aa71fd849857c6cd8706360d4066441def90f2bd",
+        "launch-inputs.json": "3de417445591ebc405f71dc1d163f1ca2d9778aa162317191440b44ac53ecf2e",
+        "launch.json": "d8ed7acf8eb8dd08a3bca4e316ae34f29e87b2ed649b5ffcd036df0d28852bce",
+        "maps-and-socket.json": "b964a9ab126e154c2a04c46e672b1e8382c33452b6008155cde3de533978fb48",
+        "native-process.json": "1dddfbb6a66a9ec210e7b6606ba852e51c8e4f140afc11c45dca5fa288079c37",
+        "policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+        "public-frames.bin": "095d39b019e0601c196b880dc489d2aa11064b7da2c4fb4a5f37261b86bb8216",
+        "result.json": "56999e2f00952a6fce8e1012a40b2b4433162e5daba95b31be111c28c8fc4e89",
+        "socket-returns.json": "ac5dce64611f27b3fffbb898237f8bf7c88834ada4b80ef9a759e22169ef7244",
+        "summary.json": "7c8bfc5ded31634849105c7dbc44368cf778a24e63dfac35717e2d82d810b63e"
+      },
+      "captured_bytes": 82748,
+      "changed_challenge_rejected": true,
+      "cid": 38,
+      "client_writes": [
+        {
+          "bytes": 4,
+          "frame": "challenge",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 32,
+          "frame": "challenge",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "first",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 48,
+          "frame": "first",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "request",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 16421,
+          "frame": "request",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "receipt",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 32,
+          "frame": "receipt",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        }
+      ],
+      "different_launches_rejected": 3,
+      "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+      "launch_id": "i-0db0389bf245d2b27-enc1a236db5ef1d7d2",
+      "launch_measurements": {
+        "PCR0": "841634d287c88be6a167f6f122650d31caea8672110d8ee64f5c230b54a9c6d4c486b63cd1d698fad3da9e7cc41473e2",
+        "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+        "PCR2": "5c52ef048749ca785dc401a0cb9f97c1eab976d5fc766a1ac122b2dfb7e1d378240b7a4a27c42ff7e1f4fc7d95fe5b7e"
+      },
+      "module_id": "i-0db0389bf245d2b27-enc01a236db5ef1d7d2",
+      "payload_lengths": {
+        "challenge": 32,
+        "first": 48,
+        "offer": 4669,
+        "receipt": 32,
+        "request": 16421,
+        "response": 61470,
+        "second": 48
+      },
+      "public_capture_sha256": "095d39b019e0601c196b880dc489d2aa11064b7da2c4fb4a5f37261b86bb8216",
+      "tcp_returns": 22
+    },
+    {
+      "accepted_window": [
+        1796216725,
+        1796216725
+      ],
+      "answer": "Hello!",
+      "approval": {
+        "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+        "offer_receipt": {
+          "challenge": "bc7ce8546e1ac08aa14df929402ef04527cee90d6f78b33cb6a53e8774d3bc8c",
+          "max_request_bytes": 16392,
+          "max_response_bytes": 61440,
+          "offer_sha256": "10bb80daabf32504fb73c93917e7642a95465255f0d1ff7c1d57395f76b2164a",
+          "policy_sha256": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+          "responder_key": "dc0f3ec1ad92f49ecafc82a69868ca8e8bf03734313cdb78f1c4e0194f9a6965",
+          "verification_time": 1796216725,
+          "version": 1
+        },
+        "service_profile": "padded",
+        "verifier_sha256": "5b4ca10beb84cab5ee444945055f9ef37ae36568590f51095e32cee8aee08675"
+      },
+      "archive_sha256": {
+        "cleanup.log": "ec3370fe28ddedd97be3e0e05db1f16fa7d9a87eb80c6824c11454a12ea67fb4",
+        "client.trace": "806b0f9c62a43e90b395d223bc0977d8db13e9e4637361117f9cdc85e1c6b315",
+        "launch-inputs.json": "3de417445591ebc405f71dc1d163f1ca2d9778aa162317191440b44ac53ecf2e",
+        "launch.json": "9a900ab5a6cf862ac5117a9ba403d2b24951003b405d07258b87211add23d75e",
+        "maps-and-socket.json": "fafa1509412e17ec9d38a870639eb7736fa1dab0d4d143e0c755fa66187f6ecb",
+        "native-process.json": "1dddfbb6a66a9ec210e7b6606ba852e51c8e4f140afc11c45dca5fa288079c37",
+        "policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+        "public-frames.bin": "5b6614bbedcf229582b23007e50ea216cda68e75b985d97f5eb1e6621cf09cbd",
+        "result.json": "29c33fffb91fae152d7ac2e66e977e68a7ec60ce4be5dfe5ad99333e3e9aea34",
+        "socket-returns.json": "5bfc5748fdd0c5680b366664d8ce337c1f4dde4bd19f83d8520be6a0ac7804a7",
+        "summary.json": "9a73cd423cf86c53e833853db80036513c6d6deca70098e84eb613c474a1403a"
+      },
+      "captured_bytes": 82748,
+      "changed_challenge_rejected": true,
+      "cid": 39,
+      "client_writes": [
+        {
+          "bytes": 4,
+          "frame": "challenge",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 32,
+          "frame": "challenge",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "first",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 48,
+          "frame": "first",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "request",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 16421,
+          "frame": "request",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 4,
+          "frame": "receipt",
+          "part": "header",
+          "path": "direct",
+          "site": "0x4f9935"
+        },
+        {
+          "bytes": 32,
+          "frame": "receipt",
+          "part": "body",
+          "path": "direct",
+          "site": "0x4f9935"
+        }
+      ],
+      "different_launches_rejected": 3,
+      "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+      "launch_id": "i-0db0389bf245d2b27-enc1a236dbdfcedd40",
+      "launch_measurements": {
+        "PCR0": "841634d287c88be6a167f6f122650d31caea8672110d8ee64f5c230b54a9c6d4c486b63cd1d698fad3da9e7cc41473e2",
+        "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+        "PCR2": "5c52ef048749ca785dc401a0cb9f97c1eab976d5fc766a1ac122b2dfb7e1d378240b7a4a27c42ff7e1f4fc7d95fe5b7e"
+      },
+      "module_id": "i-0db0389bf245d2b27-enc01a236dbdfcedd40",
+      "payload_lengths": {
+        "challenge": 32,
+        "first": 48,
+        "offer": 4669,
+        "receipt": 32,
+        "request": 16421,
+        "response": 61470,
+        "second": 48
+      },
+      "public_capture_sha256": "5b6614bbedcf229582b23007e50ea216cda68e75b985d97f5eb1e6621cf09cbd",
+      "tcp_returns": 23
+    }
+  ]
+}

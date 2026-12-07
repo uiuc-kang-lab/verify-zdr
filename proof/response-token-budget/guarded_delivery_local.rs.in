@@ -1,0 +1,87 @@
+// The two enrollment primitives and the digest use the pinned Noise implementation.
+#[path = "old_memory.rs"]
+mod memory;
+#[path = "old_noise.rs"]
+mod provider_noise;
+use confined_inference::{qwen3, text};
+use ideal_port_boundary::source_transport_handoff::Opening;
+use response_token_budget::{fresh_publication, fresh_request::Start, mixed_sizing, selected_provider::Port};
+use std::cell::Cell;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+
+fn noise_source(seed: u8) -> provider_noise::Primitives {
+    provider_noise::Primitives::new(Box::new(Coins(seed))).unwrap()
+}
+
+// Stop if the selected provider delegates any handshake or application operation.
+struct SetupOnly(Game);
+impl RawPort for SetupOnly {
+    fn exchange(&mut self, input: &Submission<'_>) -> Option<Reply> {
+        assert!(matches!((input.port, input.address), (Input::Start, Address::Root) | (Input::Context, Address::Context(1))));
+        self.0.exchange(input)
+    }
+}
+
+pub(super) fn run(weights: &[u8], model: &PublicModel<'_, HashModel>, mut d: Deployment) {
+    d[3] = ServiceConfig { max_request_bytes: 16392, max_response_bytes: 61440 }.digest();
+    let mut epoch = epoch_with_caps(23, 42, &d, 16392, 61440);
+    let opening = Opening::start(noise_source(coins(0)), noise_source(43), &[42; 32], &epoch.binding).unwrap();
+    let mut first = [0; 48];
+    let public_key = offer::decode(&epoch.offer).unwrap().key;
+    let independent_client = noise_nk::initiate(noise::Primitives::new(Box::new(Coins(coins(0)))).unwrap(),
+        &public_key, &epoch.binding, &mut first).unwrap();
+    assert_eq!(opening.packet(), first);
+    let mut second = [0; 48];
+    let (mut service, _, _) = epoch.server.take().unwrap().finish(&first, &mut second).unwrap();
+    let mut client = noise_nk::finish_initiator(independent_client, &second).unwrap();
+    let audit = Rc::new(RefCell::new(Observed::default()));
+    let binding=epoch.binding;
+    let setup = SetupOnly(Game { epochs: vec![epoch], audit: Rc::clone(&audit), silent: false, fault: false });
+    let port = Port::enroll(setup,noise_source(coins(0)),noise_source(43),noise_source(87),&[42;32],&binding).unwrap();
+    let reads = Rc::new(Cell::new(0));
+    let input = Script { text: Some(b"hello"), calls: Rc::clone(&reads) };
+    let (channel, _peer) = UnixStream::pair().unwrap();
+    let polls = Cell::new(0);
+    let callback = || {
+        let fd = channel.as_raw_fd();
+        let (code, _, cancelled) = include!("observed_service_poll.rs");
+        assert_eq!((code, cancelled), (0, false));
+        polls.set(polls.get()+1);
+        cancelled
+    };
+    let mut cache = vec![0; 28 * 2048 * 2048];
+    let mut template = vec![0; 32768];
+    let mut prompt_tokens = vec![0; 4096];
+    let mut generated = vec![0; 256];
+    let mut scratch = vec![0; 32768];
+    let mut normalized = vec![0; 32768];
+    let mut logits = vec![0.; qwen3::VOCAB];
+    let buffers = text::Buffers { template: &mut template, prompt_tokens: &mut prompt_tokens, generated_tokens: &mut generated,
+        tokenizer_scratch: &mut scratch, normalized: &mut normalized, logits: &mut logits };
+    let worker = owned_application::selected_producer::Selected::<Check, _>::new(weights,&mut cache,buffers,callback).unwrap();
+    let (mut end,delivered) = response_token_budget::guarded_delivery::run(port, Selected::new(d,model), worker, Check::new(Mode::Good,coins(0)),
+        policy(&d), [23;32], input);
+    assert!(matches!(end.start, Start::Request(0,late::PromptResult::Ready,Outcome::Published)));
+    assert!(matches!(end.stage,fresh_publication::Stage::Issued));
+    assert!(fresh_publication::public_test(&end.issued));
+    assert_eq!(reads.get(),2);
+    assert!(polls.get()>0);
+    let (issued,status)=end.issued.unwrap();
+    assert_eq!(issued.command.signal,[4]);
+    assert_eq!(issued.command.poll,None);
+    assert!(matches!(issued.action,mixed_sizing::Move::At(mixed_sizing::Action::Submit(0,true,4))));
+    let mixed_sizing::Status::Returned(mixed_sizing::Return::Bytes(header),false)=status else {panic!("expected response header");};
+    assert_eq!(header,32u32.to_be_bytes());
+    let delivered=delivered.expect("guarded scheduled private delivery");
+    let ciphertext=delivered.ciphertext;
+    let response=[&[2u8][..], &[0;8], &[0], b"Hello!"].concat();
+    assert_eq!(encrypted(&mut service,&response).unwrap(),ciphertext);
+    assert_eq!(decrypted(&mut client,&ciphertext).unwrap(),response);
+    let wire=[header,ciphertext].concat();
+    assert_eq!(delivered.receipt.len(),36);
+    check_receipt(&wire,&delivered.receipt);
+    assert!(!end.app.complete(0).0);
+    assert_eq!(audit.borrow().raw_calls,2);
+    println!("guarded_delivery socket=0 context=0 setup_calls=2 prompt_reads=2 request_granted=true header=00000020 response=Hello! receipt_bytes=36 private_completions=1 vote=true");
+}

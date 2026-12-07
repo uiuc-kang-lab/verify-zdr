@@ -1,0 +1,48 @@
+{
+  "example": {
+    "allowances": {
+      "earlier_only": 1,
+      "stopped_current": 2,
+      "unmatched": 2
+    },
+    "credited_minimum": 9,
+    "deployment_rates": null,
+    "retained_minimum": 4
+  },
+  "inputs_sha256": {
+    "proof/fresh-issuer-coverage/examples.py": "a5dc988dc19ed6bc090f4a5f9630f6ee955b6b7d57d06857e0ee659b0fc6f186",
+    "proof/fresh-issuer-coverage/mass.rs": "d3633733e4ee14547ea9297aee48298583ae955595234d23f25c4ac1747e5cb6",
+    "proof/fresh-issuer-responder/application.rs": "7b76999a55ae899ced29bc1faa49a44e012e20fc17cc5638749e96301e05ecf9",
+    "proof/fresh-issuer-responder/check.py": "defcd95777e9b7cbb6ffd885b022382b48469bc230843f551d254c04a7aac33c",
+    "proof/fresh-responder-tickets/check.py": "222fe78339307ba8e01ea0d9c546ed7246934fb1524f1a0d98dcccd51465d21a",
+    "proof/fresh-responder-tickets/tickets.rs": "a45de228c46d23d9a74c020bf3e681584b6cd23150b8b122c144f5fd7296091d",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/fresh-issuer-coverage/evidence.json": "73d41be81097b387dff6f364ec74c70143f45e82701aea8bf35fcbe405254732",
+    "proof/fresh-issuer-responder/evidence.json": "e263c15fe6a189e6685ce866e1e2c13501e4717f737e64c8214c90b650940c8b"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "schema": "fresh-responder-tickets/v1",
+  "scope": {
+    "bound": "tickets::required_retained",
+    "ownership": "tickets::ownership",
+    "physical_peer_correspondence_proved": false,
+    "production_allowances": null,
+    "production_issuer_granted": false,
+    "selection": "prefer a retained current witness if one exists on the matched run",
+    "unit": "integer weights of ideal trial rows"
+  },
+  "semantic_controls": {
+    "count_a_weighted_row_once": "tickets::contribution",
+    "count_stopped_as_retained": "tickets::preference",
+    "omit_the_unmatched_allowance": "tickets::retained_floor"
+  },
+  "strict_join": 767,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

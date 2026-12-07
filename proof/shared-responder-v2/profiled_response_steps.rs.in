@@ -1,0 +1,134 @@
+        let mut journal = app::response_cut_observer::Journal::new();
+        let mut deadlines = owned_application::Deadlines::new();
+        let before = audit.borrow().raw_calls;
+        for s in 0..2 {
+            active.set(Some(s));
+            assert!(app.prepare_response(s));
+            active.set(None);
+            assert!(!app.prepare_response(s));
+            let (bytes, done, _) = app::response_cut_observer::sample_into(
+                &mut app, &mut journal, s, Some(3), Some(s));
+            assert!(bytes.is_empty() && !done);
+        }
+        assert_eq!(audit.borrow().raw_calls, before);
+        assert!(audit.borrow().response_rows.is_empty());
+        assert!(sinks.iter().all(|sink| sink.borrow().is_empty()));
+        assert_eq!(*calls.borrow(), [(0, 0, 5), (1, 2, 0)]);
+        assert!(polls.borrow().iter().any(|(s, n, cancel)| (*s, *n, *cancel) == (0, 0, false)));
+        assert!(polls.borrow().iter().any(|(s, n, cancel)| (*s, *n, *cancel) == (1, 1, true)));
+
+        let selected = [decisions[0].selected(), decisions[1].selected()];
+        let mut published: BTreeMap<usize, Released> = BTreeMap::new();
+        let mut cross_delivered = false;
+        let mut stock_chunks = Vec::new();
+        for s in [1, 0] {
+            let decision = &decisions[s];
+            let ctx = 1 - s;
+            let before = audit.borrow().raw_calls;
+            if s == 0 {
+                let rows = audit.borrow().response_rows.len();
+                let (stopped, bytes, private, _) = deadline_round!(
+                    MODE, &mut app, &mut journal, decision, &mut deadlines, false, None);
+                assert!(stopped.is_none() && bytes.is_empty() && !private);
+                assert_eq!(audit.borrow().raw_calls, before);
+                assert_eq!(audit.borrow().response_rows.len(), rows);
+            } else {
+                assert!(split!(MODE, app, false, s, decision, &mut deadlines).is_none());
+            }
+            let (actual, sampled) = if s == 0 {
+                assert!(sinks[1].borrow().is_empty());
+                let (result, bytes, other_delivered, _) = deadline_round!(
+                    MODE, &mut app, &mut journal, decision, &mut deadlines, true, Some(1));
+                assert!(other_delivered && sinks[0].borrow().is_empty());
+                cross_delivered = other_delivered;
+                stock_chunks.push(bytes.clone());
+                let records = sinks[1].borrow();
+                assert_eq!(records.len(), 1);
+                let cancelled = published.get_mut(&1).unwrap();
+                cancelled.record = records[0].clone();
+                assert_eq!(cancelled.record.len(), 10);
+                assert_eq!(&cancelled.record[1..9], &[0; 8]);
+                assert_eq!(cancelled.record[9], 2);
+                if !COMPARISON { assert_eq!(cancelled.raw_operand, cancelled.record); }
+                (result, Some(bytes))
+            } else {
+                (split!(MODE, app, true, s, decision, &mut deadlines), None)
+            };
+            if COMPARISON && decision.selected().is_none() {
+                assert!(actual.is_none());
+                assert_eq!(sampled, Some(Vec::new()));
+                let (bytes, done, _) = app::response_cut_observer::sample_into(
+                    &mut app, &mut journal, s, Some(3), Some(s));
+                assert!(bytes.is_empty() && !done && sinks[s].borrow().is_empty());
+                assert_eq!(audit.borrow().raw_calls, before);
+                assert_eq!(audit.borrow().response_rows.len(), published.len());
+                continue;
+            }
+            assert_eq!(actual, Some(ResultKind::Published));
+            assert_eq!(audit.borrow().raw_calls, before + 1);
+            let (address, raw_operand, returned_ciphertext) =
+                audit.borrow().response_rows.last().unwrap().clone();
+            assert_eq!(address, ctx);
+            assert_eq!(returned_ciphertext.len(), raw_operand.len() + 16);
+            if COMPARISON {
+                assert_eq!(raw_operand, dummy(true, 10 + selected[s].unwrap() as usize));
+            }
+            let three = if let Some(bytes) = sampled {
+                bytes
+            } else {
+                let (quiet, ready, _) = app::response_cut_observer::sample_into(
+                    &mut app, &mut journal, s, None, Some(s));
+                assert!(quiet.is_empty() && !ready);
+                let (prefix, ready, _) = app::response_cut_observer::sample_into(
+                    &mut app, &mut journal, s, Some(3), Some(s));
+                assert!(!ready);
+                prefix
+            };
+            assert!(!app.returned(s, Lane::Response, true));
+            let (last, ready, _) = app::response_cut_observer::sample_into(
+                &mut app, &mut journal, s, Some(1), Some(s));
+            assert!(!ready && app.returned(s, Lane::Response, true));
+            if s == 0 { stock_chunks.push(last.clone()); }
+            let word = (returned_ciphertext.len() as u32).to_be_bytes();
+            assert_eq!(three, word[..3]);
+            assert_eq!(last, word[3..]);
+            let ciphertext = app.progress(s, Lane::Response, returned_ciphertext.len());
+            assert_eq!(ciphertext, returned_ciphertext);
+            assert!(app.returned(s, Lane::Response, true));
+            assert!(app.returned(s, Lane::Response, true));
+            let frame = [word.as_slice(), &ciphertext].concat();
+            assert!(matches!(receive(&mut app, Place::Client(s), &frame),
+                ReadEnd::Packet(ResultKind::Published)));
+            let audit_ref = audit.borrow();
+            assert_eq!(audit_ref.received.last(), Some(&(s, dummy(true, raw_operand.len()))));
+            drop(audit_ref);
+            let receipt = wire(&mut app, s, Lane::Receipt, Some(true));
+            check_receipt(&frame, &receipt);
+            assert!(matches!(receive(&mut app, Place::Receipt(ctx), &receipt), ReadEnd::Receipt(true)));
+            let (bytes, done, _) = app::response_cut_observer::sample_into(
+                &mut app, &mut journal, s, None, Some(0));
+            assert!(bytes.is_empty());
+            let record = if s == 0 {
+                assert!(done);
+                let stored = sinks[s].borrow();
+                assert_eq!(stored.len(), 1);
+                let record = stored[0].clone();
+                assert_eq!(&record[1..9], &[0; 8]);
+                assert_eq!((record[9], record.len()), (0, 15));
+                if !COMPARISON { assert_eq!(raw_operand, record); }
+                record
+            } else {
+                assert!(!done && sinks.iter().all(|sink| sink.borrow().is_empty()));
+                Vec::new() // Filled by the stock socket's subsequent, independently addressed poll.
+            };
+            assert!(published.insert(s, Released {
+                context: ctx, raw_operand, chunks: [three, last], ciphertext, receipt, record
+            }).is_none());
+        }
+        assert_eq!(audit.borrow().response_rows.len(), published.len());
+        let private_deliveries = sinks.iter().map(|s| s.borrow().len()).sum();
+        assert_eq!(private_deliveries, published.len());
+        assert_eq!(calls.borrow().len(), 2);
+        Transcript { flights, requests, published, selected, private_deliveries, cross_delivered, stock_chunks }
+    })
+}

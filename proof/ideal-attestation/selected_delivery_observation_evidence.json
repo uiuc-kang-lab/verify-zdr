@@ -1,0 +1,72 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_selected_delivery_observation.py": "f1b632dd873a534bbbe3df990b8ec446de4d6fe537679e7b29a86da0a708baf7",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_port_delivery.rs": "adda6cc2213c2c5e6d3575cc3104cfa2910bca28726af250d6474293ee6d8357",
+    "proof/ideal-attestation/selected_delivery_observation.rs": "93946025b0ac25224be7fa401388546fae1f9814dbe30c0db541f489e4bd80da",
+    "proof/noise-packets/check_selected_private_delivery.py": "ab60f56ad3fcd789a80a7cc450da68da29d11b4bfa23917f6b7a966e07e7da8e"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/joint_environment_evidence.json": "e3d2f927009d18b7c79a14045dc516ec3ce16e904fab1a254cbb46deee237729",
+    "proof/ideal-attestation/joint_port_delivery_evidence.json": "add191e6b1bc6372e325cbabee2211521f210a784cb357952b7e7fc6f3e4a896",
+    "proof/ideal-attestation/packet_environment_evidence.json": "c71668c3cace4b854262d9f3d526e0bc900fd3e924b7e9f16ed989bb9cf03670",
+    "proof/noise-packets/selected_private_delivery_evidence.json": "e6b7e3cdf118451db0c0e34983e77952257f7905fe6682359e0c0afa92c7aa13"
+  },
+  "schema": 1,
+  "scope": "Source-level finite deliveries under resident primitive laws and a fixed selected checkpoint digest. Actual joint records retain the capability address and released bytes. Every discrepancy on equal public feedback is an actual unmatched return with a pre-delivery origin failure. A qualified return is a fresh checkpoint-permitted Complete or supplies distinct bytes with the same model hash. Feedback coupling, computational probability, native refinement and deployed attestation remain separate.",
+  "semantic_controls": {
+    "attribute the failure to the post-state": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "explain another event under selected weights": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "expose the authorization instead of the real return": {
+      "diagnostic": "assertion failed",
+      "function": "finite_observation"
+    },
+    "promote an unmatched record to qualified": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "repeat the first private return in all feedback rows": {
+      "diagnostic": "assertion failed",
+      "function": "finite_observation"
+    },
+    "replay a prior completion on a retry": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "suppress the unmatched client record": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    }
+  },
+  "staged_producer_sha256": {
+    "checkpoint_port.rs": "aad6827551a389bcce96b4f8adbc632a12045bdc7780fdc300f24ec964714729",
+    "checkpoint_port/registered_checkpoint.rs": "9c0c115962d93223968dbab677ea27f3d5a58f3e30328523626003efda291f93",
+    "checkpoint_port/registered_checkpoint/selected_delivery_observation.rs": "93946025b0ac25224be7fa401388546fae1f9814dbe30c0db541f489e4bd80da",
+    "checkpoint_port/registered_checkpoint/selected_private_delivery.rs": "c71980327cc0f3a9c9af21126270f6543441452b32ea5e168ce2cb2f7b69c141",
+    "client_receipt.rs": "92b3ca0fb8e8631a19ddb179bf0c683e54d3f85320768ba88f28cb66e1a45fb9",
+    "joint_port_delivery.rs": "adda6cc2213c2c5e6d3575cc3104cfa2910bca28726af250d6474293ee6d8357",
+    "lib.rs": "73dfcd47b6a08255e6f7d4dd443fc2fbf06686ada7778951b802b4be680de68d",
+    "service.rs": "583cce317c99b49c1118c63db0b6182e27b559ea72bbfa215a4c6f6453b94e4f",
+    "startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 711,
+    "joint_environment": 34,
+    "producer_with_joint_observation": 38,
+    "production_inference": 419,
+    "scheduler": 307,
+    "tokenizer_std_specs": 0
+  }
+}

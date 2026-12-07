@@ -1,0 +1,167 @@
+{
+  "archive": {
+    "first_sendall_groups": 36,
+    "first_wire_bytes_per_service": [
+      52,
+      52
+    ],
+    "fixtures": [
+      "max/honest",
+      "cortex-a53/honest"
+    ],
+    "public_span_events": [
+      [
+        19,
+        "last_first_write",
+        1
+      ],
+      [
+        37,
+        "last_first_write",
+        0
+      ],
+      [
+        38,
+        "read_second",
+        0
+      ],
+      [
+        39,
+        "read_second",
+        1
+      ]
+    ]
+  },
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "host_vectors": "two archived public flights matched in both service orders; shared-bit tags 0 and 1; a queued release and buffered delivery occurred during a blocked backend call; quota stop delivered once",
+  "inputs_sha256": {
+    "proof/overlapping-packet-arbiter/README.md": "1915762600cc9ea15f4475b303e047cf71f74de9445d25feb13b304ae3c4b63e",
+    "proof/overlapping-packet-arbiter/arbiter.rs": "e56cc3e1faa16b7b307fbd7fec09b25c905f7a037083abae233e500727371f7e",
+    "proof/overlapping-packet-arbiter/archive.py": "377a4a75335037b0a6cd3749679541dfc9c7eb28a039a403572ae3dad2232f54",
+    "proof/overlapping-packet-arbiter/build.py": "e19f20adf12629c941a15bdf8ff3bebaa8131e4ee077f08c0a2cee18bc006ac7",
+    "proof/overlapping-packet-arbiter/composing.rs": "3ee9383a927a4c133206c7db67e611f6f8f1b0541c6188dbc9e5e8b6bd02f439",
+    "proof/overlapping-packet-arbiter/policy.rs": "d4edfa4d9a12dd5dd6506d8be91f8791dea85ff2a3d8dc6a87fd36df8281a64e",
+    "proof/overlapping-packet-arbiter/replay.py": "a2cd978edda3e428742226127ae1707ada978af74f3ace0cad508305064299aa",
+    "proof/overlapping-packet-arbiter/separation.rs": "6563afa155dab05db5d82f6ad73dc53050a995b5a5deb2964e0674855f5b6f98",
+    "proof/overlapping-packet-arbiter/vectors.rs": "a8c9e3ef2ed5906f6628b8af515a11219cb39a4ae6e0f711901c9ddbb1f87b33"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+    "proof/pending-packet-activations/evidence.json": "604c43b98131a1d5275b842e43261c8599438d88539681deeb8d6fd85963a879"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "scope": {
+    "actual_backend_transcript_segment": "backend_segment",
+    "cross_owner_fifo": false,
+    "exact_backend_visibility_obstruction": "intervening_return",
+    "max_in_flight_backend": 1,
+    "max_pending_per_owner": 1,
+    "native_hidden_service_order": null,
+    "population_fit": null,
+    "positive": "two",
+    "production_probability": null,
+    "public_overlapping_owners": "any finite number within usize capacity",
+    "public_policy": {
+      "common_fixed_seed": true,
+      "entry": "Causal::turn",
+      "inputs": [
+        "prior queue-management marks",
+        "seed"
+      ]
+    },
+    "shared_worker": "actual single owned Quota::tick",
+    "unconditional_commutation": false
+  },
+  "semantic_controls": {
+    "assert_independence_of_shared_state": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "SharedBit::respond"
+    },
+    "discard_intervening_return": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "pending::intervening_return"
+    },
+    "fabricate_a_gate_stop_at_delivery": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "Board::deliver"
+    },
+    "forget_actual_worker_return": {
+      "diagnostics": [
+        "precondition not satisfied"
+      ],
+      "method": "Board::store"
+    },
+    "ignore_the_fixed_public_seed": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "TwoHandles::select"
+    },
+    "issue_wrong_handle": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "Board::choose"
+    },
+    "release_same_owner_before_delivery": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "method": "Board::release"
+    },
+    "replace_the_actual_backend_return_with_an_issue": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "pending::returned_segment"
+    },
+    "reverse_the_specified_public_delivery": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "TwoHandles::select"
+    }
+  },
+  "source_controls": [
+    "skip_selected_worker_call",
+    "substitute_an_unrelated_scheduled_operation",
+    "use_prior_return_class_history"
+  ],
+  "source_revision": "08f17d964c4279a242bdd788c07ee2a049d43891",
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "7a4a0a3829322131f5f64e9b83204a03d6bd00b0af0995bdf2009bc5be750cc7",
+    "application_scheduler.rs": "4e063bebcf4560e8e415fd3786c82a2ed817f4c8c5d6b70c17282eea03a7e330",
+    "first_read_pool.rs": "ea8d16ce86498f5f15a338ed25c1145d3989bf5b746ffef5cf3b80c4c63cff54",
+    "flight_history.rs": "4ecf4c0efa2d5ca82fabce331e78c1e14132f948740983c1acdc8ee1446a7a06",
+    "flight_sessions.rs": "c5d8209cbb13efb06f4a2b7015aa834489af50f241033bb903b826f172fa59cb",
+    "flight_stream.rs": "247056339a4f8e298efee7b5dd6384621d97d815acd41ffeac0918c65d4d6252",
+    "pending.rs": "2f8d97eebf9411adda1084c40a5d118208034605ed208f874c04b94ab362ce50",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c"
+  },
+  "strict_including_dependencies": 305,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

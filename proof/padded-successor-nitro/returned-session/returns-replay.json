@@ -1,0 +1,164 @@
+{
+  "actor": "development_parent_tcp_vsock_relay",
+  "calls_and_public_bytes_sha256": "864ee231996c15e412b068c19fcf1da5ca06eb309796ec07720e637a5ca8960d",
+  "files_sha256": {
+    "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+    "public-frames.bin": "e63fafa6a4427b2f1d12359439d131ece7c33170deb3ca615de8656733c8c98d",
+    "socket-returns.json": "c514f048e5bbcc1e1895c10a049e352f8f28549ea64033d2b62458a7b91d24b8",
+    "summary.json": "29b5f8b3ad2b138574f5931d1ae9dc35aa8d56712735e177dc21c9a6f398bbde"
+  },
+  "last_call": {
+    "demand": 1,
+    "method": "recv",
+    "returned": 0,
+    "socket": "client_loopback"
+  },
+  "ordered_cuts_sha256": "777f171094c51fdd4048387172cca8254153ccbf6af7e1fc4489fac9eb08a15a",
+  "phases": [
+    {
+      "direction": "client-to-service",
+      "frame_send_returns": [
+        36
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        32
+      ],
+      "phase": "challenge",
+      "receive_socket": "client_loopback",
+      "send_socket": "guest_vsock"
+    },
+    {
+      "direction": "service-to-client",
+      "frame_send_returns": [
+        4675
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        4671
+      ],
+      "phase": "offer",
+      "receive_socket": "guest_vsock",
+      "send_socket": "client_loopback"
+    },
+    {
+      "direction": "client-to-service",
+      "frame_send_returns": [
+        52
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        48
+      ],
+      "phase": "first",
+      "receive_socket": "client_loopback",
+      "send_socket": "guest_vsock"
+    },
+    {
+      "direction": "service-to-client",
+      "frame_send_returns": [
+        52
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        48
+      ],
+      "phase": "second",
+      "receive_socket": "guest_vsock",
+      "send_socket": "client_loopback"
+    },
+    {
+      "direction": "client-to-service",
+      "frame_send_returns": [
+        16425
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        16421
+      ],
+      "phase": "request",
+      "receive_socket": "client_loopback",
+      "send_socket": "guest_vsock"
+    },
+    {
+      "direction": "service-to-client",
+      "frame_send_returns": [
+        61474
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        61470
+      ],
+      "phase": "response",
+      "receive_socket": "guest_vsock",
+      "send_socket": "client_loopback"
+    },
+    {
+      "direction": "client-to-service",
+      "frame_send_returns": [
+        36
+      ],
+      "header_recv_returns": [
+        4
+      ],
+      "payload_recv_returns": [
+        32
+      ],
+      "phase": "receipt",
+      "receive_socket": "client_loopback",
+      "send_socket": "guest_vsock"
+    }
+  ],
+  "replay_inputs_sha256": {
+    "proof/padded-client-successor/runtime-evidence.json": "341b869ddc8445fc774b5f19aba1e30fbd0cbf429bc9682b2f4c3cd3a937c4ba",
+    "proof/padded-successor-nitro/evidence.json": "0ea6733b316f4374b45ead2c41b723b1074685c2a4b493acefacb5f9fcc029a1",
+    "proof/padded-successor-nitro/policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+    "proof/padded-successor-nitro/replay_returns.py": "83c3b711995037cc489e2cc78e3036743dbb0573fec4f16ac8fdd7057a5a0f02",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad"
+  },
+  "semantic_controls": [
+    {
+      "mutation": "wrong ingress socket",
+      "rejected_by": "different observer leg, socket call or demand"
+    },
+    {
+      "mutation": "incorrect remaining demand",
+      "rejected_by": "different observer leg, socket call or demand"
+    },
+    {
+      "mutation": "overlong returned prefix",
+      "rejected_by": "invalid observer socket return count"
+    },
+    {
+      "mutation": "overlapping monotonic brackets",
+      "rejected_by": "invalid observer monotonic call brackets"
+    },
+    {
+      "mutation": "positive final EOF return",
+      "rejected_by": "invalid observer socket return count"
+    },
+    {
+      "mutation": "same public bytes with a different call boundary",
+      "rejected_by": "trailing observer call or different socket-call byte commitment"
+    },
+    {
+      "mutation": "different challenge bytes at unchanged cuts",
+      "rejected_by": "trailing observer call or different socket-call byte commitment"
+    }
+  ],
+  "total_calls": 22
+}

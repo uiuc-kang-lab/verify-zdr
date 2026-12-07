@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "proof_backend": "pinned HOL Light stock bytecode",
+  "fresh_kernel": false,
+  "kernel_log_sha256": "9554884acb3af66692ec08304295b73bed2a3bee2439b2b00e8c0a2ddbb8923a",
+  "kernel_origin": "All five exports were generated in a fork of the stock HOL Light process that already contained the #82 quotient and #93 ladder articles. Each had zero assumptions and zero free variables. check_axioms passed.",
+  "base_41_statement_receipt_sha256": "fe7cab6f5cd19a291b6c66997292b965273045555f3106ea0d296191c943f1b9",
+  "selected_all_peer_and_agreement_statements": {
+    "DALEK_RFC7748_CANONICAL_PEER": "|- forall raw q.\n       0 < q /\\ q < p_25519\n       ==> x25519_rfc7748_value raw (word q) = rfcx25519 (val raw,q)",
+    "DALEK_RFC7748_ALL_PEERS": "|- forall raw peer.\n       x25519_rfc7748_value raw peer = rfcx25519 (val raw,val peer)",
+    "RFC7748_PEER_NUMERICAL_ACTION": "|- forall m n. purex25519 (n,purex25519 (m,9)) = purex25519 (m * n,9)",
+    "RFC7748_HONEST_SHARED": "|- forall a b.\n       rfcx25519 (a,rfcx25519 (b,9)) = rfcx25519 (b,rfcx25519 (a,9)) /\\\n       ~(rfcx25519 (a,rfcx25519 (b,9)) = 0)",
+    "DALEK_HONEST_SHARED": "|- forall a b.\n       x25519_rfc7748_value a (word (x25519_rfc7748_value b (word 9))) =\n       x25519_rfc7748_value b (word (x25519_rfc7748_value a (word 9))) /\\\n       ~(x25519_rfc7748_value a (word (x25519_rfc7748_value b (word 9))) = 0)"
+  },
+  "source_commit_of_peer_articles": "73fcc8fa1ff50a7596de4d3397a7fb5c6634870c",
+  "independently_compared_article_modules": {
+    "experiments/static-sha256/noise_dh_zero_peer.ml": {
+      "sha256": "9992695f5fb2982dbaf7a98c0b434cd8777408e4df85f4870ef7d99f540c1d59",
+      "identical_declarations": 5,
+      "checked_module_sha256": "8203643e180b006fe3d67ed275fe8f9f90ecf17ee18438124b9ad8462d3cd22b"
+    },
+    "proof/public-key-sampling/rfc7748_canonical_peer.ml": {
+      "sha256": "122ff270c33fc73b7d5e57b1f2df156f1c467a684fee6f32f8e21bf2a7b31cca",
+      "identical_declarations": 14,
+      "checked_module_sha256": "596b897c8bac9205510e6fd93ca2cc8d2ca9a84f9ef947d32a1262442044bb47"
+    },
+    "proof/public-key-sampling/rfc7748_all_peers.ml": {
+      "sha256": "76da17b819e06664e3afacdd3980cbeb3709f2bbd25dfa2c0593a6fc9b8ef1b4",
+      "identical_declarations": 1,
+      "checked_module_sha256": "8203643e180b006fe3d67ed275fe8f9f90ecf17ee18438124b9ad8462d3cd22b"
+    },
+    "proof/public-key-sampling/rfc7748_honest_shared.ml": {
+      "sha256": "5e4a4baeb18ee69626a3bba0ce8b2ee07ed844690b11b3bc66cb15c43e04ff19",
+      "identical_declarations": 4,
+      "checked_module_sha256": "708276c4702e82474395af4e9bd7779d7a7a996e688dc32640847f50771701ab"
+    },
+    "proof/public-key-sampling/rfc7748_native_shared.ml": {
+      "sha256": "7870726e44cc5cb031b7db0561a8eb601701a7417ff4f62ad1150f5c2735ba9a",
+      "identical_declarations": 1,
+      "checked_module_sha256": "d48544fa5a01b526e3a46bc0a5cb7346ce0ba4e30edadf25f7b1cda180014113"
+    },
+    "generated/candidate_ladder_definitions.ml": {
+      "sha256": "5bb9a661fbd6e42181f5ed1532a4ccb67dde1f109d326447eda63a452a3512d8",
+      "identical_declarations": 12,
+      "checked_module_sha256": "a9b75b02cbdb772c96c4ed8a5cae4b7e03bdb61ad04bdb20f8cc5b8f49f81867"
+    },
+    "experiments/static-sha256/edwards_fixed_clamp_value.ml": {
+      "sha256": "d1e71a23db57482a5b74226d08189564f711d55968abea3d220b596875967fab",
+      "identical_declarations": 1,
+      "checked_module_sha256": "db23f478b06641bb384f77b1ea1927fd19bce56a5688b6dd15e34bc4ec607eb7"
+    },
+    "proof/public-key-sampling/rfc7748_ladder_step.ml": {
+      "sha256": "6f3476a2bca66f34539dc600ceaf2416d75f5368f602fc6febacf7f338bbf91d",
+      "identical_declarations": 5,
+      "checked_module_sha256": "db23f478b06641bb384f77b1ea1927fd19bce56a5688b6dd15e34bc4ec607eb7"
+    },
+    "proof/public-key-sampling/rfc7748_ladder_prefix.ml": {
+      "sha256": "8b2ad415a5a510ae2197853b1b0269b94f19e49fbace8fbed933659bf742afc4",
+      "identical_declarations": 8,
+      "checked_module_sha256": "db23f478b06641bb384f77b1ea1927fd19bce56a5688b6dd15e34bc4ec607eb7"
+    },
+    "proof/public-key-sampling/rfc7748_ladder_result.ml": {
+      "sha256": "689561bf8cd982ef85f9876079f40f7f94402e23bfce48a19d59cdf2cd1c460a",
+      "identical_declarations": 8,
+      "checked_module_sha256": "db23f478b06641bb384f77b1ea1927fd19bce56a5688b6dd15e34bc4ec607eb7"
+    },
+    "proof/public-key-sampling/rfc7748_quotient.ml": {
+      "sha256": "3e5fddb390003f284041badfaa0ee2ff2bf592293f0f74b8cbbd0888e1032ec8",
+      "identical_declarations": 14,
+      "checked_module_sha256": "7030c90b0d0911941c04b8cbb481a4f06d42b2b9dde0f7c3a936ba86f46fe094"
+    },
+    "proof/public-key-sampling/rfc7748_quotient_bytes.ml": {
+      "sha256": "78630972c0a422412709d8b0bac5267aefa8aaac2a355eef976e9c67b4cb3778",
+      "identical_declarations": 6,
+      "checked_module_sha256": "29215325fde23986a29e925cc21d5108f923341adc6d550de71246cfa70df162"
+    }
+  },
+  "matched_HOL_declarations": 79,
+  "declarations_sha256": "4e34e8a660ce100d3962239acc2219d60680735a7d32857c67d9f5c6f321c0c5",
+  "bound_repository_inputs_sha256": {
+    "proof/public-key-sampling/rfc7748_quotient.ml": "3e5fddb390003f284041badfaa0ee2ff2bf592293f0f74b8cbbd0888e1032ec8",
+    "proof/public-key-sampling/rfc7748_quotient_bytes.ml": "78630972c0a422412709d8b0bac5267aefa8aaac2a355eef976e9c67b4cb3778",
+    "experiments/static-sha256/edwards_fixed_clamp_value.ml": "d1e71a23db57482a5b74226d08189564f711d55968abea3d220b596875967fab",
+    "proof/public-key-sampling/rfc7748_ladder_step.ml": "6f3476a2bca66f34539dc600ceaf2416d75f5368f602fc6febacf7f338bbf91d",
+    "proof/public-key-sampling/rfc7748_ladder_prefix.ml": "8b2ad415a5a510ae2197853b1b0269b94f19e49fbace8fbed933659bf742afc4",
+    "proof/public-key-sampling/rfc7748_ladder_result.ml": "689561bf8cd982ef85f9876079f40f7f94402e23bfce48a19d59cdf2cd1c460a",
+    "experiments/static-sha256/noise_dh_zero_peer.ml": "9992695f5fb2982dbaf7a98c0b434cd8777408e4df85f4870ef7d99f540c1d59",
+    "proof/public-key-sampling/rfc7748_canonical_peer.ml": "122ff270c33fc73b7d5e57b1f2df156f1c467a684fee6f32f8e21bf2a7b31cca",
+    "proof/public-key-sampling/rfc7748_all_peers.ml": "76da17b819e06664e3afacdd3980cbeb3709f2bbd25dfa2c0593a6fc9b8ef1b4",
+    "proof/public-key-sampling/rfc7748_honest_shared.ml": "5e4a4baeb18ee69626a3bba0ce8b2ee07ed844690b11b3bc66cb15c43e04ff19",
+    "proof/public-key-sampling/rfc7748_native_shared.ml": "7870726e44cc5cb031b7db0561a8eb601701a7417ff4f62ad1150f5c2735ba9a",
+    "proof/public-key-sampling/ladder_sources.py": "c82564b196b654862d0c3447cb165c935e47c8ee4963905e4263f71e8fc37296",
+    "experiments/static-sha256/dalek_scalar.ml": "b310e427ec34c5397d5c3d809fb12f8152bb15ce3d9eebe3ef945ff2f033c500",
+    "experiments/static-sha256/dalek_ladder_loop.ml": "fa1b882a0c5fd3acf44d1432d7fbdb08e6ac06283e7a27c42b6cfad8dddb3efa",
+    "experiments/static-sha256/dalek_ladder_entry.ml": "dede3d960ef27c165cfc1f7fae6095b8bee2aca15b1ae5f2401ac58257ac4740",
+    "experiments/static-sha256/dalek_ladder_indices.ml": "0f7065c922ef4f2afd69088a18941059a95735b4087de74860ff8c6b6999455d",
+    "experiments/static-sha256/dalek_differential_math.ml": "a8dddc6ae3a292911fd37d774ef80840f5a7e97bd9ceeb6b5427144375d433ad",
+    "experiments/static-sha256/dalek_x25519_run.ml": "03b82e7ed6d7f0919d692d12cbbf95b09a46fafd75fb8bfd99568fec7c2bb610",
+    "experiments/static-sha256/dalek_x25519_full.ml": "9c6c1dfe9deaaaa06c867465435c0722849086741a31d131c320087f51cfda2a",
+    "proof/public-key-sampling/check_peer_agreement.py": "920bf94adcd524ea5893ed7b0eb6497a3790f4743f5838d36deca4fb6ffa8ca8",
+    "proof/public-key-sampling/check_rfc7748_quotient.py": "d674b1e18547b68d951e3b47dc1794dafabdfac5b0d8e2a11c2397029e0765e2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3"
+  }
+}

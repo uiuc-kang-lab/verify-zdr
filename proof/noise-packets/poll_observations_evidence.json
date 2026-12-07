@@ -1,0 +1,190 @@
+{
+  "emulated_linux_prefixes": {
+    "cortex-a53/checked": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ]
+    ],
+    "cortex-a53/direct": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ]
+    ],
+    "max/checked": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ]
+    ],
+    "max/direct": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "generated_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/model-decoder/cancellation_poll_evidence.json": "bfae14bfaf57b63d64fb1d6d28839b0d3cb8cc716996e8182a88ef2fb08ffa36",
+    "proof/noise-packets/check_poll_observations.py": "e9fed302b07239651bee1007b20e790af1bdb79311f3c9803f93382917604a2a",
+    "proof/noise-packets/poll_observations.rs": "fca7c39cd2db08b0a094a2f248e02f1202c1fee6a7ea5bbc171276d764de9638",
+    "proof/noise-packets/poll_observations_vectors.rs": "0392cf4ab74cf43ecd3889ed39f2eca71cf4e78a8fa6f950ed1f596bc315b1d0",
+    "proof/noise-packets/poll_observations_wire.rs": "43989256b5aa5dbda67c92567f43d8db1a5bb35469b8a96ebbb5a607d2a54541",
+    "proof/noise-packets/scheduled_external_evidence.json": "88470ceca7f4e516c2d011fa88e323080030df8d02ba06d69a1622478a9c2baa"
+  },
+  "native_trace_fields": [
+    "row",
+    "ordinal",
+    "ppoll_result_class",
+    "cancellation"
+  ],
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "runtime": {
+    "interactive": "two live workers, two contexts of one scheduler, separated closures, two distinct model records and receipts",
+    "prefix_cases": [
+      "in-flight syscall",
+      "foreign token",
+      "out-of-order token",
+      "successful readiness and continued computation",
+      "invalid error then worker stop"
+    ],
+    "private_constructor": "Rust E0451 on forged token",
+    "registry_isolation": "Rust E0521 on cross-registry brand"
+  },
+  "selected_service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+  "semantic_controls": {
+    "accept_inconsistent_kernel_error": "postcondition not satisfied",
+    "accept_wrong_ordinal": "precondition not satisfied",
+    "bind_wrong_external_context": "postcondition not satisfied",
+    "drop_source_row": "precondition not satisfied",
+    "ignore_worker": "postcondition not satisfied",
+    "infer_cancellation_from_ready_count": "postcondition not satisfied",
+    "mint_without_syscall_entry": "postcondition not satisfied",
+    "take_foreign_queued_token": "assertion failed",
+    "turn_missing_into_cancellation": "postcondition not satisfied"
+  },
+  "staged_sha256": {
+    "model/src/scheduled_external_polls.rs": "4e4afcff8079a272db7766f8962c0dbabf01623466fed47ef9f8648f61369ecb",
+    "proof/noise-packets/application_scheduler.rs": "747fcb042e8ded742b0c57869e6b66eac30587009510a88f3c516034a800f288",
+    "proof/noise-packets/poll_observations.rs": "fca7c39cd2db08b0a094a2f248e02f1202c1fee6a7ea5bbc171276d764de9638"
+  },
+  "verified": {
+    "boundary": 682,
+    "inference": 445,
+    "packet": 222,
+    "producer": 25,
+    "std": 0
+  },
+  "verus_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

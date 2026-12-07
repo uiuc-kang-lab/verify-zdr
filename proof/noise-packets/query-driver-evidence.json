@@ -1,0 +1,178 @@
+{
+  "driver": {
+    "prefix_vectors": {
+      "interleaved_prefixes": 46,
+      "zero_attempts_prefixes": 12,
+      "zero_epochs_prefixes": 7
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "semantic_controls": {
+      "charge_wrong_attempt_context": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "Driver::ask"
+      },
+      "drop_forwarded_submission": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "dispatch"
+      },
+      "ignore_command_limit": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "bounded"
+      },
+      "miss_one_responder_port": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "resource_bound"
+      },
+      "reopen_abandoned_lane": {
+        "diagnostic": "precondition not satisfied",
+        "function": "Driver::feedback"
+      },
+      "responder_receive_fabricated_ack": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "Driver::responder_has_no_ack"
+      },
+      "reuse_application_message_slot": {
+        "diagnostic": "postcondition not satisfied",
+        "function": "Call::address"
+      }
+    },
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    },
+    "verified": 40
+  },
+  "envelopes": {
+    "cases": [
+      {
+        "budget": {
+          "attempts": 7,
+          "epochs": 0,
+          "public_commands": null
+        },
+        "envelope_sha256": "603c29f8931908ec9b6446deac446c3c5f49c4e846e6407c6ddb6d2f95c7d13b",
+        "replication": {
+          "n_C": 1,
+          "n_M": 1,
+          "n_S": 1
+        }
+      },
+      {
+        "budget": {
+          "attempts": 0,
+          "epochs": 3,
+          "public_commands": null
+        },
+        "envelope_sha256": "0efef7038c45029fcc0c9e9e65db6bd8303bd680639338796abc8ac2ddf0e0db",
+        "replication": {
+          "n_C": 3,
+          "n_M": 1,
+          "n_S": 1
+        }
+      },
+      {
+        "budget": {
+          "attempts": 3,
+          "epochs": 2,
+          "public_commands": 0
+        },
+        "envelope_sha256": "7ee21a70dba0c04d1065d9e6b16f7d414bddb1148838cbefc894f9fbf59161b8",
+        "replication": {
+          "n_C": 2,
+          "n_M": 1,
+          "n_S": 3
+        }
+      },
+      {
+        "budget": {
+          "attempts": 5,
+          "epochs": 3,
+          "public_commands": 2
+        },
+        "envelope_sha256": "1c2d9b4a6506f710390434ad3091c31e7aa8d5f5d2b5cd81e42e4bf824f14a0e",
+        "replication": {
+          "n_C": 3,
+          "n_M": 1,
+          "n_S": 5
+        }
+      },
+      {
+        "budget": {
+          "attempts": 3,
+          "epochs": 2,
+          "public_commands": null
+        },
+        "envelope_sha256": "00f3228415c1491949a4b0ff481266e886fdaa69243772ab84b92369cbe78de4",
+        "replication": {
+          "n_C": 2,
+          "n_M": 1,
+          "n_S": 3
+        }
+      }
+    ],
+    "controls": [
+      "changed_message_replication",
+      "swapped_oracles",
+      "missing_alias",
+      "alias_cycle",
+      "extra_resource",
+      "negative_budget",
+      "oversized_budget",
+      "boolean_budget"
+    ],
+    "time_aliases": 35,
+    "traffic_ports": [
+      "c_N_init_recv",
+      "c_N_init_send_config",
+      "c_N_resp_recv",
+      "c_N_resp_send_config",
+      "c_config_initiator",
+      "c_init2resp_recv",
+      "c_resp2init_recv"
+    ]
+  },
+  "game": {
+    "cryptoverif": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub",
+    "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "queries_proved": [
+      "bit_secrecy",
+      "initiator_receives",
+      "receipt",
+      "responder_receives"
+    ],
+    "receipt_leaks_plaintext": {
+      "game_sha256": "d2340f269c1fd5df701b299d61d224f94468afa0633c184930a3d5f91e08a9b8",
+      "proved": [
+        "initiator_receives",
+        "receipt",
+        "responder_receives"
+      ],
+      "unproved": [
+        "bit_secrecy"
+      ]
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/check.py": "553e0327a73d5a382e92856b087911a0e5cf3c35e8460d0f731b4c46dbb25224",
+    "proof/noise-packets/check_dummy_game.py": "d874f36f073ec17ebd9015882f4a9fcfb2d45ad777f1ac469c2a5f7ec479cb0c",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_query_driver.py": "752131689c14e278553a75cc79fd980a006056eef5e661b62681d5b7ea990f8c",
+    "proof/noise-packets/check_receipt_hybrid.py": "ad372a69b247504a6f860b423ea975296688e2f0fac9c05f8b56929118dd57c4",
+    "proof/noise-packets/prepare_dummy_game.py": "a86bee6da00441aa90f4b9cfb658437a9f0de8f706fa20601df702893332a7cd",
+    "proof/noise-packets/prepare_packets.py": "a66017e85a6aac4310d3a4e546a9a68fcad7b542637a2dc2576d58d415a10f78",
+    "proof/noise-packets/query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2",
+    "proof/noise-packets/query_driver_vectors.rs": "f679ab216f745d7c9911c8fbab59252e8cc89c8a1bb2e78bdb76e3ab3415b91d",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "proof/noise/NK-contexts.cv": "6d11d18b8e1f1a967a444596a46fb155e4040027bdde4c681ff80b7de46ccf8f",
+    "proof/noise/check.py": "45f0820b716dd931a5ef490e3dfd8a91fe5504902f960bac86dfd388eb3b6b99",
+    "proof/noise/prepare.py": "ac6781eb44bfc2927ddbe80c1f4786b30b4642be1d47423d541d5c6a595ffb34",
+    "proof/noise/prepare_contexts.py": "27af652ffdef345a648b8d5113d76b39c23240b8e91def8b23be1468be087ce5",
+    "proof/noise/tools.lock.json": "7a35c36c096f4c774999afa5b71e2ffd9ddc3a86678342fb10643a14b58c22fd",
+    "proof/noise/upstream/NK-PRFODH.cv": "34f285f2e7aaeaa58d6462a0a85aff8ad463b7500d04f6a6b9a07607ddcbdc4a"
+  },
+  "packet_receipt_sha256": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150"
+}

@@ -1,0 +1,20 @@
+type OldHub<'b>=application_scheduler::private_ports::ideal_port_events::Ledger<'b,SnowGame,Cofactor,Sha,noise::Primitives,Answer>;
+fn write_all_legacy(ledger:&mut OldHub<'_>,s:usize,side:Side)->Vec<u8>{
+    let mut result=Vec::new();loop{let mut io=ledger.public(s);let Some(n)=io.next(side,true) else{break;};
+        let (Outcome::Bytes(bytes),None)=io.wire(side,Event::Write(Transfer::Progress(n.min(5)))) else{panic!("old write")};result.extend(bytes);}
+    result
+}
+fn read_all_legacy(ledger:&mut OldHub<'_>,s:usize,side:Side,bytes:&[u8]){
+    let mut at=0;loop{let mut io=ledger.public(s);let Some(n)=io.next(side,false) else{break;};let end=at+n.min(3);
+        assert!(matches!(io.wire(side,Event::Read(Transfer::Progress(&bytes[at..end]))),(Outcome::Applied(true),None)));at=end;}
+    assert_eq!(at,bytes.len());
+}
+fn flush_legacy(ledger:&mut OldHub<'_>,s:usize,side:Side){assert!(matches!(ledger.public(s).wire(side,Event::Flush(true)),(Outcome::Applied(true),None)));}
+pub(super) fn release<'b>(ledger:&mut OldHub<'b>,service:&application_scheduler::private_ports::ServicePort<'b>,s:usize){
+    let request=write_all_legacy(ledger,s,Side::Client);flush_legacy(ledger,s,Side::Client);
+    read_all_legacy(ledger,s,Side::Server,&request);ledger.serve(service,ReleaseMode::Record);
+    let response=write_all_legacy(ledger,s,Side::Server);flush_legacy(ledger,s,Side::Server);
+    read_all_legacy(ledger,s,Side::Client,&response);ledger.public(s).finish();
+    let ack=write_all_legacy(ledger,s,Side::Client);assert_eq!(ack.len(),36);
+}
+pub(super) fn finish_receipt(ledger:&mut OldHub<'_>,s:usize){flush_legacy(ledger,s,Side::Client)}

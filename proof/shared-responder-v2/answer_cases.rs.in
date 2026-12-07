@@ -1,0 +1,64 @@
+    use APP_CRATE::CertifiedAnswerCase::{Complete,PendingFlush,ShortRequest,CorruptCiphertext,WrongTicket,WrongReceipt};
+    use confined_boundary::noise_nk::Primitives as _;
+    use self::issuer_game_test::{client_keys,open_response};
+    struct Counted(Rc<std::cell::Cell<usize>>);
+    impl Handler for Counted {
+        fn invoke(&mut self,body:&[u8],out:&mut[u8])->Completion {
+            assert_eq!(body,b"certified input");
+            self.0.set(self.0.get()+1);
+            out[..3].copy_from_slice(b"yes");
+            Completion::Complete(3)
+        }
+    }
+    for case in [Complete,PendingFlush,ShortRequest,CorruptCiphertext,WrongTicket,WrongReceipt] {
+        let bank=Rc::new(RefCell::new(Bank{body:vec![],first:[0;48],second:[0;48],status:None,stages:0}));
+        let handled=Rc::new(std::cell::Cell::new(0));
+        let observed=std::cell::Cell::new(0);
+        let send=RefCell::new(None);
+        let mut signer=Marker{count:0,refuse:false};
+        let provider=channel::server_primitives(&mut signer,Box::new(DefaultResolver)).unwrap();
+        let service=measured::provision(provider,*d,256,256);
+        let app=APP_CRATE::Sessions::<Check,Raw,_,Echo,Mail>::new(Raw(bank.clone()),Selected::new(*d,model),
+            Echo{calls:Default::default(),synthetic:None},1,0,/*prediction*/);
+        let mut run=APP_CRATE::Enrollments::new(app,vec![false,true]);let mut io=Sink(vec![],0);
+        let answer=owned::with_source_rows(|factory|APP_CRATE::certified_answer_probe(
+            &mut run,factory,service,noise::Primitives::new(Box::new(Coins(39))).unwrap(),Counted(handled.clone()),
+            |client,offer|{
+                bank.borrow_mut().body=offer.to_vec();
+                let offer=confined_boundary::offer::decode(offer).unwrap();
+                let mut first=[0;48];
+                let pending=owned::begin(client,offer.key,offer.evidence[..32].try_into().unwrap(),&mut first).unwrap();
+                (first,pending)
+            },|pending,first,second|{
+                let mut bank=bank.borrow_mut();bank.first=*first;bank.second=*second;
+                let offer=confined_boundary::offer::decode(&bank.body).unwrap();
+                let (rx,tx)=client_keys(&offer.key,first,second);
+                bank.status=Some(Status::Leak(rx,tx));*send.borrow_mut()=Some(tx);
+                let ticket=owned::register(pending,*second,*b"owner-id",b"certified input").unwrap();
+                let mut wire=ticket.ciphertext().to_vec();
+                if case==WrongTicket {
+                    let mut plain=open_response(&rx,&wire);
+                    assert_eq!(plain,b"\x01owner-idcertified input");
+                    *plain.last_mut().unwrap()=b'X';
+                    let mut p=noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+                    let key=p.import(&rx);
+                    assert_eq!(p.seal(&key,0,&[],&plain,&mut wire),ticket.ciphertext().len());
+                    assert_eq!(open_response(&rx,&wire),plain);
+                }
+                (ticket,noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),wire)
+            },|ct|{
+                let tx=send.borrow().unwrap();
+                assert_eq!(open_response(&tx,ct),b"\x02owner-id\x00yes");
+                observed.set(observed.get()+1);
+                Sha256::digest(ct).into()
+            },&mut io,case));
+        let replied=matches!(case,Complete|WrongReceipt);
+        assert_eq!(answer,if replied {Some(case==Complete)} else {None});
+        assert_eq!(handled.get(),usize::from(replied));
+        assert_eq!(observed.get(),usize::from(replied));
+        let bank=bank.borrow();
+        assert_eq!(bank.stages,2);assert_eq!(io.1,2);assert_eq!(io.0.len(),4);
+        assert_eq!(io.0[1],bank.body);assert_eq!(io.0[3],bank.second);
+        drop(run);assert_eq!(signer.count,1);
+    }
+}

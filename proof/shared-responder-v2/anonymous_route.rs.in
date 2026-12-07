@@ -1,0 +1,104 @@
+use issued_outputs::opaque_challenger::{Program as RecordProgram,RecordSlot as HeldRecord};
+#[cfg(verus_keep_ghost)] use issued_outputs::public_second_writer::Phase as RecordPhase;
+
+verus! {
+pub open spec fn model_at<D:Digest>(slots:Seats<Prepared<D>>,ctx:usize,m:ModelEpoch<D>)->bool {
+    exists|i:int| #[trigger] occupied(slots,i,ctx) && slots[i].1==Some(Prepared::WithModel(m))
+}
+
+pub struct ModelSlot<'m,'w,D:Digest,K:nk::Primitives,F:WorkerHandler> {
+    pub profile:ModelEpoch<'m,'w,D>,pub record:HeldRecord<K,F>,
+}
+pub enum AnonymousLane<'m,'w,P:server::Primitives,D:Digest,K:nk::Primitives,F:WorkerHandler>{
+    Model(ModelSlot<'m,'w,D,K,F>),Other(Writing<Profile<'m,'w,P,D>>),
+}
+
+impl<G:RawPort,R:ApplicationRoute> Run<G,R> {
+    proof fn only(slots:Seats<R::Epoch>,i:int,j:int,ctx:usize)
+        requires Self::unique(slots),occupied(slots,i,ctx),occupied(slots,j,ctx),
+        ensures i==j,
+    {if i<j {assert(!occupied(slots,j,ctx));} else if j<i {assert(!occupied(slots,i,ctx));}}
+
+}
+impl<'m,'w,G:RawPort,P:server::Primitives,D:Digest> Run<G,Profile<'m,'w,P,D>>{
+    /// Look up a live WithModel entry using its actual public epoch number.
+    pub fn anonymous_profile(&self,ctx:usize)->(out:Option<&ModelEpoch<'m,'w,D>>)
+        requires self.valid(),
+        ensures out.is_some()==(exists|m:ModelEpoch<D>| #[trigger] model_at(self.slots(),ctx,m)),
+            out matches Some(m) ==> model_at(self.slots(),ctx,*m) && m.selected()
+                && self.route().prepared(Prepared::WithModel(*m)) && born::<Profile<P,D>>(Prepared::WithModel(*m),ctx,self.raw())
+                && (forall|x:ModelEpoch<D>| #[trigger] model_at(self.slots(),ctx,x) ==> x==*m),
+    {
+        let ghost s=self.slots();
+        let Some(i)=locate(&self.seats,ctx) else {
+            assert forall|m:ModelEpoch<D>| !#[trigger] model_at(s,ctx,m) by {
+                if model_at(s,ctx,m) {
+                    let j=choose|j:int| occupied(s,j,ctx) && s[j].1==Some(Prepared::WithModel(m));
+                    assert(exists|j:int| #[trigger] occupied(s,j,ctx));
+                }
+            }
+            return None;
+        };
+        assert forall|x:ModelEpoch<D>| #[trigger] model_at(s,ctx,x) implies s[i as int].1==Some(Prepared::WithModel(x)) by {
+            let j=choose|j:int| occupied(s,j,ctx) && s[j].1==Some(Prepared::WithModel(x));
+            Self::only(s,i as int,j,ctx);
+        }
+        match self.seats[i].1.as_ref() {
+            Some(Prepared::WithModel(m))=>{
+                assert(model_at(s,ctx,*m));
+                assert(exists|q:ModelEpoch<D>| #[trigger] model_at(s,ctx,q));
+                Some(m)
+            },
+            _=>None,
+        }
+    }
+
+    /// Take ownership of the configured program before calling the game.
+    /// Other routes retain their original writer.
+    pub fn anonymous_traffic<K:nk::Primitives,F:WorkerHandler>(&mut self,ctx:usize,first:&[u8;48],
+        program:Option<RecordProgram<K,F>>)->(out:(Option<(GameAnswer,Owner)>,Option<AnonymousLane<'m,'w,P,D,K,F>>))
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).route()==old(self).route(),final(self).setup()==old(self).setup(),
+            final(self).relay().schedule().owners()==old(self).relay().schedule().owners(),
+            out.0.is_some()==wire_origin::permitted(old(self).relay().schedule(),old(self).relay().log(),ctx,Payload::Peer(*first),None),
+            out.0 matches Some((a,owner)) ==> owner==Owner::Missing && final(self).raw()==old(self).raw().push(final(self).raw().last()),
+            out.0.is_none() ==> final(self).raw()==old(self).raw(),
+            out.1.is_some()==(out.0 matches Some((GameAnswer::External(_),Owner::Missing))),
+            (out.1 matches Some(AnonymousLane::Model(_)))==(
+                program.is_some() && (out.0 matches Some((GameAnswer::External(_),_))) &&
+                exists|m:ModelEpoch<D>| #[trigger] model_at(old(self).slots(),ctx,m)),
+            out.1 matches Some(AnonymousLane::Model(v)) ==> ({
+                let e=Prepared::WithModel(v.profile);let s=v.record.slot();let m=s.material();
+                &&& v.record.valid() && v.record.installed()==program.unwrap() && v.profile.selected()
+                &&& model_at(old(self).slots(),ctx,v.profile) && old(self).route().prepared(e)
+                &&& born::<Profile<P,D>>(e,ctx,old(self).raw()) && v.profile.epoch().context()==ctx
+                &&& released(final(self).raw().last(),ctx,*first,m)
+                &&& s.cursor().address()==ctx && s.cursor().phase()==RecordPhase::Header && s.cursor().offset()==0
+                &&& s.cursor().wire()==confined_boundary::effects::frame(m.second@)
+                &&& out.0==Some((GameAnswer::External(m.second),Owner::Missing))
+            }),
+            out.1 matches Some(AnonymousLane::Other(w)) ==> w.valid() && w.id()==ctx && w.first()==*first
+                && out.0==Some((GameAnswer::External(w.material().second),Owner::Missing)),
+    {
+        let (reply,item)=self.traffic(ctx,Payload::Peer(*first),None);
+        let Some(w)=item else {return (reply,None);};
+        let ghost s=old(self).slots();
+        proof {
+            if w.epoch().is_some() {
+                let e=w.epoch().unwrap();
+                let i=choose|i:int| occupied(s,i,ctx) && s[i]==(ctx,Some(e)) && self.slots()==s.update(i,(ctx,None));
+                assert forall|m:ModelEpoch<D>| #[trigger] model_at(s,ctx,m) implies e==Prepared::WithModel(m) by {
+                    let j=choose|j:int| occupied(s,j,ctx) && s[j].1==Some(Prepared::WithModel(m));
+                    Self::only(s,i,j,ctx);
+                }
+                if let Prepared::WithModel(m)=e {assert(model_at(s,ctx,m));}
+            }
+        }
+        let Some(p)=program else {return (reply,Some(AnonymousLane::Other(w)));};
+        if !matches!(w.epoch,Some(Prepared::WithModel(_))) {return (reply,Some(AnonymousLane::Other(w)));}
+        let Some(Prepared::WithModel(profile))=w.epoch else {unreachable!()};
+        let record=p.adopt(w.pending,ctx,first).unwrap();
+        (reply,Some(AnonymousLane::Model(ModelSlot{profile,record})))
+    }
+}
+}

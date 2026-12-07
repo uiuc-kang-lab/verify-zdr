@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "proof_source_commit": "f18912ce9317e4fa9f1e0fe3b38320fd81f8319a",
+  "checker_options": [
+    "--candidate-ladder",
+    "--collision-count",
+    "--bytecode"
+  ],
+  "fresh_stock_bytecode": true,
+  "closed_statements": 61,
+  "same_statements_as_collision_count_evidence": true,
+  "same_first_41_as_fresh_ladder": true,
+  "same_first_20_as_fresh_quotient": true,
+  "four_normalized_backend_drivers_identical_for_export_counts": [
+    20,
+    37,
+    41,
+    61
+  ],
+  "statement_fingerprints_sha256": "f0222b536da7725fe75c6654d33bfa6d9c57c231984be560ba68224e430b9351",
+  "receipt_sha256": "2c19506d37ce3af608d494dd03776291f27c1d950c655a75cd61066349d59fbc",
+  "logs_sha256": {
+    "hol-build.log": "8dc806ffdf3312441b9207a0c05827549f7574d048859045f4e970a4d5bf276f",
+    "inline.log": "b65c39bc116771d35b27737f5b8bee770bb970e7e0eebf2299047b7157375315",
+    "byte-library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hol-clean.log": "a3ae4285599f72618a6d2f68df21ff53aad5c2dc8fae3033c5515c0ad8f8be1b",
+    "kernel.log": "f7dce9db743ad9c2054fd7aeb27cd032f9bd1a87f550ebcd1034ec2d7549abcb",
+    "compile.log": "76418c821c11fb2ff89380229a5643aeb4e6df84d85549b1cffed6d46ec30636",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compiled_files_sha256": {
+    "hol_lib.cma": "8e737d3f1c6d34525916ec7d4f37619c420179515ad36c759557f15491afba15",
+    "input.ml": "b72b96a4e8b38f4e93f6a2d5764aefd731e6620bb930e48cf19600c6e521f18b",
+    "proof.ml": "12cb31098311b6cfcb3a11a44ad2beaded905f52bcf007a27e08332c12f54e2d",
+    "proof.cmo": "83faa4cfc379562687825b0ba3452432b690a9d326b6718e78585691a73201e2",
+    "proof.byte": "9c1de10c56ca98b69778877513372604b8eee09c45e257ab0457579eea57dea7"
+  },
+  "shared_stubs_sha256": {
+    "dllzarith.so": "d3ae7ed254ea1eb88ff8110eec254f14ee4c60c585cc3eb95fcda89359ef0f8e",
+    "dllunix.so": "610b8eccff7bb6825e94835e62c67b87187184dfd6fc67890c4c5f6292b3da22"
+  },
+  "repository_inputs_sha256": {
+    "proof/public-key-sampling/rfc7748_quotient.ml": "3e5fddb390003f284041badfaa0ee2ff2bf592293f0f74b8cbbd0888e1032ec8",
+    "proof/public-key-sampling/rfc7748_quotient_bytes.ml": "78630972c0a422412709d8b0bac5267aefa8aaac2a355eef976e9c67b4cb3778",
+    "tee/boundary/src/public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "proof/public-key-sampling/check_rfc7748_quotient.py": "12fec401db6f6ead202f309225b75a2e8f23a287d88a59b37221aab5af8dee68",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "proof/public-key-sampling/ladder_sources.py": "c82564b196b654862d0c3447cb165c935e47c8ee4963905e4263f71e8fc37296",
+    "experiments/static-sha256/dalek_scalar.ml": "b310e427ec34c5397d5c3d809fb12f8152bb15ce3d9eebe3ef945ff2f033c500",
+    "experiments/static-sha256/dalek_ladder_loop.ml": "fa1b882a0c5fd3acf44d1432d7fbdb08e6ac06283e7a27c42b6cfad8dddb3efa",
+    "experiments/static-sha256/dalek_ladder_entry.ml": "dede3d960ef27c165cfc1f7fae6095b8bee2aca15b1ae5f2401ac58257ac4740",
+    "experiments/static-sha256/dalek_ladder_indices.ml": "0f7065c922ef4f2afd69088a18941059a95735b4087de74860ff8c6b6999455d",
+    "experiments/static-sha256/dalek_differential_math.ml": "a8dddc6ae3a292911fd37d774ef80840f5a7e97bd9ceeb6b5427144375d433ad",
+    "experiments/static-sha256/dalek_x25519_run.ml": "03b82e7ed6d7f0919d692d12cbbf95b09a46fafd75fb8bfd99568fec7c2bb610",
+    "experiments/static-sha256/dalek_x25519_full.ml": "9c6c1dfe9deaaaa06c867465435c0722849086741a31d131c320087f51cfda2a",
+    "experiments/static-sha256/edwards_fixed_clamp_value.ml": "d1e71a23db57482a5b74226d08189564f711d55968abea3d220b596875967fab",
+    "proof/public-key-sampling/rfc7748_ladder_step.ml": "6f3476a2bca66f34539dc600ceaf2416d75f5368f602fc6febacf7f338bbf91d",
+    "proof/public-key-sampling/rfc7748_ladder_prefix.ml": "8b2ad415a5a510ae2197853b1b0269b94f19e49fbace8fbed933659bf742afc4",
+    "proof/public-key-sampling/rfc7748_ladder_result.ml": "689561bf8cd982ef85f9876079f40f7f94402e23bfce48a19d59cdf2cd1c460a",
+    "proof/public-key-sampling/collision_sources.py": "63583460195b8e4367d7ef100841869454e23008bb401787424933e4507f1363",
+    "proof/public-key-sampling/rfc7748_collision_count.ml": "234d7e3186d906024cf0353ad661511f633893f89420ec9f3766aef147d873cf",
+    "proof/public-key-sampling/rfc7748_ladder_count.ml": "a19c312d529077fd38b7b8493027f6d6b55e34cab6bb543cd0a487fbad84d811",
+    "proof/public-key-sampling/stock_bytecode.py": "72c9a8a098ffe4947887d2430c7d9a4d286924af4cdd96c20e57a97373a524e6"
+  },
+  "upstream_archives_sha256": {
+    "s2n_bignum": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+    "hol_light": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456"
+  },
+  "tools_sha256": {
+    "make": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+    "ocaml": "e7f90c5adfc8e3ac26efec96e7881cb9863a5ecf77a958384cd478afd0db9aeb",
+    "ocamlc": "4855400c88e45654a60114f59d1c80af75363ea6b098a7dcaa3e94b503a5465a",
+    "ocamlrun": "1c670f397d4ebebee4d24c01e7b9453dd0c822773c246dbff9ac61cfeafc066d",
+    "ocamlmktop": "d9e7fab05c985905e424a6fc6dfa17a8903aa630a398f43b18a14abdd7a2a62e",
+    "ocamlfind": "dfb83ba2f62f24c4e6baf38666703a526d039908095271df0ad5e2bf68efb69e",
+    "camlp5": "0364714336197e7f386b5196fa89054030a6a30ba1c0d7a0e0e481277614108c",
+    "camlp5r": "22d47a3917c4b5cc2fe883af77769278b332f4864a4634d8698b4eba244d04d1"
+  },
+  "whole_application": false
+}

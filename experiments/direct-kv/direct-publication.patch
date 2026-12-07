@@ -1,0 +1,264 @@
+diff --git a/src/cache.rs b/src/cache.rs
+index ab32ab3..e6d7f78 100644
+--- a/src/cache.rs
++++ b/src/cache.rs
+@@ -1,6 +1,7 @@
+ //! Bounded, append-only records of K/V bit patterns, one record per decode position.
+ //! The caller chooses the ordering of layers, heads, K and V inside a record.
+ use vstd::prelude::*;
++use crate::session::RecordInput;
+ use crate::session::{Session, SessionError};
+ verus! {
+ pub struct KvCache<'a> {
+@@ -57,10 +58,26 @@ impl<'a> KvCache<'a> {
+                 Ok(()) => final(self).written() == old(self).written() + record@,
+                 Err(_) => final(self).written() == old(self).written(),
+             },
++    {
++        proof { vstd::slice::axiom_spec_len(record); }
++        self.append_input(&RecordInput::Words(record))
++    }
++
++    pub(crate) fn append_input(&mut self, record: &RecordInput<'_>) -> (result: Result<(), SessionError>)
++        requires old(self).valid(), record.values().len() <= usize::MAX,
++        ensures final(self).valid(), final(self).is_active() == old(self).is_active(),
++            final(self).record_words() == old(self).record_words(),
++            final(self).capacity_words() == old(self).capacity_words(),
++            (result is Ok) <==> (old(self).is_active() && record.values().len() == old(self).record_words()
++                && record.values().len() <= old(self).capacity_words() - old(self).written().len()),
++            match result {
++                Ok(()) => final(self).written() == old(self).written() + record.values(),
++                Err(_) => final(self).written() == old(self).written(),
++            },
+     {
+         proof { self.storage.properties(); }
+         if record.len() != self.width { return Err(SessionError::InvalidRecord); }
+-        self.storage.append_record(record)
++        self.storage.append_input(record)
+     }
+ 
+     pub fn read(&self, position: usize, channel: usize) -> (result: Result<u32, SessionError>)
+diff --git a/src/decoder_cache.rs b/src/decoder_cache.rs
+index fdc2f19..300f39c 100644
+--- a/src/decoder_cache.rs
++++ b/src/decoder_cache.rs
+@@ -1,7 +1,7 @@
+-//! Verified packing of a decoder's current key/value vectors into its cache.
+-//! The local packing record is logically cleared before returning.
++//! Verified direct publication of the decoder's key/value vectors into its cache.
+ use vstd::prelude::*;
+ use crate::layered_cache::LayeredCache;
++use crate::session::RecordInput;
+ use crate::session::SessionError;
+ #[cfg(verus_keep_ghost)]
+ use crate::native_float::{bits_of, bits_value, canonical, canonical_seq, canonical_idempotent};
+@@ -78,8 +78,7 @@ pub proof fn canonical_cache_idempotent(words: Seq<u32>)
+ }
+ 
+ /// Requires the exact next publication slot, so the checked cache append must
+-/// succeed. Every word is freshly constructed from current inputs before it is
+-/// published, and the entire temporary record is cleared after publication.
++/// succeed. Each publication reads directly from the two borrowed vectors.
+ pub fn append_kv(cache: &mut LayeredCache, layer: usize, k: &[f32], v: &[f32])
+     -> (result: Result<(), SessionError>)
+     requires old(cache).valid(), old(cache).is_active(),
+@@ -102,33 +101,9 @@ pub fn append_kv(cache: &mut LayeredCache, layer: usize, k: &[f32], v: &[f32])
+         canonical_cache(final(cache).written()) == canonical_cache(old(cache).written())
+             + canonical_words(canonical_seq(k@) + canonical_seq(v@)),
+ {
+-    let mut record = [0u32; 2048];
+-    let mut i = 0usize;
+-    while i < 1024
+-        invariant i <= 1024, k.len() == 1024, v.len() == 1024,
+-            forall|j: int| 0 <= j < i ==> #[trigger] record@[j] == f32_to_bits(k@[j]),
+-            forall|j: int| 0 <= j < i ==> #[trigger] record@[1024 + j] == f32_to_bits(v@[j]),
+-        decreases 1024 - i,
+-    {
+-        record[i] = k[i].to_bits();
+-        record[1024 + i] = v[i].to_bits();
+-        i += 1;
+-    }
+-    assert forall|j: int| 0 <= j < 2048 implies #[trigger] record@[j] == kv_words(k@, v@)[j] by {
+-        if j < 1024 { assert(record@[j] == f32_to_bits(k@[j])); }
+-        else { assert(record@[1024 + (j - 1024)] == f32_to_bits(v@[j - 1024])); }
+-    }
+-    assert(record@ =~= kv_words(k@, v@));
+-    let result = cache.append(layer, &record);
+-    let mut i = 0usize;
+-    while i < 2048
+-        invariant i <= 2048, forall|j: int| 0 <= j < i ==> #[trigger] record@[j] == 0u32,
+-        decreases 2048 - i,
+-    {
+-        record[i] = 0;
+-        i += 1;
+-    }
+-    assert(forall|j: int| 0 <= j < record@.len() ==> #[trigger] record@[j] == 0u32);
++    let record = RecordInput::KeyValue(k, v);
++    assert(record.values() =~= kv_words(k@, v@));
++    let result = cache.append_input(layer, &record);
+     proof {
+         canonical_pack(k@, v@);
+         canonical_words_normalize(k@, v@);
+diff --git a/src/layered_cache.rs b/src/layered_cache.rs
+index f545399..439e7d3 100644
+--- a/src/layered_cache.rs
++++ b/src/layered_cache.rs
+@@ -1,6 +1,7 @@
+ //! Request-local K/V records in token-major, then layer-major order.
+ //! Every record is published atomically; reads cannot expose a previous request.
+ use vstd::prelude::*;
++use crate::session::RecordInput;
+ use crate::cache::KvCache;
+ use crate::session::SessionError;
+ verus! {
+@@ -113,6 +114,34 @@ impl<'a> LayeredCache<'a> {
+                     && final(self).completed_positions() == old(self).completed_positions()
+                     && final(self).pending_layer() == old(self).pending_layer(),
+             },
++    {
++        proof { vstd::slice::axiom_spec_len(record); }
++        self.append_input(layer, &RecordInput::Words(record))
++    }
++
++    pub(crate) fn append_input(&mut self, layer: usize, record: &RecordInput<'_>) -> (result: Result<(), SessionError>)
++        requires old(self).valid(), record.values().len() <= usize::MAX,
++        ensures final(self).valid(), final(self).is_active() == old(self).is_active(),
++            final(self).layer_count() == old(self).layer_count(),
++            final(self).position_capacity() == old(self).position_capacity(),
++            final(self).record_words() == old(self).record_words(),
++            (result is Ok) <==> (old(self).is_active()
++                && old(self).completed_positions() < old(self).position_capacity()
++                && layer == old(self).pending_layer() && record.values().len() == old(self).record_words()),
++            match result {
++                Ok(()) => final(self).written() == old(self).written() + record.values()
++                    && final(self).completed_positions() ==
++                        (if old(self).pending_layer() == old(self).layer_count() - 1 {
++                            old(self).completed_positions() + 1
++                        } else { old(self).completed_positions() })
++                    && final(self).pending_layer() ==
++                        (if old(self).pending_layer() == old(self).layer_count() - 1 {
++                            0
++                        } else { old(self).pending_layer() + 1 }),
++                Err(_) => final(self).written() == old(self).written()
++                    && final(self).completed_positions() == old(self).completed_positions()
++                    && final(self).pending_layer() == old(self).pending_layer(),
++            },
+     {
+         if self.position == self.capacity { return Err(SessionError::Full); }
+         if layer != self.next_layer { return Err(SessionError::InvalidRecord); }
+@@ -127,7 +156,7 @@ impl<'a> LayeredCache<'a> {
+             requires (old_position * layers + old_layer + 1) * width <= capacity * layers * width,
+                 self.storage.capacity_words() == capacity * layers * width,
+                 self.storage.written().len() == (old_position * layers + old_layer) * width;
+-        match self.storage.append(record) {
++        match self.storage.append_input(record) {
+             Ok(()) => (), Err(e) => return Err(e),
+         }
+         if self.next_layer == self.layers - 1 {
+diff --git a/src/session.rs b/src/session.rs
+index bed634b..d28270e 100644
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -6,6 +6,44 @@ verus! {
+ #[derive(Debug, PartialEq, Eq)]
+ pub enum SessionError { Inactive, Full, Uninitialized, InvalidRecord }
+ 
++/// A borrowed record view. Float words are converted only when their destination
++/// is ready; neither variant owns a temporary record allocation.
++pub(crate) enum RecordInput<'a> {
++    Words(&'a [u32]),
++    KeyValue(&'a [f32], &'a [f32]),
++}
++
++impl<'a> RecordInput<'a> {
++    pub(crate) open spec fn values(&self) -> Seq<u32> {
++        match self {
++            RecordInput::Words(w) => w@,
++            RecordInput::KeyValue(k, v) => Seq::new(k@.len() + v@.len(), |i: int|
++                if i < k@.len() { f32_to_bits(k@[i]) } else { f32_to_bits(v@[i - k@.len()]) }),
++        }
++    }
++
++    pub(crate) fn len(&self) -> (n: usize)
++        requires self.values().len() <= usize::MAX,
++        ensures n == self.values().len(),
++    {
++        match self {
++            RecordInput::Words(w) => w.len(),
++            RecordInput::KeyValue(k, v) => k.len() + v.len(),
++        }
++    }
++
++    fn word(&self, i: usize) -> (v: u32)
++        requires i < self.values().len(),
++        ensures v == self.values()[i as int],
++    {
++        match self {
++            RecordInput::Words(w) => w[i],
++            RecordInput::KeyValue(k, v) =>
++                if i < k.len() { k[i].to_bits() } else { v[i - k.len()].to_bits() },
++        }
++    }
++}
++
+ /// Exclusively owns its backing memory; only initialized immutable ranges escape.
+ pub struct Session<'a> {
+     cells: &'a mut [u32],
+@@ -91,29 +129,48 @@ impl<'a> Session<'a> {
+                     && final(self).written() == old(self).written()
+                     && final(self).initialized() == old(self).initialized(),
+             },
++    {
++        proof { vstd::slice::axiom_spec_len(words); }
++        self.append_input(&RecordInput::Words(words))
++    }
++
++    pub(crate) fn append_input(&mut self, words: &RecordInput<'_>) -> (result: Result<(), SessionError>)
++        requires old(self).valid(), words.values().len() <= usize::MAX,
++        ensures final(self).valid(), final(self).is_active() == old(self).is_active(),
++            final(self).contents().len() == old(self).contents().len(),
++            (result is Ok) <==> (old(self).is_active()
++                && words.values().len() <= old(self).contents().len() - old(self).initialized()),
++            match result {
++                Ok(()) => final(self).written() == old(self).written() + words.values()
++                    && final(self).initialized() == old(self).initialized() + words.values().len(),
++                Err(_) => final(self).contents() == old(self).contents()
++                    && final(self).written() == old(self).written()
++                    && final(self).initialized() == old(self).initialized(),
++            },
+     {
+         if !self.active { return Err(SessionError::Inactive); }
+-        if words.len() > self.cells.len() - self.used { return Err(SessionError::Full); }
++        let n = words.len();
++        if n > self.cells.len() - self.used { return Err(SessionError::Full); }
+         let _start = self.used;
+         let mut i = 0usize;
+-        while i < words.len()
++        while i < n
+             invariant
+-                self.valid(), self.active,
++                self.valid(), self.active, n == words.values().len(),
+                 self.cells@.len() == old(self).cells@.len(),
+                 _start == old(self).used,
+-                i <= words@.len(),
+-                words@.len() <= self.cells@.len() - _start,
++                i <= words.values().len(),
++                words.values().len() <= self.cells@.len() - _start,
+                 self.used == _start + i,
+                 self._history@.len() == old(self)._history@.len() + i,
+                 forall|j: int| 0 <= j < _start ==> self._history@[j] == old(self)._history@[j],
+-                forall|j: int| 0 <= j < i ==> self._history@[_start + j] == words@[j],
+-            decreases words.len() - i,
++                forall|j: int| 0 <= j < i ==> self._history@[_start + j] == words.values()[j],
++            decreases n - i,
+         {
+-            let _result = self.append(words[i]);
++            let _result = self.append(words.word(i));
+             assert(_result is Ok);
+             i += 1;
+         }
+-        proof { assert(self._history@ =~= old(self)._history@ + words@); }
++        proof { assert(self._history@ =~= old(self)._history@ + words.values()); }
+         Ok(())
+     }
+ 

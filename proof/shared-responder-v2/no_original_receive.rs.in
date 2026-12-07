@@ -1,0 +1,19 @@
+verus! {
+pub open spec fn no_receive(log:ApplicationLog,id:usize)->bool {
+    forall|i:int| 0<=i<log.len() ==> (#[trigger] log[i]).0.channel!=Input::InitiatorReceive || log[i].0.session!=id
+}
+
+/// Zero submitted receives on this driver slot excludes each individual earlier raw row.
+pub proof fn zero_receive(log:ApplicationLog,id:usize,i:int)
+    requires 0<=i<log.len(),on_port(log,Input::InitiatorReceive,Some(id))==0,
+    ensures log[i].0.channel!=Input::InitiatorReceive || log[i].0.session!=id,
+    decreases log.len(),
+{
+    let last=log.last();
+    assert(last==log[log.len()-1]);
+    if i<log.len()-1 {
+        assert(log.drop_last()[i]==log[i]);
+        zero_receive(log.drop_last(),id,i);
+    }
+}
+}

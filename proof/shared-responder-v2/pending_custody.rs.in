@@ -1,0 +1,13 @@
+/// Private proof state of a parked response on one addressed seat.
+pub open spec fn parked(&self,socket:usize)->Option<(Order,Option<Log>,Produced<H>)> {
+    match self.pending(socket) {
+        Some(p)=>{
+            let w=self.seats()[socket as int].account()->Active_0;
+            Some((w.order(),w.grant(),p))
+        },
+        None=>None,
+    }
+}
+pub open spec fn preserves_pending(&self,prior:&Self)->bool {
+    forall|s:usize| #[trigger] self.parked(s)==prior.parked(s)
+}

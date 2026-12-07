@@ -1,0 +1,46 @@
+# Scheduling a connection through its receipt
+
+The scheduler owns the handshake history, the pending first-flight readers and writers, and an application lane for each client attempt or responder context that reaches its second flight. A single game instance supplies both handshake flights and all five application operations. An event addresses one endpoint. The Verus contract preserves the buffered bytes of every other endpoint and records at most one application call. It applies to arbitrary event orders, interruptions, early stops and independently supplied network bytes. [Scheduler](application_scheduler.rs) · [Game interface](traffic_backend.md)
+
+Consider an observer that stops after the client writes three bytes of a request header. Those bytes are exactly the first three bytes of the frame around the ciphertext returned by that attempt's send operation. The next positive write starts at byte four. A complete write still has to flush. A read on a different connection can proceed between those writes, and the observer can supply that reader with different bytes. Identifying a writer's stream with a particular remote reader requires a delivery relation. [Frame cuts and validation](application_frame.md) · [First-flight scheduling](FLIGHT-SESSIONS.md)
+
+| Event | Verified effect |
+| --- | --- |
+| Responder dispatches a complete first flight | The backend receives that context's buffered key and tag. If it returns a reply, the writer frames the reply's 32-byte key and 16-byte tag. The reduction also receives the full backend reply. The public history classification controls whether the protected responder continues after its flush. |
+| Client dispatches a complete second flight | The recorded finish input uses the received key and tag. Only a successful finish opens the request-send phase. |
+| An authorized request or response is submitted | The backend receives the addressed record and its pass-through flag. A length-only send constructs the canonical public record with the flag clear. An eligible ciphertext return starts its exact framed write. |
+| Responder dispatches a complete request | The game receives the frame body and returns silence. A subsequent send requires a separate completion event. |
+| Client dispatches a complete response | The game receives the frame body. A returned digest waits for the private record-validation decision. A positive decision frames that digest, and a negative decision closes the lane. |
+| Responder dispatches a complete eligible receipt | The comparison uses the hash of this responder's retained ciphertext, including its tag and excluding its length prefix. The match determines the responder's terminal state. |
+
+The length-only constructor accepts request plaintext lengths 17 through 16,401 and response plaintext lengths 10 through 61,450. It takes no private payload. Given capacities of `C` client attempts and `E` responder contexts, the application lanes together retain at most `61,470 C + 122,936 E` logical packet bytes between events. The first-flight scheduler separately accounts for at most `52(C + E)`. The application bound counts the service's retained ciphertext as well as its outgoing frame. It excludes game history, caller and kernel buffers, allocation overhead and temporary allocations inside an event. [Per-lane contracts and storage](application_lane.md) · [Canonical records](LENGTH-DUMMY-GAME.md)
+
+The executable enrollment books supply stable call addresses. A client call retains the context supplied to its original `Attempt(ctx)` even after more clients or responders enroll. A separate cumulative proof gives at most `min(K, 3C + 2E)` application calls in `K` operations, with at most one call per addressed port. Here `C` is the attempt capacity when at least one responder epoch can exist, and zero otherwise. The count covers the five application ports in this scheduler. [Whole-history address identity](application_identity.md) · [Application-call budget](application_call_budget.md)
+
+The erased Rust fixture interleaves two contexts with reversed attempt indices and checks the game calls, boundary lengths, flush failures and receipts. A separate fixture uses the locked Snow library and reconstructs the flights, ciphertexts and receipts with independent Python primitives. An authenticated response with the wrong request ID produces no receipt. An altered receipt fails at its receiving responder. [Scheduler replay](application_scheduler_evidence.json) · [Snow schedules and independent reconstruction](snow_traffic.md)
+
+A protected responder can now obtain its send configuration from the production service's authenticated handler path. The receive, the handler invocation and the resulting send share the same addressed ciphertext. The source checker validates the real record and the length-only release at the seal call site. [Responder authorization](response_authority.md)
+
+A private owner enrolls one conversation with the addressed scheduler. The two authenticated receivers, the service handler and the client’s request ID stay with the owner. It releases the validated response after the final local receipt flush succeeds. A responder can already have accepted all 36 receipt bytes when that flush fails. In eight compiled Snow schedules, an independent Noise implementation reconstructs both handshake flights, Split keys, encrypted records and receipt frames. A foreign service receive key prevents handler invocation. A wrong client nonce and an authentic response for another ID both suppress the private result. The keys are deterministic fixtures. [Protected conversation](protected_conversation.md) · [Encrypted replay](protected_snow_evidence.json)
+
+On this same conversation, a completed short receipt hashes the ciphertext returned by the authorized responder send and skips comparison. A 32-byte receipt compares against the digest. The verifier tracks the original send’s index in the game log through intervening client and network events. A class miss has its own continuation for a registered external client with an issued private grant and keys actually returned by the game. [Observed receipt work](protected_receipt_work.md) · [Registered external continuation](external_continuation.md)
+
+Admission now checks both retained handshake packets against the unique enrolled attempt and its responder context, then moves those exact source endpoints from their resident slot into the application owner. A failed admission preserves the entire scheduler and pool for retry. The shared private collection keeps independently addressed pairs on one scheduler and preserves every foreign private row, wire seat and response origin when an event switches rows. Private client and service ports now bind their holder to an admitted row in a particular scheduler instance. [Private client and service authority](private_ports.md) · [Shared private conversations](shared_conversations.md) · [Source handshakes](source_transport_handoff.md) · [Resident admission](resident_admission.md)
+
+An unregistered network request can also receive a computed public-model response after an actual class miss, key release and successful second-flight flush. This construction retains the ciphertext through its receipt. The scheduled version asks for one authorized cancellation decision at each actual poll and suppresses its response when no decision is available. Identifying these decisions and ideal client operations with the deployed execution remains open. [Ordered public cancellation](scheduled_external.md) · [Public-model evaluation](public_external.md)
+
+Both service profiles select the pinned client’s native second-flight reader and nonempty application response authentication. Two local ARM64 sessions can finish inference concurrently with identical request IDs. Each client returns its own result and each worker accepts its own receipt. Deployment specialization still requires evidence for the actual challenge, sockets and delivered bytes. [Concurrent native inference and crossed records](../model-decoder/interleaved_peers.md) The real and ideal experiments also require a common feasible driver for the joint public observations, including time and resource usage, and an approved attestation setup. [Native client ingress](../model-decoder/second_flight_ingress.md) · [Application response authentication](../model-decoder/client_response_open.md) · [Composition bound](../ideal-attestation/CONTINUATION.md) · [Application proof criteria](../../assurance/APPLICATION-PROOF.md#remaining-proof-obligations)
+
+## Replay
+
+Run in the pinned proof environment. The Snow check also needs the project's populated Cargo cache and Python's cryptography package.
+
+```sh
+source scripts/env.sh
+python3 proof/noise-packets/check_application_scheduler.py > /tmp/application_scheduler_evidence.json
+cmp proof/noise-packets/application_scheduler_evidence.json /tmp/application_scheduler_evidence.json
+python3 proof/noise-packets/check_snow_traffic.py > /tmp/snow_traffic_evidence.json
+cmp proof/noise-packets/snow_traffic_evidence.json /tmp/snow_traffic_evidence.json
+python3 proof/noise-packets/check_protected_snow.py > /tmp/protected_snow_evidence.json
+cmp proof/noise-packets/protected_snow_evidence.json /tmp/protected_snow_evidence.json
+```

@@ -1,0 +1,24 @@
+//! Environment test on the actual four public bytes. The caller supplies
+//! the length of the private prompt that it chose for this addressed trial.
+use super::*;
+use super::stock_input::{Stock,Read};
+use confined_boundary::{offer,prompt::Source};
+verus! {
+pub fn test<C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,S:Source>(
+    app:&mut Sessions<'_,C,G,R,H,Stock<S>>,socket:usize,prompt_bytes:usize,
+)->(out:(bool,Ghost<Option<(Order,Read<S>)>>))
+    requires old(app).valid(),prompt_bytes<=16384,
+    ensures final(app).valid(),out.0 ==> out.1@.is_some(),
+        out.1@ matches Some((o,r)) ==> {
+            &&& o.valid() && o.socket()==socket
+            &&& super::stock_cli::read_return(r.before@,r.after@,r.cut@)
+            &&& r.cut@.record()==Some(o.request().skip(9))
+            &&& out.0==(o.ciphertext().len()==33+prompt_bytes)
+            &&& ARM_TEST
+        },
+{
+    let (_outcome,header,origin)=stock_input::addressed(app,socket);
+    let accepted=header.len()==4 && offer::read_word(&header,0) as usize==33+prompt_bytes;
+    (accepted,origin)
+}
+}

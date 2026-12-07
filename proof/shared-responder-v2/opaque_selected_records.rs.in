@@ -1,0 +1,80 @@
+// Same immutable checkpoint and causal cancellation input at the anonymous service.
+use confined_boundary::{composition::Transport,effects::{Io,measured_prelude::owned},noise_nk as nk,server};
+use issued_outputs::{opaque_record_service::{RawPacket,RawService},opaque_service_comparison as external};
+
+verus! {
+pub open spec fn record_return(a:external::Trace,b:external::Trace)->bool{
+    &&& a.attempt==b.attempt
+    &&& external::same_returns(a.writes,b.writes) ==> a.prefix==b.prefix && a.writes==b.writes && a.result==b.result && a.receipt==b.receipt
+}
+
+/// Applying the selected public-model policy to the same normalized offer identifies the measured caps and approval.
+pub proof fn eligible<'r,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler,D:public_external::application_lane::Digest>(
+    profile:public_external::ModelEpoch<'_,'_,D>,service:owned::SourceCompleted<'r,S,K,H>)
+    requires profile.selected(),profile.epoch().valid::<S>(),profile.epoch().context()==service.address().0,
+        profile.epoch().offer()==service.original().encoded(),profile.model().approval()==MODEL_SHA256@,
+        owned::source_record::<S,K,H>(service.original(),service.worker(),service.first(),service.second()),
+    ensures service.original().origin().1@[1]==MODEL_SHA256,
+        service.worker().limits()==((model::MAX_INPUT+8) as u32,model::MAX_OUTPUT as u32),
+{
+    let a=profile.deployment();let b=service.original().origin().1;
+    let bytes=profile.epoch().offer().subrange(36,164);
+    assert(bytes.subrange(32,64) =~= a@[1]@);
+    assert(bytes.subrange(32,64) =~= b@[1]@);
+    assert(b@[1] =~= MODEL_SHA256);
+}
+pub fn external_records<'a,'b,'r,C:client::Primitives,K:nk::Primitives,S:server::Primitives<Handshake=nk::Handshake<K>>,F:FnMut()->bool,G:FnMut()->bool,I:Io,U:Io,D:public_external::application_lane::Digest>(
+    local:RawService<K,Selected<'a,C,F>>,service:owned::SourceCompleted<'r,S,K,Selected<'b,C,G>>,
+    ctx:usize,left:&mut I,right:&mut U,profile:&public_external::ModelEpoch<'_,'_,D>
+)->(res:(owned::RecordStreamReport<'static,RawPacket<K>,Selected<'a,C,F>>,owned::ServiceStreamReport<'r,K,Selected<'b,C,G>>))
+    requires local.actor().producer().ready(),service.worker().producer().ready(),
+        owned::source_record::<S,K,Selected<'b,C,G>>(service.original(),service.worker(),service.first(),service.second()),
+        profile.selected(),profile.epoch().valid::<S>(),profile.epoch().context()==service.address().0,
+        profile.epoch().offer()==service.original().encoded(),profile.model().approval()==MODEL_SHA256@,
+        local.context()==service.address().0 && local.actor().limits()==service.worker().limits(),
+        local.actor().producer().shape()==service.worker().producer().shape(),
+        local.receive()==service.worker().channel().receive_key() && local.send()==service.worker().channel().send_key(),
+    ensures ({
+        let a=external::middle(res.0);let b=external::measured(res.1);
+        let h=local.actor().producer();let j=service.worker().producer();
+        let p=res.0.after().callback_decisions();let q=res.1.after().callback_decisions();
+        &&& C::digest(h.bytes())==MODEL_SHA256 && C::digest(j.bytes())==MODEL_SHA256
+        &&& external::comparison(a,b)
+        &&& forall|rule:model::Policy| a.input==b.input && (a.plain.is_none() || #[trigger] model::follows_policy(rule,p) && model::follows_policy(rule,q))
+            ==> ((h.bytes()!=j.bytes() && C::digest(h.bytes())==C::digest(j.bytes()))
+              || (record_return(a,b) && (a.plain.is_some() ==> p==q && a.after.last().2==b.after.last().2)))
+        &&& final(left).observed()==old(left).observed()+a.prefix && final(right).observed()==old(right).observed()+b.prefix
+    }),
+{
+    proof {eligible(*profile,service);}
+    let res=external::compare(local,service,ctx,left,right);
+    proof {
+        let a=external::middle(res.0);let b=external::measured(res.1);
+        let h=local.actor().producer();let j=service.worker().producer();
+        let p=res.0.after().callback_decisions();let q=res.1.after().callback_decisions();
+        assert forall|rule:model::Policy| a.input==b.input && (a.plain.is_none() || #[trigger] model::follows_policy(rule,p) && model::follows_policy(rule,q))
+            implies ((h.bytes()!=j.bytes() && C::digest(h.bytes())==C::digest(j.bytes()))
+                || (record_return(a,b) && (a.plain.is_some() ==> p==q && a.after.last().2==b.after.last().2))) by {
+            if a.plain.is_some() && h.bytes()==j.bytes(){
+            let request=a.plain.unwrap();let body=request.skip(9);let l=a.after.last();let r=b.after.last();
+            let w=decoder::bf16_weights(h.bytes());let shape=h.shape();
+            assert(h.measured(body,l.1,l.2,p) && j.measured(body,r.1,r.2,q));
+            model::adaptive(model::baseline(w,shape,body,l.1.len()).1,rule,p,q);
+            assert(model::actual_status(l.2)==model::actual_status(r.2));
+            match (l.2,r.2){(Completion::Complete(_),Completion::Complete(_))=>{},_=>{}}
+            assert(l.2==r.2);
+            let (lc,lp)=a.attempt.unwrap();let (rc,rp)=b.attempt.unwrap();
+            assert(request.subrange(9,request.len() as int) =~= body);
+            assert(model::permitted_response(w,shape,request,l.1,l.2,lp,model::MAX_OUTPUT));
+            assert(model::permitted_response(w,shape,request,r.1,r.2,rp,model::MAX_OUTPUT));
+            match l.2{Completion::Complete(_)=>{},_=>{}}
+            assert(lp[9]==rp[9]);
+            model::response_independent_of_history(w,shape,request,l.1,l.2,lp,r.1,r.2,rp,model::MAX_OUTPUT);
+            assert(lc==rc);
+            if external::same_returns(a.writes,b.writes){external::write_result(a,b,lc);}
+            }
+        }
+    }
+    res
+}
+}

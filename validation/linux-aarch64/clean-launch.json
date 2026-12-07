@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "source_commit": "5873bd8f228532234f03d6670b79dfc4a45c6c9c",
+  "executable_sha256": "cc30a03bd5d70e0062e22287c886f39d690ba14a0e2f746c39d1d4051b7d07f8",
+  "reference_report_sha256": "7e80b5297786176cb415ce3bbfe1d5a3d88817c3f34b7c49a79ca2d7a1759f4a",
+  "measurement_script_sha256": "379abe358a19e8f108ceb30e4e11ea3d80f6783e9e721295bc1a4796b3884c99",
+  "measurement": "Linux wait4 per-child peak RSS, lightweight Python parent with no Torch/model imports",
+  "guest": {
+    "platform": "Linux-6.8.0-147-generic-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "page_bytes": 4096,
+    "vm_driver": "Apple Virtualization.framework",
+    "cpus": 2,
+    "configured_memory_gib": 6,
+    "scope": "Native ARM64 Linux guest; not a TEE run."
+  },
+  "cases": [
+    {
+      "user": "Name two planets.",
+      "output": "Two planets are **Mars** and",
+      "exact": true,
+      "elapsed_seconds": 2.1261463339999995,
+      "peak_rss_bytes": 1666580480,
+      "user_cpu_seconds": 2.000786,
+      "system_cpu_seconds": 0.124986,
+      "parent_peak_rss_before_spawn_bytes": 15884288,
+      "process_summary": "8 tokens; OutputLimit; 2.015s"
+    },
+    {
+      "user": "What is 2 + 2?",
+      "output": "2 + 2 = 4.",
+      "exact": true,
+      "elapsed_seconds": 2.2299532929999994,
+      "peak_rss_bytes": 1666056192,
+      "user_cpu_seconds": 2.167831,
+      "system_cpu_seconds": 0.060995,
+      "parent_peak_rss_before_spawn_bytes": 16015360,
+      "process_summary": "8 tokens; OutputLimit; 2.164s"
+    },
+    {
+      "user": "Say hello in French.",
+      "output": "Bonjour! 😊",
+      "exact": true,
+      "elapsed_seconds": 1.7423940429999991,
+      "peak_rss_bytes": 1666449408,
+      "user_cpu_seconds": 1.679052,
+      "system_cpu_seconds": 0.06296399999999999,
+      "parent_peak_rss_before_spawn_bytes": 16015360,
+      "process_summary": "5 tokens; Eos; 1.677s"
+    },
+    {
+      "user": "こんにちは。",
+      "output": "こんにちは！😊",
+      "exact": true,
+      "elapsed_seconds": 1.4385075010000001,
+      "peak_rss_bytes": 1667104768,
+      "user_cpu_seconds": 1.373236,
+      "system_cpu_seconds": 0.065011,
+      "parent_peak_rss_before_spawn_bytes": 16015360,
+      "process_summary": "4 tokens; Eos; 1.375s"
+    }
+  ],
+  "maximum_case_peak_rss_bytes": 1667104768,
+  "original_launch_inclusive_high_water_bytes": 4892610560,
+  "scope": "Supplemental public-fixture measurement of unchanged native Linux binary; not steady-state or TEE service memory proof."
+}

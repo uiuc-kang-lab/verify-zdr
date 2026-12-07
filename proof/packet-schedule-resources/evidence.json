@@ -1,0 +1,186 @@
+{
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "fixture_scope": "compiled ordinary Rust scheduler with an independent test backend",
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/packet-schedule-resources/README.md": "53406d7a9a8c4540fd1675e677aab1c110225d57fbffc39f076aca75ef72aded",
+    "proof/packet-schedule-resources/check.py": "0dcf26c99812f3f450d8b3c0013f23eb956efac358d316e03c859343cee662bb",
+    "proof/packet-schedule-resources/contracts.py": "39d0f6fbd7dcc3b04f4df1f5f0230e224832b56b3be2fd604e578e7227b72abb",
+    "proof/packet-schedule-resources/evaluate.py": "e5bc9f13d0dfdb56365b9b43abbc0bd78811aa91a72820c1e3dea5a470513c88",
+    "proof/packet-schedule-resources/meter.rs": "34890fec17591b3b19897a03fd059d426f1da7f012c70a3f98e997dc069d8821",
+    "proof/packet-schedule-resources/probability.rs": "ea6ebaad672ca74a01ea538a65a799333d0f972f32a7095ca62292893053c137",
+    "proof/packet-schedule-resources/quota.rs": "485ba0b3556bbc1b38a331af6d0f01574b01e22ca66c7d42ca07132a83f9426e",
+    "proof/packet-schedule-resources/stage.py": "9760c1eed963edd40d7d538a9efbce3c4c0af2407bdab61d6dcb559b5c173c47",
+    "proof/packet-schedule-resources/vectors.rs": "1d088458f020530b1f5f8971052ee259e3077b8114ce2f6ffe24d46ce5090b0c"
+  },
+  "native_vectors": "complete [1,1,1,1,3,2,1]; failed-finish [0,0,0,0,3,2,1]; quota-stop [0,0,0,0,1,1,0]; command-stop [0,0,0,0,0,0,0]",
+  "numerical_vectors": {
+    "initiator_receives": {
+      "expression_sha256": "6a2f86415dc67d31d415e029661ca77982a7a1255745c0d98bd253d0169b1874",
+      "quota_caps": {
+        "#c_N_init_recv": 1,
+        "#c_N_init_send_config": 4,
+        "#c_N_resp_recv": 2,
+        "#c_N_resp_send_config": 0,
+        "#c_config_initiator": 3,
+        "#c_init2resp_recv": 1,
+        "#c_resp2init_recv": 2,
+        "n_C": 5,
+        "n_M": 1,
+        "n_S": 9
+      },
+      "quota_rational": [
+        9151946243801372424142851,
+        2658455991569831745807614120560689152
+      ],
+      "quota_tickets": 63504384,
+      "weight": 18446744073709551616,
+      "wide_caps": {
+        "#c_N_init_recv": 7,
+        "#c_N_init_send_config": 7,
+        "#c_N_resp_recv": 5,
+        "#c_N_resp_send_config": 5,
+        "#c_config_initiator": 7,
+        "#c_init2resp_recv": 5,
+        "#c_resp2init_recv": 7,
+        "n_C": 5,
+        "n_M": 1,
+        "n_S": 9
+      },
+      "wide_tickets": 289865728
+    },
+    "responder_receives": {
+      "expression_sha256": "bdf817fc0e02746fb5acb6ed26bb1b64826372e57f16370b65ca92f9b899ef52",
+      "quota_caps": {
+        "#c_N_init_recv": 1,
+        "#c_N_init_send_config": 4,
+        "#c_N_resp_recv": 2,
+        "#c_N_resp_send_config": 0,
+        "#c_config_initiator": 3,
+        "#c_init2resp_recv": 1,
+        "#c_resp2init_recv": 2,
+        "n_C": 5,
+        "n_M": 1,
+        "n_S": 9
+      },
+      "quota_rational": [
+        8641930663651450741063683,
+        2658455991569831745807614120560689152
+      ],
+      "quota_tickets": 59965440,
+      "weight": 18446744073709551616,
+      "wide_caps": {
+        "#c_N_init_recv": 7,
+        "#c_N_init_send_config": 7,
+        "#c_N_resp_recv": 5,
+        "#c_N_resp_send_config": 5,
+        "#c_config_initiator": 7,
+        "#c_init2resp_recv": 5,
+        "#c_resp2init_recv": 7,
+        "n_C": 5,
+        "n_M": 1,
+        "n_S": 9
+      },
+      "wide_tickets": 270598144
+    }
+  },
+  "ordinary_scheduler": "Actual first, responder and application backend calls. Refusals, partial I/O, setup and local receipt decisions charge zero traffic inputs. All returned and silent backend activations charge one.",
+  "parents_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic_evidence.json": "db1d975d780997f78558231c8d32776fcdbff01c2ff604504f52aa01df8fa9a4",
+    "proof/noise-packets/application_call_budget_evidence.json": "7720de6c19ffc125015075e26eb3da84c745f0901dce245f25f53c12c03f370f",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/query-driver-evidence.json": "ccc763ce1b36ae09b8f0bb7824bb48aa03a98eade48e956aa6b626a9d81375e2",
+    "proof/packet-authentication-cost/evidence.json": "2d3dd0cdfbc43eaeee4bf7d43b10ded2bea7602ab0ed231260e4efaee8eb6795"
+  },
+  "probability_scope": "Conditional whole unconditioned original game, common bit and feasible adversary with represented complete support, matching oracle activations, justified times and uniform primitive leaves. Production population fit and a deployment probability are outstanding.",
+  "quota_scheduler": "Quota owns the normal scheduler, gates the next potentially active port before it runs, checks the optional public command horizon, latches on exhaustion and returns the original public result when run. Caps apply uniformly to every admitted adaptive sequence.",
+  "replication_order": [
+    "n_C",
+    "n_M",
+    "n_S"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "semantic_controls": {
+    "admit_one_extra_call": {
+      "method": "Quota::tick",
+      "semantic_errors": [
+        "assertion failed"
+      ]
+    },
+    "charge_an_extra_call_on_read": {
+      "method": "Scheduler::perform_observed",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "do_not_debit_command_horizon": {
+      "method": "Quota::tick",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "drop_directional_cv_probability": {
+      "method": "authentication_mass",
+      "semantic_errors": [
+        "precondition not satisfied"
+      ]
+    },
+    "include_zero_weight_unrepresented_run": {
+      "method": "population",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "restart_latched_scheduler": {
+      "method": "Quota::tick",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "skip_silent_application": {
+      "method": "FlightHistory::application",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "skip_silent_first": {
+      "method": "FlightHistory::first",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    },
+    "skip_silent_responder": {
+      "method": "FlightHistory::responder",
+      "semantic_errors": [
+        "postcondition not satisfied"
+      ]
+    }
+  },
+  "source_revision": "e9708fa441d7b8fe4c8f9f631d214f7ba82b1ab8",
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "3e4677f4cc283af348722f4239e8c0e31ed822d67c65d7ceb8b99c5cce7743be",
+    "application_scheduler.rs": "696fa5db94a162c48e4c936e8726019e1f175ec87ea8ef8ae3e9c92176cd6ef8",
+    "first_read_pool.rs": "8c114f375cb06293ceae3bbe77cffa9ad42eb1a17bbd9f26854c9d5f462d2078",
+    "flight_history.rs": "af6155325f58cc2a8a34fb28364dbae2776e5d0c6585c2613d50ef179d1cbf2c",
+    "flight_sessions.rs": "e47e037919b5a1d83b9b50ded7e4759bf53f892b7449fc29c5a44a31b297dc71",
+    "flight_stream.rs": "4f88d294cd18fa4be3758e1eed9cbc73aec65e2509ca083772dfeb17fba181fa",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c"
+  },
+  "strict_including_dependencies": 230,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

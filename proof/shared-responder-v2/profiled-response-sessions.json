@@ -1,0 +1,57 @@
+{
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "deadline_record_sha256": "611fa8a80a1ef16003919a09d11c76319683489649527753fd811c91eeec4b88",
+  "executions": [
+    "matching selected=Some(5),0 rows=2,2 private=2,2 header=31,Some(31) cancelled=26 cross_private=true,true",
+    "different selected=Some(10),0 rows=2,2 private=2,2 header=31,Some(36) cancelled=26 cross_private=true,true",
+    "absent selected=None,0 rows=2,1 private=2,1 header=31,None cancelled=26 cross_private=true,true"
+  ],
+  "generated_sha256": {
+    "causal_session_io.rs": "e98853bfb0977465fc6363b410cb48d900eba9beefcb5022011a75161650a671",
+    "handoff_inbox.rs": "1b06aab9d4e30228edc8cb32e7ce1c92d66d36b49f9c4466cd72e2f968bce1ca",
+    "main.rs": "0c0ebd7a998b42b5670f1848f617fb311a67b6859d1f766f5c8dc433dbe8b7b5",
+    "observed_service_poll.rs": "7f50cd941da770d56aaece372f1b273e2e213ff42cddc4f1d9bb90c42373ce8e",
+    "profiled_common.rs": "8fc45ed90746b0c92864c64c0e6fe1a9e2ce00852de9e32063f3f8af959a7f54",
+    "profiled_comparison_arm.rs": "875b9c6cf43a23ba543ce69a44d9f7ce163bb71330743f33d6468422488940b8",
+    "profiled_real_arm.rs": "b0a6cb5036f898ae75436c2e8370dd151b32c7447028dd1eab6699f53adc428c",
+    "profiled_sessions.rs": "20ce57de744e0608c58f85f02616240bfdba76ed624f98b561ab5344d8cc841e"
+  },
+  "immediate_application_sha256": "6dc1fb58cd01ce6441d72172af3ccd9e2b9cb9d778aed5d25205d89b34755c2f",
+  "issued_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "native_predecessor_sha256": "4aaab3833a562886b553ce83d68a111132dda1f53e9da2198f8e90783a2ebd68",
+  "public_calibration_sha256": "c53df6c66aa9be172ce36d7a5e470fe240be80142811b03864087381f9a434f4",
+  "public_tests": {
+    "first_three_zero_bytes": {
+      "committed": 2,
+      "real": 3
+    },
+    "four_byte_header_31": {
+      "committed": 1,
+      "real": 3
+    },
+    "one_ticket_per_profile": true,
+    "tickets_per_arm": 3
+  },
+  "reference_ciphertext_bytes": [
+    31,
+    26,
+    36
+  ],
+  "registry_packages": 38,
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_id_hex": "0000000000000000",
+  "selected_model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "socket_to_context": [
+    1,
+    0
+  ],
+  "source_sha256": {
+    "proof/shared-responder-v2/check_profiled_response_sessions.py": "45c64dc3ce92905f4f78b637d2c9f626d415a6f98296cebf10e05fcbb0dd3adc",
+    "proof/shared-responder-v2/profiled_response_steps.rs.in": "4e22a2d5be80dbdf7e7ff9cc67ec787e5a7847d5548875fd13ea8cc8f639db41",
+    "proof/shared-responder-v2/profiled_response_vectors.py": "2e7fa6f6216ce2a287fec8ffd67435fbde5bda164022896768b88903730a8385",
+    "proof/shared-responder-v2/profiled_sessions.rs.in": "4b8deb5515aec682917bc0c193afe5a9d22bb529e4ca9e5ccac2cbe9e5cfa8f7"
+  }
+}

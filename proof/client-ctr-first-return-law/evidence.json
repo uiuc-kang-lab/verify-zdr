@@ -1,0 +1,69 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "experiment": {
+    "additional_input_bytes": 0,
+    "other_cipher_queries": 0,
+    "per_key_uniform_independent_permutation": true,
+    "reseeds": 0,
+    "reserved_labels_fixed": true,
+    "returning_successful_provider_and_import_only": true,
+    "seed": "fixed independently of unused ideal tables",
+    "seed_key_fresh": true
+  },
+  "inputs_sha256": {
+    "proof/client-ctr-block-state/sampling.rs": "123d1f501fb60eeb81e1703f4e502b3543f7f7a0d472c1316816596260dc639f",
+    "proof/client-ctr-block-state/support.rs": "396c1dd55b35a6ba7e504baffcb13995abe824255154eec7b0e3d4c5b627bb92",
+    "proof/client-ctr-first-return-law/README.md": "5c744756a7edf9aa355e64771a9fe11505eb00ac018d29236a73fbc18d5d383d",
+    "proof/client-ctr-first-return-law/check.py": "0bb2b3495e5a4e7536a7abb852cff7c0bc1da60f356226b61cb8f1980d2aea4d",
+    "proof/client-ctr-first-return-law/sharp.rs": "ea1928a9964551af8b4debc6e9892f2f8fc5323a95e6aac263053a73c2a47355",
+    "proof/client-ctr-rekey-law/check.py": "6ea17d911f19fce15014bd6827cfe38856335f66b025d496709e52cf7babf86f",
+    "proof/client-ctr-rekey-law/coupling.rs": "6a0f28a7cee6a8d6a4fc1900b4ec0e1e5277b41d8d5e99fc3e108b5c893b1578",
+    "proof/client-ctr-rekey-law/finite.py": "a84798e613f828aa0e6d6ecca8dadad2d41a20c366278d852071cd9d967273b5",
+    "proof/client-ctr-rekey-law/mass.rs": "6cdce6b2b7ea5095f94c6a561110158ba9790eff22e94b07a9dd46bfff0b7bb5",
+    "proof/client-ctr-rekey-law/permutation.rs": "7c1122f973d831051c9d6f37ccfe0e752522d956e702789a2f9bf3de923bc8b9",
+    "proof/client-ctr-rekey-law/transfer.rs": "25a27690acacae8cecb5f05721ab25e2def234653f0f743bc838395b01323e0b",
+    "proof/client-p384-native-blinding/history.rs": "8ab191b6900481310cf8ce6e729828fa37aa3abf7c481b82b7ba26b2a9f1a39d",
+    "proof/client-p384-retained-draw/law.rs": "7ccc4d6e67277ce834a396258f31aa2b6167c7f6586838b03b433e80a3109627"
+  },
+  "parents_sha256": {
+    "proof/client-ctr-rekey-law/evidence.json": "f2fd8006a2228d2fa6b119cb0f295a441a82343115ba42168503c7f0a0aec8b2"
+  },
+  "result": {
+    "absolute_joint_source_error": "(O/T)*(n*(F+1)+n*(n-1)/2)/H",
+    "applies_to_first_rekey_collision_probability": false,
+    "events": [
+      "supported scalar rank interval",
+      "waiting",
+      "exhaustion"
+    ],
+    "first_over_rows": 79228162514264337589248983039,
+    "hundred_zero_reserved_strict_bits": 531,
+    "per_row_pair_choices": 115792089237316195423570985008687907850888008097193994795213961755890752159756,
+    "positive_returning_horizon": [
+      1,
+      100
+    ],
+    "total_first_rows": 39402006196394479212279040100143613804732363002753498081677580449219658047938081222151186439693469637997752137809920
+  },
+  "schema": "client-ctr-first-return-law-v1",
+  "scope": {
+    "conditional_uniform_scalar_on_actual_keyed_run": false,
+    "operator_release": false,
+    "real_AES_replacement": false,
+    "seed_quality": false,
+    "wall_clock_termination": false
+  },
+  "semantic_controls": {
+    "claim_a_stronger_numeric_bound": "sharp::hundred_bits",
+    "make_over_range_first_draw_terminal": "sharp::threshold_rows",
+    "undercount_first_over_row": "sharp::threshold_rows"
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "strict_verus_obligations": 111,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

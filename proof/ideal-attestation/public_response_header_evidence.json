@@ -1,0 +1,30 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_public_response_header.py": "ecc17efb7ad8c063f47f43cbec455bc0deafbf2817deea61a47c228f7d6f4484",
+    "proof/ideal-attestation/public_response_header.rs": "c20a3691108a0f6fb3c0872d4cce7c9451760d9754e61b77c4e252f3915f7a1d",
+    "proof/ideal-attestation/public_response_header_vectors.rs": "414213454f5a159d5feedc29c9c15618b31a4879b84b6a574caaab9d3d44190e",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/application_frame_evidence.json": "65e35e7266f80e4049deeaa5400a1375aca9259d635f90f3358ccbdddce94cba"
+  },
+  "runtime": "210 acknowledged header cuts, including interruptions and negotiated limits 0, 229 and 230",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "semantic_controls": {
+    "credit_a_wait_as_an_emission": "assertion failed",
+    "encode_the_wrong_empty_length": "assertion failed",
+    "give_the_upper_bucket_the_wrong_witness": "postcondition not satisfied",
+    "omit_the_actual_negotiated_size": "assertion failed",
+    "publish_an_extra_byte_at_limit_230": "assertion failed"
+  },
+  "strict_frame_codec_and_prefix": 61,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

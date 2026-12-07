@@ -1,0 +1,28 @@
+verus! {
+// Retain the actual scheduler reply's address even when the issuer roster is on loan.
+impl<'r,'b,'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>,
+    S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>
+IssuerParts<'r,'b,Sessions<'p,C,G,R,H,P>,S,K,F>{
+    fn issue_slot(&mut self,ch:[u8;32])->(out:(Option<(usize,Answer)>,Option<usize>))
+        requires old(self).application().valid(),
+        ensures final(self).application().valid(),final(self).roster()==old(self).roster(),
+            out.1.is_some()==(out.0 matches Some((_,Answer::Ready(_)))),
+            match out.0 {
+                None=>final(self).application().log()==old(self).application().log(),
+                Some((ctx,answer))=>final(self).application().log()==old(self).application().log().push((
+                    Call{channel:Input::Context,context:ctx,session:0},Payload::Issue(wire_origin::cursor(old(self).application().log()),ch),answer))
+            },
+            match out.1 {
+                None=>final(self).rows()==old(self).rows(),
+                Some(slot)=>slot==old(self).rows().len() && final(self).rows()==old(self).rows().push((out.0.unwrap().0,Enrollment::Waiting)),
+            },
+    {
+        let reply=self.app.issue(ch);
+        let slot=match &reply {
+            Some((ctx,Answer::Ready(_)))=>{let i=self.rows.len();self.rows.push((*ctx,Enrollment::Waiting));Some(i)}
+            _=>None,
+        };
+        (reply,slot)
+    }
+}
+}

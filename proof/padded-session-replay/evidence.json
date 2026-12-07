@@ -1,0 +1,60 @@
+{
+  "events": {
+    "cancelled": [
+      "cancelled_client request=16425 response=61474 receipt=36 answer=0",
+      "issued_server request=16425 response=61474 receipt=36 confirmed"
+    ],
+    "flush-error": [
+      "flush_error_client request=16425 response=61474 output_cleared",
+      "issued_server request=16425 response=61474 receipt=36 confirmed"
+    ],
+    "model": [
+      "authenticated_client request=16425 response=61474 receipt=36 answer=10",
+      "issued_server request=16425 response=61474 receipt=36 confirmed"
+    ],
+    "receipt-prefix": [
+      "receipt_prefix_client received=61474 sent=35 release=none",
+      "receipt_prefix_server request=16425 response=61474 received_receipt=35 rejected"
+    ],
+    "request-prefix": [
+      "request_prefix_client sent=3 response=0",
+      "request_prefix_server received=3 handler_calls=0 response=0"
+    ],
+    "response-prefix": [
+      "response_prefix_client received=61473 release=none",
+      "response_prefix_server sent=61473 receipt=0"
+    ],
+    "success": [
+      "authenticated_client request=16425 response=61474 receipt=36 answer=11",
+      "issued_server request=16425 response=61474 receipt=36 confirmed"
+    ]
+  },
+  "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "source_sha256": {
+    "proof/ideal-attestation/issuer_offer_origin_fixture.py": "0f031a3d58b16de2ef1f7b8e4dab9740dd5a4bebda648a10951f23c13ca0a61a",
+    "proof/padded-approved-session/evidence.json": "7981d5df49b217ef1e3419d41818a6bea4f5378905736dec6e6af06122d34d87",
+    "proof/padded-channel-operations/evidence.json": "3ba92b57f3f27b4788eb9bbf0c68a74c9ffc2f6840c20d1e82919ad661dd320a",
+    "proof/padded-client-read/client_read.rs": "b78d0ba2b94596f1cff988554d6385c26baaf63194327f398fac420843a306d2",
+    "proof/padded-client-read/evidence.json": "777d8690ff973c6af97b50b1197a7e0774f6174341f4ff8356dbb51b4ef46dfb",
+    "proof/padded-confirmed-response/evidence.json": "4542a16571b88bcc3a53ebb648b0528af92e477deca76de447d5768d113cf4b8",
+    "proof/padded-delivery-receipt/evidence.json": "563dcedd70e8746f1b3f39783bc2ea4d5f00cf718aa2693134b810f9c156055a",
+    "proof/padded-fixed-read/evidence.json": "422ee30de9752026c385512f56d1cbe3112e6aaac8ec950f610080802d834e9e",
+    "proof/padded-fixed-read/reader.rs": "0727d93385740a2c4c82418d974bba01466faf1e33b4d49f3f8357f97cec6ed8",
+    "proof/padded-handler/evidence.json": "cfd866e49044bd5675f642643489119e1e73156e19e34a21d3dc2ade1fb974c3",
+    "proof/padded-issued-session/evidence.json": "fee1d4e06b099738baf983f733ef431c6762909c2fca538290d38a001e997ae7",
+    "proof/padded-profile-binding/evidence.json": "822ef9a3e4892d94f8a470b73954e13028b191a1703d3d938be3301aed8f0aec",
+    "proof/padded-profile-replay/check.py": "a916681b26147228603f150f73c3db52c068d5f9e1e3e19b4916952e9cc7520b",
+    "proof/padded-profile-replay/evidence.json": "31a1cc4b5b4ec5ea7b1de42d6f9589cfa911de0bc65db9ee053711896f0f10cc",
+    "proof/padded-profile-replay/issuer.py": "18b4501ea06b9b2ec5caf072889df2544b2809c7730225a91143bf53e97799f1",
+    "proof/padded-profile-replay/peer.rs": "0c328b196acda236970d1f79230730add22473ac7b0ea160df68b8045cb0ed98",
+    "proof/padded-server-read/evidence.json": "a9c4a84a85a126834915461063114e5fa2aa116fc7e3abb3d964c8c7513d8b4c",
+    "proof/padded-server-read/service.rs": "b32f9dc0a021fd6f3c8c40bda51cfafc27ac00bac681d55740c801d3f14486d4",
+    "proof/padded-session-replay/check.py": "aa4fe224013a1cfe6b94f8cf2b5596e7b2ab0f0e8061bcc8035917ce3e4a5483",
+    "proof/padded-session-replay/peer.rs": "2610fd304b1e3e1549142f9dec4b240029460565b6344f9a580a04b4bce6f2b7",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/nitro/local-validation.json": "713cfcfb39b3e4b5d7c0a00e91793b5d0ae4c925bc18784b192dce3f5fc1018c",
+    "tee/nitro/src/inference.rs": "f3774486931bb1218b9590fd869132440fcdccab0e8d69750802b4b00e39a731",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/producer/src/lib.rs": "c3dba1ced2603b4c436ef08fa3b10f34591a958f59101e5a2e7491618342f179"
+  }
+}

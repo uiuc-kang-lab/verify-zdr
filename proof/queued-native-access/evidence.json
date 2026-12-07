@@ -1,0 +1,438 @@
+{
+  "certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/queued-native-access/README.md": "005d4ccf5803ef0a667a32e6347fdc88b461fa2f554e1c735110d080a5b41448",
+    "proof/queued-native-access/build.py": "ab5b292a6209256ca69f6cffd1137f2b73247a9c68ece0e1b6e4b5e4d5995316",
+    "proof/queued-native-access/check.py": "74d6459d1d8f1dcca5611104e2631caf4c3de06a902dcbcccc6b24f1600c786c",
+    "proof/queued-native-access/fixture.py": "f04180bdb48479e5aa4b08c29c956c4e6f404efa6c69de4bf6989858f6f2c9c2",
+    "proof/queued-native-access/projection.rs": "6865313ce6bb2170fd0208fe45ff85c56e003e190609cbba8238cbeeda348cbb",
+    "proof/queued-native-access/source.py": "772092a5ea089399e6d1d12f4150ef7bbe97eee5a500dde6d9a20081dc127303",
+    "proof/queued-native-access/vectors.rs": "4c88b6c5c6204aafa3f0d298a81cc2c27f770e0aa9e32babb8106cf8cadb9bc3"
+  },
+  "native_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "parents_sha256": {
+    "proof/client-access-monitor/evidence.json": "8fc599cab1fc8b5120f77cb21cfe16b547df7b37fc4c50305caff5acbc65e5b1",
+    "proof/native-overlap-projection/evidence.json": "0be24b40b0ca72d791e150233b14fd07fa1b39adb93e5e20b198953e483cb4c6",
+    "proof/overlapping-packet-arbiter/evidence.json": "761c237ddfd962349e686110bb53b0b51a19ed8897982ac417f19d4240de9792",
+    "proof/two-client-access-observation/evidence.json": "5f0262f9761784f5ad9ec22f9f9db1a4420315b6f0c183e148e1d9aec67a4680"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "checkpoints": {
+        "11": {
+          "charged_application_returns": 0,
+          "pending": [
+            "-",
+            "-"
+          ]
+        },
+        "12": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "-"
+          ]
+        },
+        "23": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "-"
+          ]
+        },
+        "24": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "encrypt"
+          ]
+        },
+        "30": {
+          "charged_application_returns": 1,
+          "pending": [
+            "decrypt",
+            "encrypt"
+          ]
+        },
+        "35": {
+          "charged_application_returns": 2,
+          "pending": [
+            "decrypt",
+            "-"
+          ]
+        },
+        "36": {
+          "charged_application_returns": 2,
+          "pending": [
+            "decrypt",
+            "decrypt"
+          ]
+        },
+        "45": {
+          "charged_application_returns": 4,
+          "pending": [
+            "-",
+            "-"
+          ]
+        }
+      },
+      "completed_seven_port_ledger": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "five_frame_sha256_per_slot": [
+        [
+          "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+          "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+          "ae6e8341c7febf5218cf266d8414651970ba34425d4fcd6c1a111d61cdb0827c",
+          "41cd976a1e17794128904d88babf2c11ca1e982a44b44c7da3e22bed751f8c61",
+          "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+        ],
+        [
+          "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+          "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753",
+          "e5b2b5f9390ea9f99811bcc068e4a6564b5237b30e6a713ce8e44e5d67a6504a",
+          "7d291d324550bc8771f38f53a9338a69723c52c71490c766c62a3fa44409ad0b",
+          "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+        ]
+      ],
+      "ordered_pending_by_prefix_sha256": "a160492fae6d5449f4d74fd3bd75f6ceb449768b0855acbfb5c4476168249a1a",
+      "prefixes_checked_including_empty": 46,
+      "runtime_controls": {
+        "early": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "missing": {
+          "matched_prefix_length": 11,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "other": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "quota": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "silent": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "max": {
+      "checkpoints": {
+        "11": {
+          "charged_application_returns": 0,
+          "pending": [
+            "-",
+            "-"
+          ]
+        },
+        "12": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "-"
+          ]
+        },
+        "23": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "-"
+          ]
+        },
+        "24": {
+          "charged_application_returns": 0,
+          "pending": [
+            "encrypt",
+            "encrypt"
+          ]
+        },
+        "30": {
+          "charged_application_returns": 1,
+          "pending": [
+            "decrypt",
+            "encrypt"
+          ]
+        },
+        "35": {
+          "charged_application_returns": 2,
+          "pending": [
+            "decrypt",
+            "-"
+          ]
+        },
+        "36": {
+          "charged_application_returns": 2,
+          "pending": [
+            "decrypt",
+            "decrypt"
+          ]
+        },
+        "45": {
+          "charged_application_returns": 4,
+          "pending": [
+            "-",
+            "-"
+          ]
+        }
+      },
+      "completed_seven_port_ledger": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "five_frame_sha256_per_slot": [
+        [
+          "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+          "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+          "ae6e8341c7febf5218cf266d8414651970ba34425d4fcd6c1a111d61cdb0827c",
+          "41cd976a1e17794128904d88babf2c11ca1e982a44b44c7da3e22bed751f8c61",
+          "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+        ],
+        [
+          "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+          "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753",
+          "e5b2b5f9390ea9f99811bcc068e4a6564b5237b30e6a713ce8e44e5d67a6504a",
+          "7d291d324550bc8771f38f53a9338a69723c52c71490c766c62a3fa44409ad0b",
+          "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+        ]
+      ],
+      "ordered_pending_by_prefix_sha256": "a160492fae6d5449f4d74fd3bd75f6ceb449768b0855acbfb5c4476168249a1a",
+      "prefixes_checked_including_empty": 46,
+      "runtime_controls": {
+        "early": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "missing": {
+          "matched_prefix_length": 11,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "other": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "quota": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "silent": {
+          "matched_prefix_length": 25,
+          "seven_port_ledger": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "quiet_suffix_vectors": {
+    "new_game_calls": 0,
+    "retry_all_unserved_returns": true,
+    "starting_prefixes": [
+      0,
+      11,
+      24,
+      30,
+      36,
+      45
+    ],
+    "stuttering_public_messages": 4
+  },
+  "scope": {
+    "alphabet": "ordered selected-owner Snow encrypt/decrypt issue/return on the successfully matched public prefix",
+    "backend_workers": 1,
+    "closed_application_work": "actual charged session and port with Application(true) and positive Ciphertext/Receipt",
+    "cut_lengths": [
+      24,
+      30,
+      36,
+      45
+    ],
+    "exact_native_internal_backend_order": null,
+    "fixture_crypto": "pre-enrolled public positive fixture frames and reply table",
+    "full_game_law": null,
+    "native_observation_source": "previously recorded selected two-client public words",
+    "native_operand_or_result_identification_from_access_word": false,
+    "production_probability": null,
+    "public_slots": 2
+  },
+  "semantic_controls": {
+    "award_a_cipher_event_to_an_empty_quiet_suffix": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "silence",
+      "module": "queued"
+    },
+    "conflate_encrypt_return_and_issue": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "emitted",
+      "module": "queued"
+    },
+    "discard_owner_at_decrypt_issue": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "emitted",
+      "module": "queued"
+    },
+    "hide_a_live_waiting_handle": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "outstanding",
+      "module": "queued"
+    },
+    "invert_the_actual_oracle_return_class": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "application_entered",
+      "module": "flight_sessions::first_read_pool::flight_stream::flight_history"
+    },
+    "report_delivery_as_another_issue": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "board_return",
+      "module": "queued"
+    }
+  },
+  "source_revision": "3ad20a2e71631f7fbcdd247ba298372bd9afaf69",
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "8ee05e87e09ddf6add3ba79ceb90d5a7cfbc449ae7d1cc5b31f73526d0a2fb0a",
+    "application_scheduler.rs": "9d45c60d661c3ad390b6e4b98219afd9337efe334a03d1da7cbf84c8f54c8bf7",
+    "first_read_pool.rs": "3ed475338bf3ca35682826c59aff3f9acdccaac425049c7dcc4d66e01dbaa431",
+    "flight_history.rs": "7e0e1583c1530772d7d0c9d4d426b5cd9d17f03507573a9ba5439e07bad99817",
+    "flight_sessions.rs": "fb257650179c0cd6d6420ab7bb1027fecd0c8ff09b5c1ee209fb653f7ee0876c",
+    "flight_stream.rs": "247056339a4f8e298efee7b5dd6384621d97d815acd41ffeac0918c65d4d6252",
+    "graph.rs": "d6f78194633dc65652cf3febe2cf49e134ce847f539c8eaa101a9d95b1e41f0a",
+    "monitor.rs": "139219d6116ed7927767914f43045c30ea3b6213dcc988fed01c5d245af0bb40",
+    "pending.rs": "2f8d97eebf9411adda1084c40a5d118208034605ed208f874c04b94ab362ce50",
+    "projection.rs": "1ebac558785b33cbd601d3a8e8109a71a816b18f5bc9df7171484c9b9aa82abf",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c",
+    "queued.rs": "6865313ce6bb2170fd0208fe45ff85c56e003e190609cbba8238cbeeda348cbb"
+  },
+  "strict_including_dependencies": 360,
+  "theorems": [
+    "Queue::feed",
+    "Queue::work",
+    "Queue::outstanding",
+    "Worker::wire",
+    "application_step",
+    "classified",
+    "prefix",
+    "silence"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

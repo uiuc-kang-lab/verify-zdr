@@ -1,0 +1,134 @@
+use response_token_budget::{calibrated, causal_proposal, singleton::Support, weighted::Policy};
+use std::cell::{Cell, RefCell};
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+// The fixture's only word is fixed before the model handles either request.
+struct Tape {
+    word: u16,
+    draws: usize,
+}
+
+impl causal_proposal::Words for Tape {
+    fn draw(&mut self) -> u16 {
+        assert_eq!(self.draws, 0, "the predeclared tape has one word");
+        self.draws += 1;
+        self.word
+    }
+}
+
+macro_rules! proposal_round {
+    (real,$app:expr,$journal:expr,$deadlines:expr,$policy:expr,$watch:expr,$socket:expr,$poll:expr,$tape:expr) => {{
+        let (status, bytes, delivered, _) = response_token_budget::disclosed_poll::real_sample(
+            $app,$journal,$deadlines,$watch,$socket,true,4,$poll);
+        (status, bytes, delivered)
+    }};
+    (comparison,$app:expr,$journal:expr,$deadlines:expr,$policy:expr,$watch:expr,$socket:expr,$poll:expr,$tape:expr) => {{
+        let proposal = causal_proposal::begin($policy, Some($watch), $socket);
+        let (status, bytes, delivered, _, _) = causal_proposal::submit(
+            proposal, $app, $journal, true, $poll, $tape);
+        (status, bytes, delivered)
+    }};
+}
+
+struct Transcript {
+    flights: Vec<(Vec<u8>, Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    draws: Vec<usize>,
+    operands: Vec<Vec<u8>>,
+    frames: Vec<Vec<u8>>,
+    receipts: Vec<Vec<u8>>,
+    records: Vec<Vec<u8>>,
+}
+
+macro_rules! exercise_proposal {
+    ($mode:ident,$app:ident,$journal:ident,$deadlines:ident,$watches:ident,$audit:ident,
+     $sinks:ident,$flights:ident,$requests:ident,$policy:ident,$tape:ident) => {{
+        let watches = $watches.borrow();
+        let mut draws = Vec::new();
+        let mut frames = Vec::new();
+        let mut receipts = Vec::new();
+        for (socket, expected_len, poll) in [(1usize,26usize,None),(0,31,Some(1usize))] {
+            let watch = &watches[socket];
+            let stamp_size = owned_application::causal_sizing::decide(watch,socket).selected();
+            assert_eq!(stamp_size, if socket==1 { Some(0) } else { None });
+            let raw_before = $audit.borrow().raw_calls;
+            let draws_before = $tape.draws;
+            let (outcome, header, delivered) = proposal_round!(
+                $mode,&mut $app,&mut $journal,&mut $deadlines,$policy,watch,socket,poll,$tape);
+            draws.push($tape.draws - draws_before);
+            assert_eq!(outcome, Some(ResultKind::Published));
+            assert_eq!($audit.borrow().raw_calls, raw_before + 1);
+            assert_eq!(delivered, poll.is_some());
+            assert_eq!($sinks[1].borrow().len(), usize::from(poll.is_some()));
+            assert!($sinks[0].borrow().is_empty());
+            let (context, operand, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+            assert_eq!((context, ciphertext.len()), (1 - socket, expected_len));
+            assert_eq!(operand.len() + 16, ciphertext.len());
+            assert_eq!(header, (ciphertext.len() as u32).to_be_bytes());
+            assert!($app.returned(socket, Lane::Response, true));
+            let body = $app.progress(socket, Lane::Response, ciphertext.len());
+            assert_eq!(body, ciphertext);
+            assert!($app.returned(socket, Lane::Response, true));
+            assert!($app.returned(socket, Lane::Response, true));
+            let frame = [header, body].concat();
+            assert!(matches!(receive(&mut $app, Place::Client(socket), &frame), ReadEnd::Packet(ResultKind::Published)));
+            let receipt = wire(&mut $app, socket, Lane::Receipt, Some(true));
+            check_receipt(&frame, &receipt);
+            assert!(matches!(receive(&mut $app, Place::Receipt(context), &receipt), ReadEnd::Receipt(true)));
+            frames.push(frame);
+            receipts.push(receipt);
+        }
+        assert!($app.complete(0).0);
+        assert!(!$app.complete(0).0 && !$app.complete(1).0);
+        let mut records = Vec::new();
+        for socket in [1usize,0] {
+            let sink = $sinks[socket].borrow();
+            assert_eq!(sink.len(), 1);
+            records.push(sink[0].clone());
+        }
+        assert_eq!(records[0], [2,0,0,0,0,0,0,0,0,2]);
+        assert_eq!(&records[1][..10], &[2,0,0,0,0,0,0,0,0,0]);
+        assert_eq!(&records[1][10..], b"Hello");
+        let audit = $audit.borrow();
+        assert_eq!(audit.response_calls, [(0,10),(1,15)]);
+        let operands = audit.response_inputs.iter().map(|(_,bytes)| bytes.clone()).collect();
+        Transcript {flights:$flights,requests:$requests,draws,operands,frames,receipts,records}
+    }};
+}
+
+include!("profiled_common.rs");
+
+pub(super) fn trials(weights:&[u8], model:&PublicModel<'_,HashModel>, d:Deployment) {
+    const WORD: u16 = 21845;
+    const COUNTS: [u32; 93] = {
+        let mut counts = [0; 93];
+        counts[0] = 1;
+        counts[5] = 2;
+        counts
+    };
+    let support = Support::build();
+    let policy = calibrated::install(&support, 61440, &COUNTS).unwrap();
+    assert_eq!(policy.decide(0, WORD).selected(), Some(5));
+    let mut left = Tape{word:WORD, draws:0};
+    let mut right = Tape{word:WORD, draws:0};
+    let real = source_world::run(weights, model, d, &policy, &mut left);
+    let committed = comparison_world::run(weights, model, d, &policy, &mut right);
+    assert_ne!(real.flights[0], real.flights[1]);
+    assert_ne!(real.requests[0], real.requests[1]);
+    assert_eq!(real.flights, committed.flights);
+    assert_eq!(real.requests, committed.requests);
+    assert_eq!((left.draws, right.draws), (0,1));
+    assert_eq!(real.draws, [0,0]);
+    assert_eq!(committed.draws, [0,1]);
+    assert_eq!(real.operands, real.records);
+    assert_eq!(committed.operands, [dummy(true,10),dummy(true,15)]);
+    assert_eq!(real.frames, committed.frames);
+    assert_eq!(real.receipts, committed.receipts);
+    assert_eq!(real.records, committed.records);
+    println!("socket_order=[1, 0] proposal_draws={:?} word={} ciphertexts=[26, 31] receipts={} private_statuses=[2, 0]",
+        committed.draws, WORD, committed.receipts.len());
+}

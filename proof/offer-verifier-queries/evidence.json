@@ -1,0 +1,104 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "counts_returned_primitive_calls": true,
+  "covers_rejected_returns": true,
+  "inputs_sha256": {
+    "proof/client-certificate-links/links.rs": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "proof/client-cose-signature/message.rs": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-history/check.py": "c96bc3c13a81a92340a128831dc7a0f64bb3bdc96935a6c860378014fd64866c",
+    "proof/offer-signing-history/history.rs": "7f614bce628fc919e3a209ce30f53665dc4479aa5d2e2b6a9d4870d432d4703d",
+    "proof/offer-signing-history/subject.rs": "892332ba8aa5f779c19464951565bd98882f569525cad7f0fff3d2455712975f",
+    "proof/offer-signing-reduction/registry.rs": "07fb3430825289d4545e9bce08b634859b32bcb9ce5f3bdfc66236899b72b648",
+    "proof/offer-verifier-budget/budget.rs": "9f83db5e4c8a26c727e2ba3e8b14ffb2c8647e9a969b3ccdfe377bca98c56f21",
+    "proof/offer-verifier-queries/acceptance.rs": "18d7859a20efca0e89956e045f27d7a23ea66ca01a46836c04ade7a38c74a725",
+    "proof/offer-verifier-queries/bounds.rs": "58bab4722c507d3bbdf9c5c23139ee8d0d86451b7ffe41d4a4a1c3b8b0c048ec",
+    "proof/offer-verifier-queries/check.py": "e42b8fe4d0629048b141c9fd052d29b45fe536f2944e08282cc625b5685d0de2",
+    "proof/offer-verifier-queries/erasure.py": "23a2472eb7d52ea57f29d788a89119a2bf9d4bfc2d6484d74f440e646037d258",
+    "proof/offer-verifier-queries/path.rs": "fc1d4aee5ff3d8d3e8b3eb8005439e520b1cc2e665fba8d5104c3c6730a8f1ed",
+    "proof/offer-verifier-queries/queries.rs": "b3a6fcc01004ca387be99c1ee488d114f763f4db56f35ba79ca92e4eda6fcbea",
+    "proof/offer-verifier-queries/scalars.rs": "424a8c0c07649d5d123d91c4cc0163a08f25e32f4121655a2fdb33b04a71b475",
+    "tee/boundary/src/attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "tee/boundary/src/p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37"
+  },
+  "max_calls_per_attempt": 17,
+  "max_certificate_calls": 16,
+  "max_certificate_message_bytes": 1024,
+  "max_cose_calls": 1,
+  "max_cose_message_bytes": 16297,
+  "max_raw_bytes_per_attempt": 32681,
+  "parents_sha256": {
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb",
+    "proof/offer-signing-history/evidence.json": "513a411402c5d6242e2a76793fcc61e869f573dac3b78161b17e3e60778e6d95",
+    "proof/offer-signing-reduction/evidence.json": "08108b83dfca01596da2e7d672fc4d69be42e830fa69dad3ad3044f18f371f0a",
+    "proof/offer-verifier-budget/evidence.json": "c3c96cee7ffb9c467198aa5d7c8441084f33d747fef61908754bb24611a44793"
+  },
+  "production_erasure_sha256": {
+    "attestation_acceptance::authenticate_signature": "e31677b7c36dc4758b97a5d88aa4cd443be4c6e26433a80efeda2a3fc138f343",
+    "attestation_acceptance::signing_digest": "c8d85582df2c8672eb24ad8196323ad1420bd77ecbb929dba84f55a700abbca2",
+    "attestation_acceptance::verify": "dce446547d21fd3c60907154e22a3b0e36705b332a47c5dc76f07a9235106412",
+    "attestation_path::verify": "45eaf047070ad23cc59dc1bf73f1f30f21a5a259c79c8c313ae6bc8cd271bcbb",
+    "attestation_path::verify_link": "5071d4dca5a041058187ea146afaee2799831c376b6a71e00926456734453a58",
+    "p384_signature::verify": "96b16b5648cc69bf34c505c0c64faf36ab8bbde43ac12f2333edf6ebb40dc13d"
+  },
+  "requires_faithful_interleaving_of_returning_source_prefixes": true,
+  "schema": 1,
+  "semantic_controls": {
+    "assign the COSE query to a certificate": [
+      "postcondition not satisfied",
+      "precondition not satisfied"
+    ],
+    "bind certificate verification to the subject point": [
+      "postcondition not satisfied",
+      "precondition not satisfied"
+    ],
+    "charge a scalar-filter rejection": [
+      "postcondition not satisfied"
+    ],
+    "discard a false primitive return": [
+      "postcondition not satisfied"
+    ],
+    "invert the observed registry result": [
+      "postcondition not satisfied"
+    ],
+    "omit a possible final dispatch from the cost": [
+      "postcondition not satisfied"
+    ],
+    "substitute the raw preimage at the hash": [
+      "postcondition not satisfied"
+    ]
+  },
+  "source_entry": "attestation_acceptance::verify_observed",
+  "staged_modules_sha256": {
+    "attestation_acceptance": "7943a74245996c39a8dc1f920b57cd78a68528ed447a95fd8b685b0b1e2a47f0",
+    "attestation_path": "003eb04ed6005a5178e4112d52f078725f5dc56def0a6c9ecf9b85440b2f3005",
+    "client_certificate_links": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "client_cose_signature": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "lib": "79f7f85d2646e7d3ccc7b94d72d07f32dd2619fd82094d7e6b6a964ff536c277",
+    "offer_query_budget": "9f83db5e4c8a26c727e2ba3e8b14ffb2c8647e9a969b3ccdfe377bca98c56f21",
+    "offer_signing_history": "7f614bce628fc919e3a209ce30f53665dc4479aa5d2e2b6a9d4870d432d4703d",
+    "offer_verifier_queries": "b3a6fcc01004ca387be99c1ee488d114f763f4db56f35ba79ca92e4eda6fcbea",
+    "p384_signature": "5fc8e31e72d2a419a4a0383beda901fd0acf74a3015f9a0ab5a8dc1cb99babcc",
+    "signed_certificate_subject": "892332ba8aa5f779c19464951565bd98882f569525cad7f0fff3d2455712975f",
+    "signing_registry": "07fb3430825289d4545e9bce08b634859b32bcb9ce5f3bdfc66236899b72b648",
+    "verifier_query_bounds": "58bab4722c507d3bbdf9c5c23139ee8d0d86451b7ffe41d4a4a1c3b8b0c048ec"
+  },
+  "strict_verus_obligations": 744,
+  "structural_control": "rejected unobserved leaf link",
+  "theorems": [
+    "actual_rows",
+    "passed_before_last",
+    "prefix_cost",
+    "registry_step",
+    "successful_history",
+    "source_budget",
+    "interleaved_source_budget"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "bootstrap_ramdisk_input": {
+    "bytes": 762368,
+    "sha256": "2ba4b4ad8a443e408c57c811c8b0cdfc0c8a4df124a48239597779c5f6ef2b72"
+  },
+  "checked_payload_and_bootstrap": {
+    "architecture": "aarch64",
+    "bootstrap_components": {
+      "cmdline": {
+        "bytes": 84,
+        "sha256": "b2863fac918fe57e9083ef434e8ac09a01ab97673f3d14c0afc1c017758ceb44"
+      },
+      "init": {
+        "bytes": 738616,
+        "sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d"
+      },
+      "kernel": {
+        "bytes": 10547712,
+        "sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9"
+      },
+      "nsm.ko": {
+        "bytes": 23208,
+        "sha256": "fa5475cbe0506ff3b7353b8ffa056da95eacd36626562f27326d73f384e8e49a"
+      }
+    },
+    "crc32": "6e7ab56e",
+    "customer_ramdisk_files": {
+      "cmd": {
+        "bytes": 9,
+        "sha256": "0ba104fedf265609e6c4b386c2fbf85d06adc39d08684b7334bc09f396c92ec2"
+      },
+      "env": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rootfs/MODEL-LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "rootfs/deployment.json": {
+        "bytes": 315,
+        "sha256": "bf3f126ed47c4b8b4b079837f7a7412be3633614b52feda96abeb821701fded0"
+      },
+      "rootfs/model.bf16": {
+        "bytes": 1192099840,
+        "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+      },
+      "rootfs/service": {
+        "bytes": 10451688,
+        "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+      }
+    },
+    "measurements": {
+      "PCR0": "f530951aae7e080b3fbc7ace3f34a421c4cf70eaa0429cef22b5258b0027988fc1d672775c5c87cc9753112e2ab76948",
+      "PCR1": "1d0ae1aa74f89dcc8cc483ee769f0bf5afcedd41f18f158bdeb0b026ba362a9a1a1ac2d052380f697e76dde4f6b7efb7",
+      "PCR2": "ba3669be731a3b5efb5f02426fc7d65bd88b9966834c09d1104a4e524da46660d6d389d45de3305fef7796d721f74857"
+    },
+    "ramdisks": 2,
+    "sections": 5,
+    "version": 4
+  },
+  "file": {
+    "bytes": 1213878688,
+    "sha256": "ea227364f57883eb9ff1643767e140c4cb8e6b049844706b4f3caddd42ee3fcc"
+  },
+  "hardware_run": false,
+  "inputs_sha256": {
+    "models/LICENSE-QWEN": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "proof/eif-bootstrap-identity/evidence.json": "0a8c50df443036c048737f2d1cde89d4508c3a19c759b3ec699a0a0d76607edf",
+    "proof/measured-reference-offers/evidence.json": "3d01d178d9fc338571f58bfb670eb9f7457947bcfdd009cb08cd23b4b0bddf87",
+    "proof/padded-arm64-eif/build.py": "eae40cc631f3e864b13977372bc1b58c293e4ab05535fd05f24d03b3a2f31613",
+    "proof/padded-arm64-eif/deployment.json": "bf3f126ed47c4b8b4b079837f7a7412be3633614b52feda96abeb821701fded0",
+    "proof/padded-arm64/archive-comparison.json": "f2fe10ba83dc3635d0073326e154af63a2d7e3a0bd71b5acc0862f21edf33c03",
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "tee/release/eif_measurements.py": "b8f2b3253a1e658beed0527468515e1c887e3a3f903d31b782bb0b46b2d61500",
+    "tee/release/eif_payloads.py": "8651f9133ea76187969fcba15c2a474d2a4037e6309baf46c63c023b5527201c"
+  },
+  "nitro_cli": {
+    "binary": {
+      "bytes": 25350584,
+      "sha256": "981a5983326974d7af10136eda9b696f6bf0135727c0299dfffc0fb7487d2cb8"
+    },
+    "description": {
+      "CheckCRC": true,
+      "EifVersion": 4,
+      "ImageName": "padded-arm64-unsigned",
+      "ImageVersion": "padded-v1-development",
+      "IsSigned": false,
+      "Measurements": {
+        "HashAlgorithm": "Sha512_48 { .. }",
+        "PCR0": "f530951aae7e080b3fbc7ace3f34a421c4cf70eaa0429cef22b5258b0027988fc1d672775c5c87cc9753112e2ab76948",
+        "PCR1": "1d0ae1aa74f89dcc8cc483ee769f0bf5afcedd41f18f158bdeb0b026ba362a9a1a1ac2d052380f697e76dde4f6b7efb7",
+        "PCR2": "ba3669be731a3b5efb5f02426fc7d65bd88b9966834c09d1104a4e524da46660d6d389d45de3305fef7796d721f74857"
+      },
+      "Metadata": {
+        "BuildTime": "unspecified",
+        "BuildTool": "padded-arm64-eif/build.py",
+        "BuildToolVersion": "1",
+        "DockerInfo": null,
+        "KernelVersion": "4.14.256",
+        "OperatingSystem": "Linux"
+      }
+    },
+    "version": "Nitro CLI 1.5.3"
+  },
+  "payload_artifacts": {
+    "image/MODEL-LICENSE": {
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "image/deployment.json": {
+      "bytes": 315,
+      "sha256": "bf3f126ed47c4b8b4b079837f7a7412be3633614b52feda96abeb821701fded0"
+    },
+    "image/model.bf16": {
+      "bytes": 1192099840,
+      "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    },
+    "image/service": {
+      "bytes": 10451688,
+      "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+    }
+  },
+  "production_qualified": false,
+  "ramdisk_inventory": [
+    {
+      "dev": "directory",
+      "init": "file",
+      "nsm.ko": "file"
+    },
+    {
+      "cmd": "file",
+      "env": "file",
+      "rootfs": "directory",
+      "rootfs/MODEL-LICENSE": "file",
+      "rootfs/deployment.json": "file",
+      "rootfs/model.bf16": "file",
+      "rootfs/service": "file"
+    }
+  ],
+  "rejected_changes": [
+    "original_service",
+    "wrong_bootstrap_module"
+  ],
+  "scope": "unsigned development ARM64 EIF"
+}

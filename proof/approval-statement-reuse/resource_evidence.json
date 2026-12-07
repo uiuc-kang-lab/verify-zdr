@@ -1,0 +1,27 @@
+{
+  "inputs_sha256": {
+    "proof/approval-statement-reuse/RESOURCES.md": "04c7626bed7e508baef3aa33cdb475a10be528eef844f05465741978a9a70100",
+    "proof/approval-statement-reuse/check_resources.py": "606082b60a9ec928817f91eb81a7d76d6a6f25d79ba492b3869142472e6b5e24",
+    "proof/approval-statement-reuse/resources.rs": "4f477180b1c3b77db9d83f3b43ff695b25e9128d00b0905322b8d8fea3ea4ba3"
+  },
+  "parent_full_join": 738,
+  "parent_sha256": "e04c6322704cd44f613299eee578e4530b4b629105c6e624368345f48640c71a",
+  "schema": "approval-signing-slots/v1",
+  "scope": {
+    "alignment": "report-tagged Sign at its actual chronological ordinal and public key",
+    "book": "resources::replication_capacity",
+    "bounded_inventory": "Nleaf * Nissue",
+    "deployed_signature_count": null,
+    "external_challenger_realization": true,
+    "threshold": "resources::approval_capacity",
+    "weighted_substitution": "resources::slot_residual"
+  },
+  "semantic_controls": {
+    "clear_reached_hash_mismatch": "resources::slot_residual",
+    "drop_per_leaf_ceiling": "resources::replication_capacity",
+    "insert_unoccupied_message": "resources::book_bound",
+    "omit_last_signing_ordinal": "resources::replication_capacity"
+  },
+  "strict_join_with_resources": 749,
+  "verified_extension": 11
+}

@@ -1,0 +1,21 @@
+# Bounded attention on the direct K/V candidate
+
+The linked attention function at `0xb3af84` reads every published key and value record for the current layer through the current position, computes all 2,048 output words and returns success (`255`) to its caller. The result applies to the opt-in ARM64 executable with SHA-256 `46d3c77da338790665bc581297d5679685667d941b7397a1d9dc36ee339595ea`. It covers all 28 layer indices and every position satisfying `0 <= position < capacity <= 2048`. [Machine checks](check_attention.py) · [Replay evidence](attention-evidence.json)
+
+For each of 16 query heads, the code selects key/value head `head / 2`, evaluates a 128-lane dot product per history row, divides by the binary32 square root of 128 and performs the source softmax in increasing history order. The subsequent weighted sum starts with positive zero in each of the 128 output lanes. The proof checks the loop ranks, record and lane addresses, memory footprints, 288-byte private frame, ninth argument on the caller stack, saved nonvolatile registers and final return address. [Loop cuts](attention_records.py) · [Lane checks](attention_lanes.py)
+
+The softmax changed when the executable was rebuilt. A control-flow simulation checks every reachable instruction in the old framed softmax and the candidate, pairing every floating-point operation, store and conditional branch. It tracks the relocated coefficient spills and checks that the infinity constant is available at each use despite different materialization sites. On each side the unmatched instructions reach a paired instruction or the exit. A separate range obligation rules out the candidate's additional zero-length guard. The checker replays the historical source-fold, exponent, floating-point and native frame obligations used at this interface. These arithmetic results assume stable round-to-nearest-even, gradual underflow and disabled FP traps. They cover both Default NaN settings with the source's NaN canonicalization and piecewise exponential. [Simulation](softmax_relocation.py) · [Source folds](../../proof/model-decoder/check_softmax.py)
+
+At decoder offset `+0x129c`, after a successful direct cache publication, the caller advances the layer and, on layer 27, increments the stored position. The real attention call at `+0x1308` receives the pre-advance position and correct buffers on both edges. Its return at `+0x130c` loads the projection destination and reaches the matrix call at `+0x1330`. A separate earlier cut checks the output weight descriptor after the value matrix returns. The caller results assume that descriptor, the saved output pointer and other specified live slots survive the intervening head transforms. The callee assumes valid, nonwrapping, mutually separated frame, owner, mapped executable and published cache regions, and exclusive access. [Caller arguments](attention_caller.py) · [Direct publication](NATIVE.md)
+
+QEMU ran 14 complete attention calls on the opt-in ELF across the `max` and `cortex-a53` profiles. The finite cases include position 2,047 on layer 27, both sides of the eight-row boundary, independent adjacent heads and distinct historical rows. The exceptional cases include nonfinite data with each Default NaN setting. All 28,672 output words and both adjacent canaries per call matched the reference. A subsequent candidate proof covers the feed-forward calls, both residuals and the final vocabulary return. The head transform now recovers the preceding caller state. The full candidate composition supplies the actual published range for every layer and connects the attention return to the next header. [Successful decoder step](COMPLETE-STEP.md) [Head transforms](ROTARY.md) [Feed-forward and public logits](DECODER-TAIL.md) Deployment approval and full-session data retirement remain separate obligations. [Fixtures](attention_history.py) · [Numerical callees](NUMERICAL.md)
+
+## Replay
+
+Use the two ELF digests in the evidence, Capstone 5.0.6, the pinned Verus and Z3 tools, and the same AArch64 fixture tools listed in the numerical qualification.
+
+```sh
+source scripts/env.sh
+python3 experiments/direct-kv/check_attention.py "$framed_elf" "$candidate_elf" --verus "$ZDR_VERUS" --controls
+python3 experiments/direct-kv/attention_history.py "$candidate_elf" --clang clang --lld lld --qemu qemu-aarch64
+```

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "verification_inputs": {
+    "proof/model-decoder/generation_cleanup.py": "f456f9dcf865ddcd69c44cbe8ed8244493bd71f0147860e43a923866cac271e2",
+    "proof/model-decoder/generation_zero.py": "8b69812a69abc5a23b8a097dbbd4d739c81ffaf1904d3043942bd4be4d9d3086",
+    "proof/model-decoder/generation_cleanup_vectors.py": "fd6f6908338e122fd5e842a64844a5d6893ccdca3f5f82421821fc9f14601558",
+    "proof/model-decoder/generation_cleanup_fixture.S": "b742626da7799561939a170007a02f779e43cf19e45b009f1f65177fcfc8407d",
+    "proof/model-decoder/generation_emission.py": "a4fe2a30402203fe0530e8fc2ed665975e9c91719dc561b34b47d12c1a999c74",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/large_zero.py": "0b8bf1ae62767f3eec79c7f8b867c713ceed6d2c07274230d5e6ea9ee45844da",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/kv_lifetime_owner.py": "c1f6c7afad9c99b914d9d7ece27691cc00d33db679c90f83bcd7d05523f8601f",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/first-max-layout.json": "e941f4edadb5f5d59d7d3a1f4523bd03f571d82eaaff1c5496e7bc488a59083c",
+    "proof/model-decoder/kv-lifetime-layout.json": "9d2666c84f2590bda22020636b0eb2e1fdd07dd7546e045442e3803ae2cf6d2d",
+    "experiments/static-sha256/integration-layout.json": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f"
+  },
+  "tools": {
+    "Capstone": "5.0.6",
+    "Z3": "4.16.0",
+    "QEMU": "10.0.13"
+  },
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_receipt_sha256": "5b293298ed983f14a81f4fa058fd04cf1c77818711cafb1585c2d8b607319185",
+      "runtime_receipt_sha256": "26a08d1b2cc1c6a5a0004960e743c2523df4a16720ff6502edf82e1f8417196e",
+      "constructor_regression_receipt_sha256": "51f779de895d44bfb15bfc2434342ef7848dee399f22513ab89e2d2354c9452e",
+      "runtime_profiles": {
+        "max": 12,
+        "cortex-a53": 12
+      }
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_receipt_sha256": "939c72c53b985685c1b96e0663bd1d4d7a14396f426fa1021fe7cf699fd2e8dd",
+      "runtime_receipt_sha256": "62ebadb4ad9f7f3a1ce116db23ea6d1d63c1cb7caf81595cafe7e31863ebbf7d",
+      "constructor_regression_receipt_sha256": "9cc8f0ab8724a246dba48030d4356a2e54208918bc382ec79919fed91b035a68",
+      "runtime_profiles": {
+        "max": 12,
+        "cortex-a53": 12
+      }
+    }
+  },
+  "common_native_results": {
+    "symbol_sha256": {
+      "generate": "a12cf853a0f938fd6dff7281c6e05bf6907466bfd9371802de5e29f86246b69a",
+      "decoder_reset": "6c121395bacf79908fd682d3ab9bcb2b733011b249a7310fc9c725ef9b6cf835",
+      "memset": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49"
+    },
+    "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "routes_instructions_excluding_memset": {
+      "keep_nonempty_logits": 36,
+      "keep_empty_logits": 32,
+      "clear_nonempty_logits": 40,
+      "clear_empty_logits": 36
+    },
+    "memset": {
+      "short_lengths": 97,
+      "large_path_obligations": {
+        "simd_below_160": 9,
+        "simd_after_probe": 9,
+        "zva_after_probe": 9
+      },
+      "distinct_instructions": 64
+    },
+    "decoder_reset": {
+      "checked_capacities": [
+        1,
+        2048
+      ],
+      "cache_bytes_per_capacity": 229376,
+      "activation_bytes": 69632,
+      "private_frame_bytes": 32
+    },
+    "emission_terminal_handoffs": 6,
+    "original_caller_sp_restored_bytes": 160,
+    "preserved_saved_registers": "X19..X30, X18, V8..V15",
+    "previous_decoder_stack_suffix_bytes": 8168,
+    "controls": [
+      "clear-one-word",
+      "clear-wrong-logits-count",
+      "skip-nonempty-logits",
+      "lose-return-register",
+      "wrong-reset-cache-count",
+      "short-omit-last-bytes",
+      "misaligned-large-tail"
+    ]
+  },
+  "prior_constructor_mutations": 12,
+  "runtime_executions": 48,
+  "runtime_bytes_compared_per_execution": 1048576,
+  "normal_execution_premises": [
+    "an aligned generation frame with the original integer save slots",
+    "valid, separated, mapped, nonwrapping owner, cache, result, slice and stack ranges",
+    "large fill destination >= 64 and exclusive end below 2^64",
+    "DCZID_EL0 is readable where used and permitted 64-byte DC ZVA completes",
+    "terminal emission inherits the output byte extent in X26 and preserved caller save slots"
+  ],
+  "prior_decoder_stack_claim": "the bytes present at cleanup entry in [SP-8280,SP-112) persist to original RET",
+  "original_deployment_certified": false
+}

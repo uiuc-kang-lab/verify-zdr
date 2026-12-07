@@ -1,0 +1,96 @@
+{
+  "generated_statement_sha256": "f5c3461f0ccdaaea270103e5dbb07e74d2ee2b982933525894007958c6b05c2e",
+  "illustrative_rational_case": {
+    "assumptions_sha256": "1e02132d1e833af746f5fa89756380fac1b09b1b3f2df6ddaa10afbd1694e0ea",
+    "common_denominator": 16842752,
+    "contributions": {
+      "1/|hashoutput_t|": 393216,
+      "P_enc": 4626,
+      "P_encctxt": 11822,
+      "P_hash": 7196,
+      "Pcoll1rand": 111538,
+      "Pcoll2rand": 4112,
+      "Pprf": 8738,
+      "pPRF_ODH": 3084
+    },
+    "domain_sha256": "f89441f7ecdc45697935315be7c4b9f2a7d75dbab0818c327fb989664fb720cf",
+    "experiment_weight": 49152,
+    "game_gap_tickets_upper": 1588,
+    "outer_numerator": 544332,
+    "scope": "Conditional on the stated uniform primitive bounds, cardinality, feasible driver and game law."
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/noise-packets/check_dummy_game.py": "d874f36f073ec17ebd9015882f4a9fcfb2d45ad777f1ac469c2a5f7ec479cb0c",
+    "proof/noise-packets/check_packet_advantage_bound.py": "ed0e1a78f88294df083308d86d37eac5a5d2933ba6945948af69836725e2d74a",
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/packet_advantage_instance.py": "d1143451004e365860f35553ea4bdd1aa6e5a517837b418161f604dd0c579897",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "tee/boundary/src/receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "tee/release/test_packet_advantage.py": "78b2ee1d4021655002b6aca31f8e74b8d9d3a6bbdfbf401d48a705b670090bb5"
+  },
+  "outer_variables": [
+    "#c_N_init_recv",
+    "#c_N_init_send_config",
+    "#c_N_resp_recv",
+    "#c_N_resp_send_config",
+    "#c_config_initiator",
+    "#c_init2resp_recv",
+    "#c_resp2init_recv",
+    "n_C",
+    "n_M",
+    "n_S"
+  ],
+  "packet": {
+    "expression_sha256": "eadca05144a47f34bb4a1d76f1cdaac7ab011e3b92167824d588235b8e3368b3",
+    "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+    "queries": [
+      "bit_secrecy",
+      "initiator_receives",
+      "receipt",
+      "responder_receives"
+    ],
+    "time_aliases": 35
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic_evidence.json": "db1d975d780997f78558231c8d32776fcdbff01c2ff604504f52aa01df8fa9a4",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150"
+  },
+  "primitive_calls": 38,
+  "primitive_families": [
+    "P_encctxt",
+    "Pprf",
+    "P_hash",
+    "Pcoll1rand",
+    "Pcoll2rand",
+    "pPRF_ODH",
+    "P_enc"
+  ],
+  "resource_terms": 45,
+  "semantic_controls": {
+    "drop_handshake_coefficient": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "check_0"
+    },
+    "drop_hashoutput_reciprocal": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "check_14"
+    },
+    "drop_squared_collision_count": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "check_7"
+    },
+    "remove_signed_complement": {
+      "diagnostic": "precondition not satisfied",
+      "function": "bound"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_selected_arithmetic": 156,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

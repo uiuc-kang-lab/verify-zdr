@@ -1,0 +1,124 @@
+{
+  "source_revision": "589e264736b1814039fb45f081d9f7efd1c0b245",
+  "client_source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "full_local_receipt_sha256": "d22fb053473060ba610973f95f3c3364a9f0be24e0c4358819d60a0d6afe89bf",
+  "logs": {
+    "hol-build.log": "9a4359a3586e349f9ccbcd702d7ac02f0267d773f8bddb2f44e2555de21f1690",
+    "inline.log": "44ca115a13ddea8b733a5effdf5d1dbb2a12198e2ac2438c05b098f39405228f",
+    "hol-clean.log": "a3ae4285599f72618a6d2f68df21ff53aad5c2dc8fae3033c5515c0ad8f8be1b",
+    "model-patch.log": "0e01ba48a28c0ba548b8f1523a85853993646462fa2a27b61546475e1603f6f4",
+    "kernel.log": "eebc441ec53f3b5238b2d50c7d1b3b7802e4f03fb5db4cf1a9e3af0d982e2d0d",
+    "compile.log": "76418c821c11fb2ff89380229a5643aeb4e6df84d85549b1cffed6d46ec30636",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upstream": {
+    "s2n_bignum": {
+      "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+      "source_files": 2067,
+      "source_manifest_sha256": "2eb1cad9bd1b826fa44ea47502f8362f64230eb6b3b8d4a74e56af33e97a6435"
+    },
+    "hol_light": {
+      "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+      "source_files": 2201,
+      "source_manifest_sha256": "9d6e5760380562b57e626f653a963982ece5d3bd15c67d8a154f45dd9eb15563"
+    }
+  },
+  "proof_inputs": {
+    "proof/client-sha384/check_evp_branch.py": "780bd85e9dafb913baf56975be118518e53a48bfa0813932f2cdebb174a69d83",
+    "proof/client-sha384/check_evp_edges.py": "d95d5201ebf67e01953c5ee48930f7fa154421f754ec584b4b201db78cb010a0",
+    "proof/client-sha384/check.py": "6a70984798b5db710091461cfc7078ef59cbcf007298f27c4f63cbed7a4fbaa6",
+    "proof/client-sha384/evidence-adapter.json": "69f0d4cca91b946f03ae6a15c271f6715ae19bea036fb3c870ed7140ec5d9b19",
+    "proof/client-sha384/layout.json": "5a03a4c8f3f67674ddbffa08c010f536af65e20577588f3c572a93b9dd437f35",
+    "proof/client-sha384/adapter_images.ml": "776b97b7d7b4cedcd4e2c332f03156179ba604b4f5ed147aee26a013b828e206",
+    "proof/client-sha384/evp_edges.ml": "dc358eb27e26454a07c93c88c9db250deb286c24d7b8b9cd5c6aedee1662669d",
+    "proof/client-sha384/evp_branch.ml": "12964ba10ea89105f7ce5f8df8e1681f7b68dc9dda6b8de24844e82c0ad12448",
+    "proof/client-sha384/registration_images.ml": "9b23dcc9daeda555ae236abf0e26462ac639d8f2616e4a62d36c99051274dda4",
+    "proof/client-sha384/registration.ml": "687fe544090a70cc78fe856de2cb094d72a1f140281df99e39fe101ae934a3b0",
+    "proof/client-sha384/branch-model/register-branch.patch": "6b36dbfb4b997b2413ca57de1285621433343ff46ec8b3c5a1d4c542a25e4e1c",
+    "proof/client-sha384/branch-model/lock.json": "c32da67a05bf5c59bd7e2ae184c2a30a49e26ff6274cc640a034e5b3e632166f",
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3"
+  },
+  "closed_theorem_sha256": {
+    "CLIENT_SHA384_EVP_UPDATE_PROVIDER_TARGET": "856ae1c0272fdb0bcb6592b8e39c2892c13a362eeb2bf86671ce29f7c838e181",
+    "CLIENT_SHA384_EVP_BR": "b9c1b50ba397ec62dc8bdae577005ddb1ba7743b8f34e1c27dc5c2a95e5e379a",
+    "CLIENT_SHA384_EVP_UPDATE_PROVIDER_CALL": "96653cbd63e53f004e0395cfd827fa732973e63ed9e7cd3e905d61fa8ffcd7d5",
+    "SHA384_PROVIDER_REGISTRATION": "50451417efeb984ade8a788447881e6a15704cf26bc026cb47e1da82a0884b9c",
+    "SHA384_BR_DECODINGS": "c81afb9495e00d05968355a7fcf2a91e9a9d686d849c947ff7022a7527194434",
+    "SHA384_BR_DECODE_BOUNDARIES": "3918d90777533b0ee530508cf9b77b3fef7b6576abd13204ee8cf66f1eb4af9e"
+  },
+  "kernel_axioms_checked": true,
+  "whole_application_proved": false,
+  "runtime_checks": {
+    "provider_digests": {
+      "cortex-a53": 513,
+      "max": 513
+    },
+    "log_sha256": "685955637d8bf10fc01808036944efa8c914c3d244f9609bfc5e67dd92ed75ee",
+    "tool_sha256": {
+      "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+      "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+    },
+    "inputs_sha256": {
+      "proof/client-sha384/check_evp_branch_vectors.py": "f91229e989ca4a7b54a68928f00e302616f13c8927b7f1f810e3351857f6cbb7",
+      "proof/client-sha384/evp_branch_vectors.S": "d44b994fb4ad17533bfceaed320e470ec0186209392e6712ff7aa0a9d6ffbf78",
+      "proof/client-sha384/evidence-adapter.json": "69f0d4cca91b946f03ae6a15c271f6715ae19bea036fb3c870ed7140ec5d9b19",
+      "proof/client-sha384/layout.json": "5a03a4c8f3f67674ddbffa08c010f536af65e20577588f3c572a93b9dd437f35",
+      "proof/client-sha384/check_vectors.py": "08cce635b105f5c939aa92d04ba985617db457b17fa5f4c0845eec451d700f9f",
+      "proof/client-sha384/check.py": "6a70984798b5db710091461cfc7078ef59cbcf007298f27c4f63cbed7a4fbaa6",
+      "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+      "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+      "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+      "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+      "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+      "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce"
+    }
+  },
+  "legacy_descriptor": {
+    "sha256": "4bf9803e072d154e7399ca877988b927a8867bb85d92fd8d53fc712cb396981b",
+    "address": "0x598570",
+    "bytes": 248,
+    "digest_nid": 673,
+    "associated_key_nid": 669,
+    "digest_bytes": 48,
+    "block_bytes": 128
+  },
+  "arm_model": {
+    "upstream_commit": "3ab28d28cda13171b41b572cb97091d9737810b9",
+    "patch_sha256": "6b36dbfb4b997b2413ca57de1285621433343ff46ec8b3c5a1d4c542a25e4e1c",
+    "files": {
+      "arm/proofs/decode.ml": {
+        "original": "5971467994ebb7fcb1666c9f6922086b8823c98cda5daaff1f523da3fd4fd34a",
+        "patched": "80a50ac35cecda6bc9865e14ceefb970c056187df6bb021e878a7cd60b8d8ac7"
+      },
+      "arm/proofs/instruction.ml": {
+        "original": "1f0cabebd2b546a894d4d689d70fbbae7eda893c6408edad0ee62d75b531a7ef",
+        "patched": "8b0d250f340d5f9f5855b115f633d3fc01ca9521c119ad48d81b145ab77fee57"
+      }
+    }
+  },
+  "provider_table": {
+    "1": "0x4a2628",
+    "3": "0x45d360",
+    "4": "0x4a265c",
+    "6": "0x4a26c0",
+    "7": "0x4a26d4",
+    "15": "0x4a2758",
+    "8": "0x4a279c",
+    "11": "0x512114",
+    "2": "0x4a27ac"
+  },
+  "jump_table_sha256": "0732299b02d0430c4670b336a892fe7be76dbb01e38911bbcbef692381be191f",
+  "registration_loop_proved": true,
+  "indirect_branch_executed_in_model": true,
+  "dynamic_provider_lookup_proved": false
+}

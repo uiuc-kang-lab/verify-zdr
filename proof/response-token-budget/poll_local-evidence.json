@@ -1,0 +1,49 @@
+{
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "calls_per_arm": 4,
+  "cancelled_socket": 1,
+  "cancelled_worker": 21,
+  "cargo_target": "late-recipient",
+  "executions": [
+    "cancel_socket=1 context=0 request_ciphertext=38 response_record=10 ciphertext=26 returned_header=3+1 receipt_bytes=36 private_polls=1:0 private_status=2",
+    "Registered poll sample completed on both selected Qwen dispatchers"
+  ],
+  "generated_sha256": {
+    "main.rs": "c2a7c6fa37487d9525e6f245a7450c9e9d1bcc97bc009ce1495aa834fe0c0bff",
+    "profiled_comparison_arm.rs": "48e3dfb2a89404616f0b473c8390bfca382482e31d6acb8a94334cd02db421df",
+    "profiled_real_arm.rs": "969cf0353ebe677294e699d9e53f4eadb0d61fbf0713f056298d9cd6253fc3c3",
+    "profiled_sessions.rs": "76c8f333c676b8658d2c14c2878b8a54e25a724cd3e098a10bd0fc8bf7715a26"
+  },
+  "local_policy_evidence_sha256": "eaee0c81b380476da7d6b780a299e5fcf6195e05e1cc192b1514d450e1b9ae1b",
+  "other_response_socket": 0,
+  "poll_disclosure": "Cancellation",
+  "private_deliveries_on_withheld_other_socket": [
+    true,
+    false
+  ],
+  "private_poll_socket": 1,
+  "registry_packages": 38,
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_id_hex": "0000000000000000",
+  "response_header_cuts": [
+    3,
+    1
+  ],
+  "response_submissions_per_arm": 1,
+  "schema": "selected-registered-poll-sessions/v1",
+  "scope": "The permitted cancellation result comes from the selected worker's actual poll of a local half-closed Unix stream. Each arm uses its own watch, established handshake, Snow session, and private recipient. The local game seals its fixed-bit dummy response. Worker attribution and timely delivery by a production observer remain release premises.",
+  "selected_model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "sessions_per_arm": 2,
+  "socket_to_context": [
+    1,
+    0
+  ],
+  "source_sha256": {
+    "disclosed_poll.rs": "5e77fb2c2a46a3c14213968a4253a7a65c5e7c5031e029dfea33b567fcf495a6",
+    "poll_local.py": "f9065a5cf893b056d80e37ed451d2c054cbb54e65642d8c2edfeaca120adafdf",
+    "poll_local.rs.in": "76c8f333c676b8658d2c14c2878b8a54e25a724cd3e098a10bd0fc8bf7715a26"
+  }
+}

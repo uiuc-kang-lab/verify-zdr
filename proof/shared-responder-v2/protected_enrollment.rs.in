@@ -1,0 +1,265 @@
+// A private row belongs to one returned offer. It stays in this application
+// through Connect, measured handshake, socket flush and destination selection.
+#[cfg(verus_keep_ghost)] use confined_boundary::composition::Transport as _;
+use confined_boundary::{effects::{self as enrollment_io, measured_prelude::{self as measured,owned}},
+    noise_nk as nk,server as measured_server};
+use public_external::application_lane::Digest as ModelDigest;
+use run_custody::{Destination,Profile,Peer as RoutedPeer};
+
+verus! {
+pub enum Enrollment<S:measured_server::Primitives,K:nk::Primitives,F:Handler> {
+    Waiting, Reserved(owned::Enrolled<S,F>), Connected(owned::Ready<K,F>), Public(usize), Closed,
+}
+pub struct Enrollments<A,S:measured_server::Primitives,K:nk::Primitives,F:Handler>{
+    app:A, roster:owned::Roster, rows:Vec<(usize,Enrollment<S,K,F>)>,
+}
+pub enum Handoff<'m,'w,D:ModelDigest,K:nk::Primitives,F:Handler> {
+    Registered(RegisteredSocket<K,F>),
+    Public(public_external::ModelPeer<'m,'w,D>),
+}
+
+impl<A,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler> Enrollments<A,S,K,F> {
+    pub closed spec fn application(&self)->A {self.app}
+    pub closed spec fn members(&self)->Seq<bool>{self.roster.list()}
+    pub closed spec fn serial(&self)->u64{self.roster.serial()}
+    pub closed spec fn rows(&self)->Seq<(usize,Enrollment<S,K,F>)>{self.rows@}
+
+    pub open spec fn authorized(state:Enrollment<S,K,F>,members:Seq<bool>,serial:u64)->bool {
+        match state {
+            Enrollment::Public(id)=>id>=members.len() || !members[id as int],
+            Enrollment::Reserved(e)=>e.producer().ready() && e.who().client<members.len() && members[e.who().client as int] && e.who().attempt<serial,
+            Enrollment::Connected(w)=>w.producer().ready() && w.who().client<members.len() && members[w.who().client as int] && w.who().attempt<serial,
+            _=>true,
+        }
+    }
+    pub open spec fn authorized_rows(rows:Seq<(usize,Enrollment<S,K,F>)>,members:Seq<bool>,serial:u64)->bool {
+        forall|i:int| 0<=i<rows.len() ==> Self::authorized((#[trigger] rows[i]).1,members,serial)
+    }
+    pub open spec fn coherent(&self)->bool {
+        Self::authorized_rows(self.rows(),self.members(),self.serial())
+    }
+
+    pub fn new(app:A,members:Vec<bool>)->(r:Self)
+        ensures r.coherent(),r.application()==app,r.members()==members@,r.serial()==0,r.rows().len()==0,
+    {Self{app,roster:owned::Roster::new(members),rows:Vec::new()}}
+
+    /// The owner input is delivered by the protected Connect operation.
+    pub fn reserve(&mut self,slot:usize,owner:usize,epoch:measured::Epoch<S>,crypto:K,function:F)->(out:Option<owned::Peer<K>>)
+        requires old(self).coherent(),function.ready(),
+        ensures final(self).coherent(),final(self).application()==old(self).application(),final(self).members()==old(self).members(),
+            if slot>=old(self).rows().len() || !(old(self).rows()[slot as int].1 is Waiting) {
+                out.is_none() && *final(self)==*old(self)
+            } else {
+                let row=old(self).rows()[slot as int];
+                let state=final(self).rows()[slot as int].1;
+                let member=owner<old(self).members().len() && old(self).members()[owner as int];
+                &&& final(self).rows()==old(self).rows().update(slot as int,(row.0,state))
+                &&& out.is_some()==(member && old(self).serial()<u64::MAX)
+                &&& final(self).serial() as int==old(self).serial() as int+if out.is_some(){1int}else{0int}
+                &&& match out {
+                    Some(p)=>state matches Enrollment::Reserved(e) && e.who()==p.who()
+                        && p.who()==(owned::Label{client:owner,attempt:old(self).serial()})
+                        && e.configured()==epoch && e.producer()==function,
+                    None=>if member {state is Closed} else {state==Enrollment::<S,K,F>::Public(owner)},
+                }
+            },
+    {
+        if slot>=self.rows.len() || !matches!(self.rows[slot].1,Enrollment::Waiting) {return None;}
+        let ctx=self.rows[slot].0;
+        if !self.roster.member(owner) {self.rows.set(slot,(ctx,Enrollment::Public(owner)));return None;}
+        match owned::enroll(&mut self.roster,owner,epoch,crypto,function) {
+            Some((worker,peer))=>{self.rows.set(slot,(ctx,Enrollment::Reserved(worker)));Some(peer)}
+            None=>{self.rows.set(slot,(ctx,Enrollment::Closed));None}
+        }
+    }
+
+    pub fn handshake<I:enrollment_io::Io>(&mut self,slot:usize,io:&mut I)->(ok:bool)
+        requires old(self).coherent(),
+        ensures final(self).coherent(),final(self).application()==old(self).application(),final(self).members()==old(self).members(),
+            final(self).serial()==old(self).serial(),
+            if slot>=old(self).rows().len() || !(old(self).rows()[slot as int].1 is Reserved) {
+                !ok && *final(self)==*old(self) && *final(io)==*old(io)
+            } else {
+                let row=old(self).rows()[slot as int];let state=final(self).rows()[slot as int].1;
+                let e=row.1->Reserved_0;
+                &&& final(self).rows()==old(self).rows().update(slot as int,(row.0,state))
+                &&& ok==(state is Connected)
+                &&& match state {
+                    Enrollment::Connected(w)=>w.who()==e.who() && !w.consumed() && w.producer()==e.producer()
+                        && w.limits()==e.limits() && exists|offer:Seq<u8>,second:Seq<u8>|
+                            #[trigger] measured::established::<S>(w.channel(),offer,second,
+                                final(io).received().skip(old(io).received().len() as int),e.configured().release(),e.configured().limits().0,e.configured().limits().1),
+                    _=>state is Closed,
+                }
+            },
+    {
+        if slot>=self.rows.len() || !matches!(self.rows[slot].1,Enrollment::Reserved(_)){return false;}
+        let ctx=self.rows[slot].0;
+        let mut prior=(ctx,Enrollment::Closed);
+        self.rows.set_and_swap(slot,&mut prior);
+        let (_,state)=prior;
+        let Enrollment::Reserved(e)=state else{unreachable!()};
+        let report=owned::connect(e,io);
+        if let Some(w)=report.result {
+            assert(measured::established::<S>(w.channel(),report.events@[0].bytes(),report.events@[1].bytes(),
+                io.received().skip(old(io).received().len() as int),e.configured().release(),e.configured().limits().0,e.configured().limits().1));
+            self.rows.set(slot,(ctx,Enrollment::Connected(w)));true
+        } else {false}
+    }
+}
+}
+
+verus! {
+impl<'p,'m,'w,C:client::Primitives,G:RawPort,V:measured_server::Primitives,D:ModelDigest,H:Checkpoint,
+    P:PrivatePort<H>,K:nk::Primitives,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,F:Handler>
+Enrollments<Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F> {
+    /// Each slot is created by this dispatcher returning an offer on its public port.
+    pub fn issue(&mut self,nonce:[u8;32])->(r:(Option<(usize,Answer)>,Option<usize>))
+        requires old(self).coherent(),old(self).application().valid(),
+        ensures final(self).coherent(),final(self).application().valid(),final(self).members()==old(self).members(),final(self).serial()==old(self).serial(),
+            old(self).application().log().is_prefix_of(final(self).application().log()),
+            r.1.is_some()==(r.0 matches Some((_,Answer::Ready(_)))),
+            match r.0 {None=>final(self).application().log()==old(self).application().log(),
+                Some((ctx,a))=>final(self).application().log()==old(self).application().log().push((
+                    Call{channel:Input::Context,context:ctx,session:0},Payload::Issue(wire_origin::cursor(old(self).application().log()),nonce),a))},
+            match r.1 {
+                Some(i)=>i==old(self).rows().len()
+                    && final(self).rows()==old(self).rows().push((r.0.unwrap().0,Enrollment::Waiting)),
+                None=>final(self).rows()==old(self).rows(),
+            },
+    {
+        let reply=self.app.issue(nonce);
+        let slot=match &reply {
+            Some((ctx,Answer::Ready(_)))=>{
+                let slot=self.rows.len();self.rows.push((*ctx,Enrollment::Waiting));
+                assert forall|j:int| 0<=j<self.rows().len() implies
+                    Self::authorized((#[trigger] self.rows()[j]).1,self.members(),self.serial()) by {
+                    if j<slot {assert(self.rows()[j]==old(self).rows()[j]);}
+                }
+                Some(slot)
+            }
+            _=>None,
+        };
+        (reply,slot)
+    }
+
+    /* PUBLIC_SOCKET_METHODS */
+
+    pub open spec fn selected(&self,slot:usize)->Option<Destination> {
+        let (ctx,state)=self.rows()[slot as int];
+        match self.application().flights().at(ctx) {
+            Some(f) if slot<self.rows().len() && f.phase()==FlightPhase::Flushed=>match state {
+                Enrollment::Public(_)=>Some(Destination::PublicModel),
+                Enrollment::Connected(w)=>{
+                    let o=f.origin();
+                    if o.epoch() matches Some(e) && !w.consumed() && w.channel().session()==Profile::<V,D>::issued(e).session()
+                            && w.channel().transcript()==seq![o.material().first@,o.material().second@] {
+                        Some(Destination::Registered(w.who()))
+                    }else{None}
+                }
+                _=>None,
+            },
+            _=>None,
+        }
+    }
+
+    /// A blocked handoff leaves the exact socket and enrollment available to retry.
+    pub fn claim(&mut self,slot:usize)->(out:Option<Handoff<'m,'w,D,K,F>>)
+        requires old(self).coherent(),old(self).application().valid(),
+        ensures final(self).coherent(),final(self).application().valid(),final(self).members()==old(self).members(),final(self).serial()==old(self).serial(),
+            final(self).application().raw()==old(self).application().raw(),
+            match old(self).selected(slot) {
+                None=>out.is_none() && *final(self)==*old(self),
+                Some(choice)=>{
+                    let (ctx,state)=old(self).rows()[slot as int];let f=old(self).application().flights().at(ctx).unwrap();
+                    let o=f.origin();let e=o.epoch();
+                    &&& final(self).rows()==old(self).rows().update(slot as int,(ctx,Enrollment::Closed))
+                    &&& final(self).application().flights().at(ctx).unwrap().phase()==FlightPhase::Taken
+                    &&& final(self).application().flights().ids()==old(self).application().flights().ids()
+                    &&& forall|i:int| 0<=i<old(self).application().flights().all().len() && old(self).application().flights().ids()[i]!=ctx
+                        ==> #[trigger] final(self).application().flights().all()[i]==old(self).application().flights().all()[i]
+                    &&& out.is_some() ==> o.provenance() && o.id()==ctx && o.source().is_prefix_of(final(self).application().raw())
+                        && run_custody::born::<Profile<V,D>>(e.unwrap(),ctx,o.source().drop_last())
+                        && run_custody::released(o.source().last(),ctx,o.first(),o.material())
+                    &&& out.is_some()==(e matches Some(x) && Profile::<V,D>::allowed(x,choice))
+                    &&& match out {
+                        Some(Handoff::Registered(socket))=>{let p=socket.peer();let w=socket.worker();
+                            socket.valid() && state==Enrollment::<S,K,F>::Connected(w)
+                            && w.who().client<old(self).members().len() && old(self).members()[w.who().client as int]
+                            && w.who().attempt<old(self).serial() && choice==Destination::Registered(w.who())
+                            && Profile::<V,D>::linked(e.unwrap(),choice,o.material(),RoutedPeer::Registered(p))
+                            && p.epoch().session()==w.channel().session()
+                            && w.channel().transcript()==seq![p.source().first@,p.source().second@]},
+                        Some(Handoff::Public(p))=>(state matches Enrollment::Public(id) && (id>=old(self).members().len() || !old(self).members()[id as int]))
+                            && choice is PublicModel
+                            && Profile::<V,D>::linked(e.unwrap(),choice,o.material(),RoutedPeer::PublicModel(p)),
+                        None=>true,
+                    }
+                }
+            },
+    {
+        if slot>=self.rows.len(){return None;}
+        let ctx=self.rows[slot].0;
+        let i=self.app.external.index(ctx)?;
+        let writing=self.app.external.get(i).flushed()?;
+        let choice=match &self.rows[slot].1 {
+            Enrollment::Connected(worker)=>Destination::Registered(writing.registered_owner(worker)?),
+            Enrollment::Public(_)=>Destination::PublicModel,
+            _=>return None,
+        };
+        let peer=self.app.take_external(ctx,choice);
+        let mut prior=(ctx,Enrollment::Closed);
+        self.rows.set_and_swap(slot,&mut prior);
+        match (peer,prior.1) {
+            (Some(RoutedPeer::Registered(p)),Enrollment::Connected(w))=>Some(Handoff::Registered(RegisteredSocket{peer:p,worker:w})),
+            (Some(RoutedPeer::PublicModel(p)),Enrollment::Public(_))=>Some(Handoff::Public(p)),
+            (None,_)=>None,
+            _=>unreachable!(),
+        }
+    }
+}
+}
+
+verus! {
+pub struct RegisteredSocket<K:nk::Primitives,F:Handler>{peer:external_continuation::IssuedPeer,worker:owned::Ready<K,F>}
+impl<K:nk::Primitives,F:Handler> RegisteredSocket<K,F>{
+    pub closed spec fn peer(&self)->external_continuation::IssuedPeer {self.peer}
+    pub closed spec fn worker(&self)->owned::Ready<K,F>{self.worker}
+    pub open spec fn valid(&self)->bool{
+        let p=self.peer();let w=self.worker();
+        &&& p.valid() && !w.consumed() && w.producer().ready() && p.assignment().owner==w.who()
+        &&& p.epoch().session()==w.channel().session() && w.channel().transcript()==seq![p.source().first@,p.source().second@]
+    }
+    pub fn read_status(&self)->(s:external_continuation::application_frame::ReadStatus)
+        requires self.valid(),ensures s==self.peer().state(),
+    {self.peer.read_status()}
+    pub fn read(&mut self,t:external_continuation::application_frame::Transfer<&[u8]>)->(active:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).worker()==old(self).worker(),
+            final(self).peer().epoch()==old(self).peer().epoch(),final(self).peer().source()==old(self).peer().source(),
+            final(self).peer().assignment()==old(self).peer().assignment(),active==(old(self).peer().state() is Need),
+            t matches external_continuation::application_frame::Transfer::Progress(b) ==> (active && 0<b.len()<=old(self).peer().state()->Need_0
+                ==> final(self).peer().prefix()==old(self).peer().prefix()+b@),
+    {self.peer.read(t)}
+
+    /// The retained worker and the peer are consumed together on private submission.
+    pub fn answer<A:nk::Primitives,T:nk::Primitives>(mut self,primitive:A,ticket:owned::Ticket<T>)
+        ->(out:(Option<external_continuation::ExternalWriter>,Ghost<(owned::Ready<K,F>,Option<Seq<u8>>)>))
+        requires self.valid(),ticket.minted(),
+        ensures ({
+            let p=self.peer();let w=self.worker();let (after,record)=out.1@;let wire=p.prefix().skip(4);
+            &&& after.consumed()==(p.state() is Ready && 25<=wire.len()<=65535
+                && external_continuation::matches_issued_request::<A,T>(ticket,p.assignment(),p.source(),wire)
+                && owned::matches(w,ticket,wire))
+            &&& after.producer().calls()!=w.producer().calls() ==> (p.state() is Ready
+                && external_continuation::matches_issued_request::<A,T>(ticket,p.assignment(),p.source(),wire)
+                && owned::invocation(w,ticket,wire,after.producer()))
+            &&& out.0.is_some()==(record matches Some(r) && 10<=r.len()<=external_continuation::application_frame::RESPONSE_BODY+10)
+            &&& out.0 matches Some(writer) ==> (after.consumed() && writer.valid() && writer.assignment()==p.assignment()
+                && external_continuation::authorized_write::<A,K,F,T>(w,after,ticket,p.source(),writer,record.unwrap()))
+        }),
+    {
+        let (writer,record)=self.peer.answer_ticket(primitive,&mut self.worker,ticket);
+        (writer,Ghost((self.worker,record@)))
+    }
+}
+}

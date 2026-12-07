@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "proof_source_commit": "a269e3cca098787d1e0dca7e48f35b844ad6d667",
+  "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+  "whole_application_proved": false,
+  "receipt_path": "target/static-aead-blocks/receipt.json",
+  "receipt_sha256": "77ec9cf1b95aa020bf547b539b382c0b05bbf54481697f00a4b6efcf0f115e48",
+  "kernel_log_sha256": "e135274ae48a98603fe66245156649f87563510f74a45427eb43267ee7951ac1",
+  "closed_theorems": [
+    "CANDIDATE_AEAD_ENCRYPT_AAD_ITERATION",
+    "CANDIDATE_AEAD_ENCRYPT_TEXT_ITERATION",
+    "CANDIDATE_AEAD_DECRYPT_AAD_ITERATION",
+    "CANDIDATE_AEAD_DECRYPT_TEXT_ITERATION",
+    "CANDIDATE_AEAD_ENCRYPT_AAD_BLOCKS",
+    "CANDIDATE_AEAD_ENCRYPT_TEXT_BLOCKS",
+    "CANDIDATE_AEAD_DECRYPT_AAD_BLOCKS",
+    "CANDIDATE_AEAD_DECRYPT_TEXT_BLOCKS",
+    "CANDIDATE_AEAD_ENCRYPT_AAD_BLOCKS_MOD",
+    "CANDIDATE_AEAD_ENCRYPT_TEXT_BLOCKS_MOD",
+    "CANDIDATE_AEAD_DECRYPT_AAD_BLOCKS_MOD",
+    "CANDIDATE_AEAD_DECRYPT_TEXT_BLOCKS_MOD",
+    "CANDIDATE_AEAD_ENCRYPT_AAD_PADDING",
+    "CANDIDATE_AEAD_ENCRYPT_TEXT_PADDING",
+    "CANDIDATE_AEAD_DECRYPT_AAD_PADDING",
+    "CANDIDATE_AEAD_DECRYPT_TEXT_PADDING",
+    "AEAD_POLY_CHUNKS_MOD"
+  ],
+  "closed_statements_sha256": "18286eb5c229f9d073d7d3206c8855e8ac4a41eeb8c4da487988dbca85b94dad",
+  "verified_inputs": 60,
+  "machine_judgments": 16,
+  "pure_judgments": 1,
+  "known_answer_and_rejection_tests": {
+    "x25519": 61,
+    "encrypt": 58,
+    "decrypt": 58,
+    "reject": 313
+  },
+  "known_answer_and_rejection_result_sha256": "e128b65b61583f7f557476af6319199653507c9bb1f57eb9fe230f38621cd210",
+  "model_lock_sha256": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+  "model_patch_sha256": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+  "primary_closed_statements": {
+    "CANDIDATE_AEAD_ENCRYPT_AAD_BLOCKS_MOD": "|- forall pc obj n data input key h.\n       (16 * n < 2 EXP 64 /\\\n        ALLPAIRS nonoverlapping [word_add obj (word 36),20]\n        [data,16 * n; word pc,572; word (pc + 1500),292; word (pc + 1848),8]) /\\\n       poly1305_r_bound (poly1305_limbvals key) /\\\n       poly1305_h_bound (poly1305_limbvals h)\n       ==> ensures arm\n           (\\s.\n                (aligned_bytes_loaded s (word pc) aead_detached_encrypt_mc /\\\n                 aligned_bytes_loaded s (word (pc + 1500))\n                 candidate_poly_block_mc /\\\n                 aligned_bytes_loaded s (word (pc + 1848)) poly_proc_mc) /\\\n                read PC s = word (pc + (if n = 0 then 236 else 212)) /\\\n                read X19 s = obj /\\\n                read X1 s = data /\\\n                read X27 s = word (16 * n) /\\\n                read (memory :> bytes (data,16 * n)) s = input /\\\n                aead_poly_limbs obj 16 s = key /\\\n                aead_poly_limbs obj 36 s = h)\n           (\\s.\n                ((aligned_bytes_loaded s (word pc) aead_detached_encrypt_mc /\\\n                  aligned_bytes_loaded s (word (pc + 1500))\n                  candidate_poly_block_mc /\\\n                  aligned_bytes_loaded s (word (pc + 1848)) poly_proc_mc) /\\\n                 read PC s = word (pc + 236) /\\\n                 read X19 s = obj /\\\n                 read X1 s = word_add data (word (16 * n)) /\\\n                 read X27 s = word 0 /\\\n                 aead_poly_limbs obj 16 s = key /\\\n                 aead_poly_limbs obj 36 s = aead_poly_chunks n input key h) /\\\n                poly1305_h_bound\n                (poly1305_limbvals (aead_poly_limbs obj 36 s)) /\\\n                poly1305_num (poly1305_limbvals (aead_poly_limbs obj 36 s)) MOD\n                (2 EXP 130 - 5) =\n                poly1305_reference (poly1305_num (poly1305_limbvals key))\n                (aead_poly_words n input)\n                (poly1305_num (poly1305_limbvals h) MOD (2 EXP 130 - 5)))\n           (MAYCHANGE\n            [PC; X0; X1; X2; X3; X4; X5; X6; X8; X9; X10; X11; X12; X13; X14;\n             X15; X16; X17; X18; X27; X28; X30] ,,\n            MAYCHANGE SOME_FLAGS ,,\n            MAYCHANGE [memory :> bytes (word_add obj (word 36),20)] ,,\n            MAYCHANGE [events])",
+    "CANDIDATE_AEAD_DECRYPT_TEXT_PADDING": "|- forall pc sp obj src off len r input r0 r1 r2 r3 r4 h0 h1 h2 h3 h4.\n       r < 16 /\\\n       val len MOD 16 = r /\\\n       aligned 16 sp /\\\n       nonoverlapping (sp,16) (obj,56) /\\\n       ALLPAIRS nonoverlapping [sp,16; word_add obj (word 36),20]\n       [word pc,964; word (pc + 2464),292; word (pc + 2812),8;\n        word (pc + 298224),128; word (pc + 297824),188; word_add src off,r]\n       ==> ensures arm\n           (\\s.\n                aligned_bytes_loaded s (word pc) aead_detached_decrypt_mc /\\\n                read PC s = word (pc + 312) /\\\n                aligned_bytes_loaded s (word (pc + 2464))\n                candidate_poly_block_mc /\\\n                aligned_bytes_loaded s (word (pc + 2812)) poly_proc_mc /\\\n                aligned_bytes_loaded s (word (pc + 298224))\n                candidate_memset_mc /\\\n                aligned_bytes_loaded s (word (pc + 297824))\n                candidate_memcpy_mc /\\\n                read SP s = sp /\\\n                read X19 s = obj /\\\n                read X21 s = src /\\\n                read X24 s = off /\\\n                read X20 s = len /\\\n                read X25 s = word r /\\\n                read (memory :> bytes (word_add src off,r)) s = input /\\\n                aead_poly_limbs obj 16 s = r0,r1,r2,r3,r4 /\\\n                aead_poly_limbs obj 36 s = h0,h1,h2,h3,h4)\n           (\\s.\n                read PC s = word (pc + 368) /\\\n                read SP s = sp /\\\n                read X19 s = obj /\\\n                aead_poly_limbs obj 16 s = r0,r1,r2,r3,r4 /\\\n                aead_poly_limbs obj 36 s =\n                (if r = 0\n                 then h0,h1,h2,h3,h4\n                 else poly1305_block (r0,r1,r2,r3,r4) (h0,h1,h2,h3,h4)\n                      (word input)))\n           (MAYCHANGE [X18; X30] ,,\n            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,\n            MAYCHANGE\n            [memory :> bytes (sp,16);\n             memory :> bytes (word_add obj (word 36),20)])"
+  },
+  "linked_symbols": [
+    "aead_detached_decrypt",
+    "aead_detached_encrypt",
+    "memcpy",
+    "memset",
+    "poly_block",
+    "poly_proc"
+  ],
+  "prospective_main_merge": {
+    "branch_head": "a269e3cca098787d1e0dca7e48f35b844ad6d667",
+    "compared_commit": "031e70407ded8a5d0c04edd0e5fab153419b5bd5",
+    "verified_tree": "5b32ce0a53fe63435b4d4fa16b1609b9b540ec26",
+    "verified_repository_files": 33,
+    "same_sha256_for_all": false,
+    "all_executed_proof_inputs_identical": true,
+    "different_whole_file_hashes": [
+      {
+        "main_revision": "52ad03f4dcd83d6cae0d394bb12b108a412e05c1",
+        "candidate_merge_tree": "79abac8464f6a6a409eb08775189606307525824",
+        "changed_source": "experiments/static-sha256/aead_encrypt_auth.ml",
+        "original_source_sha256": "7e015c357ba2a25d8804789cc240e910585ab71706735e70e1009f5076d24c6d",
+        "updated_source_sha256": "9e172d305903bdfd22a9136c2227e20ab5b0a8e995ed4066791ad5ae15094de1",
+        "selected_declarations": [
+          "AEAD_DETACHED_ENCRYPT_EXEC",
+          "aead_encrypt_expand"
+        ],
+        "selected_sha256": "b3d47230f699df84e66be198252514da285e4ae8c7ee1090a7bb19e5be6b6a7a",
+        "leaf_sources_compared": 18,
+        "elf_symbols_compared": 6,
+        "theorem_count": 17,
+        "original_expanded_bytes": 2100306,
+        "original_expanded_sha256": "7608f2013460f6062116d1f67acba95b9ef3305b0d8b6c7e56a19861c50c4120",
+        "updated_expanded_sha256": "74a3f89ced42281fcbdd34f7f174af8b7e97bb7def81babbab9c130e52dc97ef",
+        "normalized_expanded_sha256": "7608f2013460f6062116d1f67acba95b9ef3305b0d8b6c7e56a19861c50c4120",
+        "directory_locations_rebound": 2,
+        "inline_driver_md5_metadata_rebound": 1
+      }
+    ]
+  }
+}

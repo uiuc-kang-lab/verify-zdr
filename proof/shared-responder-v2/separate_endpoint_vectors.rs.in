@@ -1,0 +1,315 @@
+pub(super) mod separate_endpoints {
+    use super::*;
+
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Schedule {
+        Complete,
+        EarlyPeer,
+        RequestHeaderCut,
+        RequestFlushFalse,
+        ForeignRequest,
+        AlterRequest,
+        WrongServiceAddress,
+        ResponseHeaderCut,
+        ResponseBodyFalse,
+        ResponseFlushFalse,
+        ForeignResponse,
+        AlterResponse,
+        ReceiptFlushFalse,
+        ReceiptHeaderCut,
+        ForeignReceipt,
+        AlterReceipt,
+        WrongReceiptAddress,
+    }
+
+    #[derive(Default)]
+    struct Frames {
+        first: Vec<u8>,
+        second: Vec<u8>,
+        request: Vec<u8>,
+        response: Vec<u8>,
+        receipt: Vec<u8>,
+    }
+
+    fn alter(wire: &mut [u8]) {
+        *wire.last_mut().unwrap() ^= 1;
+    }
+
+    fn enrolled(d: &Deployment, schedule: Schedule, foreign: &Frames) -> Frames {
+        let calls = Rc::new(Cell::new(0));
+        let queries = Rc::new(RefCell::new(Vec::new()));
+        let mut evidence = Marker {
+            count: 0,
+            refuse: false,
+        };
+        let frames = owned::with_source_rows(|factory| {
+            let mut roster = owned::Roster::new(vec![true]);
+            let mut loan = factory.borrow_roster(&mut roster);
+            let epoch = measured::provision(
+                channel::server_primitives(&mut evidence, Box::new(DefaultResolver)).unwrap(),
+                *d,
+                256,
+                256,
+            );
+            let primitives = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+            let challenge = [61; 32];
+            let (row, peer) = loan
+                .allocate_external(0, epoch, primitives, Worker(calls.clone()), challenge)
+                .unwrap();
+            let mail = Rc::new(RefCell::new(IssuerMail::new()));
+            let mut replies = Replies::new(
+                Game {
+                    mail: mail.clone(),
+                    client: Rc::new(RefCell::new(Client::default())),
+                    queries: queries.clone(),
+                },
+                Sink,
+            );
+            assert!(mail.borrow_mut().arm_issue(row));
+            let Answer::Ready(offer) = replies.submit(encode(
+                at(Input::Context, 0),
+                &Payload::Issue(None, challenge),
+            )) else {
+                panic!("registered enrollment refused");
+            };
+            let (seat, issued) = mail.borrow_mut().take_issue(0, &offer).unwrap();
+            let mut sent_offer = Link::default();
+            let opened = issued.write(&mut sent_offer).unwrap();
+            assert_eq!(sent_offer.out, frame(&offer));
+            let accepted = confined_boundary::offer::decode(&sent_offer.out[4..]).unwrap();
+            let mut first = [0; 48];
+            let initiator = owned::begin_external(
+                &seat,
+                peer,
+                accepted.key,
+                accepted.evidence[..32].try_into().unwrap(),
+                &mut first,
+            )
+            .unwrap();
+            assert!(mail.borrow_mut().arm_peer(0, opened));
+            let peer_payload = Payload::Peer(first);
+            let raw = encode(at(Input::ResponderFlight, 0), &peer_payload);
+            let Some(Deferred::External(issued)) = mail
+                .borrow_mut()
+                .deferred::<Cofactor>(&raw, replies.normalized_history())
+            else {
+                panic!("unpublished registered first was refused");
+            };
+            let Answer::External(second) = issued.public_answer() else {
+                panic!("missing public flight");
+            };
+            let mut service_flight = Link::default();
+            let (publication, certified) = issued.publish(&mut service_flight, &loan, seat);
+            let certified = certified.unwrap();
+            let mut transport = publication.attach(initiator).unwrap();
+            assert_eq!(service_flight.out, frame(&second));
+            let mut frames = Frames {
+                first: frame(&first),
+                second: service_flight.out,
+                ..Frames::default()
+            };
+
+            let mut received = 0;
+            let limit = if schedule == Schedule::EarlyPeer {
+                51
+            } else {
+                52
+            };
+            while received < limit {
+                assert!(transport.separate_client(0).is_none());
+                let n = transport.read(0, (limit - received).min(7));
+                assert!(n > 0);
+                received += n;
+            }
+            assert!(transport.separate_client(1).is_none());
+            if received < 52 {
+                assert!(transport.separate_client(0).is_none());
+                assert!(transport.stop(0));
+                return frames;
+            }
+            let client = transport.separate_client(0).unwrap();
+            assert!(transport.separate_client(0).is_none());
+
+            // The client alone holds its response reader. The service sees an addressed
+            // byte stream and its own certificate, and has no access to that reader.
+            let mut client_request = Link::default();
+            if schedule == Schedule::RequestHeaderCut {
+                client_request.limit = Some(3);
+            }
+            client_request.fail_flush = schedule == Schedule::RequestFlushFalse;
+            let pending = client.send_registered(ID, BODY, &mut client_request).reader;
+            assert_eq!(
+                pending.is_some(),
+                !matches!(
+                    schedule,
+                    Schedule::RequestHeaderCut | Schedule::RequestFlushFalse
+                )
+            );
+            frames.request = client_request.out;
+            let mut input = frames.request.clone();
+            match schedule {
+                Schedule::ForeignRequest => input.clone_from(&foreign.request),
+                Schedule::AlterRequest => alter(&mut input),
+                _ => {}
+            }
+            let mut service = Link::reading(input);
+            if schedule == Schedule::ResponseHeaderCut {
+                service.limit = Some(3);
+            }
+            if schedule == Schedule::ResponseBodyFalse {
+                service.false_after = Some(foreign.response.len());
+            }
+            service.fail_flush = schedule == Schedule::ResponseFlushFalse;
+            let service_ctx = usize::from(schedule == Schedule::WrongServiceAddress);
+            let wait = certified
+                .serve_stream(service_ctx, &mut service)
+                .result
+                .ok();
+            let invoked = !matches!(
+                schedule,
+                Schedule::ForeignRequest
+                    | Schedule::AlterRequest
+                    | Schedule::WrongServiceAddress
+                    | Schedule::RequestHeaderCut
+            );
+            assert_eq!(calls.get(), usize::from(invoked));
+            let sent = invoked
+                && !matches!(
+                    schedule,
+                    Schedule::ResponseHeaderCut
+                        | Schedule::ResponseBodyFalse
+                        | Schedule::ResponseFlushFalse
+                );
+            assert_eq!(wait.is_some(), sent);
+            assert_eq!(
+                service.flushes,
+                usize::from(
+                    invoked
+                        && !matches!(
+                            schedule,
+                            Schedule::ResponseHeaderCut | Schedule::ResponseBodyFalse
+                        )
+                )
+            );
+            if schedule == Schedule::WrongServiceAddress {
+                assert_eq!(service.pos, 0);
+            }
+            frames.response = service.out;
+            if !invoked {
+                assert!(frames.response.is_empty());
+            }
+            if schedule == Schedule::ResponseHeaderCut {
+                assert_eq!(frames.response.len(), 3);
+            }
+            if matches!(
+                schedule,
+                Schedule::ResponseBodyFalse | Schedule::ResponseFlushFalse
+            ) {
+                assert_eq!(frames.response.len(), foreign.response.len());
+            }
+
+            // Carry only the public output of the service to the independently waiting client.
+            let mut input = frames.response.clone();
+            match schedule {
+                Schedule::ForeignResponse => input.clone_from(&foreign.response),
+                Schedule::AlterResponse => alter(&mut input),
+                _ => {}
+            }
+            let mut client_response = Link::reading(input);
+            client_response.fail_flush = schedule == Schedule::ReceiptFlushFalse;
+            let can_read = pending.is_some();
+            let delivered = pending.and_then(|reader| {
+                reader
+                    .receive::<_, ReceiptHash>(&mut client_response)
+                    .delivered
+            });
+            let authenticated = can_read
+                && invoked
+                && !matches!(
+                    schedule,
+                    Schedule::ForeignResponse
+                        | Schedule::AlterResponse
+                        | Schedule::ResponseHeaderCut
+                );
+            assert_eq!(
+                delivered.is_some(),
+                authenticated && !client_response.fail_flush
+            );
+            if let Some((who, plain)) = delivered {
+                assert_eq!((who.client, who.attempt), (0, 0));
+                assert_eq!(plain, [&[2u8][..], &ID, b"\0done"].concat());
+            }
+            assert_eq!(client_response.flushes, usize::from(authenticated));
+            frames.receipt = client_response.out;
+            if authenticated {
+                let digest: [u8; 32] = Sha256::digest(&frames.response[4..]).into();
+                assert_eq!(frames.receipt, frame(&digest));
+            } else {
+                assert!(frames.receipt.is_empty());
+            }
+
+            // Receipt delivery has its own cut and address. A false client flush can
+            // leave all bytes available here, and a failed service flush leaves no waiter.
+            let mut receipt = frames.receipt.clone();
+            match schedule {
+                Schedule::ReceiptHeaderCut => receipt.truncate(3),
+                Schedule::ForeignReceipt => receipt.clone_from(&foreign.receipt),
+                Schedule::AlterReceipt => alter(&mut receipt),
+                _ => {}
+            }
+            let mut ack = Link::reading(receipt);
+            let ack_ctx = usize::from(schedule == Schedule::WrongReceiptAddress);
+            let verdict = wait.map(|waiter| waiter.accept(ack_ctx, &mut ack).is_ok());
+            let should_accept = authenticated
+                && !matches!(
+                    schedule,
+                    Schedule::ReceiptHeaderCut
+                        | Schedule::ForeignReceipt
+                        | Schedule::AlterReceipt
+                        | Schedule::WrongReceiptAddress
+                );
+            assert_eq!(verdict, sent.then_some(should_accept));
+            if !sent || schedule == Schedule::WrongReceiptAddress {
+                assert_eq!(ack.pos, 0);
+            }
+            assert!(ack.out.is_empty());
+            frames
+        });
+        assert_eq!(evidence.count, 1);
+        assert_eq!(queries.borrow().as_slice(), &[Input::Context]);
+        frames
+    }
+
+    pub(crate) fn run(d: &Deployment) {
+        let baseline = enrolled(d, Schedule::Complete, &Frames::default());
+        for schedule in [
+            Schedule::Complete,
+            Schedule::Complete,
+            Schedule::EarlyPeer,
+            Schedule::RequestHeaderCut,
+            Schedule::RequestFlushFalse,
+            Schedule::ForeignRequest,
+            Schedule::AlterRequest,
+            Schedule::WrongServiceAddress,
+            Schedule::ResponseHeaderCut,
+            Schedule::ResponseBodyFalse,
+            Schedule::ResponseFlushFalse,
+            Schedule::ForeignResponse,
+            Schedule::AlterResponse,
+            Schedule::ReceiptFlushFalse,
+            Schedule::ReceiptHeaderCut,
+            Schedule::ForeignReceipt,
+            Schedule::AlterReceipt,
+            Schedule::WrongReceiptAddress,
+        ] {
+            let observed = enrolled(d, schedule, &baseline);
+            assert_ne!(observed.first, baseline.first);
+            assert_ne!(observed.second, baseline.second);
+            if schedule == Schedule::Complete {
+                assert_ne!(observed.request, baseline.request);
+                assert_ne!(observed.response, baseline.response);
+                assert_ne!(observed.receipt, baseline.receipt);
+            }
+        }
+    }
+}

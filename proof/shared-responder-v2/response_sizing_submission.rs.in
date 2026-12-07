@@ -1,0 +1,25 @@
+verus! {
+/// The predictor is checked against the real submitted operand, including a
+/// submission that returns no ciphertext. Earlier scheduled but unsubmitted
+/// calls have no operand to compare.
+pub proof fn actual_response<'p,'a,C:client::Primitives,G:RawPort,R:ApplicationRoute,X:client::Primitives,
+        F:FnMut()->bool,P:PrivatePort<selected_producer::Selected<'a,X,F>>>(
+    prior:&Sessions<'p,C,G,R,selected_producer::Selected<'a,X,F>,P>,
+    next:&Sessions<'p,C,G,R,selected_producer::Selected<'a,X,F>,P>,
+    label:usize,out:Outcome,p:HeaderSizing,
+)
+    requires prior.valid(), next.response_call(prior,label,out),prior.log().len()<next.log().len(),
+        before(p,prior.seats()[label as int].account()->Active_0.order(),prior.log()),
+        choose_at(p.past(),label)==Some(0u32),
+    ensures next.log().last().0.channel==Input::ResponderSend,
+        next.log().last().1 matches Payload::Response(bytes,false) && bytes.len()==10,
+{
+    assert(prior.response_due(label));
+    let w=prior.seats()[label as int].account()->Active_0;
+    assert(prior.seats()[label as int].valid::<C>(prior.log()));
+    let row=next.log().last();
+    let v=row.1->Response_0;
+    let c=next.handler().calls().last();
+    selected_producer::forced_empty(prior.handler(),w.order().request(),c.1,c.2,v@,w.order().ep().response);
+}
+}

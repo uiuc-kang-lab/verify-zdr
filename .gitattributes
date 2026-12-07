@@ -1,0 +1,11 @@
+# Preserve exact upstream/license/export bytes and deterministic model-generator
+# output. Limit whitespace exceptions to these imported/generated text files.
+proof/crypto-reuse/curves/opam-switch.export whitespace=-blank-at-eol
+proof/noise/upstream/LICENSE whitespace=-blank-at-eol
+proof/noise/upstream/NK-PRFODH.cv whitespace=-blank-at-eol
+proof/noise/NK-contexts.cv whitespace=-blank-at-eol
+proof/noise/NK-zdr.cv whitespace=-blank-at-eol,-blank-at-eof
+tee/nitro/tests/fixtures/aws-attestation/LICENSE whitespace=-blank-at-eof
+# Unified diff context represents an unchanged empty line with a single space.
+experiments/static-sha256/arm-model/stream-tail.patch whitespace=-blank-at-eol
+experiments/direct-kv/direct-publication.patch whitespace=-blank-at-eol,-blank-at-eof

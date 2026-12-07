@@ -1,0 +1,1349 @@
+{
+  "images": [
+    {
+      "image": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "machine": {
+        "accept": {
+          "syscall": 242,
+          "flags": 524288,
+          "address_bytes": 16,
+          "result_fd_offset": 4
+        },
+        "session": {
+          "successful_path_instructions": 90,
+          "close_listener": "0xb0d248",
+          "stream": "0x10298",
+          "cancel_fd": "0x1029c"
+        },
+        "worker": {
+          "instructions_reaching_receipt": 279,
+          "classified_calls": 26,
+          "socket_helpers": {
+            "checked_write": {
+              "normal_returns": 3,
+              "instructions": 36
+            },
+            "frame": {
+              "normal_returns": 3,
+              "instructions": 67
+            },
+            "checked_read": {
+              "normal_returns": 1,
+              "instructions": 69
+            },
+            "stream_read": {
+              "normal_returns": 2,
+              "instructions": 21
+            },
+            "stream_write": {
+              "normal_returns": 2,
+              "instructions": 21
+            }
+          },
+          "unclassified_store_sites": 0,
+          "endpoint_spill": "0x138",
+          "response_writer": "0xb05d28",
+          "handshake_writer": "0xb05c68",
+          "request_reader": "0xb05c8c",
+          "receipt_reader": "0xb05d6c"
+        }
+      },
+      "controls": {
+        "accept_family_in_place_of_returned_fd": {
+          "pc": "0xb0f330",
+          "diagnostic": "wrong accept result object / socklen"
+        },
+        "skip_accept_tag_test": {
+          "pc": "0xb0d1f8",
+          "diagnostic": "unexpected cbz boundary at 0xb0d1f8"
+        },
+        "store_listener_as_stream": {
+          "pc": "0xb0d244",
+          "diagnostic": "wrong borrowed stream or cancellation fd"
+        },
+        "close_returned_connection": {
+          "pc": "0xb0d240",
+          "diagnostic": "incorrect native operands at 0xb0d248"
+        },
+        "borrow_cancellation_copy": {
+          "pc": "0xb0d370",
+          "diagnostic": "incorrect native operands at 0xb0d37c"
+        },
+        "remember_second_argument_as_stream": {
+          "pc": "0xb057a0",
+          "diagnostic": "incorrect native operands at 0xb05894"
+        },
+        "send_response_on_adjacent_handle": {
+          "pc": "0xb05d18",
+          "diagnostic": "incorrect native operands at 0xb05d28"
+        },
+        "read_receipt_from_adjacent_handle": {
+          "pc": "0xb05d54",
+          "diagnostic": "incorrect native operands at 0xb05d6c"
+        },
+        "load_adjacent_write_descriptor": {
+          "pc": "0xb0f438",
+          "diagnostic": "incorrect native operands at 0xb0f444"
+        }
+      },
+      "vectors": [
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "5202d211c2dd4042843280448793b774f9f8be48495977dcc54ba7d199612b2b",
+          "response_sha256": "9e9a1ae28468b84ee600900cc7aa0e7aead67aaf8a9dbcd7ee77bb69522f2256",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "98a0609670cabb4b21bd7b6760f84d6ab0f1f2b7bda401476e72648237b0980b"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "970708a74dd4e58242f710d66e7b3c818ff0cf6ba1feec0022cac44a36277add",
+          "response_sha256": "15bfdc4c0de2f1166944af92bd94b4657f8257d7e7be0fe697793f0d31791140",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "cac6e2e3d16083cbc9b0894e6aa8a6e8c75803d8d0c15f596eb848a563366743"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "d8ed472c734143c92d8f4187545059c43d651984c9697cce19baa8046fee87fc",
+          "response_sha256": "34d2bb41b8128da28c16d3b14db60eef923f21cf85b4c91582a0e36ba102c20f",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "f33e4b19f7bcc48f422a0a34c1eb51f2fcae89bc43e3764394e2764249dc154b"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "dacc4e8445172f98f18aef8c8a3b2f99dedb464c70554a0807f970d67f46e85f",
+          "response_sha256": "7ba1a9229a1f1b78d30241ad38dfad10647d16b32aa068b42fae5717b70b6da2",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "2e4de41f65f0ef3301a8f2a5b5b099fa30e08159fa5aa2a797328939b99a97a6"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "0e17fcbccf31928129eeed391eacf17639f0fd6b2fe4cc70b6d3092b35357c7f",
+          "response_sha256": "824d2707428240fa4877ee26e946a1b02c962ccd8aa00d335e0095fe4488d2b0",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "960a6d489bf7db929f6f5432664042043d9d5548771e6ab569c6541d2b8c75fc"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "2e830f1691fab9a64d7985e04b056a6bf182f14a603940d04728657233b9b6dc",
+          "response_sha256": "a230bfe1e3180fce1d0a65c670db4d9430a2d46872d9ff20edfce4bc21c650dc",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "0a34cd36c5936a73402b909530f1dad8a5257dd3f45d55b474129c99aa8eb6f4"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "939bb2ff3c3f3530f5b0e52d8e9492d87eeeb65cf31850cfa80d763e8d82eb1e",
+          "response_sha256": "d0875a141c74f0c5af904c73a9cf30be8f577b37d69a9e3dbc80abfe07115bd7",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "7821e394235adfca92dc745141bd861eb24d33509b9cbe144bb8b512d5a8bdf1"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "e8338718239a1e410df73cde59086a6cce75c6362187cc8e09361a84f4690e60",
+          "response_sha256": "9ce89a182004279e75981f6081912506281d95682db00ec9f432d6089922cd48",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "31e43ee5b6e071c51d5f6807c7d2e0cbe2d47b488400f287443c46c32bab79fe"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "ddeb0385e7627c326323fe8247f73863735bbb3d6f6db1d630f8db0276cb73d4",
+          "response_sha256": "7c571ba66cc3320b619ef8221267a99ffdd6cf52fdb577e08e740d8d49e1d982",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "d6e86d4bbb82a52eb570c9d83ee7a0cfef84a65c917f37d1b40410542211870d"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "be1e4a6c7bc388d4cb9139724b0477ee52f7b08b2c859077e5bfe05aaa67b7fd",
+          "response_sha256": "834bc053da5965b67378a470e3c5f68a93d10c3a413f8939d58b982d40169065",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "b4858ce8b1e7a2fc0f8f3d7e897560fc014418c444724705bdcb641f50ced0f2"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "3c6936d6e7531f698055f3d3b35c538349f094b5e4f33e119de4c24759b461de",
+          "response_sha256": "8883132786e87d558063afd46a710e72007a9ffce363e6b44511aeb4987ab2ab",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "13be8030104c79421f719aec3d6db34ae391aecd698fabf5d6965893c9f58c60"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "a8e5b13b170e3c6e505b58612b12d229f44eb99e78ee3595d83f32230f123570",
+          "response_sha256": "c81cb7542eb440ed4c8ad13f6010b90b9286459a525b31941c16d5788531bf5a",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "df83e124e12653070f183f8668ad685829ad637f6ef3dadb7a4dc871475cfdd1"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "613f2b172f5937473c58a84916e13fbf6f2db8b9c00abe6c55d07d98e5d34c5a",
+          "response_sha256": "a3ef9c2b5eb9caa1441822e417e87c14bf50f34c65d9f6649913ffda57772603",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "1e0eca2e061944905374dce351599cbc6f13733b8143979862dccd34948223dd"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "fda2ec60f4eddd4cbcca72abe5763b9da03f21b08346fec825fa93e3ed327187",
+          "response_sha256": "7f9546c70c82dcdee060a2a056eb29ee9c4002f99124b23c3ee30d988c4d8103",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "1da383b30258c3fcd83c83a1497ebcc86688fed42d6b151f1273506a58e1aa29"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "9cb92e31d62bc3859f42da48a375b3fc659e9c4f1f3a726231b91c599dc17503",
+          "response_sha256": "4fbc4144ae8b9b9bec4da01c35ddd6190c1c95b8275bf3e4f2e842c70debe3dc",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "d9e6bee47194df9ae9a94e6212f5922af80f5202acc54140bbaf65b469926d3e"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "e28cf6c89ecb05b89ef0a1e5764c73c3fc3f65fe0aab56e68cc2cf87b76e3810",
+          "response_sha256": "c4440f9665af4c7a5cc48ba7a15144184a955911ef215ee740266ce5d7257123",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "c9e42baa700dbdbab50b1bf3ec3150eab0ed4e2c4cb3f756cb62363daf4b93eb"
+        }
+      ]
+    },
+    {
+      "image": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "machine": {
+        "accept": {
+          "syscall": 242,
+          "flags": 524288,
+          "address_bytes": 16,
+          "result_fd_offset": 4
+        },
+        "session": {
+          "successful_path_instructions": 90,
+          "close_listener": "0xb0d248",
+          "stream": "0x10298",
+          "cancel_fd": "0x1029c"
+        },
+        "worker": {
+          "instructions_reaching_receipt": 279,
+          "classified_calls": 26,
+          "socket_helpers": {
+            "checked_write": {
+              "normal_returns": 3,
+              "instructions": 36
+            },
+            "frame": {
+              "normal_returns": 3,
+              "instructions": 67
+            },
+            "checked_read": {
+              "normal_returns": 1,
+              "instructions": 69
+            },
+            "stream_read": {
+              "normal_returns": 2,
+              "instructions": 21
+            },
+            "stream_write": {
+              "normal_returns": 2,
+              "instructions": 21
+            }
+          },
+          "unclassified_store_sites": 0,
+          "endpoint_spill": "0x138",
+          "response_writer": "0xb05d28",
+          "handshake_writer": "0xb05c68",
+          "request_reader": "0xb05c8c",
+          "receipt_reader": "0xb05d6c"
+        }
+      },
+      "controls": {
+        "accept_family_in_place_of_returned_fd": {
+          "pc": "0xb0f330",
+          "diagnostic": "wrong accept result object / socklen"
+        },
+        "skip_accept_tag_test": {
+          "pc": "0xb0d1f8",
+          "diagnostic": "unexpected cbz boundary at 0xb0d1f8"
+        },
+        "store_listener_as_stream": {
+          "pc": "0xb0d244",
+          "diagnostic": "wrong borrowed stream or cancellation fd"
+        },
+        "close_returned_connection": {
+          "pc": "0xb0d240",
+          "diagnostic": "incorrect native operands at 0xb0d248"
+        },
+        "borrow_cancellation_copy": {
+          "pc": "0xb0d370",
+          "diagnostic": "incorrect native operands at 0xb0d37c"
+        },
+        "remember_second_argument_as_stream": {
+          "pc": "0xb057a0",
+          "diagnostic": "incorrect native operands at 0xb05894"
+        },
+        "send_response_on_adjacent_handle": {
+          "pc": "0xb05d18",
+          "diagnostic": "incorrect native operands at 0xb05d28"
+        },
+        "read_receipt_from_adjacent_handle": {
+          "pc": "0xb05d54",
+          "diagnostic": "incorrect native operands at 0xb05d6c"
+        },
+        "load_adjacent_write_descriptor": {
+          "pc": "0xb0f438",
+          "diagnostic": "incorrect native operands at 0xb0f444"
+        }
+      },
+      "vectors": [
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "5202d211c2dd4042843280448793b774f9f8be48495977dcc54ba7d199612b2b",
+          "response_sha256": "9e9a1ae28468b84ee600900cc7aa0e7aead67aaf8a9dbcd7ee77bb69522f2256",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "98a0609670cabb4b21bd7b6760f84d6ab0f1f2b7bda401476e72648237b0980b"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "970708a74dd4e58242f710d66e7b3c818ff0cf6ba1feec0022cac44a36277add",
+          "response_sha256": "15bfdc4c0de2f1166944af92bd94b4657f8257d7e7be0fe697793f0d31791140",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "cac6e2e3d16083cbc9b0894e6aa8a6e8c75803d8d0c15f596eb848a563366743"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "d8ed472c734143c92d8f4187545059c43d651984c9697cce19baa8046fee87fc",
+          "response_sha256": "34d2bb41b8128da28c16d3b14db60eef923f21cf85b4c91582a0e36ba102c20f",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "f33e4b19f7bcc48f422a0a34c1eb51f2fcae89bc43e3764394e2764249dc154b"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "dacc4e8445172f98f18aef8c8a3b2f99dedb464c70554a0807f970d67f46e85f",
+          "response_sha256": "7ba1a9229a1f1b78d30241ad38dfad10647d16b32aa068b42fae5717b70b6da2",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "2e4de41f65f0ef3301a8f2a5b5b099fa30e08159fa5aa2a797328939b99a97a6"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "0e17fcbccf31928129eeed391eacf17639f0fd6b2fe4cc70b6d3092b35357c7f",
+          "response_sha256": "824d2707428240fa4877ee26e946a1b02c962ccd8aa00d335e0095fe4488d2b0",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "960a6d489bf7db929f6f5432664042043d9d5548771e6ab569c6541d2b8c75fc"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "2e830f1691fab9a64d7985e04b056a6bf182f14a603940d04728657233b9b6dc",
+          "response_sha256": "a230bfe1e3180fce1d0a65c670db4d9430a2d46872d9ff20edfce4bc21c650dc",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "0a34cd36c5936a73402b909530f1dad8a5257dd3f45d55b474129c99aa8eb6f4"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "939bb2ff3c3f3530f5b0e52d8e9492d87eeeb65cf31850cfa80d763e8d82eb1e",
+          "response_sha256": "d0875a141c74f0c5af904c73a9cf30be8f577b37d69a9e3dbc80abfe07115bd7",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "7821e394235adfca92dc745141bd861eb24d33509b9cbe144bb8b512d5a8bdf1"
+        },
+        {
+          "cpu": "max",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "e8338718239a1e410df73cde59086a6cce75c6362187cc8e09361a84f4690e60",
+          "response_sha256": "9ce89a182004279e75981f6081912506281d95682db00ec9f432d6089922cd48",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "31e43ee5b6e071c51d5f6807c7d2e0cbe2d47b488400f287443c46c32bab79fe"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "ddeb0385e7627c326323fe8247f73863735bbb3d6f6db1d630f8db0276cb73d4",
+          "response_sha256": "7c571ba66cc3320b619ef8221267a99ffdd6cf52fdb577e08e740d8d49e1d982",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "d6e86d4bbb82a52eb570c9d83ee7a0cfef84a65c917f37d1b40410542211870d"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "be1e4a6c7bc388d4cb9139724b0477ee52f7b08b2c859077e5bfe05aaa67b7fd",
+          "response_sha256": "834bc053da5965b67378a470e3c5f68a93d10c3a413f8939d58b982d40169065",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "b4858ce8b1e7a2fc0f8f3d7e897560fc014418c444724705bdcb641f50ced0f2"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "3c6936d6e7531f698055f3d3b35c538349f094b5e4f33e119de4c24759b461de",
+          "response_sha256": "8883132786e87d558063afd46a710e72007a9ffce363e6b44511aeb4987ab2ab",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "13be8030104c79421f719aec3d6db34ae391aecd698fabf5d6965893c9f58c60"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 0,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 3,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "a8e5b13b170e3c6e505b58612b12d229f44eb99e78ee3595d83f32230f123570",
+          "response_sha256": "c81cb7542eb440ed4c8ad13f6010b90b9286459a525b31941c16d5788531bf5a",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "df83e124e12653070f183f8668ad685829ad637f6ef3dadb7a4dc871475cfdd1"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 26,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            26
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            26
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "613f2b172f5937473c58a84916e13fbf6f2db8b9c00abe6c55d07d98e5d34c5a",
+          "response_sha256": "a3ef9c2b5eb9caa1441822e417e87c14bf50f34c65d9f6649913ffda57772603",
+          "decoy_bytes": 0,
+          "peer_bytes": 30,
+          "wire_sha256": "1e0eca2e061944905374dce351599cbc6f13733b8143979862dccd34948223dd"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 48,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            48
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            48
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "fda2ec60f4eddd4cbcca72abe5763b9da03f21b08346fec825fa93e3ed327187",
+          "response_sha256": "7f9546c70c82dcdee060a2a056eb29ee9c4002f99124b23c3ee30d988c4d8103",
+          "decoy_bytes": 0,
+          "peer_bytes": 52,
+          "wire_sha256": "1da383b30258c3fcd83c83a1497ebcc86688fed42d6b151f1273506a58e1aa29"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": false,
+          "send_requests": [
+            4,
+            61466
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            61466
+          ],
+          "recv_returns": [
+            4,
+            35,
+            4,
+            32
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "recvfrom",
+            "recvfrom"
+          ],
+          "request_sha256": "9cb92e31d62bc3859f42da48a375b3fc659e9c4f1f3a726231b91c599dc17503",
+          "response_sha256": "4fbc4144ae8b9b9bec4da01c35ddd6190c1c95b8275bf3e4f2e842c70debe3dc",
+          "decoy_bytes": 0,
+          "peer_bytes": 61470,
+          "wire_sha256": "d9e6bee47194df9ae9a94e6212f5922af80f5202acc54140bbaf65b469926d3e"
+        },
+        {
+          "cpu": "cortex-a53",
+          "selected_listener": 1,
+          "payload": 61466,
+          "limited_socket": true,
+          "send_requests": [
+            4,
+            61466,
+            59226
+          ],
+          "listener_fd": 4,
+          "accepted_fd": 5,
+          "send_returns": [
+            4,
+            2240,
+            -1
+          ],
+          "recv_returns": [
+            4,
+            35
+          ],
+          "events": [
+            "accept4",
+            "recvfrom",
+            "recvfrom",
+            "sendto",
+            "sendto",
+            "sendto"
+          ],
+          "request_sha256": "e28cf6c89ecb05b89ef0a1e5764c73c3fc3f65fe0aab56e68cc2cf87b76e3810",
+          "response_sha256": "c4440f9665af4c7a5cc48ba7a15144184a955911ef215ee740266ce5d7257123",
+          "decoy_bytes": 0,
+          "peer_bytes": 2244,
+          "wire_sha256": "c9e42baa700dbdbab50b1bf3ec3150eab0ed4e2c4cb3f756cb62363daf4b93eb"
+        }
+      ]
+    }
+  ],
+  "source_inputs_sha256": {
+    "proof/model-decoder/accepted_socket_machine.py": "e165b641f4ab49ee427c1c78ecc8088c2ca7150ab610257487b20ad07b8a22f2",
+    "proof/model-decoder/accepted_socket_vectors.py": "c78dab98a05dd2cd90bcd8fd145ddd92cedacb0337ab322539fd3b17097492e9",
+    "proof/model-decoder/check_accepted_socket.py": "ed1c219e57d064209df531ea630b4957f911588ea0438e9a6fbf1b5b0a845b8a",
+    "proof/model-decoder/accepted_socket_fixture.S": "c0da2a3b3850e933a7256cfc3da23148dedd6ce6611441a245d48fcf0cc6148d",
+    "proof/model-decoder/accepted-socket-layout.json": "09918215aae5284e298a9e840d9e7ffd96d737676b1c6c11bc3ce9e5ded0698b",
+    "proof/model-decoder/response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "capstone": "5.0.6",
+  "cryptography": "50.0.0"
+}

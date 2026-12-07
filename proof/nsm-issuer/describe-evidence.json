@@ -1,0 +1,1947 @@
+{
+  "checker_sha256": {
+    "check_describe.py": "bbd1994865ff99f6402890f4fd6b72d7e5a63e0448d54432ea3f8cfe57191d4f",
+    "describe_fixture.S": "064e496ad75ac1f335ec7886f0ebed235ed70da0a268bc7e7443fcffdcf2d4f3",
+    "describe_reply.py": "68f273a1f0c48e0b70f5b6c69be5b2f8cedf3cc4b638f27afacfbd6c93983840",
+    "describe_vectors.py": "07a3a60542cf971c5be3fff203a4b5491f342c20c10005590d6931a3a8128b4e"
+  },
+  "each_image": {
+    "controls": {
+      "close-descriptor-zero": {
+        "failed_obligation": "close opened fd",
+        "pc": "0xb13828"
+      },
+      "erase-returned-fields": {
+        "failed_obligation": "returned version",
+        "pc": "0xb14150"
+      },
+      "exclude-three-pcrs": {
+        "failed_obligation": "valid decoded fields rejected",
+        "pc": "0xb13788"
+      },
+      "free-request-as-response": {
+        "failed_obligation": "released buffer",
+        "pc": "0xb14184"
+      },
+      "lose-owned-module-pointer": {
+        "failed_obligation": "actual owned String header",
+        "pc": "0xb14140"
+      },
+      "lose-owned-set-root": {
+        "failed_obligation": "PCR set root",
+        "pc": "0xb14144"
+      },
+      "permit-only-four-or-more": {
+        "failed_obligation": "unproved next PC",
+        "pc": "0xb13788"
+      },
+      "return-success-on-rejection": {
+        "failed_obligation": "returned rejection error",
+        "pc": "0xb13830"
+      },
+      "write-loop-counter": {
+        "failed_obligation": "wipe value",
+        "pc": "0xb14164"
+      }
+    },
+    "machine": {
+      "ascii36.max32.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3086,
+          "pc_sha256": "777150df14b8d582ff4c472e55f1fc6991d40effce18c7a61e1a83a19bcc3a17",
+          "ro_bytes": 34,
+          "wire_bytes": 148,
+          "wire_witness_sha256": "a2622166289a90c3341b9a97af3fa0b26bbc85891e641b34eb17ee5e9a5f1623"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5832
+      },
+      "ascii39.max256.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2781,
+          "pc_sha256": "df4c54ee5826f6d2ddcba33e52992f52b4e019e5851f8d6e9fe068b82f6e21b2",
+          "ro_bytes": 34,
+          "wire_bytes": 149,
+          "wire_witness_sha256": "fbab7b51aaea4662f9675cc9624e72ceba9563a1a42c87ade133574b6cd55043"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5289
+      },
+      "ascii39.max256.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3120,
+          "pc_sha256": "aac7a91128d765259dacd3c5f84dd3b554bb7dc0f56ff3d53ec3ed34b902809e",
+          "ro_bytes": 34,
+          "wire_bytes": 152,
+          "wire_witness_sha256": "d01b4349a3cce654567ff891bae4357d8f0beed1805104b7f1febb0f6c634820"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5886
+      },
+      "ascii39.max3.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2748,
+          "pc_sha256": "eaefbe21a66f9e1ee2b965c26c82b38732f285cf220d2168b63d9e2984403b54",
+          "ro_bytes": 32,
+          "wire_bytes": 147,
+          "wire_witness_sha256": "46fa20064aca6b0c5d1c4ba0b753a09c4e46f18d3005e9dd61f73079b9a1430a"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5248
+      },
+      "ascii39.max3.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3087,
+          "pc_sha256": "a3a3ce2b6df44b923d19d952f6b5acbcf71d712ac38858db9664843672fed55e",
+          "ro_bytes": 32,
+          "wire_bytes": 150,
+          "wire_witness_sha256": "44feeb4b2d0d83a809c8912fa996d0a8a4eb39cb8f337de14d7651554d05fa4c"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5845
+      },
+      "ascii39.max32.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2738,
+          "pc_sha256": "cf275fc786c8b13775949192de278779d360e04a65f74ac85dc27a2beacdbe49",
+          "ro_bytes": 34,
+          "wire_bytes": 148,
+          "wire_witness_sha256": "58b8b1501a83d3977134f897163ced46f46e6f3a98f1cba0cd991442dfc0c32c"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5226
+      },
+      "ascii39.max32.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5871
+      },
+      "ascii8.max256.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2788,
+          "pc_sha256": "e13ec4bb56f6f103844d031e1f3d53c8c781a4b67323be0345572113d6494742",
+          "ro_bytes": 34,
+          "wire_bytes": 117,
+          "wire_witness_sha256": "4ef5c2437404da114f1e7a574eea0872e3894eb0542c9ba2d06069bc504020b3"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5165
+      },
+      "ascii8.max256.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3127,
+          "pc_sha256": "50f82754178576dfeb604468933781ed828d027b2a79cb20d6c643bd30b11a22",
+          "ro_bytes": 34,
+          "wire_bytes": 120,
+          "wire_witness_sha256": "535770f7fdf8fe1a3487f87b1fe7c071119446a1e7ba64078a2ccfcd51dde502"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5762
+      },
+      "ascii8.max3.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2755,
+          "pc_sha256": "ea0fd0315699f57e3b0f93ead6a3292843f49f68eb68f5199731c59dfae7e0ad",
+          "ro_bytes": 32,
+          "wire_bytes": 115,
+          "wire_witness_sha256": "1b194f73eb3a4b2e92c20d7afe372b1f8ae6fc0ddfd1c5526f2b4fd9f9be76b1"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5124
+      },
+      "ascii8.max3.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3094,
+          "pc_sha256": "0360b20d3e371ae4e008f79a41be39b8be11f51444e2c7f54f02b01f053a5424",
+          "ro_bytes": 32,
+          "wire_bytes": 118,
+          "wire_witness_sha256": "df511de99bd2c02a5eebfa9bd4eb67cd086492ef1b089a604ad48bbc5d131356"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5721
+      },
+      "ascii8.max32.keys0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "3e35f758133ac9e42a46ae00a2862c312ff2fee9dee88b7b8169166d9fc7050c",
+        "reply_decode": {
+          "instructions_and_cuts": 2745,
+          "pc_sha256": "e78399bd21b98021a8236cbc68c597dd5b06fcb94bc0ff4cec5646d5dabc98a7",
+          "ro_bytes": 34,
+          "wire_bytes": 116,
+          "wire_witness_sha256": "3c3d64fe28214d6591b734a2c37e4e24dfc183533d111066ef814e5476e0df43"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5102
+      },
+      "ascii8.max32.keys3": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3116,
+          "pc_sha256": "f58d621877ae829eb610e2b255677ff08900c272930146d2e8d331dd141c5969",
+          "ro_bytes": 34,
+          "wire_bytes": 119,
+          "wire_witness_sha256": "d48658beeff76d203ee65a6d25dcc66771fc1c44781fc0695dda03b5424e8316"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5747
+      },
+      "ordinary.open-path0.debug1": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 982,
+        "pc_sha256": "32e165abcd22c5467bc21a67a907a9c920b53a8ade9c63093a2a522d2fd11244",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5911
+      },
+      "ordinary.open-path1.debug0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 961,
+        "pc_sha256": "9614a975f1eebbd2d7a7b978a68a528fa87e0c77921fde2eba28980f1f3a34ce",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5888
+      },
+      "ordinary.open-path1.debug1": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 993,
+        "pc_sha256": "41c5931f60aeef3c0963ae0f13d960fbfa9b60e399552a9be411c6df53e5487a",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5928
+      },
+      "ordinary.open-path2.debug0": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 964,
+        "pc_sha256": "974586b96f18490b1eff3d1ada76ebdf464b94c616cc6e8b0921945b2ed95b5e",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5893
+      },
+      "ordinary.open-path2.debug1": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 996,
+        "pc_sha256": "964017487adeb12666a32cdc012821718f4f38939eaf1f56a8666d7744d5aa07",
+        "reply_decode": {
+          "instructions_and_cuts": 3109,
+          "pc_sha256": "7f2089e5084a0ba81778fd64e5465a252331e36aa0057d42de57ffdc9deababc",
+          "ro_bytes": 34,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2a5d7f98f535e69013dbdcbef05ce72a204aff7ad06c4867450c1b5ab59aaadf"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5933
+      },
+      "reject-empty-module": {
+        "accepted": false,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "free_buffer_2",
+          "free_buffer_1",
+          "entered_rejection",
+          "entered_owned_set_destructor",
+          "successful_close"
+        ],
+        "instructions_and_cuts": 741,
+        "pc_sha256": "72bc85b978b98f1eb426d6ecd8c721e77e86e8f6db79e36c4a654e2012286518",
+        "reply_decode": {
+          "instructions_and_cuts": 2637,
+          "pc_sha256": "cbbd571e9e9bedd401c9918edf0a7aaf85afbe60833a311bd3cfd54f2530fecf",
+          "ro_bytes": 34,
+          "wire_bytes": 108,
+          "wire_witness_sha256": "0f10d0f991d7ff6c09611c9186c1de00429a8eb4675de3e7703bd0381f7bfebc"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 4617
+      },
+      "reject-sha256": {
+        "accepted": false,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "entered_rejection",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "successful_close"
+        ],
+        "instructions_and_cuts": 806,
+        "pc_sha256": "0bd7718e289fc208b696bb1f62036b5b2a8c6b75272737103d3f1fd32916e42d",
+        "reply_decode": {
+          "instructions_and_cuts": 3097,
+          "pc_sha256": "62a88b1d47761fdec9d5e9ab586aed76d94fb778be805def856ec391c6aaae43",
+          "ro_bytes": 28,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "5de3cc253928ce40185bb2f1439f36090ce160932dffd0d4ccfee335aca3c325"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5582
+      },
+      "reject-sha512": {
+        "accepted": false,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "entered_rejection",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "successful_close"
+        ],
+        "instructions_and_cuts": 806,
+        "pc_sha256": "0bd7718e289fc208b696bb1f62036b5b2a8c6b75272737103d3f1fd32916e42d",
+        "reply_decode": {
+          "instructions_and_cuts": 3120,
+          "pc_sha256": "b7ae587868b1a4a6a0dfe7826136ca419f0635d9297f9500012c792be88d6f64",
+          "ro_bytes": 40,
+          "wire_bytes": 151,
+          "wire_witness_sha256": "2d287af0c84d5055fc8a3299621926f8268f568f9046482149cdcd79f6cca358"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5609
+      },
+      "reject-too-few-pcrs": {
+        "accepted": false,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "entered_rejection",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "successful_close"
+        ],
+        "instructions_and_cuts": 811,
+        "pc_sha256": "8ab910edec548670024b3a82ae16d83b3bad4625d8b1cd722a4bb2844c0fbc64",
+        "reply_decode": {
+          "instructions_and_cuts": 3087,
+          "pc_sha256": "a3a3ce2b6df44b923d19d952f6b5acbcf71d712ac38858db9664843672fed55e",
+          "ro_bytes": 32,
+          "wire_bytes": 150,
+          "wire_witness_sha256": "9b6b8cca1f8541777a592b5e44c2b5305b5773f493f587903ccf17821113fba1"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5579
+      },
+      "sample-length.full-leaf": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 1054,
+        "pc_sha256": "029f011e90c3e09cd68500979def6d614d2aa940d928afb93cfec66ca98ddb31",
+        "reply_decode": {
+          "instructions_and_cuts": 4529,
+          "pc_sha256": "76e24f0105f65c1e6f59eb7ad283e1c29cd63b1c826192166b3d109848930714",
+          "ro_bytes": 34,
+          "wire_bytes": 159,
+          "wire_witness_sha256": "a5aec70f6274d6fcf4c3c000586c359ef1003f91f334eb7026403d1fad5df9b0"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 8071
+      },
+      "versions-001": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3123,
+          "pc_sha256": "935980d8ff1e26079ef09ff7cc470dce5220a716ae5b0922696197b70cf3716f",
+          "ro_bytes": 34,
+          "wire_bytes": 152,
+          "wire_witness_sha256": "53bc12ee9760c20d8b65ced509b2e1cbd341702813fb6fed6c9fc35935337cab"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5885
+      },
+      "versions-002": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3126,
+          "pc_sha256": "28eddc27d314c1efe9c0bab86fefa751edf38b44ab1846e714d2cddb0ecf3959",
+          "ro_bytes": 36,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "6daf8e6373a6535c6ba3e5e85d89ec7a42fc8e33a1c46180855c783c4552e766"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5888
+      },
+      "versions-010": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3119,
+          "pc_sha256": "3f6db561e68e6f9ea657a81097f9fbda8c05e000f01ce48f958d5a891017e07d",
+          "ro_bytes": 34,
+          "wire_bytes": 152,
+          "wire_witness_sha256": "cd4c340bf5d8d622b05e1ba6e5dc02d3fbaa078c088f94c462661cd8b5d04ffd"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5879
+      },
+      "versions-011": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3133,
+          "pc_sha256": "5f29ae403c93eedac989da13c6770825e0f19933100bfeb4558ddd2f5beb3909",
+          "ro_bytes": 34,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "baf547be0e0402c3806859519daebf17d8c87a6170105870b1365e5a574ac57b"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5893
+      },
+      "versions-012": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3136,
+          "pc_sha256": "7d75dd151670ab63cc0dc6075435bfe71b5d8f46b36acfdca6121cacb1996ff1",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "8418749c79236581915938cba9aa69dd11c798c890b53a3ae6f4a33d6d93f3de"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5896
+      },
+      "versions-020": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3118,
+          "pc_sha256": "c68cc67e2af45342aa8b10bd78ab82186f90bdf0eaeab4e1665151bb309b78fe",
+          "ro_bytes": 36,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "fa27f438469cbd491a191e28f30cdb81314907766d96e212eef7c2d6f2916a18"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5876
+      },
+      "versions-021": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3132,
+          "pc_sha256": "86bc7ca6c764eae35063c4656a85698f9b9174a955875d6d7f1b1d1e0aed3933",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "66405f41bd450dd0995a37282bad8dd583e71e09372aab7ca388d348613275c7"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5890
+      },
+      "versions-022": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3135,
+          "pc_sha256": "976693d21178b09ae405ad563ab4c85cd2d7da89e5765ae2712821dd66523f62",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "3dc683415171434f68f8767a1a86e332ab936ad30ab91f782f5cd1f21e7e9482"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5893
+      },
+      "versions-100": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3115,
+          "pc_sha256": "fe3cd19f91c8293d0717e65cbb92de083e669f6eba4af7d53354899d7c5da2e2",
+          "ro_bytes": 34,
+          "wire_bytes": 152,
+          "wire_witness_sha256": "77ded71d15982303929e0919845b8c512f82bf6eb5d101b30f4a7396893dab21"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5873
+      },
+      "versions-101": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3129,
+          "pc_sha256": "f912523129ba821e823c08be43042b22ac3a5c9ce2f2f4c65954a6f4a483aa4a",
+          "ro_bytes": 34,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "287dd5a2595c9871903684f341d499e79e5289be480af4e3c0b0d83b98156822"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5887
+      },
+      "versions-102": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3132,
+          "pc_sha256": "c703aa7df05a0502c6ee7324286ab0cb00bf57009ff65817e9031e85c5337301",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "1fc8a1c6c9412c7c1fa90faa7a5c85bdc327a7946efafa7564d5058976ba9298"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5890
+      },
+      "versions-110": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3125,
+          "pc_sha256": "201ba5a09646ca9ecbcaa8b16cff42a7052d9551bbee176ceb6e2d9e38a495dc",
+          "ro_bytes": 34,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "669f131eb651e6cf0d7ef0fefb2d1dde5b8bae3505dcf5120e2a197da5f940ef"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5881
+      },
+      "versions-111": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3139,
+          "pc_sha256": "00bac7aec6bdbf15635651a5a149b7842bc1f1286961655202213efcf06092e0",
+          "ro_bytes": 34,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "f9a6b8ee511179f368ff5ace67061a1526cf657ef33815230e3ae2e2ef85b13e"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5895
+      },
+      "versions-112": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3142,
+          "pc_sha256": "f73d906f671e493a3b970a54d0a83b8ae1f2a449e87088c34e869b7dc26d2e5b",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "f072ba1bc1a9bfaef6d61e8073cb2ad574bc28d9a8dafec595935c0bc47f6bd4"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5898
+      },
+      "versions-120": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3124,
+          "pc_sha256": "6a59b54a25fa70ea3831f2c42d0505d523ebb8074bac272795039b6b819856e4",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "c82f6a6fa1005f9b40319da05cc02ab54d6fb4fe4b43f5c1a48ddcdc7c0244e2"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5878
+      },
+      "versions-121": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3138,
+          "pc_sha256": "f4d7e350fa60aaf644d139fbca6ca2fb54357377bb73ce95d55cef6966e96428",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "b23ef9d81b6375f8379ff23f6e380cf183d74b180dc75bd41d84180a8d94ca23"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5892
+      },
+      "versions-122": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3141,
+          "pc_sha256": "eaa641b28055d28df846025fe2371d10a1e79d352471660fd1af2de73438424c",
+          "ro_bytes": 36,
+          "wire_bytes": 156,
+          "wire_witness_sha256": "03107545903d5aa33c631687ed7c548743dafc7e35639f8d372effe5d024306a"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5895
+      },
+      "versions-200": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3110,
+          "pc_sha256": "7fe14bafbf7e16a9b493ad90c5814abb92caf43ff1207cd7415a22452ae68bc2",
+          "ro_bytes": 36,
+          "wire_bytes": 153,
+          "wire_witness_sha256": "4d76b98b52f424365c38ba46ccc4fe1cd20199a4cab4bcfd7c4bcd6b9f2aafa1"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5864
+      },
+      "versions-201": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3124,
+          "pc_sha256": "4522952088380bce1be3673dd19cfb05b96a9be177b3e9113452adba874731b2",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "fc4f5ae074b4af6a2e54033f90e65d1b56ae676d60d72e8e8787801d549f9354"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5878
+      },
+      "versions-202": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3127,
+          "pc_sha256": "3f94be99f9d42d65da3463871ed001e17821d69b2cb53a27d183a4d68e9c8349",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "0a59a65311f8bd96b64ea6ca95e77fb60e704cd9c9a16c1419fe050656dc9c2a"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5881
+      },
+      "versions-210": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3120,
+          "pc_sha256": "9aba343afa2bbf1660702837647a339939278c2159937b7b1b5c163dc06b0e7a",
+          "ro_bytes": 36,
+          "wire_bytes": 154,
+          "wire_witness_sha256": "3e0c767db226c9b54d0b5c75af53d6ccbfae10a34bd05289e75a4e24d332e7e0"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5872
+      },
+      "versions-211": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3134,
+          "pc_sha256": "d3e523874e0b2b7bea98a6a29eda6d006bec48d601d98253845691febde72bca",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "0f7efa9ec1694d9390480ed45f564c6d87d5c0d8d4047054677c9f0e543de98d"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5886
+      },
+      "versions-212": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3137,
+          "pc_sha256": "535d4cf5d4a2cf5a338fb8fb43966b4f137782a2c2fd0171acd885e0cd968726",
+          "ro_bytes": 36,
+          "wire_bytes": 156,
+          "wire_witness_sha256": "ceab49521d3658536c0efd2cd955c9ba3c2818e279b65cd9d39043fc33165ad0"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5889
+      },
+      "versions-220": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3119,
+          "pc_sha256": "c764b25e38fca32b8204dbf590b6ee145d1e5bb941d1539c874540222d529ffc",
+          "ro_bytes": 36,
+          "wire_bytes": 155,
+          "wire_witness_sha256": "96b61a243e69998b0979dfd7b3e9e10b315156e7a110755078dcc9bfc42f54ec"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5869
+      },
+      "versions-221": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3133,
+          "pc_sha256": "852a8b3fd2e5b4af745b89dde5605dbd3efd85bf74b53743d9a0daebdf76cbf5",
+          "ro_bytes": 36,
+          "wire_bytes": 156,
+          "wire_witness_sha256": "8a0dd865a990cfe48536acecc0daa2d654ddefe1ecdb9e016e6cb993b5787b16"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5883
+      },
+      "versions-222": {
+        "accepted": true,
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "injected_DescribeNSM_CBOR",
+          "owned_module_allocate",
+          "pcr_node_allocate",
+          "free_buffer_2",
+          "free_buffer_1",
+          "release_module",
+          "entered_owned_set_destructor",
+          "release_pcr_node",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 950,
+        "pc_sha256": "6846581b2af5081d8bbf9fbd49396e5318712da72e1c369e279ca892cfd57701",
+        "reply_decode": {
+          "instructions_and_cuts": 3136,
+          "pc_sha256": "94bf99e7e652c69ea09451c5fc36651c5f1df42e1652248802c41d13e6859a20",
+          "ro_bytes": 36,
+          "wire_bytes": 157,
+          "wire_witness_sha256": "52b16ec3a8fba06c3bbf81bf3566b789ac2765aa1a14d6e95bc94d3e1d4790af"
+        },
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        },
+        "symbolic_checks": 5886
+      }
+    },
+    "qemu": {
+      "JSON": {
+        "accepted": false,
+        "sha256": "e22554f269da32e9309fdd4ebd7f74db72702fe1fb90997b7118accfc1ebef7f",
+        "wire_bytes": 192
+      },
+      "SHA256": {
+        "accepted": false,
+        "sha256": "ad8972c22330ad848c5aced8db753cb314a5c1840b6d4948fe681a0105dccbb7",
+        "wire_bytes": 116
+      },
+      "SHA512": {
+        "accepted": false,
+        "sha256": "9e3e658af484fdf3a68ec8b4c33d609dd5a489dfbdf68c354b97a9eab7c7b3e3",
+        "wire_bytes": 116
+      },
+      "UTF8-and-mixed-version-widths": {
+        "accepted": true,
+        "sha256": "37bd3a6256baca381ed0e470b9685d1de37b7405d5bf486a73f36df9ea1da614",
+        "wire_bytes": 126
+      },
+      "canonical-locked": {
+        "accepted": true,
+        "sha256": "e11f9f485516e606c1bb8a18fa8807f0ad9f2903cf2f48eda8836debe14dfc35",
+        "wire_bytes": 148
+      },
+      "canonical-minimum": {
+        "accepted": true,
+        "sha256": "fb5274b3b5830032d655eb424022bc361588c9c821f1577a29c2abb2233c8b33",
+        "wire_bytes": 115
+      },
+      "canonical-u16-maximum": {
+        "accepted": true,
+        "sha256": "0aab328fb81ea6ab03d5204fbfc543008135fa2a1398c8575a1bae059a7ed98d",
+        "wire_bytes": 117
+      },
+      "duplicate-field": {
+        "accepted": false,
+        "sha256": "dfdc267ffe4909baf90ef991fa10fb7d0753dc470ab8933dc792d6bb96f0c99f",
+        "wire_bytes": 162
+      },
+      "empty-module": {
+        "accepted": false,
+        "sha256": "dbf27371a0a80787c429d4265b32529a9bc3b9c9c0926b77ebd494e9f9ea013c",
+        "wire_bytes": 108
+      },
+      "few-pcrs": {
+        "accepted": false,
+        "sha256": "ce1bfa290054546fa984c31aa1664a6df2504bf8c1228f5373eb78a0c45ea9cb",
+        "wire_bytes": 115
+      },
+      "invalid-UTF8": {
+        "accepted": false,
+        "sha256": "0ddb3019630aeedec35b92b77c79e28499f9dfde240333410eebea25d1cf7423",
+        "wire_bytes": 148
+      },
+      "missing-required-field": {
+        "accepted": false,
+        "sha256": "8571add41761baa55072440dd62bf3b95ef4fae9c36beb80e44f98d9402b5038",
+        "wire_bytes": 148
+      },
+      "nonminimal-CBOR-integer": {
+        "accepted": true,
+        "sha256": "726cf3b0c4e6d821aa8fed0936e58b085cced5c30dd9ebfd3540f1b095baa8dd",
+        "wire_bytes": 149
+      },
+      "reordered-CBOR-map": {
+        "accepted": true,
+        "sha256": "acbf20899d679db1ab70dd5ed9f9fbd21c69d1082056acad563395fb1c1ab69b",
+        "wire_bytes": 148
+      },
+      "sample-module-id": {
+        "accepted": true,
+        "sha256": "284eab725217ce459760e02c22da11447e520720dc40edffd441fef8186f31bb",
+        "wire_bytes": 159
+      },
+      "trailing-byte": {
+        "accepted": false,
+        "sha256": "3dc49f9655a05d78f9164d646f2de75562762db81029451d1d4d272fb212cfae",
+        "wire_bytes": 149
+      },
+      "truncation": {
+        "accepted": false,
+        "sha256": "8d967850a25992e4edee04c5f558a2e12fb7e97874811d1f17cfb269180299cd",
+        "wire_bytes": 147
+      }
+    }
+  },
+  "elf_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "predecessor_receipts": {
+    "probe-evidence.json": "5f37f2f6fe7aef12620e7cba98a326a54343edaf13cc0a074a1442c7d572573c",
+    "response-evidence.json": "c23628f6a5f230d59ec3d0e31c1e59c373f47f128a536999a6372224d4069802"
+  },
+  "schema": 1,
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+  },
+  "versions": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  }
+}

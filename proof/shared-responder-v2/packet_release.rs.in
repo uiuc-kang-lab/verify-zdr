@@ -1,0 +1,21 @@
+// Both permitted grant types enforce the existing complete packet match. This
+// private trait lets the same response-sealing implementation consume either one.
+trait PacketRelease {
+    spec fn grant(&self)->ExternalGrant;
+    fn release_record(self,owner:Label,session:Session,first:&[u8;48],second:&[u8],wire:&[u8],opened:&[u8])->(out:Option<Vec<u8>>)
+        ensures ({let g=self.grant();
+            &&& out.is_some()==(g.who()==owner && g.binding()==session && g.transcript()==seq![first@,second@]
+                && g.wire()==wire@ && g.request()==opened@)
+            &&& out matches Some(r) ==> r@==g.record()
+        });
+}
+impl PacketRelease for ExternalGrant{
+    spec fn grant(&self)->ExternalGrant{*self}
+    fn release_record(self,owner:Label,session:Session,first:&[u8;48],second:&[u8],wire:&[u8],opened:&[u8])->Option<Vec<u8>>
+    {self.release(owner,session,first,second,wire,opened)}
+}
+impl<'run> PacketRelease for enrollment::CertifiedGrant<'run>{
+    spec fn grant(&self)->ExternalGrant{self.grant()}
+    fn release_record(self,owner:Label,session:Session,first:&[u8;48],second:&[u8],wire:&[u8],opened:&[u8])->Option<Vec<u8>>
+    {self.release(owner,session,first,second,wire,opened)}
+}

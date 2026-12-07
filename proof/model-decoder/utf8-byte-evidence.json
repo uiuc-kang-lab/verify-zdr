@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "verification_inputs": {
+    "src/tokenizer_decode.rs": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+    "models/tokenizer/offsets.bin": "2458ea59d55269abd734d7db37ada3b38563c13796a62c8c9bfc752c7b864a03",
+    "models/tokenizer/bytes.bin": "4e3242346035668c802100111e09ede417620d50a60fe016571e4c484b9dab58",
+    "proof/model-decoder/check_utf8_byte_step.py": "074ef262d643a7840a11bb5bf9a06be7f4d3ed31e49d8ab37953afdc0c963de5",
+    "proof/model-decoder/utf8_byte_machine.py": "eab201e97f2a5841927571146dcce46ba05366164ffd889c9f647e5bac644ff8",
+    "proof/model-decoder/utf8_byte_source.py": "bce7050634381aed0c751ea310b0859c02e406e46d077bb64ec989fa34f63c7d",
+    "proof/model-decoder/utf8_push_vectors.py": "123fcafc931983a86af265a16fadce6681a1528fca4de62ec54ea55847f0eb5b",
+    "proof/model-decoder/utf8_push_fixture.S": "25b959197fa03ad97dd8fa307889c07f2f8467fe523973e1a16d2c36c5352ac2",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "z3": "4.16.0",
+    "qemu": "10.0.13"
+  },
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "native_report_sha256": "3c7817be2574fe327864629af22ac34fa7909727cea8412f5c446a1d62172720",
+      "qemu_report_sha256": "2d1656ac354f1f9685e231efd56c7f9b5828e297d5d1f3dd504f61b48a2d06cc"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "native_report_sha256": "e9bcad9932decf71d41887c4526e6889f48f49b624afd01987e022e2b69b0a81",
+      "qemu_report_sha256": "23f50a903d5c5dc391f6459eb36660cb1672fee052cc27edf79694d2dd7a86d0"
+    }
+  },
+  "common_machine_results": {
+    "push_sha256": "2b8feea6ead20ab99d5682e2f56c8b621a6251ba955ce59c300c2cd44e8c72a5",
+    "source_sha256": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+    "header": "0xb3d964",
+    "exits": {
+      "append": "0xb3db20",
+      "insufficient_capacity": "0xb3dbc4",
+      "no_output_backedge": "0xb3d954",
+      "bounds_panic": "0xb3dbf4"
+    },
+    "native_cut_instructions": 119,
+    "native_goals": {
+      "legal_input": "sat",
+      "no_output_backedge": "sat",
+      "append": "sat",
+      "insufficient_capacity": "sat",
+      "ordinary_token_setup": "unsat",
+      "complete_and_exclusive": "unsat",
+      "panic_unreachable": "unsat",
+      "capacity_partition": "unsat",
+      "reference_output_extent": "unsat",
+      "no_output_backedge.safe_addresses": "unsat",
+      "no_output_backedge.pending": "unsat",
+      "no_output_backedge.scratch": "unsat",
+      "no_output_backedge.live_length": "unsat",
+      "no_output_backedge.next_valid": "unsat",
+      "no_output_backedge.frame": "unsat",
+      "no_output_backedge.empty": "unsat",
+      "append.safe_addresses": "unsat",
+      "append.pending": "unsat",
+      "append.scratch": "unsat",
+      "append.live_length": "unsat",
+      "append.next_valid": "unsat",
+      "append.frame": "unsat",
+      "append.capacity": "unsat",
+      "insufficient_capacity.safe_addresses": "unsat",
+      "insufficient_capacity.pending": "unsat",
+      "insufficient_capacity.scratch": "unsat",
+      "insufficient_capacity.live_length": "unsat",
+      "insufficient_capacity.next_valid": "unsat",
+      "insufficient_capacity.frame": "unsat"
+    },
+    "semantic_controls": {
+      "wrong_setup_replacement_prefix": "sat",
+      "allow_overlong_e0": "sat",
+      "allow_surrogate_ed": "sat",
+      "allow_overlong_f0": "sat",
+      "allow_above_unicode_f4": "sat",
+      "change_replacement_last_byte": "sat",
+      "drop_invalid_reconsideration": "sat",
+      "write_outside_pending": "sat",
+      "reject_exact_capacity": "sat"
+    }
+  },
+  "common_qemu_results": {
+    "profiles": {
+      "max": 25416,
+      "cortex-a53": 25416
+    },
+    "legal_initial_prefixes": 27,
+    "all_byte_values": 256,
+    "observation_sha256": "cf62ea8b982600a1c94ed414c2e9e1ef3dd1b1091a3bd7e03eced14c89b562bd"
+  }
+}

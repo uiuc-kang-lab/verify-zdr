@@ -1,0 +1,106 @@
+{
+  "article_sha256": {
+    "book.rs": "b19965755322d7e1e4ec31b265078b0b423f59de219e9bac9a84d470c8894a17",
+    "check.py": "328f40fbf30da65f2cff7204eb92a31ee1fc66a9842b0561763014aefbd9f64d",
+    "guard.rs": "0f382c0b69ec736127eff1a6e52e791574825338acf9f0fdd6da4ed2f08a40bd",
+    "replay.rs": "8a73f4bb8bcbf9892b1f611e5a44cba3412e88e8a186824b8221cd9cf211e06e",
+    "vectors.rs": "6a5a207e6075a513adbdfab3acee9ba739b495f216692633fcdad9dad9d8914e"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "negative_controls": [
+    "transfer_despite_foreign_pin",
+    "revive_retired_epoch_identifier",
+    "retain_old_owner_on_handoff",
+    "record_clear_as_allocation_generation",
+    "allow_admission_by_another_principal",
+    "miss_intermediate_generation_before_source",
+    "fail_to_consume_granted_epoch",
+    "ignore_foreign_worker_in_executable_guard",
+    "certify_earlier_cut_using_future",
+    "accept_previous_allocation_to_wrong_owner"
+  ],
+  "parent_modules_sha256": {
+    "proof/retired-epoch-handoff/alias.rs": "c4fa54f1ce3f210bb8b1375755a50432fb19b1ececc65700e7edcfc2dd0fa5c8",
+    "proof/retired-epoch-handoff/ledger.rs": "05cd7efbb068ec39177bf1929ea497b1302e761eafd2783ea48c5326e2f6251b",
+    "proof/retired-frame-translations/translations.rs": "297a2af7729bae1da9cc077281a44bafe88766062d6d846a91d32561e466f536"
+  },
+  "parents_sha256": {
+    "proof/retired-epoch-handoff/evidence.json": "a925fefa107ec93ab10005f674edfb643c6863f1e0a0b29c2f598474b4203430",
+    "proof/retired-frame-translations/evidence.json": "8b1aada3323ee754a9b4596941acc59d3f8b714d8b23c04c15bc9f21ba4631a1"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "interleaved-epoch-custody-v1",
+  "scope": {
+    "arbitrary_stops": "book::every_prefix",
+    "complete_active_workers_and_frames_required": true,
+    "deployed_worker_history_observed": false,
+    "eventual_disposition": false,
+    "executable_guard": "guard::check",
+    "failed_operations_preserve_book": true,
+    "foreign_live_epoch_blocks_shared_pfn": true,
+    "generation_is_common_allocation_position": true,
+    "generation_lineage": "book::exact_incarnation",
+    "generation_monotonicity": "book::monotone",
+    "joint_disposal_of_concurrently_shared_frame": false,
+    "non_replay": "book::cannot_replay",
+    "owner_and_generation_from_enrollment": true,
+    "per_byte": "book::transfer_byte",
+    "physical_erasure": false,
+    "pre_handoff_stage1_horizon_only": true,
+    "requires_faithful_cuts_and_external_custody": true,
+    "requires_other_private_material_disposition": true,
+    "safe_deployment_reassignment": false,
+    "snapshot_correspondence": "guard::corresponds",
+    "state_machine": "book::step",
+    "subsequent_principal": "book::next_owner",
+    "temporal_exclusion": "replay::timed_exclusion",
+    "two_cpu_existence": "guard::quiet_witness",
+    "whole_original_interval_qualified": true
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "framed": {
+      "accepted_epoch_guards": 1536,
+      "foreign_pin_or_stopped_cut_rejected": 7668,
+      "old_native_grant_stale_on_later_tape": 512,
+      "rejected_identity_or_claim_variations": 3584,
+      "successive_generations_same_numeric_lease": 512
+    },
+    "original": {
+      "accepted_epoch_guards": 1536,
+      "foreign_pin_or_stopped_cut_rejected": 7668,
+      "old_native_grant_stale_on_later_tape": 512,
+      "rejected_identity_or_claim_variations": 3584,
+      "successive_generations_same_numeric_lease": 512
+    }
+  },
+  "verified": 50
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "scope": "Clean historical source rebuilds of both complete proof-selected ELF files.",
+  "profiles": {
+    "original": {
+      "profile": "original",
+      "source_revision": "3e0d1b273e13c2bdf89dd61f09420a4d40e2971e",
+      "patched_source_tree": "92b54e0e93625ada2b03ed5692152df053897c13",
+      "host": {
+        "os": "Linux",
+        "machine": "x86_64"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "tee/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--release",
+        "--target",
+        "aarch64-unknown-linux-musl",
+        "-p",
+        "confined-nitro",
+        "--no-default-features",
+        "--features",
+        "service",
+        "--bin",
+        "nitro-service"
+      ],
+      "tools": {
+        "rustc": [
+          "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+          "binary: rustc",
+          "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+          "commit-date: 2026-11-09",
+          "host: x86_64-unknown-linux-gnu",
+          "release: 1.100.0",
+          "LLVM version: 23.1.5"
+        ],
+        "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+        "cc": [
+          "Debian clang version 19.1.7 (3+b1)",
+          "Target: x86_64-pc-linux-gnu",
+          "Thread model: posix",
+          "InstalledDir: /tmp/zdr-apt/root/usr/lib/llvm-19/bin"
+        ],
+        "linker_sha256": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+      },
+      "inputs_sha256": {
+        "experiments/static-sha256/service-profile-evidence.json": "85a46a874bea118ba816c8349c3ecdbd2e07a4f894910d9b8b6ffa9f30afb68a",
+        "experiments/static-sha256/framing-profile-evidence.json": "552f29767e965b55366cf7ff84426d9ce2cd2d04b1495799db54a0fe7fe92fb3",
+        "experiments/static-sha256/candidate.patch": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+        "experiments/static-sha256/profile_rustc.py": "62888ee9d1c087b3ae377e8bc93dbd629b5d02a13812f8939441337d61e1bbf9",
+        "experiments/static-sha256/service-profile.json": "411b494490ae68fb365b0d7fefd1d9077178a9278dd066dbb4fbda032a424c1f",
+        "experiments/static-sha256/rebuild_selected.py": "78a10d81b17e718b0265b856319ad145c2c30fd83e778aa064bde7925c7f6f1a"
+      },
+      "cargo_lock_sha256": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+      "build_log_sha256": "6111c6b4c0710578860a7ac06e4f983187420e42a1196ac1d61900500a15f73c",
+      "artifact": {
+        "path": "target/aarch64-unknown-linux-musl/release/nitro-service",
+        "bytes": 10446184,
+        "sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+      },
+      "operator_approved": false,
+      "nitro_hardware": false
+    },
+    "framed": {
+      "profile": "framed",
+      "source_revision": "8fa4bc66f97e42e260d6318de1d5e1a1e2bdf611",
+      "patched_source_tree": "48c1006bb8de155e193e53126e508801519764df",
+      "host": {
+        "os": "Linux",
+        "machine": "x86_64"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "tee/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--release",
+        "--target",
+        "aarch64-unknown-linux-musl",
+        "-p",
+        "confined-nitro",
+        "--no-default-features",
+        "--features",
+        "service",
+        "--bin",
+        "nitro-service"
+      ],
+      "tools": {
+        "rustc": [
+          "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+          "binary: rustc",
+          "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+          "commit-date: 2026-11-09",
+          "host: x86_64-unknown-linux-gnu",
+          "release: 1.100.0",
+          "LLVM version: 23.1.5"
+        ],
+        "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+        "cc": [
+          "Debian clang version 19.1.7 (3+b1)",
+          "Target: x86_64-pc-linux-gnu",
+          "Thread model: posix",
+          "InstalledDir: /tmp/zdr-apt/root/usr/lib/llvm-19/bin"
+        ],
+        "linker_sha256": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+      },
+      "inputs_sha256": {
+        "experiments/static-sha256/service-profile-evidence.json": "85a46a874bea118ba816c8349c3ecdbd2e07a4f894910d9b8b6ffa9f30afb68a",
+        "experiments/static-sha256/framing-profile-evidence.json": "552f29767e965b55366cf7ff84426d9ce2cd2d04b1495799db54a0fe7fe92fb3",
+        "experiments/static-sha256/candidate.patch": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+        "experiments/static-sha256/profile_rustc.py": "62888ee9d1c087b3ae377e8bc93dbd629b5d02a13812f8939441337d61e1bbf9",
+        "experiments/static-sha256/service-profile.json": "411b494490ae68fb365b0d7fefd1d9077178a9278dd066dbb4fbda032a424c1f",
+        "experiments/static-sha256/rebuild_selected.py": "78a10d81b17e718b0265b856319ad145c2c30fd83e778aa064bde7925c7f6f1a"
+      },
+      "cargo_lock_sha256": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+      "build_log_sha256": "6da9b7ad3d372a7742d6fb2426d3d9faf12ee521f4ca276b0046b131b0098a60",
+      "artifact": {
+        "path": "target/aarch64-unknown-linux-musl/release/nitro-service",
+        "bytes": 10446176,
+        "sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+      },
+      "operator_approved": false,
+      "nitro_hardware": false
+    }
+  },
+  "negative_control": {
+    "CARGO_PROFILE_RELEASE_STRIP": "symbols",
+    "profile": "original",
+    "observed_full_sha256": "d4fcf71a76ce281f45ad47d95edb7ee1d7fae72ad963a5176518c790cccfa449",
+    "exit_code": 1,
+    "receipt_written": false
+  },
+  "logs": {
+    "file": "selected-build-logs.tar.gz",
+    "sha256": "3b0cea44e3a5db42ed1b645994158059580dbd3e930d16cfdbbc400963090fcf",
+    "bytes": 4226
+  }
+}

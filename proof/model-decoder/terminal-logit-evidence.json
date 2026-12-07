@@ -1,0 +1,386 @@
+{
+  "proof_source_commit": "ba0e7e0ec361007689b03495891060dfc2727d27",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "receipts_sha256": {
+        "formal": "c7b8a6a37b7d3a8aafda0d97bf3833357885375f3e896a3c10a52ee46824cfdf",
+        "classes": "c08efad9cb31e820d61cb315b40987e3b6ff9d30f14d1759d95959e2c59fa3c1",
+        "checkpoint": "1e86c15e04e5f73f332da4e9419b8b2c1362c4ad43f83852ba21dc1ed59c97aa"
+      },
+      "special_values": {
+        "max": {
+          "words": 151936,
+          "distinct_class_masks": 256,
+          "output_sha256": "7ca109e7ab875835f0eb1a0846c2f88e909477423ecb33c46bc1059345880fb8"
+        },
+        "cortex-a53": {
+          "words": 151936,
+          "distinct_class_masks": 256,
+          "output_sha256": "7ca109e7ab875835f0eb1a0846c2f88e909477423ecb33c46bc1059345880fb8"
+        }
+      },
+      "checkpoint": {
+        "max": {
+          "token": 17,
+          "hidden_sha256": "23881d194dda656ece800dbc23a606ea308639aa1dbe162012496efb26cc967d",
+          "normalized_sha256": "c605e1fea9388be691f2264020a1e46bd5e5ddb17cca57137da9d251cb76b04f",
+          "logits_sha256": "5a4aa165c36d2d1956c1439a38c180628dccf89e79c87ceef61ed22ff19f2342",
+          "normalized_words": 1024,
+          "raw_matrix_words": 151936,
+          "public_logit_words": 151936
+        },
+        "cortex-a53": {
+          "token": 151935,
+          "hidden_sha256": "498a19c92fb53abad100d25c4170709f748d93fd2a8424977ea8f90d1862e76c",
+          "normalized_sha256": "db986bc707a535ad9c829f6e54cea74aa6692d83e420237a0710cee7bc9f2bd8",
+          "logits_sha256": "057996b27e37c3429cca20d8993bc6479bdbb90874028cc8430676472d9e846f",
+          "normalized_words": 1024,
+          "raw_matrix_words": 151936,
+          "public_logit_words": 151936
+        }
+      }
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "receipts_sha256": {
+        "formal": "03cec78daf2e5805b6c7e8af611d27d9a09c01107b8a0176698e8dc38b152dd8",
+        "classes": "690b2c887eee2f294fd85070271c358e0dcf56ee4d056170e3341efc419c5784",
+        "checkpoint": "d4514bd33339b9f595e3225f595965b2c1817bf11f064c5576c8bef444654cdd"
+      },
+      "special_values": {
+        "max": {
+          "words": 151936,
+          "distinct_class_masks": 256,
+          "output_sha256": "7ca109e7ab875835f0eb1a0846c2f88e909477423ecb33c46bc1059345880fb8"
+        },
+        "cortex-a53": {
+          "words": 151936,
+          "distinct_class_masks": 256,
+          "output_sha256": "7ca109e7ab875835f0eb1a0846c2f88e909477423ecb33c46bc1059345880fb8"
+        }
+      },
+      "checkpoint": {
+        "max": {
+          "token": 17,
+          "hidden_sha256": "23881d194dda656ece800dbc23a606ea308639aa1dbe162012496efb26cc967d",
+          "normalized_sha256": "c605e1fea9388be691f2264020a1e46bd5e5ddb17cca57137da9d251cb76b04f",
+          "logits_sha256": "5a4aa165c36d2d1956c1439a38c180628dccf89e79c87ceef61ed22ff19f2342",
+          "normalized_words": 1024,
+          "raw_matrix_words": 151936,
+          "public_logit_words": 151936
+        },
+        "cortex-a53": {
+          "token": 151935,
+          "hidden_sha256": "498a19c92fb53abad100d25c4170709f748d93fd2a8424977ea8f90d1862e76c",
+          "normalized_sha256": "db986bc707a535ad9c829f6e54cea74aa6692d83e420237a0710cee7bc9f2bd8",
+          "logits_sha256": "057996b27e37c3429cca20d8993bc6479bdbb90874028cc8430676472d9e846f",
+          "normalized_words": 1024,
+          "raw_matrix_words": 151936,
+          "public_logit_words": 151936
+        }
+      }
+    }
+  },
+  "source_inputs_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_heads.py": "32deaafec0d5d1d68280b3e0f7776a247462f9c6799312bc22e16fdb61c49cef",
+    "proof/model-decoder/check_kv.py": "ea50041741f16cec8a108c65acbd0a01946ef2740985c695a666f4f0b1ece37f",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_matvec.py": "ec6b02df56a7ac658b4dd794c341cc11a0cc443cefaaf5890536ea24948765c3",
+    "proof/model-decoder/check_norm_body.py": "ac24e9ec6c36883765a790bc233d63c3c48c4abd89e6536fd0b287f8c1e71b0c",
+    "proof/model-decoder/check_norm_call.py": "80b5cabc29740cd755a2d12e75b28917d242a1e9f8dc966947aa0ddb15f53c05",
+    "proof/model-decoder/check_norm_sqrt.py": "307da5dcc15ae63ff6d54a5bc0d4c3230c1dddb612e99e2eb2ff85b703f9ccfd",
+    "proof/model-decoder/check_terminal_logits.py": "9da088441571e9f55958885e8052985e7f089ee45a9ccee6923614a0f8c1099a",
+    "proof/model-decoder/embedding-layout.json": "aef1414658c92f26c0752cf11aa7a19149609c1ecb985713580bc2508eab889b",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_fixture.S": "6c7442cde2c1efa3b2abac0cdb4718cd01d6724f89d5bcf147c8aa1a6243888b",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/head_path.py": "5bfe42d3cbb512c50cb69dcac175e4cd1759c1e59b133f3794c82f0b992cdecc",
+    "proof/model-decoder/kv_copy.py": "768c8a09789467fdc6e74b95be3eb2c694c0b7031616bf79be0f15147767e4dc",
+    "proof/model-decoder/kv_cuts.py": "69cc08d0b23efdab4b13a799d819d8a88ff0ae4ec367d00e856050d1d273acc7",
+    "proof/model-decoder/large_zero.py": "38e2126fde85127b930e5b283e9bdc1a5fcaa6e1780add37fa65e64555410c8f",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/logit_calls.py": "642f221c740a4fccf39398678412d06ea03698b07c438e5f9b372bc454626190",
+    "proof/model-decoder/logit_class_vectors.py": "4aa022a4c845c7a2d837022ada8e0ebb6ba233e7b2bf2399d80817811753177c",
+    "proof/model-decoder/logit_classes_fixture.S": "26e07e15185f9b11f53b2734656d838420520d07057e68f89a0dd976cba0b7ea",
+    "proof/model-decoder/logit_geometry.smt2": "b539bf1b376113f3ba4ecdbc8757c0a3563d222023843f4fe3fa4406342f297a",
+    "proof/model-decoder/logit_return.py": "c4b65f1911b1a8e05f9f0edc8f1b756aba46a781f749bc99bc961b0a9239f952",
+    "proof/model-decoder/logit_vectors.py": "343bee560814953748643e56828f7c1efb6ac8669d0cd0c809bde4bfed0300e3",
+    "proof/model-decoder/matvec-layout.json": "c53cf7aa51524f4ab531a9ca74704489b1bc883235b9c3a2bdde188e4f3f71b8",
+    "proof/model-decoder/matvec_caller.py": "10fdd80af32f6eae025e589ac18aff01936bd53e782ee61ae0bd6bc80e93db2b",
+    "proof/model-decoder/matvec_machine.py": "451124533bf4305171003c77460cf16687a85e8ee640781bcbd1cf8ecbdc4d89",
+    "proof/model-decoder/matvec_vectors.py": "b960d34b8378521daae8915159f7fd3f5370719d1f236e6a828e62802cd81d92",
+    "proof/model-decoder/norm-call-layout.json": "5ef29478f0ec20ff6c61e208764e4b6de7fad02dc1596e5ced16ea92be96d910",
+    "proof/model-decoder/norm-sqrt-layout.json": "4c6be3cdce9ecf66bfd02bc4f3e1501c995e038a7a9fb312e0565a822a57177a",
+    "proof/model-decoder/norm_body.py": "f09f69cc7251fe8dd34c8577d93681e3054c9b96502ad2f4159bc9c151537994",
+    "proof/model-decoder/norm_call_path.py": "bb5cd21c33bcca9406afec13958d83daf762ef1f550fe1439ba6fb0decd87ea9",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/norm_fp.smt2": "3f041b080fb03702426daf7b47559888e4b323499e850b1c64d3221df4d81e05",
+    "proof/model-decoder/norm_reference.py": "085e0f3f8a1cc009a1053c7e4e78f71e4204d0c837b2af49e1c3883e56fcb7cd",
+    "proof/model-decoder/norm_sqrt.py": "c920e626f13452f23e257760c6af0e56c2f3a765e34d95f9d6bbe23fc0159508",
+    "proof/model-decoder/output_projection.py": "bc662373ac7c359611951127b1d94743859ab4be4f2b991c03f0f088cf323229",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/output.rs": "0b2e6f8be55e917558c731ee097bb4ee8cd2b65f0202ee6d31658869e2b0e89d",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc"
+  },
+  "model": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "clang_command": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+  },
+  "proof": {
+    "source_sha256": {
+      "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+      "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+      "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+      "src/output.rs": "0b2e6f8be55e917558c731ee097bb4ee8cd2b65f0202ee6d31658869e2b0e89d",
+      "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+      "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+      "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc"
+    },
+    "symbols_sha256": {
+      "model_step": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7",
+      "matvec": "f1b41c1ca96134829f2c62275f91b346d425c4b3598a92830a8a49e7b61112c5",
+      "norm": "4aed6deb3826fef7d8d2d948f13cb7a00987024fa6167c0a63b9e846e94a5e29",
+      "sqrtf": "37222278da7b12ea4398cea75a953f8a5f482004d4c68434ab9b8a649a4d0ac4"
+    },
+    "terminal_entry": "0xb3f28c",
+    "calls": {
+      "norm": {
+        "all_guards": "unsat",
+        "abi_and_link": "unsat",
+        "descriptor": "unsat",
+        "only_descriptor_writes": "unsat",
+        "caller_sp": "unsat",
+        "uses_original_weight_fields": "unsat"
+      },
+      "matvec": {
+        "all_guards": "unsat",
+        "abi_and_link": "unsat",
+        "descriptor": "unsat",
+        "only_descriptor_writes": "unsat",
+        "caller_sp": "unsat",
+        "original_logits_and_weight_fields": "unsat"
+      }
+    },
+    "norm": {
+      "positive_zero_serial_fold": true,
+      "regularized_argument": true,
+      "all_bf16_output_words": true,
+      "sqrt_called_once": true,
+      "ordered_loop_counts": true,
+      "original_return": true,
+      "preserved_registers": true,
+      "complete_read_footprint": true,
+      "complete_write_footprint": true
+    },
+    "norm_execution": {
+      "instructions_executed_in_norm": 23082,
+      "distinct_instructions": 82,
+      "reduction_iterations": 128,
+      "output_iterations": 1024
+    },
+    "norm_arithmetic": [
+      "add_nan",
+      "add_numeric",
+      "mul_nan",
+      "mul_numeric",
+      "div32_nan",
+      "div32_numeric",
+      "multiply_order",
+      "bf16_assembly",
+      "width_conversion"
+    ],
+    "norm_trace": {
+      "ordered_reduction": "unsat",
+      "sqrt_argument": "unsat",
+      "all_outputs": "unsat"
+    },
+    "sqrt": {
+      "bitvector_queries": {
+        "all_input_classes": "unsat",
+        "signed_zero": "unsat",
+        "exceptional": "unsat",
+        "positive_infinity": "unsat",
+        "positive_domain": "unsat",
+        "normalized": "unsat",
+        "subnormal_leading_0": "unsat",
+        "subnormal_leading_1": "unsat",
+        "subnormal_leading_2": "unsat",
+        "subnormal_leading_3": "unsat",
+        "subnormal_leading_4": "unsat",
+        "subnormal_leading_5": "unsat",
+        "subnormal_leading_6": "unsat",
+        "subnormal_leading_7": "unsat",
+        "subnormal_leading_8": "unsat",
+        "subnormal_leading_9": "unsat",
+        "subnormal_leading_10": "unsat",
+        "subnormal_leading_11": "unsat",
+        "subnormal_leading_12": "unsat",
+        "subnormal_leading_13": "unsat",
+        "subnormal_leading_14": "unsat",
+        "subnormal_leading_15": "unsat",
+        "subnormal_leading_16": "unsat",
+        "subnormal_leading_17": "unsat",
+        "subnormal_leading_18": "unsat",
+        "subnormal_leading_19": "unsat",
+        "subnormal_leading_20": "unsat",
+        "subnormal_leading_21": "unsat",
+        "subnormal_leading_22": "unsat",
+        "positive_classes_exhaustive": "unsat",
+        "search_bit_22": "unsat",
+        "search_bit_21": "unsat",
+        "search_bit_20": "unsat",
+        "search_bit_19": "unsat",
+        "search_bit_18": "unsat",
+        "search_bit_17": "unsat",
+        "search_bit_16": "unsat",
+        "search_bit_15": "unsat",
+        "search_bit_14": "unsat",
+        "search_bit_13": "unsat",
+        "search_bit_12": "unsat",
+        "search_bit_11": "unsat",
+        "search_bit_10": "unsat",
+        "search_bit_9": "unsat",
+        "search_bit_8": "unsat",
+        "search_bit_7": "unsat",
+        "search_bit_6": "unsat",
+        "search_bit_5": "unsat",
+        "search_bit_4": "unsat",
+        "search_bit_3": "unsat",
+        "search_bit_2": "unsat",
+        "search_bit_1": "unsat",
+        "search_bit_0": "unsat",
+        "carry_round": "unsat",
+        "round": "unsat"
+      },
+      "integer_queries": [
+        "search_interval",
+        "round_product",
+        "no_search_or_round_wrap",
+        "nearest_significand"
+      ],
+      "distinct_instructions": 224,
+      "controls": {}
+    },
+    "matrix": {
+      "spill": 5,
+      "entry": 6,
+      "row_start": 3,
+      "group_continue": 12,
+      "group_last": 12,
+      "short_weights": 3,
+      "row_continue": 6,
+      "row_last": 6,
+      "slice_failure": 2,
+      "return": 3
+    },
+    "matrix_induction": [
+      "weight_guard_and_no_wrap",
+      "input_bounds",
+      "group_rank",
+      "row_rank",
+      "next_group",
+      "next_row",
+      "row_starts_at_group_zero",
+      "row_major_weight",
+      "width_and_counts_fit",
+      "last_row_last_group",
+      "empty_visited_prefix",
+      "one_group_visited",
+      "no_duplicate_group",
+      "row_reset_preserves_visited",
+      "whole_matrix_visited",
+      "row_written_once",
+      "saved_frame_preserves_descriptor",
+      "previous_outputs_intact",
+      "store_preserves_inputs_and_spills"
+    ],
+    "terminal_geometry": [
+      "sat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat",
+      "unsat"
+    ],
+    "raw_binary32_classes": [
+      "sat",
+      "sat",
+      "unsat"
+    ],
+    "public_return": {
+      "class_masks": 256,
+      "instructions_in_group": 61,
+      "groups": 18992,
+      "words": 151936,
+      "restored_registers": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "return_pc": "0xb3f338"
+    },
+    "instruction_controls": {
+      "omit_sign_mask": "different source NaN test",
+      "copy_other_lane": "wrong public output",
+      "reverse_nan_condition": "wrong public output",
+      "store_wrong_lane": "wrong public output",
+      "retain_payload": "wrong public output",
+      "wrong_width": "wrong buffer or count",
+      "skip_another_group": "wrong 32-byte advance",
+      "return_error_tag": "incorrect success tag",
+      "restore_x19_from_x20": "incorrect restored caller",
+      "short_norm_slice": "descriptor",
+      "norm_output_into_hidden": "abi_and_link",
+      "short_tied_weights": "descriptor",
+      "omit_vocabulary_rows": "abi_and_link"
+    },
+    "previous_28_layers_proved_here": false,
+    "whole_application": false
+  },
+  "checkpoint_public_words": 607744,
+  "special_value_public_words": 607744,
+  "composition_input": "legal final layer exit with original model descriptor, hidden state, live decoder/normalization registers and preserved caller saves",
+  "verified_integration": {
+    "commit": "0edf6644774f7449ca34fbdc65055682a6643dfe",
+    "changed_inputs_sha256": {
+      "proof/model-decoder/output_projection.py": "7f9e0ed29978781af6205a5d0bcaeb2de8ade33ca825bc0a599493af2fb07f6b"
+    },
+    "formal_receipts_sha256": {
+      "original": "c7b8a6a37b7d3a8aafda0d97bf3833357885375f3e896a3c10a52ee46824cfdf",
+      "framed": "03cec78daf2e5805b6c7e8af611d27d9a09c01107b8a0176698e8dc38b152dd8"
+    },
+    "import_and_used_function_ast_identical": true,
+    "compared_module": "proof/model-decoder/output_projection.py",
+    "used_function": "discharge"
+  }
+}

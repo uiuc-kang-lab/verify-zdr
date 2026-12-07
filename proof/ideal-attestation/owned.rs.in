@@ -1,0 +1,258 @@
+// Staged as a child of measured_prelude. Ordinary callers cannot import a
+// previously established transport or construct a ticket, pending peer or reply.
+pub mod owned {
+use super::*;
+use alloc::{vec,vec::Vec};
+use crate::{noise_nk as nk,handshake::{Endpoint,Session},records,Completion};
+verus! {
+#[derive(Copy,Clone,Eq,PartialEq)]
+pub struct Label {pub client:usize,pub attempt:u64}
+pub struct Roster {members:Vec<bool>,next:u64}
+impl Roster {
+    pub fn new(members:Vec<bool>)->(s:Self)
+        ensures s.list()==members@,s.serial()==0,
+    { Self{members,next:0} }
+    pub closed spec fn list(&self)->Seq<bool>{self.members@}
+    pub closed spec fn serial(&self)->u64{self.next}
+}
+pub struct Peer<C:nk::Primitives> {label:Label, crypto:C, request:u32}
+pub struct Enrolled<S:server::Primitives,H:Handler> {
+    label:Label,epoch:Epoch<S>,function:H,request:u32,response:u32,
+}
+impl<C:nk::Primitives> Peer<C>{
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn limit(&self)->u32{self.request}
+}
+impl<S:server::Primitives,H:Handler> Enrolled<S,H>{
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn configured(&self)->Epoch<S>{self.epoch}
+    pub closed spec fn producer(&self)->H{self.function}
+    pub closed spec fn limits(&self)->(u32,u32){(self.request,self.response)}
+}
+pub fn enroll<S:server::Primitives,C:nk::Primitives,H:Handler>(roster:&mut Roster, owner:usize,
+    epoch:Epoch<S>,crypto:C,function:H)->(v:Option<(Enrolled<S,H>,Peer<C>)>)
+    ensures final(roster).list()==old(roster).list(),
+        v.is_some()==(owner<old(roster).list().len() && old(roster).list()[owner as int] && old(roster).serial()<u64::MAX),
+        v.is_none() ==> final(roster).serial()==old(roster).serial(),
+        match v { Some((ep,c))=>ep.who()==c.who() && ep.who()==Label{client:owner,attempt:old(roster).serial()}
+            && final(roster).serial()==old(roster).serial()+1 && ep.producer()==function
+            && ep.configured()==epoch && ep.limits()==epoch.limits() && c.limit()==ep.limits().0,None=>true },
+{
+    if owner>=roster.members.len() || !roster.members[owner] || roster.next==u64::MAX {return None;}
+    let label=Label{client:owner,attempt:roster.next};
+    roster.next+=1;
+    let request=epoch.request;
+    let response=epoch.response;
+    Some((Enrolled{label,epoch,function,request,response},Peer{label,crypto,request}))
+}
+pub struct Pending<C:nk::Primitives> {
+    label:Label, init:nk::Initiator<C>, session:Session,first:[u8;48], request:u32,
+}
+impl<C:nk::Primitives> Pending<C>{
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn binding(&self)->Session{self.session}
+    pub closed spec fn flight(&self)->Seq<u8>{self.first@}
+    pub closed spec fn limit(&self)->u32{self.request}
+    pub closed spec fn valid(&self)->bool{self.init.session()==self.session && self.init.first()==self.first@}
+}
+pub fn begin<C:nk::Primitives>(p:Peer<C>,key:[u8;32],binding:[u8;32],first:&mut[u8;48])->(v:Option<Pending<C>>)
+    ensures match v {Some(i)=>i.who()==p.who() && i.binding()==Session{key,binding} && i.limit()==p.limit()
+        && i.flight()==final(first)@ && i.valid(),None=>true},
+{
+    let init=nk::initiate(p.crypto,&key,&binding,first)?;
+    Some(Pending{label:p.label,init,session:Session{key,binding},first:*first,request:p.request})
+}
+pub struct Ticket<C:nk::Primitives> {
+    label:Label,session:Session,first:[u8;48],second:[u8;48],peer:nk::Channel<C>,
+    id:[u8;8],plain:Vec<u8>,cipher:Vec<u8>,issued_by:Ghost<nk::Channel<C>>,
+}
+impl<C:nk::Primitives> Ticket<C> {
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn minted(&self)->bool{
+        self.plain@.subrange(1,9)==self.id@ && self.issued_by@.outgoing(self.cipher@,self.plain@) && self.issued_by@.endpoint()==Endpoint::Client
+        && self.issued_by@.session()==self.session && self.issued_by@.transcript()==seq![self.first@,self.second@]
+        && self.issued_by@.sent().len()==0
+    }
+    pub closed spec fn local(&self)->nk::Channel<C>{self.peer}
+    pub closed spec fn owner_id(&self)->Seq<u8>{self.id@}
+    pub closed spec fn submitted(&self)->Seq<u8>{self.plain@}
+    pub closed spec fn sealed(&self)->Seq<u8>{self.cipher@}
+    pub closed spec fn link(&self)->(Session,Seq<Seq<u8>>){(self.session,seq![self.first@,self.second@])}
+    pub fn ciphertext(&self)->(b:&[u8]) ensures b@==self.sealed(), {self.cipher.as_slice()}
+}
+pub fn register<C:nk::Primitives>(p:Pending<C>,second:[u8;48],id:[u8;8],body:&[u8])->(v:Option<Ticket<C>>)
+    requires p.valid(),
+    ensures match v {Some(t)=>t.minted() && t.owner_id()==id@ && t.who()==p.who() && t.link()==(p.binding(),seq![p.flight(),second@])
+        && records::request_valid(t.submitted(),p.limit() as usize)
+        && t.submitted().subrange(1,9)==id@ && t.submitted().skip(9)==body@
+        && t.local().session()==t.link().0 && t.local().transcript()==t.link().1 && t.local().endpoint()==Endpoint::Client
+        && t.local().sent()==seq![t.submitted()] && t.sealed().len()==25+body.len(),None=>true},
+{
+    if p.request>61440 || body.len()>p.request as usize {return None;}
+    let mut peer=nk::finish_initiator(p.init,&second)?;
+    let mut plain=vec![0u8;body.len()+9];
+    let mut cipher=vec![0u8;body.len()+25];
+    let issued_by=Ghost(peer);
+    let n=composition::send_request(&mut peer,&id,body,&mut plain,&mut cipher,p.request as usize).ok()?;
+    proof {assert(cipher@.take(n as int) =~= cipher@);}
+    Some(Ticket{label:p.label,session:p.session,first:p.first,second,peer,id,plain,cipher,issued_by})
+}
+
+pub struct Ready<C:nk::Primitives,H:Handler>{
+    label:Label,transport:nk::Channel<C>,function:H,req:u32,resp:u32,used:bool,
+}
+impl<C:nk::Primitives,H:Handler> Ready<C,H>{
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn channel(&self)->nk::Channel<C>{self.transport}
+    pub closed spec fn producer(&self)->H{self.function}
+    pub closed spec fn consumed(&self)->bool{self.used}
+    pub closed spec fn limits(&self)->(u32,u32){(self.req,self.resp)}
+}
+pub fn connect<I:Io,C:nk::Primitives,S:server::Primitives<Handshake=nk::Handshake<C>>,H:Handler>(
+    ep:Enrolled<S,H>,io:&mut I)->(v:Report<Option<Ready<C,H>>,nk::Channel<C>>)
+    ensures permitted_trace(v.events@),trace_of(old(io).observed(),final(io).observed(),v.events@),
+        match v.result {Some(r)=>r.who()==ep.who() && !r.consumed() && r.producer()==ep.producer()
+            && r.limits()==ep.limits() && v.events@.len()==2
+            && established::<S>(r.channel(),v.events@[0].bytes(),v.events@[1].bytes(),
+                    final(io).received().skip(old(io).received().len() as int),ep.configured().release(),ep.configured().limits().0,ep.configured().limits().1),
+            None=>true},
+{
+    let result=respond(ep.epoch,io);
+    let ready=match result.result {Err(_)=>None,Ok(e)=>Some(Ready{label:ep.label,transport:e.transport,
+        function:ep.function,req:ep.request,resp:ep.response,used:false})};
+    Report{result:ready,events:result.events}
+}
+
+pub struct Reply<C:nk::Primitives> {
+    label:Label,peer:nk::Channel<C>,id:[u8;8],cipher:Vec<u8>,plain:Vec<u8>,maximum:usize,
+}
+impl<C:nk::Primitives> Reply<C> {
+    pub closed spec fn who(&self)->Label{self.label}
+    pub closed spec fn expected(&self)->Seq<u8>{self.id@}
+    pub closed spec fn limit(&self)->usize{self.maximum}
+    pub closed spec fn authorized(&self)->Seq<u8>{self.plain@}
+    pub closed spec fn encrypted(&self)->Seq<u8>{self.cipher@}
+    pub fn ciphertext(&self)->(v:&[u8]) ensures v@==self.encrypted(), {self.cipher.as_slice()}
+    pub fn receive(self)->(v:Option<(Label,Vec<u8>)>)
+        ensures match v {Some((label,body))=>label==self.who() && body@==self.authorized()
+            && records::response_valid(body@,self.expected(),self.limit()),None=>true},
+    {
+        let mut peer=self.peer;
+        let mut decoded=vec![0u8;self.plain.len()];
+        composition::receive_response(&mut peer,&self.cipher,&self.id,&mut decoded,self.maximum).ok()?;
+        if !crate::policy::same_bytes(&decoded,&self.plain) {return None;}
+        Some((self.label,decoded))
+    }
+}
+
+pub open spec fn matches<C:nk::Primitives,H:Handler,D:nk::Primitives>(r:Ready<C,H>,t:Ticket<D>,wire:Seq<u8>)->bool {
+    r.who()==t.who() && (r.channel().session(),r.channel().transcript())==t.link() && wire==t.sealed()
+}
+pub open spec fn invocation<C:nk::Primitives,H:Handler,D:nk::Primitives>(r:Ready<C,H>,t:Ticket<D>,
+    wire:Seq<u8>,after:H)->bool {
+    exists|buf:Seq<u8>,end:Completion| {
+        &&& t.minted() && matches(r,t,wire) && !r.consumed()
+        &&& r.channel().incoming(wire)==Some(t.submitted())
+        &&& records::request_valid(t.submitted(),r.limits().0 as usize)
+        &&& after.calls()==r.producer().calls().push((t.submitted().skip(9),buf,end))
+        &&& r.producer().allowed(t.submitted().skip(9),buf,end)
+    }
+}
+pub open spec fn released<C:nk::Primitives,H:Handler,D:nk::Primitives>(r:Ready<C,H>,t:Ticket<D>,
+    wire:Seq<u8>,after:H,answer:Reply<D>)->bool {
+    &&& invocation(r,t,wire,after) && answer.who()==r.who() && r.limits().0<=61440
+    &&& answer.expected()==t.owner_id() && answer.limit()==r.limits().1
+    &&& records::response_valid(answer.authorized(),t.owner_id(),r.limits().1 as usize)
+    &&& r.channel().outgoing(answer.encrypted(),answer.authorized())
+    &&& exists|buf:Seq<u8>,end:Completion| {
+        &&& after.calls()==r.producer().calls().push((t.submitted().skip(9),buf,end))
+        &&& r.producer().allowed(t.submitted().skip(9),buf,end)
+        &&& composition::response_for(t.submitted(),buf,end,answer.authorized(),r.limits().1 as usize)
+    }
+}
+pub fn submit<C:nk::Primitives,H:Handler,D:nk::Primitives>(r:&mut Ready<C,H>,t:Ticket<D>,wire:&[u8])
+    ->(v:Option<Reply<D>>)
+    requires old(r).producer().ready(),t.minted(),
+    ensures final(r).consumed(), final(r).who()==old(r).who(),final(r).limits()==old(r).limits(),
+        final(r).producer().calls()==old(r).producer().calls() || invocation(*old(r),t,wire@,final(r).producer()),
+        old(r).consumed() || !matches(*old(r),t,wire@) ==> v.is_none() && final(r).producer().calls()==old(r).producer().calls()
+            && final(r).channel()==old(r).channel(),
+        match v {Some(a)=>released(*old(r),t,wire@,final(r).producer(),a),None=>true},
+{
+    let ghost before=*r;
+    let used=r.used;r.used=true;
+    if used || r.label.client!=t.label.client || r.label.attempt!=t.label.attempt {return None;}
+    let (s,first,second)=r.transport.owner_link();
+    if !crate::same_digest(&s.key,&t.session.key) || !crate::same_digest(&s.binding,&t.session.binding) || !crate::policy::same_bytes(&first,&t.first) || !crate::policy::same_bytes(&second,&t.second)
+        || !crate::policy::same_bytes(wire,&t.cipher) {return None;}
+    proof {
+        assert(first@==t.first@ && second@==t.second@);
+        assert(seq![first@,second@] =~= seq![t.first@,t.second@]);
+        assert(before.who()==t.who());
+        assert(s.key =~= t.session.key);
+        assert(s.binding =~= t.session.binding);
+        assert(before.channel().session()==t.link().0);
+        assert(before.channel().transcript()==t.link().1);
+        assert(wire@==t.sealed());
+        assert(matches(before,t,wire@));
+    }
+    if r.req>61440 || r.resp>61440 || wire.len()<25 || wire.len()>r.req as usize+25 {return None;}
+    let mut plain=vec![0u8;wire.len()-16];
+    let mut response=vec![0u8;r.resp as usize+10];
+    let mut encrypted=vec![0u8;r.resp as usize+26];
+    let mut gate=Gate::new();
+    let result=composition::serve_registered(&mut gate,&mut r.transport,&mut r.function,wire,&mut plain,
+            &mut response,&mut encrypted,r.req as usize,r.resp as usize,&t.plain);
+    proof {
+        if r.function.calls()!=before.producer().calls() {
+            assert(r.function.calls().len()>before.producer().calls().len());
+            let (a,b,c)=choose|a:Seq<u8>,b:Seq<u8>,c:Completion|
+                before.channel().incoming(wire@)==Some(a) && a==t.submitted()
+                && records::request_valid(a,before.limits().0 as usize)
+                && r.function.calls()==before.producer().calls().push((a.subrange(9,a.len() as int),b,c))
+                && before.producer().allowed(a.subrange(9,a.len() as int),b,c);
+            assert(!before.consumed());
+            assert(a.skip(9)==t.submitted().skip(9));
+            assert(r.function.calls()==before.producer().calls().push((t.submitted().skip(9),b,c)));
+            assert(before.producer().allowed(t.submitted().skip(9),b,c));
+            assert(invocation(before,t,wire@,r.function));
+        }
+    }
+    let n=result.ok()?;
+    encrypted.truncate(n);
+    response.truncate(n-16);
+    Some(Reply{label:r.label,peer:t.peer,id:t.id,cipher:encrypted,plain:response,maximum:r.resp as usize})
+}
+pub struct Forward<C:nk::Primitives> {
+    pub completed:Option<Reply<C>>,pub input:Ghost<Option<Seq<u8>>>,pub attempt:Ghost<Option<Reply<C>>>,
+}
+/// Read the actual network frame. A responder grant is consumed even after a
+/// short read. Successful response bytes may be partially written on an error.
+pub fn relay<I:Io,C:nk::Primitives,H:Handler,D:nk::Primitives>(r:&mut Ready<C,H>,t:Ticket<D>,io:&mut I)
+    ->(v:Forward<D>)
+    requires old(r).producer().ready(),t.minted(),
+    ensures final(r).consumed(),
+        match v.input@ {Some(input)=>final(io).received()==old(io).received()+frame(input)
+            && (final(r).producer().calls()==old(r).producer().calls() || invocation(*old(r),t,input,final(r).producer())),
+            None=>final(r).producer().calls()==old(r).producer().calls() && v.attempt@.is_none()},
+        match v.attempt@ {Some(a)=>v.input@.is_some() && released(*old(r),t,v.input@.unwrap(),final(r).producer(),a)
+            && extension(old(io).observed(),final(io).observed(),frame(a.encrypted())),
+            None=>final(io).observed()==old(io).observed()},
+        match v.completed {Some(a)=>v.attempt@==Some(a)
+            && final(io).observed()==old(io).observed()+frame(a.encrypted()),None=>true},
+{
+    let mut incoming=vec![0u8;61440+26];
+    let n=match read_frame(io,&mut incoming,61440+26) {
+        Err(_)=>{r.used=true;return Forward{completed:None,input:Ghost(None),attempt:Ghost(None)};},
+        Ok(n)=>n,
+    };
+    let input=Ghost(Some(incoming@.take(n as int)));
+    let answer=match submit(r,t,&incoming[..n]) {
+        None=>return Forward{completed:None,input,attempt:Ghost(None)},Some(a)=>a,
+    };
+    let attempt=Ghost(Some(answer));
+    let ok=write_frame(io,answer.ciphertext(),61440+26).is_ok();
+    Forward{completed:if ok {Some(answer)} else {None},input,attempt}
+}
+}
+}

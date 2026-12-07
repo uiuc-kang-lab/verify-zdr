@@ -1,0 +1,78 @@
+{
+  "calculator_sha256": "d2c322a4a43aacecde7f870f96043ca881bf4ac2c02137865fbccf7d1587c3cb",
+  "exact_boundary_cases": {
+    "all_bad": [
+      40,
+      40,
+      "1"
+    ],
+    "all_closed": [
+      48,
+      0,
+      "1/2"
+    ],
+    "bad_and_closed": [
+      40,
+      12,
+      "13/20"
+    ],
+    "empty_population": [
+      0,
+      0,
+      null
+    ],
+    "left_alone": 20,
+    "matched_minimum": [
+      4,
+      13
+    ],
+    "outer_minimum": [
+      40,
+      40
+    ],
+    "right_alone": 15,
+    "stronger_terminal_comparison": 24,
+    "zero_rounds": [
+      7,
+      0,
+      "1/2"
+    ],
+    "zero_width": [
+      7,
+      1,
+      "4/7"
+    ]
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/application_risk_calculator.py": "fefe836fdc7c0489cf77c8806d9d93912ce8c9b890a75501390592a07648d65a",
+    "proof/noise-packets/application_risk_checks.py": "b45b2a32e6983c4db234d34e4dced597c90fea0d3194f1b396127586a0a67910"
+  },
+  "semantic_input_controls": [
+    "first_difference_partition",
+    "round_count",
+    "negative_mass",
+    "refinement",
+    "double_counted_refined_mass",
+    "float",
+    "boolean",
+    "different_packet_horizon",
+    "changed_game_cap",
+    "missing_primitive",
+    "signed_runtime_document",
+    "missing_packet_while_open",
+    "detached_certificate_total",
+    "detached_certificate_suffix_bits",
+    "detached_certificate_setup_limit",
+    "detached_certificate_strict",
+    "overwrite_raw_setup",
+    "executable_tape_overflow",
+    "exact_output_work_limit",
+    "duplicate_json_field"
+  ],
+  "synthetic_example": {
+    "absolute_gap_tickets_upper": 22,
+    "guess_success_upper": "31/40",
+    "weight_per_arm": 40
+  },
+  "theorem_sha256": "8d82326c7ded9268fd7b8267d20bf70bf56462a01bf1a0c0537401ecde24a581"
+}

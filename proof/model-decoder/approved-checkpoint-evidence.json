@@ -1,0 +1,74 @@
+{
+  "predecessor_inputs": {
+    "application-result": 418,
+    "application-receipt": 17
+  },
+  "inputs_sha256": {
+    "proof/model-decoder/application-result-evidence.json": "be7dffc8a8f734c1ba06d4d4ac9bf01a032fd5a54d9c8d7ce922205b03a4607c",
+    "proof/model-decoder/application-receipt-evidence.json": "fe48ec4b20b248fd0b9df349bec472a415ba375dc95e08f5351edd08288552aa",
+    "proof/model-decoder/check_approved_checkpoint.py": "d71a778a97b300be0a96cc10f782d7b0d35e9a0c71cb760c65571896f6c6d31c",
+    "proof/model-decoder/approved_checkpoint_receipt.rs": "e0c9dfeed39aa9b828aa8003c360648314857b8bcdb6bfa4ed57f17333f8c1dc",
+    "tee/producer/src/startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119",
+    "tee/boundary/src/artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3"
+  },
+  "tools_sha256": {
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e"
+  },
+  "strict": {
+    "confined_inference": {
+      "verified": 521,
+      "errors": 0
+    },
+    "confined_boundary": {
+      "verified": 682,
+      "errors": 0
+    },
+    "confined_producer": {
+      "verified": 29,
+      "errors": 0
+    }
+  },
+  "rejected_controls": {
+    "load_tokenizer_policy_slot": {
+      "function": "load_selected",
+      "errors": 1
+    },
+    "use_another_native_model": {
+      "function": "wrong_checkpoint",
+      "errors": 1
+    },
+    "accept_another_client_request": {
+      "function": "wrong_checkpoint",
+      "errors": 1
+    },
+    "accept_another_offer": {
+      "function": "actual_hash",
+      "errors": 1
+    },
+    "unapproved_selected_bytes": {
+      "function": "actual_hash",
+      "errors": 1
+    },
+    "charge_unequal_hashes": {
+      "function": "load_selected",
+      "errors": 2
+    },
+    "alter_the_client_opening": {
+      "function": "checkpoint_agreement",
+      "errors": 1
+    },
+    "omit_origin_mass": {
+      "function": "wrong_mass",
+      "errors": 1
+    },
+    "omit_collision_mass": {
+      "function": "wrong_mass",
+      "errors": 1
+    }
+  }
+}

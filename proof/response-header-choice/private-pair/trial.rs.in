@@ -1,0 +1,122 @@
+use confined_inference::{qwen3, text};
+use owned_application::{Place, ReadEnd};
+use response_token_budget::{fresh_publication as fresh, fresh_request::Start, mixed_sizing as mixed};
+use std::cell::Cell;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+
+fn service_poll(fd: std::os::fd::RawFd) -> (i32, i16, bool) {
+    include!("observed_service_poll.rs")
+}
+
+fn trial(prompt: &'static [u8], weights: &[u8], model: &PublicModel<'_, HashModel>, mut d: Deployment) -> (Vec<Vec<u8>>, Vec<u8>, Vec<u8>, usize) {
+    let reads = Rc::new(Cell::new(0));
+    let input = Script { text: Some(prompt), calls: Rc::clone(&reads) };
+    let mut cache = vec![0; 28 * 2048 * 2048];
+    let mut template = vec![0; 32768];
+    let mut prompt_tokens = vec![0; 4096];
+    let mut generated = vec![0; 256];
+    let mut scratch = vec![0; 32768];
+    let mut normalized = vec![0; 32768];
+    let mut logits = vec![0.; qwen3::VOCAB];
+    let buffers = text::Buffers {
+        template: &mut template, prompt_tokens: &mut prompt_tokens, generated_tokens: &mut generated,
+        tokenizer_scratch: &mut scratch, normalized: &mut normalized, logits: &mut logits,
+    };
+    let (channel, _peer) = UnixStream::pair().unwrap();
+    let polls = Cell::new(0);
+    let callback = || {
+        let (code, _, cancelled) = service_poll(channel.as_raw_fd());
+        assert_eq!((code, cancelled), (0, false));
+        polls.set(polls.get() + 1);
+        cancelled
+    };
+    let worker = owned_application::selected_producer::Selected::<Check, _>::new(weights, &mut cache, buffers, callback).unwrap();
+    d[3] = ServiceConfig { max_request_bytes: 16392, max_response_bytes: 61440 }.digest();
+    let audit = Rc::new(RefCell::new(Observed { ..Observed::default() }));
+    let game = Game { epochs: vec![epoch_with_caps(23, 42, &d, 16392, 61440)], audit: audit.clone(), silent: false, fault: false };
+    let mut end = fresh::run(game, Selected::new(d,model), worker, Check::new(Mode::Good, coins(0)), policy(&d), [23;32], input);
+    assert!(matches!(end.start, Start::Request(0, late::PromptResult::Ready, Outcome::Published)));
+    assert!(matches!(end.stage, fresh::Stage::Issued));
+    assert_eq!(reads.get(), 2);
+    assert!(polls.get() > 0);
+    let request = [&[1][..], &[0;8], b"ZNR1", &2u32.to_be_bytes(), prompt].concat();
+    let responses = audit.borrow().response_inputs.clone();
+    let [(0, response)] = responses.as_slice() else { panic!("expected one raw response"); };
+    assert!(response.len() >= 10);
+    assert_eq!(&response[..10], &[2, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    assert_eq!(audit.borrow().opened, [(0, request)]);
+    assert_eq!(audit.borrow().response_inputs, [(0, response.clone())]);
+    let (x, status) = end.issued.expect("issued command");
+    assert_eq!(x.command.signal, [4]);
+    assert_eq!(x.command.poll, None);
+    assert!(matches!(x.action, mixed::Move::At(mixed::Action::Submit(0,true,4))));
+    let mixed::Status::Returned(mixed::Return::Bytes(header), false) = status else {panic!("expected addressed read");};
+    assert_eq!(header, ((response.len() + 16) as u32).to_be_bytes());
+    let ciphertext = {
+        let log = audit.borrow();
+        let [(ctx, operand, ciphertext)] = &log.response_rows[..] else {panic!("expected one raw publication");};
+        assert_eq!((*ctx, operand), (0, response));
+        ciphertext.clone()
+    };
+    assert!(end.app.returned(0, Output::Response, true));
+    assert_eq!(end.app.progress(0, Output::Response, ciphertext.len()), ciphertext);
+    assert!(end.app.returned(0, Output::Response, true) && end.app.returned(0, Output::Response, true));
+    let frame = [header.clone(), ciphertext].concat();
+    assert!(matches!(receive(&mut end.app, Place::Client(0), &frame), ReadEnd::Packet(Outcome::Published)));
+    assert_eq!(audit.borrow().received, [(0, response.clone())]);
+    assert!(!end.app.complete(0).0);
+    let receipt = wire(&mut end.app, 0, Output::Receipt, Some(true));
+    check_receipt(&frame, &receipt);
+    assert!(matches!(receive(&mut end.app, Place::Receipt(0), &receipt), ReadEnd::Receipt(true)));
+    assert!(end.app.complete(0).0 && !end.app.complete(0).0);
+    let prefix = audit.borrow().prefix.clone();
+    assert_eq!(prefix.len(), 4);
+    assert_eq!(prefix[0], frame_bytes(&[23;32]));
+    assert_eq!((prefix[2].len(), prefix[3].len()), (52, 52));
+    (prefix, response[10..].to_vec(), header, polls.get())
+}
+
+fn frame_bytes(bytes: &[u8]) -> Vec<u8> {
+    [(bytes.len() as u32).to_be_bytes().as_slice(), bytes].concat()
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{:02x}", b)).collect()
+}
+
+type Observation = (Vec<Vec<u8>>, Vec<u8>, Vec<u8>, usize);
+
+fn observe(kind: &str, ordinal: usize, prompt: &'static [u8], weights: &[u8],
+           model: &PublicModel<'_, HashModel>, d: Deployment) -> Observation {
+    let row = trial(prompt, weights, model, d);
+    println!("{}={} prompt={} body={} header={} polls={} receipt=36 private=1",
+             kind, ordinal, hex(prompt), hex(&row.1), hex(&row.2), row.3);
+    row
+}
+
+pub(super) fn run(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment) {
+    let baseline = observe("choice", 0, b"hello", weights, model, d);
+    let second = observe("choice", 1, b"2+2=?", weights, model, d);
+    assert_eq!(baseline.0, second.0);
+    assert_eq!((baseline.1.len(), second.1.len()), (6, 3));
+    println!("public_handshake_frames={}", baseline.0.iter().map(|bytes| hex(bytes)).collect::<Vec<_>>().join(","));
+
+    let mut selected = None;
+    let candidates: [&[u8]; 4] = [b"world", b"Paris", b"water", b"music"];
+    for (i, prompt) in candidates.into_iter().enumerate() {
+        let row = observe("screen", i, prompt, weights, model, d);
+        assert_eq!(row.0, baseline.0);
+        if selected.is_none() && row.3 == baseline.3 && row.1.len() != baseline.1.len() {
+            selected = Some((prompt, row.1.len(), row.3));
+        }
+    }
+    if let Some((prompt, body_length, poll_count)) = selected {
+        let left = observe("confirmation", 0, b"hello", weights, model, d);
+        let right = observe("confirmation", 1, prompt, weights, model, d);
+        assert_eq!(left.0, baseline.0);
+        assert_eq!(right.0, left.0);
+        assert_eq!((left.3, right.3), (poll_count,poll_count));
+        assert_eq!((left.1.len(), right.1.len()), (6,body_length));
+    }
+}

@@ -1,0 +1,109 @@
+{
+  "arithmetic": {
+    "exhaustive_fraction_cases": 22680,
+    "overlaps": {
+      "attempt returned missing": 2,
+      "exception and bound online": 1,
+      "fresh measured signer bound": 9,
+      "historical and bound online": 2,
+      "unrelated returned document": 3
+    },
+    "positive": {
+      "archive": 2,
+      "epsilon": [
+        1,
+        10
+      ],
+      "exception_off_archive": 1,
+      "fresh_exclusive": 9,
+      "ideal_total": 17,
+      "real": [
+        4,
+        5
+      ],
+      "rejected": 5
+    },
+    "status": "hypothetical integer examples",
+    "zero": {
+      "archive": 1,
+      "epsilon": [
+        1,
+        3
+      ],
+      "exception_off_archive": 0,
+      "ideal_total": 6,
+      "real": [
+        2,
+        5
+      ],
+      "required": 0
+    }
+  },
+  "inputs_sha256": {
+    "proof/fresh-issuer-coverage/book.rs": "f669035b8e559366c28bdec5a8dd171fb17da277552b42d2677a6e5745ead703",
+    "proof/fresh-issuer-coverage/check.py": "761d20e1689b82a815bd19d9b6ad8933500b30ff496ef477d724db83c94ccbd3",
+    "proof/fresh-issuer-coverage/coverage.rs": "2c21a7736075d9eacaaacd25ea02c09812872c11c939ca89945729bdc5df9f6a",
+    "proof/fresh-issuer-coverage/examples.py": "a5dc988dc19ed6bc090f4a5f9630f6ee955b6b7d57d06857e0ee659b0fc6f186",
+    "proof/fresh-issuer-coverage/issuer.rs": "134f7b884b05df3753eea93577dbed473d367d8488ec80c3e8b3a4babd8b62f6",
+    "proof/fresh-issuer-coverage/mass.rs": "d3633733e4ee14547ea9297aee48298583ae955595234d23f25c4ac1747e5cb6",
+    "proof/ideal-attestation/issuer_offer_origin.rs": "85e55dd8d4b18728de47a180b4a2244f3043b43c0ab44649237d5607c86480f6",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/packet_environment.rs": "33a80f4b74b6e0e0a283df0099d74aad4a3e3ff6c4376471e2584e2cd58bbce9",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "387890af47c3c7458b8518e4b73812319554b6bc77a6e45beb3dcc80959f6076",
+    "proof/ideal-attestation/setup.rs": "6fcb03225cb14c7ed89a702dc253b18787d26d6a6ee6a334849024a116a3442d"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/evidence.json": "6954e0aba11dcde38bfb4c03134a2e840ac5b903e371bd17af59a36e42833fdb",
+    "proof/ideal-attestation/histories-evidence.json": "6e43777f5392a22f3f7fed528d3eed9c9b2864e08be0e8c8ad27e97fde15d823",
+    "proof/ideal-attestation/issuer_offer_origin_evidence.json": "8ab8ed53bc9f5cc85c3c293b156f00f5c4b37141d3d4672d77b71b74098271e9"
+  },
+  "positive_replays": 2,
+  "production_boundary_rs_files": 56,
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "schema": "fresh-issuer-coverage-v1",
+  "scope": {
+    "archive_cap": "sum_h min(weight_h, archive_length_h * conditional_atom_ticket_cap_h)",
+    "client": "setup::test_offer -> client::approve",
+    "entries": [
+      "book::Frozen::after_draw",
+      "book::Session::ask",
+      "book::Session::approve",
+      "coverage::bound_witness",
+      "coverage::accepted_origin",
+      "mass::partition",
+      "mass::ticket_threshold",
+      "mass::necessary_fresh_mass",
+      "mass::reference_target"
+    ],
+    "exception": "accepted production monitor exception outside an archive hit",
+    "fresh": "accepted, off archive and exception, with an authenticated post-draw pre-test returned signed input and owning measured epoch",
+    "ideal_semantics_changed": false,
+    "measured_issuer_granted": false,
+    "minimum": "max(0, ceil(I * (a/R - epsilon) - archive - exception))",
+    "observable": "public approval bit",
+    "production_probability": false,
+    "unit": "ideal tickets; R and I are independent population totals; epsilon is an approval probability difference"
+  },
+  "semantic_controls": {
+    "accept_another_measured_epoch": "coverage::bound_witness",
+    "accept_unrelated_signed_input": "coverage::checked_signed_input",
+    "allow_return_after_public_test": "coverage::bound_witness",
+    "allow_return_before_draw": "coverage::bound_witness",
+    "count_failed_attempt_as_completed": "book::ask",
+    "forget_archive_at_actual_approval": "book::approve",
+    "forget_signed_log": "coverage::accepted_origin",
+    "one_archived_challenge_per_history": "mass::partition",
+    "overlap_archive_and_error": "mass::row_identity",
+    "overlap_archive_and_online": "mass::row_identity",
+    "round_coverage_down": "mass::ticket_threshold",
+    "swap_external_population_unit": "mass::necessary_fresh_mass"
+  },
+  "strict_boundary": 682,
+  "strict_join": 49,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

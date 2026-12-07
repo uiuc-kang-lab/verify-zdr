@@ -1,0 +1,163 @@
+{
+  "confirm": {
+    "bytes": 316,
+    "pc": "0xb0d94c",
+    "sha256": "df5293f943c2d1a834740c7b2e91eb3f87a06643cf70bcfeafd8d255f886bc20",
+    "symbol": "_RINvNtCsgPNSlP1mYoT_17confined_boundary7receipt7confirmINtNtB4_6stream7CheckedINtNtCsiVtnuFChDXj_14confined_nitro8protocol8StreamIoNtCs2g06ONDFP8N_5vsock11VsockStreamEENtB1h_11ReceiptHashECshs6KRwDudKM_13nitro_service"
+  },
+  "digest_comparison": {
+    "bytes": 40,
+    "pc": "0xb0dcc0",
+    "sha256": "cb1097e06bc2d22cae7dffc86efb5b115ee8b1a1d60b7240f6bf6fa240c6584c",
+    "symbol": "_RNvCsgPNSlP1mYoT_17confined_boundary11same_digest.llvm.1093036130397675740"
+  },
+  "inputs_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-entropy/vectors.py": "5a23c5b97e2387438d76cf45928817a822cab0a112d5215c4c4e3e88aca4be49",
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "proof/padded-client-receipt-gate/check.py": "b0b6300528dd92ba98bad1d6e1f2bd09824c108bf95b5d9d604eb749f7dd5daf",
+    "proof/padded-entropy-provider/check.py": "c0d5b8a677853decec568f9e0e2806d657f4aa7507fa87666dbda4ea1d218507",
+    "proof/padded-joint-schedule/replay-evidence.json": "db20ba9b99a10bb27d39adc15f61655fffb81e7149b2bea93e09a262039a9357",
+    "proof/padded-joint-schedule/replay.py": "781da75664e8e1dec43d287730b559a060f53d5993eba715c9c16c5fdf0b5877",
+    "proof/padded-receipt-read/evidence.json": "a6bdf1cebeab290ed2566cb2a7a66e09b18972ec8c9eab7cbbeb7ba48a6bbf94",
+    "proof/padded-service-receipt-read/adapter.S": "68e515daca887f3f4b7efd0102a595f6dc9c80bdcf92c5659eb1b09052443ca9",
+    "proof/padded-service-receipt-read/check.py": "3892b163234ea67dcd5f74c2ee495f596a59faa34f4ba8d4e71a9fb3a8a54b8a",
+    "proof/padded-service-request-read/check.py": "ab6eb5241323d772065e5432419cb05968f10306a5307242b6dd87f2477f0ee7",
+    "proof/padded-service-request-read/evidence.json": "3d2bcb05c1090d9a918867c12c7418ec119459af8d06841ead5509d0f9f9846c",
+    "proof/padded-service-request-read/loop.py": "6e31bd8738e2e85171b3b33c07add7c28dd76435e4565d37277fed38eaaa019c"
+  },
+  "length_guard": "1..32 inclusive",
+  "linked_confirmation": [
+    {
+      "accepted": false,
+      "case": "immediate_eof",
+      "recv_returns": [
+        0
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "partial_header",
+      "recv_returns": [
+        3,
+        0
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "header_only",
+      "recv_returns": [
+        4,
+        0
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "short_digest",
+      "recv_returns": [
+        4,
+        31,
+        0
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": true,
+      "case": "last_byte_later",
+      "recv_returns": [
+        4,
+        31,
+        1
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": true,
+      "case": "exact_plus_trailing",
+      "recv_returns": [
+        4,
+        32
+      ],
+      "unread": 3,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "wrong_worker_digest",
+      "recv_returns": [
+        4,
+        32
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": true,
+      "case": "other_worker_correct",
+      "recv_returns": [
+        4,
+        32
+      ],
+      "unread": 0,
+      "worker": 1
+    },
+    {
+      "accepted": false,
+      "case": "hash_includes_header",
+      "recv_returns": [
+        4,
+        32
+      ],
+      "unread": 0,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "zero_length",
+      "recv_returns": [
+        4
+      ],
+      "unread": 3,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "oversize_length",
+      "recv_returns": [
+        4
+      ],
+      "unread": 3,
+      "worker": 0
+    },
+    {
+      "accepted": false,
+      "case": "announced_31",
+      "recv_returns": [
+        4,
+        31
+      ],
+      "unread": 4,
+      "worker": 0
+    }
+  ],
+  "rejected_changes": [
+    "header_accepts_zero",
+    "digest_accepts_zero",
+    "omit_last_digest_word"
+  ],
+  "service": {
+    "bytes": 10451688,
+    "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+  },
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "verified_loop_widths": 33
+}

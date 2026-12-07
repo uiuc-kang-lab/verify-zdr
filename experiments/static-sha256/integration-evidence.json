@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "purpose": "Linked ARM64 SHA-256 streaming and finalization, HMAC digest and cleanup, Noise HKDF call paths and X25519 inputs in the opt-in candidate",
+  "proof_source_commit": "7f051fe280029da31bcbb2dd9547958687dc21fd",
+  "candidate_patch_base": "3e0d1b273e13c2bdf89dd61f09420a4d40e2971e",
+  "candidate_patch_sha256": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+  "whole_application_proved": false,
+  "sha256_single_block_compression_proved": true,
+  "sha256_multiblock_compression_proved": true,
+  "sha_digest_correctness_proved": true,
+  "post_wipe_no_read_trace_proved": true,
+  "accepted_replay": {
+    "recorded_date": "2026-11-27",
+    "service_elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+    "independent_clean_cargo_build_matches_entire_elf": true,
+    "code_and_symbol_layout_sha256": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "receipt_sha256": "64026f96235b7b9fb145135813e17599f8668a1ce9bb9ac7a928eba5819e6cbe",
+    "kernel_log_sha256": "9b3de270001d5b9b584ee65642b5a89228b9fef6b42dbd81d206f83f7e53e7dc",
+    "receipt_local_path": "target/stream-verified/receipt.json",
+    "closed_theorem_count": 112,
+    "all_statements_sha256": {
+      "CLEAR_BYTES_SUBROUTINE_CORRECT": "6cba1bb41e44453b9c2043dda1b67155514165be2ab29eaea5919aafa1a59d04",
+      "CANDIDATE_SHA256_RESET_SUBROUTINE": "2a8dd48f4f90729d55eaf23b3282aee176657c73a3d5bd423fa2cd410d4f1131",
+      "CANDIDATE_MEMCPY_BOUNDED_FRAME": "6aeb423875854c315fb131491ead0760473897612a0f6f91f5eeaab3db349bb9",
+      "CANDIDATE_MEMSET_BOUNDED_FRAME": "fd6aadc532331ef985348e9a4669b8d45a44e4dd2f568f0889977eaffae093f4",
+      "CANDIDATE_COMPRESS_ROUND": "873442b71db6fd22f0fb781896a17e928d895759dc5edb5679f8dee3e12e6b3a",
+      "CANDIDATE_COMPRESS_SUBROUTINE_FRAME": "0259d5db3a752b4f0fb29b598557f0e7eef12df96abf2c57b4daa17ff4787b3b",
+      "SHA256_COMPRESS_ABC": "48ace1a576d32b9b74898676a6585828921468e636b4d79c7075817f626341a4",
+      "CANDIDATE_SHA256_BLOCK_ROUND": "021f881cb874a55bebff8dd11fe8a80f2aff27d965a210d509b7ea849b22749c",
+      "CANDIDATE_SHA256_COMPRESS_ONE_BLOCK": "d8058548458ed7fdb6674b948ebd748e78909647dd785050bf33d415f99a4e64",
+      "CANDIDATE_SHA256_COMPRESS_BLOCKS_CORE": "a340a78b0b213c2a2edbfa80233507dcb19abf6b4d126d78b01af7457a677153",
+      "CANDIDATE_SHA256_COMPRESS_BLOCKS": "02563790383b5e16b28b1b9ff88ff25568c2f191c48c02b97b18c7c97bda68d4",
+      "SHA256_CHAIN_TWO_BLOCK_EXAMPLE": "bc71998b16dfb4b9d76437a0f5f634193e1470187662d83119816179183e08e8",
+      "SHA_RESULT_32_SKIPS_PANIC": "2a9a42a90c3ccd2006309d51aa76479516fdedb611308297026e15f676215b41",
+      "SHA_RESULT_NORMAL_RETURN": "04d1dd6b7a4afaee2110b0f5cc5e2860aa76b89a9a143cf8a5781668b677076b",
+      "SHA_INPUT_SHORT_SUBROUTINE": "b839922de86c64d9093eb692739426442c5d75b55d3b3319fea7df556459337d",
+      "SHA_INPUT_EMPTY_LARGE_SUBROUTINE": "d2450cec94c9497840f339d925d7db7241c01302174ad830c4ae9f9c85af644a",
+      "CANDIDATE_SHA_INPUT_EMPTY_SUBROUTINE": "0582660ddc2377eaa25300edf560e80422653137a5c3a2b49343a5149c3d931a",
+      "SHA_RESULT_SUBROUTINE": "49c0ab864976414ea8f775ba30a99cf54cc1937d8511e6135709d857666a0145",
+      "SHA_INPUT_SHORT_RETURNS": "b4d30831cc7ae07de357ec09d10d188a755397e17910a97779ef69c2e734c789",
+      "SHA_INPUT_BLOCKS_RETURN": "8513179f583bafc7e2fd7929befdb8e6a151b041e4d43e32d305087344a3601d",
+      "SHA_INPUT_SHORT_MEMCPY_CALL": "e5b90cb3950a111063316cae60833cd93c59c48675e1c4c040cd745df5005b67",
+      "CANDIDATE_HASH_RESET_CALL": "a951a682a415cc1de4419ebefc2d2361b0740060972b7d39fce91296c30a5761",
+      "CANDIDATE_HASH_LEFT_CALL": "223bb85f856ef00d86ba1a1c193ebfa8d0246a6def1a0ba1a6e04c5c3cfcee43",
+      "CANDIDATE_HASH_RIGHT_CALL": "0a935ab8590d1a31af048f8551b619e812200700a75da1c9925db3c9a755e52c",
+      "CANDIDATE_HASH_RESULT_CALL": "572d2d88b9c9ff6b488dff3541725c23c20d8f1aec3d607c704f8821463f0300",
+      "CANDIDATE_HASH_RETURN": "ffa7fc34791025256c9e496deb8fd5cbf52fb0db0514a1f7bd1523801e0583c4",
+      "CANDIDATE_HASH_SUBROUTINE": "af6ba703d9ea6dafb7c4d739924f983acbfe0481541883041c659a9309efa0d9",
+      "CANDIDATE_HMAC_SUBROUTINE_PADS_ZERO": "e40b4a58483289db70e2adb8366d333448cf864d7c678e3113028d3828b9d481",
+      "CANDIDATE_SHA256_HMAC_SUBROUTINE": "058fa8ee8d0724c77e98a894e971d753f028590f1d630327db34e245f3886cff",
+      "CANDIDATE_SHA256_HMAC_FIXED_DOMAIN": "9f044bf833a537d1b1b6ca37dd0f0ff77e62ef2f37bac9b352b0fe848b7664f2",
+      "CANDIDATE_SHA256_HMAC_NATIVE": "f30913e0a155b471f4757df464e259de6826e2350732a2202b02d85e06751361",
+      "CANDIDATE_HMAC_ENTRY_INHABITED": "96d3a37732bf2e77aca355fdc3637b151176292a10b9901ade63cad14d7f05ff",
+      "CANDIDATE_HMAC_120_BYTE_EXECUTION": "16a88fa4e09088c348f0f8633fe05dc5f2ea868f0b6ee2929ecf43c6da937fe7",
+      "CANDIDATE_MEMCPY_BOUNDED_COPY": "a443e8608cf8ed171cec3f0d2398ed2ea25faf835d03734834fbd85e57d02b3a",
+      "CANDIDATE_MEMSET_BOUNDED_ZERO": "321a7a7d5a07efee95fd67571f02e3be7df9372939a998b22ae18bc8eade7a54",
+      "SHA256_STREAM_UPDATE": "4e1ac32889d05be915108784558bf6d8d13a360e7bd02c78b75fa8414deabca5",
+      "SHA256_FINAL_FROM_PREFIX": "cbcf6e53b8c8232735a781c909f6d73902bc54f280cf906c1bd9248b2b56cbbb",
+      "SHA256_MESSAGE_PADDED_RESULT": "5c2dc28b1b525435788169a76d524c3c54b601eb2b07dbf0e678bd2434875a2b",
+      "CANDIDATE_SHA256_INPUT_EMPTY_CORRECT": "93829482c86494bf0ae110ff9d68bede9494ac64b0e2cf3e4746ceb8f064bdd4",
+      "CANDIDATE_SHA256_INPUT_APPEND_SHORT": "b5a0ff9b19511a4b9c87b14276d7e7e0e687d2276f7e732f7ae3e39f05f2d756",
+      "CANDIDATE_SHA256_INPUT_TAIL_CORRECT": "9a1f192f0cd857ea53b2ddebed1b37c1198ce0945066115bfc801d1de1ca5de7",
+      "SHA_RESULT_PAD_MARKER_LENGTH": "0e588c2541604d25963a26146c91e9a25d8a072efc732f0207f25772f247ef1b",
+      "SHA_RESULT_PAD_BUFFER": "68245f9f04245685f17a6bf6383475a9de7d82a646d636028e9e1a85920cd661",
+      "SHA_RESULT_ONE_BLOCK_VALUE": "e8548f32872a1f5305d8db41ed8187ae0b27e0a29427e07c9b3263612c14ddb3",
+      "SHA_RESULT_SECOND_BLOCK_VALUE": "c3e3b8b13801bf106a334c0bf564467f584b9c9f0d504188e0f3bd57b2583ed0",
+      "SHA256_DIGEST_VALUE": "c4e5c360fcce466d03fc2020b0c88bb7b04312379af1efa46559aeefa310ebab",
+      "SHA_RESULT_POSTCOMPRESS_BYTES": "2e25d337891d4bc250f446ac3fdd964435e0466bd5b1c0c040575c55891718ac",
+      "CANDIDATE_SHA256_RESULT_BLOCK_BYTES": "6c1d603371ceedab10d47f570e721328764c097da768133437afa2bf60f1b148",
+      "CANDIDATE_SHA256_RESULT_PADDED_BYTES": "5dc51e8709410bdab5d457566f368453e66d94b2e4093edc9bb6a63d7e73dc10",
+      "CANDIDATE_SHA256_RESULT_DIGEST": "c853910808b681d2bdcee676d01699444172b9285c14d998b88445480f87e0e4",
+      "CANDIDATE_HASH_DIGEST_SCRUB_LOADS": "8fbd078f43a713417947f28454470d7b404a2ddf98c2b99fd046f78144e9eb9d",
+      "CANDIDATE_HMAC_DIGEST_SCRUB_LOADS": "295328a830a924e81de2bc2a383b6cde435b0e529ca71e3afe67d91490f8ae35",
+      "CANDIDATE_HMAC_POSTHASH_CLEANUP_LOADS": "000ddd56386234bbe2a2051e99a08051644ecbbae5273b6279e31cd810c535d9",
+      "CANDIDATE_HMAC_PAD_BYTE": "9d21730370261a2b02b66a1dbad2970902ddfa059d402f336b51f44c30244d24",
+      "CANDIDATE_HMAC_FIRST_HASH_PAD_VALUES": "d4356ab672a654ff7cc664ad5cca2dfc4147cc394d54b8c6cb75fea6286f614b",
+      "CANDIDATE_HMAC_SECOND_HASH_PAD_VALUES": "93723ff6485db7271ebbbc89adfc19ae3dca6a28076cdd05fac40733947ed3a8",
+      "CANDIDATE_DALEK_PEER_DECODE": "154db02d802aa69bedc32fd67725c13a85f4da1d0154a93524509a19c1272aaf",
+      "CANDIDATE_DALEK_PEER_RED": "553abe15298687486fefc2bd2b257c38f86c53f98d4af77d7070e7d587bbb90f",
+      "CANDIDATE_DALEK_CLAMP_CALL": "c03258f8eb1bce55b4a63c1f8506216e3929601e730aede096cae8303baf88fe",
+      "CANDIDATE_DALEK_INPUTS": "dc93c0999adc6a4ee2a2b14d677b2d4bb86518c7a74486213b3bc7a39674286b",
+      "DALEK_CLAMP_PREIMAGES": "b5502bc0326306ca8a00a9436189d5b3a145f16e850f91b388e9b070e26b4e6c",
+      "CANDIDATE_DALEK_CLAMP_32_TO_1": "bf3ad05b68f1a76fdf84a38389dcd3ede14f3ccbf3197af64ef9915e64535349",
+      "CANDIDATE_SHA256_RESET_STREAM_STATE": "5debf2137cea5451ab147973bdef80018dbef870a5c99ce7f5d18f19cb07620f",
+      "SHA256_STANDARD_IV_RESTART": "679c7ba76f5eb74af7d5f1495d24a4f10b96e13727c5f4de9040889d4a053d44",
+      "SHA256_MESSAGE_EMPTY": "4ccf541b2a7d527ba72ee26ecae804d6bc99cb0fcafa00cfc1a300964887813d",
+      "SHA256_MESSAGE_ABC": "b590b905aa88cd0ef80a0ce30496ecf4422ad4909b17af28385cb058301425b7",
+      "CANDIDATE_SHA256_RESULT_MESSAGE": "d1b7973d497b593efb7c245e7f29ca1f313fa1a5484212135e518e7a5e9709ce",
+      "CANDIDATE_HASH_RETURN_VALUE_LOADS": "d3ebcee30b477d3df4050c8d1450ed90cab9cf393cfc8e6af7e979e8f36da84e",
+      "CANDIDATE_SHA256_INPUT_REFILL_PREFIX": "e578c92fc5d3e8e5298a4f17fcb4bc7043246a14cc91e10c3341959296d721d7",
+      "CANDIDATE_SHA256_INPUT_REFILL_CORRECT": "494223a965a8e524fd2e913d244bc21285534b941f250d9694d6f4947199bf9f",
+      "CANDIDATE_HASH_INPUT_MESSAGE_NATIVE": "96cac54ae788c8ae667bce70030554f2baee16768b093c7f5cda4314dc98f67b",
+      "SHA256_MESSAGE_BLOCK_DECOMPOSITION": "0242cc54f1d2e8ec25677ea124f2b6cb6d70182f001bb6d8bd2c4f4548b520a4",
+      "CANDIDATE_SHA256_RESULT_MESSAGE_ABI": "97ba83996eed8ba09103912fd067960d3b77ba92adf6ec0a806a9b1edb53029e",
+      "CANDIDATE_HASH_RESULT_MESSAGE_NATIVE": "d62fb2fc5b03f170090df686f5a5df072d1b2739808c0d541d55c9a30e1c1fa1",
+      "CANDIDATE_SHA256_INPUT_UPDATE": "2f1b9dbc88fcbdb85985abb054d4040666470faa8227d2b0ce7d7d53912a5256",
+      "CANDIDATE_HASH_VALUE_DOMAIN_STABLE": "d24b98f5550b9f6469012a7e16c9d69ac9b5717acf701840f358e21f6a545e6d",
+      "CANDIDATE_HMAC_HASH_VALUE_LAYOUTS": "cfa89717b5ee0711171daf9c3300337e2629078b99744c493c16cfaa964a5fde",
+      "CANDIDATE_HMAC_VALUE_DOMAIN_STABLE": "05945db7f21b8287c7a531e8f03f8f0f240e3a0609cb81d9cf063f340a03dfc1",
+      "CANDIDATE_HMAC_HASH_VALUE_DOMAIN": "4bf83583af54c2d70ec6159e1c190b7e37779830a79566de099bcec3711a8d5d",
+      "NOISE_HMAC_SHA256_BOUND": "0bbec4fbe970b843d66d1a316e2b8aa162f6683284656b92b8f2b267a03f4ce3",
+      "NOISE_HMAC_SHA256_RFC4231_1": "25254fde39dd982958e161fcb6549621a61c963d97e8d9326533d16d5d053e13",
+      "NOISE_HKDF_SHA256_RFC5869_A3": "608ff624e00e6e29fa90dac40d3292905425076afd52e5d10415daf1b78ffbed",
+      "CANDIDATE_HMAC_CALLER_DIGEST": "495e44cff1fe63441f0b1749813a692f720689ad597552388cf7829e64970da1",
+      "CANDIDATE_HKDF_WRITE_EXTRACT_CALL": "7aa05cfbcde6628f134d0ea3554ecd5a003e8e7f5a9aead2d0a3191d0b81abfd",
+      "CANDIDATE_HKDF_WRITE_EXPAND1_CALL": "20ca023827e568a8a950e26eb90343c6b9ed6e29850b3848a0d07a3b72d87ee3",
+      "CANDIDATE_HKDF_WRITE_EXPAND2_CALL": "9f95aea07192aaca9986d73bb6d57d65ecc8edb1e19c0d7ea1d81d13342770f2",
+      "CANDIDATE_HKDF_WRITE_LINKED_CALLS": "d9e65c3c17f34e1da4d9939839581e0bcc2605172c502f5d43e20ac9d68f8b31",
+      "CANDIDATE_HASH_MESSAGE": "6fd62d4a0da56f3496d3b1705eeeeef6eea99869616df6aa972d76449eaf0759",
+      "CANDIDATE_HMAC_SHA256_VALUE": "2de228ead68625a1404a3b46634e3059caa44e6ea7b0396eade2eb7fee47bb4f",
+      "CANDIDATE_HMAC_RFC4231_GEOMETRY": "280256c53a48f7e3864b90cff62b0a6dbaa15ce9ccb2fb956c4e94dca7e023cb",
+      "CANDIDATE_HMAC_RFC4231_ENTRY_INHABITED": "2f0f320bd57421cf81e81d8bbeda7c66b54b8f5e0f21230742e345ecf2328296",
+      "CANDIDATE_HMAC_RFC4231_EXECUTION": "d02e1cd665daab17b22c4f4dbb26bd99f7fc7c0aec9f1e763524991919965b8b",
+      "CANDIDATE_HKDF_HMAC_DOMAIN_STABLE": "5dc1bf528b503b0245345c00d541ef741aa89a6ed36612d46528f0a10b99b452",
+      "CANDIDATE_HMAC_SHA256_VALUE_ABI": "4b03cd6290eea34510346eee353d9a34314784e0ab90596efa8f66e54bd1082e",
+      "CANDIDATE_HKDF_HMAC_NATIVE_CALL": "72931bc28d16e56a791a4a00ccac2a23a4d83517d91dfdbcf51399568ccbf78a",
+      "CANDIDATE_HKDF_CALLER_DOMAIN_STABLE": "b61e55c81f8058d6102312092f9a5848ddb44e59a80e4d61b78578a7e6b160b6",
+      "CANDIDATE_HKDF_WRITE_SCHEDULE": "77a8495b1f010c6bbc7e1cacfe779b421e79e323e55c38c89af6c6971744508d",
+      "CANDIDATE_HKDF_WRITE_NATIVE": "e9f4b82a0ec28cb141260fd8bf3a17de5b39f36c0d95dab9edac20e6e639ab58",
+      "CANDIDATE_SPLIT_EXTRACT_CALL": "d3fc73491820b772ba1ea7818d075b803b2f40a7838fbb7ad42672644d717c10",
+      "CANDIDATE_SPLIT_EXPAND1_CALL": "c862ab03f2e2900dcd2871280756487465b3221db042b9b8a5c575aa71958c29",
+      "CANDIDATE_SPLIT_EXPAND2_CALL": "a6c1d7479c06974f9b9f0aece394f62fa86b1db86c23803b462aec168e6f1cf9",
+      "CANDIDATE_SPLIT_HKDF_NATIVE": "c26e73c10fe312b6a1e9ba35ffcfee08979df72969696806aa574259fa592cbd",
+      "CANDIDATE_SPLIT_ORDERED_KEYS": "a90224a56a62989876c93bfca9f8388928d4880c8507a9eafeb75d8d515d2e1e",
+      "CANDIDATE_SPLIT_RETIRE_STATE": "8880bcd19154fe14cdc085197ae0265b5ba41c37352e8bc1b8b6be31045e1ff3",
+      "CANDIDATE_SPLIT_RETURN": "8fdef98a35eed2e4f81dc410a8b496a4597b7d3f147fb1d7b1068af8738486ee",
+      "CANDIDATE_NOISE_SPLIT_NATIVE": "16e9996af0b698343d37989030dbc2881656ce259419a58377d0ef42840387cc",
+      "CANDIDATE_HKDF_READ_EXTRACT_CALL": "08a2cebe0cd7d656587c4fbe28f842e4fcee874943b96c47aae41b7127676421",
+      "CANDIDATE_HKDF_READ_EXPAND1_CALL": "0329acf4c1185bdd6b5870fee588a5a0a41e0ea3becf8f58bd68796656b8c5f6",
+      "CANDIDATE_HKDF_READ_EXPAND2_CALL": "bd6b7ad4a153ced0e0947b8a533a759e4d03922718d1a6b92424192a5d9cf7fa",
+      "CANDIDATE_HKDF_READ_LINKED_CALLS": "c7eaa9eb278aa9b3976b60fe412e41f381fb8dd3ab5019ffbe5b87c5bb9a3f33",
+      "CANDIDATE_HKDF_READ_SCHEDULE": "e8066a76bd1efa3c7ac5c8aa65d7c2ad8167e992d3beed569ed3c019ae3450c2",
+      "CANDIDATE_HKDF_READ_NATIVE": "dd354afe6a3657c1b6556eac956b391c323bd3b431079f4980277f75e2148363"
+    },
+    "top_theorem": "CANDIDATE_HMAC_SHA256_VALUE",
+    "callee_behavior_premises": [],
+    "entry": "The fixed candidate code, receiver field, SHA-256 IV and serialization table are loaded. The 720-byte stack is aligned and nonwrapping and the supplied stack, object, result and input addresses meet the theorem geometry. The key is 32 bytes and the right slice length is below 2^63.",
+    "conclusion": "The physical 32-byte output equals noise_hmac_sha256 of the incoming key and message. Both pads and the inner digest are zero on return and SP, X19, X20, FP and LR are restored. The reference uses the low 64 bits of bit length. Standard SHA-256 for the inner hash requires 64 plus the message length to be below 2^61 bytes.",
+    "platform_register": "X18 is explicitly permitted to change. The linked Linux software compression routine uses it as scratch.",
+    "concrete_execution": "CANDIDATE_HMAC_RFC4231_EXECUTION starts from an inhabited entry with the RFC 4231 case 1 key and message and nonzero scratch. It reaches the caller with the exact published digest and both 64-byte pads and the 32-byte inner digest zero. The earlier 120-byte execution exercises two-block finalization.",
+    "upstream": {
+      "s2n_bignum": {
+        "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+        "source_file_count": 2067,
+        "source_hash_map_sha256": "2eb1cad9bd1b826fa44ea47502f8362f64230eb6b3b8d4a74e56af33e97a6435"
+      },
+      "hol_light": {
+        "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+        "source_file_count": 2201,
+        "source_hash_map_sha256": "9d6e5760380562b57e626f653a963982ece5d3bd15c67d8a154f45dd9eb15563"
+      }
+    },
+    "compression_theorem": "CANDIDATE_SHA256_COMPRESS_BLOCKS",
+    "compression_conclusion": "For every k < 2^58, the linked routine returns to LR with the eight FIPS 180-4 chaining words after k successive blocks. The result is relative to the initial state and input bytes at entry, under the stated stack alignment and separation premises. The input span may overlap the state object.",
+    "bound_serialization_table": {
+      "address": "0x200600",
+      "bytes": 16,
+      "sha256": "fd084daa4f36970c2e46c3da9b1df24c4a4b9177a4b3a905a17ac2a6bcfb80a9"
+    },
+    "streaming_theorem": "CANDIDATE_SHA256_INPUT_UPDATE",
+    "finalizer_theorem": "CANDIDATE_SHA256_RESULT_MESSAGE",
+    "hash_adapter_theorem": "CANDIDATE_HASH_MESSAGE",
+    "cleanup_trace_scope": "HMAC from the return of the second hash through RET and the hash adapter from digest copy through RET. These intervals establish architectural read addresses and sizes.",
+    "x25519_scope": "The linked Dalek clamp wrapper and peer-coordinate decode prefix establish the native scalar and field residue and a 32-to-1 seed preimage count. Scalar multiplication and final encoding are open.",
+    "noise_hkdf": {
+      "handshake_writer": "CANDIDATE_HKDF_WRITE_NATIVE",
+      "handshake_reader": "CANDIDATE_HKDF_READ_NATIVE",
+      "transport_split_keys": "CANDIDATE_SPLIT_HKDF_NATIVE",
+      "transport_split_return": "CANDIDATE_NOISE_SPLIT_NATIVE",
+      "scope": "All nine HMAC call sites of the selected custom Noise implementation. The writer runs from +204 to +308 and the reader from +208 to +308, with a valid 32-byte DH result supplied by each entry state."
+    }
+  },
+  "other_validation": {
+    "sha_candidate_host_release_tests": 27,
+    "sha_candidate_arm64_qemu_release_tests": 27,
+    "host_test_log_sha256": "2e83a8da78950e14c545a515f4ef8f4e163457092004cca6d131ece9d8fe54fa",
+    "arm64_qemu_test_log_sha256": "be9395a97e3674cee0d69314db0d1d78859dc1520e62704a93571de1a05d21c4",
+    "tested_candidate_service_build_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+    "runtime_scope": "Host and AArch64/musl release tests from the same patched source and target setup used for the recorded service build. Targeted tests run as separate test binaries.",
+    "alternate_build_rejected": "The same 415-file source tree at a different absolute scratch path passed all 27 tests per architecture, but moved the linked IV and changed two instructions. Its whole-image digest was 29dee31b17f526da234d925e1b35492d93077008b1af5ccb2b872955f89cc72a. The strict proof binding rejected it.",
+    "native_checker_regressions": 51,
+    "release_gate_unit_tests": 23,
+    "inventory_negative_fixtures_rejected": 7,
+    "binding_negative_cases": [
+      "HMAC final digest store",
+      "adapter final scratch store",
+      "finalization bounds branch",
+      "compression loop branch",
+      "linked read-only IV",
+      "linked read-only SHA-256 serialization table",
+      "Dalek multiply body",
+      "Dalek clamp body",
+      "handshake writer body",
+      "handshake reader body",
+      "Noise split body"
+    ],
+    "semantic_mutations": "In isolated development kernel replays, replacing the final HMAC digest store or the final adapter scratch store with NOP in the byte binding and the asserted words left the final byte-zero obligation open.",
+    "complete_release_gate": false,
+    "nitro_hardware": false,
+    "single_block_compression": {
+      "known_answer_theorem": "SHA256_COMPRESS_ABC",
+      "nist_constants": "All 64 K words and all eight initial words in the abc example also matched an independent integer calculation from the fractional cube and square roots of the FIPS primes.",
+      "instruction_mutation": {
+        "compression_offset": 7696,
+        "recorded_word": "0x72b8ce20",
+        "mutated_word": "0x72b8ce00",
+        "kernel_result": "The first and fifth output-word equalities remained open at the end of the symbolic loop-body replay.",
+        "padded_abc_mutant_output": "ba7716bf8f01cfea414140de5dae2223b00261a396177a9cb410ff61f20015ad"
+      },
+      "qemu": "An isolated AArch64 harness executed the extracted 7,880 bytes. It matched hashlib on 17 padded messages and OpenSSL SHA256_Transform on 64 arbitrary-state cases with zero to seven blocks."
+    },
+    "multiblock_compression": {
+      "known_answer_theorem": "SHA256_CHAIN_TWO_BLOCK_EXAMPLE",
+      "two_block_vector_digest": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1",
+      "qemu": "The extracted 7,880 bytes matched OpenSSL SHA256_Transform in 128 cases at counts 0, 1, 2, 3, 4, 7, 16 and 31. These included 34 cases with overlapping input and chaining state.",
+      "instruction_mutation": {
+        "compression_offset": 7824,
+        "recorded_word": "0x54ff0d61",
+        "mutated_word": "0xd503201f",
+        "elf_binding": "Recomputing the modified image digest still failed the linked compression instruction check.",
+        "kernel_result": "The single-block theorem still closed for the modified bytes. The multi-block proof required the loop branch to restore PC to pc + 60. The NOP advanced PC to pc + 7828.",
+        "emulated_two_block_output": "85e655d6417a17953363376a624cde5c76e09589cac5f811cc4b32c1f20e533a"
+      }
+    },
+    "streaming_and_finalization": {
+      "runtime": "1,083 reset/input/result invocations on linked AArch64 code matched Python hashlib. Separate finalizer runs covered 256 real messages and 24 arbitrary-state and wrapping-count cases against Python or OpenSSL.",
+      "occupied_cursor": "701 update calls with every initial cursor, including 64 exact fills with a counter of 2^64\u22121, matched OpenSSL compression and an independent buffer/count model.",
+      "copy": "449 native copy cases included 304 overlapping source/destination spans. The kernel proof covers all lengths from 0 to 64.",
+      "serialization": "68 native output serialization cases checked both 16-byte halves.",
+      "mutation_examples": [
+        "Changing the memcpy source register at +68 broke the length-13 value equality.",
+        "Changing the refill count increment to 2 left word_add counter (word 2) = word_add counter (word 1) open. QEMU reproduced the incorrect count.",
+        "Replacing the 64-bit length byte reversal with MOV broke the padding proof and produced incorrect digests at cursors 55, 56 and 63.",
+        "Replacing REV32 at +208 of result with NOP corrupted 16 of the 32 abc digest bytes."
+      ]
+    },
+    "native_hmac": {
+      "runtime": "142 extracted-code HMAC calls matched Python. Each left all 192 bytes from the two pads, inner digest and adapter digest zero after starting with a nonzero stack pattern. Included RFC 4231 case 1 and three HMAC invocations for RFC 5869 appendix A.3.",
+      "mutations": [
+        "Interchanging ipad/opad vector constants permits the exchanged formula and breaks the expected pad value proof.",
+        "Swapping the output vector registers of the hash adapter store at +116 breaks the digest theorem while the zeroing/return facts still hold.",
+        "Redirecting the HMAC saved-register load at +268 to the cleared digest breaks its load trace while the final zero/return property still holds."
+      ]
+    },
+    "native_x25519_inputs": {
+      "runtime": "74 peer-coordinate and 69 scalar QEMU cases checked decoding/clamping.",
+      "mutations": [
+        "Admitting peer bit 255 changed the high radix-2^51 limb.",
+        "Removing the forced setting of scalar bit 254 broke the scalar proof."
+      ],
+      "baseline": "Four input-path theorems also replayed in a separate development run on unpatched experiment baseline 418b14284285edc0006372fb16e09e070a164375887c4f0446791c6bb75d1fd5. The integrated receipt selects only the opt-in candidate."
+    },
+    "runtime_binary_replay": {
+      "host": [
+        {
+          "suite": "channel",
+          "passed": 18,
+          "test_binary_sha256": "256c429babc0028ff56c70bdc86aa843f769aace721e1f3dd26e9ad089dfb3f0"
+        },
+        {
+          "suite": "crypto_erasure",
+          "passed": 6,
+          "test_binary_sha256": "f30e587b4e1c861a5cfd14fb5bd08f39956d7b64967ff86e557d241e3cabe9a4"
+        },
+        {
+          "suite": "static_sha256",
+          "passed": 3,
+          "test_binary_sha256": "f3e532935f68fc39cd4a1018891101e1e2ca373599b623b78d0a41d893b33126"
+        }
+      ],
+      "arm": [
+        {
+          "suite": "channel",
+          "passed": 18,
+          "test_binary_sha256": "177d81813bde20c8c88037795a0166f94fce42308bbbe0349f9eeaf1dc848368"
+        },
+        {
+          "suite": "crypto_erasure",
+          "passed": 6,
+          "test_binary_sha256": "dc94fbb276aef15074888de9c6d542df70c34aef22faba61a878d7132b1ad289"
+        },
+        {
+          "suite": "static_sha256",
+          "passed": 3,
+          "test_binary_sha256": "fff56975cdb87c697b794eefa0ba33aa0c080ced00a863ef305a37b909aac878"
+        }
+      ]
+    },
+    "noise_model_replay": {
+      "computational_queries_proved": 6,
+      "computational_mutations_rejected": 4,
+      "differential_runtime_cases_passed": 256,
+      "cryptoverif_receipt_sha256": "196b7eaabf89695c4e4b1ec7e23622089cd259498a560afa697884fb6fe23d64",
+      "verus_source_obligations_verified": 117,
+      "verus_semantic_mutations_rejected": 39,
+      "scope": "Separate source/refinement and computational model checks. The computational model retains its cryptographic and entropy assumptions."
+    },
+    "noise_hkdf": {
+      "mathematical_known_answer": "The kernel reproduced RFC 5869 appendix A.3, the entire 32-byte extract result and 42 published expand bytes.",
+      "writer_runtime": "128 runs of the linked writer from +204 to +308 matched both Python-derived keys. In a separate 65-pair emulation, replacing the second expand counter 2 with 3 preserved the first key and changed the second in every case. The corresponding native argument proof rejected that instruction mutation.",
+      "reader_runtime": "128 runs of the linked reader from +208 to +308 matched both Python-derived keys. In 16 independent mutated cases, changing expand counter 2 to 3 changed only the second output.",
+      "split_runtime": "128 full linked split calls, including both roles, matched Python-derived send and receive keys and cleared all 64 bytes of the retired symmetric state. An independent 64-case run also checked the 32-byte PRK and 33-byte expansion input were cleared. A counter mutation changed the second key."
+    }
+  },
+  "hmac_sha256_digest_correctness_proved": true,
+  "remaining": "Deployment and initialization, whole-application proof, complete native X25519 and AEAD, native effects, computational composition and measured release acceptance remain open."
+}

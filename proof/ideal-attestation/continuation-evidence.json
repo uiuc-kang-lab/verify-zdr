@@ -1,0 +1,81 @@
+{
+  "finite_example": {
+    "dummy": 16,
+    "example_game_gap": 16,
+    "first_difference": 32,
+    "game_left": 40,
+    "game_right": 24,
+    "left_mismatch": 8,
+    "mass": 64,
+    "middle": 48,
+    "real": 56,
+    "right_mismatch": 8
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_continuation.py": "ee214d2011dbd44cba93bfaf85ea9f8bf243bd803783483c53b1bccc610bd163",
+    "proof/ideal-attestation/continuation.rs": "81071f94e70cb348642a521489c0b3902ea4a195ecda2c27ec080ce2842773c6",
+    "proof/ideal-attestation/continuation_vectors.py": "a053c8e915d3b40277a08d4c0688eec8265479fe751f084d8d97d845dccee8fd",
+    "proof/ideal-attestation/coupling.rs": "75dabe2adbf55e7d975ed1da03dfb0b3690b533e829fa27099a0e2d86062d709",
+    "proof/noise-packets/length_dummy.rs": "353231d19e673ba99a618e77fe1ec6c7598715f4f3cf1a4d5d6c03ae1fac39c4",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "packet_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "predecessor_receipts": {
+    "proof/ideal-attestation/coupling-evidence.json": "d461abfb80d79fd0fa5cb45bebcaecdb0258990632bbb5d0bf19ebbf7efa137f",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150"
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "claim_secrecy_after_conditioning": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "conditioning_counterexample"
+    },
+    "discard_prior_public_history": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "full_transcript"
+    },
+    "erase_private_state_before_suffix": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "retained_state_counterexample"
+    },
+    "omit_global_game_gap": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "measured_noise"
+    },
+    "omit_left_view_mismatch": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "measured_noise"
+    },
+    "omit_right_view_mismatch": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "measured_noise"
+    },
+    "omit_suffix_ticket_multiplier": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "measured_noise"
+    },
+    "omit_unused_prefix_tickets": {
+      "diagnostic": "assertion failed",
+      "function": "normalized_terminal"
+    },
+    "use_same_game_arm_twice": {
+      "diagnostic": "precondition not satisfied",
+      "function": "measured_noise"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_combined_article": 88,
+  "theorems": {
+    "application": "measured_noise",
+    "packet_hop": "packet_hop::computational_hop",
+    "per_transition_cap": "cap_over_initial_laws",
+    "public_special_case": "public_special_case",
+    "randomized_continuation": "with_continuation"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

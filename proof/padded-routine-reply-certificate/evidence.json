@@ -1,0 +1,59 @@
+{
+  "inputs_sha256": {
+    "proof/padded-common-host-envelope/check.py": "cf94694776e410c6299171dd53a9c85193903e285d0ba1e3739f475ee979ac03",
+    "proof/padded-common-host-envelope/envelope.rs": "6317284ec0f00fe5221e49fd01fc04cc3282db102981cd5ebfb9f0d555c7ff52",
+    "proof/padded-common-host-envelope/evidence.json": "1d30e14b4840c9491738094b621bff21e2a834d51661625bc6127a917daed970",
+    "proof/padded-routine-reply-certificate/check.py": "04adc2b93a3480cfb2faba85f7d3a86123f354d32b17801c5f69c3530fa730af",
+    "proof/padded-routine-reply-certificate/routine.rs": "9a3467904b70f4f817f4c85e5e00e82fe771401b8849e9fba33f12afb1ae0cdc",
+    "proof/padded-supported-reply-envelope/check.py": "47cdf179975e2581eebfd3dbd00b4b965e7575899df48fdfef6229fde7992bf9",
+    "proof/padded-supported-reply-envelope/evidence.json": "81eb0f0bbeed827a94bef9f5b7ac265b4e3be9f9714e93fc55453ef02b07c802",
+    "proof/padded-supported-reply-envelope/supported.rs": "b339bedb0f2465bd8334287d1215807a1ac2f90ffb34dbbf2872bdf443e3a78a",
+    "proof/response-token-budget/adaptive-evidence.json": "fb9317def8cc59ead1ac3ef0a0505992fa1ab31c7b71235077b54b6a55618c72",
+    "proof/response-token-budget/adaptive_law.rs": "d1bc80b78f32f0a06349b22bfb3228a4a9a10c6add3500426c26769ad2e17085",
+    "proof/response-token-budget/horizon.rs": "dc73dc6ec9a34ffd5e16d9cdda921d13ae292728c0cdde651bf9f739b6d88da7",
+    "proof/response-token-budget/paired_law.rs": "1bc23531046968f095e74596f812047161756a6ac264220afc7949f745005128",
+    "proof/response-token-budget/tape_law.rs": "5490b3c130c5239a28c1bab10d28c848b633837c00a922d830d03e12494c318d",
+    "proof/response-token-budget/ticket_pairing.rs": "3c6771f2e166fa560cc55b5b00ace01c7678495aa14de910185aa3f336de07fb"
+  },
+  "rejected": [
+    {
+      "error": "precondition not satisfied",
+      "mutation": "accept_one_index_permutation_for_both_arms",
+      "target": "normalized_at"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "assume_public_agreement_implies_private_agreement",
+      "target": "covered_at"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "count_an_equal_reply_with_unsupported_successor",
+      "target": "covered_at"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 82
+}

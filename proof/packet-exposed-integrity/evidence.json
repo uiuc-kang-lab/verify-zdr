@@ -1,0 +1,329 @@
+{
+  "cv_bindings": {
+    "19": {
+      "game": 78,
+      "receiver_definitions": [
+        "c_N_resp_recv(counter_rcvd_3: counter_t, ciphertext_data_rcvd_3: bitstring) :="
+      ],
+      "sender_definitions": {
+        "c_N_init_send_config(plaintext_data_0_0: bitstring, use_original_2: bool, counter_2: counter_t) :=": 3,
+        "plaintext_4: bitstring <- if_fun(secret_bit, plaintext_data_0_0, plaintext_data_1);": 3,
+        "plaintext_data_1: bitstring <- if_fun(use_original_2, plaintext_data_0_0, dummy_request(Zero(plaintext_data_0_0)));": 3
+      }
+    },
+    "21": {
+      "game": 85,
+      "receiver_definitions": [
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :=",
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :=",
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :="
+      ],
+      "sender_definitions": {
+        "c_N_resp_send_config(plaintext_0_2: bitstring, use_original_3: bool, counter_3: counter_t) :=": 1,
+        "plaintext_6: bitstring <- if_fun(use_original_3, plaintext_0_2, dummy_response(Zero(plaintext_0_2)));": 1,
+        "plaintext_7: bitstring <- if_fun(secret_bit, plaintext_0_2, plaintext_6);": 1
+      }
+    },
+    "22": {
+      "game": 90,
+      "receiver_definitions": [
+        "c_resp2init_recv(E_r_pub_rcvd_1: G_t, payload2_enc_rcvd_1: bitstring) :="
+      ],
+      "sender_definitions": {
+        "payload2_1: bitstring <- empty_bitstring;": 2
+      }
+    },
+    "30": {
+      "game": 114,
+      "receiver_definitions": [
+        "c_init2resp_recv(E_i_pub_rcvd_2: G_t, payload1_enc_rcvd_1: bitstring) :="
+      ],
+      "sender_definitions": {
+        "payload1_1: bitstring <- empty_bitstring;": 1
+      }
+    }
+  },
+  "cv_controls": [
+    "crossed_receiver",
+    "different_sender"
+  ],
+  "finite": {
+    "altered_tag_on_identical_input_matches": 0,
+    "empty_horizon_checks": 0,
+    "exact_replay_returns_original": true,
+    "field_prime": 251,
+    "fresh_matches_per_fixed_multiplier": 1,
+    "joint_tickets": 4096,
+    "largest_post_exposure_tag_fibre_hits": 1,
+    "multiplier_support": 64,
+    "post_exposure_matches": 43,
+    "pre_exposure_matches": 64,
+    "stopped_first_hits": 106,
+    "tag_modulus": 64
+  },
+  "hol": {
+    "article_theorems": [
+      "POLY1305_PRIME_CHECKED",
+      "POLY1305_ONE_LIFT",
+      "POLY1305_EIGHT_LIFTS",
+      "POLY1305_CLAMPED_ROOTS",
+      "POLY1305_BAD_FINITE",
+      "POLY1305_ALL_SLOTS",
+      "POLY1305_DIFFERENCE",
+      "POLY1305_ACCEPTED_MEMBER",
+      "POLY1305_POST_FINITE",
+      "POLY1305_PUBLIC_FIBRES"
+    ],
+    "p": 1361129467683753853853498429727072845819,
+    "pinned_hol_files": 2201,
+    "runner_sha256": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "tag_modulus": 340282366920938463463374607431768211456
+  },
+  "hol_control": "seven_lifts",
+  "inputs_sha256": {
+    "proof/packet-exposed-integrity/README.md": "8029bc2b7ee0d0a32d80dfc232818da0c0d1281a7ce778863d6816495f4d467e",
+    "proof/packet-exposed-integrity/bounds.py": "b96ed0c58d49a98fe3082cb6410b4e3a300eeecf1399474a0e7d95be6d54d58f",
+    "proof/packet-exposed-integrity/check.py": "df9480767ccd4bf131594f43ab11c1068c31f130dd29597df9e639d0d31b4f13",
+    "proof/packet-exposed-integrity/finite_checks.py": "c438c8387a88d094743095a924fe97491ec4ce6d15ffdf5d2c215e6864dda31e",
+    "proof/packet-exposed-integrity/kernel.py": "ce3f14be239045b6ee7833bd4f63777aa7cde214a871b4d0fc0404ae19a436d2",
+    "proof/packet-exposed-integrity/observer.rs": "95a2396c79ee9cab096f8e0838a95559ff4b95ff02d53f95f7c0d40223f64873",
+    "proof/packet-exposed-integrity/polynomial.rs": "1dd9f0cac766516f82c8367ec48780b15bf347ff5f0cd3611fab91918793a0b7",
+    "proof/packet-exposed-integrity/roots.ml": "bbaf2e15f8632fb1aa9de8784568e1e96cd15a6d84415f97a618d4997732a1ba"
+  },
+  "parents_sha256": {
+    "proof/packet-blind-integrity/evidence.json": "dbdf19b99744b6a400390bc84c63a3bdb7a628583ea75a773f3f95a9757229a0",
+    "proof/packet-blind-work/evidence.json": "afc6910112d7648e58a4ea80b6b72a0ee5ed48139715c6adfa7bf92b74cfaf53",
+    "proof/packet-resource-frontier/evidence.json": "04c9530ff174321e1d384d4efc646b0e0a18a2785399f73f97fe73b72a0def22"
+  },
+  "schema": "packet-exposed-integrity-v1",
+  "scope": {
+    "challenge": "one uniformly keyed IETF ChaCha20 block function versus one random function of nonce and counter",
+    "deployment_time": null,
+    "encryption_queries_per_local_key": 1,
+    "joint_block_distinguisher_advantages": null,
+    "middle_packet_terms": 1,
+    "production_advantage": null,
+    "provider_encoding_and_supported_encryptions_required": true,
+    "public_tag_bits": 128,
+    "source_caps_in_all_hybrids_required": true
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "source_domain": {
+    "application_frame_sha256": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane_sha256": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "checked_clamp": {
+      "mask_hex": "0ffffffc0ffffffc0ffffffc0fffffff",
+      "per_byte_support_and_preimages": [
+        [
+          256,
+          1
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          4
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          4
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          4
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          256,
+          1
+        ],
+        [
+          16,
+          16
+        ]
+      ],
+      "preimages_each": 4194304,
+      "support": 81129638414606681695789005144064
+    },
+    "provider_archive_sha256": "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35",
+    "provider_max_body": 274877906879,
+    "provider_member_sha256": "70f718a5fd9296f08b16fe42496103033b0150d7cfbb9baca012e2fb51fe8d4a"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verus_controls": [
+    "drop_replay_plaintext",
+    "ignore_observed_tag",
+    "omit_later_checks",
+    "read_unpublished_authenticator",
+    "reverse_block_order",
+    "truncate_lift_range"
+  ],
+  "verus_obligations": 99,
+  "worked": {
+    "rows": [
+      {
+        "dec": 1,
+        "enc": 1,
+        "leaf": 19,
+        "port": "c_N_resp_recv",
+        "provider_sized": {
+          "ad_bytes": 0,
+          "block_query_upper": 4294967297,
+          "candidate_wire_max": 274877906895,
+          "degree": 17179869181,
+          "ideal_units": 137438953448,
+          "plaintext_max": 274877906879
+        },
+        "source_sized": {
+          "ad_bytes": 0,
+          "block_query_upper": 259,
+          "candidate_wire_max": 16417,
+          "degree": 1027,
+          "ideal_units": 8216,
+          "plaintext_max": 16401
+        },
+        "time": "time_17",
+        "weight": 4
+      },
+      {
+        "dec": 1,
+        "enc": 1,
+        "leaf": 21,
+        "port": "c_N_init_recv",
+        "provider_sized": {
+          "ad_bytes": 0,
+          "block_query_upper": 4294967297,
+          "candidate_wire_max": 274877906895,
+          "degree": 17179869181,
+          "ideal_units": 137438953448,
+          "plaintext_max": 274877906879
+        },
+        "source_sized": {
+          "ad_bytes": 0,
+          "block_query_upper": 963,
+          "candidate_wire_max": 61466,
+          "degree": 3842,
+          "ideal_units": 30736,
+          "plaintext_max": 61450
+        },
+        "time": "time_19",
+        "weight": 4
+      },
+      {
+        "dec": 1,
+        "enc": 1,
+        "leaf": 22,
+        "port": "c_resp2init_recv",
+        "provider_sized": {
+          "ad_bytes": 32,
+          "block_query_upper": 2,
+          "candidate_wire_max": 274877906895,
+          "degree": 17179869183,
+          "ideal_units": 137438953464,
+          "plaintext_max": 0
+        },
+        "source_sized": {
+          "ad_bytes": 32,
+          "block_query_upper": 2,
+          "candidate_wire_max": 16,
+          "degree": 3,
+          "ideal_units": 24,
+          "plaintext_max": 0
+        },
+        "time": "time_20",
+        "weight": 4
+      },
+      {
+        "dec": 3,
+        "enc": 1,
+        "leaf": 30,
+        "port": "c_init2resp_recv",
+        "provider_sized": {
+          "ad_bytes": 32,
+          "block_query_upper": 4,
+          "candidate_wire_max": 274877906895,
+          "degree": 17179869183,
+          "ideal_units": 412316860392,
+          "plaintext_max": 0
+        },
+        "source_sized": {
+          "ad_bytes": 32,
+          "block_query_upper": 4,
+          "candidate_wire_max": 16,
+          "degree": 3,
+          "ideal_units": 72,
+          "plaintext_max": 0
+        },
+        "time": "time_28",
+        "weight": 6
+      }
+    ],
+    "scope_sha256": "62402b2f1a97096550e2b1677ae24e0414b37ea23a59707e3a32fc3645c8c24c",
+    "totals": {
+      "provider_sized": {
+        "computational_weights": [
+          4,
+          4,
+          4,
+          6
+        ],
+        "denominator": 81129638414606681695789005144064,
+        "ideal_upper": "257698037737/5070602400912917605986812821504",
+        "weighted_ideal_units": 4123168603792
+      },
+      "source_sized": {
+        "computational_weights": [
+          4,
+          4,
+          4,
+          6
+        ],
+        "denominator": 81129638414606681695789005144064,
+        "ideal_upper": "9771/5070602400912917605986812821504",
+        "weighted_ideal_units": 156336
+      }
+    }
+  }
+}

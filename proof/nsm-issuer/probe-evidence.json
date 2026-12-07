@@ -1,0 +1,699 @@
+{
+  "checked_sources": {
+    "proof/model-decoder/accepted_socket_machine.py": "e165b641f4ab49ee427c1c78ecc8088c2ca7150ab610257487b20ad07b8a22f2",
+    "proof/nsm-issuer/check.py": "c6efaf80025dd45152ee6d6b2ebc5080518160672c961672c7381cca1606185c",
+    "proof/nsm-issuer/check_request.py": "026fab658e6d420cf2738514cf93e1f0264838ead5e0060e9ebce82f35c1b621",
+    "proof/nsm-issuer/growth-layout.json": "70a9ec4f8b3177f4fc1d6ccffc652974ba1986525a0535d4dfbf1201e90e7cc2",
+    "proof/nsm-issuer/layout.json": "58273d101b57fef5fbb8c04321f9640cc80c1a649e5c146ac62a61fceedd3a8a",
+    "proof/nsm-issuer/request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/wire-layout.json": "293e8a6c4114557ced6ad54f34e4137ec93e0aa538c1c340f40ca27ab4162a22",
+    "proof/nsm-issuer/wire.ml": "eeca620bb6c504fee45a28e82efa0ac4df427b4f97d26cb56470ae3eecfccddf",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "proof/nsm-issuer/writer-layout.json": "d30f8d8b74e4ccf82097bf0cfcd4b9b7a9e3c13b931020af039e9e249a745b4a",
+    "tee/boundary/src/lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/nsm.rs": "b957faa25426cef6824d8b4e8ca6e4c6835376bb4235e206cde1c096b637d931",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/driver/mod.rs": "5ae78019f309b0ca7c1472d12f21943271a6caad91f5e8ddc8e4c4e40dcdbaa6"
+  },
+  "checker_sha256": {
+    "check_probe.py": "1093da195323323fb733a7e30eba6334d4e2db32432814306cff15802a854f69",
+    "probe_execution.py": "e81421bad17d3ccca4061919db12b6f92552edeaca717bf9ce12cf5264ed4421",
+    "probe_handoff.py": "4c8c11ce4549628b7e0a18c6f9022c106656253070193663cfe9ad53f3bbdefb"
+  },
+  "each_image": {
+    "attestation_at_worker": {
+      "allocations": [
+        [
+          11596244,
+          32
+        ],
+        [
+          11596244,
+          8
+        ],
+        [
+          11596252,
+          16
+        ],
+        [
+          11596252,
+          32
+        ],
+        [
+          11596252,
+          64
+        ],
+        [
+          11596252,
+          128
+        ],
+        [
+          11596256,
+          12288
+        ]
+      ],
+      "allocator_calls": [
+        [
+          11596244,
+          11614688
+        ],
+        [
+          11596244,
+          11772760
+        ],
+        [
+          11596252,
+          11772732
+        ],
+        [
+          11596252,
+          11772732
+        ],
+        [
+          11596252,
+          11772732
+        ],
+        [
+          11596252,
+          11772732
+        ],
+        [
+          11596248,
+          11616120
+        ],
+        [
+          11596256,
+          11616276
+        ]
+      ],
+      "cutpoints": [
+        11745392,
+        11616040,
+        11616276
+      ],
+      "executed_code_sha256": "cdaed1c68cd15fa38a9b00c018ad706ba21201d9aa64ad62414e2f96ca34098a",
+      "instructions": 1565,
+      "path_predicates": 61,
+      "solver_batches": {
+        "Bitwuzla": 34,
+        "Z3": 34
+      },
+      "stack_bytes": 1040,
+      "symbolic_conditions": 3316,
+      "trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e",
+      "witnessed_reallocation_patterns": 16,
+      "writer_calls": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          8,
+          1
+        ],
+        [
+          2,
+          8,
+          11
+        ],
+        [
+          13,
+          16,
+          1
+        ],
+        [
+          14,
+          16,
+          1
+        ],
+        [
+          15,
+          16,
+          9
+        ],
+        [
+          24,
+          32,
+          2
+        ],
+        [
+          26,
+          32,
+          32
+        ],
+        [
+          58,
+          64,
+          1
+        ],
+        [
+          59,
+          64,
+          5
+        ],
+        [
+          64,
+          64,
+          1
+        ],
+        [
+          65,
+          128,
+          1
+        ],
+        [
+          66,
+          128,
+          10
+        ],
+        [
+          76,
+          128,
+          1
+        ]
+      ]
+    },
+    "caller_handoff": [
+      {
+        "call_pc": "0xb0d37c",
+        "caller": "0xb0ca58",
+        "entry": "0xb0cab0",
+        "ordinary_calls": [
+          [
+            "0xb0cab0",
+            "0xb0ea00"
+          ],
+          [
+            "0xb0caec",
+            "0xb684f4"
+          ],
+          [
+            "0xb0cb6c",
+            "0xb0786c"
+          ],
+          [
+            "0xb0cbb0",
+            "0xb8fbcc"
+          ],
+          [
+            "0xb0cbf8",
+            "0xb09288"
+          ],
+          [
+            "0xb0cc40",
+            "0xb12a2c"
+          ],
+          [
+            "0xb0cd3c",
+            "0xb698c8"
+          ],
+          [
+            "0xb0cd64",
+            "0xb0d7e8"
+          ],
+          [
+            "0xb0cdd8",
+            "0xb8d3b0"
+          ],
+          [
+            "0xb0cde8",
+            "0xb6e970"
+          ],
+          [
+            "0xb0cee4",
+            "0xb8d220"
+          ],
+          [
+            "0xb0cefc",
+            "0xb6e970"
+          ],
+          [
+            "0xb0cf3c",
+            "0xb8d220"
+          ],
+          [
+            "0xb0cf58",
+            "0xb4787c"
+          ],
+          [
+            "0xb0cf80",
+            "0xb4787c"
+          ],
+          [
+            "0xb0cf98",
+            "0xb8d220"
+          ],
+          [
+            "0xb0cfe0",
+            "0xb0d4dc"
+          ],
+          [
+            "0xb0d03c",
+            "0xb12dfc"
+          ],
+          [
+            "0xb0d0b8",
+            "0xb684f4"
+          ],
+          [
+            "0xb0d11c",
+            "0xb07780"
+          ],
+          [
+            "0xb0d164",
+            "0xb8fbcc"
+          ],
+          [
+            "0xb0d178",
+            "0xb0f214"
+          ],
+          [
+            "0xb0d1f0",
+            "0xb0f2e8"
+          ],
+          [
+            "0xb0d248",
+            "0xb8fbcc"
+          ],
+          [
+            "0xb0d258",
+            "0xb12bd4"
+          ],
+          [
+            "0xb0d2e4",
+            "0xb3dc04"
+          ],
+          [
+            "0xb0d318",
+            "0xb8d220"
+          ],
+          [
+            "0xb0d35c",
+            "0xb0e9f0"
+          ]
+        ],
+        "relevant_instructions": 386,
+        "target": "0xb05778"
+      },
+      {
+        "call_pc": "0xb0599c",
+        "caller": "0xb05778",
+        "entry": "0xb05778",
+        "ordinary_calls": [
+          [
+            "0xb057bc",
+            "0xb41254"
+          ],
+          [
+            "0xb05824",
+            "0xb0f1e4"
+          ],
+          [
+            "0xb05830",
+            "0xb0f1e0"
+          ],
+          [
+            "0xb0583c",
+            "0xb0f1e4"
+          ],
+          [
+            "0xb05848",
+            "0xb0f1e0"
+          ],
+          [
+            "0xb0585c",
+            "0xb414b4"
+          ],
+          [
+            "0xb05868",
+            "0xb414b4"
+          ],
+          [
+            "0xb0586c",
+            "0xb0f1e4"
+          ],
+          [
+            "0xb05878",
+            "0xb0f1e0"
+          ],
+          [
+            "0xb058e8",
+            "0xb0f3d8"
+          ],
+          [
+            "0xb058ec",
+            "0xb13870"
+          ],
+          [
+            "0xb0595c",
+            "0xb0f3d8"
+          ],
+          [
+            "0xb05960",
+            "0xb13870"
+          ]
+        ],
+        "relevant_instructions": 133,
+        "target": "0xb0e428"
+      },
+      {
+        "call_pc": "0xb0e77c",
+        "caller": "0xb0e428",
+        "entry": "0xb0e428",
+        "noise_adapter_returns": [
+          {
+            "callees": [
+              [
+                "0xb083a8",
+                "0xb0eea4"
+              ],
+              [
+                "0xb083cc",
+                "0xb0ed6c"
+              ]
+            ],
+            "entry": "0xb0837c",
+            "ret": "0xb08400",
+            "sites": 34
+          },
+          {
+            "callees": [],
+            "entry": "0xb0837c",
+            "ret": "0xb08418",
+            "sites": 14
+          },
+          {
+            "callees": [
+              [
+                "0xb08130",
+                "0xb0ed6c"
+              ],
+              [
+                "0xb08164",
+                "0xb0ec5c"
+              ],
+              [
+                "0xb08184",
+                "0xb0ec5c"
+              ]
+            ],
+            "entry": "0xb080e0",
+            "ret": "0xb08378",
+            "sites": 167
+          }
+        ],
+        "ordinary_calls": [
+          [
+            "0xb0e484",
+            "0xb4c80c"
+          ],
+          [
+            "0xb0e494",
+            "0xb07e10"
+          ],
+          [
+            "0xb0e6a0",
+            "0xb0837c"
+          ],
+          [
+            "0xb0e6d4",
+            "0xb4c79c"
+          ],
+          [
+            "0xb0e6e4",
+            "0xb07e10"
+          ],
+          [
+            "0xb0e6f8",
+            "0xb4c898"
+          ],
+          [
+            "0xb0e708",
+            "0xb07e10"
+          ],
+          [
+            "0xb0e720",
+            "0xb080e0"
+          ],
+          [
+            "0xb0e760",
+            "0xb8d220"
+          ]
+        ],
+        "relevant_instructions": 205,
+        "target": "0xb139a4"
+      }
+    ],
+    "controls": {
+      "device-path": {
+        "failed_obligation": "device path byte",
+        "pc": "0x202deb"
+      },
+      "fcntl-replaces-fd": {
+        "failed_obligation": "nsm_init returns openat fd",
+        "pc": "0xb86b40"
+      },
+      "ioctl-code": {
+        "failed_obligation": "ioctl command",
+        "pc": "0xb14030"
+      },
+      "overlap-binding-with-output": {
+        "failed_obligation": "incorrect x1",
+        "pc": "0xb0e774"
+      },
+      "primitive-overwrites-borrow": {
+        "failed_obligation": "Noise adapter damages",
+        "pc": "0xb08100"
+      },
+      "protocol-swaps-borrow": {
+        "failed_obligation": "wrong handle stored",
+        "pc": "0xb057cc"
+      },
+      "server-reads-noise-slot": {
+        "failed_obligation": "incorrect x0",
+        "pc": "0xb0e770"
+      },
+      "strictly-more-than-three-PCRs": {
+        "failed_obligation": "wrong Describe reply decision",
+        "pc": "0xb13788"
+      },
+      "truncate-fd-to-eight-bits": {
+        "failed_obligation": "unproved Nsm::open unpoisoned returned fd",
+        "pc": "0xb137ac"
+      },
+      "worker-poisoned": {
+        "failed_obligation": "worker saved poison",
+        "pc": "0xb0caac"
+      },
+      "worker-wrong-borrow": {
+        "failed_obligation": "incorrect x2",
+        "pc": "0xb0d374"
+      },
+      "wrong-Describe-wire": {
+        "failed_obligation": "DescribeNSM wire byte",
+        "pc": "0x5ef686"
+      },
+      "wrong-open-mode": {
+        "failed_obligation": "openat flags",
+        "pc": "0xb143cc"
+      },
+      "wrong-worker-fd": {
+        "failed_obligation": "worker saved descriptor",
+        "pc": "0xb0caa8"
+      },
+      "zero-returned-fd": {
+        "failed_obligation": "Nsm::open unpoisoned returned fd",
+        "pc": "0xb137ac"
+      }
+    },
+    "describe_return_guards": [
+      {
+        "endpoint": "0xb137c8",
+        "guard": "wrong_variant",
+        "path_conditions": 1
+      },
+      {
+        "endpoint": "0xb137c8",
+        "guard": "wrong_digest",
+        "path_conditions": 2
+      },
+      {
+        "endpoint": "0xb137c8",
+        "guard": "empty_module",
+        "path_conditions": 3
+      },
+      {
+        "endpoint": "0xb137c8",
+        "guard": "few_pcrs",
+        "path_conditions": 4
+      },
+      {
+        "endpoint": "0xb13790",
+        "guard": "accepted",
+        "path_conditions": 4
+      }
+    ],
+    "device_open": {
+      "cancellable.debug": {
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 927,
+        "pc_sha256": "28c3793eb7a69059a0b991fdff54aba41ea877279c7ec0ee398a68d667215e2b",
+        "solver_batches": {
+          "Bitwuzla": 15,
+          "Z3": 15
+        },
+        "symbolic_checks": 1419
+      },
+      "cancellable.quiet": {
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 895,
+        "pc_sha256": "4ae5a7266036e6896bfcc471d3323b97f3397cc7fa384b35722e406d83de3726",
+        "solver_batches": {
+          "Bitwuzla": 14,
+          "Z3": 14
+        },
+        "symbolic_checks": 1379
+      },
+      "direct.debug": {
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 916,
+        "pc_sha256": "e7a39ebc7abf1418c0e967b30b62ac6bdf21cde8d1722efadd0b99e0fca99ab7",
+        "solver_batches": {
+          "Bitwuzla": 15,
+          "Z3": 15
+        },
+        "symbolic_checks": 1402
+      },
+      "direct.quiet": {
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 884,
+        "pc_sha256": "cfca4d591a92ccf0a979fd4ba33d1e159cd6904af720bb9efc74dab51ad264c6",
+        "solver_batches": {
+          "Bitwuzla": 14,
+          "Z3": 14
+        },
+        "symbolic_checks": 1362
+      },
+      "other-cancellable.debug": {
+        "events": [
+          "openat",
+          "fcntl",
+          "debug_log",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 930,
+        "pc_sha256": "f2918935859f4cac30d716ebbcf0528428cb5e616af30b06f6084574aa2bfd00",
+        "solver_batches": {
+          "Bitwuzla": 15,
+          "Z3": 15
+        },
+        "symbolic_checks": 1424
+      },
+      "other-cancellable.quiet": {
+        "events": [
+          "openat",
+          "fcntl",
+          "DescribeNSM",
+          "allocate_8",
+          "allocate_16",
+          "allocate_12288",
+          "typed_DescribeNSM_return",
+          "drop_module_id",
+          "drop_pcr_set",
+          "getpid",
+          "fork_child",
+          "parent_death_guard",
+          "getppid"
+        ],
+        "instructions_and_cuts": 898,
+        "pc_sha256": "9fd7fd3f1fda0e2f48c91164ff4d5b7db78e2893e315fbb30ea33fb9d03831c3",
+        "solver_batches": {
+          "Bitwuzla": 14,
+          "Z3": 14
+        },
+        "symbolic_checks": 1384
+      }
+    }
+  },
+  "elf_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "predecessors": {
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da",
+    "proof/native-lifecycle/bootstrap-evidence.json": "d1ea7c4a54bd17c5f38a54866dc41ab9636756c1c2b88900a03994713167157b",
+    "proof/nsm-issuer/request-evidence.json": "a7098e7532d2c25354bc7ad78078b98a7d891a9074d38fc8ec65c2233c4663cd"
+  },
+  "schema": 1
+}

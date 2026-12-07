@@ -1,0 +1,190 @@
+// Coins delegates X25519, SHA-256 and ChaChaPoly to the selected Snow resolver.
+// The fixed random tape lets independent runs compare exact public bytes.
+use snow::{
+    params::{CipherChoice, DHChoice, HashChoice},
+    resolvers::CryptoResolver,
+    types::{Cipher, Dh, Hash, Random},
+};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Fault {
+    None,
+    Write { index: usize, accepted: usize },
+    Flush(usize),
+    ShortFirst(usize),
+    BadFirst,
+    NoEvidence,
+    Stop(usize),
+}
+struct TestIssuer {
+    calls: usize,
+    refuse: bool,
+}
+impl channel::EvidenceProvider for TestIssuer {
+    fn evidence(&mut self, binding: [u8; 32]) -> Result<Vec<u8>, channel::Error> {
+        self.calls += 1;
+        if self.refuse { Err(channel::Error::Evidence) } else { Ok(binding.to_vec()) }
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Call {
+    Read(usize, Vec<u8>, bool),
+    Write(Vec<u8>, usize, bool),
+    Flush(bool),
+}
+#[derive(Default, Debug, PartialEq, Eq)]
+struct Observation {
+    calls: Vec<Call>,
+    wire: Vec<u8>,
+    // The fixture records its own client-visible result on a completed exchange.
+    result: Option<(usize, u64, Vec<u8>, Vec<u8>, Vec<u8>)>,
+}
+struct Socket {
+    inner: HandshakeIo,
+    fault: Fault,
+    writes: usize,
+    flushes: usize,
+    observed: Observation,
+}
+impl Io for Socket {
+    fn read_exact(&mut self, dst: &mut [u8]) -> bool {
+        let available = dst.len().min(self.inner.input.len());
+        let ok = self.inner.read_exact(dst);
+        self.observed.calls.push(Call::Read(dst.len(), dst[..available].to_vec(), ok));
+        ok
+    }
+    fn write_all(&mut self, argument: &[u8]) -> bool {
+        let (count, ok) = match self.fault {
+            Fault::Write { index, accepted } if index == self.writes => (accepted, false),
+            _ => (argument.len(), true),
+        };
+        self.writes += 1;
+        self.inner.write_all(&argument[..count]);
+        self.observed.wire.extend_from_slice(&argument[..count]);
+        self.observed.calls.push(Call::Write(argument.to_vec(), count, ok));
+        ok
+    }
+    fn flush(&mut self) -> bool {
+        let index = self.flushes;
+        self.flushes += 1;
+        let ok = self.fault != Fault::Flush(index);
+        self.observed.calls.push(Call::Flush(ok));
+        if !ok { return false; }
+        assert!(self.inner.flush());
+        if index == 0 {
+            match self.fault {
+                Fault::ShortFirst(n) => self.inner.input.truncate(n),
+                Fault::BadFirst => *self.inner.input.back_mut().unwrap() ^= 1,
+                _ => {}
+            }
+        }
+        true
+    }
+}
+
+fn run_handshake(split: bool, fault: Fault) -> Observation {
+    let mut roster = owned::Roster::new(vec![false, true]);
+    let mut issuer = TestIssuer { calls: 0, refuse: fault == Fault::NoEvidence };
+    let server = channel::server_primitives(&mut issuer, Box::new(Coins(40))).unwrap();
+    let mut deployment = [[0xa1; 32]; 4];
+    deployment[3] = Sha256::digest(preimage::configuration(64, 64)).into();
+    let epoch = public::provision(server, deployment, 64, 64);
+    let client = Primitives::new(Box::new(Coins(82))).unwrap();
+    let calls = Rc::new(RefCell::new(Vec::new()));
+    let handler = Function { calls: calls.clone(), mode: Mode::Success };
+    let (service, peer) = owned::enroll(&mut roster, 1, epoch, client, handler).unwrap();
+    let id = *b"owner-id";
+    let body = b"registered bytes";
+    let mut io = Socket {
+        inner: HandshakeIo {
+            input: frame(&[0x48; 32]).into(), write: vec![], peer: Some(peer),
+            pending: None, ticket: None, id, body: body.to_vec(),
+        },
+        writes: 0, flushes: 0, fault, observed: Observation::default(),
+    };
+
+    let worker = if split {
+        (|| {
+            let mut nonce = [0; 32];
+            assert_eq!(effects::read_frame(&mut io, &mut nonce, 32).unwrap(), nonce.len());
+            let pending = owned::issue_offer(service, &nonce)?;
+            if fault == Fault::Stop(0) { return None; }
+            let offered = pending.write_offer(&mut io)?;
+            assert_eq!(frame(offered.offer()), io.observed.wire);
+            if fault == Fault::Stop(1) { return None; }
+            let mut first = [0; 48];
+            let n = effects::read_frame(&mut io, &mut first, 48).ok()?;
+            let finishing = owned::finish_offer(offered, &first[..n])?;
+            if fault == Fault::Stop(2) { return None; }
+            finishing.write_second(&mut io)
+        })()
+    } else {
+        owned::connect(service, &mut io).result
+    };
+    assert_eq!(issuer.calls, 1);
+    assert_eq!(worker.is_some(), fault == Fault::None);
+    assert!(calls.borrow().is_empty());
+    if let Some(mut worker) = worker {
+        let ticket = io.inner.ticket.unwrap();
+        let request = ticket.ciphertext().to_vec();
+        let mut application = stream(frame(&request), usize::MAX, true);
+        let reply = owned::relay(&mut worker, ticket, &mut application).completed.unwrap();
+        assert_eq!(frame(reply.ciphertext()), application.output);
+        let (label, plain) = reply.receive().unwrap();
+        assert_eq!((label.client, label.attempt), (1, 0));
+        assert_eq!(plain, [b"\x02owner-id\x00".as_slice(), b"setyb deretsiger"].concat());
+        assert_eq!(&*calls.borrow(), &[body.to_vec()]);
+        io.observed.result = Some((label.client, label.attempt, request, application.output, plain));
+    } else {
+        assert!(io.inner.ticket.is_none());
+    }
+    io.observed
+}
+
+fn compare(fault: Fault, expected: &[u8]) {
+    let reference = run_handshake(false, fault);
+    let split = run_handshake(true, fault);
+    assert_eq!(split, reference, "different handshake calls, bytes or outcome for {fault:?}");
+    assert_eq!(split.wire, expected, "different stopped prefix for {fault:?}");
+}
+
+fn main() {
+    enrolled_cases();
+    let reference = run_handshake(false, Fault::None);
+    let split = run_handshake(true, Fault::None);
+    assert_eq!(split, reference);
+    let mut calls = reference.calls.iter().filter_map(|call| match call {
+        Call::Write(bytes, count, true) => {
+            assert_eq!(*count, bytes.len());
+            Some(bytes)
+        }
+        _ => None,
+    });
+    let lengths = [4, 208, 4, 48];
+    let mut offset = 0;
+    let mut failed = [0; 2];
+    for (index, len) in lengths.into_iter().enumerate() {
+        assert_eq!(calls.next().unwrap().len(), len);
+        for accepted in 0..=len {
+            compare(Fault::Write { index, accepted }, &reference.wire[..offset + accepted]);
+            failed[index / 2] += 1;
+        }
+        offset += len;
+        if index % 2 == 1 {
+            compare(Fault::Flush(index / 2), &reference.wire[..offset]);
+            failed[index / 2] += 1;
+        }
+    }
+    assert!(calls.next().is_none());
+    assert_eq!(reference.wire.len(), offset);
+    let offer = &reference.wire[..212];
+    for n in 0..52 { compare(Fault::ShortFirst(n), offer); }
+    compare(Fault::BadFirst, offer);
+    compare(Fault::NoEvidence, &[]);
+    for (stage, bytes) in [(0, &[][..]), (1, offer), (2, offer)] {
+        let stopped = run_handshake(true, Fault::Stop(stage));
+        assert_eq!(stopped.wire, bytes);
+    }
+    println!("{{\"reference_deliveries\":1,\"offer_failures\":{},\"second_failures\":{},\"short_first_frames\":52,\"bad_first_flights\":1,\"issuer_refusals\":1,\"stopped_handles\":3}}", failed[0], failed[1]);
+}

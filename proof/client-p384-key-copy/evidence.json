@@ -1,0 +1,405 @@
+{
+  "callback_comparison": [
+    [
+      "mod",
+      [
+        "affine_x",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "mulmod",
+              [
+                "be48",
+                "digest"
+              ],
+              [
+                "inv",
+                "s",
+                "n"
+              ],
+              "n"
+            ],
+            "G"
+          ],
+          [
+            "mul",
+            [
+              "mulmod",
+              "r",
+              [
+                "inv",
+                "s",
+                "n"
+              ],
+              "n"
+            ],
+            "Q"
+          ]
+        ]
+      ],
+      "n"
+    ],
+    "r"
+  ],
+  "callback_replayed_paths": 33,
+  "caller_route": {
+    "allocations": [
+      "key",
+      "duplicate",
+      "xdst",
+      "ydst",
+      "zdst"
+    ],
+    "callback_public_point": "0x3cb98c",
+    "coordinates": [
+      "x",
+      "y",
+      "z"
+    ],
+    "reads": 95,
+    "start": "0x38f618",
+    "steps": 460,
+    "writes": 64
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "client_source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "coordinate_widths": {
+    "0": {
+      "reads": 8,
+      "steps": 28,
+      "writes": 5
+    },
+    "1": {
+      "reads": 20,
+      "steps": 86,
+      "writes": 12
+    },
+    "2": {
+      "reads": 20,
+      "steps": 85,
+      "writes": 12
+    },
+    "3": {
+      "reads": 20,
+      "steps": 85,
+      "writes": 12
+    },
+    "4": {
+      "reads": 20,
+      "steps": 85,
+      "writes": 12
+    },
+    "5": {
+      "reads": 22,
+      "steps": 89,
+      "writes": 14
+    },
+    "6": {
+      "reads": 22,
+      "steps": 89,
+      "writes": 14
+    }
+  },
+  "functions": {
+    "BN_CTX_free": {
+      "bytes": 400,
+      "pc": "0x3a2c8c",
+      "sha256": "083e70fc9b74cc402fa18a304043cb80c0f6c33482ecc17554edc05945d7fec9"
+    },
+    "BN_CTX_new_ex": {
+      "bytes": 68,
+      "pc": "0x3a2b84",
+      "sha256": "e0ae56535c0b86903a38fe703e2328b9d4d95f1a536d8659b16375b8beeef89e"
+    },
+    "BN_copy": {
+      "bytes": 156,
+      "pc": "0x3a679c",
+      "sha256": "26e81606e53aa8b1442eeb4281f6d0ba262ca226efddad717620ec6c2a4409b9"
+    },
+    "BN_is_one": {
+      "bytes": 52,
+      "pc": "0x3a7730",
+      "sha256": "d390d1ba0d1bede7ac0c4fb5af000b933491d3ef93fbafdc475575612c5fdd02"
+    },
+    "BN_new": {
+      "bytes": 48,
+      "pc": "0x3a64e0",
+      "sha256": "0474fb5d1ff3835b4e43c94ff4879938fd500e05d0d912b582ea7eca88074f12"
+    },
+    "CRYPTO_calloc": {
+      "bytes": 116,
+      "pc": "0x41f7c8",
+      "sha256": "04b3e29c990a35039133b30a62a49dc346775cb7ace6db7261580dac392e76cc"
+    },
+    "CRYPTO_new_ex_data": {
+      "bytes": 20,
+      "pc": "0x423724",
+      "sha256": "e5221cc37f267c808871ee3ad1741502544396428b90ec2bcce4147ebc4fbdc4"
+    },
+    "CRYPTO_zalloc": {
+      "bytes": 216,
+      "pc": "0x429784",
+      "sha256": "1d0ff924ee41a0be93398bb1ceb6ce0c7631cef5361bba56c89961c6ad74436e"
+    },
+    "ECDSA_do_verify": {
+      "bytes": 80,
+      "pc": "0x3cbefc",
+      "sha256": "970256ca51e4000d61a1322c3550f3b1d6ea1b4c1225b696535bb28053cf82a5"
+    },
+    "EC_GROUP_copy": {
+      "bytes": 644,
+      "pc": "0x3c643c",
+      "sha256": "22f290485bbf0fd4731eb7d6beae3680661c7f1ca2299e434e90a95088d207d4"
+    },
+    "EC_GROUP_dup": {
+      "bytes": 88,
+      "pc": "0x3c6860",
+      "sha256": "808dc3bf2f22cac89a562c64bdaaa85108a6dfdd4585a15d5dee438ea1edabc8"
+    },
+    "EC_GROUP_free": {
+      "bytes": 224,
+      "pc": "0x3c62c8",
+      "sha256": "2a5d637047a5ffb52ec36b0e179594dd484edb4cf31b15cb8134645ec5b82a71"
+    },
+    "EC_GROUP_get0_cofactor": {
+      "bytes": 8,
+      "pc": "0x3c6d30",
+      "sha256": "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851"
+    },
+    "EC_GROUP_get_curve_name": {
+      "bytes": 8,
+      "pc": "0x3c6d48",
+      "sha256": "1f31d5ff0e22c7c2e3b958e4e0186cb71a2e67a614d53dd8d744824fcd4b1d53"
+    },
+    "EC_KEY_check_key": {
+      "bytes": 156,
+      "pc": "0x3c51f8",
+      "sha256": "1549172b8c50d4a03221d275dbba0f3d32f87e91fe0c012eaa28cf81f4bc94d7"
+    },
+    "EC_KEY_get0_group": {
+      "bytes": 8,
+      "pc": "0x3c5840",
+      "sha256": "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851"
+    },
+    "EC_KEY_get0_public_key": {
+      "bytes": 8,
+      "pc": "0x3c59fc",
+      "sha256": "f289023bfc90be5c90aa1a98a40c5b356af639e69af0399f5914b2202364955c"
+    },
+    "EC_KEY_new": {
+      "bytes": 16,
+      "pc": "0x3c4c8c",
+      "sha256": "6192a9298f9d566041d5b2bcf95c7c1a71a524f7260cd76f0641e17a9c21f039"
+    },
+    "EC_KEY_set_group": {
+      "bytes": 144,
+      "pc": "0x3c5848",
+      "sha256": "97ff53afa2e3fe4adb726e7dad74740d8d23fc6eedd52cb0d7c4d8a63aadf4a7"
+    },
+    "EC_KEY_set_public_key": {
+      "bytes": 104,
+      "pc": "0x3c57c0",
+      "sha256": "23aaa4c8f41650b180a3c3c783c8b3d8f3401b694867f9d4477754d73bd2c8d1"
+    },
+    "EC_POINT_copy": {
+      "bytes": 184,
+      "pc": "0x3c67a8",
+      "sha256": "a525b50f0d99f123ec0b097a452b60340126c43f84b83d907358121889f86e0e"
+    },
+    "EC_POINT_dup": {
+      "bytes": 116,
+      "pc": "0x3c724c",
+      "sha256": "fe9b9e4340ee2233f172dcbc0ca3b7e714ce0a540eb5891213bfd17f8eed5f92"
+    },
+    "EC_POINT_free": {
+      "bytes": 68,
+      "pc": "0x3c63a8",
+      "sha256": "01b804b28b2ae7ef4c521fda571294a561cc8e5eb1fa07cdfb84f47f5987020b"
+    },
+    "EC_POINT_mul": {
+      "bytes": 388,
+      "pc": "0x3c79a8",
+      "sha256": "8f8cb39d8a0390a113d1dddc814d37cb362f8937f3d10568f09dc77c1e544093"
+    },
+    "EC_POINT_new": {
+      "bytes": 232,
+      "pc": "0x3c66c0",
+      "sha256": "2fe6f866673eaf4779065cf49bbc9da9e92a39d7202ac6400339e1371b02c3ba"
+    },
+    "bn_expand2": {
+      "bytes": 304,
+      "pc": "0x3a6540",
+      "sha256": "b8dbf94b8acd2c75b56c0164f218035e2009c268c075fbd54741da3c7d4475eb"
+    },
+    "memcpy": {
+      "bytes": 396,
+      "pc": "0x56c2f0",
+      "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    },
+    "nitro": {
+      "bytes": 1040,
+      "pc": "0x38f3ec",
+      "sha256": "ac4e08b8262124b854d09e51c5425556d3e59e8a8c3f678abb013428ef867be5"
+    },
+    "ossl_ec_GFp_simple_point_copy": {
+      "bytes": 100,
+      "pc": "0x3d33f0",
+      "sha256": "cbf600be3fbf56b4139c9110fe8ce7d75cb731c63b429cc55b5220295202b872"
+    },
+    "ossl_ec_GFp_simple_point_init": {
+      "bytes": 112,
+      "pc": "0x3d3318",
+      "sha256": "bc5e06a1cc6388eef048831081c553977ff1cb81a1cf0aa228612a24a09cbad3"
+    },
+    "ossl_ec_group_new_ex": {
+      "bytes": 376,
+      "pc": "0x3c6108",
+      "sha256": "2b42801f057932bb34a3b698ec5ec46bc8b5f99d1b2e2e3798c9406653705a18"
+    },
+    "ossl_ec_key_new_method_int": {
+      "bytes": 272,
+      "pc": "0x3c5edc",
+      "sha256": "27ae7e83ce45af614a951c523bef44b8893834e1173aaa7208ddc4793749e72c"
+    },
+    "ossl_ec_key_public_check": {
+      "bytes": 276,
+      "pc": "0x3c5430",
+      "sha256": "e610fb01fb5290fae0055c7cb63c3f1ce22be42cc3c83a037d79e03ee7621100"
+    },
+    "ossl_ec_key_public_check_quick": {
+      "bytes": 412,
+      "pc": "0x3c5294",
+      "sha256": "442236fd3a869888aac3355e0a65d749481408b8d0052667053366892ae5ef26"
+    },
+    "ossl_ec_key_simple_check_key": {
+      "bytes": 184,
+      "pc": "0x3c5708",
+      "sha256": "080a7e48d59a4bdf7a7501ae3b3b79c72a525d906284c5864f570e5432d1baf0"
+    },
+    "ossl_ecdsa_simple_verify_sig": {
+      "bytes": 1228,
+      "pc": "0x3cb934",
+      "sha256": "4b8b392d57f69c26175435028bfe0a613daa702e5f238e37021998264208aa02"
+    },
+    "ossl_ecdsa_verify_sig": {
+      "bytes": 84,
+      "pc": "0x3cac14",
+      "sha256": "8a83b1df3fc947243de14ee2e2ea680ed296d11e0bfe269be52cbddd00e6359f"
+    },
+    "rust_bn": {
+      "bytes": 280,
+      "pc": "0x3910a4",
+      "sha256": "91e841350029d405b7cac23ae4aa70579cfc8efe4e386f5e33c77bee1c00c1f6"
+    },
+    "rust_check": {
+      "bytes": 68,
+      "pc": "0x38f2b8",
+      "sha256": "e5122db8bdc2a00f07833355fbb02fb2b792abfa5999e1992ce4b0cf8c1e93e7"
+    },
+    "rust_key": {
+      "bytes": 648,
+      "pc": "0x3917cc",
+      "sha256": "199425e43d28f922cbe4000e1a9a7586cf1662826e7545ef7ddcb74438f60737"
+    },
+    "rust_sig": {
+      "bytes": 268,
+      "pc": "0x3912a0",
+      "sha256": "35d44e59e0f256312d7746c625ed7b2f3b7da65ca445822cb94024ca94b07280"
+    },
+    "rust_verify": {
+      "bytes": 136,
+      "pc": "0x38f118",
+      "sha256": "008b9a9a77f8f46e8444831e5e25eb1ecf2cc8131c8572df0216d33ac8fb14d0"
+    }
+  },
+  "method_images": {
+    "0x5906e8": "2bb271ca501b9a83bcbab9421d3a00a8f4d074e981a7d1755ec060b46992cd3f",
+    "0x590760": "32f6fca9adb5678a6ba296a854c40d2d3a336836c7e6a26a8cc23643cbd8017c"
+  },
+  "parents_sha256": {
+    "proof/client-p384-import/evidence.json": "3dae8fc081ab686233e295532df5b682a4a5246256472926ee568cb638c7733c",
+    "proof/client-p384-order/evidence.json": "155e81afa8796e3cc5410f3ca2d7dd6985ec4d0ba5eb7dce312ca79b80a67882",
+    "proof/client-p384/evidence.json": "5e80a11baabbb056bf52e6f70b2847af2efee412ff97b9c0c387655a2b86228b",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998"
+  },
+  "positive_solvers": [
+    "Bitwuzla",
+    "Z3"
+  ],
+  "public_runs": {
+    "cortex-a53": {
+      "observations_sha256": "755ee529827683aceb74dfff3aa31d3118ddeb1cbba52822947a279fd94cb463",
+      "observed_tops": [
+        [
+          6,
+          6,
+          3
+        ]
+      ],
+      "points": 10
+    },
+    "max": {
+      "observations_sha256": "755ee529827683aceb74dfff3aa31d3118ddeb1cbba52822947a279fd94cb463",
+      "observed_tops": [
+        [
+          6,
+          6,
+          3
+        ]
+      ],
+      "points": 10
+    }
+  },
+  "rejected_controls": {
+    "copy_only_one_word": {
+      "pc": "0x3a6804",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "copy_y_from_x": {
+      "pc": "0x3d3418",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "discard_unit_z": {
+      "pc": "0x3d3440",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "drop_logical_width": {
+      "pc": "0x3a6814",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "publish_null": {
+      "pc": "0x3c580c",
+      "rejection": "unexpected callee or error path 0x3e9cec"
+    },
+    "read_group_as_public_key": {
+      "pc": "0x3c59fc",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "short_allocate_point": {
+      "pc": "0x3c66e8",
+      "rejection": "native postcondition has a counterexample"
+    },
+    "underreserve_digits": {
+      "pc": "0x3a6580",
+      "rejection": "native postcondition has a counterexample"
+    }
+  },
+  "schema": 1,
+  "sources_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-key-copy/check.py": "ccba9dd9a07feb280a7e50f16fa0f801f885a88826c9c41abf22e7900d42ece4",
+    "proof/client-p384-key-copy/coordinate.py": "cdf0d632ca34c67e02e90e640e777c8dc84bf915a07d9aa00c0a3e0faba55c98",
+    "proof/client-p384-key-copy/key_machine.py": "ce377ad23b1796e4c97748ff08a296cbf870bf413171fbe4f7eef1c7cb8917ca",
+    "proof/client-p384-key-copy/key_vectors.py": "c0ee4f930a371e45040ea3c0df8ec2efbbdb982d634c60667a9721bf4f25bdb5",
+    "proof/client-p384-key-copy/public.c": "1ea19a345e7b9eb4cc6a2901f44f77e86048e3bb53e209a226cb1871323ad6b4",
+    "proof/client-p384-key-copy/route.py": "ec8b83017f83dec0d5b7430ebfab396a3dc4bb098eaa033cd3086123273b8b7c",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/equation.py": "154a87e2f4ee9251ef1cf8b6102e73f5f3f59adac0fe6885d28d531fa0314a13",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91"
+  }
+}

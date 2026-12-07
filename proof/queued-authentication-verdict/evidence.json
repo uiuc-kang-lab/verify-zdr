@@ -1,0 +1,210 @@
+{
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "inputs_sha256": {
+    "proof/queued-authentication-verdict/README.md": "99f3b0a625fabbdaba83e93a72424c7412e837b7012fba7071820d68e3c6c0a4",
+    "proof/queued-authentication-verdict/check.py": "0412b4f4c27a94d0f7928ae90ba1bc420b8604e05f07e73f424cc814a724a30a",
+    "proof/queued-authentication-verdict/driver.rs": "d8d9cff9973e419b669870ffa6b5701e147d6efca69fd36037302ac8f9c0d7a9",
+    "proof/queued-authentication-verdict/live.py": "5fd1cdeaa6c102066026c07de98eeb2b38330c9f441e19ca4af18a08c67b5dd5",
+    "proof/queued-authentication-verdict/read_frame.rs": "d728c5f3b757cdd71e4f3827cba65c4185bb6099e5dd83280b228ff2edff5763",
+    "proof/queued-authentication-verdict/read_lane.rs": "14b32ffd220bce0fc62a6ecb7d5ccca24d5156f330915ed7cf716fa1c4e002b9",
+    "proof/queued-authentication-verdict/read_scheduler.rs": "57a140db20831394991d78135f0105ae4fb018d0d43d5a9db8ded010af0c9440",
+    "proof/queued-authentication-verdict/stage_verdict.py": "96cac695063232b2b20b5dc54991d7098c768abf61e545bb68e071786b7d11d3",
+    "proof/queued-authentication-verdict/verdict.rs": "853934076ad72b71a32a46037f94a498e11bb86d0ffce12d06ca44aaf12ddd6d"
+  },
+  "live": {
+    "all_intermediate_reports_before_final_verdict": true,
+    "common_committed_before_any_continuation": "CUT 36 0 1 - A 1 2",
+    "continuations": {
+      "close": {
+        "before_verdict": "MID 37 0 1 - A 1 2",
+        "complete": "END 37 0 1 - A 1 2",
+        "late_stages": [
+          "00",
+          "00"
+        ],
+        "other_actual_open": [
+          "1",
+          "dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2",
+          "receipt",
+          "a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+        ],
+        "own_actual_open": [],
+        "per_owner_phase_sha256": "d19897142ebc2c9d8b998fe8f4de834280b9b8de74f7f0017375bb44652dcb03",
+        "prefixes_checked": 38
+      },
+      "complete": {
+        "before_verdict": "MID 42 1 1 - A 2 2",
+        "complete": "END 43 1 1 A A 2 2",
+        "late_stages": [
+          "00",
+          "00",
+          "00",
+          "10",
+          "20",
+          "20",
+          "20",
+          "00"
+        ],
+        "other_actual_open": [
+          "1",
+          "dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2",
+          "receipt",
+          "a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+        ],
+        "own_actual_open": [
+          [
+            "InitiatorReceive",
+            "1a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e54",
+            "receipt",
+            "ca42186bc5684d53b0637d173990a2869e8797f4603445fbcaafa495652da9b9"
+          ]
+        ],
+        "per_owner_phase_sha256": "e935465a0bb90c5aac41cc53902f97e83f264419bde0c8e420b4195be6479176",
+        "prefixes_checked": 44
+      },
+      "corrupt": {
+        "before_verdict": "MID 42 1 1 - A 2 2",
+        "complete": "END 43 1 1 R A 2 2",
+        "late_stages": [
+          "00",
+          "00",
+          "00",
+          "10",
+          "20",
+          "20",
+          "20",
+          "00"
+        ],
+        "other_actual_open": [
+          "1",
+          "dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2",
+          "receipt",
+          "a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+        ],
+        "own_actual_open": [
+          [
+            "InitiatorReceive",
+            "1a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e55",
+            "silent",
+            "-"
+          ]
+        ],
+        "per_owner_phase_sha256": "e935465a0bb90c5aac41cc53902f97e83f264419bde0c8e420b4195be6479176",
+        "prefixes_checked": 44
+      }
+    },
+    "profiles": [
+      "cortex-a53",
+      "max"
+    ]
+  },
+  "native_certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "native_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "native_runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "parents_sha256": {
+    "proof/blocked-client-continuations/evidence.json": "c6a40d8eaa65814c7a1e601c185dea5ab050c0c290f15b91064b7b7899e810d6",
+    "proof/blocked-client-packet-replay/evidence.json": "15367d13e76cbdd9380f904d42b372c5ae39a9b361084702db6875a2502f332e",
+    "proof/duplex-traffic-keys/evidence.json": "d51019c5cf156b84c844d59d55c8c53cb8c7ee8b6971962bdd1a30a35c09c068",
+    "proof/queued-native-access/evidence.json": "dc671f179ddf35bc579daa595f01d5c782ff6c238040240d673fbbe83aa0142d"
+  },
+  "schema": "queued-authentication-verdict-v1",
+  "scope": {
+    "actual_return": "charged InitiatorReceive on the addressed slot, original application row and Receipt or Silent",
+    "arbitrary_silent_implies_authentication_failure": false,
+    "branch_markers": [
+      11,
+      12
+    ],
+    "decrypt_return_marker": 8,
+    "future_native_verdict_supplied_to_service": false,
+    "native_internal_schedule_law": null,
+    "numerical_domain": "same encrypted body and length as an earlier authentic reference; same response key, first nonce zero and empty AD",
+    "pre_open_eof_consumes_result": false,
+    "production_probability": null,
+    "retained_operand": "client Reading(Response), Ready, original frame prefix excluding exactly its 4-byte header",
+    "three_workers_committed_before_input": true
+  },
+  "semantic_controls": {
+    "classify_a_different_tag_as_equal": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "queued::verdict::compare"
+    },
+    "consume_the_opposite_later_verdict": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "queued::verdict::event"
+    },
+    "expose_a_buffered_result_as_a_return": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "queued::verdict::phase"
+    },
+    "grant_authentication_to_the_unequal_tag": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "queued::verdict::same_body"
+    },
+    "lose_the_last_retained_operand_byte": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "application_frame::body_when_ready"
+    },
+    "return_a_different_owners_handle": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "queued::verdict::advance"
+    }
+  },
+  "snow_game_sha256": "e6326856270aa580b3f6ae561e0d732ee0a68b8c9c7b4bf95b37da34511dfcef",
+  "source_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "source_revision": "ccdbd94327ce39f9c545d352848cb6a0b6986acf",
+  "staged_sha256": {
+    "application_frame.rs": "0c08ad927185ad1715a35b408bf63dd52c8a59beda879a4108cef2b83515dc61",
+    "application_lane.rs": "01a11c9f0e4c8fa7ec3fec049970c67b1fb515d9e76c96ba9e06e5f9932291a5",
+    "application_scheduler.rs": "b219741fcfa2b2956661f7da4e0a531bd7405e4083e6f1c928eedb9680fc203c",
+    "first_read_pool.rs": "3ed475338bf3ca35682826c59aff3f9acdccaac425049c7dcc4d66e01dbaa431",
+    "flight_history.rs": "7e0e1583c1530772d7d0c9d4d426b5cd9d17f03507573a9ba5439e07bad99817",
+    "flight_sessions.rs": "fb257650179c0cd6d6420ab7bb1027fecd0c8ff09b5c1ee209fb653f7ee0876c",
+    "flight_stream.rs": "247056339a4f8e298efee7b5dd6384621d97d815acd41ffeac0918c65d4d6252",
+    "graph.rs": "d6f78194633dc65652cf3febe2cf49e134ce847f539c8eaa101a9d95b1e41f0a",
+    "monitor.rs": "139219d6116ed7927767914f43045c30ea3b6213dcc988fed01c5d245af0bb40",
+    "numeric_verdict.rs": "0b965fbf7eb3d1cd42c22b4b4116d745756614917d3fdabfc5fc0de243cadfb7",
+    "pending.rs": "2f8d97eebf9411adda1084c40a5d118208034605ed208f874c04b94ab362ce50",
+    "projection.rs": "1ebac558785b33cbd601d3a8e8109a71a816b18f5bc9df7171484c9b9aa82abf",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c",
+    "queued.rs": "240d94710d1867be28c81edc88aa3a34fed62e7640a4d6a0089084efbe658ed4",
+    "verdict.rs": "853934076ad72b71a32a46037f94a498e11bb86d0ffce12d06ca44aaf12ddd6d"
+  },
+  "strict_including_dependencies": 384,
+  "theorems": [
+    "classified_open",
+    "same_body",
+    "Proof::numerical",
+    "Slot::service",
+    "Slot::event",
+    "advance",
+    "preserve"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

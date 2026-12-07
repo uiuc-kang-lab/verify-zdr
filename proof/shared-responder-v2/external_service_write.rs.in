@@ -1,0 +1,16 @@
+    /// The trusted application receives the original worker on the source's successful return.
+    pub fn write_service<I:Io>(self,io:&mut I)->(out:Option<owned::SourceCompleted<'run,S,K,H>>)
+        requires ({
+            let w=self.source();self.context()==w.address().0 && w.flight().len()==48
+                && owned::source_record::<S,K,H>(w.original(),w.worker(),w.first(),w.flight())
+        }),
+        ensures forall|a:&I| #[trigger] final(io).site(a)==old(io).site(a),
+        ({
+            let w=self.source();let wire=final(io).observed().skip(old(io).observed().len() as int);
+            &&& effects::extension(old(io).observed(),final(io).observed(),effects::frame(w.flight()))
+            &&& owned::flight_return(old(io).log(),final(io).log(),wire,w.flight(),48,out.is_some())
+            &&& out matches Some(done) ==> done.address()==w.address() && done.worker()==w.worker()
+                && done.first()==w.first() && done.second()==w.flight() && done.original()==w.original()
+                && owned::source_record::<S,K,H>(done.original(),done.worker(),done.first(),done.second())
+        }),
+    { self.pending.write(io) }

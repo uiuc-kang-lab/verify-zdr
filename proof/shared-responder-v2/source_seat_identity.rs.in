@@ -1,0 +1,18 @@
+// The checks consume no capabilities and expose only the protected address or
+// the existing assignment label upon a successful socket identity match.
+impl<'run> SourceSeat<'run>{
+    pub fn for_context(&self,ctx:usize)->(ok:bool) ensures ok==(ctx==self.address().0),
+    {self.ctx==ctx}
+}
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler> SourceAuthorized<'run,S,K,H>{
+    pub fn socket_identity(&self,ctx:usize,session:&Session,first:&[u8;48],second:&[u8;48])->(out:Option<Label>)
+        ensures ({
+            let v=self.finished();let w=v.worker();
+            out==if ctx==v.address().0 && !w.consumed() && w.channel().session()==*session
+                && w.channel().transcript()==seq![first@,second@]{Some(w.who())}else{None}
+        }),
+    {
+        if ctx!=self.completed.ctx{return None;}
+        self.completed.worker.socket_owner(session,first,second)
+    }
+}

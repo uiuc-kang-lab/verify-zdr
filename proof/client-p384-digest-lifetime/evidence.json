@@ -1,0 +1,533 @@
+{
+  "caller_cuts": {
+    "0/False": {
+      "claims": 13,
+      "steps": 12,
+      "stop": "0x3cbcd8"
+    },
+    "0/True": {
+      "claims": 20,
+      "steps": 59,
+      "stop": "0x3a690c"
+    },
+    "4/False": {
+      "claims": 13,
+      "steps": 12,
+      "stop": "0x3cbcd8"
+    },
+    "4/True": {
+      "claims": 26,
+      "steps": 290,
+      "stop": "0x3a690c"
+    }
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "extracted_routes": {
+    "decoding": {
+      "events": [
+        [
+          "BN_CTX_start",
+          "0x3a872c"
+        ],
+        [
+          "BN_CTX_get",
+          "0x3a8734"
+        ],
+        [
+          "BN_CTX_end",
+          "0x3a876c"
+        ]
+      ]
+    },
+    "encoding": {
+      "1": {
+        "events": [
+          [
+            "BN_CTX_start",
+            "0x3a835c"
+          ],
+          [
+            "BN_CTX_get",
+            "0x3a8364"
+          ],
+          [
+            "BN_CTX_start",
+            "0x3ab65c"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3ab838"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3a83b8"
+          ]
+        ],
+        "route": "integer-product"
+      },
+      "2": {
+        "events": [
+          [
+            "BN_CTX_start",
+            "0x3a835c"
+          ],
+          [
+            "BN_CTX_get",
+            "0x3a8364"
+          ],
+          [
+            "BN_CTX_start",
+            "0x3ab65c"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3ab838"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3a83b8"
+          ]
+        ],
+        "route": "integer-product"
+      },
+      "3": {
+        "events": [
+          [
+            "BN_CTX_start",
+            "0x3a835c"
+          ],
+          [
+            "BN_CTX_get",
+            "0x3a8364"
+          ],
+          [
+            "BN_CTX_start",
+            "0x3ab65c"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3ab838"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3a83b8"
+          ]
+        ],
+        "route": "integer-product"
+      },
+      "4": {
+        "events": [
+          [
+            "BN_CTX_start",
+            "0x3a835c"
+          ],
+          [
+            "BN_CTX_get",
+            "0x3a8364"
+          ],
+          [
+            "BN_CTX_start",
+            "0x3ab65c"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3ab838"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3a83b8"
+          ]
+        ],
+        "route": "integer-product"
+      },
+      "5": {
+        "events": [
+          [
+            "BN_CTX_start",
+            "0x3a835c"
+          ],
+          [
+            "BN_CTX_get",
+            "0x3a8364"
+          ],
+          [
+            "BN_CTX_start",
+            "0x3ab65c"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3ab838"
+          ],
+          [
+            "BN_CTX_end",
+            "0x3a83b8"
+          ]
+        ],
+        "route": "integer-product"
+      },
+      "6": {
+        "events": [],
+        "route": "six-word"
+      }
+    },
+    "outer": {
+      "events": [
+        [
+          "BN_CTX_start",
+          "0x3c7b98"
+        ],
+        [
+          "BN_CTX_get",
+          "0x3c7ba4"
+        ],
+        [
+          "bn_mod_exp_mont_fixed_top",
+          "0x3c7be8"
+        ],
+        [
+          "BN_CTX_end",
+          "0x3c7c08"
+        ],
+        [
+          "BN_CTX_free",
+          "0x3c7c10"
+        ]
+      ],
+      "native_store_regions": [
+        "exponent descriptor",
+        "exponent limbs",
+        "stack"
+      ]
+    },
+    "window": {
+      "cores_with_stack_only_outputs": 486,
+      "events": [
+        [
+          "BN_CTX_start",
+          "0x3a4a64"
+        ],
+        [
+          "bn_to_mont_fixed_top",
+          "0x3a4d1c"
+        ],
+        [
+          "bn_from_mont_fixed_top",
+          "0x3a5164"
+        ],
+        [
+          "BN_CTX_end",
+          "0x3a50c0"
+        ]
+      ],
+      "private_table_bytes": 1792,
+      "stack_alignments": [
+        0,
+        16,
+        32,
+        48
+      ]
+    }
+  },
+  "import_bound": {
+    "maximum_malloc_calls": 5,
+    "maximum_requested_payload_bytes": 192,
+    "requires_default_allocation_and_owned_operand_frames": true
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/client-cose-signature/machine.py": "0ca45903e205d73f282f5a59a5849bb383a9572023cbf8a445297dceef93e192",
+    "proof/client-entropy/check_rng.py": "cda4c4f8ecf4cd33bf981b903c69af2c2eba4edee9800c1829cb36db1f36260c",
+    "proof/client-entropy/consumer.py": "c51db4d9668a2264e840b9e5519271a6e8a7b14d3608e064cc09510d45434d41",
+    "proof/client-entropy/transition.py": "4903fcff61248f16d2e44d079629b876f2cd5fde86a0e2ccba44607eb2d32ee6",
+    "proof/client-p384-blind-growth/services.py": "05e842f7019ecad19e184922593b89095409088c4cccc6259ca4973bbd1d97aa",
+    "proof/client-p384-digest-lifetime/README.md": "2f94e4593cd571d87a67cc303ebf48d156e391619a6386df0093ec35ee133599",
+    "proof/client-p384-digest-lifetime/check.py": "358608f5f4f337b3d076d2d59cd2a31c00619a766154e104483b82180b8f2e8b",
+    "proof/client-p384-digest-lifetime/frames.py": "f6ca2eca065da98f4551e66b31f61e1d168f2401daa051271d5c347b30eb778d",
+    "proof/client-p384-digest-lifetime/native_trace.py": "083b5f2671fd24ec6fbc273da3d06b2cd453e51efa390a4cea12e57248e8aaef",
+    "proof/client-p384-digest-lifetime/public.c": "4e2e1ea0276a9ae6603c05158f6393f1be46eff837b59ad3316e77f013bdab05",
+    "proof/client-p384-digest-lifetime/routes.py": "6808362ca69e0bf47007d3186409c8545f9f85145763ca119b88d672335b9356",
+    "proof/client-p384-field-add/native.py": "7473dc61dbc202dd10a4cbfec05b362d5726f18191977afbb2311808207e2073",
+    "proof/client-p384-import/machine.py": "77137d9252d1e5cf2175e4168369007dcc7f73b126fdf66494e15a65ef2bcdc7",
+    "proof/client-p384-inverse-window/check.py": "06e3afa060a407c3b909c99aa5c9eece4da48320d42fb85c9fe5e2684de4c175",
+    "proof/client-p384-inverse-window/context.py": "295b455936164b54feed9740029bdb17fa32e80f22353ec8a23f28379c2ee0b3",
+    "proof/client-p384-inverse-window/schedule.py": "14b7d80f5b5949f9cb62600e1b9df53fa95199d3ea8abd6d3ae2143e4f9d4c93",
+    "proof/client-p384-inverse/check.py": "bcf56d2565af02bc8df9bb8b0a870d7a940fd4be87a4c81eaae7d3d691feaab2",
+    "proof/client-p384-inverse/ordinary.py": "d18d293e0da013d45d1a6d7f2ec657e0e748c58fd1db2ffa4ca15d27f406fd44",
+    "proof/client-p384-inverse/routing.py": "583b54091276178eb0f52adcb0334b05ec0f26827d13a01397ba38f8a000c8b7",
+    "proof/client-p384-mont-decode/check_decode.py": "a64982038678285e07ad6886f3ad6b700495ff9f434b956733038dd60d1ccd56",
+    "proof/client-p384-mont-decode/decode_machine.py": "623c17bfed694c1ff80eb6c9a459897538e8fc60e58930c865aa4afc65bcb4c1",
+    "proof/client-p384-mont-decode/decode_math.py": "e29ccb47c5616f28a281a3cc5bcaa44d0833d2589d002df59c2d36e178e1243f",
+    "proof/client-p384-mont-decode/decode_paths.py": "c318d5a8e443e74c07aa4b8a79a5953fcc9c6cfaa56bdf3352d7ce0fabb26441",
+    "proof/client-p384-mont-decode/decode_vectors.py": "827c17871085d8b3a6160368c9ea7dcda7f9d7071624f23105eda2a02d261960",
+    "proof/client-p384-mont-encode/check_encode.py": "5a5f46f1b3358596e50168d76d47a48a848782c3c33d0c22620a308445fc4038",
+    "proof/client-p384-mont-encode/encode.py": "fee8392040ebf8ae65a2e5a3c31f38a68eebae56bab2e71a2d9c84137d68216e",
+    "proof/client-p384-mont-encode/encode_vectors.py": "4550564aef68ba7f28795eff51cebb482f1f6002ecc548ce6c3de8010b69a2a2",
+    "proof/client-p384-mont-product/check_mont_product.py": "7a21988a21f53df1acc64ce5a78520ff1e00a026ab019022a9a424a3d8d868ba",
+    "proof/client-p384-mont-product/mont_algebra.py": "f904e14ea99f6aa4d324e5e2b9b7bd497df9dd73887d034a520bddf7f80f4e14",
+    "proof/client-p384-mont-product/mont_trace.py": "2493e17a916170ff5302439451ea7d562369003d377c181278976026a3c6d8c0",
+    "proof/client-p384-mont-product/mont_vectors.py": "e9633c4c72575fa0a384dd5c68d62aaa791a07ac3c44fe691e26e85a8135f4bb",
+    "proof/client-p384-mont-product/mont_wrapper.py": "61cc30e595b4d36febea16ddbf8fd0f9158d472e11f9eb2e956f9cafe99f8b52",
+    "proof/client-p384-products/binding.py": "e624f415fd83409b2cdf6962d9e1a30e6d730063cf652d2bc160c5eb227630fe",
+    "proof/client-p384-products/check_products.py": "1d2cc766bc0eaed494c3748cf45d703456f44da61419de46c909b61eeffdfe14",
+    "proof/client-p384-products/layout.py": "9a785e74d16b76468df0ba3750ae9a4b9e1a220c0eb656e8b438d475a4c6e4d7",
+    "proof/client-p384-products/public_vectors.py": "77e679a4078cafb639f853b25375f8dbc7673121e6d83c20bcee54fc9263e9f4",
+    "proof/client-p384-products/words.py": "45d6d3054a3c71f2ddb93afbde3653dd465ce36f0300142d4295e84c4edbc6af",
+    "proof/client-p384-remainder/machine.py": "b21838fea1e540bf02988bd847b0d7b94fc24ce2331ec93a2d462696318496c6",
+    "proof/client-p384-signature-input/execution.py": "a25d9ea50ccd751ced0db8540baeec48e658bb2534eb65c492d97a88f36eb789",
+    "proof/client-p384-signature-input/import_replay.py": "6fee81e68c37f9cab78e49b2486cdf30708b9ba798afe17eade71b85d3107ba1",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/equation.py": "154a87e2f4ee9251ef1cf8b6102e73f5f3f59adac0fe6885d28d531fa0314a13",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "native_fixture": {
+    "profiles": {
+      "cortex-a53": {
+        "archived_signatures": [
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23"
+          }
+        ],
+        "public": {
+          "borrow_sequence_sha256": "7fd777b72e776395fb57c184c0b408ba61232eaf1eb0bd235b7654440d8f02dc",
+          "cases": 42,
+          "inverse_outputs_sha256": "5032355d4b480ad7156a491922d4c92c2f1b951ceb03a3e7eea21d035a40f764"
+        }
+      },
+      "max": {
+        "archived_signatures": [
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299"
+          },
+          {
+            "borrows_sha256": "2fa1b377bf67309f65e5e7bc9d924345ca648dec4e601a398a9cb497dcba3765",
+            "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23"
+          }
+        ],
+        "public": {
+          "borrow_sequence_sha256": "7fd777b72e776395fb57c184c0b408ba61232eaf1eb0bd235b7654440d8f02dc",
+          "cases": 42,
+          "inverse_outputs_sha256": "5032355d4b480ad7156a491922d4c92c2f1b951ceb03a3e7eea21d035a40f764"
+        }
+      }
+    },
+    "public_inputs_sha256": "195a2b43ed8ba6d25852df852fdc694b11b322e4406b90719af638b91ea8ee00"
+  },
+  "ordinary_growth_claims": {
+    "0": 52,
+    "1": 55,
+    "10": 64,
+    "11": 65,
+    "2": 56,
+    "3": 57,
+    "4": 58,
+    "5": 59,
+    "6": 60,
+    "7": 61,
+    "8": 62,
+    "9": 63,
+    "empty": 44
+  },
+  "owned_write_regions": {
+    "conversion temporary": "arbitrary valid write size and offset",
+    "exponent": "arbitrary valid write size and offset",
+    "inverse output": "arbitrary valid write size and offset",
+    "separately owned stack or heap": "arbitrary valid write size and offset"
+  },
+  "parents_sha256": {
+    "proof/client-p384-blind-growth/evidence.json": "aa74ef4c1893559fa6ca093a82ada2b17320fca246a5d528457f097acf694af0",
+    "proof/client-p384-context-pool/evidence.json": "0d6d4586db378f9237b0f2fb1e43115106d32cc91cdd98ee3b13324e6d05fffd",
+    "proof/client-p384-inverse-window/evidence.json": "bfcd6716eb518d782d101b9a1660bff13aa047e2dcae7430912eb046c73a542e",
+    "proof/client-p384-inverse/evidence.json": "d91f4ebad7a471d4146266d43d1ebe5c998e5ad4fb950f4dbcbf239f6239d249",
+    "proof/client-p384-mont-decode/evidence.json": "5be84afd0f56e5353c58c569e42238784ce991792289870c9907b102062eac57",
+    "proof/client-p384-mont-encode/evidence.json": "718e504c2013516498acbfb713b5283ab6bc61ed04cb75936824707c386c294f",
+    "proof/client-p384-mont-product/evidence.json": "d429f2a9ee1c44358ceb8289d22fceab5e8947ab767f852f69a14e79f4916d6e",
+    "proof/client-p384-order/evidence.json": "155e81afa8796e3cc5410f3ca2d7dd6985ec4d0ba5eb7dce312ca79b80a67882",
+    "proof/client-p384-signature-input/evidence.json": "0e9163ccb4c4c55a6e8771cb1f2ba7b120f67184159596819bfb8207802ef70a",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998"
+  },
+  "pool": {
+    "digest_byte_range": [
+      48,
+      72
+    ],
+    "digest_slot": 2,
+    "initial_depth": 1,
+    "initial_use": 4,
+    "inverse_output_slot": 1,
+    "returned_depth": 1,
+    "returned_use": 4,
+    "reusable_prefix_claims": {
+      "1/short": 460,
+      "1/six": 292,
+      "10/short": 838,
+      "10/six": 535,
+      "11/short": 880,
+      "11/six": 562,
+      "12/short": 922,
+      "12/six": 589,
+      "13/short": 964,
+      "13/six": 616,
+      "14/short": 1006,
+      "14/six": 643,
+      "2/short": 502,
+      "2/six": 319,
+      "3/short": 544,
+      "3/six": 346,
+      "4/short": 586,
+      "4/six": 373,
+      "5/short": 628,
+      "5/six": 400,
+      "6/short": 670,
+      "6/six": 427,
+      "7/short": 712,
+      "7/six": 454,
+      "8/short": 754,
+      "8/six": 481,
+      "9/short": 796,
+      "9/six": 508
+    },
+    "routes_by_scalar_top": {
+      "1..5": {
+        "context_instruction_steps": 332,
+        "highest_use_count": 6,
+        "maximum_frame_depth": 5,
+        "slots": [
+          4,
+          5,
+          5
+        ],
+        "symbolic_claims": 586
+      },
+      "6": {
+        "context_instruction_steps": 210,
+        "highest_use_count": 6,
+        "maximum_frame_depth": 4,
+        "slots": [
+          4,
+          5
+        ],
+        "symbolic_claims": 373
+      }
+    }
+  },
+  "private_table": {
+    "cleanse": {
+      "bytes": 1792,
+      "steps": 903,
+      "symbolic_claims": 238,
+      "words": 224
+    },
+    "memset_ZVA": {
+      "bytes": 1792,
+      "steps": 127,
+      "symbolic_claims": 72,
+      "zva_lines": 26
+    },
+    "memset_vector": {
+      "bytes": 1792,
+      "steps": 128,
+      "symbolic_claims": 99,
+      "zva_lines": 0
+    }
+  },
+  "remaining_conditions": [
+    "selected default group and valid normalized nonzero scalar below its order",
+    "successful ordinary inverse with previously proved numerical leaf write frames on the linked operand layouts",
+    "live aligned disjoint pool, frame indexes, stack, old and new limb allocations; valid moves and documented memcpy/free/allocator framing"
+  ],
+  "schema": 1,
+  "scope": "Successful ordinary group-order inversion between four ECDSA scratch borrows and digest import",
+  "semantic_controls": {
+    "borrow_stride": {
+      "failed_claim": "context touched",
+      "pc": "0x3a30dc"
+    },
+    "digest_pointer_substitution": {
+      "failed_claim": "x2 at",
+      "pc": "0x3cbbec"
+    },
+    "inverse_overwrites_digest": {
+      "failed_claim": "x1 at",
+      "pc": "0x3cbbac"
+    },
+    "lost_saved_count": {
+      "failed_claim": "new saved use count",
+      "pc": "0x3a2ee4"
+    },
+    "overlapping_output": {
+      "failed_claim": "satisfiable inverse write inside digest descriptor"
+    }
+  },
+  "tool_sha256": {
+    "capstone": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "llvm19": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "z3_executable": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

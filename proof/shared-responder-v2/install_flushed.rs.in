@@ -1,0 +1,24 @@
+// The caller supplies a roster-authorized worker. Installation checks the closed
+// slot and the completed external flight before making that worker claimable.
+fn install_flushed(&mut self,slot:usize,ctx:usize,worker:owned::Ready<K,F>)->(ok:bool)
+    requires old(self).coherent(),old(self).application().valid(),
+        Self::authorized(Enrollment::Connected(worker),old(self).members(),old(self).serial()),
+    ensures final(self).coherent(),final(self).application()==old(self).application(),
+        final(self).members()==old(self).members(),final(self).serial()==old(self).serial(),
+        ok==(
+            slot<old(self).rows().len() && old(self).rows()[slot as int]==(ctx,Enrollment::<S,K,F>::Closed)
+            && (old(self).application().flights().at(ctx) matches Some(f) && f.phase()==FlightPhase::Flushed
+                && (f.origin().epoch() matches Some(e) && !worker.consumed()
+                    && worker.channel().session()==Profile::<V,D>::issued(e).session()
+                    && worker.channel().transcript()==seq![f.origin().material().first@,f.origin().material().second@]))),
+        if ok {final(self).rows()==old(self).rows().update(slot as int,(ctx,Enrollment::Connected(worker)))
+            && final(self).selected(slot)==Some(Destination::Registered(worker.who()))}
+        else {*final(self)==*old(self)},
+{
+    if slot>=self.rows.len() || self.rows[slot].0!=ctx || !matches!(self.rows[slot].1,Enrollment::Closed){return false;}
+    let Some(i)=self.app.external.index(ctx) else{return false;};
+    let Some(writing)=self.app.external.get(i).flushed() else{return false;};
+    if writing.registered_owner(&worker).is_none(){return false;}
+    self.rows.set(slot,(ctx,Enrollment::Connected(worker)));
+    true
+}

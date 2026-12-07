@@ -1,0 +1,202 @@
+{
+  "allocation_setup": {
+    "address_and_instruction_sha256": "6a73c6d4b3408085a8f07b09cc7859be8a7f2697c0640c205468ff060bca36cd",
+    "instructions": 47,
+    "obligations": 75,
+    "unsat_batches": {
+      "Bitwuzla": 5,
+      "Z3": 5
+    }
+  },
+  "checker_sha256": "edf6639710a1afd68b515f0c1d42d139ccda69de30fb62d7ac466b9d86472a04",
+  "client_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "control_paths_response_request": {
+    "empty/empty": {
+      "address_and_instruction_sha256": "21189b6b2490e9c030140b35fe9817e71e31f4f6482c1bf6d752a5c7621cc530",
+      "instructions": 40,
+      "obligations": 52,
+      "ordinary_frees_in_order": [
+        "response wire",
+        "request wire"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 10,
+        "Z3": 10
+      }
+    },
+    "empty/live": {
+      "address_and_instruction_sha256": "ebbbac984103bf065b75512b5571f3626f8b167f393c038fa51358e789264c3c",
+      "instructions": 58,
+      "obligations": 75,
+      "ordinary_frees_in_order": [
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 13,
+        "Z3": 13
+      }
+    },
+    "empty/reserved": {
+      "address_and_instruction_sha256": "dc50fe8406779a74c839f90c59e8f61550a6be91115db0937061a708e0a7fe3d",
+      "instructions": 53,
+      "obligations": 66,
+      "ordinary_frees_in_order": [
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 12,
+        "Z3": 12
+      }
+    },
+    "live/empty": {
+      "address_and_instruction_sha256": "21920ac62e010d498f5b5188b5523508c2e082e9b71ec638de52872f14c2ee3d",
+      "instructions": 57,
+      "obligations": 76,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 13,
+        "Z3": 13
+      }
+    },
+    "live/live": {
+      "address_and_instruction_sha256": "c75ff80d6dd9b7b52a38ef2157daedf9b8fdc113cfb4f95e2d549cab456e400c",
+      "instructions": 75,
+      "obligations": 99,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 16,
+        "Z3": 16
+      }
+    },
+    "live/reserved": {
+      "address_and_instruction_sha256": "76918fca9480c3d4b99383d55ab06fd6869ba4cee94603cb1a34a3424852bd2a",
+      "instructions": 70,
+      "obligations": 90,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 15,
+        "Z3": 15
+      }
+    },
+    "reserved/empty": {
+      "address_and_instruction_sha256": "6dcaa6cd5024ff0c1cdd07ca1f35572bc550f6584117c84fc58b9fa9e7b3618d",
+      "instructions": 53,
+      "obligations": 66,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 12,
+        "Z3": 12
+      }
+    },
+    "reserved/live": {
+      "address_and_instruction_sha256": "f16230cb2ca362779b0a5061e5833e719aeca857440369b0371170fc0f9a4041",
+      "instructions": 71,
+      "obligations": 89,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 15,
+        "Z3": 15
+      }
+    },
+    "reserved/reserved": {
+      "address_and_instruction_sha256": "87543fabfc070fe699ef7455c3ad929ced8360ff922957c2fc6ba92cd1f64d0c",
+      "instructions": 66,
+      "obligations": 80,
+      "ordinary_frees_in_order": [
+        "response workspace",
+        "response wire",
+        "request wire",
+        "request workspace"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 14,
+        "Z3": 14
+      }
+    }
+  },
+  "loops": {
+    "request_capacity": {
+      "address_and_instruction_sha256": "17a247877c8366e3fcd9cac07615a0f8ac887a78f0ba0a815100ec297600b067",
+      "instructions": 5,
+      "obligations": 11,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "request_length": {
+      "address_and_instruction_sha256": "4b171ce5e53b2e190904ca61f91b4c14bc0d9ee125f4c49f86e819d3588a49c7",
+      "instructions": 4,
+      "obligations": 11,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    },
+    "response_capacity": {
+      "address_and_instruction_sha256": "da979d0f5db36c0740af6f2725a162f62ad4740f5dd59b28ef59af5d1a62c493",
+      "instructions": 5,
+      "obligations": 11,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    "response_length": {
+      "address_and_instruction_sha256": "e3ee565882b0aa1da22a37c6949b38e6ed8dd7105eb0d420b4ec2a66c0906c14",
+      "instructions": 4,
+      "obligations": 11,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    }
+  },
+  "protected_byte": {
+    "address_and_instruction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "instructions": 0,
+    "obligations": 1,
+    "unsat_batches": {
+      "Bitwuzla": 1,
+      "Z3": 1
+    }
+  },
+  "response_output_sha256": "018412fdc518840388b1a8c7daf456e9ba401b9bffb7da0993f5cf5295cf3e9b",
+  "schema": "arm64-protocol-request-success-cleanup/v1",
+  "scope": {
+    "callee": "ordinary returning AAPCS64 musl __libc_free respects other live objects and the caller frame",
+    "entry": "0x38a1c8 after the successful Response constructor store",
+    "mode": "empty means zero length and capacity; reserved means zero length and positive capacity; live means positive length and capacity",
+    "owners": "well-formed scratch allocations at entry, correct saved frame, nonwrapping ranges, each length <= capacity",
+    "return": "0x38a308 RET through the original caller link register",
+    "separation": "each freed allocation is owned, live and disjoint from the other live owners, the active stack frame, caller result slot (32 bytes) and fresh returned allocation"
+  },
+  "triton": "1.0.0rc4"
+}

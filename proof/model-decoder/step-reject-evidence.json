@@ -1,0 +1,211 @@
+{
+  "source": "0692164949a3ec418935d43e68d96160716188a2",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_sha256": "9bd7d66c5a93c0eac2db2a8058c8271f1ba7b47c61ed8d98d05ad2744b258516",
+      "vectors_sha256": "8961c4484fdb2e6ece9b93fe222c0a18c2708ebd885764a05d7c7403bb8f5869"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_sha256": "c323ae48fd9a73dff7c002e1ebbd1a73a511307071bda507ca880d20ab3eec39",
+      "vectors_sha256": "28fd1ae678dc165ed686fe7610bc504e9967f22297f1dcfc993fd99234f49a13"
+    }
+  },
+  "linked_proof": {
+    "symbol": {
+      "symbol": "_RNvMs_NtCs4j9hEFusV12_18confined_inference7decoderNtB4_7Decoder4step",
+      "pc": "0xb3dcfc",
+      "bytes": 6500,
+      "sha256": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7"
+    },
+    "paths": {
+      "token": {
+        "guard_equivalence": "unsat",
+        "exact_endpoint": "unsat",
+        "error_tag": "unsat",
+        "all_x1_x30": "unsat",
+        "incoming_link": "unsat",
+        "original_sp": "unsat",
+        "last_nzcv_comparison": "unsat",
+        "all_stores": "unsat",
+        "saved_words": "unsat",
+        "only_argument_reads": "unsat"
+      },
+      "output": {
+        "guard_equivalence": "unsat",
+        "exact_endpoint": "unsat",
+        "error_tag": "unsat",
+        "all_x1_x30": "unsat",
+        "incoming_link": "unsat",
+        "original_sp": "unsat",
+        "last_nzcv_comparison": "unsat",
+        "all_stores": "unsat",
+        "saved_words": "unsat",
+        "only_argument_reads": "unsat"
+      },
+      "context": {
+        "guard_equivalence": "unsat",
+        "exact_endpoint": "unsat",
+        "error_tag": "unsat",
+        "all_x1_x30": "unsat",
+        "incoming_link": "unsat",
+        "original_sp": "unsat",
+        "last_nzcv_comparison": "unsat",
+        "all_stores": "unsat",
+        "saved_words": "unsat",
+        "only_argument_reads": "unsat",
+        "saved_context_fields": "unsat"
+      },
+      "admitted": {
+        "guard_equivalence": "unsat",
+        "exact_endpoint": "unsat"
+      }
+    },
+    "frames": {
+      "token": {
+        "same_raw_byte_outside_writes": "unsat",
+        "same_raw_byte_in_separate_region": "unsat",
+        "exact_changed_byte_footprint": "unsat",
+        "every_byte_of_separate_region": "unsat"
+      },
+      "output": {
+        "same_raw_byte_outside_writes": "unsat",
+        "same_raw_byte_in_separate_region": "unsat",
+        "exact_changed_byte_footprint": "unsat",
+        "every_byte_of_separate_region": "unsat"
+      },
+      "context": {
+        "same_raw_byte_outside_writes": "unsat",
+        "same_raw_byte_in_separate_region": "unsat",
+        "exact_changed_byte_footprint": "unsat",
+        "every_byte_of_separate_region": "unsat"
+      }
+    },
+    "instructions": {
+      "token": 28,
+      "output": 30,
+      "context": 38,
+      "admitted": 27
+    },
+    "entry_pc": "0xb3dcfc",
+    "admitted_pc": "0xb3dd70",
+    "ret": "0xb3f338",
+    "semantic_instruction_controls": {
+      "reject_last_token": "token.guard_equivalence",
+      "wrong_logit_word_count_comparison": "output.guard_equivalence",
+      "admit_equal_full_context": "context.guard_equivalence",
+      "return_output_for_token": "token.error_tag",
+      "return_token_for_output": "output.error_tag",
+      "return_wrong_context_tag": "context.error_tag",
+      "store_context_through_owner": "context.all_stores",
+      "return_through_fp": "context.incoming_link",
+      "swap_two_caller_registers": "output.all_x1_x30",
+      "change_sp_pop_size": "token.original_sp"
+    }
+  },
+  "checkpoint_per_image": {
+    "per_cpu_and_tag": {
+      "max/tag_3": 4,
+      "max/tag_4": 4,
+      "max/tag_2": 7,
+      "cortex-a53/tag_3": 4,
+      "cortex-a53/tag_4": 4,
+      "cortex-a53/tag_2": 7
+    },
+    "cases": 30,
+    "mapping_bytes": 2097152,
+    "cases_per_cpu": [
+      [
+        151936,
+        151936,
+        0,
+        1
+      ],
+      [
+        151937,
+        0,
+        1,
+        1
+      ],
+      [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551615,
+        0
+      ],
+      [
+        9223372036854775808,
+        1,
+        0,
+        1
+      ],
+      [
+        151935,
+        151935,
+        0,
+        1
+      ],
+      [
+        0,
+        151937,
+        1,
+        1
+      ],
+      [
+        17,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        18446744073709551615,
+        18446744073709551615,
+        0
+      ],
+      [
+        0,
+        151936,
+        0,
+        0
+      ],
+      [
+        151935,
+        151936,
+        1,
+        1
+      ],
+      [
+        17,
+        151936,
+        2048,
+        2048
+      ],
+      [
+        0,
+        151936,
+        3,
+        2
+      ],
+      [
+        0,
+        151936,
+        18446744073709551615,
+        1
+      ],
+      [
+        0,
+        151936,
+        9223372036854775808,
+        1
+      ],
+      [
+        0,
+        151936,
+        18446744073709551615,
+        18446744073709551615
+      ]
+    ]
+  }
+}

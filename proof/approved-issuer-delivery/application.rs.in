@@ -1,0 +1,76 @@
+verus! {
+impl<K:nk::Primitives> Pair<K> {
+    pub closed spec fn usable(&self)->bool {
+        let c=self.client.transport();let s=self.service;
+        &&& self.linked() && self.client.valid()
+        &&& c.exact_seal() && c.reply_open() && s.exact_open()
+        &&& nk::issued_split(s)
+    }
+
+    /// Deliver the result of one actual handler invocation to the client that approved the offer.
+    pub fn deliver<H:crate::composition::Handler>(self,handler:&mut H,id:&[u8;8],body:&[u8])
+        ->(out:(u8,alloc::vec::Vec<u8>))
+        requires self.usable(),old(handler).ready(),body.len()<=self.approval().max_request,
+            crate::source_transport_handoff::primitive_laws::<K>(),
+        ensures final(handler).ready(),final(handler).calls().len()==old(handler).calls().len()+1,
+            ({
+                let (input,produced,completion)=final(handler).calls().last();
+                &&& final(handler).calls()==old(handler).calls().push((body@,produced,completion))
+                &&& old(handler).allowed(body@,produced,completion)
+                &&& old(handler).measured(body@,produced,completion,final(handler).callback_decisions())
+                &&& input==body@ && produced.len()==self.approval().max_response
+                &&& crate::composition::selected(completion,produced,out.0,out.1@)
+                &&& completion is Complete && completion->Complete_0<=produced.len() ==>
+                    out.0==0 && out.1@==produced.take(completion->Complete_0 as int)
+            }),
+    {
+        let (qmax,rmax)=self.client.limits();
+        let ghost c=self.client.transport();let ghost s=self.service;
+        proof {
+            let (seed,ck,h,e,ck2,h2)=choose|seed:Seq<u8>,ck:Seq<u8>,h:Seq<u8>,e:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>|
+                #[trigger] nk::derived_server_keys(s,seed,ck,h,e,ck2,h2);
+        }
+        let mut q=vec![0u8;9+body.len()];
+        let mut cipher=vec![0u8;25+body.len()];
+        let (waiting,_n)=self.client.request(id,body,&mut q,&mut cipher).unwrap();
+        proof {
+            assert(cipher@.take(cipher.len() as int) =~= cipher@);
+            c.packet_operations(cipher@,q@);s.packet_operations(cipher@,q@);
+            assert(s.incoming(cipher@)==Some(q@));
+        }
+        let mut service=self.service;
+        let mut decoded=vec![0u8;q.len()];
+        let mut response=vec![0u8;10+rmax as usize];
+        let mut sealed=vec![0u8;26+rmax as usize];
+        let mut gate=crate::Gate::new();
+        let len=crate::composition::serve(&mut gate,&mut service,handler,&cipher,&mut decoded,
+            &mut response,&mut sealed,qmax as usize,rmax as usize).unwrap();
+        let wire=&sealed[..len];
+        let ghost plain=response@.take(len as int-16);
+        proof {
+            s.packet_operations(wire@,plain);c.packet_operations(wire@,plain);
+            assert(c.incoming(wire@)==Some(plain));
+            assert(waiting.transport().incoming(wire@)==Some(plain));
+            assert(crate::records::response_valid(plain,id@,rmax as usize));
+        }
+        let mut received=vec![0u8;len-16];
+        let code=waiting.finish(wire,&mut received).unwrap();
+        let mut bytes=alloc::vec::Vec::new();bytes.extend_from_slice(&received[10..]);
+        proof {
+            let (input,produced,completion)=handler.calls().last();
+            assert(input==body@);
+            assert(handler.calls()==old(handler).calls().push((body@,produced,completion)));
+            assert(old(handler).allowed(body@,produced,completion));
+            assert(old(handler).measured(body@,produced,completion,handler.callback_decisions()));
+            assert(crate::composition::response_for(q@,produced,completion,plain,rmax as usize));
+            assert(bytes@ =~= received@.skip(10));
+            assert(bytes@ =~= plain.subrange(10,plain.len() as int));
+            assert(crate::composition::selected(completion,produced,code,bytes@));
+            if completion is Complete && completion->Complete_0<=produced.len() {
+                assert(bytes@ =~= produced.take(completion->Complete_0 as int));
+            }
+        }
+        (code,bytes)
+    }
+}
+}

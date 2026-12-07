@@ -1,0 +1,138 @@
+{
+  "article_sha256": {
+    "anatomy.py": "2972b2c7dd203531af5701fe9879b3625fdfff4e716210b26af38c27aa27103b",
+    "check.py": "4285da573ccb49d3dc1155342dd4bf1b9551fc3b5a94f6cc97f67e6edb33e17a",
+    "page.py": "ba288e34ba4088d9877c7d6c30410fb7b246875b95691e154fb0ccbf056a1430"
+  },
+  "controls": [
+    "different_virtual_page_index",
+    "publish_nonzero_pte",
+    "lose_returned_old_descriptor",
+    "narrower_than_page_gather_update",
+    "advance_resident_slot_by_four",
+    "mandatory_tlbi_on_the_full_mm_helper"
+  ],
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "numeric": {
+    "full_mm_tlb_cuts": [
+      {
+        "steps": 5,
+        "tlbi_instructions": 0
+      },
+      {
+        "steps": 9,
+        "tlbi_instructions": 0
+      }
+    ],
+    "present_loop_and_segment_end_clear_steps": [
+      47,
+      47
+    ],
+    "retired_geometry": {
+      "all_bytes_project_to_pages_in_the_qualified_vma": true,
+      "possible_pages_intersected": [
+        2,
+        3
+      ],
+      "retired_extent_bytes": 8168
+    },
+    "segment_continuation_steps": [
+      {
+        "more": false,
+        "resident": false,
+        "steps": 8
+      },
+      {
+        "more": true,
+        "resident": false,
+        "steps": 8
+      },
+      {
+        "more": false,
+        "resident": true,
+        "steps": 41
+      },
+      {
+        "more": true,
+        "resident": true,
+        "steps": 41
+      }
+    ],
+    "walk_steps_for_short_and_long_top_level_range": [
+      113,
+      111
+    ]
+  },
+  "parents_sha256": {
+    "proof/guest-worker-exit-mm/evidence.json": "486504612744cd1441451ba01b48ecb4ac4834a3531d25c90e16c3682030acb9"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "guest-worker-present-pte-v1",
+  "scope": {
+    "all_aliases_revoked": false,
+    "deployed_kernel_selected": false,
+    "first_segment_walk_from_unmap_page_range": true,
+    "full_mm_helper_issues_tlbi": false,
+    "index_bits": [
+      30,
+      21,
+      12
+    ],
+    "later_segment_requires_reached_cursor": true,
+    "old_word_retained_in_kernel_frame": true,
+    "page_bytes": 4096,
+    "physical_erasure": false,
+    "prefix_progress_requires_holes_or_simple_anonymous_pages_and_batch_space": true,
+    "present_pte_cleared": true,
+    "pte_bytes": 8,
+    "remote_tlb_invalidation_proved": false,
+    "requires_normal_user_ram_descriptor": true,
+    "requires_same_current_mm_and_vma_tables": true,
+    "requires_stable_locked_table": true,
+    "safe_reuse_proved": false,
+    "table_levels": 3
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/guest-worker-exit-mm/image.py": "04c812c1c045f3ec0bc0a556323fdeb147bcf74364538d83ff7b02899be6e058"
+  },
+  "sites": {
+    "finish_tlb_only_call": "0x142e1c",
+    "full_mm_tlb_only_helper": "0x141a60",
+    "gather_update": "0x143c94",
+    "pte_clear": "0x143c74",
+    "range_full_mm_exit_branch": "0x143b98"
+  },
+  "solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "inputs_sha256": {
+    "proof/paired-receipt-policy-law/README.md": "0f9c127930c8eacc2526e4071adec736730d7c319acccb998dba5dd5f82b4c99",
+    "proof/paired-receipt-policy-law/check.py": "60c671d39d0ac51e3a1f5eac48848f3ba448dfffadd97f1b1baf3970b7feb4da",
+    "proof/paired-receipt-policy-law/examples.py": "2b35d065f05c041d9a2b9490a417c9b756fc2dba67240d89692d0ec9bcebb1ad",
+    "proof/paired-receipt-policy-law/fixture.py": "5efca93971e2da5338efca62ddec27c28a79fbf3014f2bbf9ce4b2761ec4ad5e",
+    "proof/paired-receipt-policy-law/law.rs": "4cb0968bc60f285c50f67a1d64aec783419b5dc6a9ae6ef0bb30133dc06a7997"
+  },
+  "lab_example": {
+    "adaptive_rule_numerators": {
+      "count32": 0,
+      "peer_eof": 80
+    },
+    "common_prefix_gap_numerator": 0,
+    "common_subpopulation_tickets": [
+      20,
+      60,
+      40
+    ],
+    "cross_products": [
+      80,
+      -20,
+      -60
+    ],
+    "full_denominator": 200,
+    "left_tickets": [
+      5,
+      3,
+      2
+    ],
+    "live_gap_reduced": [
+      2,
+      5
+    ],
+    "live_numerator": 80,
+    "order": [
+      "after_header",
+      "after_receipt",
+      "eof_after_header"
+    ],
+    "premature_announcement_at_first_event": [
+      0,
+      80
+    ],
+    "proportional_weights_unstopped_numerator": 0,
+    "right_tickets": [
+      2,
+      8,
+      10
+    ],
+    "stop_limits_checked": 90
+  },
+  "measured_streams_sha256": {
+    "cortex-a53": {
+      "after_header": "a78d5250ebba0d87b01cf96e786d0daf718479fb50152a514ff8893e424e824c",
+      "after_receipt": "60e2fa8be8555b1fa01ccbaf46d0161ffb55a4b4220a6deab6edb866ec0cf6a6",
+      "eof_after_header": "abb4c70d2dbeb35c3829c5e2df938fcebed07c0a608c12a8c9d59cc8af2937d2"
+    },
+    "max": {
+      "after_header": "a78d5250ebba0d87b01cf96e786d0daf718479fb50152a514ff8893e424e824c",
+      "after_receipt": "60e2fa8be8555b1fa01ccbaf46d0161ffb55a4b4220a6deab6edb866ec0cf6a6",
+      "eof_after_header": "abb4c70d2dbeb35c3829c5e2df938fcebed07c0a608c12a8c9d59cc8af2937d2"
+    }
+  },
+  "native_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "parents_sha256": {
+    "proof/branching-prefix-reservation/evidence.json": "d93d59828280f2e9a5ed8c4502824a1ab9efabd95a078cd9375fa192b4d97961",
+    "proof/paired-socket-prefix-projection/evidence.json": "56314da51856af23fb5728507a51990b5bcaa215743d159c5924b2b3ec4a302e"
+  },
+  "runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "schema": "paired-receipt-policy-law-v1",
+  "scope": {
+    "common_socket_operations": 16,
+    "complete_shared_weight_certificate": true,
+    "first_distinct_operation": 17,
+    "matched_overlap_separate_subpopulation": true,
+    "new_native_acquisitions": 0,
+    "observer": "recorded peer tuple and paired EOF",
+    "policies_selected_before_trial_but_hidden_from_socket_observer": true,
+    "production_probability": null,
+    "same_stop_seed_and_predicate": true,
+    "verdict": "zero if stopped on common prefix, otherwise exact total variation of declared policy weights",
+    "weights": "declared finite lab replay, independent of observed CPU sample frequencies"
+  },
+  "semantic_controls": {
+    "authorize_missing_common_prefix": {
+      "diagnostic": "assertion failed",
+      "theorem": "shared_cut"
+    },
+    "charge_live_gap_after_early_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "attained"
+    },
+    "different_measured_later_octet": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "measured"
+    },
+    "overcredit_unmatched_tickets": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "overlap_certificate"
+    },
+    "replace_opposite_denominator": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "sum_zero"
+    },
+    "substitute_a_different_announced_policy": {
+      "diagnostic": "assertion failed",
+      "theorem": "announcement"
+    },
+    "test_prior_operation_at_fork": {
+      "diagnostic": "assertion failed",
+      "theorem": "attained"
+    }
+  },
+  "staged_files_sha256": {
+    "certificate/proof/ideal-attestation/application_prefix.rs": "9a632b1776a7ea2c93e4127a52e5b85bba9fbf6a2caaf60871ae12af66aa396f",
+    "certificate/proof/ideal-attestation/application_prefix/reservation.rs": "8f7ca6b9230dd5a1bcbc291eedb2d7646edb54f9f0e1782fbcbfe2ca1fb4d574",
+    "certificate/proof/ideal-attestation/application_prefix/rounding.rs": "83a9c9e563ec344ad0a17ce80476bd3da39d6f0e46ebc7e0e062293c336052d6",
+    "certificate/proof/ideal-attestation/credit.rs": "509cd8595a705edabacb5281008b71d8965a277ebf9cc5854a497d94b7f8156c",
+    "certificate/proof/ideal-attestation/fixture.rs": "45d2e3c45d60a73af47f857bf29971e05217efbe9a4e9802a6ebe4e652ab47d2",
+    "certificate/proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "certificate/proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "certificate/proof/ideal-attestation/law.rs": "4cb0968bc60f285c50f67a1d64aec783419b5dc6a9ae6ef0bb30133dc06a7997",
+    "certificate/proof/ideal-attestation/lib.rs": "b90bb6579dc67177b257d0bf0a594d18561bea7d3da82c2a70f2562dba58bc35",
+    "certificate/proof/ideal-attestation/measured.rs": "ec12ab327f9194825e1d339013415dd6c204e53ba16f71c1fd5952793eeb6974",
+    "certificate/proof/ideal-attestation/prefix_budget.rs": "6b047ec9012234d881ca1dba164a0e396d30cc92b26c9c4afa2a6777bef84817",
+    "certificate/proof/ideal-attestation/prefix_interface.rs": "d5167b67c086b6fc3767951efb88a8cff80b9d71f7b679f5c9b3728a9914bed5",
+    "certificate/proof/ideal-attestation/root.rs": "fc62466b3bac192594e26ec4cc89ba28ca3826766402a364a61911f92345bebe",
+    "certificate/proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "certificate/proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "certificate/tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "strict_verified": 189,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

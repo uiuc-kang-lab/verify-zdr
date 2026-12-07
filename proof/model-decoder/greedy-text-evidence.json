@@ -1,0 +1,181 @@
+{
+  "proof_source_commit": "e5144ea419c5472d73632662690ddb5190392c11",
+  "source_and_semantic_controls": {
+    "strict_verified": 426,
+    "greedy_text_lemmas": 1,
+    "native_handoff": {
+      "images": {
+        "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+        "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+      },
+      "generator_sha256": "a12cf853a0f938fd6dff7281c6e05bf6907466bfd9371802de5e29f86246b69a",
+      "generation_record_sha256": "d6ad438639632ee1cb039d6b807125fa3c0c4a400c24a0c915bd117748635d90",
+      "text_record_sha256": "cbc45a410a60c3401a01377bfe35fc17a9f7c969ac5fcc5af86f9d356eacb61e"
+    },
+    "controls": [
+      "render the full token buffer",
+      "ignore the byte policy",
+      "render a reordered token stream"
+    ],
+    "greedy_text_source_sha256": "ec7e299e096ca0b2addf1587eed89dad9d8c04e06d79d6ba1d10a038c2ac2bdc"
+  },
+  "source_report_sha256": "bfbd2910ae460cbbe345524eb36a4661db84e6fb97ada9f4718358a774362ece",
+  "native_calls": {
+    "original": {
+      "report": {
+        "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+        "cpu": "max",
+        "weights": {
+          "bytes": 1192099840,
+          "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+        },
+        "prompt": "What is 2 + 2?",
+        "context_capacity": 64,
+        "actual_original_chat_calls": [
+          {
+            "response": "2 + 2 = 4.",
+            "token_count": 8,
+            "stop_byte": 1
+          },
+          {
+            "response": "",
+            "token_count": 0,
+            "stop_byte": 3
+          },
+          {
+            "response": "",
+            "token_count": 0,
+            "stop_byte": 1
+          }
+        ],
+        "all_work_slices_zero": true,
+        "raw_cache_words_per_call": 3670016,
+        "activation_words_per_call": 17408,
+        "full_return_records_and_guards": true,
+        "stdout_sha256": "0756a7c16254342e3a5c2d26d243afee7fa94f3ba99917704b4264e232fb332e"
+      },
+      "report_sha256": "599ba16d847612afbbe3bbca7fbe0d1e2e5acdd1a56e86e2a9797ad6508618f1"
+    },
+    "framed": {
+      "report": {
+        "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+        "cpu": "cortex-a53",
+        "weights": {
+          "bytes": 1192099840,
+          "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+        },
+        "prompt": "What is 2 + 2?",
+        "context_capacity": 64,
+        "actual_original_chat_calls": [
+          {
+            "response": "2 + 2 = 4.",
+            "token_count": 8,
+            "stop_byte": 1
+          },
+          {
+            "response": "",
+            "token_count": 0,
+            "stop_byte": 3
+          },
+          {
+            "response": "",
+            "token_count": 0,
+            "stop_byte": 1
+          }
+        ],
+        "all_work_slices_zero": true,
+        "raw_cache_words_per_call": 3670016,
+        "activation_words_per_call": 17408,
+        "full_return_records_and_guards": true,
+        "stdout_sha256": "0756a7c16254342e3a5c2d26d243afee7fa94f3ba99917704b4264e232fb332e"
+      },
+      "report_sha256": "2d0de3b7697f0cfe8bce541e40bd5dc5f076f31ca7bed4b2eae8b3caf5ab3299"
+    }
+  },
+  "source_and_artifact_records_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "models/tokenizer/byte_tokens.bin": "686aa5b5be47b58e8b4eee7a5632994d9e3dd851c3f69b7ddfabc39e19aa755a",
+    "models/tokenizer/bytes.bin": "4e3242346035668c802100111e09ede417620d50a60fe016571e4c484b9dab58",
+    "models/tokenizer/combining.bin": "1111f73fb6239513897a7a36afb4c7e410435a73641c0cb127084db228900fd2",
+    "models/tokenizer/compositions.bin": "0366c65468904421ab7a6a76cfede59b28c60e77d0e907bbed24d4b644b8765f",
+    "models/tokenizer/decompositions.bin": "30bc388f9049a3fdad8f434db64cebd461742d8287a50081949de2d0908c4aee",
+    "models/tokenizer/letters.bin": "fc823051ccd84f636b863e48781554319f3133f9dc91cf1a8901958bd2b29bfe",
+    "models/tokenizer/manifest.json": "f352da6ccb59c0a327c7bd4d18e7349dac8d856aeee7a227a6cfe1c0c813e4c2",
+    "models/tokenizer/merges.bin": "e3dcb6e4e7a417785a096e08010417b871e0d610b7996545fab5326fb8095750",
+    "models/tokenizer/numbers.bin": "f8ed666282ef0130aaf54d764f8746814c913f94b1d8916a30a75acc758fb89a",
+    "models/tokenizer/offsets.bin": "2458ea59d55269abd734d7db37ada3b38563c13796a62c8c9bfc752c7b864a03",
+    "models/tokenizer/spaces.bin": "e4881dd20399b9a2ec0f4114353958533fd61c17ff04ee2cb6fe391f1c3101ea",
+    "proof/model-decoder/chat_checkpoint.S": "ba7fbca3facd8aaede19773698684b7c8391f21b61f963dbb8707b102ef93aa3",
+    "proof/model-decoder/chat_checkpoint.py": "b4ba443b66427312e6e857fcbc8db7ecdf14a6c29f88f7a58228afaceddbb286",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_greedy_text.py": "335ebe13a752bb2071c1d375af01f8a7abe5c24441643555df27403ee06f70b1",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/generation-result-evidence.json": "d6ad438639632ee1cb039d6b807125fa3c0c4a400c24a0c915bd117748635d90",
+    "proof/model-decoder/greedy_text.rs": "ec7e299e096ca0b2addf1587eed89dad9d8c04e06d79d6ba1d10a038c2ac2bdc",
+    "proof/model-decoder/kv-lifetime-layout.json": "9d2666c84f2590bda22020636b0eb2e1fdd07dd7546e045442e3803ae2cf6d2d",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/text-decode-evidence.json": "cbc45a410a60c3401a01377bfe35fc17a9f7c969ac5fcc5af86f9d356eacb61e",
+    "proof/model-decoder/text_decode_folds.rs": "46d80046b89ab1cdab66a58c082fdb7eee60841baf3ac8f94a84ea59e3f21e37",
+    "proof/stdlib/src/lib.rs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878",
+    "scripts/verify-stdlib.sh": "9c9aed029fd3621c851a6423f1104b032d70a34e2f14bcf7088b248dc572e085",
+    "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+    "src/cache.rs": "de8f0570605ad7afccde9e90589f96593a54fbc06b145be6c41c6acadba0f6cb",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+    "src/decoder_cache.rs": "29d34a1c2b40c78ea45252ffbefa96015673b862e259293bac1eab842bf2742a",
+    "src/decoder_isolation.rs": "056c4b615a1f34c4016167aa29bab25db99e34e3ec6b695fb1e2d5ff5945490c",
+    "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+    "src/embedding.rs": "9e4ad5673faf01d91058a5afc9f5ac8493d40efaca0bf8eb1a00f93cd7459abe",
+    "src/float_bits.rs": "674fe9f8f6dd8d449e59f2b12f585c47a4462b1e4552c0edb2d37b4877ebbf41",
+    "src/generation.rs": "33fe1618d859c58e1902e2a7c322fa989ac249a04530779d27c9e946cb818f8a",
+    "src/generation_verified.rs": "76b4040982252f2efacb8058afe95c5f0e1b9dca3b68b7c28c9f385dfc2d7849",
+    "src/kernels.rs": "54641cfb04022852a5e9a27c96d87dd34eb41dad0594417abd4d64a165948379",
+    "src/layered_cache.rs": "c6ac50d788280e5c921e886e68335db80b0631bcec2b2b92809cf8b53649bc9b",
+    "src/layout.rs": "3540b893318488c2f6732b61d21d9d2b95eeeef93273446d6a837102641ddfae",
+    "src/lib.rs": "0297b6c633fc93f3c58be11216b365abbd46add03f080745409b4fc465e5fc15",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/output.rs": "0b2e6f8be55e917558c731ee097bb4ee8cd2b65f0202ee6d31658869e2b0e89d",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/request_isolation.rs": "3a0465c6801a6e7f717d9894c416579fcc3da5f9895e9c45510c9aada912613a",
+    "src/rope.rs": "46730588f133156ff2a59eaecf98ee83ab29e3791cbb8de37f8e9a8e66eb81ea",
+    "src/rope_data.rs": "6162fc9ff20ab8845c9f0b6de524b14c6b774ec2f00410ccd9b12d465af112ca",
+    "src/session.rs": "5201eb7d9693fcc429f6436ecb1e0783e9877557d2e91584353ccf47f02de568",
+    "src/sqrt.rs": "748564dab2227298420b07a7f5d27eaad492c60edcd84a0f70f1fc15d86352cd",
+    "src/text.rs": "7d67c710cbda410cfd219a704054aae51a0a083cc18e58d588a0af0632179be9",
+    "src/tokenizer.rs": "feee24439ee4f926f86100dedcb2d8129d1cac8ec15d5da20b2265c4fd896d0c",
+    "src/tokenizer_bpe.rs": "94703e68630894e0c1603dc0d30cdcfafa93ef0cd352648370c42ea78443fd93",
+    "src/tokenizer_core.rs": "4e8d01e0dda99017b08a2c58a51b874ee63d2790700fadfd736de7662aac12d9",
+    "src/tokenizer_decode.rs": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+    "src/tokenizer_encode.rs": "4e78f3883ad8eb3a5ad403a847b1c6dc1ed59c5b066eb4beca65e2e9ef6c2fe9",
+    "src/tokenizer_format.rs": "a4344865603522c438fd8757e4c44ed72b8cef410204fce12c18676af79d4d88",
+    "src/tokenizer_isolation.rs": "fbc369af66d59f684913be67bde4c0b259a7386d5d75939eb35f6f67447de48f",
+    "src/tokenizer_normalization.rs": "5c5e4fa76ca6020f01189ed5d3dd96aabd348dc8855e66cd67c174aa8df8b91d",
+    "src/tokenizer_pieces.rs": "6657bbfd89278f2d141bf0079cd421648b3c144194c3d3c2d939976f0dd5b1be",
+    "src/tokenizer_tables.rs": "f8f896dab25407cb382f7a95fb745317e369fec68dabcf89773a28669e7e81bc",
+    "src/tokenizer_utf8.rs": "ca3b5f0cca91e4f1cffcd5f86384576bd8e6dfbce2a26db5b6fc4ed3c5eb3af8",
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc",
+    "validation/linux-aarch64/clean-launch.json": "61e1334700f458580e34060a823bd5535aceacd4e7145b6ad50b8a07f24e52d4"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "clang_command": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "verus/rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus/libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "verus/vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "verus/libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "verus/libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "verus/libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "verus/version.json": "14307e68875774c7e2ddc8303434b8a475bcda9ae9d84415fffa3a686f16b2dc",
+    "libcapstone_5.0.6": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "numpy_2.3.5_wheel_RECORD": "42a8f08458d3fc698cc77a18680862f9c040843101e17486263a43e9a27619a5",
+    "numpy_2.3.5_multiarray_umath": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+    "python_3.12.14": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "scope": "Ordinary native chat response for the recorded input on loaded ELF segments. The checked deduction for arbitrary encoded prompts uses the qualified token generator, tokenizer byte fold and the smaller of policy and available output capacity. Hardware deployment and the input BPE correctness are separate."
+}

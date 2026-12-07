@@ -1,0 +1,95 @@
+{
+  "inputs_sha256": {
+    "proof/issuer-packet-application-bound/README.md": "0f4e281ed55342118c6618ff0dcf07e29eb0d80ebd228871817f54c5b3f0d8bf",
+    "proof/issuer-packet-application-bound/acquisition.rs": "de19be3e50daceaf46192786aed340586dd5e3b4e1037bd216bf4f1ea40bdb1f",
+    "proof/issuer-packet-application-bound/application_bound.rs": "b191516935286ac4511ac8e7c36d32dacd4d8f1bae4b17da24b8b02c336b4648",
+    "proof/issuer-packet-application-bound/check.py": "ea2dc6d5ec325ebb0fd250c6ad5e0159ea928831aa78fe30f0c28c5a3f0b39d0",
+    "proof/issuer-packet-application-bound/lift.rs": "55a1d38abb5d2ebeb17b41029b1c6704cf6e277a03d22ae552931af966b60343",
+    "proof/issuer-packet-application-bound/packet.rs": "32d3ae4b63971c4c751bb7c919cceaa801ddccec02f391f118716dd49c67becc"
+  },
+  "parents_sha256": {
+    "proof/branching-prefix-reservation/evidence.json": "d93d59828280f2e9a5ed8c4502824a1ab9efabd95a078cd9375fa192b4d97961",
+    "proof/ideal-attestation/middle_packet_reduction_evidence.json": "ac8a9fdcf8639379e74e882f03f33117874f3d88947858a68ee2c143a057ebae",
+    "proof/stopped-issuer-handoff/evidence.json": "f9e724e34458fbaa83292f5743365e9d52c176ab09513b5fe8a04b74108c556d"
+  },
+  "schema": "issuer-packet-application-bound-v1",
+  "scope": {
+    "active_populations": 2,
+    "aws_grant": null,
+    "common_baseline": "A*B*W",
+    "constructed_reference_populations": 2,
+    "cv_assignments_instantiated": false,
+    "deployed_joint_laws": null,
+    "excess": "B*dL + A*B*(left.limit + original packet epsilon + right.limit) + A*dR",
+    "fair_guess_denominator": "2*A*B*W",
+    "modes_per_arm": [
+      "Exact",
+      "BeforeSuffix",
+      "Branching"
+    ],
+    "packet_middle_terms": 1,
+    "positive_finite_source_laws_required": true,
+    "stopping": "one fixed public seed, rule, emitter, handoff decision, history feed and final test"
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": {
+    "discard_acquired_state": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_acquisition_labels::from_reached"
+    },
+    "drop_middle_epsilon": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_packet_application::after"
+    },
+    "expose_challenger_to_issuer_label": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_packet_instance::local_projection"
+    },
+    "ignore_world_binding": {
+      "diagnostic": "assertion failed",
+      "theorem": "issuer_trial_lift::row_vote"
+    },
+    "omit_right_normalization": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_packet_application::combine"
+    },
+    "reset_live_observer_history": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_trial_lift::row_vote"
+    },
+    "unconditional_branch_credit": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "issuer_trial_lift::transfer"
+    },
+    "waive_signed_packet_certificate": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "issuer_packet_instance::complete"
+    }
+  },
+  "source_revision": "70045815b365b551f59905010a43f97c0982c8e2",
+  "staged_entry_sha256": "0eeb65386652d6728a48e66451a828befba53ff51fcd79febfb57eb97cfc91a9",
+  "strict_join": 858,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "theorems": [
+    "issuer_trial_lift::Arm::represented",
+    "issuer_trial_lift::Arm::transfer",
+    "issuer_acquisition_labels::from_reached",
+    "issuer_packet_application::complete",
+    "issuer_packet_instance::complete"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "inputs_sha256": {
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "proof/padded-arm64/service.in": "5ffcead9faf00da4d24dd8af8100daaeb4eb564bbbe297767bdfd15f18ee40d1",
+    "proof/padded-entropy-provider/check.py": "c0d5b8a677853decec568f9e0e2806d657f4aa7507fa87666dbda4ea1d218507",
+    "proof/padded-entropy-provider/evidence.json": "cee07790674088c43f0e5c52cbe1513272939b569f7bb26a25ef896c55bfecbe",
+    "proof/padded-interleaved-starts/native-evidence.json": "be7b103530ddcc8d35c787847f6279b1aadfc04c8b6cf323743fb748430409b8",
+    "proof/padded-server-read/evidence.json": "a9c4a84a85a126834915461063114e5fa2aa116fc7e3abb3d964c8c7513d8b4c",
+    "proof/padded-service-request-read/adapter.S": "be1a6195697306c1cfbda486cc4bdd13d37320e3a7b368f490d5fb648a3c065b",
+    "proof/padded-service-request-read/check.py": "ab6eb5241323d772065e5432419cb05968f10306a5307242b6dd87f2477f0ee7",
+    "proof/padded-service-request-read/loop.py": "6e31bd8738e2e85171b3b33c07add7c28dd76435e4565d37277fed38eaaa019c",
+    "proof/padded-socket-request-stop/native-evidence.json": "5221c53e2364ed949e4d9affce7e5398ebf1b9a1f647f2c2e666ed09700ab4f8",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "linked_adapter_cases": 7,
+  "loops": {
+    "request": {
+      "bytes": 16425,
+      "decoded_transition_instructions": 9
+    },
+    "response_ciphertext": {
+      "bytes": 61470,
+      "decoded_transition_instructions": 9
+    },
+    "response_header": {
+      "bytes": 4,
+      "decoded_transition_instructions": 9
+    }
+  },
+  "rejected_changes": [
+    "request_accept_zero_progress",
+    "response_header_accept_zero_progress",
+    "response_ciphertext_accept_zero_progress"
+  ],
+  "request_example": {
+    "first_positive": 11,
+    "on_eof": "ShortRead",
+    "on_remaining_positive": "enter processing",
+    "remaining": 16414
+  },
+  "required_service_gates": [
+    "full read",
+    "authenticated open",
+    "successful seal",
+    "completed framed write before receipt"
+  ],
+  "service_sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e",
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "symbols": {
+    "convert": {
+      "bytes": 96,
+      "pc": "0xb0f7f4",
+      "sha256": "a2fe8b6522e1bd032350b2d6c465564aa4690b471768dec7f8d30194d2df06c3",
+      "symbol": "_RNvXs6_NtCsj9k3x8dwXCk_3nix5errnoNtNtNtCs3pgIowhdDUV_4core2io5error5ErrorINtNtBB_7convert4FromNtNtB5_6consts5ErrnoE4from"
+    },
+    "io_step": {
+      "bytes": 308,
+      "pc": "0xb13a14",
+      "sha256": "3b75142e3ca067aa8eab16f0535c5b4ccdd1e39486c8d18e3c0769ba6f1362cc",
+      "symbol": "_RNvNtCsiVtnuFChDXj_14confined_nitro8protocol7io_step"
+    },
+    "serve": {
+      "bytes": 1072,
+      "pc": "0xb0bb8c",
+      "sha256": "f876f15ff1473f84f64c956c7af744bc63d5d23315290d116eeb2b80b3ea23a3",
+      "symbol": "_RINvMs1_NtCsgPNSlP1mYoT_17confined_boundary6issuedINtB6_5ReadyNtNtCsaeSg6VujrZl_12confined_tee5noise10PrimitivesE5serveINtCs40NdG5jLV6q_17confined_producer8ProducerNCNvCshs6KRwDudKM_13nitro_service3runs_0EINtNtB8_6stream7CheckedINtNtCsiVtnuFChDXj_14confined_nitro8protocol8StreamIoNtCs2g06ONDFP8N_5vsock11VsockStreamEENtB3H_11ReceiptHashEB2G_"
+    },
+    "start": {
+      "bytes": 1164,
+      "pc": "0xb07580",
+      "sha256": "595e9a4126a762508868b140ead7c4db6ff533f7f0e454b6b00ed2508e1b1ed4",
+      "symbol": "_RINvNtCsiVtnuFChDXj_14confined_nitro8protocol11serve_modelNCNvCshs6KRwDudKM_13nitro_service3runs_0NtCs2g06ONDFP8N_5vsock11VsockStreamNtNtB4_3nsm3NsmEBY_"
+    },
+    "vs_read": {
+      "bytes": 84,
+      "pc": "0xb0f57c",
+      "sha256": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb",
+      "symbol": "_RNvXse_Cs2g06ONDFP8N_5vsockNtB5_11VsockStreamNtNtNtCsiLzxPnDmzu0_5alloc2io4read4Read4read"
+    },
+    "vs_write": {
+      "bytes": 84,
+      "pc": "0xb0f5d0",
+      "sha256": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a",
+      "symbol": "_RNvXsf_Cs2g06ONDFP8N_5vsockNtB5_11VsockStreamNtNtNtCs3pgIowhdDUV_4core2io5write5Write5write"
+    },
+    "writer": {
+      "bytes": 268,
+      "pc": "0xb0d840",
+      "sha256": "139ff37a88637f5ce8fd60e53f4f0689fca82798dcc866e5759fe715b0591ee8",
+      "symbol": "_RINvNtCsgPNSlP1mYoT_17confined_boundary7effects11write_frameINtNtB4_6stream7CheckedINtNtCsiVtnuFChDXj_14confined_nitro8protocol8StreamIoNtCs2g06ONDFP8N_5vsock11VsockStreamEEECshs6KRwDudKM_13nitro_service"
+    }
+  }
+}

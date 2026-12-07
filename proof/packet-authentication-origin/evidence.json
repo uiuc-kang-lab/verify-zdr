@@ -1,0 +1,212 @@
+{
+  "chronology_requires_prefix_counts": true,
+  "deployment_bound": false,
+  "endpoint": {
+    "module_sha256": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421",
+    "strict_owned_endpoint": 1002
+  },
+  "game": {
+    "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "queries": {
+      "bit_secrecy": "bit secrecy of secret_bit",
+      "initiator_receives": "inj-event(rcvd_msg_initiator(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext)) ==> inj-event(sent_msg_responder(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext))",
+      "receipt": "inj-event(issued_receipt(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext, observed)) ==> (inj-event(sent_msg_responder(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext)) && (observed = packet_frame(receipt_digest(ciphertext))))",
+      "responder_receives": "inj-event(rcvd_msg_responder(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext)) ==> inj-event(sent_msg_initiator(S_r_context, prologue_context, E_i_pub, payload1, payload1_enc, E_r_pub, payload2, payload2_enc, T_r_recv, T_r_send, counter, ciphertext, plaintext))"
+    },
+    "query_expression_sha256": {
+      "bit_secrecy": "eadca05144a47f34bb4a1d76f1cdaac7ab011e3b92167824d588235b8e3368b3",
+      "initiator_receives": "6a2f86415dc67d31d415e029661ca77982a7a1255745c0d98bd253d0169b1874",
+      "receipt": "2583b0b988a0136dd6e5c33e9237e2c7e8b01fd149796fce17e1932522d49caf",
+      "responder_receives": "bdf817fc0e02746fb5acb6ed26bb1b64826372e57f16370b65ca92f9b899ef52"
+    },
+    "source_events": {
+      "issued_receipt": {
+        "fields": [
+          "S_r_pub",
+          "prologue",
+          "E_i_pub_sent",
+          "payload1",
+          "payload1_enc",
+          "E_r_pub_rcvd",
+          "payload2_rcvd",
+          "payload2_enc_rcvd",
+          "T_i_send",
+          "T_i_recv",
+          "counter_rcvd",
+          "ciphertext_data_rcvd",
+          "plaintext_data_rcvd",
+          "wire_receipt"
+        ],
+        "kind": "receipt",
+        "owner_input": "(context,is_initiator, i_N_init_parties)"
+      },
+      "rcvd_msg_initiator": {
+        "fields": [
+          "S_r_pub",
+          "prologue",
+          "E_i_pub_sent",
+          "payload1",
+          "payload1_enc",
+          "E_r_pub_rcvd",
+          "payload2_rcvd",
+          "payload2_enc_rcvd",
+          "T_i_send",
+          "T_i_recv",
+          "counter_rcvd",
+          "ciphertext_data_rcvd",
+          "plaintext_data_rcvd"
+        ],
+        "kind": "receive",
+        "owner_input": "(context,is_initiator, i_N_init_parties)"
+      },
+      "rcvd_msg_responder": {
+        "fields": [
+          "S_r_pub",
+          "prologue",
+          "E_i_pub_rcvd",
+          "payload1_rcvd",
+          "payload1_enc_rcvd",
+          "E_r_pub_sent",
+          "payload2",
+          "payload2_enc",
+          "T_r_recv",
+          "T_r_send",
+          "counter_rcvd",
+          "ciphertext_data_rcvd",
+          "plaintext_data_rcvd"
+        ],
+        "kind": "receive",
+        "owner_input": "(context,is_responder, i_N_resp_parties)"
+      },
+      "sent_msg_initiator": {
+        "fields": [
+          "S_r_pub",
+          "prologue",
+          "E_i_pub_sent",
+          "payload1",
+          "payload1_enc",
+          "E_r_pub_rcvd",
+          "payload2_rcvd",
+          "payload2_enc_rcvd",
+          "T_i_send",
+          "T_i_recv",
+          "counter",
+          "ciphertext_data_send",
+          "plaintext_data_send"
+        ],
+        "kind": "send",
+        "owner_input": "(context,is_initiator, i_N_init_parties)"
+      },
+      "sent_msg_responder": {
+        "fields": [
+          "S_r_pub",
+          "prologue",
+          "E_i_pub_rcvd",
+          "payload1_rcvd",
+          "payload1_enc_rcvd",
+          "E_r_pub_sent",
+          "payload2",
+          "payload2_enc",
+          "T_r_recv",
+          "T_r_send",
+          "counter",
+          "ciphertext_data_send",
+          "plaintext_data_send"
+        ],
+        "kind": "send",
+        "owner_input": "(context,is_responder, i_N_resp_parties)"
+      }
+    },
+    "structural_controls": {
+      "publish other receipt bytes": "rejected at event or operation operands",
+      "receive counter operand": "rejected at event or operation operands",
+      "reverse responder key slots": "rejected at event or operation operands",
+      "select dummy using bare data": "rejected at event or operation operands"
+    },
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "proof/noise-packets/check_response_origin_uniqueness.py": "cc4f55f2351830e1c5ba0fcf96993c5edd32eb01cc8dde74ad8f192ecfadd128",
+    "proof/noise-packets/length_dummy.rs": "353231d19e673ba99a618e77fe1ec6c7598715f4f3cf1a4d5d6c03ae1fac39c4",
+    "proof/noise-packets/prepare_dummy_game.py": "a86bee6da00441aa90f4b9cfb658437a9f0de8f706fa20601df702893332a7cd",
+    "proof/noise-packets/prepare_packets.py": "a66017e85a6aac4310d3a4e546a9a68fcad7b542637a2dc2576d58d415a10f78",
+    "proof/noise-packets/public_origin.rs": "933daa341d85afa70a9a453ee6396fb6d1d83f1a793b9cba814a88105528533b",
+    "proof/noise-packets/response_origin_uniqueness.rs": "64da8206ce54ab0a0b8f783d553e83a4d3e23a00b8aa04b411ede142e6da3828",
+    "proof/owned-noise-exchange/stage.py": "f58aaef723aab1cfab9b963268f2ec1adf1aa376b813807eb57e672f70ca10af",
+    "proof/packet-authentication-origin/README.md": "459b8e371d90965492e0a6db230f7f752fdcd3aa57c19339b090c3b8e150e22d",
+    "proof/packet-authentication-origin/check.py": "020e593381d209785eecc47446378050997e4e727fb92745fb7dd382a6adc610",
+    "proof/packet-authentication-origin/events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421",
+    "proof/packet-authentication-origin/examples.rs": "d0c64f0d7d43705d4947d3842be4fe700488ff2b6040d4fdfc5c07dc917518b9",
+    "proof/packet-authentication-origin/fixture.rs": "421260ad1dbe09621560fc5705bc0f5f528fb43583775135116122f47419b876",
+    "proof/packet-authentication-origin/game.py": "55725926c4678b6b523edd4a0bb14facb26d78b2b7dd4c049ddf65f788266a1d",
+    "proof/packet-authentication-origin/scheduler.rs": "bb96874ee562ca080c43f67491ebd45ae7751dd624d646de09524bfc2518e433",
+    "proof/packet-authentication-origin/stage.py": "3f777482352af532e5f61a417d3fc98c38892f3447308e7a753f488ad3d72eaa",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a"
+  },
+  "local_context_alias_alternative": true,
+  "parents_sha256": {
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/response_origin_uniqueness_evidence.json": "319d53688c543b0192d77a2d5cc993154184980af96b29c6863a54270e79b2e4",
+    "proof/owned-noise-exchange/evidence.json": "9b91d44221d70d94cd477e4a32675c030177bbf04a26c3a40eb82e366539319f",
+    "proof/packet-authentication-cost/evidence.json": "2d3dd0cdfbc43eaeee4bf7d43b10ded2bea7602ab0ed231260e4efaee8eb6795"
+  },
+  "requires_same_execution_cv_occurrences_and_addressed_scheduler_rows": true,
+  "scheduler": {
+    "controls": {
+      "discard context alias case": {
+        "diagnostic": [
+          "postcondition not satisfied"
+        ],
+        "function": "Scheduler::whole_source"
+      },
+      "one matching send reused within a query": {
+        "diagnostic": [
+          "postcondition not satisfied"
+        ],
+        "function": "one_send_two_receives"
+      },
+      "receipt issued for a different digest": {
+        "diagnostic": [
+          "assertion failed"
+        ],
+        "function": "Scheduler::from_earlier"
+      },
+      "remove receipt event coverage": {
+        "diagnostic": [
+          "postcondition not satisfied",
+          "precondition not satisfied"
+        ],
+        "function": "Scheduler::receipt_source"
+      },
+      "reversed send order": {
+        "diagnostic": [
+          "postcondition not satisfied"
+        ],
+        "function": "earlier"
+      },
+      "whole-run count implies earlier send": {
+        "diagnostic": [
+          "postcondition not satisfied"
+        ],
+        "function": "later_sender"
+      }
+    },
+    "module_sha256": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421",
+    "runtime": "two contexts: earlier foreign publication, later equal local publication, stable Missing, local Unique",
+    "staged_application_sha256": "45b10fd2cd881a0eb3052dbf5f012eebd9e6f4aedbd75bdebe04a1fa044e4d00",
+    "staged_packet_export_sha256": "e9576e564b67b4e31ac081cd4b2698108bdf6d0bf9e35b6c66f6b41198b6edbd",
+    "strict_byte_comparison": 2,
+    "strict_scheduler": 216
+  },
+  "schema": 1,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "whole_run_ordered": false
+}

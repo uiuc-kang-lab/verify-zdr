@@ -1,0 +1,66 @@
+{
+  "example": {
+    "both_position_rates": [
+      "1/2",
+      "1/2"
+    ],
+    "gap": "1/2",
+    "ideal_tail": "0",
+    "ideal_total": 6,
+    "real_tail": "1/2",
+    "real_total": 4
+  },
+  "inputs_sha256": {
+    "proof/distinct-approval-quota/README.md": "b2b672c05a3467e33ed0060087287e6a28f1a2ab1acc3e0cea3c9e0af3667340",
+    "proof/distinct-approval-quota/check.py": "84006347e04b88c8c834d7dad081650db97dad1389abac691f2535cc33b0dbd0",
+    "proof/distinct-approval-quota/gate.rs": "8d0f5980f27b1025570cacb7156c1682d9d227c3f94703c62e3c77f92311e618",
+    "proof/distinct-approval-quota/observer.rs": "eeb63cc3f77cfe45686dc7f61f309811a199179d816b399c39b0edb3680c7cf7",
+    "proof/distinct-approval-quota/quota.rs": "b0e36f8fdbb4a08eb5885c5fa5c57256f515fcb0776daf37c180900de0df63bb",
+    "proof/distinct-approval-quota/vectors.rs": "d1df78bfbac4660afe42adabad2da8c0461606363fef5f48866098f04c875eb1"
+  },
+  "native": {
+    "issuer_schedules": 12,
+    "public_prefix_checks": 16384,
+    "thresholds_per_prefix": 5,
+    "valid_attestations_measured": 0
+  },
+  "parents_sha256": {
+    "proof/fresh-issuer-coverage/evidence.json": "73d41be81097b387dff6f364ec74c70143f45e82701aea8bf35fcbe405254732",
+    "proof/fresh-issuer-responder/evidence.json": "e263c15fe6a189e6685ce866e1e2c13501e4717f737e64c8214c90b650940c8b",
+    "proof/fresh-responder-tickets/evidence.json": "245774025ea3a2d163710631ad534f25c3eb4f6488647fbd21f59f3c5c0ad2b0"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "distinct-approval-quota/v1",
+  "scope": {
+    "bound": "quota::public_threshold_gap",
+    "candidate": "gate::Limited",
+    "concrete_bound": "gate::capped_gap",
+    "concrete_budget": "gate::certify",
+    "deployment_rate": null,
+    "issuer_granted_by_v1": false,
+    "law": "separately weighted complete finite stopped trajectories",
+    "ledger": "quota::event_at_cut",
+    "observer": "observer::Observer::observe -> setup::test_offer -> client::approve",
+    "ownership": "tickets::ownership",
+    "resource": "distinct challenge values of eligible post-cut document events",
+    "same_physical_ledger_proved": false,
+    "visible": "threshold of distinct approved challenges on the observer-owned client"
+  },
+  "semantic_controls": {
+    "attribute_to_wrong_origin": "quota::event_at_cut",
+    "count_unapproved_challenge": "observer::record",
+    "discard_ideal_denominator": "quota::public_threshold_gap",
+    "drop_positive_row_capacity": "gate::eliminate_document_spill",
+    "erase_unmatched_allowance": "quota::run_bound",
+    "spend_past_issuer_cap": "gate::issue",
+    "use_nonstrict_threshold": "observer::over"
+  },
+  "strict_join": 792,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

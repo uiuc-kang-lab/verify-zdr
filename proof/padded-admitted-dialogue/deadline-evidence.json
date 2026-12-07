@@ -1,0 +1,54 @@
+{
+  "runs": [
+    {
+      "stopped_returns": 24,
+      "launch": "i-0db0389bf245d2b27-enc1a236c23611fd3c",
+      "request_sent_sample_ns": 733160357,
+      "first_response_read_sample_ns": 2582204612,
+      "elapsed_ns": 1849044255
+    },
+    {
+      "stopped_returns": 22,
+      "launch": "i-0db0389bf245d2b27-enc1a236c551560b3e",
+      "request_sent_sample_ns": 1481610287,
+      "first_response_read_sample_ns": 3344627986,
+      "elapsed_ns": 1863017699
+    }
+  ],
+  "empirical_deadline_ns": 1849044255,
+  "accepted": 1,
+  "total": 2,
+  "verified": 25,
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "verifier": [
+    "Verus",
+    "  Version: 0.2026.11.22.1ce6a59",
+    "  Profile: release",
+    "  Platform: linux_aarch64",
+    "  Toolchain: 1.100.0-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)",
+    ""
+  ],
+  "semantic_control": {
+    "mutation": "normalize by each view's local masses",
+    "target": "score_step",
+    "error": "postcondition not satisfied"
+  },
+  "inputs_sha256": {
+    "proof/padded-x86-nitro/native-client-session-evidence.json": "2351fcd29028f76045ca6f8b16c7fc5535f2e435632935c8947fafe43307f861",
+    "proof/padded-admitted-dialogue/deadline.rs": "8209bef8be5b81fc5f6fddc6ed016a7b1c8b86cdd6fcb962f34fb7eff44ff670",
+    "proof/padded-admitted-dialogue/replay_clock.rs": "26e1688331527ddfacced04bde2bf48af063c35d97904a9581c7fc092a2a8aae",
+    "proof/padded-admitted-dialogue/replay_deadline.py": "241dee12c34f5a41049041682c9bc7ffe7df255511f0dbf8ef337d67c626e371",
+    "proof/padded-successor-nitro/replay_returns.py": "83c3b711995037cc489e2cc78e3036743dbb0573fec4f16ac8fdd7057a5a0f02",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1",
+    "proof/padded-x86-nitro/native-client-session/socket-returns.json": "bc56dcc47f54424da7b1f21797f6d148b5b7527da58e094e57f99ebc6b1a81b9",
+    "proof/padded-x86-nitro/native-client-session/public-frames.bin": "8b21b1285f8e8a96aef2002d42b8ead1f363f1ab69c82102cf0699381e9a9e19",
+    "proof/padded-x86-nitro/native-client-repeat/socket-returns.json": "3926c0d6375075f53fd8be2b613fc80ad1c6b94ea33da588e6ffa269ebf23813",
+    "proof/padded-x86-nitro/native-client-repeat/public-frames.bin": "c01c74782fe23876364c517e8e05fc130591da39dfee1ad1544203999f6f6681"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "session": {
+    "module_id": "i-0db0389bf245d2b27-enc01a235f0cac192f8",
+    "launch_id": "i-0db0389bf245d2b27-enc1a235f0cac192f8",
+    "cid": 20,
+    "launch_measurements": {
+      "PCR0": "841634d287c88be6a167f6f122650d31caea8672110d8ee64f5c230b54a9c6d4c486b63cd1d698fad3da9e7cc41473e2",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "5c52ef048749ca785dc401a0cb9f97c1eab976d5fc766a1ac122b2dfb7e1d378240b7a4a27c42ff7e1f4fc7d95fe5b7e"
+    },
+    "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+    "accepted_window": [
+      1796201319,
+      1796201319
+    ],
+    "captured_bytes": 82747,
+    "public_capture_sha256": "e9bd3424da23e9956fb7435f3a18f155221e977897a40fadf88adb0f1ffe9478",
+    "payload_lengths": {
+      "challenge": 32,
+      "offer": 4668,
+      "first": 48,
+      "second": 48,
+      "request": 16421,
+      "response": 61470,
+      "receipt": 32
+    },
+    "tcp_returns": 22,
+    "answer": "Hello!",
+    "approval": {
+      "service_profile": "padded",
+      "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+      "verifier_sha256": "5b4ca10beb84cab5ee444945055f9ef37ae36568590f51095e32cee8aee08675",
+      "offer_receipt": {
+        "version": 1,
+        "challenge": "faca9d9c8cae2026d4e6d4594cc4975880d34282c4dd611fdd67c370e9c4128a",
+        "verification_time": 1796201319,
+        "offer_sha256": "efca1866f2446c27e8d61d07a5f462a0bfefbbef6d9e5585e1fa09d1144687f5",
+        "policy_sha256": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+        "responder_key": "a444c6b6448e76e1f581e1a87517d6c0f99cd4673c6ee9a68d4fa38717f2cb48",
+        "max_request_bytes": 16392,
+        "max_response_bytes": 61440
+      }
+    },
+    "different_launches_rejected": 3,
+    "changed_challenge_rejected": true,
+    "archive_sha256": {
+      "launch.json": "a159d2c2228085319391333759bf7fad2774b359650f71d08d2aad0682837d7a",
+      "policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+      "public-frames.bin": "e9bd3424da23e9956fb7435f3a18f155221e977897a40fadf88adb0f1ffe9478",
+      "relay.trace.207165.xz": "0ac7345b777021c235e13ef6c2e01c15a628cfb426218379d9361966e43d9704",
+      "relay.trace.207267.xz": "a4cc5faa92d9492ecfeb472bd587d8e027abcfa05f939a22ac45e9420bce9ffe",
+      "result.json": "2ace4be303d4f92dfb47d19e409ca003ae70259791952968e2e2831474d92f64",
+      "socket-returns.json": "40af0f1232856d5e27deb7d08db8783bc5c513f8f8e55a508f1f74c90d26c6aa",
+      "summary.json": "a4d97700ceed5fc46ea642a0704cd1a35e9f829cdf89907953157af3fcfa9ba7",
+      "vsock-events.txt": "4408c8215ba142cb59b3c596709f808ab3f2eb9a97f4e15ea6717a95e009aeae"
+    }
+  },
+  "transport": {
+    "parent_cid": 3,
+    "parent_port": 1033011367,
+    "enclave_cid": 20,
+    "service_port": 5000,
+    "trace_events": 56,
+    "refused_connections": 4,
+    "response_packets": [
+      4,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      3732,
+      1758
+    ],
+    "remote_credit_updates": [
+      36,
+      88,
+      8280,
+      16472,
+      16513,
+      16548
+    ],
+    "before_receipt": 16513,
+    "final_remote_credit": 16548,
+    "remote_shutdown_flags": 3
+  },
+  "controls": [
+    "shorter RW packets",
+    "overstated remote credit"
+  ],
+  "inputs_sha256": {
+    "packet_session.py": "813f1464cc9a869709a660a83ee38143a0413032ff0f36af8e68beb571e2b6cf",
+    "packet_capture.py": "70d33186cc4d100faabb501f582b297e997ff4c1849a9ca19bfddadd341b8f84",
+    "replay_session.py": "e5f5558020dbd0f4dbac43d473fccd6e2edaa90948aafdf355bde72255bf3a4c",
+    "relay_session.py": "2be0eb1fce4d2305d2e32e26c23cc087bf1ab6733f887f1fadec4c178692989b",
+    "host_capture.py": "6f0884d737c79a354a85637f444cc1668e9712f4a6f99f7e79c8ebcdf33f83dc",
+    "build-evidence.json": "6173673f516ce33eb480ae831fee784f3a0d9f39af494893d4ad9e5aef9cf914"
+  }
+}

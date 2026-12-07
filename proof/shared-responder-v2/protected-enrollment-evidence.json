@@ -1,0 +1,69 @@
+{
+  "native_execution": "both dispatchers routed identical handshakes to their own enrolled workers, waited for pending enrollment and completed a concurrent honest receipt",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "discard_connected_worker",
+    "register_without_membership",
+    "treat_pending_as_public",
+    "use_the_first_context"
+  ],
+  "rejected_custody_bypasses": [
+    "owned_application.extract_dispatcher",
+    "owned_application.extract_worker",
+    "committed_application.extract_dispatcher",
+    "committed_application.extract_worker"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/check_protected_enrollment.py": "c4a8f9288fbb0695510186cf3e086c747528da1a52f8f1bc152bd0d2e3c8c654",
+    "proof/shared-responder-v2/protected_enrollment.rs.in": "bc76c9f29b096f1dfb30b4241de543c6d183fa4dd24d7c71f058cd37f0676e9c",
+    "proof/shared-responder-v2/protected_enrollment_vectors.py": "e7650f133bebca5a9d46a07e1bc500039f3c759b30a9c8e64c8b3756a051f01b",
+    "proof/shared-responder-v2/protected_enrollment_vectors.rs.in": "f550603014bdb4baef89749329c44be4958fdd53353c2eeacd1b283cec2a38e9",
+    "proof/shared-responder-v2/protected_worker_vectors.rs.in": "5eb7c679050dafdf97d9bf4af9d2aec65139d3b8d16dcd9bcc8e5b2d492304ae",
+    "proof/shared-responder-v2/registered-submission-evidence.json": "6a92f3eecd3fd9a7a955f7df2964ad71654d9989d319cc55d5490baed5445ef6",
+    "proof/shared-responder-v2/stage_protected_enrollment.py": "10c1a8ef48f9524d4e5b1188785776ca3eb5ac98811e42efb3083ef4748ddc50"
+  },
+  "staged_trees_sha256": {
+    "committed_application": "cb29ab12e8a97b213ee6a9b67406077d13d3156c97f61caf3d3566d407883964",
+    "confined_boundary": "21bbfcf541d19aa5383c6cc5b2f2a7edfd35b933e664ddb36be476662fca1590",
+    "external_continuation": "d7d5970a01a7b471a8de4b3fe4b65e57db21edfc967e114c9cfbb1311a7893f0",
+    "issued_outputs": "a58f256ee842b81e24b4f1f93ccfb7f362bdca725ae3bd4a3f101e27710b93be",
+    "owned_application": "0e677c51eea78e822e02ae2b270b452ecde776ba42e00b4cd62850c349172782",
+    "public_external": "dd6566d8ef026788d7470db4f3765d0b1fd6d82cf1f8de72e9031db274f8d144",
+    "run_custody": "a58f256ee842b81e24b4f1f93ccfb7f362bdca725ae3bd4a3f101e27710b93be"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 15,
+    "client_stream_io": 14,
+    "committed_application": 124,
+    "confined_boundary": 702,
+    "confined_inference": 464,
+    "confined_producer": 27,
+    "external_continuation": 197,
+    "issued_inputs": 8,
+    "issued_outputs": 24,
+    "owned_application": 104,
+    "public_external": 199,
+    "query_driver": 50,
+    "run_custody": 19,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  }
+}

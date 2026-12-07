@@ -1,0 +1,61 @@
+{
+  "native_execution": "mixed registered and model replies, two concurrent runs, seven refusal, fault and flush cases",
+  "ownership_checks": [
+    "extract_pending",
+    "extract_relay",
+    "implement_foreign_route",
+    "reuse_flushed_writer"
+  ],
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "rejected_changes": [
+    "discard_registered_peer",
+    "drop_matched_epoch",
+    "first_occupied_slot",
+    "ignore_flush_failure"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/check_run_custody.py": "8a5bf86d1cb713e80c081da007ea9bfca78cf636910ad821054917945413ae9a",
+    "proof/shared-responder-v2/issued-external-evidence.json": "5c310157a420a1155746c92d6902ca6c87ec227fd5f7fb4ace4ce8fbcebf28c8",
+    "proof/shared-responder-v2/issued-model-evidence.json": "1a4bc69258a5d6210e1c825eb922732748c447b5d5ecfe50e5781ead053fa0a1",
+    "proof/shared-responder-v2/run_custody.rs": "cfdc6fadac580bbb301687550fa177d4170e8de05752cfba2fadb9225513be00",
+    "proof/shared-responder-v2/run_custody_vectors.rs": "37aaa4af3a6eeb602e8fa98251ecad65a08c921782d67d216095758ffc0ad827",
+    "proof/shared-responder-v2/run_enrolled_vectors.rs.in": "7492bdbddd9cfb0f9a5c3393942def96bb505022fe2a3b23241bc3b0380504ae",
+    "proof/shared-responder-v2/run_inbox.rs.in": "eb0fa1b1b11c240532028b7ec9284c698063d2b29827465795020f7aa26774aa",
+    "proof/shared-responder-v2/run_port.rs.in": "a59d99cc404d4ad8f8bb041d8bdde7d8ee03659f1bf5ba940a8b950b1f5bc50a",
+    "proof/shared-responder-v2/run_route.rs.in": "01e9854907cdec088b772e93916809e67fd68adc412f386f180dca7ff12eca23",
+    "proof/shared-responder-v2/stage_run_custody.py": "721052cd7122e87b776e09aacef7afe81e3e0cd7b28d5b2c982bca9c1980ae3f"
+  },
+  "staged_sha256": {
+    "boundary": "277477b2fbb1b8601c88c03b8c55f9b2f9ab625ce13e24790f27bdf81fa0bac0",
+    "inference": "d573fb47506bdff6424168b4efd9a836b8c773e01b45d5f6fafdc0253bd0e52c",
+    "model": "2ec0432ced2c736479df45c06a3c19b3b3e746169298853e3f2b55f340f6fb9b",
+    "producer": "ef2359dcd35c4057545dba26e5d75205b16b93d96c61e37ea9b613263ce4a759",
+    "registered": "fa4e725d83d770ac165de6bbd0561ca0cae067d07fb23c52626463c1b902cdb0",
+    "stack": "d1899310a7115eec5f240d74d16f85046442cd6e4e2734062108b00d5317b2a1"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "confined_boundary": 699,
+    "confined_inference": 444,
+    "confined_producer": 25,
+    "external_continuation": 193,
+    "issued_inputs": 8,
+    "issued_outputs": 23,
+    "public_external": 198,
+    "query_driver": 47,
+    "run_custody": 16,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 34
+  }
+}

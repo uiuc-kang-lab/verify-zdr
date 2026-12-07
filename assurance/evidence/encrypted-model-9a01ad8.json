@@ -1,0 +1,70 @@
+{
+  "kind": "Targeted Linux encrypted-model integration replay",
+  "source_commit": "9a01ad8f03ac9435c09866f13860417add3e50f4",
+  "source_trees_and_blobs": {
+    "src": "2b320d16a52d47c5c24efac19deed0e946a1c010",
+    "tee/src": "9dbbda462fc8666c55a1ef894083799e70090075",
+    "tee/nitro/src": "cfb5db6cc43b7b112b7bfa71bbaf9a685d622e08",
+    "tee/boundary/src": "c60869b19f76700ac5b1fea1c096042dc1a832dc",
+    "tee/producer/src": "2f8c510ee93044a2f55f4788d981692c2291d956",
+    "tee/vendor": "718aeb85dfb330d41a9fde237e8a7560b2f5e63e",
+    "Cargo.toml": "99accb8bfaef835e3d20182e9e5189a35aaee6ef",
+    "Cargo.lock": "33795b3a9815010904c6a99d5454ac3361abb620",
+    "tee/Cargo.toml": "d72595da3b09fd682778cda0e5d7faebfbe524d6",
+    "tee/Cargo.lock": "111862dcc8cbeb3dbb5574c7641e638ff0b48419",
+    "tee/boundary/Cargo.toml": "2a87a6ad01f9124dba01a31cb96445acb4caa775",
+    "tee/nitro/Cargo.toml": "e65183a89d379dce1a33f183ead271ac872c7eaa",
+    "tee/producer/Cargo.toml": "6ba7db03395ac075feb0400976f91bf0919e263d",
+    "tee/nitro/tests/session.rs": "dca294163eee0432c89421cd9a5bd44e625fd20f"
+  },
+  "model": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "command": [
+    "cargo",
+    "test",
+    "--manifest-path",
+    "tee/Cargo.toml",
+    "-p",
+    "confined-nitro",
+    "--release",
+    "--all-features",
+    "--locked",
+    "--offline",
+    "--test",
+    "session",
+    "real_model_through_encrypted_service",
+    "--",
+    "--exact",
+    "--ignored",
+    "--format",
+    "pretty",
+    "--color",
+    "never"
+  ],
+  "test": {
+    "name": "real_model_through_encrypted_service",
+    "passed": 1,
+    "failed": 0,
+    "asserted_results": {
+      "success_status": "Complete",
+      "success_body_utf8": "2 + 2 = 4.",
+      "cancelled_status": "Cancelled",
+      "cancelled_body_bytes": 0
+    }
+  },
+  "log": {
+    "compressed_file": "encrypted-model-9a01ad8.log.gz",
+    "compressed_sha256": "2574a88e25c2e889ea6fc3783433e24f0ccf72dea30666a48b94a697f3bc8acf",
+    "sha256": "fbf6f1adefd285b5619afba0abbd7abfbd9d55305cd17f16ca367369275f3b05"
+  },
+  "attestation": "Test authority",
+  "live_nitro": false,
+  "full_release_gate": false
+}

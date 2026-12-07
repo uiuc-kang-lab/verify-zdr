@@ -1,0 +1,5 @@
+(* Closed enrollment signs only for the resident child keys. *)
+equation forall k:pkey,tbs:bitstring; permits_external(k,tbs) = false.
+query i:pkey,c:bitstring,l:pkey,d:bitstring,m:bitstring;
+  event(accepted(i,c,l,d,m)) ==>
+  event(root_authorized(i,c)) && event(ca_authorized(i,l,d)) && event(reported(l,m)).

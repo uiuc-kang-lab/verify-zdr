@@ -1,0 +1,137 @@
+{
+  "cases": {
+    "checked": [
+      {
+        "cancel": false,
+        "case": "idle",
+        "class": "zero",
+        "ordinal": 0,
+        "revents_mask": 0
+      },
+      {
+        "cancel": false,
+        "case": "readable",
+        "class": "zero",
+        "ordinal": 1,
+        "revents_mask": 0
+      },
+      {
+        "cancel": true,
+        "case": "half_closed",
+        "class": "ready",
+        "ordinal": 2,
+        "revents_mask": 8192
+      },
+      {
+        "cancel": true,
+        "case": "closed",
+        "class": "ready",
+        "ordinal": 3,
+        "revents_mask": 8208
+      },
+      {
+        "cancel": false,
+        "case": "ignored",
+        "class": "zero",
+        "ordinal": 4,
+        "revents_mask": 0
+      },
+      {
+        "cancel": true,
+        "case": "invalid",
+        "class": "ready",
+        "ordinal": 5,
+        "revents_mask": 32
+      }
+    ],
+    "direct": [
+      {
+        "cancel": false,
+        "case": "idle",
+        "class": "zero",
+        "ordinal": 0,
+        "revents_mask": 0
+      },
+      {
+        "cancel": false,
+        "case": "readable",
+        "class": "zero",
+        "ordinal": 1,
+        "revents_mask": 0
+      },
+      {
+        "cancel": true,
+        "case": "half_closed",
+        "class": "ready",
+        "ordinal": 2,
+        "revents_mask": 8192
+      },
+      {
+        "cancel": true,
+        "case": "closed",
+        "class": "ready",
+        "ordinal": 3,
+        "revents_mask": 8208
+      },
+      {
+        "cancel": false,
+        "case": "ignored",
+        "class": "zero",
+        "ordinal": 4,
+        "revents_mask": 0
+      },
+      {
+        "cancel": true,
+        "case": "invalid",
+        "class": "ready",
+        "ordinal": 5,
+        "revents_mask": 32
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/build.sh": "e487d935f665971e43341b413942f4dc9720d7576463f0658d5b83c0e2b231e1",
+    "proof/model-decoder/cancellation_poll.S": "2556e6a19efc8c9b3deb3d2e608ed8f788e852dadffe7e43bdb666cde269888f",
+    "proof/model-decoder/cancellation_poll_evidence.json": "bfae14bfaf57b63d64fb1d6d28839b0d3cb8cc716996e8182a88ef2fb08ffa36",
+    "proof/model-decoder/check_cancellation_poll.py": "73cf3c92771127f9d23558c9f55f53a94b369b6728b7bfd49624bd5d72ac6303",
+    "proof/model-decoder/generation-emission-layout.json": "f2515f46d5f9e53c790b355b4501c662a53560af15e6a8ceeee4617b67f6fb27",
+    "proof/padded-arm64/build.py": "0afb5d8dfac8ad7e5bdab3ffd4b6c8238558ae4cc45d82871461b8e91809588a",
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "proof/padded-arm64/request.in": "59e779aeecc4febc53434a5933bbf70195fb6a1ddb8bd092a2219b386e59b120",
+    "proof/padded-arm64/service.in": "5ffcead9faf00da4d24dd8af8100daaeb4eb564bbbe297767bdfd15f18ee40d1",
+    "proof/padded-cancellation-observer/machine.py": "41c15dfb1051ee0ac127b917f433a95f12b13196daa8c0aec80b8438c8c7312f",
+    "proof/padded-cancellation-observer/rebuild.py": "cf0c1cef60fce552822b85ad08ba31cf68d2172f7b639ef7192d2f58697dd352",
+    "proof/padded-cancellation-observer/source.py": "fda60b6cb485ef024e180c3a0f6aa67d68317a366cffa0f2ab793b7ab0388deb",
+    "proof/padded-session-replay/check.py": "aa4fe224013a1cfe6b94f8cf2b5596e7b2ab0f0e8061bcc8035917ce3e4a5483",
+    "proof/padded-session-replay/evidence.json": "e245364966b0271b3bab1bf61f3301319e9076cb12f848ad3fe9e97511015b26",
+    "proof/shared-responder-v2/handoff_poll.rs": "5b9fd43f3d6b75fa0494d472e081c1e7e09b05cca1474688baf1611dfa98a753",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "linked": {
+    "callback_pc": "0xb086fc",
+    "callback_sha256": "814782786f5ebf848828a9a1d3024d7044050082558983b19d61b6b8d9d2d6b9",
+    "linked_poll_pc": "0xb8acfc",
+    "relocated_prior_callback_sha256": "c66b4953a1894fe48bdee48a4b01597ae05db266e976546bad2a852c198a777a"
+  },
+  "matches_selected_reference": false,
+  "observed_elf": {
+    "bytes": 10451648,
+    "sha256": "b200063f434a9eef2ecd32ea1501d155d26c2beaa57f830451ff653ef6220e18"
+  },
+  "rustc": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: aarch64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ],
+  "selected_reference": {
+    "bytes": 10451688,
+    "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+  }
+}

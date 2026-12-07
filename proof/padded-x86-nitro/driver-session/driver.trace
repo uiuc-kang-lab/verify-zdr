@@ -1,0 +1,19 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 7/7   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+       nitro-cli-286433  [002] ..... 45242.666434: ne_enclave_release <-__fput
+       nitro-cli-286433  [002] ..... 45242.666434: ne_do_request_retry <-ne_enclave_release
+       nitro-cli-286433  [002] ..... 45242.666435: ne_do_request <-ne_do_request_retry
+       nitro-cli-286433  [002] ..... 45243.002050: ne_do_request_retry <-ne_enclave_release
+       nitro-cli-286433  [002] ..... 45243.002050: ne_do_request <-ne_do_request_retry
+       nitro-cli-286433  [002] ..... 45243.006521: ne_enclave_remove_all_mem_region_entries <-ne_mmu_notifier_release
+       nitro-cli-286433  [002] ..... 45243.006651: ne_enclave_remove_all_mem_region_entries <-ne_enclave_release

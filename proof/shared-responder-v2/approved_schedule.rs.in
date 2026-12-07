@@ -1,0 +1,24 @@
+verus! {
+impl Snapshot {
+    pub closed spec fn owners(self)->Seq<usize> {self.attempts.map(|_,r:Slot| r.owner)}
+}
+pub open spec fn registrations(xs:Seq<usize>,cmd:Command,a:Action)->Seq<usize> {
+    match (cmd,a) {(Command::Attempt(ctx),Action::Enrolled(_))=>xs.push(ctx),_=>xs}
+}
+pub proof fn fresh_owners(e:usize,c:usize)
+    ensures Snapshot::empty(e,c).owners()==Seq::<usize>::empty(),
+{}
+pub proof fn owners_step(s:Snapshot,cmd:Command)
+    ensures ({
+        let (next,a)=s.eval(cmd);
+        &&& next.owners()==registrations(s.owners(),cmd,a)
+        &&& (cmd is Attempt ==> (a matches Action::Enrolled(id) ==> id==s.owners().len()))
+        &&& (cmd matches Command::Ask(Input::InitiatorFirst,id) ==> (a matches Action::Forward(call)
+              ==> id<s.owners().len() && call==Call{channel:Input::InitiatorFirst,context:s.owners()[id as int],session:id}))
+    }),
+{
+    let (next,a)=s.eval(cmd);
+    let target=registrations(s.owners(),cmd,a);
+    assert(next.owners() =~= target);
+}
+}

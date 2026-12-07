@@ -1,0 +1,42 @@
+{
+  "inputs_sha256": {
+    "proof/native-attestation-time/evidence.json": "ff793dabf2609da03c93b49794d98e500e63e2308b3724d5ee03f10091a90067",
+    "proof/padded-cancellation-observer/machine.py": "41c15dfb1051ee0ac127b917f433a95f12b13196daa8c0aec80b8438c8c7312f",
+    "proof/padded-client-certificate-time/check.py": "ff37e557d6a9026b5ebb9847b52e5892f0767acedf85d1ca686b9518bd6659ec",
+    "proof/padded-client-successor/restore.py": "44fa9b545d193e4a211241fc8678b353a571951ab4fdd2220ea92bf88092665f"
+  },
+  "reference_elf": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "reference_receipt": "ff793dabf2609da03c93b49794d98e500e63e2308b3724d5ee03f10091a90067",
+  "rejected_changes": [
+    "first_ca_lower_bound",
+    "leaf_upper_bound",
+    "intermediate_copy_target"
+  ],
+  "selected_callees": {
+    "confined_boundary::attestation_path::profile": "0x55e0f8",
+    "memcpy": "0x5a6bf0"
+  },
+  "selected_elf": "93b738ff78d732609904265deba883e236b424f37d91d3405539d3a8df202780",
+  "selected_slices": {
+    "first_ca": {
+      "bytes": 52,
+      "pc": "0x39eec4"
+    },
+    "intermediate_ca": {
+      "bytes": 140,
+      "pc": "0x39f154"
+    },
+    "leaf": {
+      "bytes": 92,
+      "pc": "0x39efec"
+    },
+    "save_time_and_call_profile": {
+      "bytes": 36,
+      "pc": "0x39ee1c"
+    },
+    "time_rejection": {
+      "bytes": 28,
+      "pc": "0x39f254"
+    }
+  }
+}

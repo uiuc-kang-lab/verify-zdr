@@ -1,0 +1,99 @@
+struct ReservedSource<'run>{slot:usize,ctx:usize,seat:owned::SourceSeat<'run>}
+struct BoundSource<'run,S:measured_server::Primitives,K:nk::Primitives,F:Handler>{
+    slot:usize,ctx:usize,auth:owned::SourceAuthorized<'run,S,K,F>,
+}
+struct CertifiedSocket<'run,S:measured_server::Primitives,K:nk::Primitives,F:Handler>{
+    peer:external_continuation::IssuedPeer,source:BoundSource<'run,S,K,F>,
+}
+enum SourceClaim<'run,S:measured_server::Primitives,K:nk::Primitives,F:Handler>{
+    Deferred(BoundSource<'run,S,K,F>), Ready(CertifiedSocket<'run,S,K,F>),
+}
+impl<'run> ReservedSource<'run>{
+    closed spec fn address(&self)->(usize,usize){(self.slot,self.ctx)}
+    closed spec fn seat(&self)->owned::SourceSeat<'run>{self.seat}
+}
+impl<'run,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>
+    BoundSource<'run,S,K,F>{
+    closed spec fn address(&self)->(usize,usize){(self.slot,self.ctx)}
+    closed spec fn certificate(&self)->owned::SourceAuthorized<'run,S,K,F>{self.auth}
+}
+impl<'run,'held,A,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>
+    IssuerParts<'run,'held,A,S,K,F>{
+    fn reserve_origin(&mut self,slot:usize,seat:owned::SourceSeat<'run>)->(out:Option<ReservedSource<'run>>)
+        ensures final(self).application()==old(self).application(),final(self).roster()==old(self).roster(),
+            out.is_some()==(slot<old(self).rows().len() && old(self).rows()[slot as int]==(seat.address().0,Enrollment::<S,K,F>::Waiting)),
+            match out {
+                Some(r)=>r.address()==(slot,seat.address().0) && r.seat()==seat
+                    && final(self).rows()==old(self).rows().update(slot as int,(seat.address().0,Enrollment::Closed)),
+                None=>final(self).rows()==old(self).rows(),
+            },
+    {
+        if slot>=self.rows.len() || !matches!(self.rows[slot].1,Enrollment::Waiting){return None;}
+        let ctx=self.rows[slot].0;
+        if !seat.for_context(ctx){return None;}
+        self.rows.set(slot,(ctx,Enrollment::Closed));
+        Some(ReservedSource{slot,ctx,seat})
+    }
+    fn certify_origin(&self,seat:ReservedSource<'run>,done:owned::SourceCompleted<'run,S,K,F>)->(out:Option<BoundSource<'run,S,K,F>>)
+        requires owned::source_record::<S,K,F>(done.original(),done.worker(),done.first(),done.second()),
+            done.original().producer().ready(),seat.seat().address().0==seat.address().1,
+        ensures out.is_some()==(seat.address().0<self.rows().len()
+                && self.rows()[seat.address().0 as int]==(seat.address().1,Enrollment::<S,K,F>::Closed)
+                && done.address()==seat.seat().address() && owned::roster_authorizes(self.roster(),done.worker().who())),
+            out matches Some(o) ==> o.address()==seat.address() && o.certificate().finished()==done
+                && o.certificate().valid() && done.address().0==o.address().1
+                && o.certificate().members()==self.roster().list() && o.certificate().serial()==self.roster().serial(),
+    {
+        if seat.slot>=self.rows.len() || self.rows[seat.slot].0!=seat.ctx || !matches!(self.rows[seat.slot].1,Enrollment::Closed){return None;}
+        let auth=self.certify(seat.seat,done)?;
+        Some(BoundSource{slot:seat.slot,ctx:seat.ctx,auth})
+    }
+}
+impl<'run,'held,'p,'m,'w,C:client::Primitives,G:RawPort,V:measured_server::Primitives,D:ModelDigest,H:Checkpoint,
+    P:PrivatePort<H>,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>
+    IssuerParts<'run,'held,Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F>{
+    closed spec fn matches_socket(&self,c:BoundSource<'run,S,K,F>)->bool{
+        let (slot,ctx)=c.address();let v=c.certificate().finished();let w=v.worker();
+        &&& slot<self.rows().len() && self.rows()[slot as int]==(ctx,Enrollment::<S,K,F>::Closed) && v.address().0==ctx
+        &&& self.application().flights().at(ctx) matches Some(f) && f.phase()==FlightPhase::Flushed
+                && (f.origin().epoch() matches Some(e) && !w.consumed() && w.channel().session()==Profile::<V,D>::issued(e).session()
+                    && w.channel().transcript()==seq![f.origin().material().first@,f.origin().material().second@])
+    }
+    fn source_owner(&self,c:&BoundSource<'run,S,K,F>)->(out:Option<owned::Label>)
+        requires self.application().valid(),
+        ensures out==if self.matches_socket(*c){Some(c.certificate().finished().worker().who())}else{None},
+    {
+        if c.slot>=self.rows.len() || self.rows[c.slot].0!=c.ctx || !matches!(self.rows[c.slot].1,Enrollment::Closed){return None;}
+        let i=self.app.external.index(c.ctx)?;
+        let writing=self.app.external.get(i).flushed()?;
+        writing.certificate_owner(c.ctx,&c.auth)
+    }
+    fn take_certified(&mut self,c:BoundSource<'run,S,K,F>)->(out:SourceClaim<'run,S,K,F>)
+        requires old(self).application().valid(),c.certificate().valid(),
+        ensures final(self).application().valid(),final(self).rows()==old(self).rows(),
+            final(self).roster()==old(self).roster(),final(self).application().raw()==old(self).application().raw(),
+            final(self).application().flights().ids()==old(self).application().flights().ids(),
+            forall|i:int| 0<=i<old(self).application().flights().all().len()
+                && old(self).application().flights().ids()[i]!=c.address().1
+                ==> #[trigger] final(self).application().flights().all()[i]==old(self).application().flights().all()[i],
+            (out is Ready)==old(self).matches_socket(c),
+            out matches SourceClaim::Deferred(kept) ==> kept==c && final(self).application()==old(self).application(),
+            out matches SourceClaim::Ready(x) ==> ({
+                let (slot,ctx)=c.address();let old_f=old(self).application().flights().at(ctx).unwrap();let o=old_f.origin();
+                let profile=o.epoch().unwrap();let worker=c.certificate().finished().worker();
+                &&& x.source==c && x.peer.valid() && x.peer.assignment().owner==worker.who()
+                &&& x.peer.epoch()==Profile::<V,D>::issued(profile) && x.peer.source()==o.material()
+                &&& x.peer.epoch().session()==worker.channel().session()
+                &&& worker.channel().transcript()==seq![x.peer.source().first@,x.peer.source().second@]
+                &&& final(self).application().flights().at(ctx).unwrap().phase()==FlightPhase::Taken
+                &&& o.id()==ctx && o.provenance() && o.source().is_prefix_of(final(self).application().raw())
+                &&& run_custody::born::<Profile<V,D>>(profile,ctx,o.source().drop_last())
+                &&& run_custody::released(o.source().last(),ctx,o.first(),o.material())
+            }),
+    {
+        let Some(owner)=self.source_owner(&c) else{return SourceClaim::Deferred(c);};
+        let out=self.app.take_external(c.ctx,Destination::Registered(owner));
+        let Some(RoutedPeer::Registered(peer))=out else{unreachable!()};
+        SourceClaim::Ready(CertifiedSocket{peer,source:c})
+    }
+}

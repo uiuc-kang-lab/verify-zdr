@@ -1,0 +1,77 @@
+{
+  "artifact_identities": {
+    "nitro-client": {
+      "bytes": 5144704,
+      "sha256": "e7cbdda0e9e49b1ea69fc3870120a805c5a7724cf0a953dd77f206f9fef10882"
+    },
+    "nitro-service": {
+      "bytes": 10451688,
+      "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+    }
+  },
+  "capstone": "5.0.7",
+  "checked_wire_ranges": {
+    "request": [
+      34,
+      61473
+    ],
+    "response": [
+      35,
+      61474
+    ]
+  },
+  "client_request": {
+    "cleanup_byte_stores": [
+      "0x38957c",
+      "0x3895d0"
+    ],
+    "entry": "0x388d6c",
+    "normally_reachable_instructions_on_stop": 108,
+    "pre_read_clears": [
+      "0x389300",
+      "0x389318"
+    ],
+    "receipt_delivery_call": "0x38938c",
+    "request_send_call": "0x388e84",
+    "response_capacity_check": "0x389328",
+    "response_read_call": "0x38933c",
+    "short_read_or_capacity_mismatch_target": "0x389544"
+  },
+  "inputs_sha256": {
+    "proof/native-client-record-sites/sites.py": "92c3a5a1d68416d5bed48b240e310357e2c61dbe548bb77aa8357fd44d5ef144",
+    "proof/padded-arm64-observation/check.py": "72e17327b6912ba27643e8260a51cae45b47f9c2ca460eb35b54a940320cbccd",
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "proof/padded-arm64/request.in": "59e779aeecc4febc53434a5933bbf70195fb6a1ddb8bd092a2219b386e59b120",
+    "proof/padded-arm64/service.in": "5ffcead9faf00da4d24dd8af8100daaeb4eb564bbbe297767bdfd15f18ee40d1",
+    "proof/response-header-choice/evidence.json": "c615bb116984bd41822128bbd156a669f3646290aca3f6f6aa7ba0c7442db5a8"
+  },
+  "rejected_changes": [
+    "wire_width",
+    "header_endianness",
+    "reverse_eof_branch",
+    "skip_output_byte"
+  ],
+  "send_sites": {
+    "client": {
+      "argument_validator": "0x383214",
+      "clear_scratch_after_seal": "0x383290",
+      "encode": "0x383234",
+      "guard": "0x3831d0",
+      "header_start": "0x38329c",
+      "native_seal": "0x38327c",
+      "send_entry": "0x383164",
+      "wire_size_reject": "0x3832d8"
+    },
+    "service": {
+      "argument_validator": "0xb0d324",
+      "clear_scratch_after_seal": "0xb0d3a0",
+      "encode": "0xb0d344",
+      "guard": "0xb0d2e0",
+      "header_start": "0xb0d3ac",
+      "native_seal": "0xb0d38c",
+      "send_entry": "0xb0d274",
+      "wire_size_reject": "0xb0d3f0"
+    }
+  },
+  "z3_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+}

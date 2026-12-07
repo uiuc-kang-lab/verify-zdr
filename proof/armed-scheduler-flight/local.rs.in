@@ -1,0 +1,26 @@
+struct HashModel;
+impl public_external::application_lane::Digest for HashModel {
+    fn digest(bytes:&[u8])->[u8;32] {hash(bytes)}
+}
+
+fn main(){
+    let weights=std::fs::read(std::env::args_os().nth(1).unwrap()).unwrap();
+    let expected=[0xa7,0x40,0x93,0xf6,0xd7,0x36,0x65,0x2f,0x70,0x9b,0xbf,0xd3,0x9c,0x43,0x6c,0x32,
+                  0x60,0x11,0x25,0xd5,0x6c,0x67,0x42,0x15,0xa4,0xb6,0x71,0x53,0xcf,0x18,0x05,0xe9];
+    let model=public_external::PublicModel::<HashModel>::checked(&weights,expected).unwrap();
+    let mut deployment=[[7u8;32];4];
+    deployment[1]=expected;deployment[3]=hash(&preimage::configuration(64,64));
+    let policy=||policy::Policy{platform:b"local",measurement:b"fixture",deployment:&deployment};
+    let mut issuer=Issuer{generated:0};
+    let route=||run_custody::Profile::<Issuer,HashModel>::new(deployment,&model);
+    let bad=approved_first::join::connect(&mut Fixture{accept:false},&mut issuer,route(),policy(),[9;32],64,64);
+    assert!(bad.is_none());
+    let joined=approved_first::join::connect(&mut Fixture{accept:true},&mut issuer,route(),policy(),[9;32],64,64).unwrap();
+    let request=[&[1u8][..],&[0;8],b"hello"].concat();
+    let response=[&[2u8][..],&[0;8],&[0],b"Hello!"].concat();
+    let end=joined.deliver(request.clone(),response.clone()).unwrap();
+    assert_eq!(end.opened_request,request);assert_eq!(end.opened_response,response);
+    assert_eq!(end.request.len(),request.len()+16);assert_eq!(end.response.len(),32);
+    assert_eq!(end.receipt,hash(&end.response));assert_eq!(issuer.generated,2);
+    println!("rejected=1 connected=1 delivered=1 request_cipher_bytes=30 response_cipher_bytes=32 receipt_digest_bytes=32");
+}

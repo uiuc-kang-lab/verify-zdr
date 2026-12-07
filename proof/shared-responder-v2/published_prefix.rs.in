@@ -1,0 +1,23 @@
+/// Public bytes transferred by this row's completed writer operation. The
+/// peer on another execution can consume the same public frame under a coupling.
+pub struct PublishedPrefix {
+    context:usize,
+    bytes:Vec<u8>,
+}
+impl PublishedPrefix {
+    pub closed spec fn address(&self)->usize {self.context}
+    pub closed spec fn wire(&self)->Seq<u8> {self.bytes@}
+    pub fn bytes(&self)->(out:&[u8]) ensures out@==self.wire(), {self.bytes.as_slice()}
+
+    pub fn attach<'peer,K:nk::Primitives>(&self,peer:owned::ExternalInitiator<'peer,K>)
+        ->(out:Option<issued_outputs::peer_transport::PeerTransport<'peer,K>>)
+        requires peer.start().generated(),
+        ensures out.is_some()==(self.address()==peer.address().0 && self.wire().len()<=52),
+            out matches Some(t) ==> t.valid() && t.source()==self.wire() && t.peer().origin()==peer
+                && t.peer().address()==self.address() && t.peer().prefix().len()==0,
+    {
+        let mut bytes=Vec::new();
+        bytes.extend_from_slice(self.bytes.as_slice());
+        issued_outputs::peer_transport::PeerTransport::new(self.context,bytes,peer)
+    }
+}

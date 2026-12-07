@@ -1,0 +1,28 @@
+    ensures ({
+        let rep=decision.report;
+        let inbound=final(io).received();
+        let initial=old(io).received();
+        let written=final(io).observed();
+        let base=old(io).observed();
+        let challenged=base+frame(nonce@);
+        match decision.stage@ {
+            Stage::Challenge => rep.result is Err && rep.events@.len()==1 && inbound==initial
+                && extension(base,written,frame(nonce@)),
+            Stage::OfferRead => rep.events@.len()==1 && written==challenged
+                && exists|e:Error,w:Seq<u8>| rep.result==Err(e) && inbound==initial+w
+                    && frame_read(Err(e),w,final(offer_buffer)@,16560usize),
+            Stage::Refused(n) => 0<n<=176+16384 && n<=final(offer_buffer).len() &&
+                rep.result==Err(Error::Protocol) && rep.events@.len()==1 && written==challenged
+                && inbound==initial+frame(final(offer_buffer)@.take(n as int)),
+            Stage::Flight(n) => {
+                let raw=final(offer_buffer)@.take(n as int);
+                let first=rep.events@[1].bytes();
+                &&& 0<n<=176+16384 && n<=final(offer_buffer).len()
+                &&& rep.events@.len()==2 && rep.events@[1] is Public && rep.events@[1]->Public_kind==PublicKind::Handshake
+                &&& first.len()==48 && public_checks::<P>(expected,raw)
+                &&& exists|a:client::Accepted<P::Handshake>| client::accepted::<P>(expected,raw,nonce,a,first)
+                &&& prefix(initial+frame(raw),inbound)
+                &&& extension(challenged,written,frame(first))
+            }
+        }
+    }),

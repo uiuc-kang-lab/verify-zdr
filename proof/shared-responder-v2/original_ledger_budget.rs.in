@@ -1,0 +1,28 @@
+verus! {
+impl<'brand,G:TrafficOracle,P:PublicProjection,H:Digest,X:ResidentPrimitives,A:Handler> Ledger<'brand,G,P,H,X,A>
+    where G::Reply:SecondReply,
+{
+    /// Every call recorded by this scheduler uses its addressed, single-use driver slot.
+    pub proof fn client_receive_bound(&self,k:usize,id:usize)
+        requires self.valid(),self.base().view().active(k),
+        ensures ({
+            let log=self.base().view().at(k).applications();
+            &&& log==self.base().view().machine().applications()
+            &&& first::flight_history::on_port(log,Input::InitiatorReceive,Some(id))<=1
+            &&& log.len()>0 && log.last().0.channel==Input::InitiatorReceive && log.last().0.session==id ==>
+                first::flight_history::no_receive(log.drop_last(),id)
+        }),
+    {
+        let store=self.inner.store;let log=store.at(k).applications();
+        assert(SharedConversations::fits(store.entries()[k as int],store.machine()));
+        store.machine().sessions.single_receive(id);
+        if log.len()>0 && log.last().0.channel==Input::InitiatorReceive && log.last().0.session==id {
+            assert(first::flight_history::on_port(log.drop_last(),Input::InitiatorReceive,Some(id))==0);
+            assert forall|i:int| 0<=i<log.drop_last().len() implies
+                (#[trigger] log.drop_last()[i]).0.channel!=Input::InitiatorReceive || log.drop_last()[i].0.session!=id by {
+                first::flight_history::zero_receive(log.drop_last(),id,i);
+            }
+        }
+    }
+}
+}

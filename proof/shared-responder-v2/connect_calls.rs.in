@@ -1,0 +1,40 @@
+// A witness identifies the point at which the ordinary connect function returns.
+// Wire holds the prefix transferred by the final frame operation.
+pub enum ClientCut {
+    Challenge(Seq<u8>), Offer(Seq<u8>), Approval(Seq<u8>),
+    First(Seq<u8>,Seq<u8>), Second(Seq<u8>,Seq<u8>), Finish(Seq<u8>,Seq<u8>),
+}
+pub open spec fn approved_flight<P:client::Primitives>(policy:policy::Policy,nonce:&[u8;32],body:Seq<u8>,f:Seq<u8>)->bool {
+    exists|a:client::Accepted<P::Handshake>| client::accepted::<P>(policy,body,nonce,a,f)
+}
+pub open spec fn failed_read(w:Seq<u8>,cap:nat,max:nat,end:Option<Error>,ops:Calls)->bool {
+    let r=read_outcome(w,cap,max);
+    &&& r matches Err(e) && end==Some(e) && ops==reads(w,cap,max,r)
+    &&& (w.len()>=4 && 0<offer::word(w,0)<=cap && offer::word(w,0)<=max ==> w.len()<=4+offer::word(w,0))
+}
+pub open spec fn client_cut<P:client::Primitives>(policy:policy::Policy,nonce:&[u8;32],cap:nat,
+    f:Option<Seq<u8>>,end:Option<Error>,ops:Calls,cut:ClientCut)->bool {
+    let challenge=committed(nonce@);
+    match cut {
+        ClientCut::Challenge(w)=>f.is_none() && end==Some(Error::Io) && writes(nonce@,w,32,Err(Error::Io),ops),
+        ClientCut::Offer(w)=>f.is_none() && ops.len()>=3 && ops.take(3)==challenge && failed_read(w,cap,16560,end,ops.skip(3)),
+        ClientCut::Approval(b)=>f.is_none() && 0<b.len()<=cap && b.len()<=16560 && end==Some(Error::Protocol)
+            && ops==challenge+complete_read(b),
+        ClientCut::First(b,w)|ClientCut::Second(b,w)|ClientCut::Finish(b,w)=>{
+            let first=f.unwrap();
+            let prefix=challenge+complete_read(b);
+            let sent=prefix+committed(first);
+            &&& f.is_some() && first.len()==48 && 0<b.len()<=cap && b.len()<=16560
+            &&& approved_flight::<P>(policy,nonce,b,first)
+            &&& match cut {
+                ClientCut::First(_,_)=>ops.len()>=5 && ops.take(5)==prefix && end==Some(Error::Io) && writes(first,w,48,Err(Error::Io),ops.skip(5)),
+                ClientCut::Second(_,_)=>ops.len()>=8 && ops.take(8)==sent && failed_read(w,48,48,end,ops.skip(8)),
+                _=>ops==sent+complete_read(w) && 0<w.len()<=48
+                    && (end.is_none() ==> w.len()==48) && (end.is_some() ==> end==Some(Error::Protocol)),
+            }
+        }
+    }
+}
+pub open spec fn client_trace<P:client::Primitives>(p:policy::Policy,nonce:&[u8;32],cap:nat,f:Option<Seq<u8>>,end:Option<Error>,ops:Calls)->bool {
+    exists|cut:ClientCut| #[trigger] client_cut::<P>(p,nonce,cap,f,end,ops,cut)
+}

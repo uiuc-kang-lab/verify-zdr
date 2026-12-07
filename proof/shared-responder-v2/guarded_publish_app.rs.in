@@ -1,0 +1,39 @@
+    pub open spec fn admitted(&self,slot:usize,ctx:usize,p:owned::PendingSecond<K,F>)->bool {
+        &&& slot<self.rows().len() && self.rows()[slot as int]==(ctx,Enrollment::<S,K,F>::Closed)
+        &&& self.application().flights().at(ctx) matches Some(f)
+            && f.phase()==FlightPhase::Header && f.offset()==0 && f.origin().accepts(p,self.members(),self.serial())
+    }
+    pub fn publish_registered<T:returned_socket_write::Host>(&mut self,slot:usize,ctx:usize,
+        pending:owned::PendingSecond<K,F>,host:&mut T)->(out:InstalledWrite)
+        requires old(self).coherent(),old(self).application().valid(),pending.worker().producer().ready(),
+        ensures final(self).coherent(),final(self).application().valid(),
+            final(self).members()==old(self).members(),final(self).serial()==old(self).serial(),
+            if !old(self).admitted(slot,ctx,pending) {
+                *final(self)==*old(self) && *final(host)==*old(host) && !out.installed && out.calls@.len()==0 && out.observed@.len()==0
+            } else {
+                let f=old(self).application().flights().at(ctx).unwrap();let t=final(self).application().flights().at(ctx).unwrap();
+                &&& owned::flight_return(Seq::empty(),out.calls@,out.observed@,pending.flight(),48,out.installed)
+                &&& final(self).application().log()==old(self).application().log()
+                &&& final(self).application().seats()==old(self).application().seats()
+                &&& returned_socket_write::keeps(old(self).application().flights(),final(self).application().flights(),ctx)
+                &&& final(self).application().flights().at(ctx).is_some() && t.origin()==f.origin()
+                &&& t.offset()==out.observed@.len() && out.observed@==f.wire().take(t.offset() as int)
+                &&& t.phase()==if out.installed{FlightPhase::Flushed}else{FlightPhase::Failed}
+                &&& if out.installed {
+                    final(self).rows()==old(self).rows().update(slot as int,(ctx,Enrollment::Connected(pending.worker())))
+                    && final(self).selected(slot)==Some(Destination::Registered(pending.worker().who()))
+                } else {final(self).rows()==old(self).rows()}
+            },
+    {
+        if slot>=self.rows.len() || self.rows[slot].0!=ctx || !matches!(self.rows[slot].1,Enrollment::Closed){return InstalledWrite::refused();}
+        let Some(i)=self.app.external.index(ctx) else{return InstalledWrite::refused();};
+        if !self.app.external.get(i).accepts_pending(&pending,&self.roster){return InstalledWrite::refused();}
+        let body=pending.wire_bytes();
+        let ghost row=self.app.flights().at(ctx).unwrap();
+        assert(row.wire() =~= enrollment_io::frame(body@));
+        let published=returned_socket_write::publish(&mut self.app,ctx,pending,&body,host);
+        let installed=match published.worker {
+            Some(w)=>{let installed=self.install_flushed(slot,ctx,w);assert(installed);installed},None=>false,
+        };
+        InstalledWrite{installed,calls:published.calls,observed:published.observed}
+    }

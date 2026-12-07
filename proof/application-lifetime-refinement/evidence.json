@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "images": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "symbols": {
+        "session": "3c4ce08408664c5f32e0c5fe2ed6e0243e69db8ca3d71b4ee52ab835c2abdc71",
+        "worker": "5752d4c12c623527983e9563f8eedb433b67a86f405ecb80581ad565b14cd623",
+        "listener_accept": "fac3c50c4718991fca6f8547048b4768a283abec51b681d0aaabcf21aaf0d03f",
+        "accept4": "e974fa03e0618afdb19e5e1940a4169305840966e4b65cdc40d5b61d187df6ba",
+        "frame": "dd6c01387614f0c7faee31ce321d86b03cb09a8029c84f24bc7336757cd3cee4",
+        "stream_write": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a",
+        "checked_write": "a5e23502718649203856e00f6d8803cb119e35e035a0b61575896431c0e5d4f4",
+        "checked_read": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+        "stream_read": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb",
+        "decoder_reset": "6c121395bacf79908fd682d3ab9bcb2b733011b249a7310fc9c725ef9b6cf835",
+        "workspace_drop": "69391b4c64ee04ca209f4ef63adf494ba4e8a86675b758ac16d401937de3cdfa",
+        "memset": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49",
+        "close": "c748b05ae24f3ae1828ec5d14633341059c9151c4273187666b63162b84e2b22",
+        "cp": "64d4a4e93c448aa39b6d93cc9b2f8b4ec5771ce31a17e42deb9a8a67c3060f7f",
+        "cancel_dispatch": "ddf6c0a3b84017cb42c5938f216388eb475bf2a5a6179d0ba4cd8e6e7a37680d"
+      },
+      "controller_sha256": "a42b037d50ffdc0a2132052953c026c5f2bf4c832c6356fae778d63b7107d135",
+      "controller_cuts": [
+        {
+          "cut": "0xb0be7c",
+          "outcomes": 7,
+          "feasible_paths": 7
+        },
+        {
+          "cut": "0xb0bf2c",
+          "outcomes": 3,
+          "feasible_paths": 6
+        },
+        {
+          "cut": "0xb0bf84",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bf90",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bfec",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bff8",
+          "outcomes": 1,
+          "feasible_paths": 1
+        }
+      ],
+      "application_connection": {
+        "accept": {
+          "syscall": 242,
+          "flags": 524288,
+          "address_bytes": 16,
+          "result_fd_offset": 4
+        },
+        "session": {
+          "successful_path_instructions": 90,
+          "close_listener": "0xb0d248",
+          "stream": "0x10298",
+          "cancel_fd": "0x1029c"
+        },
+        "worker": {
+          "instructions_reaching_receipt": 279,
+          "classified_calls": 26,
+          "socket_helpers": {
+            "checked_write": {
+              "normal_returns": 3,
+              "instructions": 36
+            },
+            "frame": {
+              "normal_returns": 3,
+              "instructions": 67
+            },
+            "checked_read": {
+              "normal_returns": 1,
+              "instructions": 69
+            },
+            "stream_read": {
+              "normal_returns": 2,
+              "instructions": 21
+            },
+            "stream_write": {
+              "normal_returns": 2,
+              "instructions": 21
+            }
+          },
+          "unclassified_store_sites": 0,
+          "endpoint_spill": "0x138",
+          "response_writer": "0xb05d28",
+          "handshake_writer": "0xb05c68",
+          "request_reader": "0xb05c8c",
+          "receipt_reader": "0xb05d6c"
+        }
+      },
+      "all_protocol_returns": {
+        "preserved_abi": "SP, X19..X29, return PC 0xb0d380",
+        "private_stack_store_sites": 48,
+        "return_pc": "0xb05bac",
+        "instructions_reaching_return": 408,
+        "calls_under_frame_contracts": 42,
+        "zero_store_sites_requiring_owned_buffer_separation": [
+          "0xb05ad0",
+          "0xb05af4",
+          "0xb05b1c",
+          "0xb05b40"
+        ]
+      },
+      "post_service_ordinary_paths": {
+        "success": {
+          "ordinary_guard_paths": 2,
+          "max_instructions": 34,
+          "mandatory_calls": [
+            "reset",
+            "workspace",
+            "stream close",
+            "artifact",
+            "file close",
+            "manifest",
+            "nsm"
+          ],
+          "ordinary_status": 1
+        },
+        "error": {
+          "ordinary_guard_paths": 16,
+          "max_instructions": 67,
+          "mandatory_calls": [
+            "box",
+            "reset",
+            "workspace",
+            "stream close",
+            "artifact",
+            "file close",
+            "nsm",
+            "boxed error drop",
+            "error box free"
+          ],
+          "ordinary_status": 0
+        }
+      },
+      "reset": {
+        "checked_capacities": [
+          1,
+          2048
+        ],
+        "cache_bytes_per_capacity": 229376,
+        "activation_bytes": 69632,
+        "private_frame_bytes": 32
+      },
+      "workspace": {
+        "instructions": 163,
+        "vector_element_bytes": [
+          4,
+          4,
+          1,
+          4,
+          1,
+          4,
+          4
+        ],
+        "private_frame_bytes": 32,
+        "deallocator_calls": 7,
+        "allocator_effects": "separate callee premise"
+      },
+      "memset_unsat_queries": {
+        "simd": 9,
+        "zva": 9
+      },
+      "close_syscall_proof": {
+        "close.aio.reachable": "sat",
+        "close.aio.route": "unsat",
+        "close.aio.args": "unsat",
+        "close.aio.writes": "unsat",
+        "close.no_aio.reachable": "sat",
+        "close.no_aio.route": "unsat",
+        "close.no_aio.args": "unsat",
+        "close.no_aio.ret": "unsat",
+        "close.no_aio.writes": "unsat",
+        "close.aio_cleanup.reachable": "sat",
+        "close.aio_cleanup.route": "unsat",
+        "close.aio_cleanup.args": "unsat",
+        "close.aio_cleanup.writes": "unsat",
+        "close.after_aio.reachable": "sat",
+        "close.after_aio.route": "unsat",
+        "close.after_aio.args": "unsat",
+        "close.after_aio.ret": "unsat",
+        "close.after_aio.writes": "unsat",
+        "close.linux.reachable": "sat",
+        "close.linux.route": "unsat",
+        "close.linux.args": "unsat",
+        "close.linux.writes": "unsat",
+        "close.direct.reachable": "sat",
+        "close.direct.route": "unsat",
+        "close.direct.args": "unsat",
+        "close.direct.writes": "unsat",
+        "close.cancellation.reachable": "sat",
+        "close.cancellation.route": "unsat",
+        "close.cancellation.args": "unsat",
+        "close.cancellation.writes": "unsat",
+        "close.cancellable.reachable": "sat",
+        "close.cancellable.route": "unsat",
+        "close.cancellable.args": "unsat",
+        "close.cancellable.writes": "unsat",
+        "sysret.pass.reachable": "sat",
+        "sysret.pass.route": "unsat",
+        "sysret.pass.result": "unsat",
+        "sysret.pass.writes": "unsat",
+        "sysret.errno.reachable": "sat",
+        "sysret.errno.route": "unsat",
+        "sysret.errno.writes": "unsat",
+        "sysret.errno_address.reachable": "sat",
+        "sysret.errno_address.route": "unsat",
+        "sysret.errno_address.result": "unsat",
+        "sysret.errno_address.writes": "unsat",
+        "sysret.minus_one.reachable": "sat",
+        "sysret.minus_one.route": "unsat",
+        "sysret.minus_one.result": "unsat",
+        "sysret.minus_one.writes": "unsat"
+      },
+      "syscall_return_edges": {
+        "disabled": "0xb8df3c",
+        "enabled_no_pending": "0xb8e08c",
+        "resumed": "0xb8fbf8",
+        "asm_sha256": "723fdbb0082f10230781a8b760737cbbb865f5edf3d8552e5f90abb013d51cea"
+      },
+      "close_errno_join_solvers": [
+        "Z3",
+        "Bitwuzla"
+      ],
+      "native_controls": {
+        "success closes adjacent unknown slot": {
+          "pc": "0xb0d444",
+          "diagnostic": "wrong stream close argument"
+        },
+        "error closes adjacent unknown slot": {
+          "pc": "0xb0d40c",
+          "diagnostic": "wrong stream close argument"
+        },
+        "reset is skipped on error": {
+          "pc": "0xb0d3fc",
+          "diagnostic": "wrong cleanup order"
+        },
+        "success exports the error status": {
+          "pc": "0xb0d484",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "error bypasses workspace destruction": {
+          "pc": "0xb0d408",
+          "diagnostic": "wrong cleanup order"
+        },
+        "error exports success": {
+          "pc": "0xb0ce98",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "missing explicit success status": {
+          "pc": "0xb0d484",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "close propagates EINTR": {
+          "pc": "0xb8fbfc",
+          "diagnostic": "SAT counterexample"
+        },
+        "close takes cancellation path after SVC": {
+          "pc": "0xb8def4",
+          "diagnostic": "SAT counterexample"
+        },
+        "service fails to restore caller stream base": {
+          "pc": "0xb05b9c",
+          "diagnostic": "service did not return caller's stream base and frame"
+        }
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "symbols": {
+        "session": "3c4ce08408664c5f32e0c5fe2ed6e0243e69db8ca3d71b4ee52ab835c2abdc71",
+        "worker": "5752d4c12c623527983e9563f8eedb433b67a86f405ecb80581ad565b14cd623",
+        "listener_accept": "fac3c50c4718991fca6f8547048b4768a283abec51b681d0aaabcf21aaf0d03f",
+        "accept4": "e974fa03e0618afdb19e5e1940a4169305840966e4b65cdc40d5b61d187df6ba",
+        "frame": "dd6c01387614f0c7faee31ce321d86b03cb09a8029c84f24bc7336757cd3cee4",
+        "stream_write": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a",
+        "checked_write": "a5e23502718649203856e00f6d8803cb119e35e035a0b61575896431c0e5d4f4",
+        "checked_read": "bb84599eaf9b780c8abfe07bdfb9b83bd0cee60f2003bc035197132ff1851ed9",
+        "stream_read": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb",
+        "decoder_reset": "6c121395bacf79908fd682d3ab9bcb2b733011b249a7310fc9c725ef9b6cf835",
+        "workspace_drop": "69391b4c64ee04ca209f4ef63adf494ba4e8a86675b758ac16d401937de3cdfa",
+        "memset": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49",
+        "close": "c748b05ae24f3ae1828ec5d14633341059c9151c4273187666b63162b84e2b22",
+        "cp": "64d4a4e93c448aa39b6d93cc9b2f8b4ec5771ce31a17e42deb9a8a67c3060f7f",
+        "cancel_dispatch": "ddf6c0a3b84017cb42c5938f216388eb475bf2a5a6179d0ba4cd8e6e7a37680d"
+      },
+      "controller_sha256": "a42b037d50ffdc0a2132052953c026c5f2bf4c832c6356fae778d63b7107d135",
+      "controller_cuts": [
+        {
+          "cut": "0xb0be7c",
+          "outcomes": 7,
+          "feasible_paths": 7
+        },
+        {
+          "cut": "0xb0bf2c",
+          "outcomes": 3,
+          "feasible_paths": 6
+        },
+        {
+          "cut": "0xb0bf84",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bf90",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bfec",
+          "outcomes": 1,
+          "feasible_paths": 1
+        },
+        {
+          "cut": "0xb0bff8",
+          "outcomes": 1,
+          "feasible_paths": 1
+        }
+      ],
+      "application_connection": {
+        "accept": {
+          "syscall": 242,
+          "flags": 524288,
+          "address_bytes": 16,
+          "result_fd_offset": 4
+        },
+        "session": {
+          "successful_path_instructions": 90,
+          "close_listener": "0xb0d248",
+          "stream": "0x10298",
+          "cancel_fd": "0x1029c"
+        },
+        "worker": {
+          "instructions_reaching_receipt": 279,
+          "classified_calls": 26,
+          "socket_helpers": {
+            "checked_write": {
+              "normal_returns": 3,
+              "instructions": 36
+            },
+            "frame": {
+              "normal_returns": 3,
+              "instructions": 67
+            },
+            "checked_read": {
+              "normal_returns": 1,
+              "instructions": 69
+            },
+            "stream_read": {
+              "normal_returns": 2,
+              "instructions": 21
+            },
+            "stream_write": {
+              "normal_returns": 2,
+              "instructions": 21
+            }
+          },
+          "unclassified_store_sites": 0,
+          "endpoint_spill": "0x138",
+          "response_writer": "0xb05d28",
+          "handshake_writer": "0xb05c68",
+          "request_reader": "0xb05c8c",
+          "receipt_reader": "0xb05d6c"
+        }
+      },
+      "all_protocol_returns": {
+        "preserved_abi": "SP, X19..X29, return PC 0xb0d380",
+        "private_stack_store_sites": 48,
+        "return_pc": "0xb05bac",
+        "instructions_reaching_return": 408,
+        "calls_under_frame_contracts": 42,
+        "zero_store_sites_requiring_owned_buffer_separation": [
+          "0xb05ad0",
+          "0xb05af4",
+          "0xb05b1c",
+          "0xb05b40"
+        ]
+      },
+      "post_service_ordinary_paths": {
+        "success": {
+          "ordinary_guard_paths": 2,
+          "max_instructions": 34,
+          "mandatory_calls": [
+            "reset",
+            "workspace",
+            "stream close",
+            "artifact",
+            "file close",
+            "manifest",
+            "nsm"
+          ],
+          "ordinary_status": 1
+        },
+        "error": {
+          "ordinary_guard_paths": 16,
+          "max_instructions": 67,
+          "mandatory_calls": [
+            "box",
+            "reset",
+            "workspace",
+            "stream close",
+            "artifact",
+            "file close",
+            "nsm",
+            "boxed error drop",
+            "error box free"
+          ],
+          "ordinary_status": 0
+        }
+      },
+      "reset": {
+        "checked_capacities": [
+          1,
+          2048
+        ],
+        "cache_bytes_per_capacity": 229376,
+        "activation_bytes": 69632,
+        "private_frame_bytes": 32
+      },
+      "workspace": {
+        "instructions": 163,
+        "vector_element_bytes": [
+          4,
+          4,
+          1,
+          4,
+          1,
+          4,
+          4
+        ],
+        "private_frame_bytes": 32,
+        "deallocator_calls": 7,
+        "allocator_effects": "separate callee premise"
+      },
+      "memset_unsat_queries": {
+        "simd": 9,
+        "zva": 9
+      },
+      "close_syscall_proof": {
+        "close.aio.reachable": "sat",
+        "close.aio.route": "unsat",
+        "close.aio.args": "unsat",
+        "close.aio.writes": "unsat",
+        "close.no_aio.reachable": "sat",
+        "close.no_aio.route": "unsat",
+        "close.no_aio.args": "unsat",
+        "close.no_aio.ret": "unsat",
+        "close.no_aio.writes": "unsat",
+        "close.aio_cleanup.reachable": "sat",
+        "close.aio_cleanup.route": "unsat",
+        "close.aio_cleanup.args": "unsat",
+        "close.aio_cleanup.writes": "unsat",
+        "close.after_aio.reachable": "sat",
+        "close.after_aio.route": "unsat",
+        "close.after_aio.args": "unsat",
+        "close.after_aio.ret": "unsat",
+        "close.after_aio.writes": "unsat",
+        "close.linux.reachable": "sat",
+        "close.linux.route": "unsat",
+        "close.linux.args": "unsat",
+        "close.linux.writes": "unsat",
+        "close.direct.reachable": "sat",
+        "close.direct.route": "unsat",
+        "close.direct.args": "unsat",
+        "close.direct.writes": "unsat",
+        "close.cancellation.reachable": "sat",
+        "close.cancellation.route": "unsat",
+        "close.cancellation.args": "unsat",
+        "close.cancellation.writes": "unsat",
+        "close.cancellable.reachable": "sat",
+        "close.cancellable.route": "unsat",
+        "close.cancellable.args": "unsat",
+        "close.cancellable.writes": "unsat",
+        "sysret.pass.reachable": "sat",
+        "sysret.pass.route": "unsat",
+        "sysret.pass.result": "unsat",
+        "sysret.pass.writes": "unsat",
+        "sysret.errno.reachable": "sat",
+        "sysret.errno.route": "unsat",
+        "sysret.errno.writes": "unsat",
+        "sysret.errno_address.reachable": "sat",
+        "sysret.errno_address.route": "unsat",
+        "sysret.errno_address.result": "unsat",
+        "sysret.errno_address.writes": "unsat",
+        "sysret.minus_one.reachable": "sat",
+        "sysret.minus_one.route": "unsat",
+        "sysret.minus_one.result": "unsat",
+        "sysret.minus_one.writes": "unsat"
+      },
+      "syscall_return_edges": {
+        "disabled": "0xb8df3c",
+        "enabled_no_pending": "0xb8e08c",
+        "resumed": "0xb8fbf8",
+        "asm_sha256": "723fdbb0082f10230781a8b760737cbbb865f5edf3d8552e5f90abb013d51cea"
+      },
+      "close_errno_join_solvers": [
+        "Z3",
+        "Bitwuzla"
+      ],
+      "native_controls": {
+        "success closes adjacent unknown slot": {
+          "pc": "0xb0d444",
+          "diagnostic": "wrong stream close argument"
+        },
+        "error closes adjacent unknown slot": {
+          "pc": "0xb0d40c",
+          "diagnostic": "wrong stream close argument"
+        },
+        "reset is skipped on error": {
+          "pc": "0xb0d3fc",
+          "diagnostic": "wrong cleanup order"
+        },
+        "success exports the error status": {
+          "pc": "0xb0d484",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "error bypasses workspace destruction": {
+          "pc": "0xb0d408",
+          "diagnostic": "wrong cleanup order"
+        },
+        "error exports success": {
+          "pc": "0xb0ce98",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "missing explicit success status": {
+          "pc": "0xb0d484",
+          "diagnostic": "wrong ordinary session status"
+        },
+        "close propagates EINTR": {
+          "pc": "0xb8fbfc",
+          "diagnostic": "SAT counterexample"
+        },
+        "close takes cancellation path after SVC": {
+          "pc": "0xb8def4",
+          "diagnostic": "SAT counterexample"
+        },
+        "service fails to restore caller stream base": {
+          "pc": "0xb05b9c",
+          "diagnostic": "service did not return caller's stream base and frame"
+        }
+      }
+    }
+  ],
+  "observer": {
+    "extracted_traces": 36,
+    "extracted_trace_source_sha256": "ece842db5f3b104e0b0d84fb2cd4812fd1dd45aa712d9ec3cf581fe3a67ccd27",
+    "strict_verus_verified": 26,
+    "controls": {
+      "zero-length read implies peer EOF": "postcondition not satisfied",
+      "other connections can end the selected session": "postcondition not satisfied",
+      "read error implies peer EOF": "postcondition not satisfied",
+      "non-read observations end the stream": "postcondition not satisfied",
+      "private cleanup invents public terminal": "postcondition not satisfied"
+    },
+    "synthetic_public_tests": [
+      "all extracted ordinary worker paths project to an open empty public prefix",
+      "zero-length, other-connection EOF, queued bytes, EAGAIN, published exit and matched EOF",
+      "internal cleanup and exhausted finite prefix remain open",
+      "public rule can stop before a genuine matched EOF"
+    ]
+  },
+  "joint_observer": {
+    "strict_verus_verified": 86,
+    "controls": {
+      "discard actual read signal": "postcondition not satisfied",
+      "waive reference-arm observation linkage": "precondition not satisfied"
+    }
+  },
+  "parent_evidence_sha256": {
+    "proof/model-decoder/accepted-socket-evidence.json": "8dffe5dace484e51e6ac2c0aded0ffa9f51b515aa1f848f78d361978faca116b",
+    "proof/model-decoder/kv-lifetime-evidence.json": "d77332393137037dd2162d143efe792f6e28eba4df1fea56eb4747eb9d89c9d5",
+    "proof/model-decoder/large-zero-evidence.json": "bd283374906c9be5985512dd377e5b6bc6bb156a1c21ee6ef70983142a771e84",
+    "proof/native-lifecycle/hardening-evidence.json": "50222e9ad445a8dd94db3cb537fae049e671c529c9b722088aa0f4287b91ecf9",
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da",
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929"
+  },
+  "source_sha256": {
+    "proof/application-lifetime-refinement/check.py": "b48e4d2afe973f11ff4bff49db18ef5f804937081141ffe36a31ce10dc8f2b3e",
+    "proof/application-lifetime-refinement/native.py": "9d261ccd58f77c05f8c98fc31762610f268738f9a163eca9ea10f2128751ca0e",
+    "proof/application-lifetime-refinement/observer.rs": "7433a9f95a83b96b360f4b040cc0348b284d711e84be1f40ede1f0992d409fc0",
+    "proof/application-lifetime-refinement/public_fixture.rs": "bfe0f9bc47de9f9bd0ed3385381fcf4b2974aae5a1d6176bec0f7867a74e526e",
+    "proof/application-lifetime-refinement/transport.rs": "01a91a3b85a66b5f1d3a29c91f736038ecd28012a405b1b4cb690be2355e2884",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/ideal-attestation/check_stopped_public_observer.py": "1f9cddd922be4fef7d3176753762f45554ef49c2601bf7d0d792122bc265e76b",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "proof/machine/lifecycle/check.py": "533edea7b0101db6bc6f85761fdf87bce2302e08f81b67b5a513c5de22a5c8a8",
+    "proof/machine/lifecycle/controller.py": "63a9e416bc9cafcca1f2bab46e18b65c9249bc5568c957c6ff0162da6f28b41b",
+    "proof/model-decoder/accepted_socket_machine.py": "e165b641f4ab49ee427c1c78ecc8088c2ca7150ab610257487b20ad07b8a22f2",
+    "proof/model-decoder/check_accepted_socket.py": "ed1c219e57d064209df531ea630b4957f911588ea0438e9a6fbf1b5b0a845b8a",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/kv_lifetime_owner.py": "c1f6c7afad9c99b914d9d7ece27691cc00d33db679c90f83bcd7d05523f8601f",
+    "proof/model-decoder/large_zero.py": "0b8bf1ae62767f3eec79c7f8b867c713ceed6d2c07274230d5e6ea9ee45844da",
+    "proof/native-lifecycle/check_hardening.py": "90c9277525ae51cba64d76d16c8882833d79ea3939243ddb55bccfe810fa0fb9",
+    "proof/native-lifecycle/harden_linux.py": "af23e47820f4140f9e81a5b8066d22193570c7f65bf67e207ddbdd90e0e4790f",
+    "proof/native-lifecycle/harden_machine.py": "b44b43c6e05cafa249a9677f345f9cd27f3c59134a208c0bc790752b4008b3f6",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4",
+    "verus": "Verus\n  Version: 0.2026.11.22.1ce6a59\n  Profile: release\n  Platform: linux_x86_64\n  Toolchain: 1.100.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  }
+}

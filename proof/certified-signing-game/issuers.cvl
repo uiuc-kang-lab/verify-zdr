@@ -1,0 +1,11 @@
+param Nca,Nleaf,Nrootissue,Ncaissue,Nreport,Ncheck,Nexternalca,Nexternalleaf.
+channel start,ca,leaf,certify_ca,certify_leaf,report,verify,external_ca,external_leaf.
+event root_authorized(pkey,bitstring).
+event ca_authorized(pkey,pkey,bitstring).
+event reported(pkey,bitstring).
+event accepted(pkey,bitstring,pkey,bitstring,bitstring).
+(* An external-policy decision on an issuer and the entire TBS. The subject
+   to which it delegates is determined by that same byte string. *)
+fun permits_external(pkey,bitstring):bool.
+event external_root_grant(pkey,bitstring).
+event external_ca_grant(pkey,pkey,bitstring).

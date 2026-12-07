@@ -1,0 +1,31 @@
+{
+  "source": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "native_loop_queries_unsat": 2,
+  "symbolic_consumer_paths": 4,
+  "symbolic_chunk_updates": 528,
+  "retry_states": 32,
+  "mutation_controls": [
+    "rejected use-the-remaining-length-as-pointer-step",
+    "rejected accept-a-short-fill-as-complete",
+    "rejected retry-EIO-on-direct",
+    "rejected retry-EIO-on-fallback",
+    "rejected reject-an-exact-fill-in-the-file-loop",
+    "rejected copy-the-low-challenge-half-twice",
+    "rejected overlap-the-two-ephemeral-halves",
+    "rejected miss-the-last-ephemeral-stack-byte",
+    "rejected wrong-resolver-callback",
+    "rejected wrong-whole-ELF"
+  ],
+  "qemu": "147 linked ARM64 cases passed",
+  "inputs": {
+    "check_rng.py": "cda4c4f8ecf4cd33bf981b903c69af2c2eba4edee9800c1829cb36db1f36260c",
+    "consumer.py": "c51db4d9668a2264e840b9e5519271a6e8a7b14d3608e064cc09510d45434d41",
+    "layout.json": "8bda35642a921161a7186e263d19367ca21c1fac968e1ead352ae3164a1b6c95",
+    "test_controls.py": "2d6a89723948ae35ed8edf1abedfeca27930744eb586506d3b424afa9b584499",
+    "transition.py": "4903fcff61248f16d2e44d079629b876f2cd5fde86a0e2ccba44607eb2d32ee6",
+    "vectors.S": "d65c94ce8444039c5b6ac0b40931e2ab511f5b3c730056008cb7a2b55d16be43",
+    "vectors.py": "5a23c5b97e2387438d76cf45928817a822cab0a112d5215c4c4e3e88aca4be49"
+  }
+}

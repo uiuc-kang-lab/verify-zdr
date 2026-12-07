@@ -1,0 +1,28 @@
+# Qwen prompt encoding on the two pinned services
+
+The normal chat call at `0xb0b82c` enters the 1,312-byte tokenizer encoder at `0xb3c460`. The checked AArch64 paths cover its added-token scanner, ordinary-text segment boundaries, calls into the piece selector and BPE, and cleanup through the original caller return. This driver receipt expresses complete agreement with Rust `encode_model` under the normalization and `piece_len` value contracts. The subsequent integrated replay discharges both at the real caller. [Complete encoder result](ENCODER-RESULT.md) The linked BPE value and frame are replayed for the exact call in this encoder. [Normal chat entry and validated input](CHAT-INPUT.md) · [Native BPE](BPE.md)
+
+| Operation | Native result checked |
+| --- | --- |
+| Normalize and validate | Normalizer receives the input slice, scratch in u32 words, normalized buffer in bytes and its indirect result pointer. The caller checks the returned byte count against normalized capacity before passing it to the linked Rust UTF-8 validator. The concrete service supplies 131,072 scratch words and 131,072 normalized bytes. |
+| Find added tokens | The leading and lookahead scans each try IDs 151643 through 151668 in order. The checker binds both offset loads and every compared byte to the linked vocabulary. It checks short candidates, mismatches, the end of the slice and the UTF-8 boundary test. A match writes the chosen ID to the next free u32 output position. A later match ends the current ordinary-text segment immediately before its opening `<`. |
+| Tokenize ordinary text | The real piece call receives the remaining normalized segment. At `0xb3c790` the BPE call receives the selected prefix, the original scratch and its word capacity, the output pointer advanced by four times the number of prior tokens, and the remaining output capacity. The native BPE callee returns either its exact reduced tokens or its error. On success, the next piece begins immediately after the chosen prefix. |
+| Return | The encoder initially clears the entire output. At normal success or error it clears the scratch words and normalized bytes. On error it clears the entire output again and publishes the live error payload. On success it publishes the total token count at result offset 8, leaving the unused output suffix zero. The epilogue restores SP, the saved register bank and the original return address. |
+
+The SMT run checks branch conditions, satisfiable branch domains, data transfers, live registers, selected private stack slots and decreasing loop counts. The successful trace fold is separately verified against the production `added_search`, `next_added`, `plain_tokens`, `encode_tokens` and `encode_model` definitions in Verus. Its per-call premises are the concrete normalized bytes and the selected piece boundaries and tokens. The BPE predecessor discharges the token premise for the two pinned images. Source lemmas also handle the immediate propagation of BPE and segment errors. The native checks use valid, disjoint, nonwrapping input, result, writable slice and stack allocations with ordinary AArch64 call behavior. The bounds on the service loop are 2,048 output tokens and 131,072 normalized bytes. [Source trace fold](encode_driver_fold.rs)
+
+## Unicode coverage
+
+The checker reads the six Unicode tables from their read-only load segments, compares every byte to the pinned tokenizer manifest, checks the table schemas, and resolves actual instruction references. It verifies the complete native binary searches for all scalar queries on the decomposition and combining tables and all interval queries on the letter, number and whitespace tables. It checks absence, presence and the physical return index or membership flag. The normalizer's table-backed decomposition then loads all one through four scalar parts, handles an absent row, and tests scratch capacity before ordered insertion. Empty normalization is checked from entry through return. The general reordering and recomposition loops and Unicode-to-UTF-8 output loop are additional binary obligations in this receipt. A subsequent proof discharges complete native pretoken selection on every admissible call. [Linked piece selection](PIECE.md) [Table searches](encode_unicode_search.py) · [Normalization cuts](encode_decomposition.py)
+
+The linked executable qualification compares the normalized UTF-8 payload, first piece length, final exact token IDs, Rust error and all caller-buffer guards with an independent Python table evaluator. The corpus includes every non-Hangul decomposition row, composition pair, combining entry and letter/number/whitespace range endpoint, plus all 11,172 Hangul syllables in both composed and decomposed form. It exercises all 26 added tokens, invalid lookalikes and short output, scratch and normalization buffers. Each of 28,086 cases runs on both images and both QEMU CPU models. These finite tests exercise complete normalization and pretokenization on the corpus. [Runtime oracle](encode_reference.py) · [Evidence](encode-driver-evidence.json)
+
+## Reproduction
+
+Use the pinned toolchain and Capstone from the model-decoder checks. Run the first two commands for the original and framed service ELF paths. Each prints a JSON report. The receipt records exact SHA-256 hashes of the five reports and their inputs.
+
+```sh
+python3 proof/model-decoder/check_encode_driver.py "$ELF" --solver "$Z3" --controls
+python3 proof/model-decoder/encode_driver_vectors.py "$ELF" --clang "$CLANG" --lld "$LLD" --qemu "$QEMU"
+python3 proof/model-decoder/check_encode_folds.py --verus "$VERUS" --controls
+```

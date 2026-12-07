@@ -1,0 +1,1498 @@
+{
+  "images": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "machine": {
+        "socket": {
+          "accept": {
+            "syscall": 242,
+            "flags": 524288,
+            "address_bytes": 16,
+            "result_fd_offset": 4
+          },
+          "session": {
+            "successful_path_instructions": 90,
+            "close_listener": "0xb0d248",
+            "stream": "0x10298",
+            "cancel_fd": "0x1029c"
+          },
+          "worker": {
+            "instructions_reaching_receipt": 279,
+            "classified_calls": 26,
+            "socket_helpers": {
+              "checked_write": {
+                "normal_returns": 3,
+                "instructions": 36
+              },
+              "frame": {
+                "normal_returns": 3,
+                "instructions": 67
+              },
+              "checked_read": {
+                "normal_returns": 1,
+                "instructions": 69
+              },
+              "stream_read": {
+                "normal_returns": 2,
+                "instructions": 21
+              },
+              "stream_write": {
+                "normal_returns": 2,
+                "instructions": 21
+              }
+            },
+            "unclassified_store_sites": 0,
+            "endpoint_spill": "0x138",
+            "response_writer": "0xb05d28",
+            "handshake_writer": "0xb05c68",
+            "request_reader": "0xb05c8c",
+            "receipt_reader": "0xb05d6c"
+          }
+        },
+        "obligations": {
+          "socket_uses_owner.reach": "sat",
+          "socket_uses_owner.guard": "unsat",
+          "socket_uses_owner.effect": "unsat",
+          "socket_preserves_count.reach": "sat",
+          "socket_preserves_count.guard": "unsat",
+          "socket_preserves_count.effect": "unsat",
+          "io_step_preserves_count.reach": "sat",
+          "io_step_preserves_count.guard": "unsat",
+          "io_step_preserves_count.effect": "unsat",
+          "frame_entry.reach": "sat",
+          "frame_entry.guard": "unsat",
+          "frame_entry.effect": "unsat",
+          "framed_length.reach": "sat",
+          "framed_length.guard": "unsat",
+          "framed_length.effect": "unsat",
+          "framed_length_reject.reach": "sat",
+          "framed_length_reject.guard": "unsat",
+          "framed_length_reject.effect": "unsat",
+          "header_next_recv.reach": "sat",
+          "header_next_recv.guard": "unsat",
+          "header_next_recv.effect": "unsat",
+          "header_map_return.reach": "sat",
+          "header_map_return.guard": "unsat",
+          "header_map_return.effect": "unsat",
+          "header_advance.reach": "sat",
+          "header_advance.guard": "unsat",
+          "header_advance.effect": "unsat",
+          "header_finish.reach": "sat",
+          "header_finish.guard": "unsat",
+          "header_finish.effect": "unsat",
+          "header_interrupted.reach": "sat",
+          "header_interrupted.guard": "unsat",
+          "header_interrupted.effect": "unsat",
+          "header_eof.reach": "sat",
+          "header_eof.guard": "unsat",
+          "header_eof.effect": "unsat",
+          "header_error.reach": "sat",
+          "header_error.guard": "unsat",
+          "header_error.effect": "unsat",
+          "body_next_recv.reach": "sat",
+          "body_next_recv.guard": "unsat",
+          "body_next_recv.effect": "unsat",
+          "body_map_return.reach": "sat",
+          "body_map_return.guard": "unsat",
+          "body_map_return.effect": "unsat",
+          "body_advance.reach": "sat",
+          "body_advance.guard": "unsat",
+          "body_advance.effect": "unsat",
+          "body_finish.reach": "sat",
+          "body_finish.guard": "unsat",
+          "body_finish.effect": "unsat",
+          "body_interrupted.reach": "sat",
+          "body_interrupted.guard": "unsat",
+          "body_interrupted.effect": "unsat",
+          "body_eof.reach": "sat",
+          "body_eof.guard": "unsat",
+          "body_eof.effect": "unsat",
+          "body_error.reach": "sat",
+          "body_error.guard": "unsat",
+          "body_error.effect": "unsat",
+          "frame_returns_extent.reach": "sat",
+          "frame_returns_extent.guard": "unsat",
+          "frame_returns_extent.effect": "unsat",
+          "worker_enters_frame.reach": "sat",
+          "worker_enters_frame.guard": "unsat",
+          "worker_enters_frame.effect": "unsat",
+          "worker_reuses_completed_frame.reach": "sat",
+          "worker_reuses_completed_frame.guard": "unsat",
+          "worker_reuses_completed_frame.effect": "unsat",
+          "service_reuses_completed_frame.reach": "sat",
+          "service_reuses_completed_frame.guard": "unsat",
+          "service_reuses_completed_frame.effect": "unsat",
+          "channel_installs_receive_key.reach": "sat",
+          "channel_installs_receive_key.guard": "unsat",
+          "channel_installs_receive_key.effect": "unsat",
+          "channel_opens_completed_frame.reach": "sat",
+          "channel_opens_completed_frame.guard": "unsat",
+          "channel_opens_completed_frame.effect": "unsat",
+          "retire_after_matching_tag.reach": "sat",
+          "retire_after_matching_tag.guard": "unsat",
+          "retire_after_matching_tag.effect": "unsat",
+          "channel_returns_to_service.reach": "sat",
+          "channel_returns_to_service.guard": "unsat",
+          "channel_returns_to_service.effect": "unsat",
+          "private_to_first_clear.reach": "sat",
+          "private_to_first_clear.guard": "unsat",
+          "private_to_first_clear.effect": "unsat",
+          "private_to_second_clear.reach": "sat",
+          "private_to_second_clear.guard": "unsat",
+          "private_to_second_clear.effect": "unsat",
+          "first_clear_cannot_write_private.reach": "sat",
+          "first_clear_cannot_write_private.effect": "unsat",
+          "second_clear_cannot_write_private.reach": "sat",
+          "second_clear_cannot_write_private.effect": "unsat",
+          "private_to_utf8.reach": "sat",
+          "private_to_utf8.guard": "unsat",
+          "private_to_utf8.effect": "unsat",
+          "user_byte_from_received_ciphertext.reach": "sat",
+          "user_byte_from_received_ciphertext.effect": "unsat"
+        },
+        "controls": {
+          "worker_substitutes_reply": {
+            "pc": "0xb05cdc",
+            "goal": "worker_reuses_completed_frame.effect",
+            "counterexample": "sat"
+          },
+          "decrypts_private_instead_of_wire": {
+            "pc": "0xb08034",
+            "goal": "channel_opens_completed_frame.effect",
+            "counterexample": "sat"
+          },
+          "header_uses_full_length_as_offset": {
+            "pc": "0xb06494",
+            "goal": "header_next_recv.effect",
+            "counterexample": "sat"
+          },
+          "host_order_header": {
+            "pc": "0xb064c0",
+            "goal": "framed_length.guard",
+            "counterexample": "sat"
+          },
+          "wrong_socket_pointer": {
+            "pc": "0xb064fc",
+            "goal": "body_next_recv.effect",
+            "counterexample": "sat"
+          },
+          "advance_from_total_not_prefix": {
+            "pc": "0xb06510",
+            "goal": "body_finish.guard",
+            "counterexample": "sat"
+          },
+          "publish_zero_frame_size": {
+            "pc": "0xb06520",
+            "goal": "frame_returns_extent.effect",
+            "counterexample": "sat"
+          },
+          "read_fd_from_adjacent_handle": {
+            "pc": "0xb0f3e4",
+            "goal": "socket_uses_owner.effect",
+            "counterexample": "sat"
+          },
+          "clear_input_in_place": {
+            "pc": "0xb0e194",
+            "goal": "private_to_first_clear.effect",
+            "counterexample": "sat"
+          },
+          "second_clear_at_nine": {
+            "pc": "0xb0e1b4",
+            "goal": "private_to_second_clear.effect",
+            "counterexample": "sat"
+          },
+          "include_last_budget_byte": {
+            "pc": "0xb0e254",
+            "goal": "private_to_utf8.effect",
+            "counterexample": "sat"
+          },
+          "drop_final_user_byte": {
+            "pc": "0xb0e258",
+            "goal": "private_to_utf8.effect",
+            "counterexample": "sat"
+          }
+        }
+      },
+      "callees": {
+        "public_open_checks": 120,
+        "detached_verdict_sha256": "d4113b0f65a186e9004337c54d8a74dda5c4f1de42b975a060e70906447da463",
+        "chat_input_pc": "0xb0b57c"
+      },
+      "sessions": [
+        {
+          "cpu": "max",
+          "case": "empty_user",
+          "endpoint": "chat",
+          "wire_sha256": "2b3b232abae53fabe80aac1ca16b6a3a548eea373f52fa1bbc4dbf1a7f6e0e1d",
+          "fixture_plaintext_sha256": "e5cd5298959196c780e4ef77100867af3a4538dfa3c3a444b81976af83f8b878",
+          "wire_bytes": 33,
+          "syscall_requested": [
+            4,
+            3,
+            33,
+            26
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            26
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "user",
+          "endpoint": "chat",
+          "wire_sha256": "e6a83acf4bf8e690a778e703e37164f4ff9f0cceb23cdc6ec397cacef65382f6",
+          "fixture_plaintext_sha256": "06b435c7cc796ad8c8d4d1bedbf8eea51108728143fbb69573e146b2c276c4c6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "blocks",
+          "endpoint": "chat",
+          "wire_sha256": "96bfd6f35c94ea203fd78bc7bf1684fa36a590685924611396298975924c7feb",
+          "fixture_plaintext_sha256": "5ef194e26bcfb66c2838c8e6f99770fb8f5701550c6ce3b7d20924c2a2eb26b7",
+          "wire_bytes": 252,
+          "syscall_requested": [
+            4,
+            3,
+            252,
+            245
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            245
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "maximum",
+          "endpoint": "chat",
+          "wire_sha256": "521595fdc5826c59a8ba0d95dce46d0dbaa62649895e862baf30d19620cfed1b",
+          "fixture_plaintext_sha256": "1b45ad4678ab615570bb21e6812157430ccb92bf57705e64e27acf048f464558",
+          "wire_bytes": 16417,
+          "syscall_requested": [
+            4,
+            3,
+            16417,
+            16410
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            16410
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "invalid_utf8",
+          "endpoint": "utf8_error",
+          "wire_sha256": "2e9047053ef9cc13c0c290da357feedf0269a72c7f50bac6d26ac65fe14b8ba9",
+          "fixture_plaintext_sha256": "c312f846c0e53c7d26529c911c478019bfbb0825208603f6b627d20980c9c4f1",
+          "wire_bytes": 37,
+          "syscall_requested": [
+            4,
+            3,
+            37,
+            30
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            30
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_magic",
+          "endpoint": "producer_header",
+          "wire_sha256": "7590d657a099b83d8a4c9c47ed665fa31d0e7a88e6c2053d0b2006fce8be55f7",
+          "fixture_plaintext_sha256": "a764754404b76af1efa882a64cd5f09f28dd7c0aa7bcae778e07788c6f7c4b80",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_budget",
+          "endpoint": "producer_header",
+          "wire_sha256": "4148658632519b06f1efd2b6d15adc52062b2fdca75672864303d41c244d253a",
+          "fixture_plaintext_sha256": "da8bd0023e0de85a589aef347e3cf299da103e6f5202cb04967387cafbd401b6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_type",
+          "endpoint": "outer_type",
+          "wire_sha256": "8257f193931173ab8881d79d5eee5fba96f57db5fb0df865ba4ad204ff39b956",
+          "fixture_plaintext_sha256": "e2eb1d6b971a79920ab85f34f51a1a7a6a7c55ec618004beeed2f6975811f42d",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "bad_tag",
+          "endpoint": "auth_error",
+          "wire_sha256": "02610e5276c58d663654477a08a91d84e1a8445c871b0cdc64289107c471cd2c",
+          "fixture_plaintext_sha256": "671dcdf695acec57fce6b7cecfc4ef919d19c9f026b56ff3d29fc03e7e991c07",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_key",
+          "endpoint": "auth_error",
+          "wire_sha256": "d9e67f39297aa120c9d27e724d154c8d612293591cc67a6b796bc91dc7d5334f",
+          "fixture_plaintext_sha256": "1c2ea7dedabbebc2c9d80351668f15029b5b735510886856649442ffb50c8e39",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "frame_eof",
+          "endpoint": "frame_error",
+          "wire_sha256": "77478e0998d2f41f1dba3ca0c16f2ff97e4c852ea96e3ef041c577c15e4fa891",
+          "fixture_plaintext_sha256": "2d1c7c6ef46b1e652989e891badf6b41293d1f1f39a61733ad3189a5c2d19ba6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            0
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "worker_length",
+          "endpoint": "worker_length",
+          "wire_sha256": "75122dacb61f10c01b0cb00cc9eafa87e867ef1284dddc015ae31f037c84d431",
+          "fixture_plaintext_sha256": "8381a226a337c7a14f166135ca00a8c06771a616766f7afb63a4fe252f9c659e",
+          "wire_bytes": 24,
+          "syscall_requested": [
+            4,
+            3,
+            24,
+            17
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            17
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "empty_user",
+          "endpoint": "chat",
+          "wire_sha256": "2b3b232abae53fabe80aac1ca16b6a3a548eea373f52fa1bbc4dbf1a7f6e0e1d",
+          "fixture_plaintext_sha256": "e5cd5298959196c780e4ef77100867af3a4538dfa3c3a444b81976af83f8b878",
+          "wire_bytes": 33,
+          "syscall_requested": [
+            4,
+            3,
+            33,
+            26
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            26
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "user",
+          "endpoint": "chat",
+          "wire_sha256": "e6a83acf4bf8e690a778e703e37164f4ff9f0cceb23cdc6ec397cacef65382f6",
+          "fixture_plaintext_sha256": "06b435c7cc796ad8c8d4d1bedbf8eea51108728143fbb69573e146b2c276c4c6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "blocks",
+          "endpoint": "chat",
+          "wire_sha256": "96bfd6f35c94ea203fd78bc7bf1684fa36a590685924611396298975924c7feb",
+          "fixture_plaintext_sha256": "5ef194e26bcfb66c2838c8e6f99770fb8f5701550c6ce3b7d20924c2a2eb26b7",
+          "wire_bytes": 252,
+          "syscall_requested": [
+            4,
+            3,
+            252,
+            245
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            245
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "maximum",
+          "endpoint": "chat",
+          "wire_sha256": "521595fdc5826c59a8ba0d95dce46d0dbaa62649895e862baf30d19620cfed1b",
+          "fixture_plaintext_sha256": "1b45ad4678ab615570bb21e6812157430ccb92bf57705e64e27acf048f464558",
+          "wire_bytes": 16417,
+          "syscall_requested": [
+            4,
+            3,
+            16417,
+            16410
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            16410
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "invalid_utf8",
+          "endpoint": "utf8_error",
+          "wire_sha256": "2e9047053ef9cc13c0c290da357feedf0269a72c7f50bac6d26ac65fe14b8ba9",
+          "fixture_plaintext_sha256": "c312f846c0e53c7d26529c911c478019bfbb0825208603f6b627d20980c9c4f1",
+          "wire_bytes": 37,
+          "syscall_requested": [
+            4,
+            3,
+            37,
+            30
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            30
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_magic",
+          "endpoint": "producer_header",
+          "wire_sha256": "7590d657a099b83d8a4c9c47ed665fa31d0e7a88e6c2053d0b2006fce8be55f7",
+          "fixture_plaintext_sha256": "a764754404b76af1efa882a64cd5f09f28dd7c0aa7bcae778e07788c6f7c4b80",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_budget",
+          "endpoint": "producer_header",
+          "wire_sha256": "4148658632519b06f1efd2b6d15adc52062b2fdca75672864303d41c244d253a",
+          "fixture_plaintext_sha256": "da8bd0023e0de85a589aef347e3cf299da103e6f5202cb04967387cafbd401b6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_type",
+          "endpoint": "outer_type",
+          "wire_sha256": "8257f193931173ab8881d79d5eee5fba96f57db5fb0df865ba4ad204ff39b956",
+          "fixture_plaintext_sha256": "e2eb1d6b971a79920ab85f34f51a1a7a6a7c55ec618004beeed2f6975811f42d",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "bad_tag",
+          "endpoint": "auth_error",
+          "wire_sha256": "02610e5276c58d663654477a08a91d84e1a8445c871b0cdc64289107c471cd2c",
+          "fixture_plaintext_sha256": "671dcdf695acec57fce6b7cecfc4ef919d19c9f026b56ff3d29fc03e7e991c07",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_key",
+          "endpoint": "auth_error",
+          "wire_sha256": "d9e67f39297aa120c9d27e724d154c8d612293591cc67a6b796bc91dc7d5334f",
+          "fixture_plaintext_sha256": "1c2ea7dedabbebc2c9d80351668f15029b5b735510886856649442ffb50c8e39",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "frame_eof",
+          "endpoint": "frame_error",
+          "wire_sha256": "77478e0998d2f41f1dba3ca0c16f2ff97e4c852ea96e3ef041c577c15e4fa891",
+          "fixture_plaintext_sha256": "2d1c7c6ef46b1e652989e891badf6b41293d1f1f39a61733ad3189a5c2d19ba6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            0
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "worker_length",
+          "endpoint": "worker_length",
+          "wire_sha256": "75122dacb61f10c01b0cb00cc9eafa87e867ef1284dddc015ae31f037c84d431",
+          "fixture_plaintext_sha256": "8381a226a337c7a14f166135ca00a8c06771a616766f7afb63a4fe252f9c659e",
+          "wire_bytes": 24,
+          "syscall_requested": [
+            4,
+            3,
+            24,
+            17
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            17
+          ],
+          "accepted_fd": 6
+        }
+      ]
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "machine": {
+        "socket": {
+          "accept": {
+            "syscall": 242,
+            "flags": 524288,
+            "address_bytes": 16,
+            "result_fd_offset": 4
+          },
+          "session": {
+            "successful_path_instructions": 90,
+            "close_listener": "0xb0d248",
+            "stream": "0x10298",
+            "cancel_fd": "0x1029c"
+          },
+          "worker": {
+            "instructions_reaching_receipt": 279,
+            "classified_calls": 26,
+            "socket_helpers": {
+              "checked_write": {
+                "normal_returns": 3,
+                "instructions": 36
+              },
+              "frame": {
+                "normal_returns": 3,
+                "instructions": 67
+              },
+              "checked_read": {
+                "normal_returns": 1,
+                "instructions": 69
+              },
+              "stream_read": {
+                "normal_returns": 2,
+                "instructions": 21
+              },
+              "stream_write": {
+                "normal_returns": 2,
+                "instructions": 21
+              }
+            },
+            "unclassified_store_sites": 0,
+            "endpoint_spill": "0x138",
+            "response_writer": "0xb05d28",
+            "handshake_writer": "0xb05c68",
+            "request_reader": "0xb05c8c",
+            "receipt_reader": "0xb05d6c"
+          }
+        },
+        "obligations": {
+          "socket_uses_owner.reach": "sat",
+          "socket_uses_owner.guard": "unsat",
+          "socket_uses_owner.effect": "unsat",
+          "socket_preserves_count.reach": "sat",
+          "socket_preserves_count.guard": "unsat",
+          "socket_preserves_count.effect": "unsat",
+          "io_step_preserves_count.reach": "sat",
+          "io_step_preserves_count.guard": "unsat",
+          "io_step_preserves_count.effect": "unsat",
+          "frame_entry.reach": "sat",
+          "frame_entry.guard": "unsat",
+          "frame_entry.effect": "unsat",
+          "framed_length.reach": "sat",
+          "framed_length.guard": "unsat",
+          "framed_length.effect": "unsat",
+          "framed_length_reject.reach": "sat",
+          "framed_length_reject.guard": "unsat",
+          "framed_length_reject.effect": "unsat",
+          "header_next_recv.reach": "sat",
+          "header_next_recv.guard": "unsat",
+          "header_next_recv.effect": "unsat",
+          "header_map_return.reach": "sat",
+          "header_map_return.guard": "unsat",
+          "header_map_return.effect": "unsat",
+          "header_advance.reach": "sat",
+          "header_advance.guard": "unsat",
+          "header_advance.effect": "unsat",
+          "header_finish.reach": "sat",
+          "header_finish.guard": "unsat",
+          "header_finish.effect": "unsat",
+          "header_interrupted.reach": "sat",
+          "header_interrupted.guard": "unsat",
+          "header_interrupted.effect": "unsat",
+          "header_eof.reach": "sat",
+          "header_eof.guard": "unsat",
+          "header_eof.effect": "unsat",
+          "header_error.reach": "sat",
+          "header_error.guard": "unsat",
+          "header_error.effect": "unsat",
+          "body_next_recv.reach": "sat",
+          "body_next_recv.guard": "unsat",
+          "body_next_recv.effect": "unsat",
+          "body_map_return.reach": "sat",
+          "body_map_return.guard": "unsat",
+          "body_map_return.effect": "unsat",
+          "body_advance.reach": "sat",
+          "body_advance.guard": "unsat",
+          "body_advance.effect": "unsat",
+          "body_finish.reach": "sat",
+          "body_finish.guard": "unsat",
+          "body_finish.effect": "unsat",
+          "body_interrupted.reach": "sat",
+          "body_interrupted.guard": "unsat",
+          "body_interrupted.effect": "unsat",
+          "body_eof.reach": "sat",
+          "body_eof.guard": "unsat",
+          "body_eof.effect": "unsat",
+          "body_error.reach": "sat",
+          "body_error.guard": "unsat",
+          "body_error.effect": "unsat",
+          "frame_returns_extent.reach": "sat",
+          "frame_returns_extent.guard": "unsat",
+          "frame_returns_extent.effect": "unsat",
+          "worker_enters_frame.reach": "sat",
+          "worker_enters_frame.guard": "unsat",
+          "worker_enters_frame.effect": "unsat",
+          "worker_reuses_completed_frame.reach": "sat",
+          "worker_reuses_completed_frame.guard": "unsat",
+          "worker_reuses_completed_frame.effect": "unsat",
+          "service_reuses_completed_frame.reach": "sat",
+          "service_reuses_completed_frame.guard": "unsat",
+          "service_reuses_completed_frame.effect": "unsat",
+          "channel_installs_receive_key.reach": "sat",
+          "channel_installs_receive_key.guard": "unsat",
+          "channel_installs_receive_key.effect": "unsat",
+          "channel_opens_completed_frame.reach": "sat",
+          "channel_opens_completed_frame.guard": "unsat",
+          "channel_opens_completed_frame.effect": "unsat",
+          "retire_after_matching_tag.reach": "sat",
+          "retire_after_matching_tag.guard": "unsat",
+          "retire_after_matching_tag.effect": "unsat",
+          "channel_returns_to_service.reach": "sat",
+          "channel_returns_to_service.guard": "unsat",
+          "channel_returns_to_service.effect": "unsat",
+          "private_to_first_clear.reach": "sat",
+          "private_to_first_clear.guard": "unsat",
+          "private_to_first_clear.effect": "unsat",
+          "private_to_second_clear.reach": "sat",
+          "private_to_second_clear.guard": "unsat",
+          "private_to_second_clear.effect": "unsat",
+          "first_clear_cannot_write_private.reach": "sat",
+          "first_clear_cannot_write_private.effect": "unsat",
+          "second_clear_cannot_write_private.reach": "sat",
+          "second_clear_cannot_write_private.effect": "unsat",
+          "private_to_utf8.reach": "sat",
+          "private_to_utf8.guard": "unsat",
+          "private_to_utf8.effect": "unsat",
+          "user_byte_from_received_ciphertext.reach": "sat",
+          "user_byte_from_received_ciphertext.effect": "unsat"
+        },
+        "controls": {
+          "worker_substitutes_reply": {
+            "pc": "0xb05cdc",
+            "goal": "worker_reuses_completed_frame.effect",
+            "counterexample": "sat"
+          },
+          "decrypts_private_instead_of_wire": {
+            "pc": "0xb08034",
+            "goal": "channel_opens_completed_frame.effect",
+            "counterexample": "sat"
+          },
+          "header_uses_full_length_as_offset": {
+            "pc": "0xb06494",
+            "goal": "header_next_recv.effect",
+            "counterexample": "sat"
+          },
+          "host_order_header": {
+            "pc": "0xb064c0",
+            "goal": "framed_length.guard",
+            "counterexample": "sat"
+          },
+          "wrong_socket_pointer": {
+            "pc": "0xb064fc",
+            "goal": "body_next_recv.effect",
+            "counterexample": "sat"
+          },
+          "advance_from_total_not_prefix": {
+            "pc": "0xb06510",
+            "goal": "body_finish.guard",
+            "counterexample": "sat"
+          },
+          "publish_zero_frame_size": {
+            "pc": "0xb06520",
+            "goal": "frame_returns_extent.effect",
+            "counterexample": "sat"
+          },
+          "read_fd_from_adjacent_handle": {
+            "pc": "0xb0f3e4",
+            "goal": "socket_uses_owner.effect",
+            "counterexample": "sat"
+          },
+          "clear_input_in_place": {
+            "pc": "0xb0e194",
+            "goal": "private_to_first_clear.effect",
+            "counterexample": "sat"
+          },
+          "second_clear_at_nine": {
+            "pc": "0xb0e1b4",
+            "goal": "private_to_second_clear.effect",
+            "counterexample": "sat"
+          },
+          "include_last_budget_byte": {
+            "pc": "0xb0e254",
+            "goal": "private_to_utf8.effect",
+            "counterexample": "sat"
+          },
+          "drop_final_user_byte": {
+            "pc": "0xb0e258",
+            "goal": "private_to_utf8.effect",
+            "counterexample": "sat"
+          }
+        }
+      },
+      "callees": {
+        "public_open_checks": 120,
+        "detached_verdict_sha256": "d4113b0f65a186e9004337c54d8a74dda5c4f1de42b975a060e70906447da463",
+        "chat_input_pc": "0xb0b57c"
+      },
+      "sessions": [
+        {
+          "cpu": "max",
+          "case": "empty_user",
+          "endpoint": "chat",
+          "wire_sha256": "2b3b232abae53fabe80aac1ca16b6a3a548eea373f52fa1bbc4dbf1a7f6e0e1d",
+          "fixture_plaintext_sha256": "e5cd5298959196c780e4ef77100867af3a4538dfa3c3a444b81976af83f8b878",
+          "wire_bytes": 33,
+          "syscall_requested": [
+            4,
+            3,
+            33,
+            26
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            26
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "user",
+          "endpoint": "chat",
+          "wire_sha256": "e6a83acf4bf8e690a778e703e37164f4ff9f0cceb23cdc6ec397cacef65382f6",
+          "fixture_plaintext_sha256": "06b435c7cc796ad8c8d4d1bedbf8eea51108728143fbb69573e146b2c276c4c6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "blocks",
+          "endpoint": "chat",
+          "wire_sha256": "96bfd6f35c94ea203fd78bc7bf1684fa36a590685924611396298975924c7feb",
+          "fixture_plaintext_sha256": "5ef194e26bcfb66c2838c8e6f99770fb8f5701550c6ce3b7d20924c2a2eb26b7",
+          "wire_bytes": 252,
+          "syscall_requested": [
+            4,
+            3,
+            252,
+            245
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            245
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "maximum",
+          "endpoint": "chat",
+          "wire_sha256": "521595fdc5826c59a8ba0d95dce46d0dbaa62649895e862baf30d19620cfed1b",
+          "fixture_plaintext_sha256": "1b45ad4678ab615570bb21e6812157430ccb92bf57705e64e27acf048f464558",
+          "wire_bytes": 16417,
+          "syscall_requested": [
+            4,
+            3,
+            16417,
+            16410
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            16410
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "invalid_utf8",
+          "endpoint": "utf8_error",
+          "wire_sha256": "2e9047053ef9cc13c0c290da357feedf0269a72c7f50bac6d26ac65fe14b8ba9",
+          "fixture_plaintext_sha256": "c312f846c0e53c7d26529c911c478019bfbb0825208603f6b627d20980c9c4f1",
+          "wire_bytes": 37,
+          "syscall_requested": [
+            4,
+            3,
+            37,
+            30
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            30
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_magic",
+          "endpoint": "producer_header",
+          "wire_sha256": "7590d657a099b83d8a4c9c47ed665fa31d0e7a88e6c2053d0b2006fce8be55f7",
+          "fixture_plaintext_sha256": "a764754404b76af1efa882a64cd5f09f28dd7c0aa7bcae778e07788c6f7c4b80",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_budget",
+          "endpoint": "producer_header",
+          "wire_sha256": "4148658632519b06f1efd2b6d15adc52062b2fdca75672864303d41c244d253a",
+          "fixture_plaintext_sha256": "da8bd0023e0de85a589aef347e3cf299da103e6f5202cb04967387cafbd401b6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_type",
+          "endpoint": "outer_type",
+          "wire_sha256": "8257f193931173ab8881d79d5eee5fba96f57db5fb0df865ba4ad204ff39b956",
+          "fixture_plaintext_sha256": "e2eb1d6b971a79920ab85f34f51a1a7a6a7c55ec618004beeed2f6975811f42d",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "bad_tag",
+          "endpoint": "auth_error",
+          "wire_sha256": "02610e5276c58d663654477a08a91d84e1a8445c871b0cdc64289107c471cd2c",
+          "fixture_plaintext_sha256": "671dcdf695acec57fce6b7cecfc4ef919d19c9f026b56ff3d29fc03e7e991c07",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "wrong_key",
+          "endpoint": "auth_error",
+          "wire_sha256": "d9e67f39297aa120c9d27e724d154c8d612293591cc67a6b796bc91dc7d5334f",
+          "fixture_plaintext_sha256": "1c2ea7dedabbebc2c9d80351668f15029b5b735510886856649442ffb50c8e39",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "frame_eof",
+          "endpoint": "frame_error",
+          "wire_sha256": "77478e0998d2f41f1dba3ca0c16f2ff97e4c852ea96e3ef041c577c15e4fa891",
+          "fixture_plaintext_sha256": "2d1c7c6ef46b1e652989e891badf6b41293d1f1f39a61733ad3189a5c2d19ba6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            0
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "max",
+          "case": "worker_length",
+          "endpoint": "worker_length",
+          "wire_sha256": "75122dacb61f10c01b0cb00cc9eafa87e867ef1284dddc015ae31f037c84d431",
+          "fixture_plaintext_sha256": "8381a226a337c7a14f166135ca00a8c06771a616766f7afb63a4fe252f9c659e",
+          "wire_bytes": 24,
+          "syscall_requested": [
+            4,
+            3,
+            24,
+            17
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            17
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "empty_user",
+          "endpoint": "chat",
+          "wire_sha256": "2b3b232abae53fabe80aac1ca16b6a3a548eea373f52fa1bbc4dbf1a7f6e0e1d",
+          "fixture_plaintext_sha256": "e5cd5298959196c780e4ef77100867af3a4538dfa3c3a444b81976af83f8b878",
+          "wire_bytes": 33,
+          "syscall_requested": [
+            4,
+            3,
+            33,
+            26
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            26
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "user",
+          "endpoint": "chat",
+          "wire_sha256": "e6a83acf4bf8e690a778e703e37164f4ff9f0cceb23cdc6ec397cacef65382f6",
+          "fixture_plaintext_sha256": "06b435c7cc796ad8c8d4d1bedbf8eea51108728143fbb69573e146b2c276c4c6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "blocks",
+          "endpoint": "chat",
+          "wire_sha256": "96bfd6f35c94ea203fd78bc7bf1684fa36a590685924611396298975924c7feb",
+          "fixture_plaintext_sha256": "5ef194e26bcfb66c2838c8e6f99770fb8f5701550c6ce3b7d20924c2a2eb26b7",
+          "wire_bytes": 252,
+          "syscall_requested": [
+            4,
+            3,
+            252,
+            245
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            245
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "maximum",
+          "endpoint": "chat",
+          "wire_sha256": "521595fdc5826c59a8ba0d95dce46d0dbaa62649895e862baf30d19620cfed1b",
+          "fixture_plaintext_sha256": "1b45ad4678ab615570bb21e6812157430ccb92bf57705e64e27acf048f464558",
+          "wire_bytes": 16417,
+          "syscall_requested": [
+            4,
+            3,
+            16417,
+            16410
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            16410
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "invalid_utf8",
+          "endpoint": "utf8_error",
+          "wire_sha256": "2e9047053ef9cc13c0c290da357feedf0269a72c7f50bac6d26ac65fe14b8ba9",
+          "fixture_plaintext_sha256": "c312f846c0e53c7d26529c911c478019bfbb0825208603f6b627d20980c9c4f1",
+          "wire_bytes": 37,
+          "syscall_requested": [
+            4,
+            3,
+            37,
+            30
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            30
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_magic",
+          "endpoint": "producer_header",
+          "wire_sha256": "7590d657a099b83d8a4c9c47ed665fa31d0e7a88e6c2053d0b2006fce8be55f7",
+          "fixture_plaintext_sha256": "a764754404b76af1efa882a64cd5f09f28dd7c0aa7bcae778e07788c6f7c4b80",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_budget",
+          "endpoint": "producer_header",
+          "wire_sha256": "4148658632519b06f1efd2b6d15adc52062b2fdca75672864303d41c244d253a",
+          "fixture_plaintext_sha256": "da8bd0023e0de85a589aef347e3cf299da103e6f5202cb04967387cafbd401b6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_type",
+          "endpoint": "outer_type",
+          "wire_sha256": "8257f193931173ab8881d79d5eee5fba96f57db5fb0df865ba4ad204ff39b956",
+          "fixture_plaintext_sha256": "e2eb1d6b971a79920ab85f34f51a1a7a6a7c55ec618004beeed2f6975811f42d",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "bad_tag",
+          "endpoint": "auth_error",
+          "wire_sha256": "02610e5276c58d663654477a08a91d84e1a8445c871b0cdc64289107c471cd2c",
+          "fixture_plaintext_sha256": "671dcdf695acec57fce6b7cecfc4ef919d19c9f026b56ff3d29fc03e7e991c07",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "wrong_key",
+          "endpoint": "auth_error",
+          "wire_sha256": "d9e67f39297aa120c9d27e724d154c8d612293591cc67a6b796bc91dc7d5334f",
+          "fixture_plaintext_sha256": "1c2ea7dedabbebc2c9d80351668f15029b5b735510886856649442ffb50c8e39",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            33
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "frame_eof",
+          "endpoint": "frame_error",
+          "wire_sha256": "77478e0998d2f41f1dba3ca0c16f2ff97e4c852ea96e3ef041c577c15e4fa891",
+          "fixture_plaintext_sha256": "2d1c7c6ef46b1e652989e891badf6b41293d1f1f39a61733ad3189a5c2d19ba6",
+          "wire_bytes": 40,
+          "syscall_requested": [
+            4,
+            3,
+            40,
+            33
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            0
+          ],
+          "accepted_fd": 6
+        },
+        {
+          "cpu": "cortex-a53",
+          "case": "worker_length",
+          "endpoint": "worker_length",
+          "wire_sha256": "75122dacb61f10c01b0cb00cc9eafa87e867ef1284dddc015ae31f037c84d431",
+          "fixture_plaintext_sha256": "8381a226a337c7a14f166135ca00a8c06771a616766f7afb63a4fe252f9c659e",
+          "wire_bytes": 24,
+          "syscall_requested": [
+            4,
+            3,
+            24,
+            17
+          ],
+          "syscall_returned": [
+            1,
+            3,
+            7,
+            17
+          ],
+          "accepted_fd": 6
+        }
+      ]
+    }
+  ],
+  "source_inputs_sha256": {
+    "proof/model-decoder/check_accepted_request.py": "11b85392a05a2fba0185b074227b1731909b6f12387e8a14144ae755ea247041",
+    "proof/model-decoder/accepted_request_machine.py": "bdbab601a7f53b6918678a211363a5d6ee0df83cca334fccb6dd0dfca5f30270",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/accepted_request_fixture.S": "7898e11ef5555133990c3e3eeb489fa5149d5b04ed4858d1d3074b7810b53127",
+    "proof/model-decoder/check_accepted_socket.py": "ed1c219e57d064209df531ea630b4957f911588ea0438e9a6fbf1b5b0a845b8a",
+    "proof/model-decoder/accepted_socket_machine.py": "e165b641f4ab49ee427c1c78ecc8088c2ca7150ab610257487b20ad07b8a22f2",
+    "proof/model-decoder/accepted-socket-layout.json": "09918215aae5284e298a9e840d9e7ffd96d737676b1c6c11bc3ce9e5ded0698b",
+    "proof/model-decoder/accepted-socket-evidence.json": "8dffe5dace484e51e6ac2c0aded0ffa9f51b515aa1f848f78d361978faca116b",
+    "proof/model-decoder/check_transport_open.py": "9262272a19eb217e61d1c43dc8e986ac69e0f4629427d054127da96c05cc11ee",
+    "proof/model-decoder/check_transport_open_verdict.py": "d82a349aa3ef67915b087f01d40668010a533a8f9546278836d5a774caf99ae2",
+    "proof/model-decoder/transport-open-evidence.json": "6070e423b226ffe60d782da4273e2d5e97456afb60df3c381215242ac71fdab0",
+    "proof/model-decoder/transport-open-verdict-evidence.json": "63921c8bfafb88ddc4c8b891f53bcd7f3da5ae40810283b385bdbbafeb3f7aa0",
+    "proof/model-decoder/check_encrypted_channel.py": "3f6fe5a066e4400590c6c55dba17b571ce43c06313d338aafdb5ff93372da338",
+    "proof/model-decoder/service_channel_handoff.py": "d6950663a7da3ea8932e22dcdf62cfb5cc024950b486ce2ec7d39ce9c2337bfa",
+    "proof/model-decoder/encrypted-chat-evidence.json": "75c096f932de13f32d03afbe2594482d8661fff2c0424c2a574e3ba5c6da01fa",
+    "proof/model-decoder/check_chat_input_pipeline.py": "29ec4fd0065aa523e6528a8c9a02db86b84473a636837b124bd6247e9a4da235",
+    "proof/model-decoder/chat-input-pipeline-evidence.json": "2c637412e6554023244f1a20031aae04fa6835c3256219154d79a8b13beaefe8",
+    "proof/model-decoder/chat_input_handoff.py": "1bed4c95bd3bb9748d9b1e56da3a241c1d36edce49eb26a895db1cac069a6c1e",
+    "proof/model-decoder/format_machine.py": "d3ea1d6130150753cc0e8b21c1940e4b39cc591b9bf9ca82bfb5ddaee51c998e",
+    "proof/model-decoder/prefill_machine.py": "2f703c4cca8999e0c7ccb0a217e87bbee1f361d45b49cba14843a53c606e3401",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/check_response_record.py": "197c556844b9c1571e4a56c2de7e3cc29242abb392ba46cb74c5ed6b3ec6aeec",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "proof/model-decoder/chat_format_cuts.py": "258ad8fa68524fb69dd6867cd592f9228c48fd159636f7417a883da1937e060b",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b"
+  },
+  "tools_sha256": {
+    "solver": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+  },
+  "capstone": "5.0.6",
+  "cryptography": "50.0.0"
+}

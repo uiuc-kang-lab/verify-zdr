@@ -1,0 +1,82 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "evidence_offset": 176,
+  "executable_erasure_sha256": {
+    "attestation_acceptance::verify_observed": "6ec21a14ccaa33c30ab646ec6acc3eae9f1bf207c29dc456aabeaf78444ef5e1",
+    "attestation_path::parse_extensions": "7df3e78b674ffcb35a8fdc6f3cb4a6bf09efb490b334dcb36133619ab9b417b2",
+    "attestation_path::scalar_bytes": "4efee0ec2b46e0689359d4d040dc67d95db26f2021d5b53ae54c8469db1efcf5",
+    "client::approve": "cb0c5a707d336eb90bce8fdfde5c1debb5f3dd5fea8f48eb5c51ef1e8d345f6f",
+    "nitro_client::verify_claims": "f210db887cf3dace7aee1fab50d6261f0115895158d0c9a6dcd44c1e546b0247",
+    "nitro_client::verify_claims_at": "8bf1be1cc5050bf6fe5762ce218e9bf422aca894568cb102a6d116b0f2605b97",
+    "nitro_client::verify_evidence": "01ef4999acef3b232645618478b9ceb03e969fe3a6e777c5795c7d1ac293259a",
+    "offer_qualification::verify_decoded": "2016e91138b8e72af0b47b21142a659b5837616eed6aee2976c2551e42e53d1d"
+  },
+  "inputs_sha256": {
+    "proof/client-approval-query-origin/binding.py": "fbc186289e8fec446835c61e5c305f4046b9b4d34697e9368ab0d6ebfa418144",
+    "proof/client-approval-query-origin/check.py": "242311dcc048810d1cbdebb027faa22d1287df33875c2ad8fd30c7ff9458dbc8",
+    "proof/client-approval-query-origin/origin.rs": "765341a580e8983f44c89cf612c7c9c6563802f73c2311e27af81d107c11f911",
+    "proof/client-approval-query-origin/overlays.py": "54a57ddf81527a01faa7d980c291d6ab0e92929f42314108cbd2942ff454e1be",
+    "proof/client-approval-query-origin/stage.py": "b9e11dd0649c1e8032c48e87400d89ab8d4574a0119fdcc964fbe5911c612208",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-qualification/offer.rs": "cf1b994f751d8472b514b087cfb610b61d48137ea5438b5ed0aaddfc4546516c",
+    "proof/offer-verifier-queries/erasure.py": "23a2472eb7d52ea57f29d788a89119a2bf9d4bfc2d6484d74f440e646037d258",
+    "tee/boundary/src/attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "tee/nitro/examples/verify-public-offer/approval.rs": "9c40731f2408150fd24769db73cf7914dfd3d53ad4bfcf34303b93f87a38651a"
+  },
+  "observes_one_successful_invocation": true,
+  "parents_sha256": {
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb",
+    "proof/offer-verifier-queries/evidence.json": "9d3fcedc295a56ba2e5d2d1cee3207a3bdd574ea67080352af2d5770357582b1"
+  },
+  "pinned_root_for_qualified_entry": true,
+  "qualified_entry": "offer_qualification::verify_decoded_observed",
+  "qualified_entry_starts_after_policy_decoding": true,
+  "reuses_actual_verifier_result": true,
+  "same_document_for_approved_claims_and_queries": true,
+  "schema": 1,
+  "semantic_controls": {
+    "attach the returned claims to empty evidence": [
+      "postcondition not satisfied"
+    ],
+    "different clock return": [
+      "postcondition not satisfied"
+    ],
+    "exchange PCR output for report data": [
+      "assertion failed"
+    ],
+    "receipt uses the wrong query history": [
+      "assertion failed"
+    ],
+    "use the challenge as the responder key": [
+      "assertion failed"
+    ]
+  },
+  "source_entry": "client::approve_observed",
+  "staged_modules_sha256": {
+    "attestation_acceptance": "daf2665094d41ccfa7f18047ee904d80b9c707057254448e338c55a8a29b4cec",
+    "attestation_path": "2b96ab5ab912cff5487e3b058d570ae71dfe5a603acdd3f841e362bf806caff1",
+    "client": "207ca476b8f7188850473c9f49d7033cfe976f4c7c9eead4f6e1a5be387d1130",
+    "client_approval_query_origin": "765341a580e8983f44c89cf612c7c9c6563802f73c2311e27af81d107c11f911",
+    "lib": "27018216ec9fdfc4bde273af8df402e55e9b3bdc0d65f2a3c54f90e28b070a81",
+    "nitro_client": "f30f74ef36ba50eac4b354d8266570470a6f34ba2270cd44d66df4967e6ac243",
+    "offer_qualification": "f4098da28da3f16aa9b869ef7dee51f28df3e8218b7b242369e83baf5dc265a6"
+  },
+  "strict_verus_obligations": 750,
+  "theorems": [
+    "same_document",
+    "from_claims",
+    "occurrence",
+    "approved",
+    "bind_approval",
+    "qualified"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

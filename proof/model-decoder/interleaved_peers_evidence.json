@@ -1,0 +1,1845 @@
+{
+  "cleanup_observations": [
+    "0xb05da8",
+    "0xb05dec",
+    "0xb05d44"
+  ],
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "input_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/client_initiate_record_vectors.S": "4460678523688ca8f7376776d6aced6bff6eab690433954ea7a987c32372ed98",
+    "experiments/static-sha256/responder-initial-layout.json": "05044fa616ae0039e31be82ae16d69d5e8e62fd8c3e4bfdea2aa8c16b34a91b1",
+    "proof/model-decoder/accepted-socket-layout.json": "09918215aae5284e298a9e840d9e7ffd96d737676b1c6c11bc3ce9e5ded0698b",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/client_second_socket.S": "a20fc13dc1c83b001a4432232479c677e353c5a2e908e17aecaf3bdad2762381",
+    "proof/model-decoder/client_second_vectors.py": "df4e2304f245a165ead4c3e0ab476aa48bcc926b40e10f2feb5a9c5013dd39fb",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/encrypted_chat_fixture.S": "616cbc1ca78a3e386caeb24f12955c3f31f1036d01aea895f3f70eea0e2c2778",
+    "proof/model-decoder/finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49",
+    "proof/model-decoder/framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/paired_client_request.S": "1f7ece74144cb242128ffd018d762322927a81ad31d18145ab9418fd46ae9cea",
+    "proof/model-decoder/paired_worker.S": "22fd574212ee183a06073eb2b2124ab4f71b4f985b1c0b0be0542e6353ab9b6b",
+    "proof/model-decoder/responder-owner-client-layout.json": "bcfc117bb7aabfd12cb94573436eb51dafe699a0c9af269ff7023780a237f7c6",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/second_flight_ingress_runtime.S": "c3422d2e435b4b8d3e4a5039e714368993527d6712e44f76167e2877bcc2b235",
+    "proof/model-decoder/second_flight_ingress_vectors.py": "349e9e0cf46d96cd093dee90da8e6924edd28d490895354b244697215bd40c3b",
+    "proof/model-decoder/service_receipt_vectors.py": "550a7edeb5025626fae6800f3ddc6633c4e534eb38b256013db5094e6873a738"
+  },
+  "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "schedules": {
+    "cortex-a53": {
+      "cross-receipt": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 126
+            },
+            "frame_sha256": {
+              "first": "4bb2e9ab551ef38cc177b42bb9f698563a658943aa394e855ce89318358f444f",
+              "receipt": "a519129905efb3fc12cdd2def38650116a98bd703f484cd2d6d6a5882daaedae",
+              "request": "a556d634f76219194f2a0d2c30c968bb4bf943e35b186088e94ab3b7f9d5e598",
+              "response": "9f14d35787918a569476cbbd2eb97bbd9e8c5ab3b329de397f7e94849d028f4a",
+              "second": "3aa3037f889f54df44afce92181e15f5c9cf597672f5df907bdcfa321e95eb5d"
+            },
+            "private_response_hex": "02000000000000000001",
+            "service_socket_bytes": {
+              "recvfrom": 126,
+              "sendto": 82
+            },
+            "service_verdict": "04"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "584d29dd7cbed4975552cd2979878d7cb5408880b242e80816b968a74b325915",
+              "receipt": "73f7e79323e1815779b83fcbd1cebdcf13ff14138b0f0fb8c9b4d0061dfe844d",
+              "request": "60813255a70e47412694494d592468737ed69f65afe81ec84d7b4f1a7d8f7635",
+              "response": "01e18770fa186ac7df38eb6f96ce9cf31f2eaf8ce3a59c4d0ddb1bad4099dbdf",
+              "second": "963182671c478785bfcafbf6865434bec566ebd12e57cb2c58ad03fef269d970"
+            },
+            "private_response_hex": "02000000000000000002",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 82
+            },
+            "service_verdict": "04"
+          }
+        },
+        "relay": [
+          {
+            "frame": "0000003072e31993f409e4a5d7e1912ae3cf7affc21bc985bd33fece3fcf03df3474df3fb890d470d4f647103d3f4443d030ee52",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "00000030aecc24ee04f5d691beb4e45484252325f9de8f4691e49da167a12994976ddd4125330c50d90ce53b9baa91c33e48acb2",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000030dd077b3723e5f794ab8d774598a1bb9fbeee942c47dce5d137bb6cac9fff9f77b53e5df60e59463e2cbf28d1466f6953",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030fd492c447ac30462e512d08c2af6c2833a0f6815418f3d88b7705f981aed3e65a729c629df8549ea9219642c8cf217f0",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fe7bd4e5e3ba329e779d0756d8e81e5923233e158f117579af5eaa1e4e44a2d20f4685f477c3d19cd23e38a93626e17",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "0000002248f8cd6474ec56c1aabf619d5dee99facc73c3b7881aa280bde13e1ad728dc9162fa",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001ad441058cdb11fda3a200465203dce344820761a956f50987fd6d",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001abb4ea58b4af971dc3e8dfaccb772443d582107871078af936e8a",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000002004cdecb4fb3f6b661b7415cc7c0b547e7d2ba1e318a7373d82eb5ea5770469cd",
+            "phase": "receipt",
+            "read": "original"
+          },
+          {
+            "frame": "00000020fe87b4b348904ed284a317d96ae1bda8abbeb1da01b656d5b17bb9ea09bd815b",
+            "phase": "receipt",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "original",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "framed",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "cross-response": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 90
+            },
+            "frame_sha256": {
+              "first": "dd7a534ea1168fcc62fcfefa79e404b5824e42ac5631625407611ab6c7ad0f7e",
+              "request": "830aec2912a519fcd37e574fdb61c6a5a5f8f4c062e9a028732371d5ff038de3",
+              "response": "f16b37b2fc005cfdf68af042ac3322c00d9e8655180f1a8f2bc03f1a1bdcb5db",
+              "second": "fcd8576bb6ae088de1cc9c1c4a1976257e3afbcfd7fb7b4aa0a5db78c82c8cda"
+            },
+            "private_response_hex": null,
+            "service_socket_bytes": {
+              "recvfrom": 90,
+              "sendto": 82
+            },
+            "service_verdict": "03"
+          },
+          "original": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 103
+            },
+            "frame_sha256": {
+              "first": "4bca5a10e3ae81d953a8fe7e31e9be0e6f957d75c948413e5b1cd06a5b05a152",
+              "request": "8c4ebd3e3cc39950ba643fb2cf9ab509a610120aadcc876a114d3daf9e039b61",
+              "response": "b5ed554163b6b2f0e313a0b43594b7dd5ddb4b62a8561fad039e73409ad45afb",
+              "second": "5d1dbbf18bca56668395f8ac00beda6e43e17359963143f66f9aea05ed074e12"
+            },
+            "private_response_hex": null,
+            "service_socket_bytes": {
+              "recvfrom": 103,
+              "sendto": 82
+            },
+            "service_verdict": "03"
+          }
+        },
+        "relay": [
+          {
+            "frame": "00000030262fd7ddb7e560db754e672fa71e99e914618cac93144518e9570cb49410925221b1277cb46a115bf2ddb5239c003aaa",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "00000030ad077dc44abcb44b628a7c8cfde95167c0eafe738683b5ba61815a5c3bd422238958ac7f6883744328511ff4efddb964",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "000000305e2c500377590a1bb10ed6b5d082621398f003692a6d7d4eabdfa6caa097ca0835f88123daec88f49ddd2a59aa4cb763",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030a661868ea1e8da047b7b5ea9a2d59fdd7f267e126fc66f565799ef04c632c84bd08f12ed3320f56647eb6e212f37226a",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fb32ca5873aeba720fc26ca5b36c92c20db55c5cda5151baa778463a7004da43a3f91d71f7a980e4b04be90e7d21b4f",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "000000224d52b5ee0aef068649be52f5f1e9f726648ef1640f22e838116815acfc68923fc492",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001a180c044eb837537eac347b46cd06ea8a75470801c20784f90265",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001a9e3eeee0f1e17b7195b6093911fac1dbd6745503078b17ce4e70",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "eof_to_service": "original"
+          },
+          {
+            "eof_to_service": "framed"
+          }
+        ]
+      },
+      "honest": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 126
+            },
+            "frame_sha256": {
+              "first": "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+              "receipt": "2de03b0dd07b8bf0f5889f93e6211f3a8ab73f83d624ad69a3cc422809f7dd66",
+              "request": "d75e210ecf8865bcdd91ecc260c1e491e4aef0f9d451288c5340771385f17774",
+              "response": "8c7a183a83e5b5bdbc85462e9962351cf0ab9526194120b429d0341241a602c4",
+              "second": "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753"
+            },
+            "private_response_hex": "02000000000000000001",
+            "service_socket_bytes": {
+              "recvfrom": 126,
+              "sendto": 82
+            },
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+              "receipt": "14beccecd64bbab9291e56a4ffd12db26dc74fb8c9ee75b10fb4da3498e6368b",
+              "request": "ff99a9169c864ce374d14cd4e4dc8d212a29caeab8a3adcfa93dd1c61eb58781",
+              "response": "e5a554af277565b2feb138c6cd0b91a5bc47d0fae09ff832f0ac6a489d5c0080",
+              "second": "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8"
+            },
+            "private_response_hex": "02000000000000000002",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 82
+            },
+            "service_verdict": "ff"
+          }
+        },
+        "relay": [
+          {
+            "frame": "0000003089ed6af1b88a103aa20bd4c2c9e6b09c9cb6f4ccae0a93dc9de77eb7168f8664d09f9b961bb17d1439b9a42b55521494",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "000000307bb159011d40d63cec37dfac8acfbdf31dd5b7f78d8c1ae763ee5af2fd4c0519335e7b6454f4566b41fee28edf472e34",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fbbbe295d10ad018187a7746d4bd6b910b333bb7a52a17d5fea3ae45f3d85030490408f13fbdc67be10be96f2fbd4ba",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "000000222fba28a51eaa3c06772dabd43083372dd1571ea5a25b4d2ffa8c0ee01fe5220c866c",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001a1a4b0d3e256c4584d5acd3477840a846091d4bfaa516f209b90b",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001add9bfdf2df5b62a77b26ce7c075b98b21e75f22c989ff9018066",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "00000020c624f50bc761f508476043d5ad7b3e9bdc67a5cdf6f65a86da647caef278e058",
+            "phase": "receipt",
+            "read": "original"
+          },
+          {
+            "frame": "0000002016984d32c168496d18ad786c294921a71167ca2a45dff1e6a822af26b2fecf63",
+            "phase": "receipt",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "max": {
+      "cross-receipt": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 126
+            },
+            "frame_sha256": {
+              "first": "4bb2e9ab551ef38cc177b42bb9f698563a658943aa394e855ce89318358f444f",
+              "receipt": "a519129905efb3fc12cdd2def38650116a98bd703f484cd2d6d6a5882daaedae",
+              "request": "a556d634f76219194f2a0d2c30c968bb4bf943e35b186088e94ab3b7f9d5e598",
+              "response": "9f14d35787918a569476cbbd2eb97bbd9e8c5ab3b329de397f7e94849d028f4a",
+              "second": "3aa3037f889f54df44afce92181e15f5c9cf597672f5df907bdcfa321e95eb5d"
+            },
+            "private_response_hex": "02000000000000000001",
+            "service_socket_bytes": {
+              "recvfrom": 126,
+              "sendto": 82
+            },
+            "service_verdict": "04"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "584d29dd7cbed4975552cd2979878d7cb5408880b242e80816b968a74b325915",
+              "receipt": "73f7e79323e1815779b83fcbd1cebdcf13ff14138b0f0fb8c9b4d0061dfe844d",
+              "request": "60813255a70e47412694494d592468737ed69f65afe81ec84d7b4f1a7d8f7635",
+              "response": "01e18770fa186ac7df38eb6f96ce9cf31f2eaf8ce3a59c4d0ddb1bad4099dbdf",
+              "second": "963182671c478785bfcafbf6865434bec566ebd12e57cb2c58ad03fef269d970"
+            },
+            "private_response_hex": "02000000000000000002",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 82
+            },
+            "service_verdict": "04"
+          }
+        },
+        "relay": [
+          {
+            "frame": "0000003072e31993f409e4a5d7e1912ae3cf7affc21bc985bd33fece3fcf03df3474df3fb890d470d4f647103d3f4443d030ee52",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "00000030aecc24ee04f5d691beb4e45484252325f9de8f4691e49da167a12994976ddd4125330c50d90ce53b9baa91c33e48acb2",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000030dd077b3723e5f794ab8d774598a1bb9fbeee942c47dce5d137bb6cac9fff9f77b53e5df60e59463e2cbf28d1466f6953",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030fd492c447ac30462e512d08c2af6c2833a0f6815418f3d88b7705f981aed3e65a729c629df8549ea9219642c8cf217f0",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fe7bd4e5e3ba329e779d0756d8e81e5923233e158f117579af5eaa1e4e44a2d20f4685f477c3d19cd23e38a93626e17",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "0000002248f8cd6474ec56c1aabf619d5dee99facc73c3b7881aa280bde13e1ad728dc9162fa",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001ad441058cdb11fda3a200465203dce344820761a956f50987fd6d",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001abb4ea58b4af971dc3e8dfaccb772443d582107871078af936e8a",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000002004cdecb4fb3f6b661b7415cc7c0b547e7d2ba1e318a7373d82eb5ea5770469cd",
+            "phase": "receipt",
+            "read": "original"
+          },
+          {
+            "frame": "00000020fe87b4b348904ed284a317d96ae1bda8abbeb1da01b656d5b17bb9ea09bd815b",
+            "phase": "receipt",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "original",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "framed",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "cross-response": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 90
+            },
+            "frame_sha256": {
+              "first": "dd7a534ea1168fcc62fcfefa79e404b5824e42ac5631625407611ab6c7ad0f7e",
+              "request": "830aec2912a519fcd37e574fdb61c6a5a5f8f4c062e9a028732371d5ff038de3",
+              "response": "f16b37b2fc005cfdf68af042ac3322c00d9e8655180f1a8f2bc03f1a1bdcb5db",
+              "second": "fcd8576bb6ae088de1cc9c1c4a1976257e3afbcfd7fb7b4aa0a5db78c82c8cda"
+            },
+            "private_response_hex": null,
+            "service_socket_bytes": {
+              "recvfrom": 90,
+              "sendto": 82
+            },
+            "service_verdict": "03"
+          },
+          "original": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 103
+            },
+            "frame_sha256": {
+              "first": "4bca5a10e3ae81d953a8fe7e31e9be0e6f957d75c948413e5b1cd06a5b05a152",
+              "request": "8c4ebd3e3cc39950ba643fb2cf9ab509a610120aadcc876a114d3daf9e039b61",
+              "response": "b5ed554163b6b2f0e313a0b43594b7dd5ddb4b62a8561fad039e73409ad45afb",
+              "second": "5d1dbbf18bca56668395f8ac00beda6e43e17359963143f66f9aea05ed074e12"
+            },
+            "private_response_hex": null,
+            "service_socket_bytes": {
+              "recvfrom": 103,
+              "sendto": 82
+            },
+            "service_verdict": "03"
+          }
+        },
+        "relay": [
+          {
+            "frame": "00000030262fd7ddb7e560db754e672fa71e99e914618cac93144518e9570cb49410925221b1277cb46a115bf2ddb5239c003aaa",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "00000030ad077dc44abcb44b628a7c8cfde95167c0eafe738683b5ba61815a5c3bd422238958ac7f6883744328511ff4efddb964",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "000000305e2c500377590a1bb10ed6b5d082621398f003692a6d7d4eabdfa6caa097ca0835f88123daec88f49ddd2a59aa4cb763",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030a661868ea1e8da047b7b5ea9a2d59fdd7f267e126fc66f565799ef04c632c84bd08f12ed3320f56647eb6e212f37226a",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fb32ca5873aeba720fc26ca5b36c92c20db55c5cda5151baa778463a7004da43a3f91d71f7a980e4b04be90e7d21b4f",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "000000224d52b5ee0aef068649be52f5f1e9f726648ef1640f22e838116815acfc68923fc492",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001a180c044eb837537eac347b46cd06ea8a75470801c20784f90265",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001a9e3eeee0f1e17b7195b6093911fac1dbd6745503078b17ce4e70",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "eof_to_service": "original"
+          },
+          {
+            "eof_to_service": "framed"
+          }
+        ]
+      },
+      "honest": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 126
+            },
+            "frame_sha256": {
+              "first": "8edf335732f0628ae57787783b33e5dd11347eeee45f803177fbe212b91e34d6",
+              "receipt": "2de03b0dd07b8bf0f5889f93e6211f3a8ab73f83d624ad69a3cc422809f7dd66",
+              "request": "d75e210ecf8865bcdd91ecc260c1e491e4aef0f9d451288c5340771385f17774",
+              "response": "8c7a183a83e5b5bdbc85462e9962351cf0ab9526194120b429d0341241a602c4",
+              "second": "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753"
+            },
+            "private_response_hex": "02000000000000000001",
+            "service_socket_bytes": {
+              "recvfrom": 126,
+              "sendto": 82
+            },
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "client_socket_bytes": {
+              "recvfrom": 82,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "24f84764385c072086dffa22fb58fad2082b6d19b9fad3d19299008b3ec3527f",
+              "receipt": "14beccecd64bbab9291e56a4ffd12db26dc74fb8c9ee75b10fb4da3498e6368b",
+              "request": "ff99a9169c864ce374d14cd4e4dc8d212a29caeab8a3adcfa93dd1c61eb58781",
+              "response": "e5a554af277565b2feb138c6cd0b91a5bc47d0fae09ff832f0ac6a489d5c0080",
+              "second": "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8"
+            },
+            "private_response_hex": "02000000000000000002",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 82
+            },
+            "service_verdict": "ff"
+          }
+        },
+        "relay": [
+          {
+            "frame": "0000003089ed6af1b88a103aa20bd4c2c9e6b09c9cb6f4ccae0a93dc9de77eb7168f8664d09f9b961bb17d1439b9a42b55521494",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "000000307bb159011d40d63cec37dfac8acfbdf31dd5b7f78d8c1ae763ee5af2fd4c0519335e7b6454f4566b41fee28edf472e34",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fbbbe295d10ad018187a7746d4bd6b910b333bb7a52a17d5fea3ae45f3d85030490408f13fbdc67be10be96f2fbd4ba",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "000000222fba28a51eaa3c06772dabd43083372dd1571ea5a25b4d2ffa8c0ee01fe5220c866c",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000001a1a4b0d3e256c4584d5acd3477840a846091d4bfaa516f209b90b",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "0000001add9bfdf2df5b62a77b26ce7c075b98b21e75f22c989ff9018066",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "00000020c624f50bc761f508476043d5ad7b3e9bdc67a5cdf6f65a86da647caef278e058",
+            "phase": "receipt",
+            "read": "original"
+          },
+          {
+            "frame": "0000002016984d32c168496d18ad786c294921a71167ca2a45dff1e6a822af26b2fecf63",
+            "phase": "receipt",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "service_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "canonical_formula": "A*B*R^-1 mod M; if A=xR mod M and B=yR mod M, result=x*y*R mod M",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "decoder_library_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+  "distinct_factor_physical_top_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "failure_schedules": [
+    [
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_end"
+    ],
+    [
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_start",
+      "bn_wexpand",
+      "BN_CTX_end",
+      "BN_CTX_end"
+    ],
+    [
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_start",
+      "bn_wexpand",
+      "bn_mul_normal",
+      "BN_CTX_end",
+      "bn_from_montgomery_word",
+      "BN_CTX_end"
+    ],
+    [
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_end",
+      "BN_CTX_end"
+    ],
+    [
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "BN_CTX_start",
+      "BN_CTX_get",
+      "bn_wexpand",
+      "bn_sqr_normal",
+      "BN_CTX_end",
+      "bn_from_montgomery_word",
+      "BN_CTX_end"
+    ]
+  ],
+  "inputs_sha256": {
+    "proof/client-p384-mont-encode/check_encode.py": "5a5f46f1b3358596e50168d76d47a48a848782c3c33d0c22620a308445fc4038",
+    "proof/client-p384-mont-encode/encode.py": "fee8392040ebf8ae65a2e5a3c31f38a68eebae56bab2e71a2d9c84137d68216e",
+    "proof/client-p384-mont-short/check_short.py": "504d567ce985780115fb9b49b4c7c197fc8c195908ddf6f9d1200bee7ba0b57e",
+    "proof/client-p384-mont-short/public.c": "d5431e92c46b6029ae812ae79fa68aa7c05eb230c4630e8f077163f804680373",
+    "proof/client-p384-mont-short/short_route.py": "990e30162045ccdfdf6e5b1006558e8183bc5d023f7317ba543cd4705a7b1983",
+    "proof/client-p384-mont-short/short_vectors.py": "beb358cce499e6bf86d88e4ab6041b6adf0463085602948ff122e5c6ff86c036",
+    "proof/client-p384-mont-short/square.py": "1e1030ef565f9b7af3e25badd0d25bcf44c78060093f8e1461d33086a5b6fcbf",
+    "proof/client-p384-products/layout.py": "9a785e74d16b76468df0ba3750ae9a4b9e1a220c0eb656e8b438d475a4c6e4d7",
+    "proof/client-p384-products/words.py": "45d6d3054a3c71f2ddb93afbde3653dd465ce36f0300142d4295e84c4edbc6af",
+    "proof/client-p384-remainder/machine.py": "b21838fea1e540bf02988bd847b0d7b94fc24ce2331ec93a2d462696318496c6",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77"
+  },
+  "linked_symbols": {
+    "BN_mod_mul_montgomery": [
+      "0x3a8270",
+      48,
+      "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651"
+    ],
+    "bn_add_words": [
+      "0x3a109c",
+      244,
+      "b7ba6d1c37c084bf905196326335644061c0a529b7bfd23f6509feb288920320"
+    ],
+    "bn_from_montgomery_word": [
+      "0x3a83d4",
+      676,
+      "29f31ff7e89f60ca7cb28910779637d3f85a08efc7eed9369c24dca24d684857"
+    ],
+    "bn_mul_add_words": [
+      "0x3a0ca8",
+      252,
+      "01cae2525688086d4a5bd507a6e03b199acf9be56d2cf5cef72a5eb965081b17"
+    ],
+    "bn_mul_fixed_top": [
+      "0x3ab618",
+      584,
+      "aad3f650c52ef1d52a74e43759a606da88bdc87ef2d888c1b10c71a285f11b52"
+    ],
+    "bn_mul_mont_fixed_top": [
+      "0x3a82a0",
+      308,
+      "d4f1a1647aeaa2418e22346f02f76a7a49a89f7368840cef697780a9e3afdd88"
+    ],
+    "bn_mul_normal": [
+      "0x3aaffc",
+      336,
+      "eda8297f0e46e9a61447deb922969929d77a66c1bb97a3a58db4d72cf0e2a80a"
+    ],
+    "bn_mul_words": [
+      "0x3a0da4",
+      208,
+      "d271901a0759453a1c7c08daf74ac2c9da073d637cad5d35f06b18ab6f21848f"
+    ],
+    "bn_sqr_comba4": [
+      "0x3a2198",
+      380,
+      "79359ed2cfd6cd4b0fc9f7505be554ae61b3af3b58b4752e24bd1abc944cce52"
+    ],
+    "bn_sqr_fixed_top": [
+      "0x3adc0c",
+      408,
+      "46b044aa4276583d0f3dad89d8d581a1fe04c5ec48f87ecd39f828d5ff28b4d1"
+    ],
+    "bn_sqr_normal": [
+      "0x3adda4",
+      244,
+      "5fee36451438e63c9ac3965aaf1964dc0b72d695623783ea87e49a93262c0af5"
+    ],
+    "bn_sqr_words": [
+      "0x3a0e74",
+      140,
+      "19b494305a44981a90208a13a587c35d0cde498f7498748ec69153e0835593b9"
+    ],
+    "ossl_ec_GFp_mont_field_mul": [
+      "0x3cc888",
+      92,
+      "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25"
+    ],
+    "ossl_ec_GFp_mont_field_sqr": [
+      "0x3cc8e4",
+      88,
+      "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631"
+    ]
+  },
+  "native": {
+    "calls": 1584,
+    "input_sha256": "83002987fb1dbd00b7a158fe06b00da5e3ad67f90f02048dedca436f37aee6ec",
+    "output_sha256": "9394255887c2a8870269e37f362368e65a56d69cb49be677b662ed6cf6651418",
+    "physically_zero_padded_calls": 734
+  },
+  "native_tool_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "ordinary_product_body_instructions_by_positive_shape": {
+    "1x1": 31,
+    "1x2": 31,
+    "1x3": 31,
+    "1x4": 31,
+    "1x5": 31,
+    "1x6": 31,
+    "2x1": 31,
+    "2x2": 44,
+    "2x3": 44,
+    "2x4": 44,
+    "2x5": 44,
+    "2x6": 44,
+    "3x1": 31,
+    "3x2": 44,
+    "3x3": 52,
+    "3x4": 52,
+    "3x5": 52,
+    "3x6": 52,
+    "4x1": 31,
+    "4x2": 44,
+    "4x3": 52,
+    "4x4": 63,
+    "4x5": 63,
+    "4x6": 63,
+    "5x1": 31,
+    "5x2": 44,
+    "5x3": 52,
+    "5x4": 63,
+    "5x5": 73,
+    "5x6": 73,
+    "6x1": 31,
+    "6x2": 44,
+    "6x3": 52,
+    "6x4": 63,
+    "6x5": 73
+  },
+  "parents_sha256": {
+    "proof/client-p384-mont-decode/evidence.json": "5be84afd0f56e5353c58c569e42238784ce991792289870c9907b102062eac57",
+    "proof/client-p384-mont-encode/evidence.json": "718e504c2013516498acbfb713b5283ab6bc61ed04cb75936824707c386c294f"
+  },
+  "proven_distinct_object_layouts": [
+    "separate output",
+    "overwrite left",
+    "overwrite right"
+  ],
+  "proven_same_object_layouts": [
+    "separate output",
+    "overwrite source"
+  ],
+  "rejected_semantic_controls": {
+    "add_cross_terms_in_place_of_diagonal_squares": "sat, exact concrete factors",
+    "drop_a_Comba_cross_term": "sat, exact concrete factors",
+    "pass_left_source_as_reducer_scratch": "word reducer ABI",
+    "pass_other_object_as_square_destination": "word reducer ABI",
+    "store_wrong_product_top": "full scratch top, capacity or sign"
+  },
+  "retained_or_relocated_allocation_replays": 3168,
+  "routed_classes": {
+    "field/BN_mod_mul_montgomery": 156,
+    "field/bn_mul_mont_fixed_top": 156,
+    "field/ossl_ec_GFp_mont_field_mul": 156,
+    "field/ossl_ec_GFp_mont_field_sqr": 12,
+    "order/BN_mod_mul_montgomery": 156,
+    "order/bn_mul_mont_fixed_top": 156
+  },
+  "routed_successes": 792,
+  "same_source_square_tops": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "schema": 1,
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "square_body_instructions_by_positive_top": {
+    "1": 68,
+    "2": 122,
+    "3": 165,
+    "4": 95,
+    "5": 210
+  },
+  "word_reducer_old_tops": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "wrapper_distinct_instruction_addresses": 210
+}

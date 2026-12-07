@@ -1,0 +1,159 @@
+{
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "selected_client_source": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "replay": "HOL Light six-class AArch64 model; selected-client seal, native Snow entry and writer join on the checked client SHA kernel",
+  "kernel_log_sha256": "9ae61d45b81981d465bb68a652bce9b86b35b05a43389636a49b9060cca9548c",
+  "compiled_self_contained_driver_sha256": "7d0dee82de2fc86a3e46e54980e66961c544f4bbba888eac19fb761850649b9e",
+  "repository_inputs": {
+    "experiments/static-sha256/check_client_writer_native.py": "fa23dbed2775aff3f74c05e70bca4b939f12f4ebe73e8c3f8bbf8a85c523561f",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_boundaries.py": "5b8015871eb6f97b118c0f811463df5e0dbf925a07085f888391bc6e62e75846",
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "experiments/static-sha256/bounded_memory.ml": "54494a11e8898893e55176b85943d445d75d20523791dc88bba1441efb4d4d39",
+    "experiments/static-sha256/compress_frame.ml": "e9f71b1b4c02fb980bbb0f3e878ffd2ebdf087bd1bb26235c388425adf8fb1ac",
+    "experiments/static-sha256/sha256_spec.ml": "a00714cf9582e97b11fe876fbab538952aa4f83540e4f9f5c440276fbef9ed12",
+    "experiments/static-sha256/compress_digest.ml": "aa53da49b6cd27288ec759a1fe872f7809404c65547fb80b998eb9dc51dbfcf3",
+    "experiments/static-sha256/compress_blocks.ml": "b0627056e49bff22220a323c48aacc8dbf1447aed429702191193e5e813eca17",
+    "experiments/static-sha256/memcpy_value.ml": "fcb7dca8e5fd6f0db90933a051935a9018e27b06f5f31b72060b53eec62778d2",
+    "experiments/static-sha256/sha256_stream_spec.ml": "fa9e5cb3ac449f52a563270d76e1dd3f65b4900d92c47c34bc17ec7e43e28c2f",
+    "experiments/static-sha256/client_initial_sha_adapter.ml": "8d37e3380fbea60fcce9f6fe9c73a8a556707f7ca0d8e4e460b577510b102a31",
+    "experiments/static-sha256/client_initial_sha_words.ml": "39768306b31acc07d3d555434aafd8cc916a6519d668d108e2bdeb0c4202099a",
+    "experiments/static-sha256/client_writer_native.ml": "ad9b04098d0bd56b7604d7ae4a82ac5fa1b2126c546ed9f9877da1afbb35d026",
+    "experiments/static-sha256/client_writer_gate.ml": "6f594032e3b76d1ff47fc8cfdf9cfecaffa22f75271051f430a6f331fb51a9ad",
+    "experiments/static-sha256/client_sha_tag.ml": "47da4337f7c12228d88e9629d70c20bf6da6bfc78280b5a5274bef88817aeacd",
+    "experiments/static-sha256/client_writer_return.ml": "834a4cf0a4663bc8fdf3b2dfaef38723fd1e6300d36e58f1857a95be5091f0f3",
+    "experiments/static-sha256/client_writer_handoff.ml": "f73d875d12d5a357f9b3bb7380a092b6abf45088a7693aa6f7abd91419d5b345",
+    "experiments/static-sha256/client_writer_public_mix.ml": "be251d23746c3113efa4d0d443800072fa02787ac58063c2949a1dfd8489c164",
+    "experiments/static-sha256/client_writer_transcript.ml": "0a35ff0bfd21782422fb150a88ee280a711e0af074a112e1b9be5575bd62bc96",
+    "experiments/static-sha256/client_writer_contribution.ml": "12bbf763f245e387cc739959c904e28b1691887a90a940476acb53af1aecffcf",
+    "experiments/static-sha256/client_writer_layout.ml": "2d6e0afe2921eca86cfed61f7807b3b2f6cd0fa44bf31f645169134a1fc756d4",
+    "proof/native-wipe/hash_adapter.ml": "941c393793dd2fc0b59342b53dc46122b7a23bee502a0b7a1bdc5d47f3d70640",
+    "experiments/static-sha256/reset_stream.ml": "2b529ef92fb6c7a87c1234b931b34ecd909bbf6d2dbce9a0f94a77235f8817dc",
+    "experiments/static-sha256/stream_partial.ml": "fe0b121dd0a04ed135966f5479b2b197e4a8df6c1ead1f1ee7a0a251c729fa90",
+    "experiments/static-sha256/stream_input.ml": "dd68d93f20dd7c3d6bcec375385e574cbe0f2d3015b3a7291306e1a60c5e0404",
+    "experiments/static-sha256/stream_refill.ml": "d8095597ed22b933a9e7cf368b7f339751171427c6c6c60b69166ad9d3fe8788",
+    "experiments/static-sha256/stream_update.ml": "16fa9fe39d9e54b9993ea974205f923e470a7202cc32ac79b2284e775f424e51",
+    "experiments/static-sha256/sha_methods_padding.ml": "2c084ae6af31c2b05c4ff4019c4ac874f6f51acdbc40de8e2dca08cc1b223d72",
+    "experiments/static-sha256/final_padding_value.ml": "7bc6bb88d26e0bc48bd7eff17cc9f3fba7177825676b150a42f8be93e96ad023",
+    "experiments/static-sha256/result_bytes.ml": "8a25c434c1e24ff1894a2a562728c20dd44b59c351d1f68f3a8a0d302b8a9470",
+    "experiments/static-sha256/result_digest.ml": "185d256cddc1a7f0d1a26ad721cc50f7079566e00bdccc3a78d5142486c0d698",
+    "experiments/static-sha256/hash_native_result.ml": "f4401cf27971f287b90f334a3bbb6b620e1bd49f40cecf9a2926ca4a9dddc6fb",
+    "experiments/static-sha256/entry_example.ml": "5ba1f0df34bf0ad28a50a1058f01f3ed1196adb91126b665ab77f25f8674b492",
+    "experiments/static-sha256/hash_transcript_words.ml": "869063fe29254aa226d842f9739b865de32d3c598fdb22b80aff8f1ec5160913",
+    "experiments/static-sha256/hash_public_key.ml": "05ebd362eaff1a2f3d15a849d301659fd0ab8160f2451560556e59f5e64da131",
+    "experiments/static-sha256/noise_dh_caller.ml": "687174702a3337ab58893b365bc32aec0d661779de7d4cfe438d19736cae8a7a",
+    "experiments/static-sha256/noise_dh_gate.ml": "1517a4a832532f33031a55ddaebfff260d445b7ff00a4724a7397230b28ef527",
+    "experiments/static-sha256/client-initial-layout.json": "5409fcb02fee787151b46d48c37935f8f7fe00ee715e9df51a895136e13935e9",
+    "experiments/static-sha256/client-initial-sha-layout.json": "986baeb55ba11255dd8450040ef3d61f508e315510dfb0a07286d65babbfce33",
+    "experiments/static-sha256/client-writer-layout.json": "59273cf82a5306c0af9887d7978820cd2a05d226d38360cc101381d10eca0799",
+    "experiments/static-sha256/integration-layout.json": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "experiments/static-sha256/arm-model/candidate-aarch64.patch": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+    "experiments/static-sha256/arm-model/lock.json": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "experiments/static-sha256/client-snow-layout.json": "7f14fff65f203496ddc0039ee7d142a9698aa83cdaefe849be31700b8c62e48d",
+    "experiments/static-sha256/client_writer_seal_adapter.ml": "3ff6be0c25371bac0bdf880751cd07d96463ba6df0f6d290d11422c2bf8fbff7",
+    "experiments/static-sha256/client_seal_empty.ml": "db02e860715caa41f161bfdc170dea226efdfb6a3b3d4450367fe7404b42e0cc",
+    "experiments/static-sha256/client_writer_snow_call.ml": "075bdb815fb3c90125d78b21257aba00f8c4ac219b5ac2fa900fef6344e7ed68",
+    "experiments/static-sha256/client_writer_snow_return.ml": "ba4cbc065963f2b949b2496a7e856f07114868713102f40856067ae017c39f60",
+    "experiments/static-sha256/client_snow_block_zero.ml": "fbf6bab4c1a65a06b556b328d7bf42fc9330a63dd75dd3ce00d9ff6b8ce7ec7a",
+    "experiments/static-sha256/check_client_writer_seal.py": "74253c521351441112ec2e63af7225be8c5b993e6b517b412ce461314b67e34d",
+    "experiments/static-sha256/client_snow_prefix.py": "722f47d1c3a3cf6d3400efc3bf29cf5788cab66ba8bb2cbfae296ab36e240620",
+    "experiments/static-sha256/snow_decrypt_entry.ml": "de7b8f51ee5874dbacd6a57ba11179bd912ca4c653a385b00f99a3b3c8bc8b40",
+    "experiments/static-sha256/snow_encrypt_entry.ml": "9996755ecdb83fa68c38be9e482f455ff2cce7a4934da7073bcf61b50a95e08a"
+  },
+  "target_symbols": {
+    "client_write_handshake": {
+      "symbol": "_RINvNtCsbSgeWSRvq5_17confined_boundary8noise_nk15write_handshakeNtNtCsdiQ2Hg3NSmC_12confined_tee5noise10PrimitivesECsZi164Y2yG7_12nitro_client",
+      "pc": "0x3849a4",
+      "bytes": 784,
+      "sha256": "5355247110592489626b847873b4ee215b54f458989f5aefcd004d70913c521c"
+    },
+    "client_writer_seal": {
+      "symbol": "_RNvXs1_NtCsdiQ2Hg3NSmC_12confined_tee5noiseNtB5_10PrimitivesNtNtCsbSgeWSRvq5_17confined_boundary8noise_nk10Primitives4seal",
+      "pc": "0x5138c8",
+      "bytes": 228,
+      "sha256": "dee1f68dd10b5d500d094159508abf1ddcaef73758fdd5611175b90ea7e6b8c4"
+    },
+    "client_snow_cipher_set": {
+      "symbol": "_RNvXs4_NtNtCs5YlPC6bygw8_4snow9resolvers7defaultNtB5_16CipherChaChaPolyNtNtB9_5types6Cipher3set",
+      "pc": "0x514518",
+      "bytes": 12,
+      "sha256": "3b4bc34bedd6d840037c059855533bb5d6f788ccdc27a1a9ae1210b506a94a0b"
+    },
+    "client_snow_encrypt": {
+      "symbol": "_RNvXs4_NtNtCs5YlPC6bygw8_4snow9resolvers7defaultNtB5_16CipherChaChaPolyNtNtB9_5types6Cipher7encrypt",
+      "pc": "0x5149b8",
+      "bytes": 1040,
+      "sha256": "6d5061938c25fbe6aa4840c022d18849699816c4815225107fc2e6ea84a4eae2"
+    },
+    "client_stream_apply": {
+      "symbol": "_RNvYINtNtCs8qpx1juTUcl_6cipher14stream_wrapper23StreamCipherCoreWrapperINtCs5cyrIxVun8R_8chacha2010ChaChaCoreINtNtCs2olynCtASuS_7typenum4uint4UIntIB1K_IB1K_IB1K_NtB1M_5UTermNtNtB1O_3bit2B1ENtB2N_2B0EB2L_EB31_EEENtNtB7_6stream12StreamCipher15apply_keystreamCs5YlPC6bygw8_4snow.llvm.4152590107378364808",
+      "pc": "0x51736c",
+      "bytes": 908,
+      "sha256": "d0de7c61265b00a30628808ad0e4136a11982551f889c23dde55242b34bd3dbe"
+    },
+    "memcpy": {
+      "symbol": "memcpy",
+      "pc": "0x56c2f0",
+      "bytes": 396,
+      "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    }
+  },
+  "retirement_literals": {
+    "cipher_zero_key": {
+      "address": "0x22e340",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "chacha_sigma": {
+      "address": "0x201200",
+      "bytes": 16,
+      "sha256": "869512f4925e92315dff511768b46527a5e189549284f0ce5dcec5cd221385d3"
+    },
+    "cipher_set": {
+      "address": "0x5f0d70",
+      "target": "0x514518",
+      "sha256": "aa28ea8a4208644318d12d02517b5e704ac5991378ca41be2891544acb48e624"
+    },
+    "cipher_encrypt": {
+      "address": "0x5f0d78",
+      "target": "0x5149b8",
+      "sha256": "3e5e26b857f8886e4b43ef1928a6b5fdcd02f7698109d3e73b7349d2d6a3590b"
+    }
+  },
+  "statement_sha256": {
+    "CLIENT_SNOW_CIPHER_SET": "fa94eedf2fa864aba293f878c7445279ce2099e1bb40cfc9fd2c050ea6cca1a3",
+    "CLIENT_SEAL_SET_CALL": "6de7ab8708cbb8543be83d162d1937a96d7f868f39636252f045d220b9657149",
+    "CLIENT_SEAL_ENCRYPT_CALL": "001e19c2dcd5b11fa686b47857f294471d8c6cdefdabc6001e81e31f5924b126",
+    "CLIENT_SEAL_RETIRE_CALL": "cdf0ac18381d516410f8c15cf58c76ac95e2d99cc23c65fe9ef1b5c3dd0af2e8",
+    "CLIENT_SEAL_RETURN": "69f28a2ced0fce4c65ce4349d71608934b90a3a06d690c27681e543f58d6ee16",
+    "CANDIDATE_CLIENT_SEAL_EMPTY_ENCRYPT_CALL": "224f48ed8bafa911fa4c03a50c14f4f1fff059534213d9b455fd5622355dc9bd",
+    "CLIENT_SEAL_EMPTY_RETURN_BANK": "4ebd10faf0e0e555e689bfa09afeb8d8e79ebd33c51ea57f5ae296909b997091",
+    "CANDIDATE_CLIENT_SEAL_EMPTY_RETIRE_RETURN": "e6a48c3ec89c4a1c48e5de74777b3bcfea7f85e47cff1aaf716e2943943eb559",
+    "CANDIDATE_CLIENT_WRITER_SNOW_ENCRYPT_CALL": "7618b424557dfd9724bc03d4eb1b6a9b47d3b5ea5eabe9b1329cbe6ec7a3f62f",
+    "CANDIDATE_CLIENT_WRITER_SNOW_RETURN": "4006fa173f4b5ca4c7acd000d7d195e78f2c1580326373aafd7690aacb1c050a",
+    "CLIENT_SNOW_MEMCPY_EMPTY": "128b1524461ac3ef93c1516074c291c6ddf100147c317625badba95140b009e4",
+    "CLIENT_SNOW_ENCRYPT_EMPTY_ENTRY": "a84affe3dfa098825ad350b8ed115d69322e078d77c8abe0af3f7be0b143b6df",
+    "CLIENT_SNOW_BLOCK_ZERO_CALL": "04edcee9bd24c0077766b0aac3a9574450b872e7b6e6b01821580818949c945e"
+  },
+  "rejected_mutations": {
+    "setter": "unexpected linked instructions for client_snow_cipher_set",
+    "seal_set_call": "unexpected linked instructions for client_writer_seal",
+    "seal_encrypt_call": "unexpected linked instructions for client_writer_seal",
+    "snow_sigma_load": "unexpected linked instructions for client_snow_encrypt",
+    "cipher_zero_key": "incorrect client cipher_zero_key at 0x22e340",
+    "chacha_sigma": "incorrect client chacha_sigma at 0x201200"
+  },
+  "writer_native_evidence_sha256": "b24f0317f403a9890ba0b91c4f33dd324bcdbe630c322ce8f142609f9394a54a"
+}

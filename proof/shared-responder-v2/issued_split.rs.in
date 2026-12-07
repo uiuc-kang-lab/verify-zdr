@@ -1,0 +1,23 @@
+// Ghost witnesses for the retained server channel. Only the two key images and
+// packets appear on the wire. Scalars are local to the Noise implementation.
+pub open spec fn initialized_responder<P:Primitives>(r:Responder<P>)->bool {
+    &&& r.session().key@==P::public_model(r.private())
+    &&& r.chaining()==protocol_model()
+    &&& r.transcript_hash()==P::sha(P::sha(protocol_model()+r.session().binding@)+r.session().key@)
+}
+
+pub open spec fn derived_server_keys<P:Primitives>(c:Channel<P>,s:Seq<u8>,ck1:Seq<u8>,h1:Seq<u8>,
+    ephemeral:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>)->bool {
+    &&& c.endpoint()==Endpoint::Server && c.transcript().len()==2 && ephemeral.len()==32
+    &&& P::public_model(s)==c.session().key@
+    &&& read_relation::<P>(protocol_model(),P::sha(P::sha(protocol_model()+c.session().binding@)+c.session().key@),
+            s,c.transcript()[0],ck1,h1)
+    &&& write_relation::<P>(ck1,h1,ephemeral,c.transcript()[0].take(32),c.transcript()[1],ck2,h2)
+    &&& c.receive_key()==hkdf_first::<P>(ck2,Seq::empty())
+    &&& c.send_key()==hkdf_second::<P>(ck2,Seq::empty())
+}
+
+pub open spec fn issued_split<P:Primitives>(c:Channel<P>)->bool {
+    exists|s:Seq<u8>,ck1:Seq<u8>,h1:Seq<u8>,e:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>|
+        #[trigger] derived_server_keys(c,s,ck1,h1,e,ck2,h2)
+}

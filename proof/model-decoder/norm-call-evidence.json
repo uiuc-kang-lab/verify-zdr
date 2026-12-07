@@ -1,0 +1,190 @@
+{
+  "service_profiles": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "qemu_profiles": {
+        "max": {
+          "normalized_checkpoint_rows": 7,
+          "exact_layer_boundary": 1,
+          "truncated_layer_guards": 2
+        },
+        "cortex-a53": {
+          "normalized_checkpoint_rows": 7,
+          "exact_layer_boundary": 1,
+          "truncated_layer_guards": 2
+        }
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "qemu_profiles": {
+        "max": {
+          "normalized_checkpoint_rows": 7,
+          "exact_layer_boundary": 1,
+          "truncated_layer_guards": 2
+        },
+        "cortex-a53": {
+          "normalized_checkpoint_rows": 7,
+          "exact_layer_boundary": 1,
+          "truncated_layer_guards": 2
+        }
+      }
+    }
+  ],
+  "packed_weights": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "checkpoint_tokens": [
+    0,
+    1,
+    17,
+    65535,
+    75968,
+    151934,
+    151935
+  ],
+  "normalized_output_words_compared": 32768,
+  "qemu_version": "10.0.13",
+  "total_qemu_cases": 40,
+  "solver": "Z3 4.16.0",
+  "logics": [
+    "QF_BV",
+    "QF_LIA"
+  ],
+  "embedding_kernel_dependency": "CANDIDATE_BF16_EMBED_RETURN",
+  "decoder_entry_to_activation_dependency": "CANDIDATE_BF16_INITIAL_ACTIVATION",
+  "dispatch_queries_each_elf": {
+    "embedding_call": {
+      "embedding_abi": "unsat",
+      "embedding_descriptor": "unsat",
+      "caller_owner": "unsat",
+      "caller_stack": "unsat",
+      "live_auxiliary_base": "unsat",
+      "saved_position": "unsat",
+      "link": "unsat",
+      "stack_writes": "unsat",
+      "stack_reads_in_frame": "unsat",
+      "read_guard_and_model_fields": "unsat"
+    },
+    "entry_domain": {
+      "valid_and_embedding_table": "unsat"
+    },
+    "first_norm_domain": {
+      "exact_native_guard": "unsat"
+    },
+    "qualified_model": {
+      "first_norm_reached": "unsat"
+    },
+    "first_norm": {
+      "exit_target": "unsat",
+      "slice_start": "unsat",
+      "slice_end": "unsat",
+      "checked_model_length": "unsat",
+      "caller_stack": "unsat",
+      "layer_zero": "unsat",
+      "only_stack_writes": "unsat",
+      "read_decoder_descriptor": "unsat",
+      "read_saved_position": "unsat",
+      "activation": "unsat",
+      "activation_count": "unsat",
+      "descriptor": "unsat",
+      "destination": "unsat",
+      "destination_count": "unsat",
+      "bf16_tag": "unsat",
+      "weight_pointer": "unsat",
+      "weight_bytes": "unsat",
+      "return_pc": "unsat",
+      "entire_norm_slice_in_model": "unsat"
+    },
+    "truncated_layer_domain": {
+      "exact_native_guard": "unsat"
+    },
+    "truncated_layer": {
+      "exit_target": "unsat",
+      "slice_start": "unsat",
+      "slice_end": "unsat",
+      "checked_model_length": "unsat",
+      "caller_stack": "unsat",
+      "layer_zero": "unsat",
+      "only_stack_writes": "unsat",
+      "read_decoder_descriptor": "unsat",
+      "read_saved_position": "unsat",
+      "panic_arguments": "unsat",
+      "panic_link": "unsat"
+    },
+    "byte_preservation": {
+      "embedding_stack_alignment": "unsat",
+      "embedding_row_and_call_layout": "unsat",
+      "embedding_preserves_saved_position": "unsat",
+      "embedding_preserves_model_descriptor": "unsat",
+      "caller_preserves_each_activation_byte": "unsat",
+      "both_segments_preserve_norm_weight_bytes": "unsat",
+      "both_segments_preserve_norm_destination": "unsat"
+    }
+  },
+  "native_instruction_counts": {
+    "entry_to_embedding": 46,
+    "first_norm": 86,
+    "truncated_layer": 78
+  },
+  "calls": {
+    "first_norm": [
+      [
+        "0xb3ddf0",
+        "0xb3a488"
+      ],
+      [
+        "0xb3e3f0",
+        "0xb3a6c0"
+      ]
+    ],
+    "truncated_layer": [
+      [
+        "0xb3ddf0",
+        "0xb3a488"
+      ],
+      [
+        "0xb3f55c",
+        "0xb95330"
+      ]
+    ]
+  },
+  "native_controls_each_elf": {
+    "wrong_embedding_destination": "embedding_call.embedding_abi",
+    "duplicate_descriptor_length": "embedding_call.embedding_descriptor",
+    "lose_stored_position": "embedding_call.saved_position",
+    "start_at_layer_one": "first_norm.slice_start",
+    "shorten_layer_end": "first_norm.slice_end",
+    "accept_truncated_layer": "first_norm_domain.exact_native_guard",
+    "skip_last_valid_length": "first_norm_domain.exact_native_guard",
+    "write_into_activation": "byte_preservation.caller_preserves_each_activation_byte",
+    "wrong_hidden_input": "first_norm.activation",
+    "wrong_output_array": "first_norm.destination",
+    "wrong_bf16_tag": "first_norm.bf16_tag",
+    "wrong_norm_weights": "first_norm.weight_pointer",
+    "short_norm_weights": "first_norm.weight_bytes",
+    "wrong_output_count": "first_norm.destination_count",
+    "different_native_target": "first_norm.exit_target"
+  },
+  "geometry": "16-byte-aligned caller stack, aligned decoder and immutable packed model in separate nonwrapping mappings; intact linked instructions",
+  "proof_inputs_sha256": {
+    "proof/model-decoder/check_norm_call.py": "80b5cabc29740cd755a2d12e75b28917d242a1e9f8dc966947aa0ddb15f53c05",
+    "proof/model-decoder/norm_call_path.py": "108105d9dda2d08c71c07f8fbc5242fdc6a32675aea8e138ad48da4a29f48897",
+    "proof/model-decoder/norm_call_vectors.py": "08da4c72fa47a04d5cd253c7a1e01489828ca8a9e0dcf3a32d8db70367ee711f",
+    "proof/model-decoder/norm-call-layout.json": "5ef29478f0ec20ff6c61e208764e4b6de7fad02dc1596e5ced16ea92be96d910",
+    "proof/model-decoder/embedding-evidence.json": "1f6c233050610ed4734d55851b8032027188d5ea232e0e071cdfb10421224ec2",
+    "proof/model-decoder/embedding-layout.json": "aef1414658c92f26c0752cf11aa7a19149609c1ecb985713580bc2508eab889b",
+    "proof/model-decoder/embedding_fixture.S": "9081f9d9b14145a0ec1ada15859c23bc073fce54d5e256583a39d082db7d17e3",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_return.ml": "94746fc4b7e355f0db2583d229c9df83ba421761be5c354d9b473a3dfb5ecd54",
+    "proof/model-decoder/embedding_activation.ml": "c0c0187203a31a52e8ed190b2504406e1410391690b1e0641081f0a4110a62cc",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2"
+  }
+}

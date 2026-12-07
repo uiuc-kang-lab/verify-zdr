@@ -1,0 +1,66 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-middle-vote-intervals/application.rs": "109bf883989668d3d442f75da44f04ae2dfa634e170b07bd8e9fe6ccca274e41",
+    "proof/padded-v2-middle-vote-intervals/completed.rs": "5a0c3582fd7e98a31b2caeab27e7e7c4e566a7a7e216e7127be53311637aec38",
+    "proof/padded-v2-middle-vote-intervals/evidence.json": "9525fce1b6022dcef9cfa16772ceeb588874908e391036014773dc46c8899acb",
+    "proof/padded-v2-middle-vote-intervals/intervals.rs": "b8c88d69720b07d0297808227733a228e89a81cacf8df2ae32b1783f384dda77",
+    "proof/padded-v2-representative-real-transfer/check.py": "4177fc3b87d4eaef8a60e7c236be84e8ce37f927b3ac5ccba4051b7ad6e909e1",
+    "proof/padded-v2-representative-real-transfer/transfer.rs": "138af7153fa55907890b2c8d2f5bdf2db03366e665c18dc5d3fc65ca30f97d7d",
+    "proof/padded-v2-response-continuation/bridge.rs": "391483e4af31ca3c5b43983f2cee50650f43de648c68181f50970bcf18538c46",
+    "proof/padded-v2-serial-release-bound/representative_bounds.py": "0f3cba16bc6a3b55961b459411e8eb9316b03df7b5428d41aff0a145156a4e55",
+    "proof/padded-v2-serial-release-bound/representative_real_votes.py": "b1e3f84acc7ed6ba0bcbdfaa173da5bdb9b1c4928798f549aa89036de930b342",
+    "proof/padded-v2-serial-release-bound/test_representative_bounds.py": "0241c6543e2bc9a97e492923253c34e2b52ff5b54d057b62d2072ba65c151429",
+    "proof/padded-v2-serial-release-bound/test_representative_real_votes.py": "76b01a919f18f516df51caa85ff0a0ba3a3f35b3fa2c321b0d6ac6d587bf8602",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "reverse_simulator_shift",
+      "target": "signed_transfer"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "claim_uncertified_common_support",
+      "target": "common_counts"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "drop_target_rate_clip",
+      "target": "signed_transfer"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "replace_original_reference_simulator_weights",
+      "target": "aligned_auxiliary"
+    }
+  ],
+  "runtime_tests": 12,
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 54
+}

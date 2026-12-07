@@ -1,0 +1,110 @@
+// An ordinary native test environment. FrameReader verifies its host selection.
+use response_token_budget::{mixed_frame_host::FrameReader, mixed_sizing as mixed};
+
+struct MixedCommand(Option<(u8, Option<usize>)>);
+
+impl mixed::Environment for MixedCommand {
+    type U = ();
+    fn issue(&self) -> Option<signaled::Command<Self::U>> {
+        let (opcode, poll) = self.0?;
+        Some(signaled::Command { local: (), poll, signal: vec![opcode] })
+    }
+}
+
+macro_rules! mixed_step {
+    (real, $env:expr, $driver:expr, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr) => {
+        mixed::source_recorded($env, $driver, $app, $journal, $deadlines, 5).0
+    };
+    (comparison, $env:expr, $driver:expr, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr) => {
+        mixed::committed_recorded($env, $driver, $app, $journal, $cursor).0
+    };
+}
+
+macro_rules! prepare_receipt {
+    (real, $app:expr, $journal:expr, $deadlines:expr) => {
+        interval_policy::real_sample($app, $journal, $deadlines, 1, true, None, 4, 256, 61440, 0)
+    };
+    (comparison, $app:expr, $journal:expr, $deadlines:expr) => {
+        response_token_budget::fair_word::committed_sample($app, $journal, 1, true, None, 4, 256, 61440, &[false; 16])
+    };
+}
+
+macro_rules! exercise_mixed {
+    ($mode:ident, $app:ident, $journal:ident, $deadlines:ident, $audit:ident, $sinks:ident) => {{
+        // The mixed dispatcher starts with socket zero's prepared response and
+        // socket one's pending receipt. Set up that receipt before the first row.
+        let (status, second_prefix, delivered, _) = prepare_receipt!($mode, &mut $app, &mut $journal, &mut $deadlines);
+        assert_eq!(status, Some(ResultKind::Published));
+        assert_eq!(second_prefix, [0, 0, 0, 26]);
+        assert!(!delivered);
+        assert!($app.returned(1, Lane::Response, true));
+        let second_len = u32::from_be_bytes(second_prefix.as_slice().try_into().unwrap()) as usize;
+        let second_body = $app.progress(1, Lane::Response, second_len);
+        assert_eq!(second_body.len(), second_len);
+        assert!($app.returned(1, Lane::Response, true));
+        assert!($app.returned(1, Lane::Response, true));
+        let second_frame = [second_prefix.as_slice(), &second_body].concat();
+        assert!(matches!(receive(&mut $app, Place::Client(1), &second_frame), ReadEnd::Packet(ResultKind::Published)));
+        assert!(!$app.complete(1).0);
+
+        let bits: [bool; 16] = std::array::from_fn(|i| i == 13 || i == 15);
+        let mut cursor = response_token_budget::fair_cursor::Cursor::new(&bits);
+        let mut driver = mixed::Driver::new(FrameReader);
+        let mut first_header = Vec::new();
+        let mut first_body = Vec::new();
+        let mut receipt = Vec::new();
+        let calls = $audit.borrow().raw_calls;
+        for (i, opcode) in [0, 1, 2, 1, 3, 4, 5, 6, 5, 5, 1, 1].into_iter().enumerate() {
+            let poll = match i { 0 | 10 | 11 => Some(1), _ => None };
+            let env = MixedCommand(Some((opcode, poll)));
+            let (issued, status) = mixed_step!($mode, &env, &mut driver, &mut $app, &mut $journal, &mut $deadlines, &mut cursor)
+                .expect("test command issued");
+            assert_eq!(issued.command.signal, [opcode]);
+            assert_eq!(issued.command.poll, poll);
+            let mixed::Status::Returned(value, delivered) = status else { panic!("expected mixed application result"); };
+            assert_eq!(delivered, i == 10);
+            match (i, issued.action, value) {
+                (0, mixed::Move::At(mixed::Action::Submit(0, true, 2)), mixed::Return::Bytes(bytes)) => {
+                    assert_eq!(bytes, [0, 0]); first_header.extend(bytes);
+                }
+                (2, mixed::Move::At(mixed::Action::Progress(0, mixed::Lane::Response, 2)), mixed::Return::Bytes(bytes)) => {
+                    assert_eq!(bytes.len(), 2); first_header.extend(bytes);
+                }
+                (4, mixed::Move::At(mixed::Action::Progress(0, mixed::Lane::Response, n)), mixed::Return::Bytes(bytes)) => {
+                    assert_eq!(n, u32::from_be_bytes(first_header.as_slice().try_into().unwrap()) as usize);
+                    assert_eq!(bytes.len(), n); first_body = bytes;
+                }
+                (5 | 7, mixed::Move::At(mixed::Action::Progress(1, mixed::Lane::Receipt, n)), mixed::Return::Bytes(bytes)) => {
+                    assert_eq!(n, if i == 5 {4} else {32}); assert_eq!(bytes.len(), n); receipt.extend(bytes);
+                }
+                (1 | 3 | 10 | 11, mixed::Move::At(mixed::Action::Returned(0, mixed::Lane::Response, true)), mixed::Return::Applied(applied)) =>
+                    assert_eq!(applied, i != 1),
+                (6 | 8 | 9, mixed::Move::At(mixed::Action::Returned(1, mixed::Lane::Receipt, true)), mixed::Return::Applied(true)) => (),
+                _ => panic!("unexpected mixed operation or return at row {i}"),
+            }
+            assert_eq!(driver.reads().len(), i + 1);
+            assert_eq!($sinks[1].borrow().len(), usize::from(i >= 10));
+            assert!($sinks[0].borrow().is_empty());
+            assert_eq!($audit.borrow().raw_calls, calls + 1);
+            check_cursor!($mode, cursor, 16);
+        }
+        // After the environment stops, the enclosing driver checks both packets
+        // and delivers the receipt for socket zero through the enrolled mapping.
+        let stop = MixedCommand(None);
+        assert!(mixed_step!($mode, &stop, &mut driver, &mut $app, &mut $journal, &mut $deadlines, &mut cursor).is_none());
+        assert_eq!(driver.reads().len(), 12);
+        check_cursor!($mode, cursor, 16);
+        check_receipt(&second_frame, &receipt);
+        assert!(matches!(receive(&mut $app, Place::Receipt(0), &receipt), ReadEnd::Receipt(true)));
+        let first_frame = [first_header.as_slice(), &first_body].concat();
+        assert!(matches!(receive(&mut $app, Place::Client(0), &first_frame), ReadEnd::Packet(ResultKind::Published)));
+        let first_receipt = wire(&mut $app, 0, Lane::Receipt, Some(true));
+        check_receipt(&first_frame, &first_receipt);
+        assert!(matches!(receive(&mut $app, Place::Receipt(1), &first_receipt), ReadEnd::Receipt(true)));
+        assert!($app.complete(0).0 && !$app.complete(0).0 && !$app.complete(1).0);
+        let first = $sinks[0].borrow()[0].clone();
+        let second = $sinks[1].borrow()[0].clone();
+        Transcript { wire_returns: Vec::new(), first_ciphertext_bytes: first_body.len(),
+                     first_prefix: first_header[..2].to_vec(), second_prefix, private_records: [first, second] }
+    }};
+}

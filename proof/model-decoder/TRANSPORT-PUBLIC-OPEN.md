@@ -1,0 +1,24 @@
+# Snow receive from the public ARM64 ABI
+
+For ciphertexts of 1 through 65,519 bytes, `CANDIDATE_SNOW_OPEN_PUBLIC` follows the selected service ELF from Snow’s public decrypt entry at `0xb41eac` through the original caller’s return. X0 points to the 32-byte key, X1 contains the sequence number, X2/X3 describe the associated data, X4/X5 the ciphertext plus 16-byte tag, X6/X7 the output and capacity, and X8 the result record. The proof reads the key, associated data, ciphertext and received tag from those inputs. The output’s initial contents and the wrapper’s initial scratch contents are unrestricted. Both service profiles have the required code and ChaCha constant. [Public theorem](../../experiments/static-sha256/snow_public_open_complete.ml) · [Transcript](snow-open-complete-kernel.log.gz) · [Evidence](transport-open-complete-evidence.json)
+
+The wrapper saves the caller’s registers, copies the wire prefix, and derives the Poly1305 authenticator from block zero of the caller’s key and sequence number. It installs the same key and nonce for ChaCha payload counter one, sets the cursor to zero and passes a pointer to the tag immediately after the original ciphertext. For any received tag, a numerical RFC 8439 match returns success, the correct length and every plaintext byte. A mismatch returns error detail 6 and preserves the copied ciphertext. Both branches restore the caller’s PC, SP and X19–X29. The result assumes the stated buffer capacities, nonoverlap conditions, loaded code and linked constant. The preceding handshake’s choice of key has its own proof. [Key and stream state](../../experiments/static-sha256/snow_public_key_core.ml) · [Detached verdict](TRANSPORT-OPEN-VERDICT.md) · [Responder keys](FINISHED-CHANNEL.md)
+
+| Entry and length | Kernel result |
+| --- | --- |
+| Public entry, 1–64 ciphertext bytes | One machine execution through the original public return, including the linked musl copy |
+| Actual copy return at `0xb41f14`, all admitted lengths | One machine execution through the original public return. The precondition supplies the copied ciphertext, the wrapper’s live registers and saved slots |
+| Public entry, 1–65,519 ciphertext bytes | One machine execution from the original public arguments through the caller’s return, including the complete linked 396-byte musl copy at `0xb8d220` |
+
+The service’s receive-size check admits at most 16,401 ciphertext bytes. The larger theorem covers every such length under its layout conditions. The HOL copy theorem covers 0 through 65,535 bytes in disjoint source and destination buffers. It uses the destination’s low four address bits to establish the loop invariant from each of the 16 entry alignments. A continuing iteration consumes 64 bytes. The last two groups of stores can overlap, and the proof combines their surviving prefix and final 64 bytes against a snapshot of the original source memory. The return restores the original destination in X0 and restricts memory writes to its designated slice. The signed-release qualifier has its own recorded scope. [Copy entry and alignment](../../experiments/static-sha256/musl_memcpy_large.ml) · [Loop and final stores](../../experiments/static-sha256/musl_memcpy_suffix.ml) · [Independent SMT proof](transport_memcpy.py) · [Release qualification](../../tee/RELEASE.md)
+
+Five concrete layouts cover 1, 64, 65, 16,401 and 65,519 bytes. The image checker compares the entire new public judgment with the previously checked wrapper after discharging the copy call. Its controls change the range, entry point, error result, copy extent, source read and machine-premise count. A second QEMU corpus checks the linked copy at 29 lengths and all 16 destination alignments. It compares the return pointer, source, destination and surrounding canaries. Removing the third final paired store changes the output of the 257-byte case on each ELF. The linked public-entry QEMU corpus compares 139 accepted and 139 altered tags per CPU profile and ELF, including all 64 final-block remainders. [Proof and scope checks](check_transport_open_complete.py) · [Earlier bounded and conditional evidence](transport-public-open-evidence.json) · [Public-entry corpus](snow_open_length_vectors.py) · [Copy corpus and missing-store control](musl_memcpy_vectors.py)
+
+```sh
+python3 proof/model-decoder/check_transport_open_complete.py /path/to/nitro-service --controls
+python3 proof/model-decoder/musl_memcpy_vectors.py /path/to/nitro-service --qemu qemu-aarch64 --clang clang --lld ld.lld
+python3 proof/model-decoder/snow_open_length_vectors.py /path/to/nitro-service --qemu qemu-aarch64 --clang clang --lld ld.lld
+python3 experiments/static-sha256/check_snow_open_complete.py /path/to/nitro-service \
+  --sha256 SHA256_OF_SELECTED_ELF --tools /path/to/pinned-hol-and-s2n \
+  --output /path/to/new-receipt --timeout-seconds 14400
+```

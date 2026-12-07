@@ -1,0 +1,68 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 56/56   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+     nitro-relay-207165  [002] ..... 34363.716895: virtio_transport_alloc_pkt: 3:1033011363 -> 20:5000 len=0 type=STREAM op=REQUEST flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34363.720301: virtio_transport_recv_pkt: 20:5000 -> 3:1033011363 len=0 type=STREAM op=RST flags=0x0 buf_alloc=0 fwd_cnt=0
+     nitro-relay-207165  [002] ..... 34363.981545: virtio_transport_alloc_pkt: 3:1033011364 -> 20:5000 len=0 type=STREAM op=REQUEST flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34363.981718: virtio_transport_recv_pkt: 20:5000 -> 3:1033011364 len=0 type=STREAM op=RST flags=0x0 buf_alloc=0 fwd_cnt=0
+     nitro-relay-207165  [002] ..... 34364.242436: virtio_transport_alloc_pkt: 3:1033011365 -> 20:5000 len=0 type=STREAM op=REQUEST flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34364.242616: virtio_transport_recv_pkt: 20:5000 -> 3:1033011365 len=0 type=STREAM op=RST flags=0x0 buf_alloc=0 fwd_cnt=0
+     nitro-relay-207165  [002] ..... 34364.503238: virtio_transport_alloc_pkt: 3:1033011366 -> 20:5000 len=0 type=STREAM op=REQUEST flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34364.503416: virtio_transport_recv_pkt: 20:5000 -> 3:1033011366 len=0 type=STREAM op=RST flags=0x0 buf_alloc=0 fwd_cnt=0
+     nitro-relay-207165  [000] ..... 34364.764500: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=REQUEST flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34364.764717: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=RESPONSE flags=0x0 buf_alloc=262144 fwd_cnt=0
+     nitro-relay-207267  [002] ..... 34364.783433: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=36 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.146970: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=36
+     kworker/2:1-205418  [002] ..... 34365.150402: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=4 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=36
+     nitro-relay-207165  [002] ..... 34365.150408: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.150469: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=36
+     kworker/2:1-205418  [002] ..... 34365.150470: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=936 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=36
+     nitro-relay-207165  [000] ..... 34365.154605: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 zcopy=false
+     nitro-relay-207267  [000] ..... 34365.270108: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=52 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.270258: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=88
+     kworker/2:1-205418  [002] ..... 34365.270882: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=4 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=88
+     nitro-relay-207165  [000] ..... 34365.270893: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.270921: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=48 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=88
+     nitro-relay-207165  [002] ..... 34365.274521: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 zcopy=false
+     nitro-relay-207267  [002] ..... 34365.337393: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=8192 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.337550: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=8280
+     nitro-relay-207267  [002] ..... 34365.340816: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=8192 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.340931: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=16472
+     nitro-relay-207267  [002] ..... 34365.344173: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=41 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34365.344297: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217682: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=4 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217689: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217690: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217690: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217691: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217691: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217692: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217693: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217693: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217693: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217694: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217694: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217694: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217695: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217695: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217695: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217696: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=3732 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     kworker/2:1-205418  [002] ..... 34367.217696: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=1758 type=STREAM op=RW flags=0x0 buf_alloc=262144 fwd_cnt=16513
+     nitro-relay-207165  [000] ..... 34367.242998: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 zcopy=false
+     nitro-relay-207267  [000] ..... 34367.254242: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=35 type=STREAM op=RW flags=0x0 zcopy=false
+     kworker/2:1-205418  [002] ..... 34367.255639: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=CREDIT_UPDATE flags=0x0 buf_alloc=262144 fwd_cnt=16548
+     nitro-relay-207267  [000] ..... 34367.259496: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=SHUTDOWN flags=0x2 zcopy=false
+     kworker/2:1-205418  [002] ..... 34367.444326: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=SHUTDOWN flags=0x3 buf_alloc=262144 fwd_cnt=16548
+     kworker/2:1-205418  [002] ..... 34367.444333: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=RST flags=0x0 zcopy=false
+     nitro-relay-207165  [002] ..... 34367.448576: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=SHUTDOWN flags=0x3 zcopy=false
+     kworker/2:1-205418  [002] ..... 34367.448710: virtio_transport_recv_pkt: 20:5000 -> 3:1033011367 len=0 type=STREAM op=RST flags=0x0 buf_alloc=0 fwd_cnt=0
+     nitro-relay-207165  [002] ..... 34367.452026: virtio_transport_alloc_pkt: 3:1033011367 -> 20:5000 len=0 type=STREAM op=RST flags=0x0 zcopy=false

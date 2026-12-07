@@ -1,0 +1,78 @@
+verus! {
+pub open spec fn qualifying<D:Digest>(slots:run_custody::Seats<Prepared<D>>,ctx:usize)->bool {
+    exists|m:ModelEpoch<D>| #[trigger] model_at(slots,ctx,m) && m.model().approval()==MODEL_SHA256@
+}
+
+/// A preparation is charged even when the producer cannot be built or the game refuses the first flight.
+pub fn counted<'m,'w:'a,'a,G:RawPort,P:server::Primitives,D:Digest,C:client::Primitives,K:nk::Primitives,F:FnMut()->bool>(
+    run:&mut Run<G,Profile<'m,'w,P,D>>,ctx:usize,first:&[u8;48],primitive:K,
+    cache:&'a mut[u32],buffers:text::Buffers<'a>,cancel:F,
+)->(result:((Option<(Answer,Owner)>,Option<AnonymousLane<'m,'w,P,D,K,Selected<'a,C,F>>>),Ghost<bool>))
+    requires old(run).valid(),native_float::native_model(),forall|f:F| f.requires(()),
+    ensures ({ let out=result.0; &&& final(run).valid() && final(run).route()==old(run).route()
+        &&& final(run).relay().schedule().owners()==old(run).relay().schedule().owners()
+        &&& out.0 matches Some((_,o)) ==> o==Owner::Missing && final(run).raw()==old(run).raw().push(final(run).raw().last())
+        &&& out.0.is_none() ==> final(run).raw()==old(run).raw()
+        &&& out.1.is_some()==(out.0 matches Some((Answer::External(_),Owner::Missing)))
+        &&& out.1 matches Some(AnonymousLane::Model(v)) ==> ({
+            let m=v.profile;let h=v.record.installed().handler();let caps=v.record.installed().limits();let offer=m.epoch().offer();
+            &&& out.0==Some((Answer::External(v.record.slot().material().second),Owner::Missing))
+            &&& v.record.slot().cursor().phase()==issued_outputs::public_second_writer::Phase::Header
+            &&& v.record.slot().cursor().offset()==0
+            &&& v.record.slot().cursor().wire()==confined_boundary::effects::frame(v.record.slot().material().second@)
+            &&& model_at(old(run).slots(),ctx,m) && old(run).route().prepared(Prepared::WithModel(m))
+            &&& run_custody::born::<Profile<P,D>>(Prepared::WithModel(m),ctx,old(run).raw())
+            &&& m.selected() && m.epoch().context()==ctx && v.record.valid()
+            &&& m.model().approval()==MODEL_SHA256@ && h.bytes()==m.model().bytes() && C::digest(h.bytes())==MODEL_SHA256
+            &&& h.ready() && h.shape()==buffers.shape()
+            &&& caps.0==model::MAX_INPUT+8 && caps.1==model::MAX_OUTPUT && caps.0==confined_boundary::offer::word(offer,164)
+            &&& caps.1==confined_boundary::offer::word(offer,168)
+            &&& v.record.slot().cursor().address()==ctx && v.record.slot().material().first==*first
+            &&& run_custody::released(final(run).raw().last(),ctx,*first,v.record.slot().material())
+        })
+        &&& result.1@ == (wire_origin::permitted(old(run).relay().schedule(),old(run).relay().log(),ctx,wire_origin::Payload::Peer(*first),None)
+            && qualifying(old(run).slots(),ctx))
+        &&& result.1@ ==> wire_origin::permitted(old(run).relay().schedule(),old(run).relay().log(),ctx,wire_origin::Payload::Peer(*first),None)
+            && out.0.is_some()
+            && final(run).raw().len()==old(run).raw().len()+1
+            && ({
+                let row=final(run).raw().last().0;let entry=issued_outputs::opaque_challenger::event(ctx,*first);
+                &&& row.port==entry.port && row.address==entry.address && row.value==entry.value
+                &&& query_driver::calls(wire_origin::charged(final(run).relay().log()),query_driver::Input::ResponderFlight)
+                    ==query_driver::calls(wire_origin::charged(old(run).relay().log()),query_driver::Input::ResponderFlight)+1
+            })
+        &&& out.1 matches Some(AnonymousLane::Model(_)) ==> result.1@
+    }),
+{
+    if !run.responder_available(ctx) {
+        let out=run.anonymous_traffic(ctx,first,None);
+        return (out,Ghost(false));
+    }
+    let ghost mut prepared=false;
+    let found=run.anonymous_profile(ctx);
+    proof {
+        if let Some(m)=found {
+            if m.model().approval()==MODEL_SHA256@ {
+                assert(model_at(run.slots(),ctx,*m));
+                assert(qualifying(run.slots(),ctx));
+            } else if qualifying(run.slots(),ctx) {
+                let other=choose|q:ModelEpoch<D>| #[trigger] model_at(run.slots(),ctx,q) && q.model().approval()==MODEL_SHA256@;
+                assert(other==*m);
+            }
+        } else if qualifying(run.slots(),ctx) {
+            let other=choose|q:ModelEpoch<D>| #[trigger] model_at(run.slots(),ctx,q) && q.model().approval()==MODEL_SHA256@;
+            assert(exists|q:ModelEpoch<D>| #[trigger] model_at(run.slots(),ctx,q));
+        }
+    }
+    let program=match found {
+        Some(m) if policy::same_bytes(&m.approved_checkpoint(),&MODEL_SHA256)=>{
+            proof {prepared=true;}
+            let h=Selected::<C,F>::new(m.checkpoint(),cache,buffers,cancel);
+            match h {Some(h)=>Some(Program::new(primitive,h,(model::MAX_INPUT+8) as u32,model::MAX_OUTPUT as u32)),None=>None}
+        },
+        _=>None,
+    };
+    let out=run.anonymous_traffic(ctx,first,program);
+    (out,Ghost(prepared))
+}
+}

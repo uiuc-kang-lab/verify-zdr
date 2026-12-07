@@ -1,0 +1,55 @@
+{
+  "archival_public_input": {
+    "document_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "fixture_policy_sha256": "39d9712eddea30cc1eda52ad4fe0595ff90be83a9b09160643facedeffba47e4",
+    "frame_sha256": "a50c256a2f06ae9a981fb694418900449554813e873a4f4b608429e62532e0c1"
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/client-session-frames/session_frames.py": "b3ba7400e50efc0aedddb1b5a42446346e051029de9c06cfe0f6dd4a4da9b361",
+    "proof/observed-client-native/check.py": "d55d0da5e202f13ebed72772a581ad744c4a1280645fc18eb849e626ea7c0681",
+    "proof/offer-wire/check_offer_prefix_observation.py": "7d8c48eea48d27a54fdfb31364ce00f6981f416c51d66e13731910c0f1c5ff5d",
+    "tee/release/gate.py": "34db87234b4c28abec57d82be71522690c62cefcd6849f9adfef9bb4ebd8e31f",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/qualify_client_session.py": "d1a926319dca0574bcf18e64b8c2712646d1b52f2f98c58dcf5bdb1ab1ffb014",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1"
+  },
+  "parents_sha256": {
+    "proof/offer-wire/evidence.json": "8867af9fc80e74b510560b619b8ae47acc01f97368736050778907dbbba56aa7",
+    "proof/offer-wire/offer_prefix_observation_evidence.json": "c9d2b3f8fc7bc328d1faca0183dacdca0fc8f00b6bf0cbb5957e33f03e53dfa5"
+  },
+  "qemu_sha256": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+  "runs": [
+    {
+      "archive_exists": false,
+      "archive_publish_calls": 0,
+      "child_socket_inode_verified": true,
+      "client_challenge_body_bytes": 32,
+      "client_exit_status": 1,
+      "first_noise_bytes_before_eof": 0,
+      "guest_to_observer_bytes": 36,
+      "observer_to_guest_bytes": 4576,
+      "offer_verifier_calls": 0,
+      "verified_distinct_private_client_policy_helper_snapshots": true
+    },
+    {
+      "archive_exists": false,
+      "archive_publish_calls": 0,
+      "child_socket_inode_verified": true,
+      "client_challenge_body_bytes": 32,
+      "client_exit_status": 1,
+      "first_noise_bytes_before_eof": 0,
+      "guest_to_observer_bytes": 36,
+      "observer_to_guest_bytes": 4576,
+      "offer_verifier_calls": 0,
+      "verified_distinct_private_client_policy_helper_snapshots": true
+    }
+  ],
+  "scope": "Historical offline honest-offer rejection. Test-supplied selection, loopback archival responder and QEMU guest launch.",
+  "snapshot_helper_scope": "rejection-only deterministic probe",
+  "snapshot_helper_sha256": "8ff22cc4fc1f8f910d83b3768f69cf9aaa66363aa5b0474277cbadafb7b05f2a",
+  "source_functions_sha256": {
+    "tee/release/validate_application_release.py::copy_trusted_client": "6aea46e98ed409ab8611f109477a96d71329b99f3f1fabc3957d5d05137a0d75"
+  },
+  "two_distinct_guest_generated_challenges": true
+}

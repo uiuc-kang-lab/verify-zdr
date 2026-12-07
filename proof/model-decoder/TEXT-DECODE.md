@@ -1,0 +1,32 @@
+# From generated tokens to the public text response
+
+On the original and inbound-framed ARM64 service images, a successful, uncancelled generation hands exactly its returned prefix of the generated-token slice to the linked tokenizer. Its byte capacity is the smaller of the physical response length and the requested output-byte limit. The observable response is the production tokenizer's `decode_model(prefix, true, capacity)`. The chat result reports the byte count, generated token count and stop reason independently. Padding in the result record retains its prior value. [Chat source](../../src/text.rs) · [Tokenizer model](../../src/tokenizer_decode.rs) · [Checked machine cuts](check_text_decode.py)
+
+| Entry or branch | Checked effect |
+| --- | --- |
+| `chat_bounded_checked` at `0xb0b57c` | Resets the owner and clears all six work slices and the public response. It checks combined system/user byte overflow and policy, passes the original slices and template extent to the formatter, and passes the returned text, prompt storage, and two work slices to the encoder. A prompt over policy returns `PromptTooLong`. |
+| Call to `generate` at `0xb0b8e0` | Passes the actual prompt count, generated-token storage, logits and generation budget. A generation error returns its payload as `TextError::Generation`. Cancellation returns zero bytes and zero tokens. Neither route invokes token decoding. |
+| Call to `decode` at `0xb0b960` | Checks the returned count against the same generated-token extent. It passes that prefix, the original public response, the bounded byte capacity and `skip_special = true`. A formatter, encoder or generator overcount reaches the associated bounds trap. |
+| `decode` at `0xb3f940` | Starts from an empty pending prefix and advances one four-byte token at a time. Each push receives only the still-unwritten output suffix. Errors propagate and clear the whole decode destination. After the last token a pending sequence adds the three bytes `EF BF BD` exactly when they fit. |
+| `TextDecoder::push` at `0xb3d81c` | IDs 151643 through 151656 leave the pending state in place and emit nothing. IDs at least 151669 return `InvalidToken`. Every other ID addresses its real nonempty vocabulary span. The byte loop reads the next octet, updates the UTF-8 pending state, and copies every emitted byte to its exact output position. Insufficient room returns `OutputTooSmall` immediately. |
+| Normal chat return | A decode error returns the tokenizer error payload and clears the public response. A successful return keeps the emitted bytes and zero suffix. The caller resets the owner, clears all six work slices and restores its original SP, LR and saved integer registers. |
+
+The checker compares every byte in the linked 606,680-byte offset table at `0x941ecc` and 976,309-byte payload at `0x9d60a4` with the repository's tokenizer manifest. All 151,669 offset pairs fall within the payload and span one to 128 bytes. It replays the 119-instruction symbolic byte transition against the production definition of `byte_step`, and checks the actual entry, exit addresses, register constants and bounds on both sides of the join. For emitted lengths zero through six the native append has exactly the prescribed stores. The byte index advances by one and the token count decreases on every backedge. The source inductions connect the two recurrences and the final replacement directly to bounded `decode_model`. [Tables and native lookup](text_token_table.py) · [Byte semantics](UTF8-BYTE.md) · [Append and byte loop](text_token_append.py) · [Token loop](text_decode_driver.py) · [Source inductions](text_decode_folds.rs)
+
+The normal execution domain uses valid, separated, mapped, nonwrapping stack, immutable input/table and mutable result/work regions, the ordinary callee ABI and the selected machine's successful load/store and memset capability conditions. The earlier generation result carries the permitted sequence under its model/weights and poll premises. The formatter, UTF-8 view of its result and input-side BPE encoder have explicit callee boundaries here. This result covers the response while it resides in the checked public slice. Deployment identity, network receipt, timing, equivalence to a third-party tokenizer, physical erasure and the distinct direct-K/V ELF have separate obligations. [Generator](GENERATION-LOOP.md) · [Zero fills and cleanup](GENERATION-CLEANUP.md)
+
+Each binary passed 411 machine validity conditions and three address bounds, and all 82 path domains have witnesses. The byte transition adds 25 validity conditions and four witnesses. Replacing 29 outer instructions and nine inner instructions yielded semantic counterexamples. Strict Verus verified 137 obligations, including the six new lookup and induction lemmas, and three changes to the recurrences failed their semantic obligations.
+
+The two linked decoders were also executed on all 151,936 model IDs each. Each comparison checked the raw result, all 384 output bytes and adjacent canaries. Both observation streams had SHA-256 `22ca2ffd7bb55c34495bbf236f081a99c11c070a4162ad2562d52d2ea59d48fb`. Another 72 executions followed the normally entered chat function to its original return on two CPU profiles. Sixteen exercised the native input-limit, prompt-limit, cancellation or zero-budget route. The other 56 supplied only the generation return and then exercised the real decoder, cleanup and chat return. These include UTF-8 spanning tokens, unfinished or invalid sequences, exact-fit output, skipped specials and the competing capacity/invalid-token errors after `ED A0`. [All-ID comparison](text_token_vectors.py) · [Chat comparison](text_chat_vectors.py) · [Pinned results](text-decode-evidence.json)
+
+Run the two native image checks separately with the same source and solvers.
+
+```sh
+python3 -m pip install capstone==5.0.6
+python3 proof/model-decoder/check_text_decode.py /path/to/nitro-service --controls
+python3 proof/model-decoder/check_text_folds.py --verus /path/to/verus --controls
+python3 proof/model-decoder/text_token_vectors.py /path/to/nitro-service --cpu max
+python3 proof/model-decoder/text_chat_vectors.py /path/to/nitro-service
+```
+
+The QEMU fixtures accept explicit `--clang`, `--lld` and `--qemu` paths. The strict source run verifies the production tokenizer modules and imports the repository's explicit [standard-library contract assumptions](../stdlib/README.md).

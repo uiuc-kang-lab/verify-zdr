@@ -1,0 +1,115 @@
+// The environment sees each operation's argument before deciding which bytes
+// transfer and whether the operation succeeds. Its tape is fixed in the rule.
+pub enum Query { Read(nat), Write(Seq<u8>), Flush }
+pub open spec fn query(op:Call)->Query {
+    match op { Call::Read(n,_,_)=>Query::Read(n),Call::Write(b,_,_)=>Query::Write(b),Call::Flush(_)=>Query::Flush }
+}
+pub open spec fn body_query(op:Call,maximum:nat)->Option<Query> {
+    match op {
+        Call::Read(n,b,true) if n==4 && b.len()==4 && 0<offer::word(b,0)<=maximum=>Some(Query::Read(offer::word(b,0) as nat)),
+        _=>None,
+    }
+}
+pub open spec fn next_query(h:Calls,packet:Option<Seq<u8>>)->Option<Query> {
+    match h.len() {
+        n if n==0=>Some(Query::Read(4)),
+        n if n==1=>body_query(h[0],61466),
+        n if n==2=>match (h[1],packet) {
+            (Call::Read(_,_,true),Some(ct))=>Some(Query::Write(offer::word_bytes(ct.len() as u32))),_=>None,
+        },
+        n if n==3=>match (h[2],packet) {(Call::Write(_,_,true),Some(ct))=>Some(Query::Write(ct)),_=>None},
+        n if n==4=>match h[3] {Call::Write(_,_,true)=>Some(Query::Flush),_=>None},
+        n if n==5=>match h[4] {Call::Flush(true)=>Some(Query::Read(4)),_=>None},
+        n if n==6=>body_query(h[5],32),
+        _=>None,
+    }
+}
+pub open spec fn at(ops:Calls,i:int)->Option<Query> {
+    if i<ops.len() {Some(query(ops[i]))} else {None}
+}
+pub proof fn read_query(w:Seq<u8>,m:nat)
+    ensures ({let ops=reads(w,m,m,read_outcome(w,m,m));
+        &&& 1<=ops.len()<=2 && at(ops,0)==Some(Query::Read(4))
+        &&& at(ops,1)==body_query(ops[0],m)
+    })
+{
+    if w.len()>=4 {assert(offer::word(w.take(4),0)==offer::word(w,0));}
+}
+
+// The next query, including termination, follows from prior completed calls.
+// The optional packet is first consulted after the request read has returned.
+pub proof fn instruction<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,
+    ans:Option<Seq<u8>>,w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>,i:int)
+    requires r<=61440,fits::<P>(q,r,ops,res,ans,w,rc,tx),0<=i<=ops.len(),
+    ensures next_query(ops.take(i),ans)==at(ops,i),
+{
+    let req=request_ops(w);
+    read_query(w,61466);
+    let h=ops.take(i);
+    assert(h.len()==i);
+    match ans {
+        None=>{if i==1 {assert(h[0]==req[0]);}},
+        Some(ct)=>{
+            let rest=ops.skip(2);
+            let ack=reads(rc,32,32,read_outcome(rc,32,32));
+            assert(req.len()==2);
+            assert(ops.take(2)==req);
+            assert(ops =~= req+rest);
+            assert(req[1] is Read && req[1]->Read_2);
+            read_query(rc,32);
+            if rest.len()<=3 {assert(writes(ct,tx,61466,Err(Error::Io),rest));}
+            else {assert(rest==committed(ct)+ack);}
+            if i==0 {}
+            else if i==1 {assert(h[0]==req[0]);}
+            else if i==2 {assert(h[1]==req[1]);assert(ops[2]==rest[0]);}
+            else if i==3 {assert(h[2]==rest[0]);if i<ops.len(){assert(ops[3]==rest[1]);}}
+            else if i==4 {assert(h[3]==rest[1]);if i<ops.len(){assert(ops[4]==rest[2]);}}
+            else if i==5 {assert(h[4]==rest[2]);if i<ops.len(){assert(ops[5]==ack[0]);}}
+            else if i==6 {assert(h[5]==ack[0]);if i<ops.len(){assert(ops[6]==ack[1]);}}
+        }
+    }
+}
+pub type Host=spec_fn(Calls,Query)->Feedback;
+pub open spec fn follows(ops:Calls,host:Host)->bool {
+    forall|i:int| 0<=i<ops.len() ==> #[trigger] feedback(ops[i])==host(ops.take(i),query(ops[i]))
+}
+pub proof fn recover(a:Call,b:Call)
+    requires query(a)==query(b),feedback(a)==feedback(b),
+    ensures a==b,
+{match a {Call::Read(_,_,_)=>{},Call::Write(_,_,_)=>{},Call::Flush(_)=>{}}}
+
+pub proof fn common_prefix<P:server::Primitives>(q:u32,r:u32,ans:Option<Seq<u8>>,host:Host,
+    a:Calls,b:Calls,x:Result<(),Error>,y:Result<(),Error>,i:int)
+    requires r<=61440,explained::<P>(q,r,a,ans,x),explained::<P>(q,r,b,ans,y),follows(a,host),follows(b,host),
+        0<=i<=a.len(),i<=b.len(),a.take(i)==b.take(i),
+    ensures a==b,
+    decreases a.len()-i,
+{
+    let (w1,r1,t1)=choose|w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>| fits::<P>(q,r,a,x,ans,w,rc,tx);
+    let (w2,r2,t2)=choose|w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>| fits::<P>(q,r,b,y,ans,w,rc,tx);
+    instruction::<P>(q,r,a,x,ans,w1,r1,t1,i);
+    instruction::<P>(q,r,b,y,ans,w2,r2,t2,i);
+    if i==a.len() {
+        assert(a =~= a.take(i));assert(b =~= b.take(i));
+    } else {
+        assert(i<b.len() && query(a[i])==query(b[i]));
+        assert(feedback(a[i])==feedback(b[i]));
+        recover(a[i],b[i]);
+        assert(a.take(i+1) =~= a.take(i).push(a[i]));
+        assert(b.take(i+1) =~= b.take(i).push(b[i]));
+        common_prefix::<P>(q,r,ans,host,a,b,x,y,i+1);
+    }
+}
+
+pub proof fn adaptive_service<P:server::Primitives,T:Transport>(q:u32,r:u32,host:Host,
+    service_ops:Calls,events:Seq<Emission<T>>,ideal:Calls,packet:Option<Seq<u8>>,x:Result<(),Error>,y:Result<(),Error>)
+    requires r<=61440,service_trace::<P,T>(q,r,service_ops,events,x),
+        packet==(if events.len()==3 {Some(events[2].bytes())} else {None}),
+        explained::<P>(q,r,ideal,packet,y),follows(service_ops.skip(10),host),follows(ideal,host),
+    ensures service_ops.skip(10)==ideal,packet.is_some() ==> x==y,
+{
+    reveal(service_trace);
+    assert(service_ops.skip(10).take(0) =~= ideal.take(0));
+    common_prefix::<P>(q,r,packet,host,service_ops.skip(10),ideal,x,y,0);
+    service_and_continuation::<P,T>(q,r,service_ops,events,ideal,packet,x,y);
+}

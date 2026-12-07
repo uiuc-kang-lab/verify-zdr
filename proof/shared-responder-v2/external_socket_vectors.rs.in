@@ -1,0 +1,92 @@
+// Exercise the same ordinary socket methods on fixed-bit and committed dispatchers.
+pub fn mixed_external(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use APP_CRATE::external_flights::Phase;
+    use run_custody::{Destination, Peer};
+
+    let mut selected = *d;
+    selected[3] = ServiceConfig {max_request_bytes: 16392, max_response_bytes: 61440}.digest();
+    let (registered, grant, request) = routes::connection(selected);
+    let public = routes::public_lane(selected);
+    let audit = Rc::new(RefCell::new(Observed::default()));
+    let game = Game {
+        epochs: vec![make_epoch(23,42,d), registered.epoch(1,&audit), public.epoch(2,&audit)],
+        audit: audit.clone(), silent: false, fault: false,
+    };
+    let sink = Rc::default();
+    let mut app = App::new(game, Selected::new(selected,model),
+        Echo {calls: Default::default(), synthetic: None}, 3, 1 PREDICTION);
+    let offer = issue(&mut app,23);
+    for (ctx,lane) in [(1,&registered),(2,&public)] {
+        assert_eq!(issue(&mut app,lane.challenge[0]), lane.offer[4..]);
+        assert_eq!(app.peer(ctx,lane.first),Outcome::Published);
+        assert_eq!(app.external_phase(ctx),Some(Phase::Header));
+        assert!(app.second_bytes(ctx,5).is_empty());
+        assert_eq!(app.second_bytes(ctx,2),[0;2]);
+        assert!(!app.second_return(ctx,true));
+        assert_eq!(app.peer(ctx,lane.first),Outcome::Waiting);
+        assert!(app.take_external(ctx,Destination::PublicModel).is_none());
+    }
+
+    let socket = connect(&mut app,d,0,0,23,port(*b"owner-id",b"abc",&sink),&offer);
+    assert_eq!(app.submit(socket),Outcome::Published);
+    let req = wire(&mut app,socket,Output::Request,Some(true));
+    assert_eq!(app.server_receive(0,req[4..].to_vec()),Outcome::Granted);
+    for (ctx,lane) in [(2,&public),(1,&registered)] {
+        assert_eq!(app.external_phase(ctx),Some(Phase::Header));
+        assert!(app.read_status(Place::Server(ctx)).is_none());
+        assert_eq!(app.second_bytes(ctx,2),[0,48]);
+        assert!(app.second_return(ctx,true));
+        assert_eq!(app.second_bytes(ctx,19),lane.second[..19]);
+        assert!(!app.second_return(ctx,true));
+        assert_eq!(app.second_bytes(ctx,29),lane.second[19..]);
+        assert!(app.take_external(ctx,Destination::PublicModel).is_none());
+        assert!(app.second_return(ctx,true));
+        assert_eq!(app.external_phase(ctx),Some(Phase::Flush));
+        assert!(app.take_external(ctx,Destination::PublicModel).is_none());
+        assert!(app.second_return(ctx,true));
+    }
+    let Some(Peer::PublicModel(peer)) = app.take_external(2,Destination::PublicModel) else {panic!()};
+    routes::public_reply(peer,&public);
+    assert!(sink.borrow().is_empty());
+    assert_eq!(app.respond(socket),Outcome::Published);
+    let resp = wire(&mut app,socket,Output::Response,Some(true));
+    assert_eq!(app.client_receive(socket,resp[4..].to_vec()),Outcome::Published);
+    let ack = wire(&mut app,socket,Output::Receipt,Some(true));
+    assert!(app.complete(socket).0);
+    assert!(matches!(app.framed(Place::Receipt(0),ack[4..].to_vec()),ReadEnd::Receipt(true)));
+    assert_eq!(&sink.borrow()[0][1..],b"owner-id\0cba");
+
+    let label = confined_boundary::effects::measured_prelude::owned::Label{client:1,attempt:0};
+    let Some(Peer::Registered(peer)) = app.take_external(1,Destination::Registered(label)) else {panic!()};
+    routes::registered_reply(peer,grant,&request);
+    for ctx in [1,2] {
+        assert_eq!(app.external_phase(ctx),Some(Phase::Taken));
+        assert!(app.take_external(ctx,Destination::PublicModel).is_none());
+        assert!(app.second_bytes(ctx,1).is_empty());
+        assert!(!app.second_return(ctx,false));
+    }
+    assert_eq!(app.external_phase(0),None);
+    assert!(app.take_external(0,Destination::PublicModel).is_none());
+
+    // Failure may follow any exposed prefix, including all bytes before flush.
+    for cut in 0..=52 {
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let game = Game {epochs:vec![public.epoch(0,&audit)],audit,silent:false,fault:false};
+        let mut app = App::new(game,Selected::new(selected,model),
+            Echo {calls:Default::default(),synthetic:None},1,0 PREDICTION);
+        issue(&mut app,public.challenge[0]);
+        assert_eq!(app.peer(0,public.first),Outcome::Published);
+        let mut exposed = app.second_bytes(0,cut.min(4));
+        if cut>=4 {
+            assert!(app.second_return(0,true));
+            exposed.extend(app.second_bytes(0,cut-4));
+        }
+        if cut==52 {assert!(app.second_return(0,true));}
+        assert_eq!(exposed,frame(&public.second)[..cut]);
+        assert!(app.second_return(0,false));
+        assert_eq!(app.external_phase(0),Some(Phase::Failed));
+        assert!(app.take_external(0,Destination::PublicModel).is_none());
+        assert!(!app.second_return(0,true));
+        assert_eq!(app.peer(0,public.first),Outcome::Waiting);
+    }
+}

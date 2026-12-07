@@ -1,0 +1,105 @@
+// The middle experiment fixes its own primitive and service program before it
+// obtains the raw output. A scheduler holding a RecordSlot cannot supply a
+// replacement primitive, handler, request bound or response bound at handoff.
+use confined_boundary::{composition::Handler,noise_nk::Primitives};
+use crate::opaque_record_service::RawService;
+
+verus! {
+pub struct Program<K:Primitives,H:Handler>{primitive:K,handler:H,request:u32,response:u32}
+pub struct RecordSlot<K:Primitives,H:Handler>{
+    slot:Slot, program:Option<Program<K,H>>, installed:Ghost<Program<K,H>>,
+}
+pub open spec fn underlying<K:Primitives,H:Handler>(v:Option<RecordSlot<K,H>>)->Option<Slot> {
+    match v {Some(r)=>Some(r.slot()),None=>None}
+}
+impl<K:Primitives,H:Handler> Program<K,H> {
+    pub closed spec fn handler(&self)->H {self.handler}
+    pub closed spec fn limits(&self)->(u32,u32) {(self.request,self.response)}
+    pub fn new(primitive:K,handler:H,request:u32,response:u32)->(p:Self)
+        ensures p.handler()==handler,p.limits()==(request,response),
+    {Self{primitive,handler,request,response}}
+
+    fn install(self,slot:Option<Slot>)->(out:Option<RecordSlot<K,H>>)
+        requires slot matches Some(s) ==> s.valid() && s.cursor().phase()==Phase::Header,
+        ensures out.is_some()==slot.is_some(),out matches Some(v) ==> v.valid() && v.slot()==slot.unwrap() && v.installed()==self,
+    {
+        let s=slot?;
+        let installed=Ghost(self);
+        Some(RecordSlot{slot:s,program:Some(self),installed})
+    }
+
+    pub fn respond_issued<G:super::RawPort>(self,game:&mut G,ctx:usize,first:&[u8;48])->(out:(Answer,Option<RecordSlot<K,H>>))
+        ensures final(game).sent().len()==old(game).sent().len()+1,
+            final(game).sent().drop_last()==old(game).sent(),final(game).sent().last().0==event(ctx,*first),
+            custody((out.0,underlying(out.1)))==interpret(event(ctx,*first),final(game).sent().last().1),
+            fresh(ctx,*first,(out.0,underlying(out.1))),
+            out.1 matches Some(v) ==> v.valid() && v.installed()==self,
+    {
+        let (answer,slot)=respond_issued(game,ctx,first);
+        (answer,self.install(slot))
+    }
+
+    pub fn respond<G:Responder>(self,game:&mut G,ctx:usize,first:&[u8;48])->(out:(Answer,Option<RecordSlot<K,H>>))
+        requires old(game).consistent(),
+        ensures final(game).consistent(),final(game).calls().len()==old(game).calls().len()+1,
+            final(game).calls().drop_last()==old(game).calls(),
+            final(game).calls().last().0==ctx,final(game).calls().last().1==*first,
+            custody((out.0,underlying(out.1)))==decision(ctx,*first,final(game).calls().last().2),
+            fresh(ctx,*first,(out.0,underlying(out.1))),
+            out.1 matches Some(v) ==> v.valid() && v.installed()==self,
+    {
+        let (answer,slot)=respond(game,ctx,first);
+        (answer,self.install(slot))
+    }
+}
+
+impl<K:Primitives,H:Handler> RecordSlot<K,H> {
+    pub closed spec fn slot(&self)->Slot {self.slot}
+    pub closed spec fn installed(&self)->Program<K,H> {self.installed@}
+    pub closed spec fn valid(&self)->bool {
+        self.slot().valid() && match self.slot().cursor().phase() {
+            Phase::Failed|Phase::Taken=>self.program.is_none(),_=>self.program==Some(self.installed()),
+        }
+    }
+
+    pub fn progress(&mut self,ctx:usize,action:Action)->(out:Option<Observation>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).installed()==old(self).installed(),
+            final(self).slot().material()==old(self).slot().material(),
+            out.is_some()==(ctx==old(self).slot().cursor().address() && !(action is Claim)),
+            out.is_none() ==> *final(self)==*old(self),
+            out matches Some(obs) ==> {
+                let c=old(self).slot().cursor();let d=final(self).slot().cursor();
+                &&& obs.view()==output(c,action) && d.address()==c.address() && d.wire()==c.wire()
+                &&& d.phase()==next_phase(c,action) && d.offset()==next_offset(c,action)
+            },
+    {
+        let out=self.slot.progress(ctx,action);
+        if matches!(self.slot.cursor.status(),Phase::Failed) {self.program=None;}
+        out
+    }
+
+    pub fn handoff(&mut self,ctx:usize,first:&[u8;48])->(out:Option<RawService<K,H>>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).installed()==old(self).installed(),
+            final(self).slot().material()==old(self).slot().material(),
+            final(self).slot().cursor().address()==old(self).slot().cursor().address(),
+            final(self).slot().cursor().wire()==old(self).slot().cursor().wire(),
+            final(self).slot().cursor().offset()==old(self).slot().cursor().offset(),
+            out.is_some()==(ctx==old(self).slot().cursor().address() && *first==old(self).slot().material().first &&
+                old(self).slot().cursor().phase()==Phase::Flushed),
+            out.is_none() ==> *final(self)==*old(self),
+            out matches Some(s) ==> {
+                let m=old(self).slot().material(); let p=old(self).installed();
+                &&& s.context()==ctx && m.context==ctx+1 && s.receive()==m.receive@ && s.send()==m.send@
+                &&& s.actor().producer()==p.handler() && s.actor().limits()==p.limits()
+                &&& final(self).slot().cursor().phase()==Phase::Taken
+            },
+    {
+        let handoff=self.slot.handoff(ctx,first)?;
+        let p=self.program.take().unwrap();
+        let m=handoff.material;
+        Some(RawService::new(ctx,m.receive,m.send,p.primitive,p.handler,p.request,p.response))
+    }
+}
+}

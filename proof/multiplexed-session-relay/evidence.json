@@ -1,0 +1,74 @@
+{
+  "compiled_host_copy_body_sha256": "e34eac1c32c321773b61873cba07a2f22002ee9026a4721c5de76446f7f0208b",
+  "endpoint_source": [
+    "multiplexed_session_relay::Relay::send",
+    "multiplexed_session_relay::Relay::receive"
+  ],
+  "hardware_or_operator_release_selected": false,
+  "host_rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "inputs_sha256": {
+    "proof/multiplexed-session-relay/README.md": "81e067c74ea502c634d6be987467d575b2ed37f64eb2ed5f098b157a1292d517",
+    "proof/multiplexed-session-relay/check.py": "2ee59650dcbbd5ddf315b952e3bd858f5179d451525b8181453b0e1db775c9d8",
+    "proof/multiplexed-session-relay/relay.rs": "46bbd055c5bc5dab35fd495bb4e346ba256114546ebac71564f19fcad7011592",
+    "proof/multiplexed-session-relay/stage.py": "4b24d597446965d04508efbbc7aedf60e898039593d0f58073575afb4355c905",
+    "proof/multiplexed-session-relay/vectors.rs": "624a97b4d7c8c9a8a31d7a4120eb9d7c4f5f05387d3d8415f2cf9c21e0ce9282",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd"
+  },
+  "live_vsock_exercised": false,
+  "requires_correct_connection_association": true,
+  "requires_fifo_refinement_for_deployed_sockets": true,
+  "runtime": {
+    "fifo_connections": 3,
+    "host_relay_instances": 4,
+    "undelivered_bytes_at_stop": 2
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "allow a pending backlog at a new exchange boundary": {
+      "errors": [
+        "assertion failed",
+        "postcondition not satisfied"
+      ],
+      "function": "direction_between"
+    },
+    "read another connection's equal-offset byte": {
+      "errors": [
+        "assertion failed",
+        "invariant not satisfied at end of loop body"
+      ],
+      "function": "source_byte"
+    },
+    "read from either direction": {
+      "errors": [
+        "assertion failed",
+        "invariant not satisfied at end of loop body"
+      ],
+      "function": "source_byte"
+    },
+    "restart the consumed offset on each read": {
+      "errors": [
+        "precondition not satisfied"
+      ],
+      "function": "receive"
+    }
+  },
+  "staged_modules_sha256": {
+    "effects.rs": "41109bb72833793429aa83d247c66fa4f5d57c8c6d69162658b6fef5e6210f7f",
+    "lib.rs": "a5f06ffd626ad0fcc740a06f62d7b39272a258500c39abda1eedd2d92cb7e518",
+    "multiplexed_session_relay.rs": "46bbd055c5bc5dab35fd495bb4e346ba256114546ebac71564f19fcad7011592"
+  },
+  "strict_verus_obligations": 25,
+  "theorems": [
+    "multiplexed_session_relay::peer_prefixes",
+    "multiplexed_session_relay::read_origin",
+    "multiplexed_session_relay::batch_projection"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verus_threads": 1
+}

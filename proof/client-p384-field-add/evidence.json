@@ -1,0 +1,150 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "dual_solver_conditions": {
+    "equal": 41,
+    "failed_expansion": 31,
+    "final_selection": 57,
+    "in_place_equal": 41,
+    "left": 41,
+    "right": 41,
+    "separate": 41,
+    "subtract_prime": 33,
+    "sum_word": 18
+  },
+  "field_prime_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+  "inputs_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-cose-signature/machine.py": "0ca45903e205d73f282f5a59a5849bb383a9572023cbf8a445297dceef93e192",
+    "proof/client-p384-field-add/check.py": "fe7dd3646c7de26d661f25b17ffdaa6a93377c15aeb8ea7f65ab091e54b24aa8",
+    "proof/client-p384-field-add/native.py": "7473dc61dbc202dd10a4cbfec05b362d5726f18191977afbb2311808207e2073",
+    "proof/client-p384-field-add/public.c": "74751d953ae13c89f1db310c02e30a4bc40beecdf71610ce28b3b79f1968a9bc",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73"
+  },
+  "linked_symbols": {
+    "BN_bin2bn": [
+      "0x3a690c",
+      12,
+      "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7"
+    ],
+    "BN_bn2binpad": [
+      "0x3a6cc4",
+      24,
+      "a7f209e8d02f64fdcb5cf3373adb0a460c86898e1ec4da5cfc6b46eae9f6a003"
+    ],
+    "BN_free": [
+      "0x3a6450",
+      132,
+      "610199598c985a37adb835a7d53690799da91e3c0207f2be0139628f4a5016f1"
+    ],
+    "BN_mod_add_quick": [
+      "0x3a7c80",
+      52,
+      "0d7c0d177430f1091d1727510791b95679c13c4655d309f9581c23cf49706d47"
+    ],
+    "BN_new": [
+      "0x3a64e0",
+      48,
+      "0474fb5d1ff3835b4e43c94ff4879938fd500e05d0d912b582ea7eca88074f12"
+    ],
+    "__libc_start_main": [
+      "0x55fc70",
+      84,
+      "f955c254991fa6f809ba74a20806c48398f15d3be43c077966ef94ff72f8cb17"
+    ],
+    "bn_correct_top": [
+      "0x3a728c",
+      64,
+      "092633abd04de0c3db3c23319716d41c97b601066a52aa6a32fe9e828d332d7b"
+    ],
+    "bn_mod_add_fixed_top": [
+      "0x3a7ae0",
+      416,
+      "5bd85eba318de7e17f35bd6b24fcd9d93f692019f10eb0bbcb9de8bc6a12afc0"
+    ],
+    "bn_sub_words": [
+      "0x3a1190",
+      252,
+      "9c0599203746ce43a69297cf0e46a8ea34a7657ba993b7d2c767f5a801d39360"
+    ],
+    "bn_wexpand": [
+      "0x3a6838",
+      20,
+      "e7c986c808fcd8adcd6d8a4667fd2d1f4f38dc5ed8da34bad5e65c9f1f3324b9"
+    ],
+    "ossl_ec_GFp_simple_add": [
+      "0x3d3810",
+      1344,
+      "f5e590520fe4614f25c529817c066cb263b1a4246257ac1fd61475bd35009fc5"
+    ],
+    "ossl_ec_GFp_simple_dbl": [
+      "0x3d3d50",
+      1020,
+      "c8372a2f38cb29923efa437d53217b8e14906553528c00203aed439ea987fbb5"
+    ],
+    "read": [
+      "0x57044c",
+      52,
+      "beb816e4c0cd46375c1c2875a4340404134589d26dc3edaf5e873b0ec9db843d"
+    ],
+    "write": [
+      "0x5704e4",
+      52,
+      "76b392e50b0b3eab03cdf3941da7ddf66fc61db0187ef66227db8bbf1048f32c"
+    ]
+  },
+  "native": {
+    "cases_at_or_above_prime": 119,
+    "cases_crossing_radix": 89,
+    "cases_per_cpu": 331,
+    "outputs_sha256": {
+      "cortex-a53": "06bb219fafbc30ad15350c8782eb4d45b3af63d19ff21571703096e22ce9a435",
+      "max": "06bb219fafbc30ad15350c8782eb4d45b3af63d19ff21571703096e22ce9a435"
+    }
+  },
+  "parents_sha256": {
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e",
+    "proof/client-p384-products/evidence.json": "00082bc1a42eea3adf00b4a12cac4eb3fb93ebed12aea43c8f47a5705daeb8d9",
+    "proof/client-p384-wnaf/evidence.json": "51a664ca145303a32a4e1004a218267f711d01d29e4197bc70df4d5d935dcb5c"
+  },
+  "point_call_sites": {
+    "ossl_ec_GFp_simple_add": [
+      "0x3d3b20",
+      "0x3d3b38"
+    ],
+    "ossl_ec_GFp_simple_dbl": [
+      "0x3d3e50",
+      "0x3d3e68",
+      "0x3d3ec0",
+      "0x3d3f60"
+    ]
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "drop_final_carry": "0x3a7c08",
+    "drop_subtraction_borrow": "0x3a11d4",
+    "drop_word_carry": "0x3a7bd4",
+    "ignore_inactive_input": "0x3a7bb4",
+    "retain_scratch_word": "0x3a7c30"
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "solver": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+  }
+}

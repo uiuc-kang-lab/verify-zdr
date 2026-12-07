@@ -1,0 +1,9 @@
+# One optional-ticket certificate for every lawful host policy
+
+[`checked`](all_policy.rs) verifies the original optional-ticket graph against an authorized legal-action registry. Each recorded positive-depth cut has an exact public action set with an audited entry for every allowed action. Each entry keeps the original full history, successor pair, histogram capacity and child reserve obligations. The registry uses the authorized public view. The underlying graph and both original reply tables retain complete histories. A missing cut has zero reserve, and a positive-depth cut certifies its minimum across all allowed actions.
+
+[`for_policy`](all_policy.rs) supplies the original graph certificate for any policy and host tape from those same checks. [`all_ballots`](all_policy.rs) quantifies every lawful adaptive host, every host tape, and every common typed test, with the same policy-independent reserve. Each arm's original absent-result ballot remains part of its own optional-ticket law. No host action probabilities enter the bound.
+
+[`original_release_qualification`](all_policy.rs) supplies the exterior part of the existing selected-release qualification over the exact original weighted roots. It uses each root's original starting pair and tape. It also requires separate packet coverage for every positive root marked packet-covered. Applying the complete selected release bound across policies still requires these packet-coverage premises, valid tester and primitive budgets, the original deployment laws, and a legal-action registry complete for the admitted operations.
+
+The [checker](check.py) uses qualified boundary exports plus exact source excerpts for the original optional world, packet map and release qualification. The [strict receipt](evidence.json) includes controls for selected-only scopes, incomplete action sets, unauthorized registries and false packet coverage.

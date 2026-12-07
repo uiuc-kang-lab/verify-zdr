@@ -1,0 +1,230 @@
+{
+  "controls": {
+    "charge_baseline_on_first_read": "postcondition not satisfied",
+    "charge_prior_received_bytes": "postcondition not satisfied",
+    "consume_more_on_closed_prefix": "postcondition not satisfied",
+    "drop_last_returned_octet": "assertion failed",
+    "foreign_read_handle": "assertion failed",
+    "hidden_additional_read": "call-site check rejected",
+    "overstate_bytes_per_compression": "postcondition not satisfied",
+    "raise_minimum_paid_frame": "postcondition not satisfied",
+    "read_beyond_frame_demand": "assertion failed",
+    "skip_interrupted_partial_eof": "postcondition not satisfied"
+  },
+  "executable": {
+    "error_checks": [
+      "interrupt_then_short_header_then_failure",
+      "duplicate_address_no_read",
+      "malformed_header_preserves_tail",
+      "explicit_stop_leaves_all_input",
+      "foreign_slot_and_empty_buffer_no_read"
+    ],
+    "profiles": {
+      "cortex-a53": {
+        "after_header": {
+          "fresh_trailing_bytes_unconsumed": [
+            5,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 2,
+          "hash_input_bytes": 64,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            88,
+            88
+          ],
+          "received_since_enrollment": [
+            36,
+            36
+          ],
+          "response_body_bytes": 64,
+          "standard_sha256_blocks": 2,
+          "trace_sha256": "a78d5250ebba0d87b01cf96e786d0daf718479fb50152a514ff8893e424e824c"
+        },
+        "after_receipt": {
+          "fresh_trailing_bytes_unconsumed": [
+            5,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 2,
+          "hash_input_bytes": 64,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            88,
+            88
+          ],
+          "received_since_enrollment": [
+            36,
+            36
+          ],
+          "response_body_bytes": 64,
+          "standard_sha256_blocks": 2,
+          "trace_sha256": "60e2fa8be8555b1fa01ccbaf46d0161ffb55a4b4220a6deab6edb866ec0cf6a6"
+        },
+        "eof_after_header": {
+          "fresh_trailing_bytes_unconsumed": [
+            0,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 1,
+          "hash_input_bytes": 32,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            87,
+            88
+          ],
+          "received_since_enrollment": [
+            35,
+            36
+          ],
+          "response_body_bytes": 63,
+          "standard_sha256_blocks": 1,
+          "trace_sha256": "abb4c70d2dbeb35c3829c5e2df938fcebed07c0a608c12a8c9d59cc8af2937d2"
+        }
+      },
+      "max": {
+        "after_header": {
+          "fresh_trailing_bytes_unconsumed": [
+            5,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 2,
+          "hash_input_bytes": 64,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            88,
+            88
+          ],
+          "received_since_enrollment": [
+            36,
+            36
+          ],
+          "response_body_bytes": 64,
+          "standard_sha256_blocks": 2,
+          "trace_sha256": "a78d5250ebba0d87b01cf96e786d0daf718479fb50152a514ff8893e424e824c"
+        },
+        "after_receipt": {
+          "fresh_trailing_bytes_unconsumed": [
+            5,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 2,
+          "hash_input_bytes": 64,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            88,
+            88
+          ],
+          "received_since_enrollment": [
+            36,
+            36
+          ],
+          "response_body_bytes": 64,
+          "standard_sha256_blocks": 2,
+          "trace_sha256": "60e2fa8be8555b1fa01ccbaf46d0161ffb55a4b4220a6deab6edb866ec0cf6a6"
+        },
+        "eof_after_header": {
+          "fresh_trailing_bytes_unconsumed": [
+            0,
+            5
+          ],
+          "handshake_recv_bytes": [
+            52,
+            52
+          ],
+          "hash_calls": 1,
+          "hash_input_bytes": 32,
+          "headers": 8,
+          "native_guest_recv_totals": [
+            87,
+            88
+          ],
+          "received_since_enrollment": [
+            35,
+            36
+          ],
+          "response_body_bytes": 63,
+          "standard_sha256_blocks": 1,
+          "trace_sha256": "abb4c70d2dbeb35c3829c5e2df938fcebed07c0a608c12a8c9d59cc8af2937d2"
+        }
+      }
+    },
+    "tight_frame_costs": {
+      "26": {
+        "R_per_connection": 30,
+        "published_per_connection": 36,
+        "sha256_blocks_per_digest": 1
+      },
+      "56": {
+        "R_per_connection": 60,
+        "published_per_connection": 36,
+        "sha256_blocks_per_digest": 2
+      }
+    }
+  },
+  "images": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_sha256": {
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "inputs_sha256": {
+    "proof/received-byte-receipt-budget/README.md": "250edcb5860ff8250acfa024f8c8fcb05118a52d1d446962ba594e59bec36d6f",
+    "proof/received-byte-receipt-budget/check.py": "9430c9fa20242a40bb35e50358926b4bfc55b36983020c41216128d35c550092",
+    "proof/received-byte-receipt-budget/demand.rs": "d03aaf04106bac896e54fad798f355b159ee6fdda5b4ed8cf48f79858c6ec177",
+    "proof/received-byte-receipt-budget/receiver.rs": "c1a2d5a842eb0c1304acf4c496dd79696ef7851e995d913a7082938c84cf67b6",
+    "proof/received-byte-receipt-budget/remaining.rs": "f71624aa0469f6bf9d04be8f73ee50b9c6142de72a02278d41f825afc61b29a7",
+    "proof/received-byte-receipt-budget/runner.rs": "473da457c3841fa31d129e31f955f098106ee353ea36ed4e9089905287d7b603",
+    "proof/received-byte-receipt-budget/socket_cases.py": "24be06ab1e53499f6f9d22ee4456eb67a0f022273557e7da1f287d3d16b8ae01",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "parents_sha256": {
+    "proof/metered-receipt-bank/evidence.json": "656e9a87085b5744a0ad0d49e8ba0b7840b409a9c10b3f522947f9668f967f4a",
+    "proof/paired-socket-prefix-projection/evidence.json": "56314da51856af23fb5728507a51990b5bcaa215743d159c5924b2b3ec4a302e"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "schema": "received-byte-receipt-budget-v1",
+  "scope": {
+    "compression_blocks_upper": "min(961*P,(R+68*P)//64,R//30)",
+    "digest_calls_upper": "min(c,R//30)",
+    "digest_input_bytes_upper": "min(R-4*P,61466*c)",
+    "global_delivery_budget_or_native_time": null,
+    "header_bytes_plus_body_bytes": "R",
+    "packet_advantage_terms_added": 0,
+    "phase": "post-request response",
+    "primitive_advantages": null,
+    "receipt_bytes_upper": "min(36*c,(6*R)//5)",
+    "same_addressed_native_read_contract_required": true,
+    "wire_quantity": "sum of positive response-phase read_once returns since per-address enrollment"
+  },
+  "strict_no_cheating": 67,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

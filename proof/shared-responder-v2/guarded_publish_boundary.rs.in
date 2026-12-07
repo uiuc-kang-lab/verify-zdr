@@ -1,0 +1,13 @@
+    /// Authorize this responder without releasing its worker before the socket flush.
+    pub fn allowed_socket(&self,roster:&Roster,session:&Session,first:&[u8;48],second:&[u8;48])->(ok:bool)
+        ensures ok==({let w=self.worker();
+            &&& roster_authorizes(*roster,w.who()) && self.flight()==second@
+            &&& !w.consumed() && w.channel().session()==*session
+            &&& w.channel().transcript()==seq![first@,second@]
+        }),
+    {
+        let l=self.worker.label;
+        roster.member(l.client) && l.attempt<roster.next
+            && crate::policy::same_bytes(&self.flight,second)
+            && self.worker.socket_owner(session,first,second).is_some()
+    }

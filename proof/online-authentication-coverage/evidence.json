@@ -1,0 +1,112 @@
+{
+  "crypto_cost_game_weight": "original complete game weight",
+  "finite_checks": {
+    "exhaustive_policy_instances": 128,
+    "fractional_transport": {
+      "fractional_score": "32/3",
+      "native_scale": 3,
+      "original_game_weight": 4,
+      "original_native_upper": 1,
+      "scaled_native_upper": 4
+    },
+    "publicly_distinguishable": {
+      "online_credit": 4,
+      "online_ticket_upper": 0,
+      "retrospective_credit": 4
+    },
+    "rejected_controls": {
+      "accept a feasible but suboptimal policy": "policy does not attain dual bound",
+      "allow a lottery ticket outside its public interval": "ticket outside public lottery",
+      "condition away a game atom without a request": "positive game atom does not reach its public request cut",
+      "condition away a native trial without a request": "positive native atom lacks a common previously emitted request",
+      "make hidden completion an argument to the public dispatcher": "private or unsupported dispatch input",
+      "underprice the hidden completion rectangle": "dual price below conditional credit",
+      "use an unreleased reply as an observation": "unsupported public cut"
+    },
+    "separation": {
+      "grid": 4,
+      "online_credit": 2,
+      "online_ticket_upper": 1,
+      "retrospective_credit": 4
+    },
+    "standalone": {
+      "public_os_draw": true,
+      "replayed_ticket": true,
+      "solve_verify": true
+    }
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/application-authentication-coverage/coverage.rs": "db9de35bc6e8b29efd485c9b43dfce48844d8b52e9e7be5a5f9d08addc89375c",
+    "proof/application-authentication-coverage/evaluate.py": "0ab7fa283933d8b2c061615e6b8197ab73dc17d1403bc90c9e47fc87e12b738e",
+    "proof/attested-client-session/session.rs": "c644a032ebc6fd35f85f1f7898f35b97ac4699d3c2d46e2a7bc7ffa4ac918d04",
+    "proof/noise-packets/check_dummy_game.py": "d874f36f073ec17ebd9015882f4a9fcfb2d45ad777f1ac469c2a5f7ec479cb0c",
+    "proof/online-authentication-coverage/README.md": "d7634bc71197d3b9a69ea87270d8933a67b353085cff4aff091302240517408f",
+    "proof/online-authentication-coverage/check.py": "01c09b3169a9ca4a1d0495ce823e8432609647e97afb052e53ced09916d3b035",
+    "proof/online-authentication-coverage/evaluate.py": "1d9ff7297b305991831e5478b1d39e5cfd2988a2c768aa33d54bea213a7ec4ea",
+    "proof/online-authentication-coverage/examples.py": "817927338887b2f248e0e579cb3af31248d577698c20bcf942cdc02e05b7bb4d",
+    "proof/online-authentication-coverage/online.rs": "8efd7dad0f18cffc1c792d5a82228b9e6bf37afa9939f9c0e05bf60eff81d0b8",
+    "proof/online-authentication-coverage/policy.py": "7a7fde81adae1ab1d889acfce6d275ca1dd13ee0aded6e125420f6e801381e4b",
+    "proof/optimal-authentication-coverage/evaluate.py": "0a63b0ac88ea5789823623c07eb714d8db2d07d32ab74e1d3e9ac87340537f5b",
+    "proof/optimal-authentication-coverage/examples.py": "484277ad86cb7de7ecc365b623a33f864b9466f16a55095f330c23cf01005f66",
+    "proof/packet-authentication-origin/events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "new_deployment_assumptions_discharged": false,
+  "parents_sha256": {
+    "proof/attested-client-session/evidence.json": "56e248d91a24da4afd07a21d0522f7d3a3672d44babc4bfb23f06abc335a36a6",
+    "proof/optimal-authentication-coverage/evidence.json": "2f457ef4be148d07d0db119f46d3b873eae74e8dffbdcf7f784ac0492f88f4a8",
+    "proof/packet-authentication-origin/evidence.json": "53bbf6d78e1c6b0e038923a1c51de9a8eaa0429d9eeabc9f85dde05e74dc6fd8"
+  },
+  "scope": "one pre-reply public cohort reservation with independent conditional completions",
+  "semantic_proof_controls": {
+    "claim a nonattaining policy is optimal": {
+      "errors": [
+        "postcondition not satisfied"
+      ],
+      "function": "optimal"
+    },
+    "discard the unconditioned game column cap": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "upper"
+    },
+    "forget the public reward domination condition": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "upper"
+    },
+    "replace the full conditional product by an upper bound": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "conditional_reward"
+    },
+    "round an exact ticket equality down once more": {
+      "errors": [
+        "postcondition not satisfied"
+      ],
+      "function": "restore"
+    }
+  },
+  "staged_sha256": {
+    "coverage_transport.rs": "a4651c080ed846e45db586921f8c4354864d395f0918a58d85474f729aea5a4a",
+    "lib.rs": "eb928bed9f4aab0afff27825e2d2a9ff4f8e8b8918ebd3f5398c121cffccb823",
+    "online.rs": "8efd7dad0f18cffc1c792d5a82228b9e6bf37afa9939f9c0e05bf60eff81d0b8",
+    "packet_events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "strict_verus": 39,
+  "theorems": [
+    "upper",
+    "optimal",
+    "restore",
+    "conditional_reward"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

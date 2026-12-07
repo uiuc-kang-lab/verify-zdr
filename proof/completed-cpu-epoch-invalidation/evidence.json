@@ -1,0 +1,109 @@
+{
+  "article_sha256": {
+    "check.py": "0080447e15274475c6d73d4461f88ff17600abb34521a623890d75e03a534338",
+    "completed.rs": "ed089f24585e854ceb797be1d160754aab3f9079ddebb980d838db0dbe429b98",
+    "native.py": "8f8720bb55b0284fbdff9b672846e9f5edba939571368f2ae639ae5ce1da2fa1"
+  },
+  "init_sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d",
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "native": {
+    "armed": 1024,
+    "armed_tail": [
+      7319264,
+      7319268,
+      7319272,
+      7319276,
+      115424,
+      115428,
+      115432,
+      115436,
+      115440,
+      115444,
+      115448
+    ],
+    "barrier_cuts": [
+      115428,
+      115432,
+      115444,
+      115448
+    ],
+    "cpu_ids": 128,
+    "interrupted_post_store_words": [
+      0,
+      0
+    ],
+    "runs": 2048,
+    "spans": {
+      "selected_call_and_tail": {
+        "bytes": 32,
+        "offset": 115420,
+        "sha256": "741d4267d75649003a7970ce567fcc7fcc59baf8da0f7dfae3db91dd8004145f"
+      },
+      "test_and_clear_bit": {
+        "bytes": 56,
+        "offset": 7319224,
+        "sha256": "35367f0483eb4d44b9e622660d30249e3a3f74f1a6e3e261be0b96c06525e36b"
+      }
+    },
+    "unarmed": 1024
+  },
+  "native_controls": [
+    "omit_vmalle1",
+    "invert_old_bit_gate"
+  ],
+  "new_theorems": [
+    "actual_sequence",
+    "interrupted_last_cpu",
+    "finish_cut",
+    "one_native_step",
+    "every_cut",
+    "widen",
+    "part_history",
+    "completed_provenance",
+    "all_prior_instructions",
+    "no_retained_cpu_translation",
+    "cpu_ack_to_custody"
+  ],
+  "parent_modules_sha256": {
+    "proof/retired-frame-translations/translations.rs": "297a2af7729bae1da9cc077281a44bafe88766062d6d846a91d32561e466f536",
+    "proof/stopped-enclave-epoch-custody/custody.rs": "8c6590a7642dea3dddaf1055828db18f630add0f729bb48df890ff4fea57ec55"
+  },
+  "parents_sha256": {
+    "proof/eif-bootstrap-identity/evidence.json": "0a8c50df443036c048737f2d1cde89d4508c3a19c759b3ec699a0a0d76607edf",
+    "proof/guest-worker-context-switch/evidence.json": "58b22bba4a3c14d88e4e66f2242b10b62ae0198a19a536e89d44efb38a5af6d9",
+    "proof/retired-frame-translations/evidence.json": "8b1aada3323ee754a9b4596941acc59d3f8b714d8b23c04c15bc9f21ba4631a1",
+    "proof/stopped-enclave-epoch-custody/evidence.json": "684edd42335a0796d2d7c4f91d297def26d0617579870ada582bde12ecc7b485"
+  },
+  "schema": "completed-cpu-epoch-invalidation/v1",
+  "scope": {
+    "all_eligible_cpus_required": true,
+    "complete_deployment_cpu_roster_observed": false,
+    "cpu_alias_only": true,
+    "full_platform_disposition": false,
+    "hardware_tlb_effect_assumed": true,
+    "must_retire_final_isb": true,
+    "no_refill_required": true,
+    "pending_dma_preserved": true,
+    "per_cpu_same_rollover_invocation": true,
+    "remote_tlbi_instruction": false
+  },
+  "semantic_controls": [
+    "clear_counted_as_complete",
+    "tlbi_issue_counted_as_complete",
+    "prior_rollover_accepted",
+    "different_invocation_accepted",
+    "discard_old_bit",
+    "credit_cpu_zero_for_all"
+  ],
+  "service_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "strict_verified": 34,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

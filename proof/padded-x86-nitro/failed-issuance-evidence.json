@@ -1,0 +1,145 @@
+{
+  "caller": {
+    "caller_cases": 512,
+    "cleanup_routes": 8,
+    "cleanup_tag_values": 256,
+    "error_constructor": "0x218d0",
+    "offer_write_calls": 0
+  },
+  "checker_sha256": {
+    "errno_paths.py": "91ef3e951390e951438a427cbdf12e1ed54371be996c3975047e107864d96efd",
+    "request_wire.py": "ddfc1204772a43c05718a3a1764492d13f829e6a6561d05d3c76241d5416dc5b"
+  },
+  "errno_classes": {
+    "InputTooLarge": 1,
+    "InternalError": 4094,
+    "errno_max": 4095,
+    "errno_min": 1
+  },
+  "error_paths": [
+    {
+      "allocations": [
+        [
+          "alloc",
+          0,
+          8
+        ],
+        [
+          "realloc",
+          8,
+          16
+        ],
+        [
+          "realloc",
+          16,
+          32
+        ],
+        [
+          "realloc",
+          32,
+          64
+        ],
+        [
+          "realloc",
+          64,
+          128
+        ],
+        [
+          "free",
+          32,
+          0
+        ],
+        [
+          "zeroed",
+          0,
+          12288
+        ],
+        [
+          "free",
+          12288,
+          0
+        ],
+        [
+          "free",
+          128,
+          0
+        ]
+      ],
+      "errno": 90,
+      "error_code": 7,
+      "error_steps_to_result": 35433,
+      "instructions": 1655,
+      "poisoned": true,
+      "provider_error": 19,
+      "retry_steps_to_result": 11,
+      "syscall_pc": "0xa44cf",
+      "wire_bytes": 77,
+      "zero_at_free": 12288
+    },
+    {
+      "allocations": [
+        [
+          "alloc",
+          0,
+          8
+        ],
+        [
+          "realloc",
+          8,
+          16
+        ],
+        [
+          "realloc",
+          16,
+          32
+        ],
+        [
+          "realloc",
+          32,
+          64
+        ],
+        [
+          "realloc",
+          64,
+          128
+        ],
+        [
+          "free",
+          32,
+          0
+        ],
+        [
+          "zeroed",
+          0,
+          12288
+        ],
+        [
+          "free",
+          12288,
+          0
+        ],
+        [
+          "free",
+          128,
+          0
+        ]
+      ],
+      "errno": 5,
+      "error_code": 8,
+      "error_steps_to_result": 35433,
+      "instructions": 1655,
+      "poisoned": true,
+      "provider_error": 19,
+      "retry_steps_to_result": 11,
+      "syscall_pc": "0xa44cf",
+      "wire_bytes": 77,
+      "zero_at_free": 12288
+    }
+  ],
+  "rejected_changes": {
+    "lost_provider_poison": "0x21ad0",
+    "present_offer_after_error": "0x1b212",
+    "wrong_errno_table_entry": "0x4aa749"
+  },
+  "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+}

@@ -1,0 +1,18 @@
+    pub open spec fn accepts<K:nk::Primitives,F:WorkerHandler>(self,
+        p:confined_boundary::effects::measured_prelude::owned::PendingSecond<K,F>,members:Seq<bool>,serial:u64)->bool {
+        let w=p.worker();let l=w.who();
+        &&& l.client<members.len() && members[l.client as int] && l.attempt<serial
+        &&& p.flight()==self.material().second@
+        &&& self.epoch() matches Some(e) && !w.consumed() && w.channel().session()==Profile::<P,D>::issued(e).session()
+            && w.channel().transcript()==seq![self.material().first@,self.material().second@]
+    }
+    pub fn accepts_pending<K:nk::Primitives,F:WorkerHandler>(&self,
+        p:&confined_boundary::effects::measured_prelude::owned::PendingSecond<K,F>,r:&confined_boundary::effects::measured_prelude::owned::Roster)->(ok:bool)
+        ensures ok==self.accepts(*p,r.list(),r.serial()),
+    {
+        let issued=match self.epoch.as_ref() {
+            Some(Prepared::Standard(x))=>x,Some(Prepared::WithModel(m))=>m.issued_ref(),None=>return false,
+        };
+        let (first,second)=self.pending.flights();
+        p.allowed_socket(r,issued.public_session(),&first,&second)
+    }

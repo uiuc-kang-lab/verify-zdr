@@ -1,0 +1,28 @@
+    proof {
+        let g=ExternalGrant{owner,session,first,second,wire:cipher,request,record};
+        assert(released(*old(r),t,wire@,r.producer(),answer));
+        assert(matches(*old(r),t,wire@));
+        assert(request@ =~= t.submitted());
+        assert(cipher@ =~= wire@);
+        assert(record@ == answer.authorized());
+        assert(seq![first@,second@] =~= t.link().1);
+        let (buf,end)=choose|buf:Seq<u8>,end:Completion| {
+            &&& r.producer().calls()==old(r).producer().calls().push((t.submitted().skip(9),buf,end))
+            &&& old(r).producer().allowed(t.submitted().skip(9),buf,end)
+            &&& composition::response_for(t.submitted(),buf,end,answer.authorized(),old(r).limits().1 as usize)
+        };
+        assert(r.producer().calls()==old(r).producer().calls().push((request@.skip(9),buf,end)));
+        assert(old(r).producer().allowed(request@.skip(9),buf,end));
+        assert(g.who()==old(r).who());
+        assert(g.who()==t.who());
+        assert(g.binding()==t.link().0);
+        assert(g.transcript()==t.link().1);
+        assert(g.request()==t.submitted());
+        assert(g.wire()==wire@ && g.wire()==t.sealed());
+        assert(records::response_valid(g.record(),t.owner_id(),old(r).limits().1 as usize));
+        assert(composition::response_for(g.request(),buf,end,g.record(),old(r).limits().1 as usize));
+        assert(exists|b:Seq<u8>,e:Completion|
+            r.producer().calls()==old(r).producer().calls().push((g.request().skip(9),b,e))
+            && old(r).producer().allowed(g.request().skip(9),b,e)
+            && composition::response_for(g.request(),b,e,g.record(),old(r).limits().1 as usize));
+    }

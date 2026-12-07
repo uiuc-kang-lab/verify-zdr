@@ -1,0 +1,38 @@
+{
+  "input_sha256": {
+    "check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "check_first_read_pool.py": "a103873ca8a5ad9f02f621f93710642a2bbe6eba121a4c0765ebbf3d47ed4e76",
+    "first_read_pool.rs": "6e90c84e62478df215055c69e875783ce851822243392d59b5492a27957bafe0",
+    "first_read_pool_vectors.rs": "e82806f1adc8a88f666c930183a63dcba43c9cb9925010d9fcebd7dff8bdcba9",
+    "flight-stream-evidence.json": "5a614e0fd025623776ca406188e250142391c162e20385d15f45795314201303",
+    "flight_history.rs": "aaf10085bc1354917f0ccc9e8bf6687cc5f0bcfafdcac39f2cb26b504fe95fb1",
+    "flight_stream.rs": "4c862bce83c0e3fef8991bbbafd8be6bd9783cb934391a53e61e823db0cef0df",
+    "query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2"
+  },
+  "runtime": "53 two-context publication cuts, 107 terminal reads, 2 isolated pools, 1 refused complete dispatch",
+  "rust_privacy_rejections": [
+    "moving_history_out_from_under_cursor",
+    "moving_slots_between_pools",
+    "supplying_foreign_cursor",
+    "turning_public_status_into_cursor"
+  ],
+  "semantic_rejections": [
+    "discard_retry",
+    "inherit_wrong_context",
+    "lose_publication_charge",
+    "register_attempt_as_epoch",
+    "reopen_after_dispatch",
+    "reopen_after_eof",
+    "reopen_spent_context",
+    "retain_invalid_header",
+    "retain_short_body",
+    "understate_buffer_bound"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_stream": 73
+}

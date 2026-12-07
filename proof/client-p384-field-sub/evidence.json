@@ -1,0 +1,300 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "dual_solver_conditions": {
+    "borrow_tail": {
+      "0/0": 10,
+      "0/1": 10,
+      "1/0": 14,
+      "1/1": 14,
+      "2/0": 17,
+      "2/1": 17,
+      "3/0": 20,
+      "3/1": 20,
+      "4/0": 23,
+      "4/1": 23,
+      "5/0": 26,
+      "5/1": 26,
+      "6/0": 29,
+      "6/1": 29
+    },
+    "expansion": {
+      "left/0": 33,
+      "left/1": 26,
+      "right/0": 33,
+      "right/1": 26,
+      "separate/0": 33,
+      "separate/1": 26
+    },
+    "failure_propagation": {
+      "gt/1": 45,
+      "lt/1": 46,
+      "lt/2": 74
+    },
+    "field_wrapper": {
+      "left/eq": 46,
+      "left/gt": 49,
+      "left/lt": 77,
+      "right/eq": 46,
+      "right/gt": 49,
+      "right/lt": 77,
+      "separate/eq": 46,
+      "separate/gt": 49,
+      "separate/lt": 77
+    },
+    "identical_object": {
+      "equal": 46,
+      "in_place_equal": 46
+    },
+    "normalization": {
+      "0/0": 19,
+      "1/0": 22,
+      "1/1": 22,
+      "2/0": 24,
+      "2/1": 24,
+      "2/2": 22,
+      "3/0": 26,
+      "3/1": 26,
+      "3/2": 24,
+      "3/3": 22,
+      "4/0": 28,
+      "4/1": 28,
+      "4/2": 26,
+      "4/3": 24,
+      "4/4": 22,
+      "5/0": 30,
+      "5/1": 30,
+      "5/2": 28,
+      "5/3": 26,
+      "5/4": 24,
+      "5/5": 22,
+      "6/0": 32,
+      "6/1": 32,
+      "6/2": 30,
+      "6/3": 28,
+      "6/4": 26,
+      "6/5": 24,
+      "6/6": 22
+    },
+    "word_blocks": {
+      "0/left": 13,
+      "0/right": 13,
+      "0/separate": 13,
+      "1/left": 21,
+      "1/right": 21,
+      "1/separate": 21,
+      "2/left": 28,
+      "2/right": 28,
+      "2/separate": 28,
+      "3/left": 35,
+      "3/right": 35,
+      "3/separate": 35,
+      "4/left": 44,
+      "4/right": 44,
+      "4/separate": 44,
+      "5/left": 51,
+      "5/right": 51,
+      "5/separate": 51,
+      "6/left": 58,
+      "6/right": 58,
+      "6/separate": 58
+    }
+  },
+  "field_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+  "inputs_sha256": {
+    "proof/client-p384-field-sub/README.md": "d8ec215b19a55cd0624d6eca216f35c59b91b8728ee64c1a2062c3340aa10461",
+    "proof/client-p384-field-sub/check.py": "13e8a632dfefe7563639d63543a6e159cc180b39b152ae69af5e47b739ce6aa1",
+    "proof/client-p384-field-sub/field.rs": "9a7871e101c20b785681fc285094612218ccfd0f0e15f091d5d6cf01e1439757",
+    "proof/client-p384-field-sub/public.c": "8d798ec2e65f10fa2c2513330e46e75621c7e9de37d77c751988d88b0c0fdb02",
+    "proof/client-p384-field-sub/subtract.py": "77c4b469d902aabf8cc4b7062161a082df9fe983df36df7b952807ca4f40676f"
+  },
+  "linked_symbols": {
+    "BN_add": {
+      "bytes": 312,
+      "pc": "0x3a0880",
+      "sha256": "1c6e734e6c0cb1b05b173539c69d74d1da90058323ca8939a1793cc4502c05b9",
+      "symbol": "BN_add"
+    },
+    "BN_bin2bn": {
+      "bytes": 12,
+      "pc": "0x3a690c",
+      "sha256": "38e739b4d3b7f85d3d63f45041908c625910e4a9cef693437ce3f5f0ee945ec7",
+      "symbol": "BN_bin2bn"
+    },
+    "BN_bn2binpad": {
+      "bytes": 24,
+      "pc": "0x3a6cc4",
+      "sha256": "a7f209e8d02f64fdcb5cf3373adb0a460c86898e1ec4da5cfc6b46eae9f6a003",
+      "symbol": "BN_bn2binpad"
+    },
+    "BN_free": {
+      "bytes": 132,
+      "pc": "0x3a6450",
+      "sha256": "610199598c985a37adb835a7d53690799da91e3c0207f2be0139628f4a5016f1",
+      "symbol": "BN_free"
+    },
+    "BN_mod_sub_quick": {
+      "bytes": 140,
+      "pc": "0x3a7efc",
+      "sha256": "4f066eca7f40228716a13c41a17f0f3cb142d251654fcbf4780f265cfd0f28e8",
+      "symbol": "BN_mod_sub_quick"
+    },
+    "BN_new": {
+      "bytes": 48,
+      "pc": "0x3a64e0",
+      "sha256": "0474fb5d1ff3835b4e43c94ff4879938fd500e05d0d912b582ea7eca88074f12",
+      "symbol": "BN_new"
+    },
+    "BN_sub": {
+      "bytes": 320,
+      "pc": "0x3a0b68",
+      "sha256": "d610af2def467d4cae5df66da2f7d66ced33e261bd33006d5af0b511e4794d61",
+      "symbol": "BN_sub"
+    },
+    "BN_ucmp": {
+      "bytes": 204,
+      "pc": "0x3a6fec",
+      "sha256": "e2dd57409f58d76c9d1eaaf046e0255181a08be198db05e8147b011f3556ec98",
+      "symbol": "BN_ucmp"
+    },
+    "BN_usub": {
+      "bytes": 244,
+      "pc": "0x3a0a74",
+      "sha256": "7b51affe03d4399f9dcbfe0997c0d732c1126f4f8be98282bb837f6e83294f31",
+      "symbol": "BN_usub"
+    },
+    "BN_zero_ex": {
+      "bytes": 12,
+      "pc": "0x3a76ec",
+      "sha256": "ed365ed9a899e5630417bd6bd9226e08a5f900015916b56d9b5c5627abe184ee",
+      "symbol": "BN_zero_ex"
+    },
+    "__libc_start_main": {
+      "bytes": 84,
+      "pc": "0x55fc70",
+      "sha256": "f955c254991fa6f809ba74a20806c48398f15d3be43c077966ef94ff72f8cb17",
+      "symbol": "__libc_start_main"
+    },
+    "bn_sub_words": {
+      "bytes": 252,
+      "pc": "0x3a1190",
+      "sha256": "9c0599203746ce43a69297cf0e46a8ea34a7657ba993b7d2c767f5a801d39360",
+      "symbol": "bn_sub_words"
+    },
+    "bn_wexpand": {
+      "bytes": 20,
+      "pc": "0x3a6838",
+      "sha256": "e7c986c808fcd8adcd6d8a4667fd2d1f4f38dc5ed8da34bad5e65c9f1f3324b9",
+      "symbol": "bn_wexpand"
+    },
+    "ossl_ec_GFp_simple_add": {
+      "bytes": 1344,
+      "pc": "0x3d3810",
+      "sha256": "f5e590520fe4614f25c529817c066cb263b1a4246257ac1fd61475bd35009fc5",
+      "symbol": "ossl_ec_GFp_simple_add"
+    },
+    "ossl_ec_GFp_simple_dbl": {
+      "bytes": 1020,
+      "pc": "0x3d3d50",
+      "sha256": "c8372a2f38cb29923efa437d53217b8e14906553528c00203aed439ea987fbb5",
+      "symbol": "ossl_ec_GFp_simple_dbl"
+    },
+    "ossl_ec_GFp_simple_invert": {
+      "bytes": 80,
+      "pc": "0x3d414c",
+      "sha256": "267ac7fad117ef12c4e6b256015fadf541bcba7580c2c0d2db66c2aba90001f6",
+      "symbol": "ossl_ec_GFp_simple_invert"
+    },
+    "read": {
+      "bytes": 52,
+      "pc": "0x57044c",
+      "sha256": "beb816e4c0cd46375c1c2875a4340404134589d26dc3edaf5e873b0ec9db843d",
+      "symbol": "read"
+    },
+    "write": {
+      "bytes": 52,
+      "pc": "0x5704e4",
+      "sha256": "76b392e50b0b3eab03cdf3941da7ddf66fc61db0187ef66227db8bbf1048f32c",
+      "symbol": "write"
+    }
+  },
+  "native_controls": {
+    "deny valid prime correction": "concrete public counterexample",
+    "discard propagated high borrow": "concrete public counterexample",
+    "ignore low word borrow": "concrete public counterexample",
+    "retain excess top limb": "concrete public counterexample",
+    "signed result stays negative": "concrete public counterexample",
+    "swap ordered operands": "concrete public counterexample"
+  },
+  "parents_sha256": {
+    "proof/client-p384-field-add/evidence.json": "af9ab7a55642882a393cfdfc10d737dec0f1ac6c9deb4f29e373cdfbd8044912",
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e",
+    "proof/client-p384-wnaf/evidence.json": "51a664ca145303a32a4e1004a218267f711d01d29e4197bc70df4d5d935dcb5c",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998"
+  },
+  "point_call_sites": {
+    "ossl_ec_GFp_simple_add": [
+      "0x3d39c4",
+      "0x3d39dc",
+      "0x3d3c3c",
+      "0x3d3c68",
+      "0x3d3cd8"
+    ],
+    "ossl_ec_GFp_simple_dbl": [
+      "0x3d3ed8",
+      "0x3d4084",
+      "0x3d40cc",
+      "0x3d4104"
+    ],
+    "ossl_ec_GFp_simple_invert": [
+      "0x3d4198"
+    ]
+  },
+  "public_vectors": {
+    "cases_per_cpu": 1720,
+    "comparison_flags": [
+      0,
+      4
+    ],
+    "complete_normalized_outputs_sha256": {
+      "cortex-a53": "f014c76fd27a46a74d25fcdccb1b7aa407d05d039452189ff835fb0e3589a3c4",
+      "max": "f014c76fd27a46a74d25fcdccb1b7aa407d05d039452189ff835fb0e3589a3c4"
+    },
+    "input_sha256": "44d7c6b2a080831cd93d6109a241d365e2b9abd5f696c3d5571d37bdc60bea99",
+    "negative_before_correction": 678,
+    "unsigned_prime_minus_y": 70
+  },
+  "replayed_comparator_queries": 9,
+  "schema": 1,
+  "scope": {
+    "canonical_nonnegative_field_inputs": true,
+    "covers_in_place_either_input": true,
+    "requires_successful_preserving_expansion": true,
+    "unsigned_add_leaf_used": false
+  },
+  "source_controls": {
+    "mistake signed difference for canonical residue": "rejected proof obligation",
+    "reverse high block borrow": "rejected proof obligation",
+    "reverse projective inversion": "rejected proof obligation"
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "strict_verus_obligations": 11,
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

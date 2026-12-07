@@ -1,0 +1,2755 @@
+{
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/check_boundaries.py": "5b8015871eb6f97b118c0f811463df5e0dbf925a07085f888391bc6e62e75846",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/check_responder_initial_vectors.py": "fac789e22b65d188a56c473b789ca9025d9843fbf36680fa7f301b5da56eeaa5",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/client_initiate_record_vectors.S": "4460678523688ca8f7376776d6aced6bff6eab690433954ea7a987c32372ed98",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "experiments/static-sha256/responder-initial-layout.json": "05044fa616ae0039e31be82ae16d69d5e8e62fd8c3e4bfdea2aa8c16b34a91b1",
+    "proof/committed-tcp-reader/README.md": "66f4113fc697ea296cbfa088833c3ab0ae4fb20fafc59e73e0b9fe931e2cfee4",
+    "proof/committed-tcp-reader/check.py": "fdf4a9a2c0015d85b074c825864d0f4b9e056ed960e27b0452c4ac6d43ee068d",
+    "proof/committed-tcp-reader/tcp_reader.py": "df35bdca294cfe7536e00dcdeab185869880769b4745113588c5d7620c607ea2",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/client_second_socket.S": "a20fc13dc1c83b001a4432232479c677e353c5a2e908e17aecaf3bdad2762381",
+    "proof/model-decoder/client_second_vectors.py": "df4e2304f245a165ead4c3e0ab476aa48bcc926b40e10f2feb5a9c5013dd39fb",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49",
+    "proof/model-decoder/framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/responder-owner-client-layout.json": "bcfc117bb7aabfd12cb94573436eb51dafe699a0c9af269ff7023780a237f7c6",
+    "proof/model-decoder/responder_owner_service.S": "f3d44acc1a98f0f8fc3ebc2123572caee74d27b6cc8e1557fcdfc900abe3d83b",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/second_flight_ingress_runtime.S": "c3422d2e435b4b8d3e4a5039e714368993527d6712e44f76167e2877bcc2b235",
+    "proof/model-decoder/second_flight_ingress_vectors.py": "349e9e0cf46d96cd093dee90da8e6924edd28d490895354b244697215bd40c3b",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba"
+  },
+  "native_connect": {
+    "bytes": 5300,
+    "pc": "0x382a44",
+    "sha256": "dcd536171b335b95ed6ddc11bcc46abbe5d83d5f7a0bbd246992f3d8fd856443",
+    "symbol": "_RINvNtCsbSgeWSRvq5_17confined_boundary7effects7connectINtNtB4_6stream7CheckedINtNtCscLZDYZ0ljNs_14confined_nitro8protocol8StreamIoNtNtNtCs3Eu4W0LhSih_3std3net3tcp9TcpStreamEEINtNtB4_12nitro_client8AttestedNtNtB1i_6verify14NativeVerifierNtNtCsdiQ2Hg3NSmC_12confined_tee7channel14NoiseInitiatorEECsZi164Y2yG7_12nitro_client"
+  },
+  "native_reader_sha256": "c088fbdee45140466e128e5ba89ebd7588db563327948c0d377d47992c967117",
+  "native_tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "observations": {
+    "half_closed_pairs": {
+      "0": {
+        "A": {
+          "final_bytes": 0,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "prequeued": 0,
+          "recvfrom": [
+            [
+              4,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 52,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "channel",
+          "peek_sha256": "860f54e07ecaeb9ffd4f8772a632fb263fcba5f641e29da3a033b5cf36fe975f",
+          "prequeued": 52,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              48
+            ]
+          ],
+          "returned_keys_sha256": "efaff01402b903698effe21610cda3871de094eb0d4360c557eaa6e7d654f982",
+          "returned_packets_sha256": "16fd51733e61888d5e480d73ab43ac8dea74b46465ef6045f398d2718462f034"
+        },
+        "pending": []
+      },
+      "1": {
+        "A": {
+          "final_bytes": 1,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "prequeued": 1,
+          "recvfrom": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 51,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "4623908e04f35a4765ae8765dc13a9b9ef7d7295e9e48214f08dd0a26b2484f1",
+          "prequeued": 51,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              47
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "10": {
+        "A": {
+          "final_bytes": 10,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "efca68d9f6d37bded531b418a06f6b59f985c77ffdb41e30cdd6f7f054efd1e5",
+          "prequeued": 10,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              6
+            ],
+            [
+              42,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 42,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d05143a71873676381a279cb4eb0cdba8a5c2888c24df1af847f7ac8ffa0505a",
+          "prequeued": 42,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              38
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "11": {
+        "A": {
+          "final_bytes": 11,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "0db66bb944f92f5ac47bd8e72d7dffb03fd35203b1fd6fc047875b2acfe20ffa",
+          "prequeued": 11,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              7
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 41,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "f71b2965f92d59823738c0686dc1eb16663a14f3d6950b6c4b3dc55df0c490b3",
+          "prequeued": 41,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              37
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "12": {
+        "A": {
+          "final_bytes": 12,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "e18894d9ab2c62fe799c47c7456cafbbab2cf9660aa36b576be4c207b8259c8d",
+          "prequeued": 12,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              8
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 40,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "6fbb1fbdef399ee03eb91b8087c78095955e71fa787a5c2f96af8a32ca01472c",
+          "prequeued": 40,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              36
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "13": {
+        "A": {
+          "final_bytes": 13,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "4afe134d9f600649a495e48d39c1212a1e7e65bcfa0c681c81ddde3045388605",
+          "prequeued": 13,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              9
+            ],
+            [
+              39,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 39,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "a4b92bd7c72419e275774a8af98800b1864e73aca50fab0bfab210bebc0cb8a3",
+          "prequeued": 39,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              35
+            ],
+            [
+              13,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "14": {
+        "A": {
+          "final_bytes": 14,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "ba2d7f271379ea1ca3a5ea915a2757992342bdcdefbfe88e94c6c379e68e5128",
+          "prequeued": 14,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              10
+            ],
+            [
+              38,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 38,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "4e872983bf6d2db1c4216cab0101f0d7602996bb3a06901744bfcbc3f795e204",
+          "prequeued": 38,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              34
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "15": {
+        "A": {
+          "final_bytes": 15,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "b1a1559892b78a90893834b42ac2caf7ecaa0e36fa0c1ae9f5a27c1c41000be1",
+          "prequeued": 15,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              11
+            ],
+            [
+              37,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 37,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "5fcb81bd6b4e340680aa3cfbb5d8f6d06102e9338b46d243b8405d8ef6a51a6b",
+          "prequeued": 37,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              33
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "16": {
+        "A": {
+          "final_bytes": 16,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "671aa63345b6202627f7898ba6557fdc7330c1f63734c0d991b8d3031b27eec4",
+          "prequeued": 16,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              12
+            ],
+            [
+              36,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 36,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "99488579714b08baaf1b4e3f20f40a6223b4612ea19490e980ce0f078ade6d6e",
+          "prequeued": 36,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              32
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "17": {
+        "A": {
+          "final_bytes": 17,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "c610d842e23605c1506e42dffc67986117a7b5d0f5d89a40f96cd33085149cf3",
+          "prequeued": 17,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              13
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 35,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "93ee9a2af41db4ced5a0ada572cb091cde00092d018b7b9835146868d3fc05a4",
+          "prequeued": 35,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              31
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "18": {
+        "A": {
+          "final_bytes": 18,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "b94ade2ae7308348e29ac664433fec562d4105ea765efa4261a3669be4e2c14b",
+          "prequeued": 18,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              14
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 34,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "3b0a1b22a2a22f8aca68ce14a87c0d65ed490389755a1b15e6ba8165930e9165",
+          "prequeued": 34,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "19": {
+        "A": {
+          "final_bytes": 19,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "f4ae1b5ba140085fc4cf87a88e6a6fb3057bf68d473258355db01e15cc9c4214",
+          "prequeued": 19,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              15
+            ],
+            [
+              33,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 33,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "22e36c88b834e9e480db803b397dae08960496e1ae6d297a8a6a4cbc27778b2b",
+          "prequeued": 33,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              29
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "2": {
+        "A": {
+          "final_bytes": 2,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "prequeued": 2,
+          "recvfrom": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 50,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "2851a687d4d212c518db58816ef501c90dbabf1029f6d7e30c5162ffc67fdccb",
+          "prequeued": 50,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              46
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "20": {
+        "A": {
+          "final_bytes": 20,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "6c0a1137a320209975e5ce2018a745c0d54da545ca31ba3427280776426375d4",
+          "prequeued": 20,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              16
+            ],
+            [
+              32,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 32,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "f295a271144a57e19cd48d381f38a46fc5bffb952d2611cab6957ba47b293681",
+          "prequeued": 32,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              28
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "21": {
+        "A": {
+          "final_bytes": 21,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "914880893524d3dd213814dca2dfe0d30e2d47a4927fe0bef4de3ed048cc407f",
+          "prequeued": 21,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              17
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 31,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d7f7518b2aa085c723002a3d98783a1a5c8da20230dcd6e015f2f3d3cd02708e",
+          "prequeued": 31,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              27
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "22": {
+        "A": {
+          "final_bytes": 22,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "fb79850d6d25c948fdc8fade9a648b8cbb59de2a6d1bc7049cb2a9cf99349c8d",
+          "prequeued": 22,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              30,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 30,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "f278f93fa8578d14d6379e4f1b0c5b66669bb6dd21ef72d56ad11f412876942b",
+          "prequeued": 30,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              26
+            ],
+            [
+              22,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "23": {
+        "A": {
+          "final_bytes": 23,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "959be729c326a6da527f3f644ecfd12bd21c2a69d15b2823df01f9093f7c06e1",
+          "prequeued": 23,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              19
+            ],
+            [
+              29,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 29,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "65bbade64a91bc248e302f6b23630f9a0b712efcff1881105a5920f6d1699bc8",
+          "prequeued": 29,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              25
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "24": {
+        "A": {
+          "final_bytes": 24,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "95c48df41cedfa292be82fdf0d4d399d02c951d34299a9a44d50375af21f7aae",
+          "prequeued": 24,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              20
+            ],
+            [
+              28,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 28,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d575e0ff7383590db55959e7b082360ac38ddaf85dc4f61b76ac77559fafd305",
+          "prequeued": 28,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              24,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "25": {
+        "A": {
+          "final_bytes": 25,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "d5a4cc978f66471d2964fc6ef4360dfaaa5e25d02531dd4bca7005e04491ad9f",
+          "prequeued": 25,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              21
+            ],
+            [
+              27,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 27,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d4a7cc7a60b7ff0df0f49fd82b4180ad515bfc9d70def556eb978c60fc067e33",
+          "prequeued": 27,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              23
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "26": {
+        "A": {
+          "final_bytes": 26,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "f12afae97b395a7a1db3dc23e7fa26f1b6be04f6fcc8432c7b0a0be088d07f01",
+          "prequeued": 26,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              22
+            ],
+            [
+              26,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 26,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d45ffde4e2b5fd834fe2aed25434b385a25710760e22585f7019880f305cfdbc",
+          "prequeued": 26,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              22
+            ],
+            [
+              26,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "27": {
+        "A": {
+          "final_bytes": 27,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "d483823e37372e9adaf889163e88cfa5b5bc5414e216193c4fc18d7f58307191",
+          "prequeued": 27,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              23
+            ],
+            [
+              25,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 25,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "fc0a31b88cd35fc65856c03b61fd01e399ca86101ea6a7c14d9521e6d2865e82",
+          "prequeued": 25,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              21
+            ],
+            [
+              27,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "28": {
+        "A": {
+          "final_bytes": 28,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "bda2daf70107c046573bbdd258bf905fb381bc82a0b6942dfe2a422d1b16fc22",
+          "prequeued": 28,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              24,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 24,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "d3e828396069594c1c9297f4654552beeb6eb6015170fe4f0f73dd0ac6a628d5",
+          "prequeued": 24,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              20
+            ],
+            [
+              28,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "29": {
+        "A": {
+          "final_bytes": 29,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "7bbeab0b47609e5fd6e3742db5dcc96324282daf7db6ebca20d43cf714be5871",
+          "prequeued": 29,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              25
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 23,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "9cd55930c300aa22edb902a176e4a3142558e1cbf087c388afef223a29ab07ea",
+          "prequeued": 23,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              19
+            ],
+            [
+              29,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "3": {
+        "A": {
+          "final_bytes": 3,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+          "prequeued": 3,
+          "recvfrom": [
+            [
+              4,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 49,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "2745171740c3aee4b45616ed842abca10c804ce24fa956a68cbb31d7e30976df",
+          "prequeued": 49,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              45
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "30": {
+        "A": {
+          "final_bytes": 30,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "09e42bd3cf9af0db8b8cd6c222f9f0716e13b50f936ddcbbace3a03dd56e0c0f",
+          "prequeued": 30,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              26
+            ],
+            [
+              22,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 22,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "65b77a8da7631a2c032d1b2f545ea11b98531670333d4385ab1c7343b5adf39f",
+          "prequeued": 22,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              30,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "31": {
+        "A": {
+          "final_bytes": 31,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "e70e54271f12e893ed06af3913562e513fb5a73cef3d29d2c38a2f0a6414f1b9",
+          "prequeued": 31,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              27
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 21,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "49b72eee1f2c1e2ef4b2dfbb7133a6eacb9797e41ebd703d668f7378faea3c9f",
+          "prequeued": 21,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              17
+            ],
+            [
+              31,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "32": {
+        "A": {
+          "final_bytes": 32,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "a414ef25a6542e7a3b69fd577ceb1d25a4f6532c54a34ae35bddabdcf861ce58",
+          "prequeued": 32,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              28
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 20,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "89cc0a3bc42a7d0d2bc6b821d0bc4feca0848b9b7eae89ea3290afd681cb113a",
+          "prequeued": 20,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              16
+            ],
+            [
+              32,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "33": {
+        "A": {
+          "final_bytes": 33,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "eeca5d5663e5c7400e8c342072097101dc21b2178836a730857119594668feb5",
+          "prequeued": 33,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              29
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 19,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "e9906a0a9aa1565385257b85c551668c9708c74ba0da58007f5f4cb2958110a2",
+          "prequeued": 19,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              15
+            ],
+            [
+              33,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "34": {
+        "A": {
+          "final_bytes": 34,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "5480296f4dfefd026f0ae69549c771665132b3d14f87a7b293e283d538e88422",
+          "prequeued": 34,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 18,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "e63f36fc4371074655701730cde097ea237de9964acfb5274aa3f3ee442c3cb4",
+          "prequeued": 18,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              14
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "35": {
+        "A": {
+          "final_bytes": 35,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "88b1b78246e4a729447b46f8db0a038a1b298eca8b576b9576b8f72619793583",
+          "prequeued": 35,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              31
+            ],
+            [
+              17,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 17,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "8c9a3c61536a5d4fbd58164565ab922e0df1ffc80bc0d71022c8bf31b770ccf0",
+          "prequeued": 17,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              13
+            ],
+            [
+              35,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "36": {
+        "A": {
+          "final_bytes": 36,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "b94cc460bf20a8052efa58fb02d4b41f9fc16813d3b23bb976f259f1e9a7ca06",
+          "prequeued": 36,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              32
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 16,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "077b7bdaca3c7ac1bcb8a6d57fadc7b3d190c846fb146c66912548a94f93f429",
+          "prequeued": 16,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              12
+            ],
+            [
+              36,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "37": {
+        "A": {
+          "final_bytes": 37,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "61f705e3e8f9740ef3d97e8ff81ca2b1832e5640431eabf0c10b423145637809",
+          "prequeued": 37,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              33
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 15,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "5ba2abb3dd4061d5d525eda41b14ce71add332197f12f2fbe84f7281bc8d0f8f",
+          "prequeued": 15,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              11
+            ],
+            [
+              37,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "38": {
+        "A": {
+          "final_bytes": 38,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "cde0cebd9cb5eeb1229091a160591bf0ebd85a7cb436f4072581fb69ee5086dd",
+          "prequeued": 38,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              34
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 14,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "28296f9da3ab1fbeec322a8cef266eb0a26ce4e117720e1603e55346134c4c9f",
+          "prequeued": 14,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              10
+            ],
+            [
+              38,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "39": {
+        "A": {
+          "final_bytes": 39,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "bb6e625a639d345fe02234b4f7e33f29aa2c55a33ea660a337b2b84cc5dd9f28",
+          "prequeued": 39,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              35
+            ],
+            [
+              13,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 13,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "941bbb91909bd30171f20949be5130551c46b57478f8b67405fcd03ec0ae6cad",
+          "prequeued": 13,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              9
+            ],
+            [
+              39,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "4": {
+        "A": {
+          "final_bytes": 4,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "2c19fc328bfccab923ee092d9123a9ccc9fb37bbf0d2c65d2fe12b6684ff4857",
+          "prequeued": 4,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 48,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "88caa602edfc086f7c0291a625152ddc67cf85097b73c85bc1ce10cb7387e99b",
+          "prequeued": 48,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              44
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "40": {
+        "A": {
+          "final_bytes": 40,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "f3f763f09723114b6d125fe2667ebc26e89bfd2ffc1caab802d4d6c38a10eb69",
+          "prequeued": 40,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              36
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 12,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "e8afafa060a5378f68425596fc5757d76af85879f0856b031bc294bce5ef2fc6",
+          "prequeued": 12,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              8
+            ],
+            [
+              40,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "41": {
+        "A": {
+          "final_bytes": 41,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "84e4466d67a43259708892672cd10f8d9ebfb170cc50cf0e05ee8d65d94bbfc2",
+          "prequeued": 41,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              37
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 11,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "e35a6a73be6f1b1af6ef5ce238107cd1eff241b11941274e5cc08c0775ed17a0",
+          "prequeued": 11,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              7
+            ],
+            [
+              41,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "42": {
+        "A": {
+          "final_bytes": 42,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "c31e64a91360f0fd1b3c750bf98bcca5a6dbdb77b8a495de471a591469acd760",
+          "prequeued": 42,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              38
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 10,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "2517332181b97533d380ae56ba1b09d52008ec753921a116f7b14f51179f2ecf",
+          "prequeued": 10,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              6
+            ],
+            [
+              42,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "43": {
+        "A": {
+          "final_bytes": 43,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "660901ac33d0d1b671a484e0a8d678b8be52a48cef810e176b6d55967b29d892",
+          "prequeued": 43,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              39
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 9,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "4b0214fcd613d80a261a20c88f33b8cc86a7405e18719da4bb80aef65cd8ee96",
+          "prequeued": 9,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              5
+            ],
+            [
+              43,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "44": {
+        "A": {
+          "final_bytes": 44,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "fb0c4d8bbb0d07a789ff59a4bc140e8ff10691563edcd025c22c4ed7d8702623",
+          "prequeued": 44,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              40
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 8,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "c3bcf003bcef0ae64d263de11e663b666fec14e5001f53516dd09a0a683ea8b3",
+          "prequeued": 8,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              4
+            ],
+            [
+              44,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "45": {
+        "A": {
+          "final_bytes": 45,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "dc944adf0c1f5ee54d79d6d70dc20f5916aa044eedeba5c91501f06f3c4ae065",
+          "prequeued": 45,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              41
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 7,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "56ad5f1f639c2bcb622760d0aed1b5eb3d9d30a6ce44e5cea0323867c8afc3ff",
+          "prequeued": 7,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              3
+            ],
+            [
+              45,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "46": {
+        "A": {
+          "final_bytes": 46,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "0b2306fa8943b68ae6b464b5b55e75d4367a40ccaf8e5ab9373a8d0e1456c68f",
+          "prequeued": 46,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              42
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 6,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "4de62046ed707afb6bd58f65269821c713bd7565fc9495d9b078962c162cedca",
+          "prequeued": 6,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              46,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "47": {
+        "A": {
+          "final_bytes": 47,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "3433b0f15de8a3b8396326066801aad9997741184df1598a52798879c4dfbde4",
+          "prequeued": 47,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              43
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 5,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "1f399b9cc41eaba794af1e45f28ea006f207e43b84df429602fe6365ccd1fe93",
+          "prequeued": 5,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              1
+            ],
+            [
+              47,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "48": {
+        "A": {
+          "final_bytes": 48,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "7009609c55e62489db543d31c6386a209bbf648abd1d775b086fb4584b1a50fa",
+          "prequeued": 48,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              44
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 4,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "2c19fc328bfccab923ee092d9123a9ccc9fb37bbf0d2c65d2fe12b6684ff4857",
+          "prequeued": 4,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "49": {
+        "A": {
+          "final_bytes": 49,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "746ecfe72a90a77bed8d12fab90a7430d65d66f4045af2cab1b9beffc589af5d",
+          "prequeued": 49,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              45
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 3,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+          "prequeued": 3,
+          "recvfrom": [
+            [
+              4,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "5": {
+        "A": {
+          "final_bytes": 5,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "8bb8a753434818acbe8f8b9691e724c88d142626b8406c7ca8421f4b9708a597",
+          "prequeued": 5,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              1
+            ],
+            [
+              47,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 47,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "9542ca73aba8ee4dc373a0b34428fccb86bcea5b65aeb66419a9a553bfd0aea7",
+          "prequeued": 47,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              43
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "50": {
+        "A": {
+          "final_bytes": 50,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "d70d3558bd0ec327ddab06708b341372223f82b83c8890edc9ccbbed3603ea9f",
+          "prequeued": 50,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              46
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 2,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "prequeued": 2,
+          "recvfrom": [
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "51": {
+        "A": {
+          "final_bytes": 51,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "662b14e4b47c4cc24cf2897b35fa3c2f4efb8ec68d5d4d63ad80c4c037a076a3",
+          "prequeued": 51,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              47
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 1,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "prequeued": 1,
+          "recvfrom": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "52": {
+        "A": {
+          "final_bytes": 52,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "channel",
+          "peek_sha256": "a03d1a217bce771e8a8d185102b9bbddcd2529d27446b7241c93e3e2c6c560ca",
+          "prequeued": 52,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              48
+            ]
+          ],
+          "returned_keys_sha256": "366e62840821d803a4a33f4773f908250e214b680f51dc9df92c29b455ec53e9",
+          "returned_packets_sha256": "fddad5321052bc46e7b76f9c86de2061fa14de65cb4c02ad91480a69179cea43"
+        },
+        "B": {
+          "final_bytes": 0,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "prequeued": 0,
+          "recvfrom": [
+            [
+              4,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "6": {
+        "A": {
+          "final_bytes": 6,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "7f24be5991a2228b4cd34d05372c7d82138d56afe670fc50e74c26e74b9b26b9",
+          "prequeued": 6,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              46,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 46,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "0a86304b68ac53b7a825698586711b7659b9b6a81089b48eaf6d1d45d7aedc06",
+          "prequeued": 46,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              42
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "7": {
+        "A": {
+          "final_bytes": 7,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "e1d08ec9c6add11d5045578e96e4609407a2def390a0ea255218a29477ce5378",
+          "prequeued": 7,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              3
+            ],
+            [
+              45,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 45,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "f52a5f963ac267c6187482c3ab9d04896627eba1402fc71f018165be0c043c15",
+          "prequeued": 45,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              41
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "8": {
+        "A": {
+          "final_bytes": 8,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "3f82f97c841f1b4e191b864f3eab76de0e192292c3d95edfb5a554e3437ef5d9",
+          "prequeued": 8,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              4
+            ],
+            [
+              44,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 44,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "eaaf00c5de9ebfbeff96280b34fa169ef99a12a2f3ea252ec56eb8e0f9eed792",
+          "prequeued": 44,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              40
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      },
+      "9": {
+        "A": {
+          "final_bytes": 9,
+          "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+          "kind": "eof_io_error",
+          "peek_sha256": "85ab8324439c59e20064dc8448b05001a2677f4166d7e139cc137f707a1dce5a",
+          "prequeued": 9,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              5
+            ],
+            [
+              43,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "B": {
+          "final_bytes": 43,
+          "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+          "kind": "eof_io_error",
+          "peek_sha256": "62d22ef3743961cb1f93a6415e6e2bb923bc7a4c1ad5e7a4bd3d75ab4b4516f3",
+          "prequeued": 43,
+          "recvfrom": [
+            [
+              4,
+              4
+            ],
+            [
+              48,
+              39
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "returned_keys_sha256": null,
+          "returned_packets_sha256": null
+        },
+        "pending": []
+      }
+    },
+    "identities": {
+      "A": {
+        "binding_sha256": "9a1cff457e57546f89999a5444951bb078849427a4633fdd8beecddbae1cbdf8",
+        "first": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+        "handshake_hash": "2c05148810a2e940babbd319493e185e7108cf0c3f3958f65710dcf94bcb8d59",
+        "keys": "366e62840821d803a4a33f4773f908250e214b680f51dc9df92c29b455ec53e9",
+        "packets": "fddad5321052bc46e7b76f9c86de2061fa14de65cb4c02ad91480a69179cea43",
+        "peer_sha256": "af924d073c3f768f7814b3c276c2adb4b802e6579be31a0938b3396cab0c4585",
+        "second": "a03d1a217bce771e8a8d185102b9bbddcd2529d27446b7241c93e3e2c6c560ca"
+      },
+      "B": {
+        "binding_sha256": "749aeff58b56c866567b574f52acedb87da7b697b8a0adeacbd5d34645d8877c",
+        "first": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+        "handshake_hash": "be7b864894b6e531a50a69e67b239b213c8d7fe6c0cf136ecae04b2b0d28dd1e",
+        "keys": "efaff01402b903698effe21610cda3871de094eb0d4360c557eaa6e7d654f982",
+        "packets": "16fd51733e61888d5e480d73ab43ac8dea74b46465ef6045f398d2718462f034",
+        "peer_sha256": "3448a23e997d6f5d999e2017386c33298ae2d2e449bca3d476ee4a2a79e9a364",
+        "second": "860f54e07ecaeb9ffd4f8772a632fb263fcba5f641e29da3a033b5cf36fe975f"
+      }
+    },
+    "staggered_pair": {
+      "A": {
+        "final_bytes": 52,
+        "first_sha256": "2adcce3a6a9f04eab801a955413538005eeaeeb29ceb6893791edc582da7aab8",
+        "kind": "channel",
+        "peek_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "prequeued": 2,
+        "recvfrom": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            48,
+            48
+          ]
+        ],
+        "returned_keys_sha256": "366e62840821d803a4a33f4773f908250e214b680f51dc9df92c29b455ec53e9",
+        "returned_packets_sha256": "fddad5321052bc46e7b76f9c86de2061fa14de65cb4c02ad91480a69179cea43"
+      },
+      "B": {
+        "final_bytes": 52,
+        "first_sha256": "01886c026b86b4a297b583a77d508c73cb79d31d0dee9410d4658227594c30fc",
+        "kind": "channel",
+        "peek_sha256": "8c9a3c61536a5d4fbd58164565ab922e0df1ffc80bc0d71022c8bf31b770ccf0",
+        "prequeued": 17,
+        "recvfrom": [
+          [
+            4,
+            4
+          ],
+          [
+            48,
+            13
+          ],
+          [
+            35,
+            35
+          ]
+        ],
+        "returned_keys_sha256": "efaff01402b903698effe21610cda3871de094eb0d4360c557eaa6e7d654f982",
+        "returned_packets_sha256": "16fd51733e61888d5e480d73ab43ac8dea74b46465ef6045f398d2718462f034"
+      },
+      "pending": [
+        [
+          "A",
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          "B",
+          [
+            17,
+            35
+          ]
+        ],
+        [
+          "A",
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "parents_sha256": {
+    "proof/model-decoder/second_flight_ingress_evidence.json": "514166ee0f0e7ea465e8fa4f4f723858f1881d4273a5dac2bb511678dd6c78d6",
+    "proof/native-partial-handshake-stop/evidence.json": "f4cfedd36011593aaa2ed29714e9180066b272bef6e796586e8b61db1a32af10",
+    "proof/stopped-native-fragment-driver/evidence.json": "5d7030cf8bfaa2e69f2d63e7e047c39a89a1f1720064f6e9c7bd7ab88e24df2e"
+  },
+  "profiles": {
+    "framed/cortex-a53": {
+      "complete_channels": 4,
+      "native_returns": 108,
+      "pair_runs": 54,
+      "partial_io_returns": 104,
+      "scenarios_sha256": "963ece9914a3ea4a2d2ce7c4fc9a04eba9a6a7f3aebbff3c420281f039e9e4f3"
+    },
+    "framed/max": {
+      "complete_channels": 4,
+      "native_returns": 108,
+      "pair_runs": 54,
+      "partial_io_returns": 104,
+      "scenarios_sha256": "963ece9914a3ea4a2d2ce7c4fc9a04eba9a6a7f3aebbff3c420281f039e9e4f3"
+    },
+    "original/cortex-a53": {
+      "complete_channels": 4,
+      "native_returns": 108,
+      "pair_runs": 54,
+      "partial_io_returns": 104,
+      "scenarios_sha256": "963ece9914a3ea4a2d2ce7c4fc9a04eba9a6a7f3aebbff3c420281f039e9e4f3"
+    },
+    "original/max": {
+      "complete_channels": 4,
+      "native_returns": 108,
+      "pair_runs": 54,
+      "partial_io_returns": 104,
+      "scenarios_sha256": "963ece9914a3ea4a2d2ce7c4fc9a04eba9a6a7f3aebbff3c420281f039e9e4f3"
+    }
+  },
+  "schema": 1,
+  "scope": {
+    "attestation_executed": false,
+    "distinct_valid_handshakes": 2,
+    "distribution_claim": false,
+    "exact_returned_receive_counts": true,
+    "exhaustive_proper_half_close_offsets_per_connection": 52,
+    "guest_channel_keys_and_saved_packets_checked": true,
+    "guest_partial_buffers_observed": false,
+    "kernel_queue_peek_before_clients": true,
+    "partial_value_basis": "committed sender bytes plus observed counts",
+    "pending_basis": "open traced syscall, no returned count, empty endpoint queue, guest still live",
+    "production_socket_association_proved": false,
+    "separate_connections": 2,
+    "synthetic_public_ready_inputs": true,
+    "transport": "IPv4 loopback TCP"
+  },
+  "semantic_controls": {
+    "discard_partial_body_cursor": "native receive count or demand",
+    "drop_real_eof": "observed EOF and I/O return",
+    "miss_sibling_pending_recheck": "outstanding per-socket invocations around sibling completion",
+    "swap_prequeued_second_flight": "precommitted bytes of this connection",
+    "swap_saved_packets": "channel belongs to a different handshake"
+  },
+  "service_runners": {
+    "framed": "b22516a3ac4ec3d88f22736c85c9f1438f39ab6e8358f0d82d37b76b730df156",
+    "original": "7a01b551d44c52af8e2f95c37a95c00601973a93707a2849f20ed48b9b8280d4"
+  }
+}

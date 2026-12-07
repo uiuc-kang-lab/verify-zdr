@@ -1,0 +1,99 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/stopped-private-receipt-header/README.md": "9c7330bf8b7a218dfb5455e77219a8d721611e81ad5b5d6ba4dc20098eef2f58",
+    "proof/stopped-private-receipt-header/check.py": "45953c915481381f3e79e42115f88fa8da5851897b0f97966fb82961da67b4d9",
+    "proof/stopped-private-receipt-header/examples.py": "6c0bd6434b47e46c12952801610ab198c691024f1de8ca6c73edb9e81662bcfd",
+    "proof/stopped-private-receipt-header/experiment.rs": "a4f31cc1666110a0c1805163f21e93cd2b5699a45319644c5b5482a9d2bf1e9b",
+    "proof/stopped-private-receipt-header/observer.rs": "79868d447df3ada243d4f33b19f4451286e679f5b3a617ca262ccd2d2276c6c1",
+    "proof/stopped-private-receipt-header/population.rs": "19a9cf738251d482ea3a5663b2007e3c31c429afe1a8ed4268b45d8d3adef5c4",
+    "proof/stopped-private-receipt-header/tester.rs": "8d8072dff6a5ab310f01d526804c8ca34567635857ac30a70b1905fc4863a618",
+    "proof/stopped-private-receipt-header/vectors.rs": "b95dde1fb339b684a175ef51d53c3279a6ac7a67617c00f843d85a6ef76c9245"
+  },
+  "parents_sha256": {
+    "proof/forwarded-offer-receipt/evidence.json": "9e0d0e41342e6fe3bfa5d2d53665ca678f991b48cf99a4a93846635b2cd326fb",
+    "proof/request-header-source-view/evidence.json": "fbe5402a6265f6ba5ff85c38948200c71a322c1d0702522ab4cc0a3be0c7e0ce"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "receipt_query_expression_sha256": "2583b0b988a0136dd6e5c33e9237e2c7e8b01fd149796fce17e1932522d49caf",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "stopped-private-receipt-header/v1",
+  "scope": {
+    "body_bits": 13,
+    "bound": "min(reach, reached header capacity, credited exceptional cells outside earlier-key bank + summed 2*m*C)",
+    "deployment_rates": null,
+    "header_checkpoint": "a common reached 88-byte prefix, then one named public update",
+    "header_widths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "independence_of_two_test_events_required": false,
+    "length_family": [
+      231,
+      8422
+    ],
+    "origin": "same stopped occurrence and reached terminal 13-field receipt; else charge residual",
+    "private_length_or_verdict_sent_as_signal": false,
+    "production_release_range": null,
+    "receipt_base": 153,
+    "reference_owner_and_projection_required": true,
+    "same_advance_and_continuation": true,
+    "same_real_reach_or_marginal_required": false,
+    "test": "latched directed request header AND private terminal receipt threshold",
+    "theorem": "experiment::both_worlds",
+    "uniform_after_each_reached_fork": true,
+    "universal_v1_impossibility": false,
+    "v1_epsilon": null,
+    "zero_vote_for_stopped_before_draw": true
+  },
+  "semantic_controls": {
+    "cap_both_by_intersection_only": "population::conditioned",
+    "discard_stopped_denominator": "population::inner_bound",
+    "forget_early_release": "observer::ideal_cut",
+    "renormalize_real_on_pass": "experiment::real_normalized",
+    "retroactive_header": "observer::one_execution",
+    "short_receipt_credit": "observer::private_exchange",
+    "waive_deadline_in_observer": "tester::verdict",
+    "waive_later_sender": "population::covers",
+    "waive_unassociated_completion": "population::covers"
+  },
+  "source_revision": "32d58136dd4e9191ab4f0fb74e848c01323818b4",
+  "staged_writer_sha256": "55e07aaf8a838fc61ccd9618229b514a082d97e47de7bdd5db7c9427ba297a6a",
+  "strict_verus": {
+    "forwarded_client": 716,
+    "joint_environment": 34,
+    "stopped_private_test": 65
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "compiled_observer": "header [8192, 8192, 8192, 256, 1]; joint [4096, 4096, 4096, 128, 1]; incomplete 32768; below 40960",
+    "ideal_rate": "251/163840",
+    "illustrative_five_scalar_population": {
+      "bank_headers": 256,
+      "both": 251,
+      "headers": 2304,
+      "mass": 163840,
+      "reached": 73728,
+      "residual": 123
+    },
+    "real_rate": "2/7",
+    "signed_gap_lower": "325027/1146880",
+    "two_equal_marginals_possible_intersections": [
+      1,
+      0
+    ]
+  }
+}

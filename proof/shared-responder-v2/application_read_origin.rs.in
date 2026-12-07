@@ -1,0 +1,43 @@
+use query_driver::{Call,Input};
+use wire_origin::{Answer,Log};
+
+verus! {
+/// Kept with the service's writer even if the client has already returned.
+pub struct Origin {
+    context:usize,socket:usize,attempt:Ghost<usize>,grant:Ghost<Log>,published:Ghost<Log>,
+}
+impl Origin {
+    pub closed spec fn context(&self)->usize{self.context}
+    pub closed spec fn socket(&self)->usize{self.socket}
+    pub closed spec fn attempt(&self)->usize{self.attempt@}
+    pub closed spec fn grant(&self)->Log{self.grant@}
+    pub closed spec fn published(&self)->Log{self.published@}
+    pub open spec fn identifies(&self,wire:Seq<u8>)->bool {
+        let g=self.grant();let l=self.published();
+        &&& g.len()>0 && g.is_prefix_of(l) && g.len()<l.len()
+        &&& wire_origin::grants_at(g,g.len()-1,self.context(),self.attempt())
+        &&& l.last().0==Call{channel:Input::ResponderSend,context:self.context(),session:0}
+        &&& (l.last().2 matches Answer::Cipher(c) && wire==confined_boundary::effects::frame(c@))
+    }
+}
+impl Write {
+    pub closed spec fn origin(&self)->Option<Origin>{self.origin}
+    pub fn response(body:&[u8],ctx:usize,socket:usize,attempt:usize,Ghost(g):Ghost<Log>,Ghost(l):Ghost<Log>)->(w:Self)
+        requires 0<body.len()<=61466,g.len()>0,g.is_prefix_of(l),g.len()<l.len(),
+            wire_origin::grants_at(g,g.len()-1,ctx,attempt),
+            l.last().0==(Call{channel:Input::ResponderSend,context:ctx,session:0}),
+            l.last().2 matches Answer::Cipher(c) && c@==body@,
+        ensures w.valid(),w.wire()==confined_boundary::effects::frame(body@),w.part()==Part::Header,w.cursor()==0,
+            w.origin() matches Some(o) && o.context()==ctx && o.socket()==socket && o.attempt()==attempt && o.grant()==g && o.published()==l,
+    {
+        let mut w=Self::new(body);
+        w.origin=Some(Origin{context:ctx,socket,attempt:Ghost(attempt),grant:Ghost(g),published:Ghost(l)});
+        w
+    }
+    pub fn belongs(&self,ctx:usize,socket:usize)->(b:bool)
+        ensures b==(self.origin() matches Some(o) && o.context()==ctx && o.socket()==socket),
+    {
+        matches!(&self.origin,Some(o) if o.context==ctx && o.socket==socket)
+    }
+}
+}

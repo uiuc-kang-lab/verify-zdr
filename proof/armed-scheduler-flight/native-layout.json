@@ -1,0 +1,106 @@
+{
+  "application_frame": {
+    "deps": [],
+    "source": "repo/proof/noise-packets/application_frame.rs"
+  },
+  "approved_first": {
+    "deps": [
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external",
+      "run_custody"
+    ],
+    "source": "admission/approval/approved_first.rs"
+  },
+  "confined_boundary": {
+    "deps": [],
+    "features": "[features]\ndefault=[\"client-io\"]\nclient-io=[]\n",
+    "source": "admission/registered/owned/src/lib.rs"
+  },
+  "confined_inference": {
+    "deps": [],
+    "features": "[features]\ndefault=[\"decoder\",\"tokenizer\"]\ndecoder=[]\ntokenizer=[]\n",
+    "source": "admission/model/model/src/lib.rs"
+  },
+  "confined_producer": {
+    "deps": [
+      "confined_inference",
+      "confined_boundary"
+    ],
+    "source": "admission/model/producer/lib.rs"
+  },
+  "external_continuation": {
+    "deps": [
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "confined_boundary",
+      "issued_outputs"
+    ],
+    "source": "admission/registered/proof/noise-packets/application_scheduler.rs"
+  },
+  "issued_inputs": {
+    "deps": [
+      "query_driver",
+      "wire_origin"
+    ],
+    "source": "admission/stack/issued_inputs.rs"
+  },
+  "issued_outputs": {
+    "deps": [
+      "issued_inputs",
+      "wire_origin",
+      "query_driver",
+      "application_frame",
+      "confined_boundary"
+    ],
+    "source": "admission/stack/issued_outputs.rs"
+  },
+  "public_external": {
+    "deps": [
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation"
+    ],
+    "source": "admission/model/proof/noise-packets/application_scheduler.rs"
+  },
+  "query_driver": {
+    "deps": [],
+    "source": "admission/registered/driver/query_driver.rs"
+  },
+  "run_custody": {
+    "deps": [
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external"
+    ],
+    "source": "admission/stack/run_custody.rs"
+  },
+  "wire_origin": {
+    "deps": [
+      "query_driver"
+    ],
+    "source": "admission/stack/wire_origin.rs"
+  }
+}

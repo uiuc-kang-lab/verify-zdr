@@ -1,0 +1,279 @@
+{
+  "archived_time_queries": {
+    "admitted_forwarding_positions": 54946,
+    "legal_widths": 331,
+    "recording_verifier": true,
+    "rejected_width": 331,
+    "semantic_controls": [
+      "lose_last_second",
+      "change_exclusive_time_payload"
+    ],
+    "verifier_calls_observed": 12143066
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "error_edges": {
+    "invalid_nanoseconds": {
+      "instructions": 7,
+      "next_pc": "0x534bac",
+      "symbolic_obligations": 3
+    },
+    "libc_minus_one": {
+      "instructions": 2,
+      "next_pc": "0x534be0",
+      "symbolic_obligations": 0
+    }
+  },
+  "inputs_sha256": {
+    "proof/client-approval-clock/README.md": "4590af22049f8a4b4aec15c100558a259359e5a12e4233224337f5a37452e645",
+    "proof/client-approval-clock/check.py": "2593419c4c327b2df291c4fc935b595e65a2b04dcc6c34e85cd6d3dc3fc219cc",
+    "proof/client-approval-clock/clock.py": "75c02c4a606311ef138b80d963bf2bb9a8c5d168841adf4c551475db31c30be6",
+    "proof/client-approval-clock/window.py": "3648a665a49356059960a8895c45d287525565d326ab6831a7a9510f7bd33d12",
+    "proof/client-approval/approval.py": "717eb5111a0dbda03607c7e270e1370e5986441aa8a84f14fbd0c97f767e37d0",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/qualify_client_session.py": "d1a926319dca0574bcf18e64b8c2712646d1b52f2f98c58dcf5bdb1ab1ffb014"
+  },
+  "linked": {
+    "NativeVerifier_now": {
+      "bytes": 64,
+      "pc": "0x38faac",
+      "sha256": "1e67e60c16958ed6cba76cde346ac33124a091e860a858a9dbb37a740d426b6b"
+    },
+    "approval_call_and_time_save": {
+      "bytes": 24,
+      "pc": "0x382f50",
+      "sha256": "c0859bd77354d751bb98f4c6679aedbdd1509829d92b07bb5e711a5a8bfa1b7e"
+    },
+    "musl_clock_gettime": {
+      "bytes": 156,
+      "pc": "0x56ff38",
+      "sha256": "dbfd638408e3e69bc6f40fbc6fa3e6f77680f9bd6bb615e3ad568950dae1649f"
+    },
+    "musl_syscall_ret": {
+      "bytes": 60,
+      "pc": "0x560508",
+      "sha256": "6795967b9e6be67788eeb301995a46c504fae9041bb9dff6f1f5c97a8cb7196b"
+    },
+    "std_SystemTime_duration_since": {
+      "bytes": 80,
+      "pc": "0x536c30",
+      "sha256": "40644e7ae5c74a88fce653126c0390c425ebd85f752c3e853f7d3ff4734365b2"
+    },
+    "std_SystemTime_now": {
+      "bytes": 8,
+      "pc": "0x536c80",
+      "sha256": "795d38df9dfd367edc8c0833f6536a915f5c90629a8d726a384867f2f5b3e5df"
+    },
+    "std_Timespec_now": {
+      "bytes": 272,
+      "pc": "0x534b64",
+      "sha256": "d4240127a315893070819ae96fdb309517c280f21814f781735c97b65e4db4f3"
+    },
+    "std_Timespec_sub_timespec": {
+      "bytes": 240,
+      "pc": "0x534a74",
+      "sha256": "1a7da65f60f12be2658cd4954441051bc606747867d8e9963e9edd5e0b1a2108"
+    }
+  },
+  "parents_sha256": {
+    "proof/attestation-clock-window/evidence.json": "1757cc5406332cac8386b99f131017fc40f87e1134ef7d0a74ee881c4ffe3dd2",
+    "proof/client-approval/evidence.json": "b1da23377b8a32395910fe41a0a59e75458107eebd4e329b76a74d7146b2b706",
+    "proof/native-reference-approval/evidence.json": "e11fe4de4cfbe815922ba02160d169d42b5ba24a532f0e607c211bbb1cc2faea"
+  },
+  "result": {
+    "clock_failure_cut": "0x383458",
+    "clock_id": 0,
+    "fallback_gettimeofday_syscall": 169,
+    "fallback_status_checked_by_musl": false,
+    "nonnegative_approval_cut": "0x382f68",
+    "nonnegative_approval_register": "X25",
+    "raw_clock_gettime_syscall": 113,
+    "solvers": [
+      "Z3",
+      "Bitwuzla"
+    ]
+  },
+  "routes": {
+    "gettimeofday": {
+      "negative": {
+        "instructions": 154,
+        "linux_syscalls": [
+          113,
+          169
+        ],
+        "next_pc": "0x383458",
+        "provider_calls": [
+          "clock_gettime",
+          "gettimeofday"
+        ],
+        "symbolic_obligations": 84
+      },
+      "nonnegative": {
+        "instructions": 124,
+        "linux_syscalls": [
+          113,
+          169
+        ],
+        "next_pc": "0x382f68",
+        "provider_calls": [
+          "clock_gettime",
+          "gettimeofday"
+        ],
+        "symbolic_obligations": 72
+      }
+    },
+    "syscall": {
+      "negative": {
+        "instructions": 152,
+        "linux_syscalls": [
+          113
+        ],
+        "next_pc": "0x383458",
+        "provider_calls": [
+          "clock_gettime"
+        ],
+        "symbolic_obligations": 86
+      },
+      "nonnegative": {
+        "instructions": 122,
+        "linux_syscalls": [
+          113
+        ],
+        "next_pc": "0x382f68",
+        "provider_calls": [
+          "clock_gettime"
+        ],
+        "symbolic_obligations": 74
+      }
+    },
+    "vdso": {
+      "negative": {
+        "instructions": 137,
+        "linux_syscalls": [],
+        "next_pc": "0x383458",
+        "provider_calls": [
+          "vdso"
+        ],
+        "symbolic_obligations": 82
+      },
+      "nonnegative": {
+        "instructions": 107,
+        "linux_syscalls": [],
+        "next_pc": "0x382f68",
+        "provider_calls": [
+          "vdso"
+        ],
+        "symbolic_obligations": 70
+      }
+    },
+    "vdso_then_gettimeofday": {
+      "negative": {
+        "instructions": 158,
+        "linux_syscalls": [
+          113,
+          169
+        ],
+        "next_pc": "0x383458",
+        "provider_calls": [
+          "vdso",
+          "clock_gettime",
+          "gettimeofday"
+        ],
+        "symbolic_obligations": 88
+      },
+      "nonnegative": {
+        "instructions": 128,
+        "linux_syscalls": [
+          113,
+          169
+        ],
+        "next_pc": "0x382f68",
+        "provider_calls": [
+          "vdso",
+          "clock_gettime",
+          "gettimeofday"
+        ],
+        "symbolic_obligations": 76
+      }
+    },
+    "vdso_then_syscall": {
+      "negative": {
+        "instructions": 156,
+        "linux_syscalls": [
+          113
+        ],
+        "next_pc": "0x383458",
+        "provider_calls": [
+          "vdso",
+          "clock_gettime"
+        ],
+        "symbolic_obligations": 90
+      },
+      "nonnegative": {
+        "instructions": 126,
+        "linux_syscalls": [
+          113
+        ],
+        "next_pc": "0x382f68",
+        "provider_calls": [
+          "vdso",
+          "clock_gettime"
+        ],
+        "symbolic_obligations": 78
+      }
+    }
+  },
+  "schema": "native-approval-clock-v1",
+  "scope": {
+    "kernel_or_vdso_time_truth": null,
+    "live_attestation_checked": false,
+    "normalized_successful_provider": true,
+    "shared_nondecreasing_utc_required_for_capture_bracket": true,
+    "successful_signed_approval_established": false
+  },
+  "semantic_controls": {
+    "change_clock_syscall": {
+      "failed_assertion": "clock_gettime number",
+      "pc": "0x56ff70"
+    },
+    "change_timeval_syscall": {
+      "failed_assertion": "gettimeofday number",
+      "pc": "0x56ff8c"
+    },
+    "exclude_the_exact_epoch": {
+      "failed_assertion": "unproved slice instruction address",
+      "pc": "0x534a9c"
+    },
+    "reverse_before_epoch_verdict": {
+      "failed_assertion": "Option presence",
+      "pc": "0x38fadc"
+    },
+    "sample_monotonic_instead_of_realtime": {
+      "failed_assertion": "musl takes CLOCK_REALTIME",
+      "pc": "0x536c80"
+    },
+    "save_presence_instead_of_seconds": {
+      "failed_assertion": "retained by original approval",
+      "pc": "0x382f64"
+    },
+    "wrong_microseconds_scale": {
+      "failed_assertion": "normalized nanoseconds",
+      "pc": "0x56ff9c"
+    }
+  },
+  "tools_sha256": {
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+  }
+}

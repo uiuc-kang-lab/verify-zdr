@@ -1,0 +1,150 @@
+"""Individual ARM instruction changes tested by semantic counterexamples."""
+
+from nfc_compose import composition
+from nfc_input import hangul, input_cuts
+from nfc_order import insertions
+from nfc_output import output
+from nfc_pipeline import pipeline
+from nfc_search import search
+
+# Each tuple selects a genuine linked instruction, replacement and postcondition.
+CONTROLS = [
+    ("erase_ascii_bit", "normalize", 0xB3FB28, 0x12001533, input_cuts, "decode_1"),
+    (
+        "skip_fourth_input_byte",
+        "normalize",
+        0xB3FBD8,
+        0x39400AAA,
+        input_cuts,
+        "decode_4",
+    ),
+    (
+        "wrong_hangul_divisor",
+        "normalize",
+        0xB3FB58,
+        0x5280496C,
+        hangul,
+        "hangul_3_parts",
+    ),
+    (
+        "reject_exact_scratch_fit",
+        "normalize",
+        0xB3FD0C,
+        0x54003EE2,
+        pipeline,
+        "all_parts_fit_branch",
+    ),
+    (
+        "shift_equal_first_mark",
+        "normalize",
+        0xB3FDA8,
+        0x540000E3,
+        insertions,
+        "ordered_1_stable_shift",
+    ),
+    (
+        "shift_equal_second_mark",
+        "normalize",
+        0xB3FE88,
+        0x54000303,
+        insertions,
+        "ordered_2_stable_shift",
+    ),
+    (
+        "shift_equal_third_mark",
+        "normalize",
+        0xB3FFC0,
+        0x54000283,
+        insertions,
+        "ordered_3_stable_shift",
+    ),
+    (
+        "shift_equal_fourth_mark",
+        "normalize",
+        0xB400D0,
+        0x54000163,
+        insertions,
+        "ordered_4_stable_shift",
+    ),
+    (
+        "commit_neighbor_mark",
+        "normalize",
+        0xB3FEF8,
+        0xB8357AD3,
+        insertions,
+        "ordered_2_commit_value",
+    ),
+    (
+        "compose_blocked_equal_class",
+        "normalize",
+        0xB403D4,
+        0x54000608,
+        composition,
+        "fast_blocking",
+    ),
+    (
+        "wrong_hangul_lv_bias",
+        "normalize",
+        0xB40230,
+        0x52972CA8,
+        composition,
+        "fresh_hangul",
+    ),
+    (
+        "shifted_cached_hangul_rotation",
+        "normalize",
+        0xB40420,
+        0x13880D08,
+        composition,
+        "cached_hangul",
+    ),
+    (
+        "compose_into_next_slot",
+        "normalize",
+        0xB40344,
+        0xB83A7AD4,
+        composition,
+        "fresh_composed_word",
+    ),
+    (
+        "wrong_starter_on_nonstarter",
+        "normalize",
+        0xB404C0,
+        0x9A951335,
+        composition,
+        "append_preserves_order",
+    ),
+    (
+        "omit_fourth_output_byte",
+        "normalize",
+        0xB407A4,
+        0x382B686D,
+        output,
+        "next_bytes_4",
+    ),
+    (
+        "reject_capacity_equality",
+        "normalize",
+        0xB40754,
+        0x54FFF5E2,
+        output,
+        "next_short_1",
+    ),
+    ("reject_valid_scalar", "normalize", 0xB406F0, 0x54000703, output, "next_invalid"),
+    (
+        "wrong_capacity_error",
+        "normalize",
+        0xB40610,
+        0x5280004A,
+        output,
+        "return_too_small_value",
+    ),
+    (
+        "skip_composition_row",
+        "pair_record",
+        0xB3C000,
+        0x910008D2,
+        search,
+        "pair_left_low_again_value",
+    ),
+]

@@ -1,0 +1,22 @@
+verus! {
+impl<'brand,G:TrafficOracle,P:PublicProjection,H:Digest,X:ResidentPrimitives,A:Handler> Ledger<'brand,G,P,H,X,A>
+    where G::Reply:SecondReply,
+{
+    /// Read public Noise parameters from the protected live receiver selected by this service capability.
+    pub fn checked_receipt_owner(&self,service:&ServicePort<'brand>)
+        ->(r:Option<(ideal_port_boundary::handshake::Session,[[u8;48];2],usize,usize)>)
+        requires self.valid(),
+        ensures r.is_some()==self.base().matches(service.binding()),
+            r matches Some((session,flights,rq,rs)) ==> ({
+                let row=self.base().view().at(service.binding().seat());
+                &&& session==row.receiver().session() && row.receiver().transcript()==seq![flights[0]@,flights[1]@]
+                &&& rq==row.request_limit() && rs==row.limit()
+            }),
+    {
+        if !self.inner.accepts(&service.grant){return None;}
+        let i=service.grant.slot;
+        let row=self.inner.store.rows[i].private.as_ref().unwrap();
+        Some((row.client.checkpoint_session(),row.client.handshake_packets(),row.max_request,row.max_response))
+    }
+}
+}

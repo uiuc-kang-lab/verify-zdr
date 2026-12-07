@@ -1,0 +1,76 @@
+{
+  "inputs_sha256": {
+    "proof/offer-policy-fields/check.py": "204fb377bc34e7c40b164abd2fd822c056283257191d1ad638c1d64fa93712a4",
+    "proof/offer-policy-fields/fields.rs": "ecb9125b47e49197753319ffc01919dc31b3bb0dd727af429c6f0a5ef19c3de0",
+    "proof/offer-qualification/offer.rs": "cf1b994f751d8472b514b087cfb610b61d48137ea5438b5ed0aaddfc4546516c",
+    "proof/packaged-offer/README.md": "41c1f6f2099edbba694d4b95c298a6103d2fd4bc8e9f7519fda9781e86b9c77e",
+    "proof/packaged-offer/build_helper.py": "4afee12cdcfe43d53a3ffeb12bb643a68270266cc153d87347bd50af10965b69",
+    "proof/packaged-offer/check.py": "6b0dc1138e024e785fe0f99184a6c5b2f46becee483809e922903c1206102a4f",
+    "proof/packaged-offer/main.rs": "55897fdacee01a5e14059959cd72fe94571df87326da21614b4a6dd11502b052",
+    "proof/packaged-offer/native_regression.rs": "aa343c41216c4110c43afdad877853875ab1a04b52954bd955d4342a21e3158b",
+    "proof/packaged-offer/packaged.rs": "685b25fea727ce76d72bdb6f2f3971ae032b02f0081b2f8222470273884f624f",
+    "proof/release-policy-wire/policy.rs": "8a6b8db8250ba57ecf78b6d71c12a0cfb5a127b8f16bb608b178db57826e46b1",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/deploy/package.py": "773ad17f6eaa3042fd5a0201493698ee2cac374d2f8f4cd6624a57333e9a488a",
+    "tee/nitro/examples/verify-public-offer/approval.rs": "9c40731f2408150fd24769db73cf7914dfd3d53ad4bfcf34303b93f87a38651a",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087",
+    "tee/release/packaged_policy.py": "8f70c9d1f7bcd0f21034e14fbe634db6e46a8e5d3112474f06319fb5b3ec6853"
+  },
+  "native_host": {
+    "certificate_path_at_unix_second": 1680004560,
+    "cli_rejections": 8,
+    "historical_document_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "historical_release_wrapper_rejected": true,
+    "historical_service_rejection": "Document",
+    "original_cose_signature": true,
+    "packager_policy_matches_original_fields": true,
+    "rejected_policy_variants": 6
+  },
+  "parents_sha256": {
+    "proof/offer-policy-fields/evidence.json": "5df4b4414da6669ec49db8a9b13a72fdb02f717591bd89f371645524648a721e",
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb",
+    "proof/release-policy-wire/evidence.json": "c07d0556d7cbd846553495a37791b434af2fcade61227e4cc9919d70a9bd6271"
+  },
+  "policy_wire_bytes": 675,
+  "schema": 1,
+  "semantic_controls": {
+    "approve_using_other_measurements": [
+      "postcondition not satisfied"
+    ],
+    "discard_authenticated_file_digest": [
+      "postcondition not satisfied"
+    ],
+    "ignore_call_challenge": [
+      "postcondition not satisfied"
+    ],
+    "reject_ordinary_policies": [
+      "postcondition not satisfied",
+      "precondition not satisfied"
+    ],
+    "skip_complete_file_comparison": [
+      "assertion failed"
+    ],
+    "slice_another_field": [
+      "assertion failed"
+    ],
+    "swap_policy_pcrs": [
+      "postcondition not satisfied"
+    ]
+  },
+  "staged_modules_sha256": {
+    "lib.rs": "fb96a39477a8f0f188a8487f1c54a6f186d1d9f491cf92885ab0c5bda5e752f3",
+    "offer_policy_fields.rs": "6cc1ab8e7e736320582a5b2b2180d4318856f75b71cd010a8419228e67d8ef55",
+    "offer_qualification.rs": "38c5e16bdebc1169d00c5d199a7e37077543f1fb53d1bf8ba50b457d131eba6b",
+    "packaged_offer.rs": "685b25fea727ce76d72bdb6f2f3971ae032b02f0081b2f8222470273884f624f",
+    "release_policy_wire.rs": "8a6b8db8250ba57ecf78b6d71c12a0cfb5a127b8f16bb608b178db57826e46b1"
+  },
+  "strict_joined_boundary": 730,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

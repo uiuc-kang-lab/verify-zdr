@@ -1,0 +1,85 @@
+pub fn registry_run(d:&Deployment,model:&PublicModel<'_,HashModel>) {
+    use APP_CRATE::{Enrollments,Handoff};
+    use routes::enrolled::{inputs,link,check_worker};
+    let mut public=*d;
+    public[3]=ServiceConfig{max_request_bytes:16392,max_response_bytes:61440}.digest();
+    let (reference,_) = routes::pending_ticket(*d);
+    let mut lanes=vec![reference;8];
+    lanes[3].first[0]^=1;
+    lanes[4].second[0]^=1;
+    lanes[6]=routes::public_lane(public);
+    let audit=Rc::new(RefCell::new(Observed::default()));
+    let mut epochs:Vec<_>=lanes.iter().enumerate().map(|(i,l)|l.epoch(i,&audit)).collect();
+    let honest=epochs.len();
+    epochs.push(make_epoch(23,42,d));
+    let game=Game {epochs,audit,silent:false,fault:false};
+    let app:App<'_, '_, '_>=App::new(game,Selected::new(public,model),Echo{calls:Default::default(),synthetic:None},
+        lanes.len()+1,1,/*prediction*/);
+    let mut run=Enrollments::new(app,vec![false,true]);
+    let mut ios=Vec::new();
+    assert!(run.claim(0).is_none());
+    for (i,lane) in lanes.iter().enumerate() {
+        let (reply,slot)=run.issue(lane.challenge);
+        assert_eq!(slot,Some(i));
+        let Some((ctx,Answer::Ready(w)))=reply else{panic!()};
+        assert_eq!(ctx,i);assert_eq!(w,lane.offer[4..]);
+        assert_eq!(run.peer(ctx,lane.first),Outcome::Published);
+        assert_eq!(run.second_bytes(ctx,4),[0,0,0,48]);assert!(run.second_return(ctx,true));
+        assert_eq!(run.second_bytes(ctx,48),lane.second);assert!(run.second_return(ctx,true));
+        if i==0 {assert!(run.second_return(ctx,true));assert!(run.claim(i).is_none());}
+        let mut deployed=*d;
+        if i==2 {deployed[0][0]^=1;}
+        let (e,k,f)=inputs(deployed,i);
+        let peer=run.reserve(i,if i>=6{0}else{1},e,k,f);
+        let (e,k,f)=inputs(deployed,81);
+        assert!(run.reserve(i,1,e,k,f).is_none());
+        let io=peer.map(|p| {
+            let mut io=link(p,if i==5{None}else{Some(lane.challenge)});
+            assert!(run.claim(i).is_none());
+            assert_eq!(run.handshake(i,&mut io),i!=5);
+            assert!(!run.handshake(i,&mut io));
+            io
+        });
+        ios.push(io);
+        if i!=0 {
+            assert!(run.claim(i).is_none());
+            assert!(run.second_return(ctx,true));
+        }
+    }
+    let (reply,slot)=run.issue([23;32]);
+    assert_eq!(slot,Some(honest));
+    let Some((ctx,Answer::Ready(offer)))=reply else{panic!()};
+    assert_eq!(ctx,honest);
+    let sink=Rc::default();
+    let socket=registered_honest::connect(&mut run,d,ctx,0,23,port(*b"owner-id",b"abc",&sink),&offer);
+    assert_eq!(run.submit(socket),Outcome::Published);
+    let request=registered_honest::wire(&mut run,socket,Output::Request,Some(true));
+    assert_eq!(run.server_receive(ctx,request[4..].to_vec()),Outcome::Granted);
+    // Both valid workers have the same bytes and client ID. Release them out of order.
+    for i in [1,0] {
+        let Some(Handoff::Registered(mut socket))=run.claim(i) else{panic!()};
+        check_worker(ios[i].take().unwrap(),&lanes[i],i,|packet,primitive,ticket| {
+            use external_continuation::application_frame::{ReadStatus,Transfer};
+            let mut pos=0;
+            while let ReadStatus::Need(n)=socket.read_status(){
+                let n=n.min(7);assert!(socket.read(Transfer::Progress(&packet[pos..pos+n])));pos+=n;
+            }
+            assert_eq!(pos,packet.len());
+            socket.answer(primitive,ticket).0.unwrap()
+        });
+        assert!(run.claim(i).is_none());
+    }
+    for i in [2,3,4,5,7,8] {assert!(run.claim(i).is_none());assert!(run.claim(i).is_none());}
+    let Some(Handoff::Public(p))=run.claim(6) else{panic!()};
+    routes::public_reply(p,&lanes[6]);
+    assert!(run.claim(6).is_none());
+    assert!(sink.borrow().is_empty());
+    assert_eq!(run.respond(socket),Outcome::Published);
+    let response=registered_honest::wire(&mut run,socket,Output::Response,Some(true));
+    assert_eq!(run.client_receive(socket,response[4..].to_vec()),Outcome::Published);
+    let receipt=registered_honest::wire(&mut run,socket,Output::Receipt,Some(true));
+    assert!(run.complete(socket).0);
+    assert!(matches!(run.framed(Place::Receipt(ctx),receipt[4..].to_vec()),ReadEnd::Receipt(true)));
+    assert_eq!(&sink.borrow()[0][1..],b"owner-id\0cba");
+    assert!(run.claim(honest).is_none());
+}

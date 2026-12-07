@@ -1,0 +1,12 @@
+    let c=h.send;let s=e.transport;
+    crate::noise_nk::matching_keys(c,s);
+    let (secret,ck1,h1,ephemeral,ck2,h2)=choose|a:Seq<u8>,b:Seq<u8>,d:Seq<u8>,f:Seq<u8>,g:Seq<u8>,i:Seq<u8>|
+        #[trigger] crate::noise_nk::derived_server_keys(s,a,b,d,f,g,i);
+    c.packet_operations(e.request_cipher,h.request);
+    s.packet_operations(e.request_cipher,h.request);
+    s.packet_operations(e.response_cipher,e.response);
+    c.packet_operations(e.response_cipher,e.response);
+    assert(e.request.len()<=65519 && e.response.len()<=65519);
+    assert(h.request.len()<=65519);
+    assert(c.incoming(e.response_cipher)==Some(e.response));
+    assert(c.incoming(e.response_cipher)==Some(h.response));

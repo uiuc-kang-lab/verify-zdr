@@ -1,0 +1,104 @@
+{
+  "archive_and_sequential_runtime": {
+    "archive": "max/honest",
+    "budget": {
+      "invocation_cap": 3,
+      "payload_probe_possible": true,
+      "remaining_adversary_environment_upper": "7/3",
+      "schema": "fv-zdr-one-pass-matches-budget-v1",
+      "total_token_cap": 126,
+      "unit_upper": {
+        "arrival": "1/2",
+        "compile": "1/2",
+        "payload_read": "1/2",
+        "predicate": "1/2",
+        "prefix_view": "1/2",
+        "scan_visit": "1/2",
+        "vote": "1/2"
+      }
+    },
+    "independent_monitor_invocations": [
+      "empty",
+      "partial",
+      "byte_1a"
+    ],
+    "input_controls": {
+      "boolean_tokens": "whole-run observed-token cap must be a nonnegative integer",
+      "changed_driver": "different full program, signed expression or resource bounds",
+      "contradictory_lower": "computed cap is below the supplied lower bound",
+      "insufficient_upper": "observer and remaining work exceed the supplied upper bound",
+      "missing_price": "common-unit upper prices requires exactly arrival, compile, payload_read, predicate, prefix_view, scan_visit, vote",
+      "negative_calls": "whole-run invocation cap must be a nonnegative integer",
+      "negative_remainder": "expected a nonnegative integer or fraction written as a string",
+      "nonboolean_probe": "expected the one-pass Matches budget schema and a boolean payload-probe flag",
+      "risk_as_runtime": "expected a sequential packet runtime template",
+      "wrong_adapter": "expected the one-pass Matches budget schema and a boolean payload-probe flag"
+    },
+    "observed_work": {
+      "arrival": 126,
+      "compile": 3,
+      "payload_read": 122,
+      "predicate": 129,
+      "prefix_view": 0,
+      "scan_visit": 126,
+      "vote": 3
+    },
+    "observer": {
+      "adversary_environment_upper": "1553/6",
+      "caps": {
+        "arrival": 126,
+        "compile": 3,
+        "payload_read": 126,
+        "predicate": 129,
+        "prefix_view": 0,
+        "scan_visit": 126,
+        "vote": 3
+      },
+      "monitor_upper": "513/2",
+      "remaining_upper": "7/3"
+    },
+    "retained_interval": {
+      "lower": "1/7",
+      "upper": "300"
+    },
+    "runtime_alias_sha256": "3b241cc9516d537c69271346781b54f77dd4a00650e463a5a24ed52061ce3f9f",
+    "runtime_aliases": 35,
+    "sequential_domain_sha256": "ff9e26f9314e7322529f61f3571bc4ba7518441de804a5d47e7fbdf9f9372088",
+    "time_interval_used": {
+      "lower": "0",
+      "upper": "1553/6"
+    }
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_incremental_observer_budget.py": "3f3f317e653b44513178bae424b32262f76a4b2aa026af0a6432dacc02952141",
+    "proof/ideal-attestation/check_stop_observer_cost.py": "d29f1b9e82e097849c7d744f09b80f63f9ea05b4333a96827a660ea643db1c1d",
+    "proof/ideal-attestation/incremental_observer_budget.md": "4437f2a69b597598750685489673a323960615567e2fe04aa22d18ac9bbaa5b7",
+    "proof/ideal-attestation/incremental_observer_budget.py": "335a90794da331867f98e7fa872ce52ff9064cdd6756f22967673722d64dfdf8",
+    "proof/ideal-attestation/incremental_observer_budget.rs": "da31d74381f28f29895d54b9c5e1455e3d84dc460d17b92756898b5c93cc999f",
+    "proof/ideal-attestation/incremental_stop.rs": "7a1920e6fab3e7b6a1fb8cdce2e0d33e6139fade919b8632fda1230dba5f7e4d",
+    "proof/ideal-attestation/incremental_stop_check.py": "d9ff205f0ef6e2aedbdfff1c0f9ef85ad5671903722f6d54127792ffdbe15a41",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b",
+    "proof/noise-packets/packet_runtime_envelope.rs": "1d9ec1263c95a215a0ab8081d040c711575f648fd61a298e0fb581bbe69c2388",
+    "proof/noise-packets/sequential_packet_calculator.py": "5b8203c2ff2313e6e0a45f11454b17ee47e0d16a00d4aedeed0f0343691c9ff6"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/incremental_stop_evidence.json": "e63b31352b9fdc97ca878c2e962168af7708cb0c9a744bc9d01883c6daac11f9",
+    "proof/noise-packets/sequential_packet_calculator_evidence.json": "d2c322a4a43aacecde7f870f96043ca881bf4ac2c02137865fbccf7d1587c3cb"
+  },
+  "semantic_controls": {
+    "allow_overpriced_calls": "precondition not satisfied",
+    "drop_later_votes": "assertion failed",
+    "free_optional_probes": "assertion failed",
+    "omit_remaining_work": "postcondition not satisfied",
+    "reset_tokens": "assertion failed",
+    "skip_empty_invocations": "assertion failed"
+  },
+  "staged_entry_sha256": "065d1250a0967ada8d1d69c4cee248a5c308350eec7c29ee56609e2364a7bd49",
+  "strict_joint_observer_and_budget": 58,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

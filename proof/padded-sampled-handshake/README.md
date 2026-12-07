@@ -1,0 +1,9 @@
+# One honest Noise start in the three-ticket population
+
+For one successful start, the proof ranks the 32 raw bytes of each of the initiator ephemeral, responder static and responder ephemeral secrets. The first two ranks select an ordered pair from the exponent table. The third selects a row under the original caller ticket, preserving that caller’s weight. This identification retains the discarded clamp bits, so distinct raw seeds that produce the same scalar still occupy distinct tickets. [Source-start correspondence](sampled.rs) · [Raw-ticket enumeration](../padded-exponent-sampling/README.md)
+
+Given the two successful Noise writes, the theorem identifies both wire packets, the transcript hash after the first flight, and both intermediate chaining keys in that row. For either application operand, the row votes exactly as the numerical traffic experiment does with the final split of the second chaining key and the application context selected from the two observed packets. The caller can bind its prologue to the sampled responder static key using the existing approval constructor. [Handshake traffic comparison](../padded-odh-traffic/README.md)
+
+The premises identify the raw secrets’ three public outputs and two successful DH outputs with the chosen clamped-scalar provider on these inputs. Applying the theorem to release runs additionally requires establishing that the three raw draws have the experiment’s joint distribution and accounting for failed starts, retries, and concurrent sessions. The checked equality applies to each such start individually.
+
+Run `python3 -B proof/padded-sampled-handshake/check.py EXPORTS` in the pinned verifier environment. The replay checks the combined sampler and traffic graph, with mutations that substitute the static ticket for the responder ephemeral ticket and derive application keys from the first chaining key. [Verification receipt](evidence.json)

@@ -1,0 +1,19 @@
+# One public controller on every bounded retry tape
+
+On every tape of an active setup, the environment and host start the same application with the same public policy, initial state, permit stream and fuel. The protected provisioner reads workers in registration order. It retains each completed worker’s original context and arbitrary-width coordinate, stops at the first worker whose context or key draws are exhausted, and keeps the earlier handles. The modeled resource has the public roster width on every tape. Missing slots carry no offer, handshake flights or transport keys. A failed provisioning call selects neither a different controller nor a different initial environment. [Resource and executable selector](resource.rs) · [Controller and population bound](controller.rs)
+
+The selector consumes context words through its first acceptance before it needs key words. For an exhausted lane, its full bounded input has been consumed. The theorem permits all later unconsumed words and workers to change. The protected prefix, final application state and vote remain equal. Across tapes whose *later* workers genuinely differ, including success versus exhaustion, the applications agree up to the first launch or positive send addressed outside their common prefix. This stopped-prefix observation includes prior host decisions and application replies. The original run resumes with exactly its remaining fuel. This statement is conservative when a public attempt would reach an ineligible seat. The implementation prepares the accepted prefix inside the resource in advance. Its timing and memory activity are outside the application history. [First accepted values and unread suffix](resource.rs) · [Common-prefix run and resumption](controller.rs)
+
+The ideal numerator ranges over every original bounded tape and runs one controller. Its vote ignores the selector’s classification argument. On complete selections the bank agrees exactly with the earlier fixed sender. The proof uses the original successful-fiber multiplicity, worker prices for the induced adaptive tests, deployed-interface discrepancies and the first discrepancy of the public policy. All exhausted tapes together receive their full original mass as a conservative loss. Null and censored outer setups retain the predecessor’s stopped outcomes and denominators. The same public policy is used on every active setup in the original outer mixture, including unequal conditional tape counts. [Full-tape tally and outer bound](controller.rs) · [Original weighted setup](../padded-online-ideal-publication/setup.rs)
+
+The observer votes on the existing stopped application history. The attempts journal is internal. A physical offer, partial flight or failed write visible before its first query, enrollment latency, a platform failure notification, and additional host scheduling opportunities require a source observation and a corresponding transition in that history. The empty slot is one explicit modeled response to missing provisioning. The proof charges real exhausted tapes conservatively, including any different projected failure vote. Applying the count to a deployment still requires evidence for the actual setup and tape laws, protected state construction, and all exposed observations. [Public emission projection](../padded-public-emission-policy/README.md)
+
+## Reproduction
+
+Use the repository’s pinned Verus launcher and toolchain. From the checkout run:
+
+```sh
+python3 -B proof/padded-all-tape-controller/check.py > /tmp/all-tape-controller.json
+```
+
+The checker rebuilds the native imports and joined source, then mutates the selector’s retained handles and lane, the missing slot, the choice of controller fuel on exhaustion and the common-prefix boundary. [Checker](check.py) · [Receipt](evidence.json)

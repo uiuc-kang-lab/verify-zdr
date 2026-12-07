@@ -1,0 +1,104 @@
+/// A receipt host chooses an address from its own prior public returns. The
+/// executable state is one bit and two addresses even after arbitrarily many polls.
+pub mod online_receipt_policy {
+use vstd::prelude::*;
+use mixed_receipt::{Host, HostCall, RawWrite, Return};
+#[cfg(verus_keep_ghost)]
+use mixed_receipt::mixed_observer::{Visible, visible};
+use mixed_receipt::mixed_observer::Public;
+
+verus! {
+pub type PublicRounds = Seq<(bool, Public)>;
+
+pub open spec fn saw_flush(history: PublicRounds, primary: usize) -> bool {
+    exists|i: int| 0 <= i < history.len()
+        && (#[trigger] history[i]).1 == Some(Visible::Flush(primary, true))
+}
+
+pub open spec fn selection(history: PublicRounds, enabled: bool, first: usize, next: usize) -> Option<usize> {
+    if !enabled { None } else if saw_flush(history, first) { Some(next) } else { Some(first) }
+}
+
+pub struct Online {
+    first: usize,
+    next: usize,
+    advanced: bool,
+    public: Ghost<PublicRounds>,
+}
+impl Online {
+    pub closed spec fn rounds(&self) -> PublicRounds { self.public@ }
+    pub closed spec fn addresses(&self) -> (usize, usize) { (self.first, self.next) }
+    pub closed spec fn valid(&self) -> bool {
+        self.advanced == saw_flush(self.rounds(), self.first)
+    }
+    pub fn new(first: usize, next: usize) -> (s: Self)
+        ensures s.valid(), s.rounds().len() == 0,
+            s.addresses() == (first, next),
+    {
+        Self { first, next, advanced: false, public: Ghost(Seq::empty()) }
+    }
+
+    pub fn select(&self, enabled: bool) -> (r: Option<usize>)
+        requires self.valid(),
+        ensures r == selection(self.rounds(), enabled, self.addresses().0, self.addresses().1),
+    {
+        if !enabled { None } else if self.advanced { Some(self.next) } else { Some(self.first) }
+    }
+
+    /// The event is the return of this arm's writer. A poll without a callback
+    /// contributes one empty round and preserves the current address.
+    pub fn returned(&mut self, enabled: bool, r: &Option<Return>)
+        requires old(self).valid(),
+        ensures final(self).valid(), final(self).addresses() == old(self).addresses(),
+            final(self).rounds() == old(self).rounds().push((enabled, visible(*r))),
+    {
+        let ghost history = self.rounds();
+        if let Some(Return::Flush { address, raw }) = r {
+            if *address == self.first && raw.is_ok() { self.advanced = true; }
+        }
+        proof {
+            let view = visible(*r);
+            self.public = Ghost(history.push((enabled, view)));
+            if saw_flush(history, self.first) {
+                let i = choose|i: int| 0 <= i < history.len()
+                    && (#[trigger] history[i]).1 == Some(Visible::Flush(self.first, true));
+                assert(self.rounds()[i] == history[i]);
+            } else if view != Some(Visible::Flush(self.first, true)) {
+                assert forall|i: int| 0 <= i < self.rounds().len() implies
+                    (#[trigger] self.rounds()[i]).1 != Some(Visible::Flush(self.first, true)) by {
+                    if i < history.len() { assert(self.rounds()[i] == history[i]); }
+                }
+            } else { assert(self.rounds()[history.len() as int].1 == view); }
+        }
+    }
+}
+pub struct Capped {
+    cap: usize,
+    callbacks: Ghost<Seq<HostCall>>,
+}
+impl Capped {
+    pub closed spec fn limit(&self) -> usize { self.cap }
+    pub fn new(cap: usize) -> (host: Self)
+        ensures host.limit() == cap, host.events().len() == 0,
+    { Self { cap, callbacks: Ghost(Seq::empty()) } }
+}
+impl Host for Capped {
+    closed spec fn events(&self) -> Seq<HostCall> { self.callbacks@ }
+    fn write(&mut self, address: usize, offered: usize) -> (r: RawWrite)
+        ensures final(self).limit() == old(self).limit(),
+            r == RawWrite::Bytes(if old(self).limit() < offered { old(self).limit() } else { offered }),
+    {
+        let count = if self.cap < offered { self.cap } else { offered };
+        let r = RawWrite::Bytes(count);
+        proof { self.callbacks = Ghost(self.events().push(HostCall::Write(address, offered, r))); }
+        r
+    }
+    fn flush(&mut self, address: usize) -> (r: Result<(), i32>)
+        ensures final(self).limit() == old(self).limit(), r == Ok(()),
+    {
+        proof { self.callbacks = Ghost(self.events().push(HostCall::Flush(address, Ok(())))); }
+        Ok(())
+    }
+}
+}
+}

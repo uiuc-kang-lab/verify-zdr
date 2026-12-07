@@ -1,0 +1,35 @@
+{
+  "approval_theorem": "owner_from_approval",
+  "epoch_must_precede_signing": true,
+  "inputs_sha256": {
+    "proof/client-approval-query-origin/check.py": "242311dcc048810d1cbdebb027faa22d1287df33875c2ad8fd30c7ff9458dbc8",
+    "proof/client-approval-query-origin/origin.rs": "765341a580e8983f44c89cf612c7c9c6563802f73c2311e27af81d107c11f911",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-reduction/registry.rs": "07fb3430825289d4545e9bce08b634859b32bcb9ce5f3bdfc66236899b72b648",
+    "proof/offer-verifier-queries/queries.rs": "b3a6fcc01004ca387be99c1ee488d114f763f4db56f35ba79ca92e4eda6fcbea",
+    "proof/receipt-owner-signing/check.py": "f51ac85afdfd70f6496945249e62c79b497fdd2b773f14dd406eb3e16bd4f4a9",
+    "proof/receipt-owner-signing/from_checks.rs": "05682a6ba438bead73f6531c630149571397b4ffdc2888421ecdc8f85231cf28",
+    "proof/receipt-owner-signing/owner.rs": "2416c834acde25fc94c5d6d9c87e5dc0a086b574f83562a70a23d4231bc37fee",
+    "tee/boundary/src/receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "tee/boundary/src/signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "tee/boundary/src/signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541"
+  },
+  "ownership_event": "receipt_gate::good_owner",
+  "parents_sha256": {
+    "proof/client-approval-query-origin/evidence.json": "b0d17074a17f713dfdb5c179b3fab44c72704dc53e1090925c61940c1c8e61e5",
+    "proof/offer-signing-reduction/evidence.json": "08108b83dfca01596da2e7d672fc4d69be42e830fa69dad3ad3044f18f371f0a"
+  },
+  "receipt_cut_and_whole_execution": true,
+  "requires_faithful_enrollment_epochs_signing_and_query_order": true,
+  "run_wide_registry_event": "event(missing_signed_input) ==> false",
+  "schema": 1,
+  "semantic_controls": {
+    "allow an epoch enrolled after signing": "later_epoch",
+    "discard the global registry event": "owner_from_source",
+    "lose the signing provenance alternative": "owner_from_source",
+    "move the decision before its last verification": "before_decision",
+    "skip an unmonitored delegated subject": "owner_from_source",
+    "use a different signed preimage": "prior_epoch"
+  },
+  "strict_verus_obligations": 761
+}

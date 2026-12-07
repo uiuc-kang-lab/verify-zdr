@@ -1,0 +1,202 @@
+{
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "comparison_bits_consumed": [
+    16,
+    32
+  ],
+  "direct_header_replay": {
+    "comparison_headers": [
+      {
+        "hex": "00000020",
+        "word": 6
+      },
+      {
+        "hex": "00000020",
+        "word": 36871
+      },
+      {
+        "hex": "0000001f",
+        "word": 5
+      }
+    ],
+    "context": 1,
+    "independent_session_setups": 4,
+    "initial_read_bytes": 4,
+    "private_body_bytes": 6,
+    "private_deliveries": 4,
+    "published": 4,
+    "receipt_checks": 4,
+    "response_cap": 61440,
+    "socket": 0,
+    "source_header_hex": "00000020",
+    "token_ceiling": 256
+  },
+  "driver_stop": true,
+  "executions": [
+    "interval request_tokens=2 stock_ceiling=256 prefixes=0000,0000001a receipts=4 private_body_bytes=6 public_words=5,0 cross_polls=empty,delivered driver=stopped fresh_driver=exhausted first_wire_difference=socket0:header_tail:0020/001f",
+    "signaled host=Echo signals=000102,010104,ee private_polls=1,0 pending_polls=empty,empty outer_frames=2 receipts=4 private_deliveries=4",
+    "mixed host=FrameReader rows=12 advertised_body_reads=32/31 receipt_lane_bytes=36 addressed_poll_row=10 receipts=4 private_deliveries=4",
+    "comparison_storage same_public_private_rows=13 draws=7,5 skipped_wire_offer=b6c1 stopped=true exhausted=true authenticated_receipts=4 private_deliveries=4",
+    "direct_header socket=0 context=1 read=4 cap=61440 ceiling=256 real=32 comparison=6:32,36871:32,5:31 published=4 receipts=4 private_body_bytes=6",
+    "source_recorded header=00000020 unit=true labels=0,65535 matched_wire_returns=9 authenticated_receipts=3 private_deliveries=3",
+    "source_nonpublication socket=0 receipt_context=1 disabled_queries=0 quiet_queries=1 returned_bytes=0,0 response_frames=0 receipt_frames=0 private_deliveries=0",
+    "Public history selected both stock-ceiling application reads"
+  ],
+  "exhausted_bits_remaining": 3,
+  "first_different_wire_return": {
+    "comparison": "001f",
+    "index": 2,
+    "real": "0020",
+    "socket": 0,
+    "width": 2
+  },
+  "generated_sha256": {
+    "main.rs": "82e433247412739092411555d2e1a54d82f01de4319248664e608dcca467371d",
+    "mixed_sessions.rs": "85e7dd01c90d0de4e3eb14bcf0d92f8fd1079a961fec52feb315f1cd1d8a6fe6",
+    "profiled_common.rs": "98c264dd1b6abfe80a062285276e4fba14aaaea593bbb9992732fbd213ec63dd",
+    "profiled_comparison_arm.rs": "2ae5de1df6dc37e8e44a1ef9c5c67763056091740ce853622e491edad004e946",
+    "profiled_real_arm.rs": "74735e52ea6c2bd7032545fb19ae263aa52c74a808aa509003c8ed6f0cad45f1",
+    "profiled_sessions.rs": "52e60e11af0f7c091c50981409748ff6a3c8dc8a2b5ec9dd1ff04b09e532a5c3",
+    "signaled_sessions.rs": "6bc26d43545f39fe1b2a089c5c4a4e9aa3fa4c8d381d516dad770cbf5e3f67b5",
+    "storage_sessions.rs": "5ede3443c5371a5922e7a8a1953e570d011db605a8a1d182ffc3a6c0c9d3871b"
+  },
+  "mixed_replay": {
+    "advertised_body_read_bytes": [
+      32,
+      31
+    ],
+    "cross_socket_delivery_row": 10,
+    "environment": "native test fixture",
+    "host": "FrameReader",
+    "mixed_rows": 12,
+    "private_deliveries": 4,
+    "receipt_checks": 4,
+    "receipt_lane_bytes": 36,
+    "receipt_lane_socket": 1
+  },
+  "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "parent_evidence_sha256": "3189059243be33a6ca9781b697b1a0881ddd6f0396f662b74588d39108ed40c6",
+  "poll_deliveries": [
+    false,
+    true
+  ],
+  "poll_sockets": [
+    1,
+    0
+  ],
+  "private_body_bytes": 6,
+  "public_read_bytes": [
+    2,
+    4
+  ],
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_token_limit": 2,
+  "signaled_replay": {
+    "enclosing_driver_frames_per_arm": 2,
+    "environment": "native test fixture",
+    "host": "Echo",
+    "poll_deliveries": [
+      false,
+      false
+    ],
+    "private_deliveries": 4,
+    "private_poll_sockets": [
+      1,
+      0
+    ],
+    "public_signals": [
+      "000102",
+      "010104",
+      "ee"
+    ],
+    "receipt_checks": 4
+  },
+  "sizing_policy": "RegisteredPair",
+  "source_sha256": {
+    "fair_cursor.rs": "6d47f0596ff7136b1cf2bfa42def9a8b5532749ec01d57d8200e257d62e36769",
+    "fair_word.rs": "f12fdebca01f1095a59badab1a25d550a66e188bfcfe973fed81dd59a473822c",
+    "interval_local.py": "8ea1f77bf9c6ed77ec6dc7a9a916ab5a1985f7d6857c3c9e7a66d64d1784caff",
+    "interval_local.rs.in": "52e60e11af0f7c091c50981409748ff6a3c8dc8a2b5ec9dd1ff04b09e532a5c3",
+    "interval_policy.rs": "eab87ae6c7ef7cf8147ac8a1bc975798574d0dab8ecb0f9a7eae0d61e4b82ee0",
+    "lazy_sizing.rs": "c430929e2946f4ad15fb5accbd11a73eb224e3d3e0792a5ab0b4b1ed58cf9a69",
+    "mixed_frame_host.rs": "4b8c9e122eb4a92870edcb90f5ba17f6b0255fa0d2e1b63e41d7e3b5a582c7f6",
+    "mixed_local.rs.in": "85e7dd01c90d0de4e3eb14bcf0d92f8fd1079a961fec52feb315f1cd1d8a6fe6",
+    "mixed_sizing.rs": "c41f7b603f89c7f7f84a251df5e2abb3a7b9e7f16123a59f2c01436c1dee8de4",
+    "public_sizing_driver.rs": "1104475f62c00e44144b7f963ceef8ff72b642e6ca38cbf636c2f17a83e978b0",
+    "recorded_world.rs": "2131afb2a5fd0ecd7647c8fa61bbd678fb623a4fdc645147aafe741157fb477a",
+    "signaled_local.rs.in": "6bc26d43545f39fe1b2a089c5c4a4e9aa3fa4c8d381d516dad770cbf5e3f67b5",
+    "signaled_sizing.rs": "be7482086a38874c975ea940fa8199765ae1fb3678f8143efe5ce4ed31bf0c76",
+    "storage_local.rs.in": "5ede3443c5371a5922e7a8a1953e570d011db605a8a1d182ffc3a6c0c9d3871b"
+  },
+  "storage_replay": {
+    "arms": [
+      "bounded comparison",
+      "on-demand comparison"
+    ],
+    "bounded_tail_bits": 3,
+    "equal_public_private_rows": 13,
+    "host_and_environment": "native test fixtures",
+    "on_demand_calls": [
+      7,
+      5,
+      null
+    ],
+    "private_deliveries": 4,
+    "receipt_checks": 4,
+    "separate_terminal_commands": [
+      "stop",
+      "exhausted"
+    ],
+    "unrequested_wire_word": 46785,
+    "words": [
+      7,
+      5
+    ]
+  },
+  "token_ceiling": 256,
+  "word_free_nonpublication": {
+    "conditions": [
+      "disabled",
+      "enabled with quiet raw route"
+    ],
+    "equal_parked_operand_on_quiet_query": true,
+    "header_bytes": [
+      0,
+      0
+    ],
+    "private_deliveries": 0,
+    "raw_response_queries": [
+      0,
+      1
+    ],
+    "receipt_context": 1,
+    "receipt_frames": 0,
+    "response_frames": 0,
+    "shared_parked_session": true,
+    "socket": 0
+  },
+  "word_free_source_replay": {
+    "equal_private_deliveries": 3,
+    "equal_wire_returns_per_arm": 9,
+    "header_hex": "00000020",
+    "host_and_environment": "native test fixtures",
+    "independent_session_setups": 3,
+    "legacy_entry": "mixed_sizing::source_recorded",
+    "legacy_words": [
+      0,
+      65535
+    ],
+    "private_body_bytes": 6,
+    "receipt_checks": 3,
+    "receipt_context": 1,
+    "socket": 0,
+    "word_free_entry": "mixed_sizing::source_recorded_unit"
+  },
+  "words": [
+    5,
+    0
+  ]
+}

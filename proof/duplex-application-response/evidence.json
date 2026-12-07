@@ -1,0 +1,890 @@
+{
+  "application_theorem": "duplex_response::completed",
+  "archive": {
+    "independent_linux_test": {
+      "archived_wire_frames": false,
+      "authority": "In-process Authority fixture",
+      "cancelled_body_bytes": 0,
+      "completed_answer": "2 + 2 = 4.",
+      "log_sha256": "7c491e7cbe878636c9ac513e19bd8dcbf424fdf915273931625dfa6d34ae4da0",
+      "target": "x86_64-unknown-linux-gnu",
+      "transport": "UnixStream::pair with the real Snow resolver",
+      "verified_log_bytes": 242
+    },
+    "inputs_sha256": {
+      "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+      "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+      "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+      "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+      "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+      "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+      "tee/nitro/tests/session.rs": "96e0117c9f6f32102c2686afc129408c1612ed71ac030b64bdaaaf6c6b55e3a3"
+    },
+    "native_image_sha256": {
+      "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+      "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+      "service_sha256": {
+        "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+        "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+      }
+    },
+    "new_native_executions": 0,
+    "paired_native_totals": {
+      "connections": 14,
+      "frames": 66,
+      "relay_bytes": 2892,
+      "relay_writes": 986,
+      "schedules": 7
+    },
+    "public_fixture_controls": {
+      "rejected": [
+        "reverse directed stream",
+        "swap equal-length handshake directions",
+        "mutate equal-length response",
+        "truncate receipt body",
+        "truncate response header",
+        "append trailing byte"
+      ],
+      "successful_unequal_prior_offset_comparisons": 2,
+      "synthetic_prior_offsets": [
+        10,
+        35
+      ]
+    },
+    "same_session_challenge_and_offer_in_arm_archive": false,
+    "schedules": {
+      "cortex-a53/cross-receipt": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": 1,
+          "request_record_length": 18,
+          "service_verdict_hex": "04",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "1b959a2ae1fd1dd8899d852e508867282ed9268c21c76f89692de9be19805a0c",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "1b959a2ae1fd1dd8899d852e508867282ed9268c21c76f89692de9be19805a0c"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "62ddf06c4a140d13f177889841b32133b8b6bbd0576eb095180bb6aa68623be8",
+              "payload_bytes": [
+                48,
+                34,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 126,
+              "sender_bytes": 126,
+              "sent_sha256": "167eb311308d42a6157fa97bf2815516db5704954bf84907126230f579946d9c"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": 2,
+          "request_record_length": 31,
+          "service_verdict_hex": "04",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "4283b66fe373cc949cd6d976e8dac119151c193a9c5cfd49ef37351773625547",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "4283b66fe373cc949cd6d976e8dac119151c193a9c5cfd49ef37351773625547"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "6eeb5cf456888ed427e6b3fcd37dd38c353cd2af72064223bcb7dcbbe516f722",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "bfa75b1c538feaa4dcfc52d98edecc7589464ba269d038a6c7959a3985aa8e39"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "cortex-a53/cross-response": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": null,
+          "request_record_length": 18,
+          "service_verdict_hex": "03",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "aea6bee1994ea6a646424518c024006b34f90fc9d604b2f300d3e4fa6761765a",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "dbc00f2ef8a5218b5829ca809e78691a63cb01f8abc9f02707f4432c423251b4"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "1b214280a07ea53c0fbc754f687cd93e71735d59613b6bc507bad35c0e235647",
+              "payload_bytes": [
+                48,
+                34
+              ],
+              "phases": [
+                "first",
+                "request"
+              ],
+              "recipient_bytes": 90,
+              "sender_bytes": 90,
+              "sent_sha256": "1b214280a07ea53c0fbc754f687cd93e71735d59613b6bc507bad35c0e235647"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": null,
+          "request_record_length": 31,
+          "service_verdict_hex": "03",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "6919ec048d89fab45b4098c50ad77920144e46157e2bdf2759c52cf18896a4ee",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "de0c2f20c71f2d61b896e0a4b84b6053bc0bdd1f90ba4227ebba67139b49bf07"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "dfcf4299d5f9301966aee377a8b9cc03dcb36eda5c46bceca1e8de461b6e6bfa",
+              "payload_bytes": [
+                48,
+                47
+              ],
+              "phases": [
+                "first",
+                "request"
+              ],
+              "recipient_bytes": 103,
+              "sender_bytes": 103,
+              "sent_sha256": "dfcf4299d5f9301966aee377a8b9cc03dcb36eda5c46bceca1e8de461b6e6bfa"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "cortex-a53/honest": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": 1,
+          "request_record_length": 18,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "6226e3db6a91784bbbc340eca538efa91a03855f36c129c444fba2d89bf6c129",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "6226e3db6a91784bbbc340eca538efa91a03855f36c129c444fba2d89bf6c129"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "d6794b9690a09a76a153b82fdace2450c9405b4741e46f0adf9ccce49d930edf",
+              "payload_bytes": [
+                48,
+                34,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 126,
+              "sender_bytes": 126,
+              "sent_sha256": "d6794b9690a09a76a153b82fdace2450c9405b4741e46f0adf9ccce49d930edf"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": 2,
+          "request_record_length": 31,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "94b5dc9949a35e1555428b087c2a1bf5bf647333d9990f60dd4b0f4e381cf540",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "94b5dc9949a35e1555428b087c2a1bf5bf647333d9990f60dd4b0f4e381cf540"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "be53cae5bafb61fe42ffe9b65748e901168699c3bf60db1d4421d7437be85999",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "be53cae5bafb61fe42ffe9b65748e901168699c3bf60db1d4421d7437be85999"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "max/cross-receipt": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": 1,
+          "request_record_length": 18,
+          "service_verdict_hex": "04",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "1b959a2ae1fd1dd8899d852e508867282ed9268c21c76f89692de9be19805a0c",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "1b959a2ae1fd1dd8899d852e508867282ed9268c21c76f89692de9be19805a0c"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "62ddf06c4a140d13f177889841b32133b8b6bbd0576eb095180bb6aa68623be8",
+              "payload_bytes": [
+                48,
+                34,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 126,
+              "sender_bytes": 126,
+              "sent_sha256": "167eb311308d42a6157fa97bf2815516db5704954bf84907126230f579946d9c"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": 2,
+          "request_record_length": 31,
+          "service_verdict_hex": "04",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "4283b66fe373cc949cd6d976e8dac119151c193a9c5cfd49ef37351773625547",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "4283b66fe373cc949cd6d976e8dac119151c193a9c5cfd49ef37351773625547"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "6eeb5cf456888ed427e6b3fcd37dd38c353cd2af72064223bcb7dcbbe516f722",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "bfa75b1c538feaa4dcfc52d98edecc7589464ba269d038a6c7959a3985aa8e39"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "max/cross-response": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": null,
+          "request_record_length": 18,
+          "service_verdict_hex": "03",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "aea6bee1994ea6a646424518c024006b34f90fc9d604b2f300d3e4fa6761765a",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "dbc00f2ef8a5218b5829ca809e78691a63cb01f8abc9f02707f4432c423251b4"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "1b214280a07ea53c0fbc754f687cd93e71735d59613b6bc507bad35c0e235647",
+              "payload_bytes": [
+                48,
+                34
+              ],
+              "phases": [
+                "first",
+                "request"
+              ],
+              "recipient_bytes": 90,
+              "sender_bytes": 90,
+              "sent_sha256": "1b214280a07ea53c0fbc754f687cd93e71735d59613b6bc507bad35c0e235647"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": null,
+          "request_record_length": 31,
+          "service_verdict_hex": "03",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": false,
+              "delivered_sha256": "6919ec048d89fab45b4098c50ad77920144e46157e2bdf2759c52cf18896a4ee",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "de0c2f20c71f2d61b896e0a4b84b6053bc0bdd1f90ba4227ebba67139b49bf07"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "dfcf4299d5f9301966aee377a8b9cc03dcb36eda5c46bceca1e8de461b6e6bfa",
+              "payload_bytes": [
+                48,
+                47
+              ],
+              "phases": [
+                "first",
+                "request"
+              ],
+              "recipient_bytes": 103,
+              "sender_bytes": 103,
+              "sent_sha256": "dfcf4299d5f9301966aee377a8b9cc03dcb36eda5c46bceca1e8de461b6e6bfa"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "max/honest": {
+        "framed": {
+          "client_completed_body": null,
+          "client_status": 1,
+          "request_record_length": 18,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "6226e3db6a91784bbbc340eca538efa91a03855f36c129c444fba2d89bf6c129",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "6226e3db6a91784bbbc340eca538efa91a03855f36c129c444fba2d89bf6c129"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "d6794b9690a09a76a153b82fdace2450c9405b4741e46f0adf9ccce49d930edf",
+              "payload_bytes": [
+                48,
+                34,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 126,
+              "sender_bytes": 126,
+              "sent_sha256": "d6794b9690a09a76a153b82fdace2450c9405b4741e46f0adf9ccce49d930edf"
+            }
+          },
+          "worker_response_record_length": 10
+        },
+        "original": {
+          "client_completed_body": null,
+          "client_status": 2,
+          "request_record_length": 31,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "94b5dc9949a35e1555428b087c2a1bf5bf647333d9990f60dd4b0f4e381cf540",
+              "payload_bytes": [
+                48,
+                26
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 82,
+              "sender_bytes": 82,
+              "sent_sha256": "94b5dc9949a35e1555428b087c2a1bf5bf647333d9990f60dd4b0f4e381cf540"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "be53cae5bafb61fe42ffe9b65748e901168699c3bf60db1d4421d7437be85999",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "be53cae5bafb61fe42ffe9b65748e901168699c3bf60db1d4421d7437be85999"
+            }
+          },
+          "worker_response_record_length": 10
+        }
+      },
+      "max/model-answer": {
+        "framed": {
+          "client_completed_body": "2 + 2 = 4.",
+          "client_status": 0,
+          "request_record_length": 31,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "9f7f7eaaab4fb014c539fbb67bf8ca590cf6feb57b3678ef0a3ee34905bea22e",
+              "payload_bytes": [
+                48,
+                36
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 92,
+              "sender_bytes": 92,
+              "sent_sha256": "9f7f7eaaab4fb014c539fbb67bf8ca590cf6feb57b3678ef0a3ee34905bea22e"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "4ba322924b00514681d4d27ef468d1fab4ca0eadb135957ec3490bad4e562c56",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "4ba322924b00514681d4d27ef468d1fab4ca0eadb135957ec3490bad4e562c56"
+            }
+          },
+          "worker_response_record_length": 20
+        },
+        "original": {
+          "client_completed_body": "2 + 2 = 4.",
+          "client_status": 0,
+          "request_record_length": 31,
+          "service_verdict_hex": "ff",
+          "streams": {
+            "to_client": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "64f57233b8b3a98f3de8900f5650676b2c90a621fedcbea6042b676d13e0bdb8",
+              "payload_bytes": [
+                48,
+                36
+              ],
+              "phases": [
+                "second",
+                "response"
+              ],
+              "recipient_bytes": 92,
+              "sender_bytes": 92,
+              "sent_sha256": "64f57233b8b3a98f3de8900f5650676b2c90a621fedcbea6042b676d13e0bdb8"
+            },
+            "to_service": {
+              "actual_prior_flight_bytes": [
+                52,
+                52
+              ],
+              "application_suffix_equal": true,
+              "delivered_sha256": "e37a1f810e33dc09bbcd67686a2069d77430ae73c2432971f6538de3eaff0c19",
+              "payload_bytes": [
+                48,
+                47,
+                32
+              ],
+              "phases": [
+                "first",
+                "request",
+                "receipt"
+              ],
+              "recipient_bytes": 139,
+              "sender_bytes": 139,
+              "sent_sha256": "e37a1f810e33dc09bbcd67686a2069d77430ae73c2432971f6538de3eaff0c19"
+            }
+          },
+          "worker_response_record_length": 20
+        }
+      }
+    },
+    "schema": 1,
+    "scope": "The ARM archive begins at approved handshake inputs with published test seeds. Relay output is reconstructed from its recorded source frames and successful chunk sizes. Endpoint evidence records socket totals and decisions. Native I/O boundaries, transfer timing, a Nitro issuer and deployment correspondence require separate evidence."
+  },
+  "client_postcondition": "attested_client_session::delivered",
+  "client_to_service_frames": [
+    "challenge",
+    "first",
+    "request",
+    "receipt"
+  ],
+  "inputs_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "proof/attested-client-session/check.py": "6f20b7008dea500a4d5e2c8631506f1b096b2fad53c5fd675bc044f73bf0b321",
+    "proof/duplex-application-response/README.md": "f9fde8b0f456c09e821e2ebad41712e4ea68f07836961548ec60c19fd3f114c7",
+    "proof/duplex-application-response/check.py": "a7999a6d04feb12c646903b004544a7aa7677e92b139f433557d9e59068573ea",
+    "proof/duplex-application-response/replay.py": "d473439d6018fb9f9bc29f49b705248a444341599b5c3b8c76b8644358a5b0ea",
+    "proof/duplex-application-response/response.rs": "c3fcf61f1fc1ba5aaabaedd6d6407ce06927f8885cd1531a4aff3d7ec0b2a098",
+    "proof/duplex-application-response/stage.py": "7e2e9fe5921f84285785512b6f7a319fdd4cc8434ba6a617956c4f44d8e5d3aa",
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+    "proof/offer-verifier-queries/erasure.py": "23a2472eb7d52ea57f29d788a89119a2bf9d4bfc2d6484d74f440e646037d258",
+    "tee/boundary/src/composition.rs": "d1377ecebbe265e9623bfe8606f644cf02936402146533f84d7b3da101e78a4a",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "tee/nitro/tests/session.rs": "96e0117c9f6f32102c2686afc129408c1612ed71ac030b64bdaaaf6c6b55e3a3"
+  },
+  "ordinary_success_on_both_endpoints": true,
+  "parents_sha256": {
+    "proof/attested-client-session/evidence.json": "56e248d91a24da4afd07a21d0522f7d3a3672d44babc4bfb23f06abc335a36a6",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee"
+  },
+  "requires_directional_noise_agreement": true,
+  "requires_matching_relay_segments": true,
+  "schema": 1,
+  "semantic_controls": {
+    "assume compatibility in the opposite reply direction": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "completed"
+    },
+    "drop the framing length on the relay stream": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "three"
+    },
+    "ignore the last receipt frame": {
+      "errors": [
+        "postcondition not satisfied"
+      ],
+      "function": "four"
+    },
+    "permit an unequal receive segment": {
+      "errors": [
+        "precondition not satisfied"
+      ],
+      "function": "completed"
+    }
+  },
+  "service_entry": "effects::serve",
+  "service_erasure_sha256": "2a8161efd40977cb8669f173fdf3fd75ffbec2912948146f6f6104c307d9b1eb",
+  "service_to_client_frames": [
+    "offer",
+    "second",
+    "response"
+  ],
+  "staged_modules_sha256": {
+    "agreement.rs": "eabda109ef4610591f2a35acea9d24cfacf0feeffdb3670538487132446fee99",
+    "artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "attestation_der.rs": "9f08d6d46e65c904395420cd946e4dc8b9d635c13ed31adc82ff76ccf97ded53",
+    "attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "attestation_path.rs": "1ee6c796b1a875cc9814c29d364f8a506d0ff4d6cc92835bfb6d6919044347cc",
+    "attested_client_session.rs": "c644a032ebc6fd35f85f1f7898f35b97ac4699d3c2d46e2a7bc7ffa4ac918d04",
+    "binding_experiment.rs": "2e4fe2e6cbcf0b600ef1455fb56086400b989aa03cbba4bfba2a6048ace573ef",
+    "binding_game.rs": "f109b682d8f268ac425b281ac17e00a94227ee32b701a4d7725663a915745ccf",
+    "binding_monitor.rs": "3a447969b867cc5109bffb1b1a1fde70abb8cc535920638712f878bfa45fb83b",
+    "challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "client.rs": "65f084df1aacfed6955c667c2365bfa7199162b6e0787a000e954c40a8b39a23",
+    "composition.rs": "d1377ecebbe265e9623bfe8606f644cf02936402146533f84d7b3da101e78a4a",
+    "confidentiality.rs": "95722bff7c215e2b6968e33766e7b3104c431d210e270242bd560601b8cd0bf1",
+    "crypto_bridge.rs": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8",
+    "duplex_response.rs": "c3fcf61f1fc1ba5aaabaedd6d6407ce06927f8885cd1531a4aff3d7ec0b2a098",
+    "effects.rs": "092ef7d211c52e69652eedeb8628160191813a6da129d02a6023873ce89ad775",
+    "entropy.rs": "f11a71fc9830ffaae4e5c1fb7ca5c665f52aff007587eef4a893bccdff34a1b4",
+    "entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "entropy_sampling.rs": "de494e06eacadd7474f52af7ec78480b3a1eef177b04a2ec1644c55a012a1056",
+    "finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "freshness.rs": "60b8de1198ec4ac23c29643e5358d96b8e27e0e97c973745df3666d1ced7db6a",
+    "handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "lib.rs": "df710fb9e6284b082cb412ce6578ba73c789a8ded3464f7f39b312b1abd6519c",
+    "lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "nitro_client.rs": "a780e03215c813f468a307ff9b5abcb5dc4fec5f989fa32bd86b9928de0d6c19",
+    "noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf",
+    "offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "offer_policy_fields.rs": "6cc1ab8e7e736320582a5b2b2180d4318856f75b71cd010a8419228e67d8ef55",
+    "offer_qualification.rs": "941177747ff3291065a3734baf67df188f1033bff6d441ba5d1c1cfa39a9cc82",
+    "online_distribution.rs": "98d5cbc77c7494ec36f4ff31e1850c8b809f6a150e37f1a57919f6c0981507a4",
+    "online_entropy.rs": "411f921e17171c6a71f7371506bf6a9ecb361450351d7296032d77b08e975f72",
+    "online_extract.rs": "49f57817a832c6294d017c59cba7dcf73f31b8ea9064f69e68a9acdfe2cd0ef4",
+    "online_loss.rs": "15227e433e1fd4097fa14300dc640b803afb85721549a02becf752d7f0e07000",
+    "online_oracle.rs": "3321ac3be2c976f2ba37186caef0676db8b6514ce74f41c44a3e254454e51be9",
+    "online_policy.rs": "4cab4e0ddb39c5eb4a467ece8cac5d64860063c853451180f1bbb2e51aff2989",
+    "p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37",
+    "packaged_offer.rs": "685b25fea727ce76d72bdb6f2f3971ae032b02f0081b2f8222470273884f624f",
+    "packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a",
+    "policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6",
+    "public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "receipt_channel_trace.rs": "a3b52a47378b8b1f1885ef98e2ca02b0de2d6b06334f6a1b8c20aaaf76393171",
+    "receipt_demand.rs": "9e94d8ac961b0881c3116c36e484fa5667bc92f8b32b38b7d46d8ed79db40b66",
+    "receipt_experiment.rs": "125100c94e475deebf44852ed5e16738ec311b3be78e0e5b5d3e89ab1e1e0b45",
+    "receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "receipt_schedule.rs": "210c520c19ddfa9cf14bd2bcca2865f5ab7d2beebb76fe19817bb42ce8e092a8",
+    "records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "release_policy_wire.rs": "8a6b8db8250ba57ecf78b6d71c12a0cfb5a127b8f16bb608b178db57826e46b1",
+    "responder_reuse.rs": "7cd1517bd9ddd26603f4fec67ae2d0a25606a900e43ea0c56b6cd1ae0731dd93",
+    "server.rs": "7ed7fb371bfaca24ddca57c2aa2f0887d7b050675ab9810aa5505f0364526d5d",
+    "signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541",
+    "stdout.rs": "4da20eb00ed2a2c4be972ebf67acdb43619027c332991c20d7c5e13e8f8f98c7",
+    "stream.rs": "fa674669e00e5ba01f97cf1c95740d28bd84369e6d18699040a00bf6791bba9a",
+    "transcript.rs": "ffb4815d2614cfb82217b5cbd811cf5e181fbd12c25708080453cc491aa9f9a7"
+  },
+  "strict_verus_obligations": 744,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,310 @@
+struct Meter<H> {
+    handler: H,
+    calls: Rc<RefCell<Vec<(usize, u8, usize)>>>,
+}
+impl<H: Checkpoint> Checkpoint for Meter<H> {
+    const MODEL: Option<[u8; 32]> = H::MODEL;
+}
+impl<H: Checkpoint> Handler for Meter<H> {
+    fn invoke(&mut self, request: &[u8], out: &mut [u8]) -> Completion {
+        let socket = (0..2)
+            .find(|s| prompt(*s) == request)
+            .expect("private fixture prompt");
+        let result = self.handler.invoke(request, out);
+        let (status, n) = match result {
+            Completion::Complete(n) => (0, n),
+            Completion::Rejected => (1, 0),
+            Completion::Cancelled => (2, 0),
+            Completion::Failed => (3, 0),
+        };
+        self.calls.borrow_mut().push((socket, status, n));
+        result
+    }
+}
+
+pub(super) fn run(
+    flow: Flow,
+    weights: &[u8],
+    public: &PublicModel<'_, HashModel>,
+    mut d: Deployment,
+) -> Observations {
+    use app::handoff_poll::{self, Disclosure, Watch};
+    use confined_inference::{qwen3, text};
+    handoff_poll::with_observations(|factory| {
+        let book = RefCell::new(factory.book());
+        let watches = RefCell::new(Vec::<Watch>::new());
+        let (max_request_bytes, max_response_bytes) = (16392, 61440);
+        d[3] = ServiceConfig {
+            max_request_bytes,
+            max_response_bytes,
+        }
+        .digest();
+        let mut cache = vec![0; 28 * 2048 * 2048];
+        let mut template = vec![0; 32768];
+        let mut prompt_tokens = vec![0; 4096];
+        let mut generated = vec![0; 256];
+        let mut scratch = vec![0; 32768];
+        let mut normalized = vec![0; 32768];
+        let mut logits = vec![0.; qwen3::VOCAB];
+        let buffers = text::Buffers {
+            template: &mut template,
+            prompt_tokens: &mut prompt_tokens,
+            generated_tokens: &mut generated,
+            tokenizer_scratch: &mut scratch,
+            normalized: &mut normalized,
+            logits: &mut logits,
+        };
+        let channels = local_channels().unwrap();
+        channels[1].1.shutdown(Shutdown::Write).unwrap();
+        let active = Rc::new(Cell::new(None::<usize>));
+        let polls = Rc::new(RefCell::new(Vec::new()));
+        let callback = || {
+            let s = active.get().expect("a selected worker is active");
+            let mut watches = watches.borrow_mut();
+            let watch = &mut watches[s];
+            watch.enter(&mut *book.borrow_mut());
+            let (result, revents, cancelled) = service_poll(channels[s].0.as_raw_fd());
+            let delivered = watch.returned(&mut *book.borrow_mut(), result, revents);
+            assert_eq!(delivered, cancelled);
+            polls.borrow_mut().push((s, result, delivered));
+            delivered
+        };
+        let selected =
+            app::selected_producer::Selected::<Check, _>::new(weights, &mut cache, buffers, callback)
+                .unwrap();
+        let calls = Rc::new(RefCell::new(Vec::new()));
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let epochs = (0..2)
+            .map(|i| epoch_with_caps(23 + i, 42 + 10 * i, &d, max_request_bytes, max_response_bytes))
+            .collect();
+        let game = Game {
+            epochs,
+            audit: audit.clone(),
+            silent: false,
+            fault: false,
+        };
+        let mut app = start!(
+            MODE,
+            game,
+            Selected::new(d, public),
+            Meter {
+                handler: selected,
+                calls: calls.clone()
+            }
+        );
+        let sinks: Vec<_> = (0..2)
+            .map(|_| Rc::new(RefCell::new(Vec::<Vec<u8>>::new())))
+            .collect();
+        let offers: Vec<_> = (0..2)
+            .map(|i| {
+                let Answer::Ready(offer) = app.issue([23 + i; 32]).unwrap().1 else {
+                    panic!("issued offer")
+                };
+                offer
+            })
+            .collect();
+        for s in 0..2 {
+            let ctx = 1 - s;
+            let nonce = 23 + ctx as u8;
+            let mail = Inbox {
+                id: [0; 8],
+                body: Some(prompt(s)),
+                output: sinks[s].clone(),
+            };
+            assert_eq!(
+                app.open(
+                    Check::new(Mode::Good, coins(s)),
+                    policy(&d),
+                    [nonce; 32],
+                    offers[ctx].len(),
+                    mail
+                ),
+                s
+            );
+            connect_local(&mut app, s, ctx, &offers[ctx], nonce);
+        }
+        let mut headers = Vec::new();
+        for s in 0..2 {
+            assert_eq!(app.submit(s), ResultKind::Published);
+            let (header, public) = app::public_request_sizing::write(&mut app, s, 4);
+            assert_eq!(header, 38u32.to_be_bytes());
+            assert_eq!(
+                owned_application::causal_sizing::decide(&public, s).selected(),
+                None
+            );
+            headers.push(public);
+            assert!(app.returned(s, Lane::Request, true));
+            let cipher = app.progress(s, Lane::Request, 38);
+            assert!(app.returned(s, Lane::Request, true));
+            assert!(app.returned(s, Lane::Request, true));
+            assert!(matches!(
+                receive(&mut app, Place::Server(1 - s), &[header, cipher].concat()),
+                ReadEnd::Packet(ResultKind::Granted)
+            ));
+            let disclosure = if flow == Flow::ClassOnly {
+                Disclosure::ResultClass
+            } else {
+                Disclosure::Cancellation
+            };
+            let watch = handoff_poll::arm(&app, s, 20 + s, &mut *book.borrow_mut(), disclosure)
+                .expect("admitted worker");
+            watches.borrow_mut().push(watch);
+        }
+        let mut journal = app::response_cut_observer::Journal::new();
+        let mut parked_counts = Vec::new();
+        if flow != Flow::Synchronous {
+            let before = audit.borrow().raw_calls;
+            for s in 0..2 {
+                active.set(Some(s));
+                assert!(app.prepare_response(s));
+                active.set(None);
+                assert!(!app.prepare_response(s));
+                assert_eq!(app.respond(s), ResultKind::Waiting);
+                let (returned, delivered, _) =
+                    app::response_cut_observer::sample_into(&mut app, &mut journal, s, Some(4), Some(s));
+                assert!(returned.is_empty() && !delivered);
+                assert!(sinks.iter().all(|p| p.borrow().is_empty()));
+                parked_counts.push((
+                    calls.borrow().len(),
+                    audit.borrow().raw_calls - before,
+                    audit.borrow().response_calls.len(),
+                    sinks.iter().map(|p| p.borrow().len()).sum(),
+                ));
+            }
+        }
+        let mut releases = BTreeMap::new();
+        let mut deadlines = owned_application::Deadlines::new();
+        for s in [1, 0] {
+            let ctx = 1 - s;
+            if s == 0 && flow != Flow::Synchronous {
+                let rows = audit.borrow().raw_calls;
+                let (quiet, done, _) =
+                    app::response_cut_observer::sample_into(&mut app, &mut journal, s, Some(4), Some(s));
+                assert!(quiet.is_empty() && !done && sinks[s].borrow().is_empty());
+                assert_eq!(audit.borrow().raw_calls, rows);
+            }
+            let fallback = owned_application::causal_sizing::decide(&headers[s], s);
+            assert_eq!(fallback.selected(), None);
+            // The normal successful baseline uses an explicit fixed public size. A split
+            // cancellation may use only the same worker's disclosed returned observation.
+            if s == 0 {
+                assert_eq!(
+                    owned_application::causal_sizing::decide(&watches.borrow()[s], s).selected(),
+                    None
+                );
+            }
+            let decision = if s == 0 && flow != Flow::NoNormalGuess {
+                public_size(s, Some(5))
+            } else if flow == Flow::Synchronous {
+                public_size(s, Some(0))
+            } else {
+                owned_application::causal_sizing::decide(&watches.borrow()[s], s)
+            };
+            if s == 1 && flow != Flow::Synchronous {
+                assert_eq!(
+                    decision.selected(),
+                    if flow == Flow::ClassOnly { None } else { Some(0) }
+                );
+                assert_eq!(
+                    owned_application::causal_sizing::decide(&watches.borrow()[s], 1 - s).selected(),
+                    None
+                );
+            }
+            if flow == Flow::Synchronous {
+                active.set(Some(s));
+                if s == 0 {
+                    assert_eq!(app.respond(s), ResultKind::Published);
+                } else {
+                    assert_eq!(sync!(MODE, app, s, &decision), Some(ResultKind::Published));
+                }
+                active.set(None);
+            } else {
+                let count = calls.borrow().len();
+                assert_eq!(split!(MODE, app, false, s, &decision, &mut deadlines), None);
+                if mode_declines!() {
+                    let game_before = audit.borrow().raw_calls;
+                    assert_eq!(split!(MODE, app, true, s, &fallback, &mut deadlines), None);
+                    let (empty, done, _) = app::response_cut_observer::sample_into(
+                        &mut app,
+                        &mut journal,
+                        s,
+                        Some(4),
+                        Some(s),
+                    );
+                    assert!(empty.is_empty() && !done && sinks[s].borrow().is_empty());
+                    assert_eq!(audit.borrow().raw_calls, game_before);
+                }
+                let before = audit.borrow().raw_calls;
+                let actual = split!(MODE, app, true, s, &decision, &mut deadlines);
+                if mode_declines!() && decision.selected().is_none() {
+                    assert!(actual.is_none());
+                    assert_eq!(audit.borrow().raw_calls, before);
+                    let (empty, done, _) = app::response_cut_observer::sample_into(
+                        &mut app,
+                        &mut journal,
+                        s,
+                        Some(4),
+                        Some(s),
+                    );
+                    assert!(empty.is_empty() && !done && sinks[s].borrow().is_empty());
+                    continue;
+                }
+                assert_eq!(actual, Some(ResultKind::Published));
+                assert_eq!(
+                    split!(MODE, app, true, s, &decision, &mut deadlines),
+                    Some(ResultKind::Waiting)
+                );
+                assert_eq!(calls.borrow().len(), count);
+            }
+            let (header, early, _) =
+                app::response_cut_observer::sample_into(&mut app, &mut journal, s, Some(4), Some(s));
+            assert!(!early);
+            assert!(app.returned(s, Lane::Response, true));
+            let count = u32::from_be_bytes(header.as_slice().try_into().unwrap()) as usize;
+            let cipher = app.progress(s, Lane::Response, count);
+            assert!(app.returned(s, Lane::Response, true));
+            assert!(app.returned(s, Lane::Response, true));
+            let frame = [header, cipher].concat();
+            assert!(matches!(
+                receive(&mut app, Place::Client(s), &frame),
+                ReadEnd::Packet(ResultKind::Published)
+            ));
+            let receipt = wire(&mut app, s, Lane::Receipt, Some(true));
+            check_receipt(&frame, &receipt);
+            assert!(matches!(
+                receive(&mut app, Place::Receipt(ctx), &receipt),
+                ReadEnd::Receipt(true)
+            ));
+            let (none, done, _) =
+                app::response_cut_observer::sample_into(&mut app, &mut journal, s, None, Some(s));
+            assert!(none.is_empty() && done);
+            let records = sinks[s].borrow();
+            assert_eq!(records.len(), 1);
+            let record = records[0].clone();
+            assert_eq!(&record[1..9], &[0; 8]);
+            assert_eq!(record[9], if s == 0 { 0 } else { 2 });
+            assert_eq!(record.len() - 10, if s == 0 { 5 } else { 0 });
+            let (at, operand) = *audit.borrow().response_calls.last().unwrap();
+            assert_eq!((at, operand), (ctx, record.len()));
+            releases.insert(
+                s,
+                Released {
+                    socket: s,
+                    context: ctx,
+                    operand,
+                    frame,
+                    receipt,
+                    record,
+                },
+            );
+        }
+        let result = Observations {
+            activations: calls.borrow().clone(),
+            polls: polls.borrow().clone(),
+            releases,
+            parked_counts,
+            submitted: audit.borrow().response_calls.clone(),
+        };
+        result
+    })
+}

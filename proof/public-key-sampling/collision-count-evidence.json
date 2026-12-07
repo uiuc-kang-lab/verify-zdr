@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "proof_source_commit": "a6ceae5bdb7639d05504cd9347792d088e5a6ddf",
+  "stock_hol_light_bytecode": true,
+  "execution": "Aggregate article replay from an initialized stock HOL Light process",
+  "whole_application_proved": false,
+  "native_setter_proved": false,
+  "uniform_hardware_entropy_proved": false,
+  "closed_results": {
+    "count37": {
+      "closed_results": 37,
+      "checked_repository_inputs": 10,
+      "stock_kernel_log_sha256": "03338fe25d912c3fa7e0d01e3b90571c3950fdf7780f74785407851c2e706bea",
+      "expected_targets_sha256": "7711dda5fe0c1dce614540fac6b7d25432fe8966cea53ad5fc84ec75988ff6a8"
+    },
+    "count61": {
+      "closed_results": 61,
+      "checked_repository_inputs": 23,
+      "stock_kernel_log_sha256": "79e3145da8d2f76d6a4acb026fbf1ca4b8c082d872921f9ea9e727c059e72259",
+      "expected_targets_sha256": "17a38b76d6a880fcaa20096560b497d97b25fe85ace32a783d2040993eb7782c"
+    }
+  },
+  "input_files_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/public-key-sampling/check_rfc7748_quotient.py": "d674b1e18547b68d951e3b47dc1794dafabdfac5b0d8e2a11c2397029e0765e2",
+    "proof/public-key-sampling/collision_sources.py": "63583460195b8e4367d7ef100841869454e23008bb401787424933e4507f1363",
+    "proof/public-key-sampling/rfc7748_collision_count.ml": "234d7e3186d906024cf0353ad661511f633893f89420ec9f3766aef147d873cf",
+    "proof/public-key-sampling/rfc7748_quotient.ml": "3e5fddb390003f284041badfaa0ee2ff2bf592293f0f74b8cbbd0888e1032ec8",
+    "proof/public-key-sampling/rfc7748_quotient_bytes.ml": "78630972c0a422412709d8b0bac5267aefa8aaac2a355eef976e9c67b4cb3778",
+    "tee/boundary/src/public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "experiments/static-sha256/dalek_differential_math.ml": "a8dddc6ae3a292911fd37d774ef80840f5a7e97bd9ceeb6b5427144375d433ad",
+    "experiments/static-sha256/dalek_ladder_entry.ml": "dede3d960ef27c165cfc1f7fae6095b8bee2aca15b1ae5f2401ac58257ac4740",
+    "experiments/static-sha256/dalek_ladder_indices.ml": "0f7065c922ef4f2afd69088a18941059a95735b4087de74860ff8c6b6999455d",
+    "experiments/static-sha256/dalek_ladder_loop.ml": "fa1b882a0c5fd3acf44d1432d7fbdb08e6ac06283e7a27c42b6cfad8dddb3efa",
+    "experiments/static-sha256/dalek_scalar.ml": "b310e427ec34c5397d5c3d809fb12f8152bb15ce3d9eebe3ef945ff2f033c500",
+    "experiments/static-sha256/dalek_x25519_full.ml": "9c6c1dfe9deaaaa06c867465435c0722849086741a31d131c320087f51cfda2a",
+    "experiments/static-sha256/dalek_x25519_run.ml": "03b82e7ed6d7f0919d692d12cbbf95b09a46fafd75fb8bfd99568fec7c2bb610",
+    "experiments/static-sha256/edwards_fixed_clamp_value.ml": "d1e71a23db57482a5b74226d08189564f711d55968abea3d220b596875967fab",
+    "proof/public-key-sampling/ladder_sources.py": "c82564b196b654862d0c3447cb165c935e47c8ee4963905e4263f71e8fc37296",
+    "proof/public-key-sampling/rfc7748_ladder_count.ml": "a19c312d529077fd38b7b8493027f6d6b55e34cab6bb543cd0a487fbad84d811",
+    "proof/public-key-sampling/rfc7748_ladder_prefix.ml": "8b2ad415a5a510ae2197853b1b0269b94f19e49fbace8fbed933659bf742afc4",
+    "proof/public-key-sampling/rfc7748_ladder_result.ml": "689561bf8cd982ef85f9876079f40f7f94402e23bfce48a19d59cdf2cd1c460a",
+    "proof/public-key-sampling/rfc7748_ladder_step.ml": "6f3476a2bca66f34539dc600ceaf2416d75f5368f602fc6febacf7f338bbf91d"
+  },
+  "checked_statement_sha256": {
+    "FIXED_BASE_AFFINE_FIBRE": "618db7d2f1a5513526172ecb64e1ee5b1d97f588d4c6d05297e05fbc9797ce71",
+    "FIXED_BASE_XMAP_FIBRE": "138bef01bec8c2e189c84a1d035757081f1c62596ad46ce3f6cae5541eb8fda7",
+    "FIXED_BASE_NUMERICAL_ACTION": "1a90ea6dbdfcb9b5f6fbf190746de28a79306674530492a855d581e660806367",
+    "FIXED_BASE_ENCODING_EQUALITY": "61692cc9fbe2d2285cf163a213e1c1854fa3d3c260a51e5bfe23ccec86b9a111",
+    "FIXED_BASE_GROUP_SIGNS": "a4cbd3b1771632cc2f4eecc1f5db030da279e7cd261507a76938cdb0c4daad31",
+    "FIXED_BASE_COPRIME_EIGHT": "e2ec2f98b88f16acd89e0e7b9fce131f51cd90de2d603682f53c9854c192ae24",
+    "FIXED_BASE_CLAMPED_POINT": "a11f91844972a82dd9c3a2d39745660ba99b14b376c893004d8d762ef40f271e",
+    "FIXED_BASE_RING_ONE": "2a5dcec0223b2abefcdc26adccc863b365b26d2f29829c7b78cd8dfd946da7d3",
+    "FIXED_BASE_CURVE_FIBRE": "44a082feb7f7665ecc814ba77222047473f240cf7cb686e862d12bd736077a88",
+    "FIXED_BASE_ALREADY_CLAMPED": "5a31a8fc4117f5028ef239fa98b49ed4f6f6aec323e59a6dea846068824a0550",
+    "RFC7748_FIXED_BASE_SIGN_QUOTIENT": "8485eeaf1ea1bc881f094ab70842a40c5f5961dc639382be6a7730104ee37df3",
+    "RFC7748_FIXED_BASE_REMAINDERS": "ebad065af3e8f68a8652928939df0dc3ac5fc2733834a17f124153d50f1f4ad3",
+    "RFC7748_FIXED_BASE_INPUT_INDEX": "b4bc010c64234d68dea98ba9310bd0e259ac53ef2401928e81ec3188ab26f65a",
+    "RFC7748_RAW_FIXED_BASE_REMAINDERS": "5caea96485440c565703bdfd58ef12a6c8c0e7cddf0226f087da3912c3bcc26c",
+    "RFC7748_FIXED_BASE_ORDER": "481f1fa2fa99044855d395df97f660b59997e38702bebb64eb12830f321a36e7",
+    "RFC7748_FIXED_BASE_FIELD_BOUND": "5c357ad9f2e663a4cadab70fffd4c125528bb667115bae356e6ac80e84ae92c6",
+    "RFC7748_FIXED_BASE_BYTE_EQUALITY": "2d569828ca7202a233d29b4469221d7f4cb0cb36f2f54cfffe1ccf3e9dcdfcf0",
+    "RFC7748_FIXED_BASE_ENCODED_QUOTIENT": "44b6af063179fab389ef32f83a92b0a1ac93b61f5b57df2893db3bff95ee6b57",
+    "RFC7748_RAW_BYTE_FIXED_BASE_REMAINDERS": "94b198be9ac237c9c8b9a560ff9a1e4b038276d58e63b4c502bdb6e5b03ede97",
+    "RFC7748_FIXED_BASE_SIGN_WITNESSES": "15c61f7b82a62cae288cb95f62f320448b2661ce32da9d3a4bd1d15be5c45742",
+    "RFC7748_INDEX_REMAINDERS": "4d5e3fac821636096abdfe0eda7da9e0201d6a3b2b52feb4dc7b07df2ea06871",
+    "RFC7748_FIXED_BASE_BYTE_CLASSIFICATION": "273969f4a65866a973f2000b3d38d359b28aea66f474da9c4560db1d563978d6",
+    "RFC7748_REFLECTED_PAIR_SET": "dc18a1459fd90c3499c5b1e02afc69822705c3825cbaf2003b61f909ff7ef3cb",
+    "RFC7748_REFLECTED_PAIR_COUNT": "08c8325411cc948749f1a949a691fef2de10ad4eda23e3807edddf3f45a25662",
+    "RFC7748_FIXED_BASE_COLLISION_COUNT": "493f4ae7c5b3275916a17dbebe25040014f7ad9a730aa9b9c5da80203b185b94",
+    "RFC7748_SEED_DIGIT_VALUES": "27cf00c529723dd90c52fe38403ab14b6729a345623b3b9627a436bd88f2ca47",
+    "RFC7748_SEED_INDEX_INVERSES": "7a5e2374ffb9a4ad7ac618bf6ed823e446599dbe0f45e63a53b7eb6cf7f288d5",
+    "RFC7748_SEED_INDEX_FIBRE": "bee9bb300d218fcd6d3a2d9d45f13ffbb019ac788d73854a32faa5d182ed8a56",
+    "RFC7748_COUNT_DISJOINT_FIBRES": "8fff20d917007cedb8e6a87880467aee19e8b44e2655ad1eb3b653bd3083a867",
+    "RFC7748_SEED_PAIR_FIBRE": "ae4ab549ad21ebe2115305c945034c2807e47e1998c9224ebadbbec85880bc5e",
+    "RFC7748_SEED_PAIR_EVENT_COUNT": "2f7c2fea44e11de6883032225805a649c1d09025fcd8f0409baea37d7222f322",
+    "RFC7748_RAW_PUBLIC_BYTE_COLLISION_COUNT": "1f3bb903ddab7a4a89cb05d1dfd042852aab1066ecf87bc18263baab2b61fc9d",
+    "RFC7748_RAW_SEED_ENCODING": "6f42c515ce04b0af71569872bdd45a4e0577a9f8d9bc502269a9e07ef45a5b94",
+    "RFC7748_SEED_BYTELIST_EVENT_COUNT": "5cd290ce4052f6b03bbb22667136b9f325873bde11d0661f740311d311dc5f5d",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_COUNT": "43b244e294f37689d3707118c653f11f0ddbccbcd6e1cef93e699559022a1e33",
+    "RFC7748_TWO_DRAW_BYTE_SAMPLE_SPACE": "5e642237d44c619fb8c7e4f69e96873dc0e794b67da241289c09f4f799bba3fb",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_PROBABILITY": "587bc2e138cc24d1dfab4bb69355c5cb0f89874b5c9f9af5db7be618c5a3fad4",
+    "EDWARDS_FIXED_CLAMP_VALUE": "e72b80479b029b924118bb864cb582095a818c0ca73b2e8e1ac87c03ab336001",
+    "DALEK_STOCK_RFC_SUB": "0bf6f3385467f1fa00978358288c0d16c9f70a5b60353363ea81260646a7baca",
+    "DALEK_STOCK_STEP": "c6ecd1aaf3614a3f4da05ce248b6ed534b159eab18870cb3cd73a60cb48a0aaa",
+    "DALEK_STOCK_DIFF_SYM": "70f6455ca855c49417e3511afd8f0d963bcdcebfa8c43db5cedfa9ae67740808",
+    "DALEK_STOCK_ORIENTED_STEP": "f7944f431111c438d9b61714087ba7db0fdd0a93cba980206d15ba8d4b38fdc7",
+    "DALEK_STOCK_LADDER_ZERO": "94b452558763628cfd7da62d92e80ebcf29cbad903f5611ce91c72829c757376",
+    "DALEK_STOCK_LADDER_BIT": "628678a2426e321adb8417d8c300ac46f9ccc47ceba19325291dbedf06cdbbff",
+    "DALEK_STOCK_PREFIX_INDEX": "4970e9174e86d8c8d465c6d1bf66b4a37d59bfc7b3bfc5a7414d5772ab808fea",
+    "DALEK_STOCK_PREFIX_SUCC": "86446f8c888d263a720daa115c28a2445ce18a587856a29fac448576395bf27f",
+    "DALEK_STOCK_TRAJECTORY_FROM_ORIENTATION": "d99cdf65652426fe1a0f422e1bd74c63c1ca2b8bf0414156f0ed227f9f0a54c0",
+    "DALEK_STOCK_TRAJECTORY": "4f8dcc6d792d1476a200d7b820967b39f857dd6fa7963e9f039a274d9d8b522b",
+    "DALEK_STOCK_CLAMPED_RANGE": "54e72483423f2b5cfcdbc4def13e5dc352e6580e35ea5406fecc2a4faa4bc24c",
+    "DALEK_STOCK_TRAJECTORY_LAST": "74350e8aa79c4ac586235f010c7b9721bd58594e4c8d25c106a7b176c0f56c0a",
+    "DALEK_STOCK_STEP_BOUNDS": "dede6c7cf0100b5f2672fb3affc42cc1a633d8aa3728c0378c7101ac4f1ce6e3",
+    "DALEK_STOCK_FINAL_BOUNDS": "439fbd8d259d1bfab6c6924778f6b248e6d0572f86c84fd39b65de85c7f6f217",
+    "DALEK_STOCK_AFFINE": "07ddecb9121764191ea1d3f7a608d532ba574e75e56fdf860565322e8c1ec5e7",
+    "DALEK_STOCK_PROJECTIVE_BASE": "8568dc92e7be2982ea7b93491efc61083c0e18612509e30231e4ef7e2e434a71",
+    "DALEK_STOCK_AFFINE_PAIR": "30e069e1e1a922bc3e3a070abc4d173d16f8585fd907dda5e42051c6c5d7b50e",
+    "DALEK_RFC7748_FIXED_BASE_INTEROP": "576d1f33b0a84f4129db96db79a481efbe19de7dd7cd67e2d4f97ffecc2f6889",
+    "DALEK_FIXED_BASE_NONZERO": "ebbeae316ed1fad561a1fb9aee3dcd83410d88cf45a7e04dba97826bacc1c514",
+    "DALEK_FIXED_BASE_ENCODED_REMAINDERS": "1552076172946024d5ddd800569db2b5082f7a414b791c11429f22a84f03699c",
+    "DALEK_FIXED_BASE_RAW_BYTE_VALUE": "0a158f2994645f3a5ef0934d1d7f325be693d7c2c4f4478d6027d6f2e082542b",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_EVENT": "f193c5bff3678833eef37944007dd14f30787c8ff52fe6ffb9e3f2ec21fb39cc",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_PROBABILITY": "cc9b9cb2a556ec7d55c79c124e3faee0f831a4fdebd9ba05ed377b6f89de2f65"
+  },
+  "new_exports": [
+    "RFC7748_INDEX_REMAINDERS",
+    "RFC7748_FIXED_BASE_BYTE_CLASSIFICATION",
+    "RFC7748_REFLECTED_PAIR_SET",
+    "RFC7748_REFLECTED_PAIR_COUNT",
+    "RFC7748_FIXED_BASE_COLLISION_COUNT",
+    "RFC7748_SEED_DIGIT_VALUES",
+    "RFC7748_SEED_INDEX_INVERSES",
+    "RFC7748_SEED_INDEX_FIBRE",
+    "RFC7748_COUNT_DISJOINT_FIBRES",
+    "RFC7748_SEED_PAIR_FIBRE",
+    "RFC7748_SEED_PAIR_EVENT_COUNT",
+    "RFC7748_RAW_PUBLIC_BYTE_COLLISION_COUNT",
+    "RFC7748_RAW_SEED_ENCODING",
+    "RFC7748_SEED_BYTELIST_EVENT_COUNT",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_COUNT",
+    "RFC7748_TWO_DRAW_BYTE_SAMPLE_SPACE",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_PROBABILITY",
+    "DALEK_FIXED_BASE_RAW_BYTE_VALUE",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_EVENT",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_PROBABILITY"
+  ],
+  "checked_statements": {
+    "RFC7748_FIXED_BASE_COLLISION_COUNT": "|- {i,j | i < 2 EXP 251 /\\\n          j < 2 EXP 251 /\\\n          bytelist_of_num 32 (rfcx25519 (8 * (2 EXP 251 + i),9)) =\n          bytelist_of_num 32 (rfcx25519 (8 * (2 EXP 251 + j),9))} HAS_SIZE\n   2 EXP 251 + 27742317777372353535851937790883648493 + 1",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_COUNT": "|- {a,b | LENGTH a = 32 /\\\n          LENGTH b = 32 /\\\n          bytelist_of_num 32 (rfcx25519 (num_of_bytelist a,9)) =\n          bytelist_of_num 32 (rfcx25519 (num_of_bytelist b,9))} HAS_SIZE\n   (2 EXP 251 + 27742317777372353535851937790883648493 + 1) * 32 * 32",
+    "RFC7748_TWO_DRAW_BYTE_SAMPLE_SPACE": "|- {a,b | LENGTH a = 32 /\\ LENGTH b = 32} HAS_SIZE 2 EXP 256 * 2 EXP 256",
+    "RFC7748_TWO_DRAW_BYTE_COLLISION_PROBABILITY": "|- &(CARD\n    {a,b | LENGTH a = 32 /\\\n           LENGTH b = 32 /\\\n           bytelist_of_num 32 (rfcx25519 (num_of_bytelist a,9)) =\n           bytelist_of_num 32 (rfcx25519 (num_of_bytelist b,9))}) /\n   &(CARD {a,b | LENGTH a = 32 /\\ LENGTH b = 32}) =\n   &(2 EXP 251 + 27742317777372353535851937790883648493 + 1) /\n   &(2 EXP 251 EXP 2)",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_EVENT": "|- {a,b | LENGTH a = 32 /\\\n          LENGTH b = 32 /\\\n          bytelist_of_num 32\n          (x25519_rfc7748_value (word (num_of_bytelist a)) (word 9)) =\n          bytelist_of_num 32\n          (x25519_rfc7748_value (word (num_of_bytelist b)) (word 9))} =\n   {a,b | LENGTH a = 32 /\\\n          LENGTH b = 32 /\\\n          bytelist_of_num 32 (rfcx25519 (num_of_bytelist a,9)) =\n          bytelist_of_num 32 (rfcx25519 (num_of_bytelist b,9))}",
+    "DALEK_TWO_DRAW_BYTE_COLLISION_PROBABILITY": "|- &(CARD\n    {a,b | LENGTH a = 32 /\\\n           LENGTH b = 32 /\\\n           bytelist_of_num 32\n           (x25519_rfc7748_value (word (num_of_bytelist a)) (word 9)) =\n           bytelist_of_num 32\n           (x25519_rfc7748_value (word (num_of_bytelist b)) (word 9))}) /\n   &(CARD {a,b | LENGTH a = 32 /\\ LENGTH b = 32}) =\n   &(2 EXP 251 + 27742317777372353535851937790883648493 + 1) /\n   &(2 EXP 251 EXP 2)"
+  },
+  "semantic_controls": {
+    "negcard": {
+      "target": "RFC7748_FIXED_BASE_COLLISION_COUNT",
+      "kernel_log_sha256": "c139483f51a14d3c9a86fe5297d181114cf3fd4c3f17b43a799a1a702345b7a4"
+    },
+    "negbits": {
+      "target": "RFC7748_SEED_INDEX_FIBRE",
+      "kernel_log_sha256": "9277dea87bf8345fcba45a30f4cf76fd267a12943e355cdea426954afe87a219"
+    },
+    "negratio": {
+      "target": "RFC7748_TWO_DRAW_BYTE_COLLISION_PROBABILITY",
+      "kernel_log_sha256": "a235d2b8b39067238e22ece8dd419961754a7d9f8474cb64705dbb7510965fd2"
+    },
+    "negbase": {
+      "target": "DALEK_FIXED_BASE_RAW_BYTE_VALUE",
+      "kernel_log_sha256": "45132280a48c81f50fdf0d26046b76c6cde6062ee33c123999862f9aeeba3559"
+    }
+  },
+  "two_independent_uniform_seeds": {
+    "raw_byte_strings_per_seed": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "ordered_seed_pairs": "13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096",
+    "ordered_colliding_seed_pairs": "3705346855594118253554271520278013051333047642704527339283355072551085004535808",
+    "reduced_rational": [
+      "1809251394333065553493296640760748560221214669289319989884450719019084474871",
+      "6546781215792283740026379393655198304433284092086129578966582736192267592809349109766540184651808314301773368255120142018434513091770786106657055178752"
+    ]
+  },
+  "upstream_archives_sha256": {
+    "s2n_bignum": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+    "hol_light": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456"
+  }
+}

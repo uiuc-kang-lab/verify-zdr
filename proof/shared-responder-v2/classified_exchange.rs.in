@@ -1,0 +1,6 @@
+pub trait Callback<'run,K:nk::Primitives> {
+    type Projection: issued_outputs::prior_membership::PublicProjection;
+    fn honest_first(&mut self,_context:usize,_attempt:usize)->Option<[u8;48]> {None}
+    fn registered(&mut self,context:usize)->Option<owned::ExternalInitiator<'run,K>>;
+    fn accepted(&mut self,context:usize,send:[u8;32],client:owned::ExternalClient<'run,K>);
+}

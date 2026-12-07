@@ -1,0 +1,4 @@
+verus! {
+pub proof fn body_valid<H:handshake::Crypto>(s:Started<H>,b:Seq<u8>)
+    requires s.encoded(b), ensures offer::valid(b), {}
+}

@@ -1,0 +1,77 @@
+{
+  "annotated_all_queries_sha256": "a094da6c4d7a5a0b578eb64d624d5ee5dea63434ab2f190f8e005f40782bd2e5",
+  "archive_sha256": "e6edb422a065bd7d59a452110c1b200104b74d87418eb3e5113a3ff18ec538f5",
+  "checker_sha256": "6426ba62519d2ef7e2cf8b471ecc74c41c0e5d02faf93da22534159264626106",
+  "cryptoverif": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub",
+  "erased_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "inherited_bounds_and_costs_sha256": "968ac1fdf638322cb1f550c83ff381c4dc9899f5339d650486909623107e5122",
+  "inherited_computational_queries": [
+    "bit_secrecy",
+    "initiator_receives",
+    "receipt",
+    "responder_receives"
+  ],
+  "inherited_issuer_correspondences": [
+    "v2_advance",
+    "v2_claim",
+    "v2_first",
+    "v2_opened",
+    "v2_published",
+    "v2_sent",
+    "v2_split"
+  ],
+  "inherited_resource_aliases": 59,
+  "issued_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "parent_history_receipt_sha256": "b9d0ceb34064cf12a7164e487ce4ac5272affc8b75d269c556df73e4a0ddb943",
+  "parent_issued_receipt_sha256": "bf761c1107fa20f700300c7ed8c758322f34502c604937d9d189196a507e9f47",
+  "proofs": {
+    "fixed_false": {
+      "exact": [
+        "membership",
+        "origin"
+      ],
+      "game_sha256": "3c2dac991d9f0d3ca4aa32051cf084a1a0347be8be7462b011e8d6281c96a9cf",
+      "unproved": []
+    },
+    "fixed_true": {
+      "exact": [
+        "membership",
+        "origin"
+      ],
+      "game_sha256": "29903a0f8b278a7aff8972f17345b6a91ae8cfe79983157445d9efa55172ef30",
+      "unproved": []
+    },
+    "issued_membership": {
+      "exact": [
+        "membership",
+        "origin"
+      ],
+      "game_sha256": "04026c8b647a037f4f8104613fae31a0fc0a876640c5493ce0a51c2bba3f8a1a",
+      "unproved": []
+    },
+    "lost_context": {
+      "exact": [
+        "origin"
+      ],
+      "game_sha256": "ed141e9fd848dc143095faca4424562986488c8736c0a378fb5acd9a35190fd6",
+      "unproved": [
+        "membership"
+      ]
+    },
+    "wrong_publication_label": {
+      "exact": [
+        "membership"
+      ],
+      "game_sha256": "fd1a001eb70bd4413cb83d361a744d0f3d47b8f57a379d3c15d1d180e1157fe5",
+      "unproved": [
+        "origin"
+      ]
+    }
+  },
+  "queries": {
+    "membership": "event(class_history_disagreement) ==> false",
+    "origin": "forall cls: G8_t, ctx: bitstring; event(protected_flight_output(ctx, cls)) ==> event(first_flight_output(ctx, cls))"
+  },
+  "tool_sha256": "efef09779b2d080aa362cfc177ac668abbb0b1b94daa25eef8c826df737a4764"
+}

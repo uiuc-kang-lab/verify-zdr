@@ -1,0 +1,18 @@
+pub fn start_observed<S:Primitives,I:crate::issuer::Issuer,A:crate::nitro_client::Authority,N:crate::nitro_client::Initiator>(
+    primitives:&mut crate::provider::Provider<S,I,A,N>,challenge:&[u8;32],deployment:&[[u8;32];4],
+    request:u32,response:u32)->(result:Option<Started<S::Handshake>>)
+    requires old(primitives).returned@ is None,old(primitives).pending is None,
+        old(primitives).configuration.nonce==*challenge,old(primitives).configuration.fields==*deployment,
+        old(primitives).configuration.req==request,old(primitives).configuration.rsp==response,
+    ensures final(primitives).configuration==old(primitives).configuration,final(primitives).measurement==old(primitives).measurement,
+        crate::coverage::prefix(old(primitives).issuer.activity(),final(primitives).issuer.activity()),
+        match final(primitives).returned@{None=>crate::provider::stopped(old(primitives).issuer.activity(),final(primitives).issuer.activity()),Some(r)=>final(primitives).record(r) && r.before==old(primitives).issuer.activity()},
+        match result { None=>true,Some(s)=>{
+            let r=final(primitives).returned@.unwrap();let c=r.issue.offered.claim;
+            &&& final(primitives).returned@ is Some
+            &&& bound::<crate::provider::Provider<S,I,A,N>>(s,challenge,deployment,request,response)
+            &&& exists|private:S::Private| #[trigger] S::keypair(private,s.session().key)
+            &&& s.valid() && s.request_limit()==request && s.response_limit()==response
+            &&& s.session()==(handshake::Session{key:c.key,binding:c.binding})
+            &&& forall|wire:Seq<u8>| #[trigger] s.encoded(wire) ==> wire.skip(176)==r.issue.offered.bytes@.skip(176)
+        }},

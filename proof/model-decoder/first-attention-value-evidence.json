@@ -1,0 +1,48 @@
+{
+  "checked_sources": "1be4a43598f8f5a6457829c55d51e9cc324428c0",
+  "linked_proof_prerequisites": [
+    108,
+    110
+  ],
+  "attention_sha256": "d8a7af79ee24d89e13b305f36cba62a988d0f00e1e97c543bfeb3309dabf8a9d",
+  "service_images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_receipt_sha256": "b689dddc3cb329c622265753cefdfc6ea015b583c8d64dbe1d7cd5c8158a698b",
+      "qemu_receipt_sha256": "a08ef31cb3696196261c96b5bba45a61a73d7111e10fbcf083deeae72bb5a14c"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_receipt_sha256": "aeefb5b2af77124b14f539ff7c38b1571bdd26579bf2e44f5a8b1d24bea0b141",
+      "qemu_receipt_sha256": "1778c606661b12be82251c2fdf04126d8aba60b2a61b50ffc58faa75d54fa311"
+    }
+  },
+  "position": 0,
+  "heads": 16,
+  "channels_per_head": 128,
+  "binary32_results": {
+    "raw_bits": "unsat",
+    "canonical_bits": "unsat",
+    "source_value_order": "unsat",
+    "preserve_negative_zero": "sat",
+    "discard_quiet_payload": "sat",
+    "preserve_signaling_nan": "sat",
+    "pass_value_on_infinite_score": "sat",
+    "prefer_probability_nan": "sat",
+    "forget_default_nan_mode": "sat"
+  },
+  "qemu": {
+    "layer": 27,
+    "cpus": [
+      "max",
+      "cortex-a53"
+    ],
+    "fpcr": [
+      "0x00000000",
+      "0x02000000"
+    ],
+    "full_calls": 8,
+    "checked_raw_output_words": 16384,
+    "adjacent_canaries_per_call": 2
+  }
+}

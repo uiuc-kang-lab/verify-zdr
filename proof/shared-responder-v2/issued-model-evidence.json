@@ -1,0 +1,56 @@
+{
+  "native_execution": {
+    "production_callback": "10 issued-model polling and receipt cases, 8 profile and flush rejections",
+    "verified_specialization": "10 issued-model polling and receipt cases, 8 profile and flush rejections"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "rejected_changes": [
+    "bind_first_replica",
+    "omit_deployment_match",
+    "omit_model_digest",
+    "use_lower_response_cap",
+    "use_receive_key_for_reply"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/noise-packets/check_public_external.py": "477f9572d959e97c1707cc34851b979559eee2514995985f6b5723430b372c88",
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "proof/noise-packets/public_external_vectors.rs": "6e753be742cad4ecbdd4cdf023b9a18ba53e5c7ab9b8d960423064cae4be1005",
+    "proof/noise-packets/scheduled_external_evidence.json": "88470ceca7f4e516c2d011fa88e323080030df8d02ba06d69a1622478a9c2baa",
+    "proof/noise-packets/scheduled_external_vectors.rs": "398be2ec85bab476f523aef52b98437787077fc6b7323c504bdc20f9fc9b0ec0",
+    "proof/shared-responder-v2/check_issued_external.py": "4662b06c69da273dc381dbdea989ec4df9ec147efcf42b5818fcf0c232ca90a6",
+    "proof/shared-responder-v2/check_issued_model.py": "3dc5edb01b1966f4d7319439ee75a6976df7a9facaba1df6af01365bde96cc82",
+    "proof/shared-responder-v2/issued_epoch.rs.in": "a1317507e047cb45fb216e445289dcf651a4235570b7d0522bc116c09a869027",
+    "proof/shared-responder-v2/issued_model.rs.in": "c31373f2a427e6b55b195e8beff2baaf5d5911f7f09edc02dcc92c49229fc3ef",
+    "proof/shared-responder-v2/issued_model_vectors.rs": "8c0dc99452443ad754560d513667e898cbcdecf9910bb47b95656449890bedee",
+    "proof/shared-responder-v2/wire-origin-evidence.json": "802cf4fcdab428a79122bb3b249de7d5e9e7ca92e427bab4cd2b9696a6df5ccf",
+    "proof/stdlib/src/lib.rs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878"
+  },
+  "staged_sha256": {
+    "inference": "d573fb47506bdff6424168b4efd9a836b8c773e01b45d5f6fafdc0253bd0e52c",
+    "producer": "ef2359dcd35c4057545dba26e5d75205b16b93d96c61e37ea9b613263ce4a759",
+    "scheduler": "d7d2445ba49141e1cc2f2e9069bf869fee8ebe2af9f5059c52f750fedd7c2514"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "boundary": 682,
+    "inference": 444,
+    "issued_inputs": 7,
+    "issued_outputs": 19,
+    "producer": 25,
+    "public_external": 198,
+    "query_driver": 47,
+    "std": 0,
+    "wire_origin": 33
+  }
+}

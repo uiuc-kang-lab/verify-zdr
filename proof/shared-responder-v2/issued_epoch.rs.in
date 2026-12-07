@@ -1,0 +1,99 @@
+// The epoch assignment comes from the reached Context output in the same relay
+// that made the query. Only the context number and recomputed session survive erasure.
+use confined_boundary::{offer as service_offer, preimage, server};
+use issued_inputs::Adapter as GameAdapter;
+use issued_outputs::{ProtectedSink, RawPort, Replies};
+use wire_origin::{Answer as GameAnswer, Relay};
+
+verus! {
+pub open spec fn usable_settings<P:server::Primitives>(w:Seq<u8>) -> bool {
+    let request=service_offer::word(w,164);
+    let response=service_offer::word(w,168);
+    &&& service_offer::valid(w)
+    &&& 0<request<=service_offer::MAX_APPLICATION && 0<response<=service_offer::MAX_APPLICATION
+    &&& P::digest(preimage::configuration_input(request as u32,response as u32))@==w.subrange(132,164)
+}
+
+pub struct IssuedEpoch {
+    context: usize,
+    session: Session,
+    witness: Ghost<(nat, issued_inputs::Event, Option<issued_outputs::Reply>, [u8;32], Seq<u8>)>,
+}
+impl IssuedEpoch {
+    pub closed spec fn context(&self) -> usize {self.context}
+    pub closed spec fn session(&self) -> Session {self.session}
+    pub closed spec fn at(&self) -> nat {self.witness@.0}
+    pub closed spec fn exchange(&self) -> (issued_inputs::Event,Option<issued_outputs::Reply>) {
+        (self.witness@.1,self.witness@.2)
+    }
+    pub closed spec fn challenge(&self) -> [u8;32] {self.witness@.3}
+    pub closed spec fn offer(&self) -> Seq<u8> {self.witness@.4}
+
+    pub open spec fn valid<P:server::Primitives>(&self) -> bool {
+        let (e,r)=self.exchange();
+        let w=self.offer();
+        let ch=self.challenge();
+        let session=self.session();
+        &&& e.port==query_driver::Input::Context && e.address==query_driver::Address::Context((self.context()+1) as u128)
+        &&& e.value matches issued_inputs::Value::Issue(_,c) && c==ch@
+        &&& issued_outputs::interpret(e,r).0==issued_outputs::AnswerView::Ready(w)
+        &&& usable_settings::<P>(w) && session.key@==w.subrange(4,36)
+        &&& session.binding==P::digest(preimage::BINDING@+preimage::NOISE@+ch@+session.key@
+            +P::digest(preimage::DEPLOYMENT@+w.subrange(36,164))@)
+    }
+}
+
+fn session_from<P:server::Primitives>(challenge:&[u8;32], body:&[u8]) -> (out:Option<Session>)
+    ensures out.is_some()==usable_settings::<P>(body@),
+        out matches Some(s) ==> s.key@==body@.subrange(4,36) &&
+            s.binding==P::digest(preimage::BINDING@+preimage::NOISE@+challenge@+s.key@
+                +P::digest(preimage::DEPLOYMENT@+body@.subrange(36,164))@),
+{
+    let offer=service_offer::decode(body)?;
+    if !service_offer::valid_limits(offer.max_request,offer.max_response) {return None;}
+    let config=P::sha256(&preimage::configuration(offer.max_request,offer.max_response));
+    if !confined_boundary::same_digest(&config,&offer.deployment[3]) {return None;}
+    assert(offer.deployment@[0]@+offer.deployment@[1]@+offer.deployment@[2]@+offer.deployment@[3]@
+        =~= body@.subrange(36,164));
+    assert(preimage::deployment_input(&offer.deployment) =~= preimage::DEPLOYMENT@+body@.subrange(36,164));
+    let deployment=P::sha256(&preimage::deployment(&offer.deployment));
+    let binding=P::sha256(&preimage::binding(challenge,&offer.key,&deployment));
+    Some(Session{key:offer.key,binding})
+}
+
+pub fn issue_epoch<P:server::Primitives,G:RawPort,S:ProtectedSink>(
+    relay:&mut Relay<GameAdapter<Replies<G,S>>>, challenge:[u8;32],
+) -> (out:(Option<(usize,GameAnswer)>,Option<IssuedEpoch>))
+    requires old(relay).valid(),
+    ensures final(relay).valid(),
+        out.0.is_some()==(!wire_origin::stopped(old(relay).log()) && wire_origin::admission(old(relay).schedule())),
+        match out.0 {
+            None=>final(relay).log()==old(relay).log() && out.1.is_none(),
+            Some((id,a))=>final(relay).log()==old(relay).log().push((
+                query_driver::Call{channel:query_driver::Input::Context,context:id,session:0},
+                wire_origin::Payload::Issue(wire_origin::cursor(old(relay).log()),challenge),a)),
+        },
+        out.1 matches Some(epoch) ==> {
+            &&& epoch.valid::<P>() && epoch.challenge()==challenge
+            &&& epoch.at()==old(relay).log().len()
+            &&& epoch.exchange()==final(relay).oracle().lower().raw()[epoch.at() as int]
+            &&& out.0 matches Some((id,GameAnswer::Ready(w))) && id==epoch.context() && w@==epoch.offer()
+        },
+        out.1.is_some()==(out.0 matches Some((_,GameAnswer::Ready(w))) && usable_settings::<P>(w@)),
+{
+    let reply=relay.issue(challenge);
+    let epoch=match &reply {
+        Some((id,GameAnswer::Ready(body)))=>match session_from::<P>(&challenge,body) {
+            None=>None,
+            Some(session)=>{
+                proof {issued_outputs::issued_public::history(relay);}
+                let ghost i=old(relay).log().len();
+                let ghost at=relay.oracle().lower().raw()[i as int];
+                Some(IssuedEpoch{context:*id,session,witness:Ghost((i,at.0,at.1,challenge,body@))})
+            }
+        },
+        _=>None,
+    };
+    (reply,epoch)
+}
+}

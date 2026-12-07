@@ -1,0 +1,25 @@
+# Lifetime of the compiled K/V temporary
+
+The final decoder layer stages 8,192 bytes of request-local keys and values on the stack in both recorded ARM64 service images. On the normal BF16 return path, later operations replace the first 24 bytes with a weight descriptor. **The last 8,168 bytes survive the decoder return.** An immediate call to the linked decoder reset at the same incoming stack depth clears the cache and activations while preserving those bytes. The lifetime of this suffix after a complete production session remains open. [K/V publication](KV.md) · [Native checker](check_kv_lifetime.py) · [Results](kv-lifetime-evidence.json)
+
+| Interval | Checked architectural writes |
+| --- | --- |
+| Layer publication and attention | Each layer stages the two current 4,096-byte vectors. Under the native attention's valid shape and separation premises, attention uses its own frame below the caller and preserves the record. The next layer's publication replaces the old record. |
+| Last successful attention through decoder return | Five matrix-vector products, two normalizations and the SiLU gate update their declared outputs and private spills. The caller updates 1,024 hidden words twice. Its six descriptors reuse the first 24 staging bytes. The final descriptor refers to the 311,164,928-byte embedding table. The canonicalizer examines 151,936 logits and leaves the retired stack outside its output. |
+| Decoder reset or its identical Drop entry | For capacities 1 through 2,048, the linked zero fill covers the whole cache and 69,632 activation bytes. Other writes initialize four metadata fields and occupy the private 32-byte frame. The retired decoder record survives where these regions are disjoint from it. |
+| Normal workspace drop | Seven vector destructors clear the initialized elements, reset the length and clear the allocation's full byte capacity before deallocation. Their direct stores cover these allocations, descriptors and private spills. The table of direct writes ends at each deallocator call or tail transfer. |
+
+The return proof starts at the successful final attention cut with the layer index 27, BF16 model kind, valid layer and output-projection views, output and register-save slots, and the layer's normal bounds-check flag. The checker replays the attention, matrix and normalization frame arguments and checks the sizes passed at all eight calls. The SiLU walk visits its actual 3,072 lanes and overapproximates the scalar polynomial's numerical branches. The output loop checks all 256 classifications for eight simultaneous lanes, then covers 18,992 groups. The proof uses exclusive, mapped, nonwrapping ranges for the stack, decoder, cache, output and immutable model and normal nontrapping execution. Read-only views into the same immutable model may alias each other. This is a decoder write-footprint result. Numerical correspondence of every decoder output and reachability of all caller cutpoint premises for arbitrary runs are separate obligations. [Last layer](kv_lifetime_return.py) · [Attention](ATTENTION.md) · [RMSNorm](RMSNORM.md) · [Projection](MATVEC.md)
+
+The reset proof enumerates the public capacity range and replays both native bulk-clear implementations under their documented memory-system assumptions. The bounded chat code calls this reset during cleanup. The session contains calls to the workspace destructor, whose complete 163-instruction body matches the guards and induction for the seven nonwrapping allocation spans, including empty vectors and the final deallocator tail call. Allocator-internal writes, intervening caller stack reuse, and physical/platform erasure are outside the checked intervals. Unwinding or process termination can also follow different paths. [Owner proof](kv_lifetime_owner.py) · [Bulk-clear contract](LARGE-ZERO.md) · [Bounded chat](../../src/text.rs) · [Native owner](../../tee/nitro/src/inference.rs)
+
+Two single-position, full-model fixture executions separately exercised all 28 layers, the normal decoder return, and the linked reset invoked by the fixture. In each run all 28 staged records differed, all matched the live key and value vectors and their published cache records, and 8,132 of the 8,168 retained bytes were nonzero. After reset the fixture found zero in all 229,376 cache bytes and 69,632 activation bytes. These observations apply to the public checkpoint fixtures. The check of workspace drop above uses native instruction analysis. [Aggregate evidence and image identities](kv-lifetime-evidence.json)
+
+To rerun the native analysis on either recorded image, install Capstone 5.0.6 and use the repository's pinned Z3. The eight negative controls alter disposable instruction arrays and require the diagnostic for the affected property.
+
+```sh
+python3 -m pip install capstone==5.0.6
+python3 proof/model-decoder/check_kv_lifetime.py /path/to/nitro-service --controls
+```
+
+An opt-in source candidate publishes words directly from the decoder's existing key and value vectors. Its source proof and candidate identity are tracked separately. [Direct K/V publication](../../experiments/direct-kv/README.md)

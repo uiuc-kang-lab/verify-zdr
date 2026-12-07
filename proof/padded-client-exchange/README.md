@@ -1,0 +1,7 @@
+# The stock client's padded request and private return
+
+The checked exchange starts with the client state returned by approval. It constructs the record for the original body and the stock eight-zero-byte identifier, seals it, passes the ciphertext slice to the checked frame writer and consumes the pending client in the fixed-width read and delivery operation. The checker matches the ordered operations, public sizes, slice boundaries, identifier and final private-copy site in the staged ARM64 adapter. The Verus function takes caller-supplied buffers in place of the native allocator. [Proof](exchange.rs) · [Native adapter](../padded-arm64/request.in)
+
+If the request write fails, only its framed prefix can be visible, and the exchange reads nothing. If that write succeeds and the response is short, the client consumes exactly the received prefix and emits no receipt. After a full response read, any receipt bytes are a prefix of the framed hash of its ciphertext. A private return requires the full receipt. Its status, record and plaintext trace back to the pending channel with the original approval, transcript, request ID and send. These properties concern completed I/O operations and do not establish the law of their timing or termination.
+
+Run `python3 -B proof/padded-client-exchange/check.py /graph/applications/exports` in the pinned environment. [Verification evidence](evidence.json)

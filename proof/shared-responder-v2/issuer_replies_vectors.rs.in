@@ -1,0 +1,104 @@
+pub fn protected_issuer_reply(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use self::issuer_game_test::Wire;
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use APP_CRATE::{live_mailbox as live, source_join::Split};
+
+    struct Never;
+    impl Handler for Never {
+        fn invoke(&mut self, _: &[u8], _: &mut [u8]) -> Completion {
+            panic!("protected reply entered the registered worker")
+        }
+    }
+    // This schedule explicitly supplies the protected verdict and retains only public handshake values.
+    struct Protected(Rc<RefCell<Option<(usize, [u8; 32], [u8; 48], [u8; 48])>>>);
+    impl Split for Protected {
+        fn external(
+            &mut self,
+            ctx: usize,
+            key: &[u8; 32],
+            first: &[u8; 48],
+            second: &[u8; 48],
+        ) -> Status {
+            assert!(self
+                .0
+                .borrow_mut()
+                .replace((ctx, *key, *first, *second))
+                .is_none());
+            Status::Ok
+        }
+    }
+    let observed = Rc::new(RefCell::new(None));
+    let mut signer = Marker {
+        count: 0,
+        refuse: false,
+    };
+    let service = measured::provision(
+        channel::server_primitives(&mut signer, Box::new(DefaultResolver)).unwrap(),
+        *d,
+        256,
+        256,
+    );
+    owned::with_source_rows(|factory| {
+        live::with_live(
+            factory,
+            vec![true],
+            Protected(observed.clone()),
+            |port| {
+                APP_CRATE::Sessions::<Check, _, _, Echo, Mail>::new(
+                    port,
+                    Selected::new(*d, model),
+                    Echo {
+                        calls: Default::default(),
+                        synthetic: None,
+                    },
+                    1,
+                    0,
+                    /*prediction*/
+                )
+            },
+            |source| {
+                let mut written_offer = Wire::default();
+                let (slot, (key, first, initiator)) = source
+                    .issue_with(
+                        0,
+                        service,
+                        noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                        Never,
+                        [52; 32],
+                        &mut written_offer,
+                        |_seat, peer, encoded| {
+                            let offer = confined_boundary::offer::decode(encoded).unwrap();
+                            let mut first = [0; 48];
+                            let pending = owned::begin(
+                                peer.into_peer(),
+                                offer.key,
+                                offer.evidence[..32].try_into().unwrap(),
+                                &mut first,
+                            )
+                            .unwrap();
+                            (offer.key, first, pending)
+                        },
+                    )
+                    .unwrap();
+                assert_eq!(written_offer.completed, 1);
+                assert_eq!(
+                    confined_boundary::offer::decode(&written_offer.bytes[4..])
+                        .unwrap()
+                        .key,
+                    key
+                );
+                assert!(source.prepare_peer(slot, first));
+                assert!(source.claim(slot).is_none());
+                let mut written_second = Wire::default();
+                assert!(source.publish(slot, &mut written_second, false));
+                assert!(source.claim(slot).is_none());
+                assert_eq!(written_second.completed, 1);
+                let second: [u8; 48] = written_second.bytes[4..].try_into().unwrap();
+                assert_eq!(written_second.bytes[..4], 48u32.to_be_bytes());
+                assert_eq!(observed.borrow_mut().take(), Some((0, key, first, second)));
+                assert!(owned::register(initiator, second, *b"hidden-1", b"private").is_some());
+            },
+        )
+    });
+    assert_eq!(signer.count, 1);
+}

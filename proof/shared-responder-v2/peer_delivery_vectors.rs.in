@@ -1,0 +1,401 @@
+pub mod peer_delivery_test {
+    use self::issuer_game_test::Wire;
+    use super::*;
+    use application_frame::{ReadStatus, Transfer};
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use issued_outputs::registered_peer_reader::PeerReader;
+    use APP_CRATE::live_mailbox as live;
+
+    #[derive(Clone, Copy)]
+    enum Case {
+        PeerCut(usize),
+        HostCut(usize),
+        BodyFalse,
+        FlushFalse,
+        ChangedTag,
+        Denied,
+        Cross,
+        Interleave,
+        Routed(usize),
+        RoutedFlushFalse,
+        RoutedBlocked,
+        RoutedCross,
+    }
+
+    struct Never;
+    impl Handler for Never {
+        fn invoke(&mut self, _: &[u8], _: &mut [u8]) -> Completion {
+            panic!("unexpected handler call")
+        }
+    }
+    const ID: [u8; 8] = *b"peer-cut";
+    const BODY: &[u8] = b"registered";
+    #[derive(Default)]
+    struct Driver<'run> {
+        waiting:
+            std::collections::BTreeMap<usize, owned::ExternalInitiator<'run, noise::Primitives>>,
+        accepted: std::collections::BTreeMap<usize, ([u8; 32], Vec<u8>)>,
+    }
+    struct Callback<'run>(Rc<RefCell<Driver<'run>>>);
+    impl<'run> live::Callback<'run, noise::Primitives> for Callback<'run> {
+        type Projection = Cofactor;
+        fn registered(
+            &mut self,
+            ctx: usize,
+        ) -> Option<owned::ExternalInitiator<'run, noise::Primitives>> {
+            self.0.borrow_mut().waiting.remove(&ctx)
+        }
+        fn accepted(
+            &mut self,
+            ctx: usize,
+            send: [u8; 32],
+            client: owned::ExternalClient<'run, noise::Primitives>,
+        ) {
+            let ticket = client.ticket(ID, BODY).unwrap();
+            assert!(self
+                .0
+                .borrow_mut()
+                .accepted
+                .insert(ctx, (send, ticket.ciphertext().to_vec()))
+                .is_none());
+        }
+    }
+    type Reader<'run> = PeerReader<'run, noise::Primitives>;
+    fn feed(reader: &mut Reader<'_>, ctx: usize, bytes: &[u8]) {
+        let before = reader.received_len();
+        let mut at = 0usize;
+        while at < bytes.len() {
+            let status = reader.status();
+            let ReadStatus::Need(need) = status else {
+                panic!("peer stopped before all scheduled bytes")
+            };
+            assert!(reader.complete(ctx).is_none());
+            assert!(!reader.receive(ctx + 9, Transfer::Progress(&bytes[at..at + 1])));
+            assert_eq!(reader.status(), status);
+            assert_eq!(reader.received_len(), before + at);
+            assert!(reader.receive(ctx, Transfer::Interrupted));
+            assert_eq!(reader.status(), status);
+            let n = need.min(bytes.len() - at).min([1, 7, 3, 11, 2][at % 5]);
+            assert!(reader.receive(ctx, Transfer::Progress(&bytes[at..at + n])));
+            at += n;
+            assert_eq!(reader.received_len(), before + at);
+        }
+    }
+    fn checked_ticket(
+        client_send: [u8; 32],
+        client_receive: [u8; 32],
+        client: owned::ExternalClient<'_, noise::Primitives>,
+        receive: [u8; 32],
+        reference: &[u8],
+    ) {
+        use confined_boundary::noise_nk::Primitives as _;
+        assert_eq!(client_receive, receive);
+        let mut p = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+        let key = p.import(&client_send);
+        let mut clear = vec![0; reference.len() - 16];
+        assert_eq!(
+            p.open(&key, 0, &[], reference, &mut clear),
+            Some(clear.len())
+        );
+        assert_eq!(clear, [&[1u8][..], &ID, BODY].concat());
+        assert_eq!(client.ticket(ID, BODY).unwrap().ciphertext(), reference);
+    }
+    fn accepted(reader: &mut Reader<'_>, ctx: usize, receive: [u8; 32], reference: &[u8]) {
+        assert_eq!(reader.status(), ReadStatus::Ready);
+        assert!(reader.complete(ctx + 9).is_none());
+        assert_eq!(reader.status(), ReadStatus::Ready);
+        let (client_send, client_receive, client) = reader.complete(ctx).unwrap();
+        checked_ticket(client_send, client_receive, client, receive, reference);
+        assert_eq!(reader.status(), ReadStatus::Taken);
+        assert!(reader.complete(ctx).is_none());
+    }
+    struct Sent {
+        offer: Vec<u8>,
+        first: [u8; 48],
+        report: live::PublishedPrefix,
+        receive: [u8; 32],
+        request: Vec<u8>,
+    }
+
+    fn paired(case: Case, d: &Deployment, model: &PublicModel<'_, HashModel>) {
+        let count = if matches!(case, Case::Cross | Case::Interleave | Case::RoutedCross) {
+            2
+        } else {
+            1
+        };
+        // Reproduce public setup and endpoint randomness in two independent run factories.
+        // Only the first factory answers a responder call and observes physical publication.
+        let mut sent = Vec::<Sent>::new();
+        for source_arm in [true, false] {
+            let mut issuers = [
+                Marker {
+                    count: 0,
+                    refuse: false,
+                },
+                Marker {
+                    count: 0,
+                    refuse: false,
+                },
+            ];
+            owned::with_source_rows(|factory| {
+                let bank = Rc::new(RefCell::new(Driver::default()));
+                live::with_live(
+                    factory,
+                    vec![true],
+                    Callback(bank.clone()),
+                    |port| {
+                        APP_CRATE::Sessions::<Check, _, _, Echo, Mail>::new(
+                            port,
+                            Selected::new(*d, model),
+                            Echo {
+                                calls: Default::default(),
+                                synthetic: None,
+                            },
+                            2,
+                            2, /*prediction*/
+                        )
+                    },
+                    |source| {
+                        let mut prepared = Vec::new();
+                        let mut readers = Vec::new();
+                        let mut transports = Vec::new();
+                        for (ctx, signer) in issuers.iter_mut().take(count).enumerate() {
+                            let service = measured::provision(
+                                channel::server_primitives(signer, Box::new(Coins(85 + ctx as u8)))
+                                    .unwrap(),
+                                *d,
+                                256,
+                                256,
+                            );
+                            let primitive =
+                                noise::Primitives::new(Box::new(Coins(39 + ctx as u8))).unwrap();
+                            let mut offer = Wire::default();
+                            let (slot, (first, initiator)) = source
+                                .issue_with(
+                                    0,
+                                    service,
+                                    primitive,
+                                    Never,
+                                    [41 + ctx as u8; 32],
+                                    &mut offer,
+                                    |seat, peer, body| {
+                                        let o = confined_boundary::offer::decode(body).unwrap();
+                                        let mut first = [0; 48];
+                                        let i = owned::begin_external(
+                                            seat,
+                                            peer,
+                                            o.key,
+                                            o.evidence[..32].try_into().unwrap(),
+                                            &mut first,
+                                        )
+                                        .unwrap();
+                                        (first, i)
+                                    },
+                                )
+                                .unwrap();
+                            assert_eq!(slot, ctx);
+                            assert_eq!(offer.completed, 1);
+                            if source_arm {
+                                assert!(bank.borrow_mut().waiting.insert(ctx, initiator).is_none());
+                                prepared.push((slot, offer.bytes, first));
+                            } else {
+                                assert_eq!(first, sent[ctx].first);
+                                assert_eq!(offer.bytes, sent[ctx].offer);
+                                if matches!(case, Case::RoutedCross) && ctx == 0 {
+                                    assert!(sent[1].report.attach(initiator).is_none());
+                                } else if matches!(
+                                    case,
+                                    Case::Routed(_)
+                                        | Case::RoutedFlushFalse
+                                        | Case::RoutedBlocked
+                                        | Case::RoutedCross
+                                ) {
+                                    transports.push(sent[ctx].report.attach(initiator).unwrap());
+                                } else {
+                                    let r = PeerReader::new(initiator);
+                                    assert_eq!(r.context(), ctx);
+                                    readers.push(r);
+                                }
+                            }
+                        }
+                        if source_arm {
+                            for (slot, _, first) in &prepared {
+                                assert!(source.prepare_peer(*slot, *first));
+                            }
+                            let mut recorded = Vec::new();
+                            for (ctx, offer, first) in prepared.into_iter().rev() {
+                                let (receive, request) =
+                                    bank.borrow_mut().accepted.remove(&ctx).unwrap();
+                                let mut host = Wire::default();
+                                if let Case::HostCut(cut) = case {
+                                    host.cutoff = Some(cut);
+                                }
+                                if matches!(case, Case::RoutedBlocked) {
+                                    host.cutoff = Some(11);
+                                }
+                                let false_write = matches!(case, Case::BodyFalse | Case::Routed(_));
+                                let false_flush =
+                                    matches!(case, Case::FlushFalse | Case::RoutedFlushFalse);
+                                if false_write {
+                                    host.fail_full = Some(52);
+                                }
+                                if false_flush {
+                                    host.flush = false;
+                                }
+                                let (physical_ok, report) = source
+                                    .publish_external_prefix(ctx, &mut host, false)
+                                    .unwrap();
+                                assert_eq!(report.bytes(), host.bytes);
+                                let expected_len = match case {
+                                    Case::HostCut(n) => n,
+                                    Case::RoutedBlocked => 11,
+                                    _ => 52,
+                                };
+                                assert_eq!(host.bytes.len(), expected_len);
+                                assert_eq!(
+                                    host.completed,
+                                    usize::from(expected_len == 52 && !false_write)
+                                );
+                                assert_eq!(
+                                    physical_ok,
+                                    expected_len == 52 && !false_write && !false_flush
+                                );
+                                assert_eq!(source.claim(ctx).is_some(), physical_ok);
+                                recorded.push(Sent {
+                                    offer,
+                                    first,
+                                    report,
+                                    receive,
+                                    request,
+                                });
+                            }
+                            recorded.reverse();
+                            sent = recorded;
+                            assert!(
+                                bank.borrow().accepted.is_empty()
+                                    && bank.borrow().waiting.is_empty()
+                            );
+                            return;
+                        }
+                        assert!(
+                            bank.borrow().accepted.is_empty() && bank.borrow().waiting.is_empty()
+                        );
+                        if let Some(t) = transports.get_mut(0) {
+                            let ctx = usize::from(matches!(case, Case::RoutedCross));
+                            let n = match case {
+                                Case::Routed(cut) => cut,
+                                Case::RoutedFlushFalse | Case::RoutedCross => 52,
+                                Case::RoutedBlocked => 11,
+                                _ => unreachable!(),
+                            };
+                            assert!(t.complete(ctx).is_none());
+                            assert_eq!(t.read(ctx + 1, 52), 0);
+                            assert!(!t.stop(ctx + 1));
+                            assert_eq!(t.read(ctx, 0), 0);
+                            let mut at = 0;
+                            while at < n {
+                                let quota = (n - at).min([2, 13, 1, 5][at % 4]);
+                                let got = t.read(ctx, quota);
+                                assert!(got > 0 && got <= quota);
+                                at += got;
+                                if at < 52 {
+                                    assert!(t.complete(ctx).is_none());
+                                }
+                            }
+                            assert!(t.complete(ctx + 1).is_none());
+                            if n < 52 {
+                                if matches!(case, Case::RoutedBlocked) {
+                                    assert_eq!(t.read(ctx, 52), 0);
+                                }
+                                assert!(t.stop(ctx));
+                                assert!(t.complete(ctx).is_none());
+                                assert_eq!(t.read(ctx, 52), 0);
+                            } else {
+                                let (tx, rx, c) = t.complete(ctx).unwrap();
+                                checked_ticket(tx, rx, c, sent[ctx].receive, &sent[ctx].request);
+                                assert!(t.complete(ctx).is_none());
+                            }
+                            return;
+                        }
+                        if matches!(case, Case::Interleave | Case::Cross) {
+                            assert_ne!(sent[0].first, sent[1].first);
+                            assert_ne!(sent[0].report.bytes(), sent[1].report.bytes());
+                            assert_ne!(sent[0].request, sent[1].request);
+                            let first_body = if matches!(case, Case::Cross) {
+                                sent[1].report.bytes()
+                            } else {
+                                sent[0].report.bytes()
+                            };
+                            feed(&mut readers[0], 0, &first_body[..17]);
+                            feed(&mut readers[1], 1, &sent[1].report.bytes()[..9]);
+                            feed(&mut readers[1], 1, &sent[1].report.bytes()[9..]);
+                            accepted(&mut readers[1], 1, sent[1].receive, &sent[1].request);
+                            assert!(readers[0].complete(0).is_none());
+                            feed(&mut readers[0], 0, &first_body[17..]);
+                            if matches!(case, Case::Cross) {
+                                assert!(readers[0].complete(0).is_none());
+                                assert_eq!(readers[0].status(), ReadStatus::Taken);
+                            } else {
+                                accepted(&mut readers[0], 0, sent[0].receive, &sent[0].request);
+                            }
+                            return;
+                        }
+                        let r = &mut readers[0];
+                        let source = &sent[0];
+                        let limit = match case {
+                            Case::PeerCut(n) => n,
+                            Case::Denied => 13,
+                            _ => source.report.bytes().len(),
+                        };
+                        let mut delivery = source.report.bytes()[..limit].to_vec();
+                        if matches!(case, Case::ChangedTag) {
+                            delivery[51] ^= 1;
+                        }
+                        feed(r, 0, &delivery);
+                        assert_eq!(r.received_len(), limit);
+                        if limit < 52 {
+                            assert_eq!(
+                                r.status(),
+                                ReadStatus::Need(if limit < 4 { 4 - limit } else { 52 - limit })
+                            );
+                            assert!(r.complete(0).is_none());
+                            assert!(r.receive(0, Transfer::Stopped));
+                            assert_eq!(r.status(), ReadStatus::Stopped);
+                            assert!(!r.receive(0, Transfer::Progress(&[0])));
+                            assert!(r.complete(0).is_none());
+                        } else if matches!(case, Case::ChangedTag) {
+                            assert_eq!(r.status(), ReadStatus::Ready);
+                            assert!(r.complete(0).is_none());
+                            assert_eq!(r.status(), ReadStatus::Taken);
+                        } else {
+                            accepted(r, 0, source.receive, &source.request);
+                        }
+                    },
+                );
+            });
+            for signer in issuers.into_iter().take(count) {
+                assert_eq!(signer.count, 1);
+            }
+        }
+    }
+    pub fn run(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+        for n in 0..=52 {
+            paired(Case::HostCut(n), d, model);
+            paired(Case::PeerCut(n), d, model);
+            paired(Case::Routed(n), d, model);
+        }
+        for case in [
+            Case::BodyFalse,
+            Case::FlushFalse,
+            Case::ChangedTag,
+            Case::Denied,
+            Case::Cross,
+            Case::Interleave,
+            Case::RoutedFlushFalse,
+            Case::RoutedBlocked,
+            Case::RoutedCross,
+        ] {
+            paired(case, d, model);
+        }
+    }
+}

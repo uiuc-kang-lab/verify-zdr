@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "proof_sources": "cf6ed1852d508591c8c561ebf0f11b0ac88c76bf",
+  "verification_inputs": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "models/tokenizer/byte_tokens.bin": "686aa5b5be47b58e8b4eee7a5632994d9e3dd851c3f69b7ddfabc39e19aa755a",
+    "models/tokenizer/bytes.bin": "4e3242346035668c802100111e09ede417620d50a60fe016571e4c484b9dab58",
+    "models/tokenizer/combining.bin": "1111f73fb6239513897a7a36afb4c7e410435a73641c0cb127084db228900fd2",
+    "models/tokenizer/compositions.bin": "0366c65468904421ab7a6a76cfede59b28c60e77d0e907bbed24d4b644b8765f",
+    "models/tokenizer/decompositions.bin": "30bc388f9049a3fdad8f434db64cebd461742d8287a50081949de2d0908c4aee",
+    "models/tokenizer/letters.bin": "fc823051ccd84f636b863e48781554319f3133f9dc91cf1a8901958bd2b29bfe",
+    "models/tokenizer/manifest.json": "f352da6ccb59c0a327c7bd4d18e7349dac8d856aeee7a227a6cfe1c0c813e4c2",
+    "models/tokenizer/merges.bin": "e3dcb6e4e7a417785a096e08010417b871e0d610b7996545fab5326fb8095750",
+    "models/tokenizer/numbers.bin": "f8ed666282ef0130aaf54d764f8746814c913f94b1d8916a30a75acc758fb89a",
+    "models/tokenizer/offsets.bin": "2458ea59d55269abd734d7db37ada3b38563c13796a62c8c9bfc752c7b864a03",
+    "models/tokenizer/spaces.bin": "e4881dd20399b9a2ec0f4114353958533fd61c17ff04ee2cb6fe391f1c3101ea",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/model-decoder/bpe-evidence.json": "3d44e0938ccb7d2029e12dd82ef73c6cc389be44739ffe4efdc7f62a8f524482",
+    "proof/model-decoder/bpe-layout.json": "dea613bf0332d1b7b58062f250f107cf31c5a4d213fca485980f272ec4bfd4df",
+    "proof/model-decoder/bpe_compact.py": "2d5e01aa5d4d9e9b6230df35cc5ee1c815ab2f8dde7d9ade783c0a547ab4925b",
+    "proof/model-decoder/bpe_fixture.S": "13363e6a046632c93652e8a9884964e9df794112c535d1c1244c4f18bed6e546",
+    "proof/model-decoder/bpe_footprint.py": "2b450d141a0e34177849677995b58d16498a8c949de9cb4569b25e2e09d16d80",
+    "proof/model-decoder/bpe_induction.rs": "b76eabe5c36300f3c6400756f6808839e13d513a67812bdd3c1fbbaf58127c7a",
+    "proof/model-decoder/bpe_init.py": "87a4726beeb77308f196a88b45867d2a6ff040720ea46872e7beaca8b0278f74",
+    "proof/model-decoder/bpe_machine.py": "9fe5179951216c35508785bbe42c6b73a2e6244b718cf8d95b1c0e4cf36df97d",
+    "proof/model-decoder/bpe_pair.py": "bb87d2d2f06a638b47ff3cbe0422b9af0a91becc8d234d603470214cb5804b75",
+    "proof/model-decoder/bpe_pair_fixture.S": "6294fcee21d2c50b1e35cb09c8656a640b2d5ac75283d91b519ebadbe885b7d3",
+    "proof/model-decoder/bpe_publish.py": "e560a779b71a88213cefe457d1d0652c779da28d71d349941d4209f63cdafc35",
+    "proof/model-decoder/bpe_scan.py": "ac827b2d579d2743d5a778bfa476ee1ebf146f20e8999eb2d8bff48c8b615cfd",
+    "proof/model-decoder/bpe_vectors.py": "7f3c8e393c9c312f490d3d15c0730ec93e83ac395e5c591d8799b690208488c3",
+    "proof/model-decoder/bpe_word_arithmetic.py": "309201820b709d990f758449455852013c6478aeff69b042b775e07e3071218a",
+    "proof/model-decoder/chat-input-evidence.json": "777e22265f476f3bce39175b112e7590f6f2687caeab490003b59b13dc4bca82",
+    "proof/model-decoder/chat-input-pipeline-evidence.json": "2c637412e6554023244f1a20031aae04fa6835c3256219154d79a8b13beaefe8",
+    "proof/model-decoder/chat_format_cuts.py": "258ad8fa68524fb69dd6867cd592f9228c48fd159636f7417a883da1937e060b",
+    "proof/model-decoder/check_bpe.py": "3b814d7ee8935852af6dd139f17bf4097e153493252c657cee1bf877fade94e1",
+    "proof/model-decoder/check_bpe_induction.py": "031a5aa3af91d8ff179b454b3e28e3f2515bb0c93e309217d9b9a88885c63daf",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_encode_driver.py": "62078c43026d843cade87fd773f5ee6e132633e53e0c4b8a512928a073e118f3",
+    "proof/model-decoder/check_encode_folds.py": "2e844b6c52060b12298d51c54d118642b192c2ba7a3352d48253bb496e3f9eaf",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_piece.py": "6befcb4ecc5544cab6042a4d13e45b728e695ef48e4737442fc4d06fc8843ce9",
+    "proof/model-decoder/check_piece_fold.py": "9851938aeb7c3638ca9522b575019efe0530e3a54336342875e959a79eeedcc4",
+    "proof/model-decoder/check_utf8_byte_step.py": "074ef262d643a7840a11bb5bf9a06be7f4d3ed31e49d8ab37953afdc0c963de5",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/encode-driver-evidence.json": "e43bf0fc7901a54f8b72a256057f25e331c46fc6b2b30c0fefad2d9fe118b1e2",
+    "proof/model-decoder/encode-driver-layout.json": "30db727bf48bf46c9037a24e8796dd4c5144889b1a4195a3640bd102d0a3edc7",
+    "proof/model-decoder/encode_decomposition.py": "67f2ee77e25b95ad0d73bffa841e6bc63b2e22f8e4126482561ed7ae599cd59b",
+    "proof/model-decoder/encode_driver_cuts.py": "26de98f528ccebedc57bf6f434c27bcf3760dd3dd6a06117508b700c62c372d5",
+    "proof/model-decoder/encode_driver_fixture.S": "25f88e2bb632aa9fb67cc762939b26bce1a4b5b2601edf254d4a8e7ca5343108",
+    "proof/model-decoder/encode_driver_fold.rs": "5cb73245c9a647101253db15ba8488070935dbe90c4d126f96fbe65c5c3dcd11",
+    "proof/model-decoder/encode_driver_vectors.py": "fe594b4c1a7b53f4de705463ec44d2fa9c6426becae71fdda8c813c05e7e938e",
+    "proof/model-decoder/encode_machine.py": "1b3168f75b303b4a638c1fcb82c41297dd8084127a6a969e149885ce761594ed",
+    "proof/model-decoder/encode_plain_cuts.py": "c8b12a93827b080c7338ed21f0eb290bf6a58bceabc767ec82b1ca493bb97ccc",
+    "proof/model-decoder/encode_reference.py": "ae9bec1cb5609dd00320cec63b4030902f510bcca3271a34f2f59bf8bb2f3118",
+    "proof/model-decoder/encode_unicode_search.py": "c4f94e6e6d74ea15d15b5704f15702b90db2b46a3f2c295e627c23992c21453c",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/format_machine.py": "d3ea1d6130150753cc0e8b21c1940e4b39cc591b9bf9ca82bfb5ddaee51c998e",
+    "proof/model-decoder/generation-cleanup-evidence.json": "1fe895966564ae7b7cbf355d01f9dbc21f052d0268403cd64925715e21a7ecaa",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/piece-at-layout.json": "f499d2569e213c38659210204f05b4dd808fd7d3bd5d2cb7bc4661a8e389cf1f",
+    "proof/model-decoder/piece_cuts.py": "856a1e80d44193dace4a110813a1e79730e430469503f775a24d5ed1aab7d530",
+    "proof/model-decoder/piece_fixture.S": "a95a3826b4a95c33885c4ed68f0461f70ed72fb12b8d233a85445135757245d3",
+    "proof/model-decoder/piece_fold.rs": "031eef923ce73f79dd6423877a3f13f5e5c0333650507a0b02cd8fab4893977d",
+    "proof/model-decoder/piece_machine.py": "2865ebff82af7dd89305b9af2922f5b7412ada7b89a36d220cb1943edb7c317c",
+    "proof/model-decoder/piece_vectors.py": "ba104d8e039a3f1302052c10befb5f2dd7468544b801cf490d4991ab76bcef6f",
+    "proof/model-decoder/prefill_machine.py": "2f703c4cca8999e0c7ccb0a217e87bbee1f361d45b49cba14843a53c606e3401",
+    "proof/model-decoder/text_machine.py": "da151babdcf315df1e2fa8a7a7c96332b7023994578c032bc953e78b5074ae04",
+    "proof/model-decoder/text_token_table.py": "dd6774e64e2ea4ebf021c62598d2cdb6e54abe656cef08d7de131619ce45051e",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/utf8_byte_machine.py": "eab201e97f2a5841927571146dcce46ba05366164ffd889c9f647e5bac644ff8",
+    "proof/model-decoder/utf8_byte_source.py": "bce7050634381aed0c751ea310b0859c02e406e46d077bb64ec989fa34f63c7d",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/stdlib/src/lib.rs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878",
+    "scripts/verify-stdlib.sh": "9c9aed029fd3621c851a6423f1104b032d70a34e2f14bcf7088b248dc572e085",
+    "src/tokenizer.rs": "feee24439ee4f926f86100dedcb2d8129d1cac8ec15d5da20b2265c4fd896d0c",
+    "src/tokenizer_bpe.rs": "94703e68630894e0c1603dc0d30cdcfafa93ef0cd352648370c42ea78443fd93",
+    "src/tokenizer_core.rs": "4e8d01e0dda99017b08a2c58a51b874ee63d2790700fadfd736de7662aac12d9",
+    "src/tokenizer_decode.rs": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+    "src/tokenizer_encode.rs": "4e78f3883ad8eb3a5ad403a847b1c6dc1ed59c5b066eb4beca65e2e9ef6c2fe9",
+    "src/tokenizer_format.rs": "a4344865603522c438fd8757e4c44ed72b8cef410204fce12c18676af79d4d88",
+    "src/tokenizer_isolation.rs": "fbc369af66d59f684913be67bde4c0b259a7386d5d75939eb35f6f67447de48f",
+    "src/tokenizer_normalization.rs": "5c5e4fa76ca6020f01189ed5d3dd96aabd348dc8855e66cd67c174aa8df8b91d",
+    "src/tokenizer_pieces.rs": "6657bbfd89278f2d141bf0079cd421648b3c144194c3d3c2d939976f0dd5b1be",
+    "src/tokenizer_tables.rs": "f8f896dab25407cb382f7a95fb745317e369fec68dabcf89773a28669e7e81bc",
+    "src/tokenizer_utf8.rs": "ca3b5f0cca91e4f1cffcd5f86384576bd8e6dfbce2a26db5b6fc4ed3c5eb3af8"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "z3": "4.16.0",
+    "qemu": "10.0.13",
+    "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "verifier_sha256": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2"
+  },
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "native_report_sha256": "bf37fa09ca6492c9aeed29c56199b5ce94fed2294f489520ce8b36d14ca85841",
+      "runtime_report_sha256": "14304478b675146f40f8de4658fbbf862859d4b8573e9d5f6a7deca1bdb0b43e"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "native_report_sha256": "d30a9f92e6e46b0c816e8665ddccd6703be88f0f4f3ac2b7448c501b5cd12701",
+      "runtime_report_sha256": "0d2a80c18cf8216cd346996fa01b6229777843b7277667b9ae18a25f7a0d5e75"
+    }
+  },
+  "common_machine_results": {
+    "predecessor_sha256": "e43bf0fc7901a54f8b72a256057f25e331c46fc6b2b30c0fefad2d9fe118b1e2",
+    "symbols": {
+      "piece_len": {
+        "symbol": "_RNvNtNtCs4j9hEFusV12_18confined_inference9tokenizer15verified_pieces9piece_len",
+        "pc": "0xb3cfd8",
+        "bytes": 1924,
+        "sha256": "4733eee45030e9543f0f4f82265d4896b06453d3081d90e81d4b8ef6e9b0ccc1"
+      },
+      "at": {
+        "symbol": "_RNvNtNtCs4j9hEFusV12_18confined_inference9tokenizer15verified_pieces2at",
+        "pc": "0xb3cee4",
+        "bytes": 244,
+        "sha256": "df692f17d6eccc13e0bcce600cdd01075e29ec3838d0ba6d19790d7635e0345e"
+      },
+      "range_search": {
+        "symbol": "_RNvNtNtCs4j9hEFusV12_18confined_inference9tokenizer13verified_core9in_ranges",
+        "pc": "0xb3c28c",
+        "bytes": 380,
+        "sha256": "cbe6a8f2f5b82eaa5354aeb11b0d12004f7e288ab01d86b3676632c6597067c9"
+      },
+      "token_encode": {
+        "symbol": "_RNvNtNtCs4j9hEFusV12_18confined_inference9tokenizer15verified_encode6encode",
+        "pc": "0xb3c460",
+        "bytes": 1312,
+        "sha256": "40ea41313a085d51271ceee5f9b46dae496fce894c8ad1088e5d9771823e8325"
+      }
+    },
+    "table_queries": {
+      "letters": 35,
+      "numbers": 35,
+      "spaces": 35
+    },
+    "syntactic_instruction_addresses": 539,
+    "nonempty_precondition_panic": [
+      "0xb3d750",
+      "0xb3d754",
+      "0xb3d758"
+    ],
+    "stages": {
+      "third_skip_first": {
+        "paths": 6,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "third_skip_second": {
+        "paths": 6,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "third_value": {
+        "paths": 4,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "public_entry": {
+        "paths": 2,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1
+        ]
+      },
+      "first_scalar": {
+        "paths": 36,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          16,
+          25,
+          34
+        ]
+      },
+      "second_scalar": {
+        "paths": 4,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "short_contraction": {
+        "paths": 11,
+        "violations": 0,
+        "feasible_paths": [
+          2,
+          3,
+          7,
+          8,
+          10
+        ]
+      },
+      "long_contraction": {
+        "paths": 4,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "optional_letter_prefix": {
+        "paths": 2,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1
+        ]
+      },
+      "letter_scan_entry": {
+        "paths": 1,
+        "violations": 0,
+        "feasible_paths": [
+          0
+        ]
+      },
+      "letter_scan_step": {
+        "paths": 52,
+        "violations": 0,
+        "feasible_paths": [
+          4,
+          5,
+          10,
+          11,
+          12,
+          15,
+          16,
+          21,
+          22,
+          25,
+          28,
+          29,
+          32,
+          35,
+          36,
+          39,
+          40,
+          45,
+          46,
+          51
+        ]
+      },
+      "letter_or_number_result": {
+        "paths": 5,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "punctuation_scan_step": {
+        "paths": 28,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "choose_newlines_or_spaces": {
+        "paths": 2,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1
+        ]
+      },
+      "append_trailing_newlines": {
+        "paths": 44,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          20,
+          21,
+          22,
+          31,
+          32,
+          33,
+          40,
+          41
+        ]
+      },
+      "whitespace_scan_step": {
+        "paths": 76,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          19,
+          34,
+          35,
+          52,
+          53,
+          56,
+          57,
+          68,
+          69
+        ]
+      },
+      "whitespace_result": {
+        "paths": 5,
+        "violations": 0,
+        "feasible_paths": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "caller_return": {
+        "paths": 1,
+        "violations": 0,
+        "feasible_paths": [
+          0
+        ]
+      }
+    },
+    "controls": {
+      "lose_lookahead_high_bit": {
+        "stage": "third_value",
+        "witness_path": 3
+      },
+      "drop_ascii_contraction": {
+        "stage": "short_contraction",
+        "witness_path": 3
+      },
+      "change_third_character": {
+        "stage": "long_contraction",
+        "witness_path": 0
+      },
+      "reverse_optional_prefix": {
+        "stage": "optional_letter_prefix",
+        "witness_path": 1
+      },
+      "miscount_letter_bytes": {
+        "stage": "letter_scan_step",
+        "witness_path": 4
+      },
+      "pass_wrong_number_table": {
+        "stage": "punctuation_scan_step",
+        "witness_path": 1
+      },
+      "omit_trailing_cr": {
+        "stage": "append_trailing_newlines",
+        "witness_path": 6
+      },
+      "forget_previous_newline": {
+        "stage": "whitespace_scan_step",
+        "witness_path": 5
+      },
+      "include_last_leading_space": {
+        "stage": "whitespace_result",
+        "witness_path": 0
+      },
+      "return_count_instead_of_bytes": {
+        "stage": "caller_return",
+        "witness_path": 0
+      }
+    }
+  },
+  "common_qemu_results": {
+    "corpus_sha256": "09a295a1cdff69088f8bb663d6b5a77c88fbcc6f2676a74193d913fdb2b2ac47",
+    "profiles": {
+      "max": {
+        "slices": 67121,
+        "calls": 134242,
+        "actual_sha256": "b5f100ab1f255d2bf3e4a2411ab28c3668429977a7e9d1c7006c88b67f2d1843"
+      },
+      "cortex-a53": {
+        "slices": 67121,
+        "calls": 134242,
+        "actual_sha256": "b5f100ab1f255d2bf3e4a2411ab28c3668429977a7e9d1c7006c88b67f2d1843"
+      }
+    }
+  },
+  "source": {
+    "strict": "verification results:: 155 verified, 0 errors",
+    "folds": "verification results:: 12 verified, 0 errors (partial verification with `--verify-*`)",
+    "rejected_mutations": [
+      "include_last_space_before_text",
+      "miscount_contraction_bytes",
+      "skip_an_extra_scalar"
+    ]
+  },
+  "source_report_sha256": "6b7275a28ebfe68148c7d0aa07479e17326871c4b38d272517bd45af12d29fb6"
+}

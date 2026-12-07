@@ -1,0 +1,296 @@
+use confined_boundary::prompt;
+use confined_nitro::{
+    config::{CHANNEL, MAX_INPUT, PLATFORM},
+    protocol,
+};
+use confined_tee::{channel::*, policy::*};
+use std::{
+    io::{self, Read, Write},
+    os::unix::net::UnixStream,
+    sync::{
+        mpsc::{self, Receiver, Sender},
+        Arc, Mutex,
+    },
+    thread::{self, JoinHandle},
+    time::Duration,
+};
+use zeroize::Zeroizing;
+
+/* selected prompt and stdout */
+/* local test attestation */
+
+const LIMIT: Duration = Duration::from_secs(10);
+type Bytes = Arc<Mutex<Vec<u8>>>;
+
+struct Wire {
+    socket: UnixStream,
+    sent: Bytes,
+    first_flush: Option<Sender<()>>,
+}
+impl Read for Wire {
+    fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
+        self.socket.read(out)
+    }
+}
+impl Write for Wire {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        let n = self.socket.write(bytes)?;
+        self.sent.lock().unwrap().extend_from_slice(&bytes[..n]);
+        Ok(n)
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        self.socket.flush()?;
+        if let Some(tx) = self.first_flush.take() {
+            tx.send(()).unwrap();
+        }
+        Ok(())
+    }
+}
+fn frame_lengths(trace: &Bytes) -> Vec<usize> {
+    let b = trace.lock().unwrap();
+    let mut slice = b.as_slice();
+    let mut frames = Vec::new();
+    while !slice.is_empty() {
+        assert!(slice.len() >= 4);
+        let n = u32::from_be_bytes(slice[..4].try_into().unwrap()) as usize;
+        assert!(slice.len() >= 4 + n);
+        frames.push(n);
+        slice = &slice[4 + n..];
+    }
+    frames
+}
+enum Input {
+    Chunk(Vec<u8>),
+    Interrupt,
+    Error,
+    Eof,
+}
+struct Prompt {
+    rx: Receiver<Input>,
+    poll: Sender<()>,
+}
+impl Read for Prompt {
+    fn read(&mut self, dst: &mut [u8]) -> io::Result<usize> {
+        self.poll.send(()).unwrap();
+        match self.rx.recv_timeout(LIMIT).unwrap() {
+            Input::Chunk(bytes) => {
+                assert!(bytes.len() <= dst.len());
+                dst[..bytes.len()].copy_from_slice(&bytes);
+                Ok(bytes.len())
+            }
+            Input::Interrupt => Err(io::ErrorKind::Interrupted.into()),
+            Input::Error => Err(io::ErrorKind::InvalidData.into()),
+            Input::Eof => Ok(0),
+        }
+    }
+}
+struct Output(Bytes);
+impl Write for Output {
+    fn write(&mut self, b: &[u8]) -> io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(b);
+        Ok(b.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+type ClientSession = confined_tee::channel::ClientSession;
+fn from_authenticated(
+    mut stream: Wire,
+    session: ClientSession,
+    input: Prompt,
+    tokens: usize,
+    output: Output,
+) -> Result<(), Box<dyn std::error::Error>> {
+    /* selected post-connect caller */
+    Ok(())
+}
+
+struct PendingServer {
+    stream: UnixStream,
+    authority: Authority,
+    identity: DeploymentIdentity,
+}
+struct Client {
+    inputs: Sender<Input>,
+    polls: Receiver<()>,
+    wire: Bytes,
+    stdout: Bytes,
+    client: JoinHandle<Result<(), String>>,
+    pending: Option<PendingServer>,
+    served: Arc<Mutex<Vec<Vec<u8>>>>,
+}
+struct Fixture {
+    order: Arc<Mutex<Vec<usize>>>,
+    opened: usize,
+}
+impl Fixture {
+    fn new() -> Self {
+        Self {
+            order: Default::default(),
+            opened: 0,
+        }
+    }
+    fn open(&mut self, tokens: usize) -> Client {
+        let id = self.opened;
+        self.opened += 1;
+        let identity = DeploymentIdentity {
+            executable: [1; 32],
+            model: [2; 32],
+            tokenizer: [3; 32],
+            configuration: CHANNEL.digest(),
+        };
+        let policy = Policy {
+            platform: PLATFORM.into(),
+            measurement: vec![1; 32],
+            deployment: identity.clone(),
+        };
+        let authority = Authority(Arc::new(Mutex::new(None)));
+        let mut verifier = authority.clone();
+        let (wire_socket, server) = UnixStream::pair().unwrap();
+        for s in [&wire_socket, &server] {
+            s.set_read_timeout(Some(LIMIT)).unwrap();
+            s.set_write_timeout(Some(LIMIT)).unwrap();
+        }
+        let (challenge, challenge_sent) = mpsc::channel();
+        let (inputs, rx) = mpsc::channel();
+        let (poll, polls) = mpsc::channel();
+        let wire = Bytes::default();
+        let stdout = Bytes::default();
+        let mut stream = Wire {
+            socket: wire_socket,
+            sent: wire.clone(),
+            first_flush: Some(challenge),
+        };
+        let output = Output(stdout.clone());
+        let order = self.order.clone();
+        let client = thread::spawn(move || {
+            let session = protocol::connect(
+                &mut stream,
+                &policy,
+                &mut verifier,
+                Box::new(snow::resolvers::DefaultResolver),
+            )
+            .map_err(|e| e.to_string())?;
+            order.lock().unwrap().push(id);
+            from_authenticated(stream, session, Prompt { rx, poll }, tokens, output)
+                .map_err(|e| e.to_string())
+        });
+        challenge_sent.recv_timeout(LIMIT).unwrap();
+        assert_eq!(frame_lengths(&wire), vec![32]);
+        assert!(matches!(polls.try_recv(), Err(mpsc::TryRecvError::Empty)));
+        Client {
+            inputs,
+            polls,
+            wire,
+            stdout,
+            client,
+            pending: Some(PendingServer {
+                stream: server,
+                authority,
+                identity,
+            }),
+            served: Default::default(),
+        }
+    }
+}
+impl Client {
+    fn authenticate(&mut self, marker: u8) -> JoinHandle<io::Result<()>> {
+        let mut s = self.pending.take().unwrap();
+        let served = self.served.clone();
+        let worker = thread::spawn(move || {
+            protocol::serve(
+                &mut s.stream,
+                s.identity,
+                &mut s.authority,
+                Box::new(snow::resolvers::DefaultResolver),
+                move |body, out| {
+                    let (text, tokens) = protocol::decode_request(body)?;
+                    assert_eq!(tokens, 3);
+                    served.lock().unwrap().push(body.to_vec());
+                    out[0] = marker;
+                    out[1..1 + text.len()].copy_from_slice(text.as_bytes());
+                    Ok(text.len() + 1)
+                },
+            )
+        });
+        self.waiting();
+        worker
+    }
+    fn waiting(&self) {
+        self.polls.recv_timeout(LIMIT).unwrap();
+        assert_eq!(frame_lengths(&self.wire), vec![32, 48]);
+        assert!(self.stdout.lock().unwrap().is_empty());
+        assert!(self.served.lock().unwrap().is_empty());
+    }
+    fn next(&self, input: Input) {
+        self.inputs.send(input).unwrap();
+        self.waiting();
+    }
+    fn success(self, ctx: u8, text: &str, server: JoinHandle<io::Result<()>>) {
+        self.inputs.send(Input::Eof).unwrap();
+        self.client.join().unwrap().unwrap();
+        server.join().unwrap().unwrap();
+        let expected = protocol::encode_request(text, 3).unwrap();
+        assert_eq!(*self.served.lock().unwrap(), vec![expected.to_vec()]);
+        assert_eq!(
+            frame_lengths(&self.wire),
+            vec![32, 48, expected.len() + 25, 32]
+        );
+        let output = [&[ctx][..], text.as_bytes()].concat();
+        assert_eq!(*self.stdout.lock().unwrap(), output);
+    }
+}
+fn overlap() {
+    let mut f = Fixture::new();
+    let mut a = f.open(3);
+    let mut b = f.open(3);
+    let wb = b.authenticate(b'B');
+    assert_eq!(*f.order.lock().unwrap(), vec![1]);
+    b.next(Input::Interrupt);
+    b.next(Input::Chunk(b"sec".to_vec()));
+    let wa = a.authenticate(b'A');
+    assert_eq!(*f.order.lock().unwrap(), vec![1, 0]);
+    a.next(Input::Chunk(b"first".to_vec()));
+    a.success(b'A', "first", wa);
+    assert_eq!(frame_lengths(&b.wire), vec![32, 48]);
+    assert!(b.stdout.lock().unwrap().is_empty());
+    b.next(Input::Chunk(b"ond".to_vec()));
+    b.success(b'B', "second", wb);
+}
+fn no_request(tokens: usize, steps: Vec<Input>, last: Input) {
+    let mut f = Fixture::new();
+    let mut c = f.open(tokens);
+    let w = c.authenticate(0);
+    for step in steps {
+        c.next(step);
+    }
+    c.inputs.send(last).unwrap();
+    assert!(c.client.join().unwrap().is_err());
+    assert!(w.join().unwrap().is_err());
+    assert_eq!(frame_lengths(&c.wire), vec![32, 48]);
+    assert!(c.stdout.lock().unwrap().is_empty());
+    assert!(c.served.lock().unwrap().is_empty());
+}
+fn main() {
+    overlap();
+    println!("Two independently authenticated Snow sessions preserved the recipient through reverse authentication and interleaved delayed prompts");
+    no_request(3, vec![Input::Chunk(vec![0xff])], Input::Eof);
+    no_request(
+        3,
+        vec![Input::Chunk(vec![b'X'; MAX_INPUT])],
+        Input::Chunk(vec![b'Y']),
+    );
+    no_request(
+        3,
+        vec![Input::Chunk(b"partial".to_vec()), Input::Interrupt],
+        Input::Error,
+    );
+    no_request(0, vec![Input::Chunk(b"hello".to_vec())], Input::Eof);
+    println!("Invalid UTF-8, over-limit input, a returned partial-read error and an invalid token count emitted no request, receipt or stdout");
+    let mut f = Fixture::new();
+    let mut c = f.open(3);
+    let s = c.authenticate(b'E');
+    c.success(b'E', "", s);
+    println!("A genuine EOF accepted an empty prompt and returned exactly its addressed response");
+}

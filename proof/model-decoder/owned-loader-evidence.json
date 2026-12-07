@@ -1,0 +1,1885 @@
+{
+  "schema": 1,
+  "proof_source_revision": "39ff4b7760da4470064f02086d8aa6bb25025fc1",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "full_static_report_sha256": "9c9670bd45df8e21a8768e7a425b7adb6e860eea4f9ed0377f7e0dddc4afa4b0",
+      "small_cases": {
+        "public": 56,
+        "internal": 56
+      },
+      "full_model": {
+        "entry": "public",
+        "byte_compared": 1192099840,
+        "returned_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+        "source_reads": [
+          [
+            1192099840,
+            1192099840,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "full_static_report_sha256": "261376944f8d785d87a2dfc414c4342146c5b4535942324a87de1debf79d1054",
+      "small_cases": {
+        "public": 56,
+        "internal": 56
+      },
+      "full_model": {
+        "entry": "public",
+        "byte_compared": 1192099840,
+        "returned_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+        "source_reads": [
+          [
+            1192099840,
+            1192099840,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "model": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "application_result_sha256": "be7dffc8a8f734c1ba06d4d4ac9bf01a032fd5a54d9c8d7ce922205b03a4607c",
+  "model_record_sha256": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+  "source_proof": {
+    "verified": 6,
+    "errors": 0,
+    "rejected_source_mutations": [
+      "write_at_start",
+      "accept_trailing_byte",
+      "count_interrupted_byte"
+    ]
+  },
+  "static_results": {
+    "empty.reachable": "sat",
+    "empty.route": "unsat",
+    "empty.error": "unsat",
+    "empty.abi": "unsat",
+    "too_large.reachable": "sat",
+    "too_large.route": "unsat",
+    "too_large.error": "unsat",
+    "too_large.abi": "unsat",
+    "allocate.reachable": "sat",
+    "allocate.route": "unsat",
+    "allocate.args": "unsat",
+    "buffer.new.reachable": "sat",
+    "buffer.new.route": "unsat",
+    "buffer.alloc_zeroed.reachable": "sat",
+    "buffer.alloc_zeroed.route": "unsat",
+    "buffer.alloc_zeroed.args": "unsat",
+    "buffer.publish.reachable": "sat",
+    "buffer.publish.route": "unsat",
+    "buffer.publish.fields": "unsat",
+    "buffer.publish.abi": "unsat",
+    "fill.first.reachable": "sat",
+    "fill.first.route": "unsat",
+    "fill.first.args": "unsat",
+    "fill.read.reachable": "sat",
+    "fill.read.route": "unsat",
+    "fill.read.args": "unsat",
+    "fill.classify.reachable": "sat",
+    "fill.classify.route": "unsat",
+    "fill.classify.output": "unsat",
+    "fill.short.reachable": "sat",
+    "fill.short.route": "unsat",
+    "fill.short.extent": "unsat",
+    "fill.short.owner": "unsat",
+    "fill.complete.reachable": "sat",
+    "fill.complete.route": "unsat",
+    "fill.complete.extent": "unsat",
+    "fill.retry.reachable": "sat",
+    "fill.retry.route": "unsat",
+    "fill.retry.extent": "unsat",
+    "fill.truncated.reachable": "sat",
+    "fill.truncated.route": "unsat",
+    "fill.truncated.clear": "unsat",
+    "fill.failed.reachable": "sat",
+    "fill.failed.route": "unsat",
+    "fill.failed.clear": "unsat",
+    "probe.read.reachable": "sat",
+    "probe.read.route": "unsat",
+    "probe.read.args": "unsat",
+    "probe.read.fresh": "unsat",
+    "probe.classify.reachable": "sat",
+    "probe.classify.route": "unsat",
+    "probe.classify.args": "unsat",
+    "probe.retry.reachable": "sat",
+    "probe.retry.route": "unsat",
+    "probe.retry.wipe": "unsat",
+    "probe.trailing.reachable": "sat",
+    "probe.trailing.route": "unsat",
+    "probe.trailing.clear": "unsat",
+    "probe.failed.reachable": "sat",
+    "probe.failed.route": "unsat",
+    "probe.failed.clear": "unsat",
+    "probe.eof_hash.reachable": "sat",
+    "probe.eof_hash.route": "unsat",
+    "probe.eof_hash.args": "unsat",
+    "probe.eof_hash.wipe": "unsat",
+    "digest.reject_0.reachable": "sat",
+    "digest.reject_0.route": "unsat",
+    "digest.reject_0.args": "unsat",
+    "digest.reject_1.reachable": "sat",
+    "digest.reject_1.route": "unsat",
+    "digest.reject_1.args": "unsat",
+    "digest.reject_2.reachable": "sat",
+    "digest.reject_2.route": "unsat",
+    "digest.reject_2.args": "unsat",
+    "digest.reject_3.reachable": "sat",
+    "digest.reject_3.route": "unsat",
+    "digest.reject_3.args": "unsat",
+    "digest.reject_4.reachable": "sat",
+    "digest.reject_4.route": "unsat",
+    "digest.reject_4.args": "unsat",
+    "digest.reject_5.reachable": "sat",
+    "digest.reject_5.route": "unsat",
+    "digest.reject_5.args": "unsat",
+    "digest.reject_6.reachable": "sat",
+    "digest.reject_6.route": "unsat",
+    "digest.reject_6.args": "unsat",
+    "digest.reject_7.reachable": "sat",
+    "digest.reject_7.route": "unsat",
+    "digest.reject_7.args": "unsat",
+    "digest.reject_8.reachable": "sat",
+    "digest.reject_8.route": "unsat",
+    "digest.reject_8.args": "unsat",
+    "digest.reject_9.reachable": "sat",
+    "digest.reject_9.route": "unsat",
+    "digest.reject_9.args": "unsat",
+    "digest.reject_10.reachable": "sat",
+    "digest.reject_10.route": "unsat",
+    "digest.reject_10.args": "unsat",
+    "digest.reject_11.reachable": "sat",
+    "digest.reject_11.route": "unsat",
+    "digest.reject_11.args": "unsat",
+    "digest.reject_12.reachable": "sat",
+    "digest.reject_12.route": "unsat",
+    "digest.reject_12.args": "unsat",
+    "digest.reject_13.reachable": "sat",
+    "digest.reject_13.route": "unsat",
+    "digest.reject_13.args": "unsat",
+    "digest.reject_14.reachable": "sat",
+    "digest.reject_14.route": "unsat",
+    "digest.reject_14.args": "unsat",
+    "digest.reject_15.reachable": "sat",
+    "digest.reject_15.route": "unsat",
+    "digest.reject_15.args": "unsat",
+    "digest.reject_16.reachable": "sat",
+    "digest.reject_16.route": "unsat",
+    "digest.reject_16.args": "unsat",
+    "digest.reject_17.reachable": "sat",
+    "digest.reject_17.route": "unsat",
+    "digest.reject_17.args": "unsat",
+    "digest.reject_18.reachable": "sat",
+    "digest.reject_18.route": "unsat",
+    "digest.reject_18.args": "unsat",
+    "digest.reject_19.reachable": "sat",
+    "digest.reject_19.route": "unsat",
+    "digest.reject_19.args": "unsat",
+    "digest.reject_20.reachable": "sat",
+    "digest.reject_20.route": "unsat",
+    "digest.reject_20.args": "unsat",
+    "digest.reject_21.reachable": "sat",
+    "digest.reject_21.route": "unsat",
+    "digest.reject_21.args": "unsat",
+    "digest.reject_22.reachable": "sat",
+    "digest.reject_22.route": "unsat",
+    "digest.reject_22.args": "unsat",
+    "digest.reject_23.reachable": "sat",
+    "digest.reject_23.route": "unsat",
+    "digest.reject_23.args": "unsat",
+    "digest.reject_24.reachable": "sat",
+    "digest.reject_24.route": "unsat",
+    "digest.reject_24.args": "unsat",
+    "digest.reject_25.reachable": "sat",
+    "digest.reject_25.route": "unsat",
+    "digest.reject_25.args": "unsat",
+    "digest.reject_26.reachable": "sat",
+    "digest.reject_26.route": "unsat",
+    "digest.reject_26.args": "unsat",
+    "digest.reject_27.reachable": "sat",
+    "digest.reject_27.route": "unsat",
+    "digest.reject_27.args": "unsat",
+    "digest.reject_28.reachable": "sat",
+    "digest.reject_28.route": "unsat",
+    "digest.reject_28.args": "unsat",
+    "digest.reject_29.reachable": "sat",
+    "digest.reject_29.route": "unsat",
+    "digest.reject_29.args": "unsat",
+    "digest.reject_30.reachable": "sat",
+    "digest.reject_30.route": "unsat",
+    "digest.reject_30.args": "unsat",
+    "digest.reject_31.reachable": "sat",
+    "digest.reject_31.route": "unsat",
+    "digest.reject_31.args": "unsat",
+    "digest.accept.reachable": "sat",
+    "digest.accept.route": "unsat",
+    "digest.accept.result": "unsat",
+    "digest.accept.abi": "unsat",
+    "discard.truncated.reachable": "sat",
+    "discard.truncated.route": "unsat",
+    "discard.truncated.error": "unsat",
+    "discard.truncated.owned": "unsat",
+    "discard.failed.reachable": "sat",
+    "discard.failed.route": "unsat",
+    "discard.failed.error": "unsat",
+    "discard.failed.owned": "unsat",
+    "discard.trailing.reachable": "sat",
+    "discard.trailing.route": "unsat",
+    "discard.trailing.error": "unsat",
+    "discard.trailing.owned": "unsat",
+    "discard.probe_error.reachable": "sat",
+    "discard.probe_error.route": "unsat",
+    "discard.probe_error.error": "unsat",
+    "discard.probe_error.owned": "unsat",
+    "discard.digest.reachable": "sat",
+    "discard.digest.route": "unsat",
+    "discard.digest.error": "unsat",
+    "discard.digest.owned": "unsat",
+    "wipe.clear_start.reachable": "sat",
+    "wipe.clear_start.route": "unsat",
+    "wipe.clear_start.args": "unsat",
+    "wipe.clear_next.reachable": "sat",
+    "wipe.clear_next.route": "unsat",
+    "wipe.clear_next.output": "unsat",
+    "wipe.clear_next.advances": "unsat",
+    "wipe.clear_last.reachable": "sat",
+    "wipe.clear_last.route": "unsat",
+    "wipe.clear_last.output": "unsat",
+    "wipe.clear_last.advances": "unsat",
+    "wipe.drop_length_next.reachable": "sat",
+    "wipe.drop_length_next.route": "unsat",
+    "wipe.drop_length_next.output": "unsat",
+    "wipe.drop_length_next.advances": "unsat",
+    "wipe.drop_length_last.reachable": "sat",
+    "wipe.drop_length_last.route": "unsat",
+    "wipe.drop_length_last.output": "unsat",
+    "wipe.drop_length_last.advances": "unsat",
+    "wipe.capacity_next.reachable": "sat",
+    "wipe.capacity_next.route": "unsat",
+    "wipe.capacity_next.output": "unsat",
+    "wipe.capacity_next.next_index": "unsat",
+    "wipe.capacity_last.reachable": "sat",
+    "wipe.capacity_last.route": "unsat",
+    "wipe.capacity_last.output": "unsat",
+    "wipe.capacity_last.next_index": "unsat",
+    "wipe.drop_length_start.reachable": "sat",
+    "wipe.drop_length_start.route": "unsat",
+    "wipe.drop_length_start.args": "unsat",
+    "wipe.capacity_start.reachable": "sat",
+    "wipe.capacity_start.route": "unsat",
+    "wipe.capacity_start.args": "unsat",
+    "discard.free.reachable": "sat",
+    "discard.free.route": "unsat",
+    "discard.free.args": "unsat",
+    "discard.return.reachable": "sat",
+    "discard.return.route": "unsat",
+    "discard.return.abi": "unsat",
+    "wrapper.load.reachable": "sat",
+    "wrapper.load.route": "unsat",
+    "wrapper.load.args": "unsat",
+    "wrapper.load.file": "unsat",
+    "wrapper.success.reachable": "sat",
+    "wrapper.success.route": "unsat",
+    "wrapper.success.result": "unsat",
+    "wrapper.success.abi": "unsat",
+    "wrapper.empty.reachable": "sat",
+    "wrapper.empty.route": "unsat",
+    "wrapper.empty.tag": "unsat",
+    "wrapper.empty.discriminant": "unsat",
+    "wrapper.empty.abi": "unsat",
+    "wrapper.limit.reachable": "sat",
+    "wrapper.limit.route": "unsat",
+    "wrapper.limit.tag": "unsat",
+    "wrapper.limit.discriminant": "unsat",
+    "wrapper.limit.abi": "unsat",
+    "wrapper.truncated.reachable": "sat",
+    "wrapper.truncated.route": "unsat",
+    "wrapper.truncated.tag": "unsat",
+    "wrapper.truncated.discriminant": "unsat",
+    "wrapper.truncated.abi": "unsat",
+    "wrapper.trailing.reachable": "sat",
+    "wrapper.trailing.route": "unsat",
+    "wrapper.trailing.tag": "unsat",
+    "wrapper.trailing.discriminant": "unsat",
+    "wrapper.trailing.abi": "unsat",
+    "wrapper.read_error.reachable": "sat",
+    "wrapper.read_error.route": "unsat",
+    "wrapper.read_error.tag": "unsat",
+    "wrapper.read_error.discriminant": "unsat",
+    "wrapper.read_error.abi": "unsat",
+    "wrapper.unexpected_eof.reachable": "sat",
+    "wrapper.unexpected_eof.route": "unsat",
+    "wrapper.unexpected_eof.tag": "unsat",
+    "wrapper.unexpected_eof.discriminant": "unsat",
+    "wrapper.unexpected_eof.abi": "unsat",
+    "wrapper.probe_error.reachable": "sat",
+    "wrapper.probe_error.route": "unsat",
+    "wrapper.probe_error.tag": "unsat",
+    "wrapper.probe_error.discriminant": "unsat",
+    "wrapper.probe_error.abi": "unsat",
+    "wrapper.mismatch.reachable": "sat",
+    "wrapper.mismatch.route": "unsat",
+    "wrapper.mismatch.tag": "unsat",
+    "wrapper.mismatch.discriminant": "unsat",
+    "wrapper.mismatch.abi": "unsat",
+    "session.frame_x25.reachable": "sat",
+    "session.frame_x25.route": "unsat",
+    "session.frame_x25.pointer": "unsat",
+    "session.frame_x24.reachable": "sat",
+    "session.frame_x24.route": "unsat",
+    "session.frame_x24.pointer": "unsat",
+    "session.frame_x26.reachable": "sat",
+    "session.frame_x26.route": "unsat",
+    "session.frame_x26.pointer": "unsat",
+    "session.frame_x28.reachable": "sat",
+    "session.frame_x28.route": "unsat",
+    "session.frame_x28.pointer": "unsat",
+    "session.load_file.reachable": "sat",
+    "session.load_file.route": "unsat",
+    "session.load_file.args": "unsat",
+    "session.load_file.fd": "unsat",
+    "session.load_file.identity": "unsat",
+    "session.error_exit.reachable": "sat",
+    "session.error_exit.route": "unsat",
+    "session.close_model.reachable": "sat",
+    "session.close_model.route": "unsat",
+    "session.close_model.args": "unsat",
+    "session.close_model.retained": "unsat",
+    "session.listen.reachable": "sat",
+    "session.listen.route": "unsat",
+    "session.listen.args": "unsat",
+    "session.accept.reachable": "sat",
+    "session.accept.route": "unsat",
+    "session.accept.args": "unsat",
+    "session.workspace.reachable": "sat",
+    "session.workspace.route": "unsat",
+    "session.workspace.args": "unsat",
+    "session.workspace_error.reachable": "sat",
+    "session.workspace_error.route": "unsat",
+    "session.decoder.reachable": "sat",
+    "session.decoder.route": "unsat",
+    "session.decoder.slice": "unsat",
+    "session.decoder.digest": "unsat",
+    "file.read.reachable": "sat",
+    "file.read.route": "unsat",
+    "file.read.args": "unsat",
+    "file.musl.reachable": "sat",
+    "file.musl.route": "unsat",
+    "file.musl.args": "unsat",
+    "file.direct_trap.reachable": "sat",
+    "file.direct_trap.route": "unsat",
+    "file.direct_trap.args": "unsat",
+    "file.direct_trap.writes": "unsat",
+    "file.cancel_enabled.reachable": "sat",
+    "file.cancel_enabled.route": "unsat",
+    "file.cancel_enabled.args": "unsat",
+    "file.cancel_other.reachable": "sat",
+    "file.cancel_other.route": "unsat",
+    "file.cancel_other.args": "unsat",
+    "file.cancellable_trap.reachable": "sat",
+    "file.cancellable_trap.route": "unsat",
+    "file.cancellable_trap.args": "unsat",
+    "file.cancellable_trap.writes": "unsat",
+    "file.cancel_before_trap.reachable": "sat",
+    "file.cancel_before_trap.route": "unsat",
+    "file.cancel_before_trap.writes": "unsat",
+    "file.cancel_asm_ret.reachable": "sat",
+    "file.cancel_asm_ret.route": "unsat",
+    "file.cancel_asm_ret.returns": "unsat",
+    "file.direct_count.reachable": "sat",
+    "file.direct_count.route": "unsat",
+    "file.direct_count.returns": "unsat",
+    "file.direct_libc.reachable": "sat",
+    "file.direct_libc.route": "unsat",
+    "file.direct_libc.returns": "unsat",
+    "file.cancellable_count.reachable": "sat",
+    "file.cancellable_count.route": "unsat",
+    "file.cancellable_count.returns": "unsat",
+    "file.cancellable_libc.reachable": "sat",
+    "file.cancellable_libc.route": "unsat",
+    "file.cancellable_libc.returns": "unsat",
+    "file.ok.reachable": "sat",
+    "file.ok.route": "unsat",
+    "file.ok.args": "unsat",
+    "file.progress.reachable": "sat",
+    "file.progress.route": "unsat",
+    "file.progress.step": "unsat",
+    "errno.location.reachable": "sat",
+    "errno.location.route": "unsat",
+    "errno.location.returns": "unsat",
+    "errno.musl.reachable": "sat",
+    "errno.musl.route": "unsat",
+    "errno.musl.returned": "unsat",
+    "errno.musl.tls": "unsat",
+    "errno.native_file.reachable": "sat",
+    "errno.native_file.route": "unsat",
+    "errno.native_file.args": "unsat",
+    "errno.table.reachable": "sat",
+    "errno.table.route": "unsat",
+    "errno.table.ptr": "unsat",
+    "errno.dispatch.reachable": "sat",
+    "errno.dispatch.route": "unsat",
+    "errno.dispatch.args": "unsat",
+    "errno.known.reachable": "sat",
+    "errno.known.route": "unsat",
+    "errno.known.value": "unsat",
+    "errno.other.reachable": "sat",
+    "errno.other.route": "unsat",
+    "errno.other.value": "unsat",
+    "errno.retry.reachable": "sat",
+    "errno.retry.route": "unsat",
+    "errno.retry.output": "unsat",
+    "errno.noninterrupted.reachable": "sat",
+    "errno.noninterrupted.route": "unsat",
+    "errno.recheck.reachable": "sat",
+    "errno.recheck.route": "unsat",
+    "errno.recheck.args": "unsat",
+    "errno.failure.reachable": "sat",
+    "errno.failure.route": "unsat",
+    "errno.failure.output": "unsat"
+  },
+  "rejected_native_mutations": [
+    "overwrite_read_prefix",
+    "advance_from_capacity",
+    "skip_eof_probe",
+    "ignore_last_digest_byte",
+    "publish_wrong_digest",
+    "retain_dropped_byte",
+    "wrong_system_call",
+    "clear_progress_wrong_field",
+    "wrong_decoder_weights",
+    "unrelated_policy_digest"
+  ],
+  "linked_code_sha256": {
+    "artifact_load": "404254e4d04a8f6d48eba6da723fc343fc2908a2be03f6183a440e648f2fed37",
+    "authenticate_copy": "ae903c2c2a468b125996ecc2c1b1e74fc90aa5c2bebefd2ed646c8e8cd356ffb",
+    "buffer_new": "4e91bfd1ad7bcfc0c2acbcd350ef9bea5015525165718357f2fe9468fe3196dc",
+    "buffer_clear": "2bee4ec9888e22ac568d6ea771ff7717413e50b0a26372331e185eb3e7da8987",
+    "read_step": "c1bad446a2165b61b68797fa28957fcca1f75876bd9075e96c7316f4ac7fff4b",
+    "file_read": "13506033b7723b3159dff77b18121a8fb028e100733db768b4faca7613625718",
+    "musl_read": "9f442aa00ee3ce0179937937de41ebcfdc262df63810ffee9b318090c2324779",
+    "clear_bytes": "c3b230fe62f22b91bf34aad374d55433f0165bf7515056d8b51d55121dab8c11",
+    "errno_location": "e6de9e6e067a5ef96ea64a1e4c0814def6f10d56692575fa0030224b0e6ac4c0",
+    "get_os_functions": "2230654c56b855b1aae76e77bcd35c57c597e595204d6a0b2cfce0ac9ffd9324",
+    "session": "3c4ce08408664c5f32e0c5fe2ed6e0243e69db8ca3d71b4ee52ab835c2abdc71",
+    "cancel": "ddf6c0a3b84017cb42c5938f216388eb475bf2a5a6179d0ba4cd8e6e7a37680d",
+    "cancel_stub": "64d4a4e93c448aa39b6d93cc9b2f8b4ec5771ce31a17e42deb9a8a67c3060f7f",
+    "sys_ret": "2186a9321f94852493ec88333cd53b8bbad403dcf4cb9c0d3d975bebe2831427",
+    "decode_error_kind": "f38d230e317b93ea4cc5aa8321e832d7a9736a41dcb894793c5ae0fd0e9dd8d5",
+    "cp_asm": "723fdbb0082f10230781a8b760737cbbb865f5edf3d8552e5f90abb013d51cea"
+  },
+  "repository_inputs": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/model-decoder/application-result-evidence.json": "be7dffc8a8f734c1ba06d4d4ac9bf01a032fd5a54d9c8d7ce922205b03a4607c",
+    "proof/model-decoder/chat_format_cuts.py": "258ad8fa68524fb69dd6867cd592f9228c48fd159636f7417a883da1937e060b",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_owned_loader.py": "e826ba5a152ee69a6d48f81f79c5c6be5c8198e772f204d96fca5b56c293257e",
+    "proof/model-decoder/check_response_frame.py": "e05e4c68d2aeaad0aa43b6cc81029d6a43b9d822425063416b1cfd3fc742875e",
+    "proof/model-decoder/check_response_record.py": "197c556844b9c1571e4a56c2de7e3cc29242abb392ba46cb74c5ed6b3ec6aeec",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/format_machine.py": "d3ea1d6130150753cc0e8b21c1940e4b39cc591b9bf9ca82bfb5ddaee51c998e",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/large_zero.py": "0b8bf1ae62767f3eec79c7f8b867c713ceed6d2c07274230d5e6ea9ee45844da",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/owned-loader-layout.json": "68db9731d57b09e0b8eed003b9f37fa018c840d54bba70957055dfed7406055b",
+    "proof/model-decoder/owned_loader_errno.py": "62bb1cbe7255457eb2e35dafa7d2076b2eaedd13c4245bbc2584ae76616e25d2",
+    "proof/model-decoder/owned_loader_file.py": "75f90d8c11c2c734e19e65c836a379116f497a5bdb71c7eab16a74f592ad3da1",
+    "proof/model-decoder/owned_loader_fixture.S": "191dad67af3935cd3211268e91dfd62b4b2c73987b80e195ea4e3b5c15cfa027",
+    "proof/model-decoder/owned_loader_machine.py": "17d6aae183fe1822a96163475951042c7978ddc4ba9fdaa79def2801c9ef3833",
+    "proof/model-decoder/owned_loader_session.py": "35585f6743a891701282c4ef0eef32e0cbc4744c5382bf24435ed16d7955b8c4",
+    "proof/model-decoder/owned_loader_trace.rs": "b37be76d1d8be9ba7c3f7799b4b2f42a78fa0b4730b3e60725137e622786fc76",
+    "proof/model-decoder/owned_loader_vectors.py": "1d3eb62828c810a0cd029d767991c52ae16b451b8194ffad2a5cb2b440bd11a6",
+    "proof/model-decoder/prefill_machine.py": "2f703c4cca8999e0c7ccb0a217e87bbee1f361d45b49cba14843a53c606e3401",
+    "proof/model-decoder/response_frame_syscall.py": "f653ebb5d3f2ac985d2cc1abed6fece9ee9c7825ae0833882d6512ecec31d6d6",
+    "proof/model-decoder/text_machine.py": "da151babdcf315df1e2fa8a7a7c96332b7023994578c032bc953e78b5074ae04",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/transport_seal_state.py": "6b89ffc66cc61d91eabd04e5b4a946925670088f4f871479e95415ebec76e72d",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "tee/boundary/src/artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/src/artifacts.rs": "ce9a07a4a9e9ed6f3c4380ceba567e9d24f639491784d612eb6eef1cee0956fe",
+    "tee/src/memory.rs": "bdf1aa5957703507b24229716bed46301ae82f058d1d47693e0f625334a9a780"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "capstone-library": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "capstone-python": "de6aa463d9008ce52827d5b6074780bc141f5422ccc07e4163851d0fee7c1719",
+    "libvstd": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b"
+  },
+  "qemu": {
+    "full_report_sha256": "ca288ed0eac82a390be15ecea4b10674b44d8bebb2c38979be14f12a57e78efc",
+    "cpu": "max",
+    "common_source_reads": {
+      "public/accept-1": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-3": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-31": [
+        [
+          31,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-55": [
+        [
+          55,
+          55,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-56": [
+        [
+          56,
+          56,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-63": [
+        [
+          63,
+          63,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-64": [
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-65": [
+        [
+          65,
+          65,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-119": [
+        [
+          119,
+          119,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-120": [
+        [
+          120,
+          120,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-127": [
+        [
+          127,
+          127,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-128": [
+        [
+          128,
+          128,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-129": [
+        [
+          129,
+          129,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/accept-4097": [
+        [
+          4097,
+          4097,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-0": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-1": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-2": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-3": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-4": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-5": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-6": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-7": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-8": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-9": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-10": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-11": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-12": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-13": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-14": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-15": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-16": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-17": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-18": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-19": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-20": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-21": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-22": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-23": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-24": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-25": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-26": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-27": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-28": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-29": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-30": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/wrong-digest-31": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/empty": [],
+      "public/oversize": [],
+      "public/isize-overflow": [],
+      "public/early-eof": [
+        [
+          100,
+          97,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "public/trailing": [
+        [
+          96,
+          96,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "public/read-io-error": [
+        [
+          97,
+          -1,
+          11
+        ]
+      ],
+      "public/probe-io-error": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          -1,
+          11
+        ]
+      ],
+      "public/fragmented": [
+        [
+          97,
+          1,
+          0
+        ],
+        [
+          96,
+          7,
+          0
+        ],
+        [
+          89,
+          2,
+          0
+        ],
+        [
+          87,
+          19,
+          0
+        ],
+        [
+          68,
+          3,
+          0
+        ],
+        [
+          65,
+          65,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/read-interrupted": [
+        [
+          97,
+          -1,
+          4
+        ],
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "public/probe-interrupted": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-1": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-3": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-31": [
+        [
+          31,
+          31,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-55": [
+        [
+          55,
+          55,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-56": [
+        [
+          56,
+          56,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-63": [
+        [
+          63,
+          63,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-64": [
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-65": [
+        [
+          65,
+          65,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-119": [
+        [
+          119,
+          119,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-120": [
+        [
+          120,
+          120,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-127": [
+        [
+          127,
+          127,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-128": [
+        [
+          128,
+          128,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-129": [
+        [
+          129,
+          129,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/accept-4097": [
+        [
+          4097,
+          4097,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-0": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-1": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-2": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-3": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-4": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-5": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-6": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-7": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-8": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-9": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-10": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-11": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-12": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-13": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-14": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-15": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-16": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-17": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-18": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-19": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-20": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-21": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-22": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-23": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-24": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-25": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-26": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-27": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-28": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-29": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-30": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/wrong-digest-31": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/empty": [],
+      "internal/oversize": [],
+      "internal/isize-overflow": [],
+      "internal/early-eof": [
+        [
+          100,
+          97,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "internal/trailing": [
+        [
+          96,
+          96,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "internal/read-io-error": [
+        [
+          97,
+          -1,
+          11
+        ]
+      ],
+      "internal/probe-io-error": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          -1,
+          11
+        ]
+      ],
+      "internal/fragmented": [
+        [
+          97,
+          1,
+          0
+        ],
+        [
+          96,
+          7,
+          0
+        ],
+        [
+          89,
+          2,
+          0
+        ],
+        [
+          87,
+          19,
+          0
+        ],
+        [
+          68,
+          3,
+          0
+        ],
+        [
+          65,
+          65,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/read-interrupted": [
+        [
+          97,
+          -1,
+          4
+        ],
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "internal/probe-interrupted": [
+        [
+          97,
+          97,
+          0
+        ],
+        [
+          1,
+          -1,
+          4
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "scope": "Finite ordinary read histories, both bound service ELFs, stable private mapped allocation and Linux read contract. The digest call result is an input to the loader comparison. Physical protection and deployment approval are separate."
+}

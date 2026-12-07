@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "images": {
+    "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d": {
+      "checker_output_sha256": "af913b8dc6687a5daa596c821912b045e976f0b5e9784c35fcd49c5edb3f9bd2",
+      "qemu_output_sha256": "39d59dc13d8213625cc34c128fe31befa0e64194c244a587ab19444781649e54",
+      "observations": {
+        "max_DN_0": 14,
+        "max_DN_1": 14,
+        "cortex-a53_DN_0": 14,
+        "cortex-a53_DN_1": 14
+      }
+    },
+    "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded": {
+      "checker_output_sha256": "8a7873b58db20dc63571644b0c12aa5aedc5e035cbea9605f37fc62ffcb37b9d",
+      "qemu_output_sha256": "f23161e22eb121c0081bc54af6e71a7decab0198d4d75501d78d2be55c21a7b7",
+      "observations": {
+        "max_DN_0": 14,
+        "max_DN_1": 14,
+        "cortex-a53_DN_0": 14,
+        "cortex-a53_DN_1": 14
+      }
+    }
+  },
+  "attention_sha256": "d8a7af79ee24d89e13b305f36cba62a988d0f00e1e97c543bfeb3309dabf8a9d",
+  "position": 0,
+  "checked_interval": [
+    "0xb3b07c",
+    "0xb3b250"
+  ],
+  "all_binary32_score_patterns": true,
+  "fpcr": [
+    "0",
+    "0x02000000"
+  ],
+  "outcomes": {
+    "finite_DN_0": {
+      "numerator": "0x3f800000",
+      "output": "0x3f800000",
+      "exponential_instructions": 57
+    },
+    "finite_DN_1": {
+      "numerator": "0x3f800000",
+      "output": "0x3f800000",
+      "exponential_instructions": 57
+    },
+    "infinite_or_nan_DN_0": {
+      "numerator": "0x7fc00000",
+      "output": "0x7fc00000",
+      "exponential_instructions": 6
+    },
+    "infinite_or_nan_DN_1": {
+      "numerator": "0x7fc00000",
+      "output": "0x7fc00000",
+      "exponential_instructions": 6
+    }
+  },
+  "partition": [
+    "sat",
+    "unsat",
+    "sat",
+    "unsat"
+  ],
+  "negative_controls": [
+    "maximum selects wrong operand",
+    "reverse subtraction",
+    "NaN becomes infinity",
+    "wrong range coefficient",
+    "lose final one in polynomial",
+    "misroute integer exponent zero",
+    "divide wrong lanes",
+    "skip final score write",
+    "wrong sign of finite zero difference"
+  ],
+  "qemu_score_words": [
+    "0x0",
+    "0x80000000",
+    "0x1",
+    "0x80000001",
+    "0x7fffff",
+    "0x800000",
+    "0x3f800000",
+    "0x7f7fffff",
+    "0xff7fffff",
+    "0x7f800000",
+    "0xff800000",
+    "0x7fc00001",
+    "0x7f800001",
+    "0xff800123"
+  ],
+  "checked_source_sha256": {
+    "proof/model-decoder/attention-layout.json": "9145fb575b7abec812de2d2adb0e6ae073596d52e1b070816366681a04293e6e",
+    "proof/model-decoder/softmax_scalar.py": "a4b854fef04a5c955e168bf07bec05586a98e5c0e605111bc56c9c6034184cca",
+    "proof/model-decoder/softmax_first.smt2": "6636f0c0ac05589061b1ef9b240730949d7eb70e71bd0d92afb32765e5c70cc0",
+    "proof/model-decoder/check_softmax_first.py": "ba9e9911bea8c16dffb8e50a5b72b5613c00b3810717311cf104731136e1ab20",
+    "proof/model-decoder/softmax_first_vectors.py": "460f5fe3dd5e9781cda18dadf4aa9ddb60d20bd9e5bc0e9c88e9a20809120a52",
+    "proof/model-decoder/softmax_first_fixture.S": "faf2e975ea77ffc18367e80391486f59192fa46665df990aecccfeace69f7374",
+    "proof/model-decoder/norm_reference.py": "085e0f3f8a1cc009a1053c7e4e78f71e4204d0c837b2af49e1c3883e56fcb7cd",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce"
+  },
+  "tools_sha256": {
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "clang_command": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+  },
+  "whole_attention": false,
+  "whole_application": false
+}

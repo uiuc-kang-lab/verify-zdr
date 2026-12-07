@@ -1,0 +1,66 @@
+{
+  "bootstrap": {
+    "cmdline": {
+      "bytes": 119,
+      "sha256": "10e182738c73d88854c480aa22032474cfc9e82443d39ce92bf5fa1684fee68d"
+    },
+    "init": {
+      "bytes": 55152,
+      "sha256": "dc8d7211e7eb3db527b094cd9c7b21994ed697ea58cb4fdeb2bcdcad9e0d1bcd"
+    },
+    "kernel": {
+      "bytes": 7877632,
+      "sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd"
+    },
+    "nsm.ko": {
+      "bytes": 17944,
+      "sha256": "2bf0635cfb0ec8a2ef80a7e355db5174a04e86eb86eee7fb916fe182c8aeb041"
+    }
+  },
+  "controller": {
+    "certificate_sha256": "504b1709498141f681f77acb066bd13ab0c1c7d775246e1c2d199d3315f6ac2b",
+    "edges": 495,
+    "nodes": 469,
+    "verified": 6
+  },
+  "image_controls": {
+    "cmdline": "different bootstrap component: cmdline",
+    "init": "embedded digest differs: init"
+  },
+  "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+  "launch_id": "i-0db0389bf245d2b27-enc1a234cdfdc37c14",
+  "rejected_changes": [
+    "different lifecycle decision at 0x401602",
+    "different PID1 restart request",
+    "different execve request"
+  ],
+  "restart_command": 19088743,
+  "service": {
+    "bytes": 10460424,
+    "sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f"
+  },
+  "sources_sha256": {
+    "proof/nitro-bootstrap-no-restart/supervision.rs": "5dc1bc8b2113c4f671a718b6b5566af41ad4fd352546fb1b1a678d03ce877d69",
+    "proof/padded-x86-nitro/bootstrap.py": "f706b2359e3ae7907e42c3c6db8dcbf43130c73ac3f8a9379c51028d740f4783",
+    "proof/padded-x86-nitro/entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "proof/padded-x86-nitro/image-evidence.json": "09cc0e9bb2123c8413ff9606318b5523f2299d94ae2c4e7a1625388f7228130a",
+    "proof/padded-x86-nitro/replay_image.py": "512b168269195dfccfba463bb138ea86224834939cda40785a7519287dd83bcd",
+    "proof/padded-x86-nitro/session-evidence.json": "bff6326eba1acede96f69033e4425d31319babaf181810d93f858fa27507ead4",
+    "proof/padded-x86-nitro/stream_route.py": "a0767475981f7b23e88c0a046253a2c7e283ab77bda67e3b6d133b2c03833bf2",
+    "proof/padded-x86-nitro/worker-lifetime-evidence.json": "5c79fda5c3e6e3550b92d799d5250347ecb625431f39486b30f2b0eebdd50ba3",
+    "proof/padded-x86-nitro/worker_lifetime.py": "21959097456560daddc3e464d7945bab035b1332da1fe59682dfda59b35207ea",
+    "tee/release/eif_payloads.py": "8651f9133ea76187969fcba15c2a474d2a4037e6309baf46c63c023b5527201c"
+  },
+  "syscalls": {
+    "execve": 59,
+    "fork": 57,
+    "reboot": 169,
+    "wait4": 61
+  },
+  "verus_tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

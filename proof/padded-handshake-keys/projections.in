@@ -1,0 +1,17 @@
+    closed spec fn grounded(&self)->bool {
+        match self.state {
+            Stage::PendingInitiator(i)=> self.endpoint==Endpoint::Client && i.ephemeral().len()==32
+                && i.first().take(32)==P::public_model(i.ephemeral())
+                && i.chaining()==mix_key::<P>(protocol_model(),i.ephemeral(),self.session.key@),
+            Stage::NewResponder(r)=>self.endpoint==Endpoint::Server && r.private().len()==32
+                && self.session.key@==P::public_model(r.private()) && r.chaining()==protocol_model(),
+            _=>false,
+        }
+    }
+    closed spec fn permits(&self,c:Channel<P>)->bool {
+        match self.state {
+            Stage::PendingInitiator(i)=>slots(c,mix_key::<P>(i.chaining(),i.ephemeral(),c.transcript()[1].take(32)),true),
+            Stage::NewResponder(r)=> exists|e:Seq<u8>| #[trigger] server_witness(c,self.first_ck(),self.seed(),e),
+            Stage::PendingResponder(ch,_)=>c==ch,Stage::Established(ch)=>c==ch,_=>true,
+        }
+    }

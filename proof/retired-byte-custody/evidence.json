@@ -1,0 +1,89 @@
+{
+  "article_sha256": {
+    "check.py": "47e7293511627405eeefa4ee1216bc24a06336e59f924b4dcdfaa5b8d23f8da5",
+    "custody.rs": "81b7602712cd951e30b54e7ee1f395b402d31b3732f2101f66520f22a81b24f6",
+    "vectors.rs": "0ba5f9c4598765a622504f9837f4db15f254811f9fb52de613ba999987a72e51"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "parent_modules_sha256": {
+    "proof/interleaved-epoch-custody/book.rs": "b19965755322d7e1e4ec31b265078b0b423f59de219e9bac9a84d470c8894a17",
+    "proof/retired-epoch-handoff/alias.rs": "c4fa54f1ce3f210bb8b1375755a50432fb19b1ececc65700e7edcfc2dd0fa5c8",
+    "proof/retired-epoch-handoff/ledger.rs": "05cd7efbb068ec39177bf1929ea497b1302e761eafd2783ea48c5326e2f6251b",
+    "proof/retired-frame-translations/translations.rs": "297a2af7729bae1da9cc077281a44bafe88766062d6d846a91d32561e466f536",
+    "proof/retired-interval-coverage/interval.rs": "1c3fe9a1a06cce329f95d37578f69794c5c44cde4f1e6e2e8c3cfcbc2d679cf9"
+  },
+  "parents_sha256": {
+    "proof/interleaved-epoch-custody/evidence.json": "36d6910050e9d9cb61289ddcc3d17ee2c255a2ce192224424c7e09ffadc20a00",
+    "proof/retired-interval-coverage/evidence.json": "05ed91af92f099a4268a26551d040c7cc0bc0488c4bb50ef8a271e2787d5f77e"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "retired-byte-custody-v1",
+  "scope": {
+    "deployed_cancellation_or_disposal_observed": false,
+    "frame_bytes": 4096,
+    "frame_memory_indexed_by_physical_frame_and_offset": true,
+    "idle_successor_horizon_ends_at_reached_enrollment_or_transfer_on_frame": true,
+    "interval_bytes": 8168,
+    "later_numeric_lease_does_not_revive_report": true,
+    "matching_write_reallocation_final_reference_or_outside_access_revokes_old_report": true,
+    "native_successor_publication": false,
+    "physical_erasure": false,
+    "requires_faithful_complete_event_history_and_physical_frame_effects": true,
+    "requires_origin_inventory_exclusive_ownership_alias_and_dma_controls": true,
+    "unknown_event_revokes_all_reports": true,
+    "zero_at_authorized_grant_derived_from_earlier_clear": true
+  },
+  "semantic_controls": [
+    "keep_written_frame",
+    "confine_unknown_event_to_named_frame",
+    "lose_completed_clear_effect",
+    "allow_overlapping_enrollment_during_idle"
+  ],
+  "theorems": [
+    "retained",
+    "still_credited",
+    "split",
+    "remaining",
+    "grant_snapshot",
+    "grant_interval_zero",
+    "idle_after_grant",
+    "idle_trace",
+    "from_clear_through_idle"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": {
+    "overlapping_origin_revocations": 1024,
+    "partial_certificates": 512,
+    "recycled_pfn_and_lease": 2048,
+    "stopped_schedules": 14336
+  },
+  "verified": 68
+}

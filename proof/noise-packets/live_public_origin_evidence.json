@@ -1,0 +1,40 @@
+{
+  "inputs_sha256": {
+    "proof/noise-packets/check_live_public_origin.py": "81421ff884cb7b300d1321cdc16ab87100d4350b348bffe2550ae756f613e0f2",
+    "proof/noise-packets/check_live_record_origin.py": "10aa617f48da981a3c0258677786e542ae03ebd814071277211b1256a580f930",
+    "proof/noise-packets/check_public_origin.py": "91deefc916d5407198c9e78220d796d6492e3d761070722bb0a031ef60ced45e",
+    "proof/noise-packets/live_public_origin.rs": "132cc2ba407e5f1121cc6a0f1f6bac73be6a6dbe216ea647f6bf94ca82276b7f",
+    "proof/noise-packets/live_record_origin_evidence.json": "d9f2f6bd89bd9913bc682ab0cc722ed12c7bbca200dc962e2a4838d5c82f20ff",
+    "proof/noise-packets/public_origin_evidence.json": "19aa4881739ef587b18ba19ac790684bf239c3d3665276b3fc20c49e3127fcb9"
+  },
+  "semantic_controls": {
+    "hide_public_verdict": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "SharedConversations::public_receive_origin"
+    },
+    "ignore_current_wire": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "public_prefix_suffices"
+    },
+    "ignore_order_and_public_address": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "SharedConversations::classify_enrolled_open"
+    },
+    "treat_duplicate_emissions_as_a_foreign_open": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "SharedConversations::classify_enrolled_open"
+    },
+    "treat_every_local_send_as_faithful": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "SharedConversations::classify_enrolled_open"
+    }
+  },
+  "strict_boundary": 708,
+  "strict_joined_scheduler": 284,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

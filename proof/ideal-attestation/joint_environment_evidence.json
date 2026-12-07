@@ -1,0 +1,55 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_joint_environment.py": "38af7821543668cfe1be244265a4ec4794e91c4314f78c6cd6cb8a18fcfd707c",
+    "proof/ideal-attestation/continuation-evidence.json": "3f19267649230fc16aa7498d56053f5d0fbad684a786aa0d2db5567e24ebbb63",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "schema": 1,
+  "semantic_mutations": {
+    "charge_no_local_failure": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "joint_routing::routed_environment_bound"
+    },
+    "drop_private_agreement": {
+      "diagnostic": "assertion failed",
+      "theorem": "joint_routing::private_requires_local_failure"
+    },
+    "expose_private_delivery_count": {
+      "diagnostic": "assertion failed",
+      "theorem": "host_prefix_equal"
+    },
+    "ignore_private_disagreement": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "exact_first"
+    },
+    "ignore_recipient_in_followup": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "later_public_disclosure"
+    },
+    "lose_actual_ticket_weight": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "weighted_push"
+    },
+    "omit_private_mass": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "joint_bound"
+    },
+    "omit_public_mass": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "joint_bound"
+    },
+    "suppress_functionality_answer": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "simulator_inputs"
+    }
+  },
+  "strict_joint_and_finite_law": 34,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

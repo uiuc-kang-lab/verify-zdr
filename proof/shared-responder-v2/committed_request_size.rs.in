@@ -1,0 +1,15 @@
+verus! {
+/// The visible header follows this arm's actual earlier request packet. The
+/// private request length can be used in the comparison precisely when these
+/// two lengths agree.
+pub proof fn committed_request_size(p:HeaderSizing)
+    requires p.checked(),p.source().is_some(),
+    ensures ({
+        let o=p.source().unwrap().0;
+        let n=confined_boundary::offer::word(p.history().1.unwrap()@,0);
+        &&& n==o.request_packet().len()+16
+        &&& n==o.prediction().size(Role::Request,o.ep().request)+16
+        &&& (n==o.request().len()+16)==(o.request_packet().len()==o.request().len())
+    }),
+{}
+}

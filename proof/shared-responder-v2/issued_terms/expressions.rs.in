@@ -1,0 +1,53 @@
+pub open spec fn process1<K:nk::Primitives>(v_key_hash:Seq<u8>,v_prologue:Seq<u8>,v_S_r_priv:Seq<u8>,v_S_r_pub:Seq<u8>,v_E_i_pub_rcvd:Seq<u8>,v_payload1_enc_rcvd:Seq<u8>)
+    -> Option<(Seq<u8>,Seq<u8>,Seq<u8>)> {
+    let v_H_r1=@first_h1@;
+    let v_H_r2=@first_h2@;
+    let v_es_r=@first_es@;
+    if zero(@first_z@) {None} else {
+        let (v_ck_r1,v_k_r2)=@first_prf@;
+        match @first_open@ {
+            Some(v_payload1_rcvd)=>{
+                let v_H_r3=@first_h3@;
+                if @first_p@==Seq::empty() {@first_ok@} else {None}
+            },
+            None=>None,
+        }
+    }
+}
+
+pub open spec fn prepare2<K:nk::Primitives>(v_key_hash:Seq<u8>,v_E_i_pub_rcvd:Seq<u8>,v_H_r3:Seq<u8>,v_ck_r1:Seq<u8>,v_payload2:Seq<u8>,v_E_r_priv:Seq<u8>)
+    -> Option<(Seq<u8>,Seq<u8>,Seq<u8>,Seq<u8>,Seq<u8>,Seq<u8>)> {
+    let v_E_r_pub=@second_pk@;
+    let v_ee_r=@second_ee@;
+    if zero(@second_z@) {None} else {
+        let v_H_r4=@second_h4@;
+        let (v_ck_r2,v_k_r4)=@second_prf@;
+        let v_payload2_enc=@second_enc@;
+        let v_H_r5=@second_h5@;
+        let (v_T_r_recv,v_T_r_send)=@second_split@;
+        @second_ok@
+    }
+}
+
+pub open spec fn responder<K:nk::Primitives>(used:bool,member:bool,v_key_hash:Seq<u8>,v_prologue:Seq<u8>,
+    v_S_r_priv:Seq<u8>,v_S_r_pub:Seq<u8>,v_E_i_pub_rcvd:Seq<u8>,v_payload1_enc_rcvd:Seq<u8>,fresh:Seq<u8>)->Option<Tuple> {
+    if used {None} else {
+        let v_payload2=@role_p2@;
+        match @role_p1@ {
+            None=>None,
+            Some((v_H_r3,v_ck_r1,v_payload1_rcvd))=>match @role_prep@ {
+                None=>None,
+                Some((v_E_r_priv,v_E_r_pub_sent,v_T_r_recv,v_T_r_send,v_H_r5,v_payload2_enc))=>
+                    if !member {Some(Tuple{point:@role_ep@,tag:@role_ec@,status:@role_es@,frame:@role_ef@})}
+                    else {Some(Tuple{point:@role_hp@,tag:@role_hc@,status:@role_hs@,frame:@role_hf@})},
+            },
+        }
+    }
+}
+
+
+/// The conditional context body creates the static key before computing its attested prologue.
+pub open spec fn context<K:nk::Primitives,S:server::Primitives>(stat:Seq<u8>,challenge:Seq<u8>,deployment_fields:Seq<u8>)->(Seq<u8>,Seq<u8>) {
+    let public=@enrol_pk@;
+    (public,@enrol_binding@)
+}

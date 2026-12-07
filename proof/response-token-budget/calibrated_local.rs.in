@@ -1,0 +1,33 @@
+// Both schedules get the same public histogram and words before session setup.
+const WORDS_BY_SOCKET: [u16; 2] = [21845, 0];
+const SCHEDULES: [(bool, [u16; 2]); 2] = [
+    (false, WORDS_BY_SOCKET),
+    (true, WORDS_BY_SOCKET),
+];
+
+fn calibrated_policy(support: &Support) -> Policy<'_> {
+    const ELIGIBLE: usize = 93;
+    const RESPONSE_CAP: u32 = 61440;
+    const COUNTS: [u32; ELIGIBLE] = {
+        let mut counts = [0; ELIGIBLE];
+        counts[0] = 1;
+        counts[5] = 2;
+        counts
+    };
+    assert_eq!(support.count(RESPONSE_CAP), ELIGIBLE);
+    let policy = response_token_budget::calibrated::install(support, RESPONSE_CAP, &COUNTS)
+        .expect("complete nonempty public histogram");
+    let mut word_counts = [0u32; ELIGIBLE];
+    for word in u16::MIN..=u16::MAX {
+        let rank = policy.rank(word);
+        assert_eq!(rank, if word < WORDS_BY_SOCKET[0] { 0 } else { 5 });
+        word_counts[rank] += 1;
+    }
+    for (rank, observed) in word_counts.iter().enumerate() {
+        assert_eq!(policy.words(rank), *observed);
+    }
+    assert_eq!((word_counts[0], word_counts[5]), (21845, 43691));
+    println!("public_histogram=[(0, 1), (5, 2)] eligible={} rank0_words={} rank5_words={} words_by_socket={:?}",
+             ELIGIBLE, word_counts[0], word_counts[5], WORDS_BY_SOCKET);
+    policy
+}

@@ -1,0 +1,16 @@
+# Generating the client's public receipt from response fragments
+
+On a single post-request connection, the observer can construct every reached receipt octet from response bytes already observed and the public receipt attempt and accepted length. A retained instance accepts the original four-byte big-endian response length in fragments, then consumes at most that many ciphertext bytes. Extra input in the same buffer remains available to its caller. The candidate admits lengths 26 through 61,466 for this receipt path. A shorter or incomplete input gives it no receipt. [Protocol source](../../tee/boundary/src/effects.rs) · [Incremental implementation](receipt.rs)
+
+A call supplies the cumulative accepted receipt length, between zero and 36. An unattempted, premature, backwards or out-of-range publication leaves the instance intact. Repeating a cut returns an empty suffix. Through byte four, all output is the public length header and the candidate makes zero hash calls. The first accepted cut beyond four calls the selected hash on the complete response ciphertext body. The same instance caches that digest through all later cuts. It holds at most one bounded response body, a digest and the frame metadata, apart from allocator capacity, the returned fragment and the hash implementation's workspace.
+
+For an original checked client request report with an attempted receipt, the source theorem identifies any such generated slice with the corresponding portion of the client's actual writes after its encrypted request. This uses the original framing, receipt reconstruction and hash contract. It requires the same connection, observed response body and a cut within the accepted source bytes. A deployment must establish the relationship between the sender's accepted writes and the receiver's actual reads under its schedule. Receipt occurrence and lengths come from the permitted projection. The generator still requires the earlier encrypted response and the correct public scheduling events. The SHA-256 evaluation is deterministic and carries a computation cost. [Source report and prior reconstruction](../../tee/boundary/src/receipt_gate.rs) · [Endpoint correspondence](../duplex-application-response/README.md)
+
+## Replay
+
+The executable check withholds every expected receipt byte. Its inputs are time-ordered per-lane response fragments, receipt read lengths, and neutral events from the archived paired ARM64 client executions. It checks its output against every observed receipt byte, both lanes and every stopping prefix, including a sibling that completes while the other response is one byte short. Availability reports and peer EOF publish no receipt octets. Each replay puts an invalid command immediately beyond its stop. Boundary fixtures also check coalesced frame tails, repeated cuts, malformed headers and the maximum length. A standard host OpenSSL SHA-256 call supplies the compiled test provider. Both reference services share the selected client. The six post-approval acquisitions in the parent article provide the native observations. This replay supplies no fresh measurements, Nitro approval or probability law. [Archived native socket records](../paired-socket-prefix-projection/README.md) · [Verification receipt](evidence.json)
+
+```sh
+source scripts/env.sh
+python3 -B proof/public-response-receipt/check.py --check
+```

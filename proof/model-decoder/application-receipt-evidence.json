@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "proof_source_revision": "21a53f456bc4ab12df39c709659d6585df66536b",
+  "predecessor": {
+    "path": "proof/model-decoder/application-result-evidence.json",
+    "sha256": "be7dffc8a8f734c1ba06d4d4ac9bf01a032fd5a54d9c8d7ce922205b03a4607c",
+    "verified_inputs": 418,
+    "images": {
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    }
+  },
+  "strict_and_controls": {
+    "strict": {
+      "confined_inference": {
+        "verified": 521,
+        "errors": 0
+      },
+      "confined_boundary": {
+        "verified": 682,
+        "errors": 0
+      },
+      "confined_producer": {
+        "verified": 22,
+        "errors": 0
+      }
+    },
+    "rejected_controls": {
+      "skip_packet_origin": {
+        "verified": 1,
+        "errors": 1
+      },
+      "accept_another_server_input": {
+        "verified": 1,
+        "errors": 1
+      },
+      "hash_opened_plaintext": {
+        "verified": 1,
+        "errors": 1
+      },
+      "assume_completed_socket_write": {
+        "verified": 1,
+        "errors": 1
+      },
+      "discard_origin_failure_mass": {
+        "verified": 1,
+        "errors": 1
+      }
+    }
+  },
+  "source_report_sha256": "77642e34e9d06e477cfd00020a166270c7efcabbe028d678a07f76634317493e",
+  "proof_inputs_sha256": {
+    "proof/model-decoder/application_receipt.rs": "861175a856f32c248199b26251b6128cb14a919824eb075a5f8037e7f470f8ed",
+    "proof/model-decoder/check_application_receipt.py": "a4769ce8c3cd82c3c98ef5fe55b417fab3974bb6a30685f300d3c315ae982dbd",
+    "proof/model-decoder/check_application_source.py": "ebb7655b1da395472fddd0e3f6e8169e93c667d1c47ff0ac9b4f56c8ca1f559d",
+    "proof/model-decoder/application_record.rs": "f5b16bccb23e3e28a54e407e38188517f25820719e5d48091e3ed990387abd3f",
+    "proof/model-decoder/application_text.rs": "dd3374817fc9d62c380990b4963331bd61625682c7b83667cef6d35be5e72d8e",
+    "tee/producer/src/client_receipt.rs": "92b3ca0fb8e8631a19ddb179bf0c683e54d3f85320768ba88f28cb66e1a45fb9",
+    "tee/producer/src/lib.rs": "c3dba1ced2603b4c436ef08fa3b10f34591a958f59101e5a2e7491618342f179",
+    "tee/producer/src/service.rs": "583cce317c99b49c1118c63db0b6182e27b559ea72bbfa215a4c6f6453b94e4f",
+    "tee/boundary/src/receipt_channel_trace.rs": "a3b52a47378b8b1f1885ef98e2ca02b0de2d6b06334f6a1b8c20aaaf76393171",
+    "tee/boundary/src/receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "tee/boundary/src/receipt_experiment.rs": "125100c94e475deebf44852ed5e16738ec311b3be78e0e5b5d3e89ab1e1e0b45",
+    "tee/boundary/src/receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "tee/boundary/src/receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "tee/boundary/src/receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/transcript.rs": "ffb4815d2614cfb82217b5cbd811cf5e181fbd12c25708080453cc491aa9f9a7",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b"
+  },
+  "tools_sha256": {
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e"
+  },
+  "scope": "Private successful client opening and attempted/partial receipt for matched responder origin. Weighted mass of incorrect eligible visits is at most the origin-failure mass. No numerical origin-failure or privacy-game bound."
+}

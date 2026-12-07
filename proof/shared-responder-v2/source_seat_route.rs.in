@@ -1,0 +1,20 @@
+verus!{
+impl<'m,'w,P:server::Primitives,D:Digest> Writing<Profile<'m,'w,P,D>> {
+    pub fn certificate_owner<'run,K:nk::Primitives,S:server::Primitives<Handshake=nk::Handshake<K>>,F:WorkerHandler>(
+        &self,ctx:usize,certificate:&confined_boundary::effects::measured_prelude::owned::SourceAuthorized<'run,S,K,F>,
+    )->(out:Option<Label>)
+        ensures ({
+            let v=certificate.finished();let w=v.worker();
+            out==match self.epoch(){
+                Some(e) if v.address().0==ctx && !w.consumed() && w.channel().session()==Profile::<P,D>::issued(e).session()
+                    && w.channel().transcript()==seq![self.material().first@,self.material().second@]=>Some(w.who()),
+                _=>None,
+            }
+        }),
+    {
+        let issued=match self.epoch.as_ref()? {Prepared::Standard(x)=>x,Prepared::WithModel(m)=>m.issued_ref()};
+        let (first,second)=self.pending.flights();
+        certificate.socket_identity(ctx,issued.public_session(),&first,&second)
+    }
+}
+}

@@ -1,0 +1,8 @@
+fn lend_issuer<'run,'held>(&'held mut self,factory:owned::SourceFactory<'run>)
+    ->(parts:IssuerParts<'run,'held,A,S,K,F>)
+    ensures parts.roster()==old(self).roster,parts.returned_roster()==final(self).roster,
+        parts.rows()==old(self).rows(),parts.returned_rows()==final(self).rows(),
+        parts.application()==old(self).application(),parts.returned_app()==final(self).application(),
+{
+    IssuerParts{source:factory.borrow_roster(&mut self.roster),app:&mut self.app,rows:&mut self.rows}
+}

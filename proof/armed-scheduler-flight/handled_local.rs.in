@@ -1,0 +1,32 @@
+struct HashModel;
+impl public_external::application_lane::Digest for HashModel {
+    fn digest(bytes:&[u8])->[u8;32] {hash(bytes)}
+}
+struct MustStayIdle;
+impl confined_boundary::composition::Handler for MustStayIdle {
+    fn invoke(&mut self,_:&[u8],_:&mut[u8])->confined_boundary::Completion {panic!("malformed request reached handler")}
+}
+fn main(){
+    let weights=std::fs::read(std::env::args_os().nth(1).unwrap()).unwrap();
+    let expected=approved_first::selected_worker::MODEL_SHA256;
+    let model=public_external::PublicModel::<HashModel>::checked(&weights,expected).unwrap();
+    let mut d=[[7u8;32];4];d[1]=expected;d[3]=hash(&preimage::configuration(16392,61440));
+    let policy=||policy::Policy{platform:b"local",measurement:b"fixture",deployment:&d};
+    let mut issuer=Issuer{generated:0};
+    let route=||run_custody::Profile::<Issuer,HashModel>::new(d,&model);
+    let malformed=approved_first::join::connect(&mut Fixture{accept:true},&mut issuer,route(),policy(),[9;32],16392,61440).unwrap();
+    assert!(malformed.handle(vec![99;12],&mut MustStayIdle).is_none());
+    let joined=approved_first::join::connect(&mut Fixture{accept:true},&mut issuer,route(),policy(),[10;32],16392,61440).unwrap();
+    let mut cache=vec![0;28*2048*2048];let mut template=vec![0;32768];let mut prompt_tokens=vec![0;4096];
+    let mut generated=vec![0;256];let mut scratch=vec![0;32768];let mut normalized=vec![0;32768];
+    let mut logits=vec![0.;confined_inference::qwen3::VOCAB];
+    let buffers=confined_inference::text::Buffers{template:&mut template,prompt_tokens:&mut prompt_tokens,
+        generated_tokens:&mut generated,tokenizer_scratch:&mut scratch,normalized:&mut normalized,logits:&mut logits};
+    let request=[&[1u8][..],&[0;8],b"ZNR1",&2u32.to_be_bytes(),b"hello"].concat();
+    let response=[&[2u8][..],&[0;8],&[0],b"Hello!"].concat();
+    let end=joined.infer(request.clone(),&weights,&mut cache,buffers,||false).unwrap();
+    assert_eq!(end.opened_request,request);assert_eq!(end.opened_response,response);
+    assert_eq!(end.request.len(),38);assert_eq!(end.response.len(),32);
+    assert_eq!(end.receipt,hash(&end.response));assert_eq!(issuer.generated,2);
+    println!("malformed_invocations=0 selected=Qwen3 prompt=hello tokens=2 opened=Hello! request_cipher_bytes=38 response_cipher_bytes=32 matched_receipt=true");
+}

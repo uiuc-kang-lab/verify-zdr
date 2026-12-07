@@ -1,0 +1,30 @@
+verus! {
+impl<'b> Registered<'b>{
+    /// Install the old receipt by exercising this service's live registrar grant.
+    pub fn finish_original<G:TrafficOracle,P:PublicProjection,D:Digest,X:Primitives,A:Handler>(
+        &self,ledger:&mut Ledger<'b,G,P,D,X,A>,
+    )->(origin:Ghost<Option<mixed_receipt::receipt_origin::ReceiptOrigin>>)
+        where G::Reply:SecondReply,
+        requires self.valid(),old(ledger).valid(),
+        ensures final(ledger).valid(),final(ledger).log()==old(ledger).log(),
+            !old(ledger).base().matches(self.grant()) ==> *final(ledger)==*old(ledger),
+            origin@.is_some()==(old(ledger).base().matches(self.grant()) &&
+                mixed_receipt::receipt_origin::installs(*old(ledger),*final(ledger),self.grant().seat())),
+            origin@ matches Some(o) ==> ({
+                let g=self.grant();let prior=old(ledger).base().view().at(g.seat());
+                let next=final(ledger).base().view().at(g.seat());let event=next.applications().last();
+                &&& o.seat()==g.seat() && o.endpoint()==self.identity().address() && o.endpoint()==g.address()
+                &&& o.query_context()==o.endpoint().1 && o.framed()
+                &&& o.wire()==next.receipt_wire() && o.ciphertext()==prior.prefix(application_scheduler::application_lane::Side::Client).skip(4)
+                &&& next.applications()==prior.applications().push(event)
+                &&& event.0.channel==application_scheduler::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver::Input::InitiatorReceive
+                &&& event.0.session==o.endpoint().0 && event.0.context==o.query_context()
+                &&& event.1 matches application_scheduler::flight_sessions::In::ReceiveResponse(v) && v@==o.ciphertext()
+                &&& event.2==application_scheduler::flight_sessions::Out::Receipt(o.digest())
+            }),
+    {
+        if !ledger.owns_receipt(&self.service){return Ghost(None);}
+        mixed_receipt::receipt_origin::finish(ledger,self.wire)
+    }
+}
+}

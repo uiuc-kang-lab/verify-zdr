@@ -1,0 +1,211 @@
+{
+  "claim": "Sharp variation of the complete normalized restricted issuer log equals the sum of the stop/next-claim and reached-return refinement charges.",
+  "controls": {
+    "charge_an_unreached_query": "postcondition not satisfied",
+    "charge_duplicate_atoms": "postcondition not satisfied",
+    "drop_malformed_status": "postcondition not satisfied",
+    "drop_return_loss": "assertion failed",
+    "drop_schedule_loss": "assertion failed",
+    "lose_negative_refinement": "postcondition not satisfied",
+    "reset_hidden_issuer": "postcondition not satisfied"
+  },
+  "inputs_sha256": {
+    "proof/application-issuance-coupling/check_coupling.py": "c807ae4a53c382e5fbeed599e3168c5a4783a61ba2937acf9d2d1b99c74c453e",
+    "proof/application-issuance-coupling/examples.py": "08f475a61c9969db4f6f2717368236081e65659a3ff05ce785501f07a0a0ff5c",
+    "proof/application-issuance-coupling/issuer.rs": "f471a8079e93342c4500a4350641abdd8c32dcb18a5cfbd71eb3f69673241d12",
+    "proof/application-issuance-coupling/law.rs": "35ba8eaa081971a840fd9df32901e6deb3617cca489c16df80a12e5c907d6784",
+    "proof/application-issuance-refinement/check_issuance.py": "d52e2086066201b52254467998e8c11e2ae9b33e7fbf3315edb32a50d2734c1f",
+    "proof/application-issuance-refinement/refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a"
+  },
+  "parents_sha256": {
+    "proof/application-issuance-refinement/evidence.json": "10aa203777f671ec8335ce6514e5ae936338d3eebdd87de08aa6e27f8574dc0a",
+    "proof/ideal-attestation/header_overlap_evidence.json": "786a693cc6e003fe82353e58fd4d3be3a1cfa96a0528f6e2d913b559f8e06706"
+  },
+  "regressions": {
+    "exhaustive_pairs": 1024,
+    "synthetic_named_cases": {
+      "different_conditional_feedback_zero_increment": {
+        "by_depth": [
+          [
+            0,
+            72
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "choice": 0,
+        "feedback": 72,
+        "left_mass": 12,
+        "overlap": 72,
+        "right_mass": 12,
+        "variation_numerator": 72
+      },
+      "empty": {
+        "by_depth": [],
+        "choice": 0,
+        "feedback": 0,
+        "left_mass": 0,
+        "overlap": 0,
+        "right_mass": 0,
+        "variation_numerator": 0
+      },
+      "identical_per_round_marginals_disjoint_logs": {
+        "by_depth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "choice": 0,
+        "feedback": 4,
+        "left_mass": 2,
+        "overlap": 0,
+        "right_mass": 2,
+        "variation_numerator": 4
+      },
+      "only_next_claim_differs": {
+        "by_depth": [
+          [
+            0,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ],
+        "choice": 15,
+        "feedback": 0,
+        "left_mass": 3,
+        "overlap": 0,
+        "right_mass": 5,
+        "variation_numerator": 15
+      },
+      "policy_changes_with_replies": {
+        "by_depth": [
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "choice": 0,
+        "feedback": 12,
+        "left_mass": 4,
+        "overlap": 4,
+        "right_mass": 4,
+        "variation_numerator": 12
+      },
+      "same_law_different_weights": {
+        "by_depth": [
+          [
+            0,
+            0
+          ]
+        ],
+        "choice": 0,
+        "feedback": 0,
+        "left_mass": 4,
+        "overlap": 72,
+        "right_mass": 18,
+        "variation_numerator": 0
+      },
+      "stop_after_shared_prefix": {
+        "by_depth": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "choice": 8,
+        "feedback": 0,
+        "left_mass": 4,
+        "overlap": 8,
+        "right_mass": 4,
+        "variation_numerator": 8
+      },
+      "unequal_returns_shared_schedule": {
+        "by_depth": [
+          [
+            0,
+            8
+          ]
+        ],
+        "choice": 0,
+        "feedback": 8,
+        "left_mass": 4,
+        "overlap": 8,
+        "right_mass": 4,
+        "variation_numerator": 8
+      },
+      "zero_weights_long_paths": {
+        "by_depth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "choice": 0,
+        "feedback": 0,
+        "left_mass": 0,
+        "overlap": 0,
+        "right_mass": 4,
+        "variation_numerator": 0
+      }
+    }
+  },
+  "result": "The bound is attained by a Boolean observer of the original visible operations. No paired histories or pointwise feedback equality are required.",
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "staged_sources_sha256": {
+    "header_public_groups.rs": "4d719d5a7d293ef2d12a1e247b708a7628918de9dca3aeff0a9d4f90ad160216",
+    "issuer.rs": "f471a8079e93342c4500a4350641abdd8c32dcb18a5cfbd71eb3f69673241d12",
+    "issuer_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "law.rs": "35ba8eaa081971a840fd9df32901e6deb3617cca489c16df80a12e5c907d6784",
+    "refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482"
+  },
+  "strict_join": 628,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

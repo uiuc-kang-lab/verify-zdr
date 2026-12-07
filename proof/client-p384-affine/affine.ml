@@ -1,0 +1,52 @@
+let P384_FIELD_INVERSE = prove
+ (`!s. 0 < s /\ s < p_384
+       ==> s EXP (p_384 - 2) MOD p_384 = inverse_mod p_384 s`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `coprime(s,p_384)` ASSUME_TAC THENL
+   [MATCH_MP_TAC PRIME_COPRIME_LT THEN ASM_REWRITE_TAC[PRIME_P384]; ALL_TAC] THEN
+  SUBGOAL_THEN `(s * s EXP (p_384 - 2) == 1) (mod p_384)` ASSUME_TAC THENL
+   [SUBGOAL_THEN `s * s EXP (p_384 - 2) = s EXP (p_384 - 1)` SUBST1_TAC THENL
+     [SUBGOAL_THEN `p_384 - 1 = SUC(p_384 - 2)` SUBST1_TAC THENL
+       [REWRITE_TAC[p_384] THEN CONV_TAC NUM_REDUCE_CONV; REWRITE_TAC[EXP]];
+      ASM_SIMP_TAC[FERMAT_LITTLE_PRIME; PRIME_P384]];
+    CONV_TAC SYM_CONV THEN MATCH_MP_TAC INVERSE_MOD_UNIQUE THEN
+    REPEAT CONJ_TAC THENL
+     [UNDISCH_TAC `(s * s EXP (p_384 - 2) == 1) (mod p_384)` THEN
+      REWRITE_TAC[CONG; MOD_MULT_RMOD];
+      MATCH_MP_TAC LT_IMP_LE THEN REWRITE_TAC[MOD_LT_EQ] THEN
+      REWRITE_TAC[p_384] THEN CONV_TAC NUM_REDUCE_CONV;
+      REWRITE_TAC[p_384] THEN CONV_TAC NUM_REDUCE_CONV]]);;
+
+
+let P384_MONT_UNIT = prove
+ (`(2 EXP 384 * inverse_mod p_384 (2 EXP 384)) MOD p_384 = 1`,
+  MP_TAC(SPECL [`p_384`;`2 EXP 384`] INVERSE_MOD_RMUL) THEN
+  REWRITE_TAC[COPRIME_REXP;COPRIME_2;CONG;p_384] THEN CONV_TAC NUM_REDUCE_CONV);;
+
+let P384_MONT_PRODUCT = prove
+ (`!x y. (((x * 2 EXP 384) MOD p_384) * y * inverse_mod p_384 (2 EXP 384)) MOD p_384 =
+         (x * y) MOD p_384`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[MOD_MULT_LMOD] THEN
+  ONCE_REWRITE_TAC[ARITH_RULE `(x * r) * y * i = (x * y) * (r * i)`] THEN
+  GEN_REWRITE_TAC LAND_CONV [GSYM MOD_MULT_RMOD] THEN
+  REWRITE_TAC[P384_MONT_UNIT;MULT_CLAUSES]);;
+
+let P384_MONT_DECODE = prove
+ (`!x. x < p_384 ==> (((x * 2 EXP 384) MOD p_384) * inverse_mod p_384 (2 EXP 384)) MOD p_384 = x`,
+  REPEAT STRIP_TAC THEN MP_TAC(SPECL [`x:num`;`1`] P384_MONT_PRODUCT) THEN
+  ASM_SIMP_TAC[MULT_CLAUSES;MOD_LT]);;
+
+let P384_PROJECTIVE_X = prove
+ (`!x z. 0 < z /\ z < p_384
+      ==> let i = z EXP (p_384 - 2) MOD p_384 in
+          let s = (i EXP 2) MOD p_384 in
+          let out = (((x * 2 EXP 384) MOD p_384) * s * inverse_mod p_384 (2 EXP 384)) MOD p_384 in
+          out = (x * (inverse_mod p_384 z) EXP 2) MOD p_384 /\ out < p_384`,
+  REPEAT STRIP_TAC THEN REWRITE_TAC[LET_DEF; LET_END_DEF] THEN
+  ASM_SIMP_TAC[P384_FIELD_INVERSE; P384_MONT_UNIT; P384_MONT_PRODUCT; MOD_MULT_RMOD] THEN
+  REWRITE_TAC[MOD_LT_EQ_LT;p_384] THEN CONV_TAC NUM_REDUCE_CONV);;
+
+Hol_lib.check_axioms ();;
+List.iter (fun th -> if hyp th <> [] || frees(concl th) <> [] then failwith "unexpected hypothesis"; print_thm th)
+  [P384_FIELD_INVERSE; P384_MONT_UNIT; P384_MONT_PRODUCT; P384_MONT_DECODE; P384_PROJECTIVE_X];;
+print_endline "P384_AFFINE_X_CLOSED";;

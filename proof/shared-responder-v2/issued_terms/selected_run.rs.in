@@ -1,0 +1,61 @@
+
+// The actual last raw row and selected profile carried by the integrated comparison.
+pub mod selected_run {
+use super::{faithful,game_call,previously_published,replied_row,Activation};
+use anonymous_responder_link as link;
+use confined_boundary::{client,composition::Transport,effects::{self,measured_prelude::owned},noise_nk as nk,preimage,server};
+use issued_outputs::{RawPort,first_publications::History,prior_membership::PublicProjection};
+use issued_outputs::issuer_mailbox::issuer_replies::classified_reply::deferred_delivery::ExternalWrite;
+use owned_application::selected_producer::Selected;
+use public_external::application_lane::Digest;
+use run_custody::{ModelSlot,Profile,Run};
+use vstd::prelude::*;
+
+verus! {
+/// Proves the matching argument of the concrete J comparison from the received game tuple.
+/// The two sides retain their own state; the activation, publication index and scalar pairing
+/// enter this proof as witnesses. No secret material is delivered through a new runtime method.
+pub proof fn compare_input<'a,'b,'r,'m,'w,K:nk::Primitives,S:server::Primitives<Handshake=nk::Handshake<K>>,
+    C:client::Primitives,F:FnMut()->bool,L:FnMut()->bool,G:RawPort,D:Digest,P:PublicProjection>(
+    run:&Run<G,Profile<'m,'w,S,D>>,x:&ExternalWrite<'r,S,K,Selected<'b,C,L>>,
+    v:&ModelSlot<'m,'w,D,K,Selected<'a,C,F>>,ctx:usize,first:[u8;48],a:Activation,past:&History,
+)
+    requires ({
+        let w=x.source();let c=w.worker().channel();let e=v.profile.epoch();let row=run.raw().last();
+        &&& run.valid() && run_custody::released(row,ctx,first,v.record.slot().material())
+        &&& link::prior_offer(run.raw(),v.profile) && link::offered(run.raw(),v.profile,w.original().encoded())
+        &&& e.valid::<S>() && e.context()==ctx && w.first()==first && w.address().0==ctx
+        &&& owned::source_record::<S,K,Selected<'b,C,L>>(w.original(),w.worker(),w.first(),w.flight())
+        &&& a.context==ctx && a.challenge==e.challenge()@ && a.challenge==w.original().origin().0@
+        &&& a.deployment_fields==e.offer().subrange(36,164)
+        &&& c.responder_coins()==Some((a.static_coin,a.ephemeral_coin))
+        &&& past.valid() && past.events()==run.relay().oracle().events().drop_last()
+        &&& !a.used && !previously_published::<P>(*past,ctx,first)
+        &&& faithful(game_call::<K,S,P>(a,*past,first),row.1)
+    }),
+    ensures ({
+        let c=x.source().worker().channel();let m=v.record.slot().material();
+        &&& link::matching(run.raw().last(),c)
+        &&& m.receive@==c.receive_key() && m.send@==c.send_key() && m.second@==c.transcript()[1]
+        &&& m.second@==x.source().flight()
+    }),
+{
+    let w=x.source();let original=w.original();let c=w.worker().channel();let e=v.profile.epoch();
+    let row=run.raw().last();let (nonce,depl,_,_)=original.origin();
+    assert(run.raw()[e.at() as int]==e.exchange());
+    assert(e.offer()==original.encoded());
+    assert((effects::frame(nonce@)+effects::frame(first@)).skip(4).take(32) =~= nonce@);
+    assert(preimage::deployment_input(&depl) =~= preimage::DEPLOYMENT@+e.offer().subrange(36,164));
+    assert(e.session().key@ == c.session().key@);
+    let k=e.session().key@;
+    let d=preimage::deployment_input(&depl);
+    let pre=preimage::BINDING@+preimage::NOISE@+a.challenge+k+S::digest(d)@;
+    assert(e.session().binding==S::digest(pre));
+    assert(c.session().binding==S::digest(pre));
+    assert(e.session().key =~= c.session().key);
+    assert(e.session() == c.session());
+    replied_row::<K,S,P>(c,e,a,*past,row,first);
+    link::keys(row,ctx,first,v.record.slot().material(),c);
+}
+}
+}

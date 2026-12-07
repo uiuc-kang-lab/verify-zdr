@@ -1,0 +1,51 @@
+{
+  "architecture": "x86_64",
+  "archived_parent_relay_has_duplex_copy": true,
+  "inputs_sha256": {
+    "proof/padded-native-upstream-relay-custody/guard.py": "e6ef57777c5a8bf4cc63a9d8badbcba791007397cc8037b6228d14ca56943c73",
+    "proof/padded-native-v2-serial-capture/capture.py": "3fadca6fa1a165118b9e5f9ded7a97762d183b557e65ce7fe2f6d3c5d98eb5ee",
+    "proof/padded-native-v2-serial-qualification/qualify.py": "28881b43fea756527a5a66f51a490731097dd78ddbf1bd321b2e5c8721bc71dc",
+    "proof/padded-native-v2-serial-return-source/project.py": "caae72d69327b0dc4f0f6b95ff84af674d7d77d624a0f993f4351ba332ff75e6",
+    "proof/padded-native-v2-serial-stop-projection/verify.py": "e7e6609e1a6de8b352522345de0d7c06765bdda84e336ac352a4f6c300dd9caf",
+    "proof/padded-native-vsock-peer-custody/peer.py": "89536c6ee077aa76fdb52b8f091fd18e353cc19d79bab70bc2ef66042b2fe656",
+    "proof/padded-v2-fixed-profile/evidence.json": "9f61e8148fce940463cbeb7d9992e5f00b07a9e8d214ecafe884604541893895",
+    "proof/padded-v2-serial-schedule/evidence.json": "386fde5e2c76b6028961243a5b3a28f7525f1e7f4e0b7af52eff11614d569631",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd",
+    "tee/release/serial_v2_schedule.py": "43a6e470fab12765cb2011fca52f3f5fb5595251932c8f6ae922fe32b0586f57",
+    "tee/release/serial_v2_sockets.py": "636a66d2f0d1b16220a5c37ebefcce5fb4a50e94727a0d7553cdeb8c74b79f3b"
+  },
+  "qualification_scope": {
+    "boundary_failure": "retire_session",
+    "boundary_interruption": "retire_session",
+    "earlier_observations": "retain_actual_visible_prefix",
+    "enrolled_sessions_per_run": 1,
+    "internal_restarts": "accounted_for_in_native_observation_laws",
+    "outstanding_boundary_operations": 1,
+    "socket_ownership": "both_enrolled_legs_use_the_same_gate",
+    "while_pending": [
+      "inspect_same_invocation",
+      "stop",
+      "return_same_invocation"
+    ]
+  },
+  "requires_exclusive_trusted_gate": true,
+  "requires_independent_serial_witness": true,
+  "selected_fixed_profile": {
+    "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+    "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+    "model": {
+      "bytes": 1192099840,
+      "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    },
+    "pcrs": {
+      "PCR0": "841634d287c88be6a167f6f122650d31caea8672110d8ee64f5c230b54a9c6d4c486b63cd1d698fad3da9e7cc41473e2",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "5c52ef048749ca785dc401a0cb9f97c1eab976d5fc766a1ac122b2dfb7e1d378240b7a4a27c42ff7e1f4fc7d95fe5b7e"
+    },
+    "policy_sha256": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "relay_sha256": "a203815c78d082515948ea750b3e5cef54b19452a7009407c916d8ce88e871c6",
+    "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f",
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a"
+  },
+  "status": "serial_boundary_replay_requires_release_qualification"
+}

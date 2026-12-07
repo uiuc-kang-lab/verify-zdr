@@ -1,0 +1,71 @@
+{
+  "checker_sha256": "5b1d4e3d7a02c2f9232d1ad1b009331f6b5e1390cd95d21fc20b6c0759b7b988",
+  "domain": "At the linked application PCs, separate live stack and input regions outside either code image, arbitrary receive key and nonce, arbitrary tag values under equality or inequality.",
+  "identical_checked_slices": {
+    "CLIENT_AEAD_VERIFY_AND_ROUTE/different": {
+      "access_trace_sha256": "833f29cce8b8c86c97155735715d5c9702f346bf290e6967691d4f38a24b0db0",
+      "accesses": {
+        "caller_stack/read": 17,
+        "caller_stack/write": 17,
+        "computed_tag/read": 16,
+        "supplied_tag/read": 16
+      },
+      "address_and_instruction_sha256": "2e913a3de3942f551eb2cd0cc7e8d6e7152aae9f8d88de273e0a5359a7096267",
+      "instructions": 190,
+      "obligations": 155,
+      "read_only_elf": {},
+      "unique_instructions": 110,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    },
+    "CLIENT_AEAD_VERIFY_AND_ROUTE/equal": {
+      "access_trace_sha256": "833f29cce8b8c86c97155735715d5c9702f346bf290e6967691d4f38a24b0db0",
+      "accesses": {
+        "caller_stack/read": 17,
+        "caller_stack/write": 17,
+        "computed_tag/read": 16,
+        "supplied_tag/read": 16
+      },
+      "address_and_instruction_sha256": "38fb2308ef0df005310414c26f00d1ad6a67834962bd9a4865c10d0694253464",
+      "instructions": 194,
+      "obligations": 157,
+      "read_only_elf": {},
+      "unique_instructions": 114,
+      "unsat_batches": {
+        "Bitwuzla": 5,
+        "Z3": 5
+      }
+    },
+    "CLIENT_SNOW_DECRYPT_KEY_DERIVATION": {
+      "access_trace_sha256": "ba198243bfee97da3df0161df9dbd5d35b32e5a777c31be4801882d820085391",
+      "accesses": {
+        "caller_stack/read": 39,
+        "caller_stack/write": 103,
+        "read-only ELF/read": 1,
+        "receive_key/read": 32
+      },
+      "address_and_instruction_sha256": "5882163e14bd213efafad803dc9e26519085b2cfd29038ab97e7d731f4c0b03a",
+      "instructions": 1247,
+      "obligations": 247,
+      "read_only_elf": {
+        "0x201200+16": "657870616e642033322d62797465206b"
+      },
+      "unique_instructions": 356,
+      "unsat_batches": {
+        "Bitwuzla": 4,
+        "Z3": 4
+      }
+    }
+  },
+  "kernel_boundary": "Stock kernel statements require their full original byte lists. The paired application slices use the same instructions and immutable data, preserve the named register/stack frame and discharge both tag exits. An unconditional kernel derivation of the two statements for revised byte-list constants remains open.",
+  "revised_client_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "schema": "revised-response-open-theorem-slices-v1",
+  "stock_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "stock_kernel_statements_sha256": {
+    "CLIENT_AEAD_VERIFY_AND_ROUTE": "eb7f7c42d127caea1821692fb2c310ba13ba569a3b63aceb82a6452ad5e180e7",
+    "CLIENT_SNOW_DECRYPT_KEY_DERIVATION": "8070d57ef6f42bf8a74a0f72f56726c1c7d273d52c327b08fc163e5a6a7060b4"
+  },
+  "stock_open_sha256": "ca67ce14c0ef058c086db2e25ad57742c716a0da8a1bb2131abb8d52c4a87828"
+}

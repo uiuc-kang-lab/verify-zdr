@@ -1,0 +1,132 @@
+use cli_input::Reader;
+use confined_boundary::prompt::{ReadStep,Source};
+use independent_private::{Choice,Original,cli_private_trial::poll_inputs,rounds::ReturnedCuts};
+
+struct Script {
+    text: Option<&'static [u8]>,
+    calls: Rc<std::cell::Cell<usize>>,
+}
+impl Source for Script {
+    type Error = ();
+    fn read(&mut self, dst: &mut [u8]) -> ReadStep<()> {
+        self.calls.set(self.calls.get()+1);
+        match self.text.take() {
+            None => ReadStep::Bytes(0),
+            Some(text) => { dst[..text.len()].copy_from_slice(text); ReadStep::Bytes(text.len()) }
+        }
+    }
+}
+fn input(text: &'static [u8], tokens: usize) -> (Reader<Script>,Rc<std::cell::Cell<usize>>) {
+    let count = Rc::new(std::cell::Cell::new(0));
+    (Reader::new(Script{text:Some(text),calls:Rc::clone(&count)},tokens),count)
+}
+fn receive<H:owned_application::Checkpoint>(app: &mut App<'_, '_, '_, '_,H>,at:owned_application::Place,frame:&[u8])->owned_application::ReadEnd {
+    use owned_application::{InputStep,ReadEnd};
+    assert_eq!(u32::from_be_bytes(frame[..4].try_into().unwrap()) as usize,frame.len()-4);
+    for part in [&frame[..4],&frame[4..]] {
+        assert!(app.input(at,InputStep::Enter));
+        for bytes in part.chunks(3) {
+            assert!(app.input(at,InputStep::Bytes(bytes.to_vec())));
+            assert!(matches!(app.dispatch_read(at),ReadEnd::Pending));
+        }
+        assert!(app.input(at,InputStep::Return(true)));
+    }
+    app.dispatch_read(at)
+}
+fn exercise(first_old: bool, d: &Deployment, model: &PublicModel<'_,HashModel>) {
+    const WIRE: &[u8] = b"ZNR1\0\0\0\x03wire";
+    use late::PromptResult;
+    use owned_application::{Place,ReadEnd};
+    with_private_ports(|factory| {
+        LEGACY_FLIGHTS.with(|f|f.borrow_mut().clear());
+        let epochs:Vec<_>=(0..2).map(|c|make_epoch((23+c) as u8,server_seed(c),d)).collect();
+        BIND.with(|x|*x.borrow_mut()=epochs.iter().map(|ep|ep.binding).collect());
+        let mut pool = Pool::new();
+        let scheduler = legacy::bootstrap(&mut pool,&[1,0],false);
+        let (mut ledger,registrar) = Ledger::bind(factory,scheduler);
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let calls = Rc::default();
+        let mut app = Sessions::new(Game{epochs,audit:audit.clone(),silent:false,fault:false},
+            Selected::new(*d,model),Echo{calls:Rc::clone(&calls),synthetic:None},2,2);
+        let mut old = Original::new();
+        let mut rounds = ReturnedCuts::new();
+        let (mut old_input,old_reads) = input(b"old",2);
+        let (mut wire_input,wire_reads) = input(b"wire",3);
+        let mut old_record = None;
+        let mut v2_record = None;
+        let socket = 0;
+        assert_eq!(poll_inputs(&mut old,&mut old_input,true,&mut app,socket,&mut wire_input,true),
+                   (Some(Choice::Waiting),Some(PromptResult::Waiting)));
+        assert_eq!((old_reads.get(),wire_reads.get()),(0,0));
+        assert!(rounds.activate(&mut app,socket,&mut old,&mut ledger,true,true).0.is_none());
+        for do_old in [first_old,!first_old] {
+            if do_old {
+                assert_eq!(old.connect(&mut ledger,&registrar,&mut pool,0,0,legacy::Answer,256,256).0,Choice::Declined);
+                let (accepted,service) = old.connect(&mut ledger,&registrar,&mut pool,0,1,legacy::Answer,256,256);
+                assert_eq!(accepted,Choice::Accepted);
+                let (service,slot)=service.unwrap();
+                assert_eq!(slot,0);
+                assert_eq!(poll_inputs(&mut old,&mut old_input,true,&mut app,socket,&mut wire_input,false),
+                           (Some(Choice::Accepted),None));
+                assert_eq!(old_reads.get(),2);
+                assert_eq!(old.submit(&mut ledger),Choice::Accepted);
+                assert!(rounds.activate(&mut app,socket,&mut old,&mut ledger,false,true).0.is_none());
+                legacy::release(&mut ledger,&service,slot);
+                assert!(rounds.activate(&mut app,socket,&mut old,&mut ledger,false,true).0.is_none());
+                legacy::finish_receipt(&mut ledger,slot);
+                let record=rounds.activate(&mut app,socket,&mut old,&mut ledger,false,true).0.unwrap();
+                assert_eq!(record.status,0);
+                assert_eq!(record.record,[&[2u8][..],&[0;8],&[0],b"result"].concat());
+                old_record=Some(record.record);
+                assert!(old.poll(&mut ledger).0.is_none());
+                assert_eq!(wire_reads.get(),if first_old {0}else{2});
+            } else {
+                let offers:Vec<_>=(0..2).map(|n|match app.issue([23+n;32]).unwrap().1 {
+                    Answer::Ready(b)=>b,_=>panic!("enrolled offer")}).collect();
+                let active=late::open(&mut app,Check::new(Mode::Good,coins(0)),policy(d),[24;32],offers[1].len());
+                assert_eq!(active,socket);
+                assert_eq!(poll_inputs(&mut old,&mut old_input,false,&mut app,socket,&mut wire_input,true),
+                           (None,Some(PromptResult::Waiting)));
+                assert_eq!(wire_reads.get(),0);
+                LEGACY_FLIGHTS.with(|f|connect_existing(&mut app,socket,1,&offers[1],24,&f.borrow()[&0]));
+                assert_eq!(poll_inputs(&mut old,&mut old_input,false,&mut app,socket,&mut wire_input,true),
+                           (None,Some(PromptResult::Ready)));
+                assert_eq!(wire_reads.get(),2);
+                assert_eq!(late::send(&mut app,socket),Outcome::Published);
+                let request=wire(&mut app,socket,Output::Request,Some(true));
+                assert!(matches!(receive(&mut app,Place::Server(1),&request),ReadEnd::Packet(Outcome::Granted)));
+                assert_eq!(app.respond(socket),Outcome::Published);
+                assert_eq!(*calls.borrow(),[WIRE.to_vec()]);
+                let response=wire(&mut app,socket,Output::Response,Some(true));
+                assert!(matches!(receive(&mut app,Place::Client(socket),&response),ReadEnd::Packet(Outcome::Published)));
+                let receipt=wire(&mut app,socket,Output::Receipt,None);
+                assert_eq!(receipt.len(),36);
+                assert!(rounds.activate(&mut app,socket,&mut old,&mut ledger,true,false).0.is_none());
+                assert!(!app.complete(socket).0);
+                assert!(app.returned(socket,Output::Receipt,true));
+                assert!(matches!(receive(&mut app,Place::Receipt(1),&receipt),ReadEnd::Receipt(true)));
+                assert!(app.complete(socket).0);
+                assert!(!app.complete(socket).0);
+                let expected=[&[2u8][..],&[0;8],&[0],&WIRE.iter().rev().copied().collect::<Vec<_>>()].concat();
+                assert_eq!(audit.borrow().received,[(0,expected.clone())]);
+                v2_record=Some(expected);
+                assert_eq!(old_reads.get(),if first_old {2}else{0});
+            }
+        }
+        assert!(old_record.is_some() && v2_record.is_some() && old_record!=v2_record);
+        assert_eq!(poll_inputs(&mut old,&mut old_input,true,&mut app,socket,&mut wire_input,true),
+                   (Some(Choice::Already),Some(PromptResult::Already)));
+        assert_eq!((old_reads.get(),wire_reads.get()),(2,2));
+        assert!(rounds.activate(&mut app,socket,&mut old,&mut ledger,true,true).0.is_none());
+    });
+}
+fn main() {
+    let bytes = std::fs::read(std::env::args_os().nth(1).expect("selected model weights")).unwrap();
+    let sha = owned_application::selected_producer::MODEL_SHA256;
+    let model = PublicModel::<HashModel>::checked(&bytes,sha).unwrap();
+    let d = [[11;32],sha,[13;32],ServiceConfig{max_request_bytes:256,max_response_bytes:256}.digest()];
+    exercise(true,&d,&model);
+    println!("The original accepted, submitted and delivered its own record before the V2 socket opened");
+    exercise(false,&d,&model);
+    println!("V2 completed its addressed CLI request before original admission, then the original delivered its distinct record");
+}

@@ -1,0 +1,81 @@
+                        if matches!(plan, Schedule::Adaptive) {
+                            use APP_CRATE::adaptive_first_use::{Boundary, Record};
+                            use issued_outputs::public_second_writer::Phase;
+                            let flights: Vec<_> = (0..3).map(|ctx| bank.borrow().seconds[&ctx]).collect();
+                            let mut actual = public_cursors(&flights);
+                            let mut delayed = public_cursors(&flights);
+                            let (mut left, mut right) = (Vec::new(), Vec::new());
+                            let policy = Tape(tape);
+                            let mut advance = |fuel| source.compare_first_use(
+                                &mut actual, &mut delayed, &mut left, &mut right, &policy, fuel
+                            );
+                            assert!(matches!(advance(1), Boundary::Budget));
+                            assert!(matches!(advance(8), Boundary::Pause));
+                            assert!(matches!(advance(0), Boundary::Budget));
+                            let Boundary::Route(selected) = advance(32) else { panic!("missing route boundary") };
+                            assert!(matches!(advance(1), Boundary::Route(ctx) if ctx == selected));
+                            drop(advance);
+                            let expected = &frame(&flights[2])[4..5];
+                            let target = (expected[0] as usize ^ tape) & 1;
+                            assert_eq!(selected, target);
+                            assert!(matches!(
+                                &left[4], Record::Flight {context:2,asked:Action::Bytes(1),answer:Observation::Bytes(x)}
+                                    if x == expected
+                            ));
+                            assert!(matches!(left[5], Record::Pause) && matches!(right[5],Record::Pause));
+                            assert!(matches!(&left[6], Record::Flight{context,answer:Observation::Claim(false),..} if *context==1-target));
+                            assert!(matches!(&left[11], Record::Flight{context,answer:Observation::Claim(false),..} if *context==target));
+                            assert_eq!(right.len(),left.len());
+                            assert_eq!(left.len(),13);
+                            assert_eq!(actual[target].status(),Phase::Flushed);
+                            assert_eq!(delayed[target].status(),Phase::Flushed);
+                            let same=left.len();
+                            let boundary=source.compare_first_use(&mut actual,&mut delayed,&mut left,&mut right,&Outside,1);
+                            assert!(matches!(boundary,Boundary::Outside(usize::MAX,Action::Returned(true))));
+                            let boundary=source.compare_first_use(&mut actual,&mut delayed,&mut left,&mut right,&Terminal,1);
+                            assert!(matches!(boundary,Boundary::Stop));
+                            let boundary=source.compare_first_use(&mut actual,&mut delayed,&mut left,&mut right,&Unrelated,1);
+                            assert!(matches!(boundary,Boundary::Other(27)));
+                            assert_eq!(left.len(),same);
+                            assert_eq!(right.len(),same);
+                            assert!(handled.borrow().is_empty());
+                            // This caller supplies the selection only after the driver returns its boundary.
+                            let obs=source.first_use_step(&mut actual[target],Action::Claim,label(target));
+                            assert_eq!(obs,Observation::Claim(true));
+                            assert_eq!(source.first_use_step(&mut actual[target],Action::Claim,label(target)),Observation::Claim(false));
+                            return;
+                        }
+// Test implementation
+    use APP_CRATE::adaptive_first_use::{Command,Observer,Record};
+    struct Tape(usize);
+    impl Observer for Tape {
+        fn next(&self, h:&[Record])->Command {
+            use Action::*;
+            use Command::*;
+            if h.len() < 6 {
+                return [At(usize::MAX,Claim),At(1,Claim),At(2,Bytes(4)),At(2,Returned(true)),At(2,Bytes(1)),Pause][h.len()];
+            }
+            let Record::Flight{answer:Observation::Bytes(b),..}=&h[4] else {panic!("missing public byte")};
+            let target=(b[0] as usize ^ self.0) & 1;
+            match h.len() {
+                6=>At(1-target,Claim), 7=>At(target,Bytes(4)), 8=>At(target,Returned(true)),
+                9=>At(target,Bytes(48)), 10=>At(target,Returned(true)), 11=>At(target,Claim),
+                12=>At(target,Returned(true)), _=>At(target,Claim),
+            }
+        }
+    }
+    struct Outside;
+    impl Observer for Outside {
+        fn next(&self,_:&[Record])->Command {Command::At(usize::MAX,Action::Returned(true))}
+    }
+    struct Terminal;
+    impl Observer for Terminal {
+        fn next(&self,_:&[Record])->Command {Command::Stop}
+    }
+    struct Unrelated;
+    impl Observer for Unrelated {
+        fn next(&self,_:&[Record])->Command {Command::Other(27)}
+    }
+    pub fn adaptive(d:&Deployment,model:&PublicModel<'_,HashModel>) {
+        for tape in 0..=1 {compare(Schedule::Adaptive,tape,d,model);}
+    }

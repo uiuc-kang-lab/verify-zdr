@@ -1,0 +1,40 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_joint_port_delivery.py": "08576c33686869bb2958e57748e7e3039557c90c367de3830140e375db54423a",
+    "proof/ideal-attestation/joint_environment_evidence.json": "e3d2f927009d18b7c79a14045dc516ec3ce16e904fab1a254cbb46deee237729",
+    "proof/ideal-attestation/joint_port_delivery.rs": "adda6cc2213c2c5e6d3575cc3104cfa2910bca28726af250d6474293ee6d8357",
+    "proof/noise-packets/check_ideal_port_events.py": "6810a5ea97e0d4fdca9f928106fae4368f38819bc2aacd3153c5bc69b988f1cf",
+    "proof/noise-packets/ideal_port_events_evidence.json": "583bd87690c63347f0b735146a5da324b87bcaea6d1a109c11ed01458d289250"
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "attribute_record_to_another_port": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "hide_unmatched_from_client": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    },
+    "repeat_previous_ideal_completion": {
+      "diagnostic": "assertion failed",
+      "function": "deliver"
+    },
+    "suppress_authorized_result": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "deliver"
+    }
+  },
+  "strict_counts": {
+    "application_scheduler": 263,
+    "confined_boundary": 707,
+    "delivery_adapter": 2,
+    "joint_environment": 34
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

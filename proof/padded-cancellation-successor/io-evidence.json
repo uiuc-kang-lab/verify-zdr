@@ -1,0 +1,260 @@
+{
+  "client_read": {
+    "delivery": {
+      "checked_writer_extents": [
+        4,
+        32
+      ],
+      "deliver_pc": "0x3999fc",
+      "delivery_success_edges": 9,
+      "gated_copy_pc": "0x3a1494",
+      "receipt_bytes": 36,
+      "response_identifier": {
+        "copy_pc": "0x5596ac",
+        "identifier_bytes": 8,
+        "unpack_pc": "0x559544"
+      }
+    },
+    "native_status": {
+      "direct_registrations": {
+        "direct_sites": 33,
+        "registered_tables": [
+          "0x62bd78"
+        ],
+        "startup_reset_control": "rejected"
+      },
+      "equivalent_linked_decoders": [
+        "0x57ee3c"
+      ],
+      "interrupted_errno": [
+        4
+      ],
+      "kind_table_entries": 122,
+      "nix_table_entries": 0,
+      "registered_decoder_pc": "0x57ee3c",
+      "start": "libc socket result",
+      "startup_default_decoder_pc": "0x5b6018",
+      "startup_default_kind": 43,
+      "success": "original count",
+      "syscall_boundary": {
+        "cancellation_errno": 125,
+        "errno_tls_offset": -164,
+        "linux_syscall_numbers": {
+          "recvfrom": 207,
+          "sendto": 206
+        },
+        "svc_pcs": [
+          "0x5a816c",
+          "0x5a82bc"
+        ],
+        "thread_exit_pc": "0x5a8dfc"
+      }
+    },
+    "policy": {
+      "binding_bytes": 32,
+      "byte_loop_step": "unsat",
+      "deployment_digest_count": 4,
+      "digest_comparison_pc": "0x55ccc0",
+      "digest_equivalence": "unsat",
+      "omitted_digest_word_control": "sat",
+      "predicate_instructions": 183,
+      "predicate_pc": "0x55eb3c",
+      "success_low_byte": 255,
+      "wrong_exit_control": "sat"
+    },
+    "prelude_gate": {
+      "connect_pc": "0x3a04c8",
+      "prerequisite_calls": [
+        "0x3a0a0c",
+        "0x3a0a94",
+        "0x3a0ab4",
+        "0x3a0ae0",
+        "0x3a0d14"
+      ],
+      "prompt_read_call_pc": "0x39a968",
+      "rejected_tag": 2,
+      "stdin_pc": "0x39a908",
+      "success_store_pc": "0x3a0ddc"
+    },
+    "prompt_read": {
+      "allocation": 16385,
+      "cursor_invariant": "unsat",
+      "early_full_control": "sat",
+      "exact_limit_requires_eof": 16384,
+      "file_read_pc": "0x582644",
+      "linux_read": 63,
+      "reader_pc": "0x398d78"
+    },
+    "reader_pc": "0x39b0ec",
+    "rejected_changes": 3,
+    "request_call_pc": "0x3a13d8",
+    "request_encoder": {
+      "admission_equivalence": "unsat",
+      "encoder_pc": "0x3a653c",
+      "main_call_pc": "0x39a9f8",
+      "max_prompt_bytes": 16384,
+      "missing_zero_test_control": "sat",
+      "record_prefix": "ZNR1",
+      "token_encoding": "u32 big endian",
+      "token_range": [
+        1,
+        256
+      ]
+    },
+    "response_bytes": 61474,
+    "return_instructions": 9,
+    "sha256": "93b738ff78d732609904265deba883e236b424f37d91d3405539d3a8df202780",
+    "utf8": {
+      "class_table": "0x31430d",
+      "class_table_sha256": "02b189407fa32e9604226dec547e4849ffaa560a3bf60c7e2cf4d48db5aa2f90",
+      "instructions": 156,
+      "pc": "0x5b03d4",
+      "reference_code_sha256": "048adaa47e71fed85c8983dbf2918956a270b63bdd68724aa29c4e128e5a50d0"
+    }
+  },
+  "historical_adapter_matches": {
+    "convert": {
+      "bytes": 96,
+      "pc": "0xb0f7f4",
+      "sha256": "a2fe8b6522e1bd032350b2d6c465564aa4690b471768dec7f8d30194d2df06c3"
+    },
+    "io_step": {
+      "bytes": 308,
+      "pc": "0xb13a14",
+      "sha256": "3b75142e3ca067aa8eab16f0535c5b4ccdd1e39486c8d18e3c0769ba6f1362cc"
+    },
+    "vs_read": {
+      "bytes": 84,
+      "pc": "0xb0f57c",
+      "sha256": "f94b36f4de7d4c14ee53b35ea61dad59ca0c2d72d4dc213145787bab6810debb"
+    },
+    "vs_write": {
+      "bytes": 84,
+      "pc": "0xb0f5d0",
+      "sha256": "4d7b6dcce34e29b59c8ccd07e1c252c2d06a9b77e9f698441543f95cdbad5b3a"
+    }
+  },
+  "inputs_sha256": {
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/machine/fp-controls/check_fp_controls.py": "7525ae693ba525205b28516df537512ab4a6b9ed1298cdf5e742c904a2f031a6",
+    "proof/model-decoder/input-utf8-evidence.json": "65206e676ad0706394743dacde4e87e320d1ea979d45576a370fe7c623fe4183",
+    "proof/padded-cancellation-observer/machine.py": "41c15dfb1051ee0ac127b917f433a95f12b13196daa8c0aec80b8438c8c7312f",
+    "proof/padded-cancellation-observer/rebuilt-machine-evidence.json": "ab40b981d77a91235653ea80169cecc0daad0704446ff9685ce6c1ae4b742ea2",
+    "proof/padded-cancellation-successor/check_io.py": "aab379b820062a91407f73162bd63e1c77e951a0eae2b27099c70243294b61af",
+    "proof/padded-cancellation-successor/native_status.py": "4075e6e7d43dac6e1cb48e1e6dcb8da3d126c0861eac627a9527f27f3b3b7677",
+    "proof/padded-cancellation-successor/policy_guard.py": "468ada27de4d5174e11f77b8b69ebaaec47e1b2fb254d37e732e2e3648d94007",
+    "proof/padded-cancellation-successor/prelude_guard.py": "3db6c988c3a34d2e671511b47b90c21a9d9a6f5e328d64cee1aaccbc52211946",
+    "proof/padded-cancellation-successor/prompt_read.py": "189c2f839b8b6dfbf1a790b41115de6c82a8bdce07d15e52d1540ded2306f8c4",
+    "proof/padded-cancellation-successor/prompt_utf8.py": "304ed54b871317bd35264f50827fc7c9e21aa717faac36ea09ef4c8bf01d5a80",
+    "proof/padded-cancellation-successor/registration.py": "34b0e1003927c297fb7f8972bb7b6b2f5d75ba05d65260a6493e6bfdca84aa59",
+    "proof/padded-cancellation-successor/request_encoder.py": "48cc065f0dc94fee4888145f91c4b0681e1379661829695bc6eec63a3f96acff",
+    "proof/padded-cancellation-successor/socket_syscall.py": "aa41395eb8323e3e63868db45af356b5f06b3687d151a2221472c59745e15aa5",
+    "proof/padded-cancellation-successor/validate.py": "2cf6fced3d21130d132baf436f49b8e7c3c6faaf53fac81f7a43cfd65086380d",
+    "proof/padded-client-successor/restore.py": "44fa9b545d193e4a211241fc8678b353a571951ab4fdd2220ea92bf88092665f",
+    "proof/padded-service-request-read/evidence.json": "3d2bcb05c1090d9a918867c12c7418ec119459af8d06841ead5509d0f9f9846c",
+    "proof/padded-service-request-read/loop.py": "6e31bd8738e2e85171b3b33c07add7c28dd76435e4565d37277fed38eaaa019c",
+    "tee/boundary/src/policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "tee/boundary/src/prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6"
+  },
+  "loops": {
+    "request": {
+      "bytes": 16425,
+      "call_setup_pc": "0xb0bc9c",
+      "function_pc": "0xb0bb8c",
+      "return_instructions": 9,
+      "zero_progress_control": "sat"
+    },
+    "response_body": {
+      "bytes": 61470,
+      "call_setup_pc": "0xb0d90c",
+      "function_pc": "0xb0d860",
+      "return_instructions": 9,
+      "zero_progress_control": "sat"
+    },
+    "response_header": {
+      "bytes": 4,
+      "call_setup_pc": "0xb0d8c8",
+      "function_pc": "0xb0d860",
+      "return_instructions": 9,
+      "zero_progress_control": "sat"
+    }
+  },
+  "objdump": "GNU objdump version 2.41-50.amzn2023.0.5",
+  "serve_model_call_pc": "0xb067d8",
+  "service": {
+    "bytes": 10451648,
+    "sha256": "b200063f434a9eef2ecd32ea1501d155d26c2beaa57f830451ff653ef6220e18"
+  },
+  "service_native_status": {
+    "direct_registrations": {
+      "direct_sites": 26,
+      "registered_tables": [
+        "0xbacaa8",
+        "0xbad020",
+        "0xbad038",
+        "0xbaf8f0"
+      ],
+      "startup_reset_control": "rejected"
+    },
+    "equivalent_linked_decoders": [
+      "0xb07adc",
+      "0xb0f558",
+      "0xb0f7d0",
+      "0xb6c858"
+    ],
+    "interrupted_errno": [
+      4
+    ],
+    "kind_table_entries": 122,
+    "nix_table_entries": 133,
+    "registered_decoder_pc": "0xb0f7d0",
+    "start": "libc socket result",
+    "startup_default_decoder_pc": "0xb9b5e4",
+    "startup_default_kind": 43,
+    "success": "original count",
+    "syscall_boundary": {
+      "cancellation_errno": 125,
+      "errno_tls_offset": -164,
+      "linux_syscall_numbers": {
+        "recvfrom": 207,
+        "sendto": 206
+      },
+      "svc_pcs": [
+        "0xb8ed2c",
+        "0xb8ee7c"
+      ],
+      "thread_exit_pc": "0xb8efe4"
+    }
+  },
+  "service_receipt": {
+    "checked_body_widths": 32,
+    "comparison_words": 4,
+    "confirm_pc": "0xb0d96c",
+    "confirmed_status": 3,
+    "header_bytes": 4,
+    "refused_status": 2
+  },
+  "service_success_edges": {
+    "open": [
+      "0xb0bd98",
+      "0xb0bd9c"
+    ],
+    "seal": [
+      "0xb0bec0",
+      "0xb0bec4"
+    ],
+    "write": [
+      "0xb0bee8",
+      "0xb0bf2c"
+    ]
+  },
+  "service_utf8": {
+    "class_table": "0xada94f",
+    "class_table_sha256": "02b189407fa32e9604226dec547e4849ffaa560a3bf60c7e2cf4d48db5aa2f90",
+    "instructions": 156,
+    "pc": "0xb95eb0",
+    "reference_code_sha256": "048adaa47e71fed85c8983dbf2918956a270b63bdd68724aa29c4e128e5a50d0"
+  },
+  "solver_sha256": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+}

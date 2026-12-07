@@ -1,0 +1,37 @@
+(* Each independent monitored leaf offers arbitrary raw signing queries. An attacker
+   can replay signatures or vary their representation. The witness is the original
+   Sig_structure byte string, not an abstract CBOR tuple or a unique signature.
+   The source bridge separately proves which parsed fields its octets determine. *)
+type keyseed [large, fixed].
+type pkey [bounded].
+type skey [bounded].
+type signature.
+type hashkey [large, fixed].
+type digest384 [fixed].
+proba Psign.
+proba Pkeycoll.
+proba Psha384.
+expand UF_CMA_proba_signature(keyseed,pkey,skey,digest384,signature,skgen,pkgen,sign,check,Psign,Pkeycoll).
+expand CollisionResistant_hash_1(hashkey,bitstring,digest384,H,hash_oracle,Psha384).
+const unrelated:bitstring.
+param Nleaf,Nissue,Ncheck.
+channel start,leaf,issue,verify.
+event issued(pkey,bitstring).
+event accepted(pkey,bitstring).
+query k:pkey,tbs:bitstring; event(accepted(k,tbs)) ==> event(issued(k,tbs)).
+process
+  in(start,());
+  new hk:hashkey;
+  out(start,hk);
+  ! Nleaf in(leaf,());
+    new seed:keyseed;
+    let pk=pkgen(seed) in
+    out(leaf,pk);
+    ((! Nissue in(issue,msg:bitstring);
+       event issued(pk,msg);
+       let sig=sign(H(hk,msg),skgen(seed)) in
+       out(issue,sig))
+    |(! Ncheck in(verify,(inp:bitstring,s:signature));
+       if check(H(hk,inp),pk,s) then
+         event accepted(pk,inp);
+         out(verify,true)))

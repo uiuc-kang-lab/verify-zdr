@@ -1,0 +1,141 @@
+{
+  "inputs_sha256": {
+    "proof/model-decoder/approved_checkpoint_receipt.rs": "e0c9dfeed39aa9b828aa8003c360648314857b8bcdb6bfa4ed57f17333f8c1dc",
+    "proof/noise-packets/check_checkpoint_port.py": "c5b574446733c8ddb29a30ddf593f680485f443f1c15fa75be3fac90e65fd1d5",
+    "proof/noise-packets/check_ideal_port_events.py": "6810a5ea97e0d4fdca9f928106fae4368f38819bc2aacd3153c5bc69b988f1cf",
+    "proof/noise-packets/checkpoint_port.rs": "3baddb391ea12342cbc8d5d8ce69ee9fcac60348cdb89ec50b1d601a6341bf7c",
+    "proof/noise-packets/checkpoint_port_channel.rs": "bd2e143366b43c4f9fb3ca01ec3df410fba8cc2f0d1cf86b3c7e93130a62d452",
+    "proof/noise-packets/checkpoint_port_client.rs": "0cad601c01d758687d5f094aafd99bb79b44048737e1f1deaf6ee03d824bb5ba",
+    "proof/noise-packets/ideal_port_events_model.rs": "a25ab92c64e991add13397a8147477e4ee3f1fd82adf5c92734310c83620030a",
+    "tee/boundary/src/artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/producer/src/lib.rs": "c3dba1ced2603b4c436ef08fa3b10f34591a958f59101e5a2e7491618342f179",
+    "tee/producer/src/startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  },
+  "parents_sha256": {
+    "proof/model-decoder/approved-checkpoint-evidence.json": "6c7c253f805ba3ae2cfe2242df30631af6d6bc139a77ea5732aab6c61088c957",
+    "proof/noise-packets/ideal_port_events_evidence.json": "583bd87690c63347f0b735146a5da324b87bcaea6d1a109c11ed01458d289250"
+  },
+  "scope": "Source composition for a fixed public byte string approved in the policy model slot. Each qualified private event exposes the actual authenticated loader suffix and the pre-invocation producer. The model identity or an explicit hash collision holds across arbitrary shared ledger histories. Primitive implementations, native arithmetic, platform attestation and release identity retain their own premises.",
+  "semantic_controls": {
+    "accept a different first flight": [
+      "assertion failed"
+    ],
+    "accept a different resident binding": [
+      "assertion failed"
+    ],
+    "associate a different offered digest": [
+      "precondition not satisfied"
+    ],
+    "authenticate another deployment slot": [
+      "postcondition not satisfied"
+    ],
+    "construct from different model bytes": [
+      "assertion failed"
+    ],
+    "discard checkpoint collisions": [
+      "assertion failed"
+    ],
+    "discard the origin of qualified records": [
+      "postcondition not satisfied"
+    ],
+    "invoke the producer on another input": [
+      "postcondition not satisfied"
+    ]
+  },
+  "staged_boundary": {
+    "agreement.rs": "eabda109ef4610591f2a35acea9d24cfacf0feeffdb3670538487132446fee99",
+    "artifact_loader.rs": "5fec3584892f584931ce4b95cd8ddcbf6c0f0d0f157730e49db2bc9e2913c608",
+    "attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "attestation_der.rs": "9f08d6d46e65c904395420cd946e4dc8b9d635c13ed31adc82ff76ccf97ded53",
+    "attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "binding_experiment.rs": "2e4fe2e6cbcf0b600ef1455fb56086400b989aa03cbba4bfba2a6048ace573ef",
+    "binding_game.rs": "f109b682d8f268ac425b281ac17e00a94227ee32b701a4d7725663a915745ccf",
+    "binding_monitor.rs": "3a447969b867cc5109bffb1b1a1fde70abb8cc535920638712f878bfa45fb83b",
+    "challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "client.rs": "0930ef8d660547cc375b8a8f384ea21f8ae8e5a5b8bdee736ef2b330da35f37b",
+    "composition.rs": "bd4ed80598b2c0a6ae63a63ffd1e65544c02212f7687dd1a2c0046288ee7872c",
+    "confidentiality.rs": "95722bff7c215e2b6968e33766e7b3104c431d210e270242bd560601b8cd0bf1",
+    "crypto_bridge.rs": "8c4c1ec7024b6acffeff7c635383b39ccd14e7e508435227859c0fa9b19df5a8",
+    "effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "entropy.rs": "f11a71fc9830ffaae4e5c1fb7ca5c665f52aff007587eef4a893bccdff34a1b4",
+    "entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "entropy_sampling.rs": "de494e06eacadd7474f52af7ec78480b3a1eef177b04a2ec1644c55a012a1056",
+    "finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "freshness.rs": "b9309228ea37cd68519390f83eaa5b5d7bae32ed95f12bf10af084acecca85f0",
+    "handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "lib.rs": "788323b33fbef103a56defbe5c7fac3018d7f6ca55b43de70b0d8f556e0f626b",
+    "lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "noise_encoding.rs": "7f9c756fedb62f62495e2957c2e9838034522b4946ba00ee990b5c09b3db8036",
+    "noise_nk.rs": "29e7fe6127353d515be78fb2914370f244db2bbeb56b1b10eb3fe994fcee82ac",
+    "offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "online_distribution.rs": "98d5cbc77c7494ec36f4ff31e1850c8b809f6a150e37f1a57919f6c0981507a4",
+    "online_entropy.rs": "411f921e17171c6a71f7371506bf6a9ecb361450351d7296032d77b08e975f72",
+    "online_extract.rs": "49f57817a832c6294d017c59cba7dcf73f31b8ea9064f69e68a9acdfe2cd0ef4",
+    "online_loss.rs": "15227e433e1fd4097fa14300dc640b803afb85721549a02becf752d7f0e07000",
+    "online_oracle.rs": "3321ac3be2c976f2ba37186caef0676db8b6514ce74f41c44a3e254454e51be9",
+    "online_policy.rs": "4cab4e0ddb39c5eb4a467ece8cac5d64860063c853451180f1bbb2e51aff2989",
+    "p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37",
+    "packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a",
+    "policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "prompt.rs": "dc1b62db113c890e0ae40335b0c872374abe1048e15e9c490869060c09e873e6",
+    "public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0",
+    "receipt_attempts.rs": "7fffb28ee72a3e0b96bab80876aea115fd692bbc40bcba314ddfe0500196509c",
+    "receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1",
+    "receipt_channel_trace.rs": "a3b52a47378b8b1f1885ef98e2ca02b0de2d6b06334f6a1b8c20aaaf76393171",
+    "receipt_demand.rs": "9e94d8ac961b0881c3116c36e484fa5667bc92f8b32b38b7d46d8ed79db40b66",
+    "receipt_experiment.rs": "125100c94e475deebf44852ed5e16738ec311b3be78e0e5b5d3e89ab1e1e0b45",
+    "receipt_gate.rs": "214c31fbc4001cb443e812936966115fd3732df04b4440814605cf5ad22eff49",
+    "receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "receipt_schedule.rs": "210c520c19ddfa9cf14bd2bcca2865f5ab7d2beebb76fe19817bb42ce8e092a8",
+    "records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "responder_reuse.rs": "7cd1517bd9ddd26603f4fec67ae2d0a25606a900e43ea0c56b6cd1ae0731dd93",
+    "server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "signed_fields.rs": "bcd9dd0854a48fc08d9af440c5a9c8189eb45d6e469b0d3602425b02e7aba9bd",
+    "signed_origin.rs": "26fe2cca1a072f6d05d7f7f84c51c3cbded4c9e6673f1fb18003fb665d003541",
+    "source_transport_handoff.rs": "54d59124a20126329c2ebb45987ddbafa95597f5cd234af810750c252dc44b59",
+    "source_transport_handoff/exchange.rs": "aee2250fcb4eda30805c2821fee7c08df49c6f7870f9b256ccbfd49431a44b0b",
+    "source_transport_handoff/pool.rs": "a6861fb4ce5a24ea9b14e1e53e5017891c6965e93c2b5de3d6ac019cdadc523a",
+    "stdout.rs": "4da20eb00ed2a2c4be972ebf67acdb43619027c332991c20d7c5e13e8f8f98c7",
+    "stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "transcript.rs": "ffb4815d2614cfb82217b5cbd811cf5e181fbd12c25708080453cc491aa9f9a7"
+  },
+  "staged_producer": {
+    "checkpoint_port.rs": "3baddb391ea12342cbc8d5d8ce69ee9fcac60348cdb89ec50b1d601a6341bf7c",
+    "client_receipt.rs": "92b3ca0fb8e8631a19ddb179bf0c683e54d3f85320768ba88f28cb66e1a45fb9",
+    "lib.rs": "a5589ca6a70bd369a25fdcd13babd88f9c7758c1f7bd66e1b443dfb39f28d3bd",
+    "service.rs": "583cce317c99b49c1118c63db0b6182e27b559ea72bbfa215a4c6f6453b94e4f",
+    "startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  },
+  "staged_scheduler": {
+    "application_frame.rs": "1966ad8d37ac6f00b7cef504cb5f6d7eaa7b1d41f109695595891f2d50b2cd2e",
+    "application_lane.rs": "4056ce289073f341f5b145b5b612e0c88d7e51ffb4d4163aed4dece67a910265",
+    "application_scheduler.rs": "0ba72bb258f34a504651a729f289aee46d8ea601125125fb6a6bde5c0de8067f",
+    "client_application_verdict.rs": "e533623fd14bc680f9e16165f857f1f7e040d539686711a9571da87e07e64128",
+    "first_read_pool.rs": "4adc3173e281abf441cf28e2cf1510b105043f3eb8653a5dc18f8dbb666e469a",
+    "flight_history.rs": "8b841a5e4701960d382940db25d0c4f6aaa603d0355a4323699ba8783bd803cc",
+    "flight_sessions.rs": "20393dad7adb89cb3c31ca4c86659b68b74a51a01ae2c184d6f57614984ac9c0",
+    "flight_stream.rs": "7873cb9f94f8c6ed8b3e722481654b38d3f0c42d9acd3d0a258e11bc6b0bbfa5",
+    "private_ports.rs": "7427f15d57130563a7d8e72e558c86bfd78c54f4579786f6940e52e9e87abbda",
+    "private_ports/ideal_port_events.rs": "391a5f33b89e9917ca262c2228210f1fc23884baee51a1568a06a34ae5550d7a",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "0dab4ed21a091fe146043a88d5e0b77577b648f65b070a981e67f9885d7cc5dc"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 710,
+    "producer_and_checkpoint_ports": 22,
+    "production_inference": 419,
+    "scheduler": 263,
+    "tokenizer_std_specs": 0
+  }
+}

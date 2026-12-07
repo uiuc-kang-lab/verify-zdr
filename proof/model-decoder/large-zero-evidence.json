@@ -1,0 +1,91 @@
+{
+  "service_profiles": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "profiles": {
+        "max": {
+          "cases": 320,
+          "native_path_entry": "0xb8d48c"
+        },
+        "cortex-a53": {
+          "cases": 320,
+          "native_path_entry": "0xb8d458"
+        }
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "profiles": {
+        "max": {
+          "cases": 320,
+          "native_path_entry": "0xb8d48c"
+        },
+        "cortex-a53": {
+          "cases": 320,
+          "native_path_entry": "0xb8d458"
+        }
+      }
+    }
+  ],
+  "memset_sha256": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49",
+  "proof_domain": "X1 = 0, n = 64*m, 3 <= m, 64 <= destination, destination + n < 2^64",
+  "capability_semantics": "DCZID_EL0 readable. If its low five bits equal 4, DC ZVA zeroes its addressed 64-byte block on writable Normal memory and returns normally.",
+  "constructor_zero_calls_and_sizes_checked": true,
+  "decoded_large_instructions": 37,
+  "kernel_judgments": [
+    "CANDIDATE_LARGE_ZERO_SIMD_ITERATION",
+    "CANDIDATE_LARGE_ZERO_TAIL"
+  ],
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "native_loop_obligations": {
+    "simd": {
+      "route": "unsat",
+      "header-safe": "unsat",
+      "header-write": "unsat",
+      "body-and-back-edge": "unsat",
+      "body-write": "unsat",
+      "native-zva-capability": "unsat",
+      "tail": "unsat",
+      "range-and-termination": "unsat",
+      "covers-each-byte": "unsat"
+    },
+    "zva": {
+      "route": "unsat",
+      "header-safe": "unsat",
+      "header-write": "unsat",
+      "body-and-back-edge": "unsat",
+      "body-write": "unsat",
+      "native-zva-capability": "unsat",
+      "tail": "unsat",
+      "range-and-termination": "unsat",
+      "covers-each-byte": "unsat"
+    }
+  },
+  "rejected_mutations_at_69632_bytes": [
+    "wrong-zero-dispatch",
+    "inspect-fill-instead-of-capability",
+    "misalign-simd-base",
+    "shift-first-store",
+    "skip-zva-head-lane",
+    "use-16-byte-zva-alignment",
+    "shorten-zva-count",
+    "repeat-zva-at-initial-destination",
+    "advance-zva-half-block",
+    "clear-wrong-simd-lanes",
+    "shorten-simd-back-edge",
+    "move-tail-store"
+  ],
+  "proof_inputs": {
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/large_zero.py": "38e2126fde85127b930e5b283e9bdc1a5fcaa6e1780add37fa65e64555410c8f",
+    "proof/model-decoder/large_zero.ml": "1383002e4047b6cb467c949076349a44d5dbfe4ac86c91e050a3f9cc19dd000a",
+    "proof/model-decoder/check_large_kernel.py": "b2f2b3df3485e7cd88e192a43a6222fad8f6be06d0d1fd04e853cdc623f28247",
+    "proof/model-decoder/large_zero_vectors.py": "602f2cbad143ae1776fb5d2a1430b364fc1ed196be352f7cf5cf5b9878999778",
+    "proof/model-decoder/large_zero_fixture.c": "331b8d61618f422102e5a7623b3351c7bda982a3c113bbfdb2a2acfd5c122db4",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a"
+  },
+  "stock_arm_base_source_sha256": "c6c2977b294b6cb0211baf1da44d36f8ba131cda936bf8bc628831e0e7a14a2c",
+  "stock_kernel_theorem_transcript_sha256": "b55f538576fc65fb5af7a204c7aeb3e0a3f5eeab5ec17a0f60156ed0bf132252"
+}

@@ -1,0 +1,20 @@
+verus! {
+impl<K:Primitives,H:Handler> Program<K,H> {
+    // This input is already the old raw game's private Pending. A public Slot or
+    // Handoff cannot be supplied here or reconfigured at use.
+    pub fn adopt(self,p:super::Pending,ctx:usize,first:&[u8;48])->(out:Option<RecordSlot<K,H>>)
+        requires p.valid(),p.writer().cursor()==0,p.writer().state()==application_frame::WriteStatus::Pending,
+        ensures out.is_some()==(p.material().context==ctx+1 && p.material().first==*first),
+            out matches Some(v) ==> v.valid() && v.installed()==self && v.slot().material()==p.material()
+                && v.slot().cursor().address()==ctx && v.slot().cursor().phase()==Phase::Header
+                && v.slot().cursor().offset()==0 && v.slot().cursor().wire()==p.writer().wire(),
+    {
+        let material=p.material;
+        proof {if material.first@==first@ {assert(material.first =~= *first);}}
+        if material.context!=ctx as u128+1 || !same_bytes(&material.first,first) {return None;}
+        let cursor=Cursor::new(ctx,material.second);
+        let original=Ghost(material);
+        self.install(Some(Slot{cursor,first:*first,retained:Some(material),original}))
+    }
+}
+}

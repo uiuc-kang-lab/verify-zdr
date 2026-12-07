@@ -1,0 +1,23 @@
+# Validating a Nitro document throughout a clock interval
+
+The service timestamp check accepts an integer Unix second when its conversion to milliseconds fits `u64`, the signed timestamp is positive, and the timestamp is at most 30 seconds in the future and 300 seconds in the past. Every DER certificate in the ordered root-to-leaf path must be within its own inclusive validity interval. The intersection is an interval even when the signed timestamp contains fractional seconds.
+
+The checked `attestation_acceptance::verify_window(p, root, bytes, low, high)` decodes the COSE envelope and service claims once, checks freshness at both endpoints, and verifies the original signature input. Its path verifier parses each original DER certificate once and tests `not_before <= low <= high <= not_after` for the root, every intermediate and the leaf. It retains all the original root pin, usage, path length, naming, identifier, curve and signature checks. The checker derives the two functions from the pinned source and places them alongside the unchanged single-instant routines in a temporary crate.
+
+If the interval verifier returns an accepted value, one envelope, set of parsed claims, DER profile sequence, leaf profile and public key establishes the original `attestation_acceptance::authenticated` predicate for that same value at **every integer second** from low through high. The proof keeps the exact signed preimage, measurement and report data. It requires one simultaneous witness. Two separate endpoint receipts each hide an existential witness. The proof does not identify those witnesses or infer that either endpoint receipt covers intervening times.
+
+The `qualified_at` theorem additionally connects the fixed witness to the existing public-offer predicate for a selected receipt second. It requires the same original offer evidence after byte 176, the embedded AWS DER, the attested output measurement matching the decoded policy, and report data matching the receipt challenge, responder key and deployment digest. It transports certificate signature validity across the original `AtTime` wrapper with an unchanged underlying cryptographic authority. It establishes the original witness predicate without generating a new helper receipt or observing an independent native client. The command that revalidates a captured offer at a single historical second continues to provide point-in-time evidence.
+
+For an observer bracketing a native client, `bracketed_read` uses one nondecreasing sequence of clock readings with the before-offer event preceding the native verification read and that read preceding the after-first event. A deployment must establish this temporal order on the same exchange and the common time scale, epoch, units and rounding, or independently justify a numerical bound that includes clock skew. The native client reads Unix epoch whole seconds from Rust’s `SystemTime::now()` via `duration_since(UNIX_EPOCH).ok()?.as_secs()`. That API permits wall-clock adjustments. An observer on another clock needs evidence relating its readings to the native read. The verifier's accepted-value specification is a soundness result. It does not prove availability of a later native crypto call or successful re-execution, report issuance, owner approval or a live application exchange.
+
+## Replay on the immutable AWS document
+
+| Checked quantity | Inclusive Unix seconds |
+| --- | --- |
+| Timestamp freshness | 1680004531 through 1680004860 |
+| Complete certificate path validity | 1680004557 through 1680015360 |
+| Intersection | 1680004557 through 1680004860 |
+
+The replay reads the unchanged AWS COSE fixture, uses the native implementation and compiled AWS root, and verifies its original signature. It compares the window leaf key against the ordinary path verifier and checks freshness at all 304 seconds of the intersection. Moving either endpoint one second outside its respective validity window fails. It also checks reversed path endpoints and overflow of seconds-to-milliseconds conversion. The AWS sample fails the service-specific document claims gate with `Document`. It supplies a positive check of the original signature, certificate path and freshness only.
+
+With the repository toolchain active, run `python proof/attestation-clock-window/check.py`. The checker stages the pinned offer qualification, verifies the entire augmented boundary with strict Verus, runs semantic negative controls, and compiles two offline historical replays. Its receipt records the staged SHA-256 hashes and every certificate’s validity limits. No inputs are fetched.

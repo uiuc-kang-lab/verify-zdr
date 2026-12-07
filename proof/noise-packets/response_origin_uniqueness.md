@@ -1,0 +1,9 @@
+# Uniqueness of public response origins
+
+On every client application response receive in a valid scheduler, the public predictor returns either `Missing` or `Unique(j)`. In the latter case, row `j` is an earlier responder send in this context whose published ciphertext equals the received bytes. The scheduler admits at most one `ResponderSend` per context. Its stored verdict is calculated before the receive backend runs, so the result also covers a silent backend. [Proof](response_origin_uniqueness.rs) · [Executable predictor](public_origin.rs)
+
+An `Ambiguous` verdict can only occur for a service request receive. Two distinct prior `InitiatorSend` rows must publish the exact received ciphertext. They carry different session IDs, and the scheduler's enrollment table assigns both attempts to the receiving context. The proof counts actual recorded calls charged against single-use slots and reads their owners from the same scheduler. Its public entry requires the scheduler's ordinary validity invariant. [Call budget](application_call_budget.rs) · [Enrollment identity](application_identity.md)
+
+The executable test enrolls two attempts under one context and has the traffic backend publish the same request ciphertext twice. The service reports `Ambiguous`. The clients receive a matching and a changed response and report `Unique` and `Missing` respectively. A repeated service send produces no log row. The result concerns previously published bytes. An authentication or plaintext claim requires a separate backend correspondence. [Test](response_origin_uniqueness_vectors.rs)
+
+Run `source scripts/env.sh` and `python3 proof/noise-packets/check_response_origin_uniqueness.py` from the repository root. The checker verifies the exact byte comparison used by the public filter and the complete combined scheduler. [Checker](check_response_origin_uniqueness.py) · [Replay receipt](response_origin_uniqueness_evidence.json)

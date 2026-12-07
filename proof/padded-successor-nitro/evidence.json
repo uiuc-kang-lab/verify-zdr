@@ -1,0 +1,69 @@
+{
+  "image": {
+    "bytes": 1225891761,
+    "sha256": "946dd4e6adf90ebb4e44b9bfc454afc0524bf138a79234cbe44f03100d6c1047"
+  },
+  "verified": {
+    "version": 4,
+    "architecture": "aarch64",
+    "sections": 5,
+    "ramdisks": 2,
+    "crc32": "fc90fc44",
+    "measurements": {
+      "PCR0": "32822223948a9314689ac4bc4f8b4d717ce12d322d5beb542734245dfa78cfe0fc78e9f86cd27d6f67ceae318f5ed917",
+      "PCR1": "615ae7df47069be17bf856660f6b7f97c2c2af6f15de0ef4197055efeabc21ae933a5f6ffc803016a195ebf1241d9b95",
+      "PCR2": "b690df3904b5a79954d119d782a750896ca435806c5edde01776699e85dcff83c230f0e43a0b77295000b9b106e8db7c"
+    },
+    "bootstrap_components": {
+      "kernel": {
+        "bytes": 23175680,
+        "sha256": "fc794ac7e149be198538a06dddd3873592e3496b42dbc9a2eb5d7aef341dae46"
+      },
+      "cmdline": {
+        "bytes": 84,
+        "sha256": "b2863fac918fe57e9083ef434e8ac09a01ab97673f3d14c0afc1c017758ceb44"
+      },
+      "init": {
+        "bytes": 132840,
+        "sha256": "95a121381b409fd5d55bbc9b63dcb69006a4d1a59e4ea804146c44bcb112433f"
+      },
+      "nsm.ko": {
+        "bytes": 16440,
+        "sha256": "6a6c61627758d9aeed1e7f30b1e6b0c984cb9c70d3cda8a60a432441aa3ce393"
+      }
+    },
+    "customer_ramdisk_files": {
+      "rootfs/service": {
+        "bytes": 10451648,
+        "sha256": "b200063f434a9eef2ecd32ea1501d155d26c2beaa57f830451ff653ef6220e18"
+      },
+      "rootfs/model.bf16": {
+        "bytes": 1192099840,
+        "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+      },
+      "rootfs/deployment.json": {
+        "bytes": 315,
+        "sha256": "5307da36b4c4dfa924d56bfbbf978b5fbac8aa16546c5cd65db0cbf3d99a6c1c"
+      },
+      "rootfs/MODEL-LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "cmd": {
+        "bytes": 9,
+        "sha256": "0ba104fedf265609e6c4b386c2fbf85d06adc39d08684b7334bc09f396c92ec2"
+      },
+      "env": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "customer_mount_points": [
+    "dev",
+    "proc",
+    "sys",
+    "run",
+    "tmp"
+  ]
+}

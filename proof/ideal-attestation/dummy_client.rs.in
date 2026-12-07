@@ -1,0 +1,133 @@
+// A wire-only simulator. The approval and protected channel are retained across
+// the two operations. All application buffers live inside exchange.
+pub mod dummy_client {
+use super::*;
+use crate::{length_dummy as dummy, noise_nk::{self as nk, Channel, Primitives}};
+
+verus! {
+pub struct Ready<C:Primitives> {
+    established:client::Established<Channel<C>>,
+}
+impl<C:Primitives> Ready<C> {
+    pub closed spec fn valid(&self)->bool {self.established.valid()}
+    pub closed spec fn channel(&self)->Channel<C> {self.established.transport()}
+    pub closed spec fn approval(&self)->client::Approval {self.established.approval()}
+}
+
+pub fn start<I:Io,C:Primitives,P:client::Primitives<Handshake=nk::Handshake<C>>>(
+    io:&mut I, provider:&mut P, policy:policy::Policy, challenge:&[u8;32],
+)->(report:Report<Result<Ready<C>,Error>,Channel<C>>)
+    ensures permitted_trace(report.events@),trace_of(old(io).observed(),final(io).observed(),report.events@),
+        report.events@.len()>=1 && report.events@[0].bytes()==challenge@,
+        match report.result {Ok(ready)=>ready.valid() && report.events@.len()==2
+            && final(io).observed()==old(io).observed()+framed(report.events@)
+            && exists|encoded:Seq<u8>| client::approval_matches::<P>(policy,encoded,challenge,ready.approval())
+                && final(io).received()==old(io).received()+frame(encoded)+frame(ready.channel().transcript()[1]),
+            Err(_)=>true},
+{
+    let mut offer=[0u8;176+16384];
+    let result=connect(io,provider,policy,challenge,&mut offer);
+    match result.result {
+        Ok(established)=>Report{result:Ok(Ready{established}),events:result.events},
+        Err(e)=>Report{result:Err(e),events:result.events},
+    }
+}
+
+pub open spec fn ciphertext<C:Primitives>(ready:Ready<C>,length:nat)->Seq<u8> {
+    C::seal_model(ready.channel().send_key(),0,Seq::empty(),dummy::dummy(dummy::Role::Request,length+9))
+}
+pub open spec fn opened_on<C:Primitives>(ready:Ready<C>,ct:Seq<u8>,plain:Seq<u8>)->bool {
+    ready.channel().incoming(ct)==Some(plain)
+}
+pub open spec fn admitted<C:Primitives,D:Hash>(ready:Ready<C>,base:Seq<u8>,input:Seq<u8>,receipt:Seq<u8>)->bool {
+    exists|ct:Seq<u8>,plain:Seq<u8>| input==base+frame(ct)
+        && 26<=ct.len()<=ready.approval().max_response+26
+        && #[trigger] opened_on(ready,ct,plain) && plain.len()+16==ct.len()
+        && crate::records::response_valid(plain,dummy::synthetic_id(),ready.approval().max_response as usize)
+        && receipt==D::digest(ct)@
+}
+
+// length counts the complete encoded inference request body, including its
+// eight-byte header. No real ID, prompt, answer or private status is an input.
+pub fn exchange<I:Io,C:Primitives,D:Hash>(ready:Ready<C>,io:&mut I,length:usize)
+    ->(result:Result<(),Error>)
+    requires ready.valid(),
+    ensures ({
+        let base=old(io).observed();let after=final(io).observed();
+        let req=frame(ciphertext(ready,length as nat));
+        &&& after!=base || result is Ok ==> 8<=length<=ready.approval().max_request && length<=61440
+        &&& extension(base,after,req) || exists|receipt:Seq<u8>| receipt.len()==32
+            && admitted::<C,D>(ready,old(io).received(),final(io).received(),receipt)
+            && extension(base+req,after,#[trigger] frame(receipt))
+        &&& result is Ok ==> exists|receipt:Seq<u8>| receipt.len()==32
+            && admitted::<C,D>(ready,old(io).received(),final(io).received(),receipt)
+            && after==(base+req)+#[trigger] frame(receipt)
+    }),
+{
+    let ghost base=io.observed();
+    let ghost req=frame(ciphertext(ready,length as nat));
+    proof { assert(req.take(0) =~= Seq::<u8>::empty()); assert(extension(base,base,req)); }
+    let (limit,_)=ready.established.limits();
+    if length<8 || length>limit as usize || length>61440 {return Err(Error::Protocol);}
+    let canonical=dummy::from_length(dummy::Role::Request,length+9);
+    let id=[0u8;8];
+    let mut record=[0u8;61440+9];
+    let mut encrypted=[0u8;61440+25];
+    let mut incoming=[0u8;61440+26];
+    let mut opened=[0u8;61440+10];
+    let report=request::<I,Channel<C>,D>(io,ready.established,&id,&canonical[9..],
+        &mut record[..length+9],&mut encrypted[..length+25],&mut incoming,&mut opened);
+    let ghost events=report.events@;
+    proof {
+        assert(id@ =~= dummy::synthetic_id());
+        if events.len()>0 {
+            let m=events[0]->Encrypted_plaintext;
+            dummy::envelopes((length+9) as nat,limit as usize);
+            assert(m.len()==canonical.len());
+            assert(m =~= canonical@) by {
+                assert forall|j:int| 0<=j<m.len() implies #[trigger] m[j]==canonical@[j] by {
+                    if j>=9 {assert(m.subrange(9,m.len() as int)[j-9]==m[j]);}
+                    else if j>=1 {assert(m.subrange(1,9)[j-1]==m[j]);}
+                }
+            }
+            assert(events[0].permitted());
+            ready.channel().packet_operations(events[0].bytes(),m);
+            assert(events[0].bytes()==ciphertext(ready,length as nat));
+        }
+        if events.len()==0 {
+            assert(framed(events) =~= Seq::<u8>::empty());
+        } else if events.len()==1 {
+            reveal_with_fuel(framed,2);
+            assert(events.last()==events[0]);
+            assert(events.drop_last().len()==0);
+            assert(framed(events.drop_last()) =~= Seq::<u8>::empty());
+            assert(framed(events) =~= req);
+        } else {
+            let receipt=events[1].bytes();
+            assert(events[1].permitted());
+            let n=choose|n:int| 26<=n<=incoming@.len()
+                && io.received()==old(io).received()+frame(incoming@.take(n))
+                && ready.channel().incoming(incoming@.take(n))==Some(opened@.take(n-16))
+                && crate::records::response_valid(opened@.take(n-16),id@,ready.approval().max_response as usize)
+                && receipt==D::digest(incoming@.take(n))@;
+            let ct=incoming@.take(n);let plain=opened@.take(n-16);
+            assert(opened_on(ready,ct,plain));
+            assert(admitted::<C,D>(ready,old(io).received(),io.received(),receipt));
+            reveal_with_fuel(framed,3);
+            assert(events.drop_last().len()==1);
+            assert(events.drop_last().last()==events[0]);
+            assert(events.last()==events[1]);
+            assert(framed(events.drop_last().drop_last()) =~= Seq::<u8>::empty());
+            assert(framed(events.drop_last()) =~= req);
+            assert(framed(events) =~= req+frame(receipt));
+            let k=choose|k:int| 0<=k<=framed(events).len() && io.observed()==base+framed(events).take(k);
+            assert((req+frame(receipt)).take(k) =~= req+frame(receipt).take(k-req.len()));
+            assert(0<=k-req.len()<=frame(receipt).len());
+            assert(io.observed() =~= (base+req)+frame(receipt).take(k-req.len()));
+            assert(extension(base+req,io.observed(),frame(receipt)));
+        }
+    }
+    match report.result {Ok(_)=>Ok(()),Err(e)=>Err(e)}
+}
+}
+}

@@ -1,0 +1,415 @@
+{
+  "classified_returns": {
+    "done": {
+      "field_entries_reached": 6,
+      "point_flag": "cleared",
+      "return": 1
+    },
+    "field-0": {
+      "field_entries_reached": 1,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "field-1": {
+      "field_entries_reached": 2,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "field-2": {
+      "field_entries_reached": 3,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "field-3": {
+      "field_entries_reached": 4,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "field-4": {
+      "field_entries_reached": 5,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "field-5": {
+      "field_entries_reached": 6,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "repeat": {
+      "field_entries_reached": 6,
+      "point_flag": "cleared",
+      "return": 1
+    },
+    "rng": {
+      "field_entries_reached": 0,
+      "point_flag": "preserved",
+      "return": 1
+    },
+    "scratch": {
+      "field_entries_reached": 0,
+      "point_flag": "preserved",
+      "return": 0
+    }
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "completed_field_calls": [
+    "BN_to_montgomery",
+    "BN_mod_mul_montgomery",
+    "BN_mod_mul_montgomery",
+    "BN_mod_mul_montgomery",
+    "BN_mod_mul_montgomery",
+    "BN_mod_mul_montgomery"
+  ],
+  "coordinates": [
+    "v2",
+    "v4",
+    "v0"
+  ],
+  "decoded_operations": [
+    [
+      "mul",
+      "z",
+      "l"
+    ],
+    [
+      "mul",
+      "l",
+      "l"
+    ],
+    [
+      "mul",
+      "x",
+      "v1"
+    ],
+    [
+      "mul",
+      "v1",
+      "l"
+    ],
+    [
+      "mul",
+      "y",
+      "v3"
+    ]
+  ],
+  "decoder_library_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+  "field_helper_failure_postcondition": "saved successful draw status; affected coordinate value unspecified",
+  "group_method": "0x590760",
+  "hol": {
+    "article_sha256": "0ce6122390a833e900ab2c22a11802880832b55d018ccf21cea4395389824296",
+    "closed": [
+      "BLIND_SAME_WEIERSTRASS",
+      "BLIND_STAYS_ON_CURVE",
+      "BLIND_LINKED_TRACE",
+      "BLIND_LINKED_POINT",
+      "BLIND_LINKED_P384",
+      "BLIND_DECODE_MONT_PRODUCT",
+      "BLIND_DECODE_MONT_ENCODE"
+    ],
+    "source_files": 2201
+  },
+  "initial_z_flags": [
+    0,
+    1
+  ],
+  "inputs_sha256": {
+    "Cargo.lock": "636c653c5776257ff4ddee3908077556b2b3c25c1ce7233d045c9031af7473e2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-mont-encode/check_encode.py": "5a5f46f1b3358596e50168d76d47a48a848782c3c33d0c22620a308445fc4038",
+    "proof/client-p384-mont-encode/encode.py": "fee8392040ebf8ae65a2e5a3c31f38a68eebae56bab2e71a2d9c84137d68216e",
+    "proof/client-p384-point-blind/check.py": "be3f650566d9dc1b62db3325948ad65c297a7cd3436a97837b3afdb8adfc4611",
+    "proof/client-p384-point-blind/compare.py": "324c79d4964470c716a1c0928b1fc6a923300a07d492c2bbf405d29dc9c56294",
+    "proof/client-p384-point-blind/curve.py": "df936b759488f7a6eee0976b1c7c705c389e1252869d48fa99314aa550031f72",
+    "proof/client-p384-point-blind/group.ml": "435ba786859d67f62f2aac3c78f5157f8fd0d221c568bf033d859d637a4585f5",
+    "proof/client-p384-point-blind/native.py": "1d1c8b3d02e733561cf8eb70b3e50b4ea6f23cfb10f1b2380474b249394e7928",
+    "proof/client-p384-point-blind/public.c": "31d2e28074b1b801ade47571478d26ca6cd1ea5be04049fd28582f8a3b2fd165",
+    "proof/client-p384-point-blind/trace.py": "767b9ce64561fabb0473786a35ef8434da6e31cf54de3e9f3e7efbaa1e71ccf1",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-products/check_products.py": "1d2cc766bc0eaed494c3748cf45d703456f44da61419de46c909b61eeffdfe14",
+    "proof/client-p384-products/layout.py": "9a785e74d16b76468df0ba3750ae9a4b9e1a220c0eb656e8b438d475a4c6e4d7",
+    "proof/client-p384-products/words.py": "45d6d3054a3c71f2ddb93afbde3653dd465ce36f0300142d4295e84c4edbc6af",
+    "proof/client-p384-remainder/machine.py": "b21838fea1e540bf02988bd847b0d7b94fc24ce2331ec93a2d462696318496c6",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77"
+  },
+  "linked_symbols": {
+    "BN_CTX_end": [
+      "0x3a2f38",
+      140,
+      "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+    ],
+    "BN_CTX_get": [
+      "0x3a2fc4",
+      776,
+      "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+    ],
+    "BN_CTX_start": [
+      "0x3a2e1c",
+      284,
+      "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+    ],
+    "BN_cmp": [
+      "0x3a70b8",
+      172,
+      "cdbb7905b686e034a5391be7445689d516a0d4203fd92b432169fcd1666ec887"
+    ],
+    "BN_is_bit_set": [
+      "0x3a72cc",
+      48,
+      "0da0bd2c1f3f7ec1edc537518e6dd6e6eaefc56463c753712fec8dc6b0fb58c9"
+    ],
+    "BN_is_zero": [
+      "0x3a63a4",
+      16,
+      "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794"
+    ],
+    "BN_mod_mul_montgomery": [
+      "0x3a8270",
+      48,
+      "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651"
+    ],
+    "BN_num_bits": [
+      "0x3a6224",
+      384,
+      "6ce90e83d7917b0abf8fe5e29a4d96a0662882332bd24c2621beacbf841690a1"
+    ],
+    "BN_priv_rand_range_ex": [
+      "0x3acaf4",
+      28,
+      "76caca6151d6a9c2a84c66fe957b568d59c97b523c59736d75b3515de5c0a921"
+    ],
+    "BN_to_montgomery": [
+      "0x3a7844",
+      12,
+      "97e2185734fc396c688076474ccceebfbe3009e2612a070515d15f09dbe964aa"
+    ],
+    "ERR_new": [
+      "0x3e9cec",
+      244,
+      "29181ccb08782bbe9e80d122dbc1d6d09f3cd6de516349da211ac287b5b5d88f"
+    ],
+    "ERR_pop_to_mark": [
+      "0x3ea154",
+      312,
+      "363817bd8ac2e323166e86cfc4fe0db6f5d40a201e24896900876aa9843e9a84"
+    ],
+    "ERR_set_debug": [
+      "0x3e9de0",
+      256,
+      "ce8131c91e9336e3224d625daac02493152e6edd81aba0c988ac7a0c54a6691b"
+    ],
+    "ERR_set_error": [
+      "0x3e9ee0",
+      108,
+      "d0b667c0c44b233868a9d9411238a36073f5403cc938e170558ae090a7b8cdd8"
+    ],
+    "ERR_set_mark": [
+      "0x3ea10c",
+      72,
+      "483fd9abcfc482a95c1f6f7084287c97cc794a66090fe28ef3f2f4127e5b1c81"
+    ],
+    "bnrand": [
+      "0x3ac61c",
+      664,
+      "a867d837013d219e572f905a3a53a5842d84a4802093b0c2bd3e0dd9092d795f"
+    ],
+    "bnrand_range": [
+      "0x3ac8d4",
+      544,
+      "ab74f4ca104e664e9dae5858f634ca52340a9b8cf5a8de98d1a12928522693ce"
+    ],
+    "ossl_ec_GFp_mont_field_encode": [
+      "0x3cca54",
+      88,
+      "b1db0186ed9d5dcaf936922226ddfd0c80e487f0fa492e3082be7441343132b2"
+    ],
+    "ossl_ec_GFp_mont_field_mul": [
+      "0x3cc888",
+      92,
+      "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25"
+    ],
+    "ossl_ec_GFp_mont_field_sqr": [
+      "0x3cc8e4",
+      88,
+      "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631"
+    ],
+    "ossl_ec_GFp_simple_blind_coordinates": [
+      "0x3d4da8",
+      424,
+      "8e319b1317e1bfa86b3503d0e5ab137c7ad30f3f34d8b7fcdb09dc9de0d44a55"
+    ],
+    "ossl_ec_point_blind_coordinates": [
+      "0x3c7c2c",
+      24,
+      "2981af0d0b0e93a00850871ecb51d8fa37b1382c931994afa4548226701f5dd4"
+    ],
+    "ossl_ec_wNAF_mul": [
+      "0x3c8f90",
+      2880,
+      "6de00eb9d5fab28be716f81965c2635fdc47f36627ca7d851ffe49c75cc3f7c8"
+    ]
+  },
+  "native": {
+    "cases": [
+      "G",
+      "G previously blinded",
+      "2G",
+      "-G",
+      "infinity"
+    ],
+    "ordinary_field_nonunit_samples": 4,
+    "public_point_encoding_sha256": "b4818def5064344b1e8bf4a2b10706e59c0fa347c542a5bb184f8a96485f414d"
+  },
+  "native_cmp_width_difference_classes": [
+    [
+      0,
+      null,
+      0
+    ],
+    [
+      1,
+      null,
+      0
+    ],
+    [
+      2,
+      null,
+      0
+    ],
+    [
+      3,
+      null,
+      0
+    ],
+    [
+      4,
+      null,
+      0
+    ],
+    [
+      5,
+      null,
+      0
+    ],
+    [
+      6,
+      null,
+      0
+    ],
+    [
+      6,
+      0,
+      -1
+    ],
+    [
+      6,
+      0,
+      1
+    ],
+    [
+      6,
+      1,
+      -1
+    ],
+    [
+      6,
+      1,
+      1
+    ],
+    [
+      6,
+      2,
+      -1
+    ],
+    [
+      6,
+      2,
+      1
+    ],
+    [
+      6,
+      3,
+      -1
+    ],
+    [
+      6,
+      4,
+      -1
+    ],
+    [
+      6,
+      5,
+      -1
+    ]
+  ],
+  "native_tool_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "nonzero_lambda_tops": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "openssl_crypto_sources_sha256": {
+    "bn/bn_rand.c": "cb28bd36f1c9ec65f97b62378b70bcca4008dacc4b79975d0897e31f36f0348c",
+    "ec/ec_lib.c": "a30a0ec04a9789d1a5a6059362923c21407c963c81dbfa6fa1db57e3926603ff",
+    "ec/ec_mult.c": "cd89eb676e787265eb94dd084ae5a7c2119b7861cc8cfa7d1db44f1603335484",
+    "ec/ecp_mont.c": "0c3a39e076989d460913ad5e5a5e41c038bc114c17eb8098f3484401f302f451",
+    "ec/ecp_smpl.c": "3838b36e04cc6e3c9215ccda751e504ef51171d809d4987841869865d9b65150"
+  },
+  "parents_sha256": {
+    "proof/client-p384-mont-context/evidence.json": "1187a0d2e075fc4c37a4db40f4e008284625ffbc6c0afee11e246ea314f48fd5",
+    "proof/client-p384-mont-decode/evidence.json": "5be84afd0f56e5353c58c569e42238784ce991792289870c9907b102062eac57",
+    "proof/client-p384-mont-encode/evidence.json": "718e504c2013516498acbfb713b5283ab6bc61ed04cb75936824707c386c294f",
+    "proof/client-p384-mont-product/evidence.json": "d429f2a9ee1c44358ceb8289d22fceab5e8947ab767f852f69a14e79f4916d6e",
+    "proof/client-p384-mont-short/evidence.json": "ca542d62e29796e865a7e12801dc7bea69a54bc5147835d219c2b7b6a3577a09",
+    "proof/client-p384-point-double/evidence.json": "2225ad9eaf1e1999411531f838cc33c9ee63c7ed702d7d61c874e2128259f7af",
+    "proof/client-p384-point-mul/evidence.json": "70a8fd19cbfdb76e3e1f909dd787e1d57234b505fe7c616a0c6e2fd94d35f73e",
+    "proof/client-p384-scalar-flags/evidence.json": "8c49853348dfb5b71332ddc14085a25f15558457ec659f015de8782bafa7d830"
+  },
+  "private_range": {
+    "bits": 384,
+    "compared_positions": 99,
+    "exhaustion_draw": 100,
+    "primitive": "bnrand",
+    "private_mode": 2,
+    "rng_failure_positions": 100,
+    "strength": 0,
+    "successful_positions": 99,
+    "zero_output": "checked retry frame, any finite number of outer repetitions"
+  },
+  "rejected_semantic_controls": {
+    "accept the upper comparison class": "wrong sampler classification",
+    "encode under the order context": "lambda conversion",
+    "retain Z-is-one on completed arithmetic": "unexpected coordinate trace or flag",
+    "square Z in place of scaling it": "unexpected coordinate trace or flag"
+  },
+  "relro_slots": {
+    "248": [
+      "ossl_ec_GFp_mont_field_mul",
+      "0x3cc888"
+    ],
+    "256": [
+      "ossl_ec_GFp_mont_field_sqr",
+      "0x3cc8e4"
+    ],
+    "280": [
+      "ossl_ec_GFp_mont_field_encode",
+      "0x3cca54"
+    ],
+    "408": [
+      "ossl_ec_GFp_simple_blind_coordinates",
+      "0x3d4da8"
+    ]
+  },
+  "schema": 1,
+  "selected_prime_hex": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "wnaf_blinding_call": "0x3c9998"
+}

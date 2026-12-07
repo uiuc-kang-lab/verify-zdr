@@ -1,0 +1,19 @@
+// The public projection of the I/O adapter's own call log.
+proof fn publication_bytes(cs:Calls)
+    ensures visible(cs)==measured::physical_bytes(cs),
+    decreases cs.len(),
+{
+    if cs.len()>0 {
+        publication_bytes(cs.drop_last());
+        assert(transfer(cs.last())==measured::transferred(cs.last()));
+    }
+}
+
+proof fn publication_transfers(cs:Calls)
+    requires all_legal(cs),
+    ensures measured::legal_transfers(cs),
+{
+    assert forall|i:int| 0<=i<cs.len() implies measured::legal_transfer(#[trigger] cs[i]) by {
+        assert(legal(cs[i]));
+    }
+}

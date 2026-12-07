@@ -1,0 +1,4 @@
+pub proof fn transpose_rows(rows:nat,cols:nat,f:spec_fn(nat,nat)->nat)
+    ensures crate::finite::sum(rows,|i:nat|crate::finite::sum(cols,|j:nat|f(i,j)))==
+        crate::finite::sum(cols,|j:nat|crate::finite::sum(rows,|i:nat|f(i,j))),
+{transpose(rows,cols,f);}

@@ -1,0 +1,42 @@
+// Staged inside each original V2 application, specializing only the arm's
+// request-size expression. The two executable calls have identical source.
+use super::*;
+use confined_boundary::offer;
+verus! {
+pub fn submit_and_read<C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>>(
+    app:&mut Sessions<'_,C,G,R,H,P>,socket:usize,
+)->(out:(Outcome,Vec<u8>,Ghost<Option<Order>>))
+    requires old(app).valid(),
+    ensures final(app).valid(),out.2@.is_some()==(out.0==Outcome::Published),
+        out.0!=Outcome::Published ==> out.1.len()==0,
+        out.2@ matches Some(o) ==> ({
+            let body=o.request().skip(9);
+            let bits=ARM_BODY;
+            &&& o.valid() && o.socket()==socket && final(app).log()==o.cut()
+            &&& o.cut().len()==old(app).log().len()+1 && old(app).log().is_prefix_of(o.cut())
+            &&& o.cut().last().0==Call{channel:Input::InitiatorSend,context:o.ep().context,session:o.ep().attempt}
+            &&& socket<old(app).seats().len() && old(app).seats()[socket as int].account() is Idle
+            &&& final(app).seats()[socket as int].port().submitted()==old(app).seats()[socket as int].port().submitted().push((o.id(),body))
+            &&& o.ciphertext().len()==bits+25 && out.1@==offer::word_bytes((bits+25) as u32)
+            &&& out.1.len()==4 && offer::word(out.1@,0)==bits+25
+            ARM_EXTRA
+        }),
+{
+    let result=app.submit(socket);
+    if !matches!(result,Outcome::Published) {return (result,Vec::new(),Ghost(None));}
+    let ghost before=*app;
+    let ghost order=app.seats()[socket as int].account()->Active_0.order();
+    let piece=app.progress(socket,Output::Request,4);
+    proof {
+        let w=before.seats()[socket as int].account()->Active_0;
+        assert(before.seats()[socket as int].valid::<C>(before.log()));
+        assert(w.valid::<C>());
+        assert(piece@ =~= offer::word_bytes(order.ciphertext().len() as u32));
+        let n=order.ciphertext().len() as u32;
+        assert(n==((n>>24) as u8 as u32)*16777216u32+((n>>16) as u8 as u32)*65536u32+
+            ((n>>8) as u8 as u32)*256u32+(n as u8 as u32)) by(bit_vector);
+        assert(order.request().skip(9).len()+9==order.request().len());
+    }
+    (result,piece,Ghost(Some(order)))
+}
+}

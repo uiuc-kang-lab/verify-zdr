@@ -1,0 +1,127 @@
+use cli_input::Reader;
+use confined_nitro::{config::{CHANNEL, MAX_INPUT, PLATFORM}, protocol};
+use confined_tee::{channel::*, policy::*};
+use owned_application::borrowed_ideal_receipt::late_private_port::PromptSource as Finish;
+use std::{cell::RefCell, collections::VecDeque, io::{self, Read}, os::unix::net::UnixStream,
+          rc::Rc, sync::{Arc, Mutex}, thread, time::Duration};
+use zeroize::Zeroizing;
+
+/* selected prompt read */
+/* local evidence authority */
+
+#[derive(Clone)]
+enum Step { Data(Vec<u8>), Again, End, Broken, Overreport }
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Returned { Bytes(usize), Interrupted, Broken, Overreport }
+type Log = Rc<RefCell<Vec<(usize,Returned)>>>;
+
+struct Tape { steps: VecDeque<Step>, log: Log }
+impl Tape {
+    fn new(steps: &[Step]) -> (Self, Log) {
+        let log = Log::default();
+        (Self { steps: steps.iter().cloned().collect(), log:log.clone() },log)
+    }
+}
+impl Read for Tape {
+    fn read(&mut self, dst: &mut [u8]) -> io::Result<usize> {
+        let (event,ret) = match self.steps.pop_front().expect("read after final step") {
+            Step::Data(v) => {
+                assert!(!v.is_empty() && v.len() <= dst.len());
+                dst[..v.len()].copy_from_slice(&v);
+                (Returned::Bytes(v.len()),Ok(v.len()))
+            }
+            Step::Again => (Returned::Interrupted,Err(io::ErrorKind::Interrupted.into())),
+            Step::End => (Returned::Bytes(0),Ok(0)),
+            Step::Broken => (Returned::Broken,Err(io::ErrorKind::BrokenPipe.into())),
+            Step::Overreport => (Returned::Overreport,Ok(dst.len()+1)),
+        };
+        self.log.borrow_mut().push((dst.len(),event));
+        ret
+    }
+}
+
+fn selected(input: impl Read, tokens: usize) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    /* selected encoding */
+    Ok(body.to_vec())
+}
+
+// Each input result is computed after an ordinary Noise connection with a local evidence authority.
+fn check(tokens: usize, steps: &[Step], expected: Option<&[u8]>) {
+    let identity = DeploymentIdentity {
+        executable:[1;32], model:[2;32], tokenizer:[3;32], configuration:CHANNEL.digest(),
+    };
+    let policy = Policy { platform:PLATFORM.into(), measurement:vec![1;32], deployment:identity.clone() };
+    let mut verifier = Authority(Arc::new(Mutex::new(None)));
+    let mut provider = verifier.clone();
+    let (mut client,mut server) = UnixStream::pair().unwrap();
+    for socket in [&client,&server] {
+        socket.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
+        socket.set_write_timeout(Some(Duration::from_secs(10))).unwrap();
+    }
+    let worker = thread::spawn(move || {
+        protocol::serve(&mut server,identity,&mut provider,Box::new(snow::resolvers::DefaultResolver),
+            |_,_| panic!("input-only fixture made a network request"))
+    });
+    let session = protocol::connect(&mut client,&policy,&mut verifier,Box::new(snow::resolvers::DefaultResolver)).unwrap();
+    let mut tape = steps.to_vec();
+    // The sentinel detects a read made after EOF, the first excess byte or a terminal error.
+    tape.push(Step::Data(b"unused".to_vec()));
+    let (original,original_log) = Tape::new(&tape);
+    let (compared,compared_log) = Tape::new(&tape);
+    let select = selected(original,tokens).ok();
+    let actual = Finish::finish(&mut Reader::new(PromptSource(compared),tokens));
+    let encoded = expected.map(|prompt| {
+        let mut data = Vec::from(&b"ZNR1"[..]);
+        data.extend_from_slice(&(tokens as u32).to_be_bytes());
+        data.extend_from_slice(prompt);
+        data
+    });
+    assert_eq!(select,encoded);
+    assert_eq!(actual,select);
+    assert_eq!(*original_log.borrow(),*compared_log.borrow());
+    let log = original_log.borrow();
+    assert_eq!(log.len(),steps.len());
+    let mut remaining = MAX_INPUT+1;
+    for (step,(requested,event)) in steps.iter().zip(log.iter()) {
+        assert_eq!(*requested,remaining);
+        match step {
+            Step::Data(bytes) => { assert_eq!(*event,Returned::Bytes(bytes.len())); remaining-=bytes.len(); },
+            Step::Again => assert_eq!(*event,Returned::Interrupted),
+            Step::End => assert_eq!(*event,Returned::Bytes(0)),
+            Step::Broken => assert_eq!(*event,Returned::Broken),
+            Step::Overreport => assert_eq!(*event,Returned::Overreport),
+        }
+    }
+    drop(session);
+    drop(client);
+    assert!(worker.join().unwrap().is_err());
+}
+
+fn main() {
+    use Step::*;
+    for token in 1..=256 {
+        check(token,&[Data(b"a".to_vec()),End],Some(b"a"));
+    }
+    println!("All 256 admitted token headers matched after connection");
+    let utf8 = "\0\u{007f}\u{0080}\u{07ff}\u{0800}\u{d7ff}\u{e000}\u{ffff}\u{10000}\u{10ffff}".as_bytes();
+    let mut fragmented = vec![Again,Again];
+    fragmented.extend(utf8.iter().map(|&b| Data(vec![b])));
+    fragmented.extend([Again,End]);
+    check(1,&fragmented,Some(utf8));
+    for malformed in [&[0x80][..], &[0xc0,0xaf], &[0xed,0xa0,0x80], &[0xf4,0x90,0x80,0x80], &[0xe2,0x82], &[0xe2,0x28,0xa1]] {
+        check(256,&[Data(malformed.to_vec()),End],None);
+    }
+    for tokens in [0,257,usize::MAX] { check(tokens,&[Data(b"x".to_vec()),End],None); }
+    println!("Split UTF-8 scalar boundaries, six invalid byte sequences and three rejected token counts matched");
+    check(3,&[End],Some(b""));
+    for len in [MAX_INPUT-1,MAX_INPUT] {
+        let input = vec![b'x';len];
+        check(2,&[Data(input[..len-1].to_vec()),Again,Data(input[len-1..].to_vec()),End],Some(&input));
+    }
+    check(2,&[Data(vec![b'x';MAX_INPUT]),Again,Data(vec![b'y'])],None);
+    check(2,&[Data(vec![b'z';MAX_INPUT+1])],None);
+    check(2,&[Broken],None);
+    check(2,&[Again,Data(vec![0xe2]),Again,Broken],None);
+    check(2,&[Data(b"x".to_vec()),Overreport],None);
+    println!("Empty, near-limit, exact-limit, two full-buffer and three terminal read schedules matched");
+}

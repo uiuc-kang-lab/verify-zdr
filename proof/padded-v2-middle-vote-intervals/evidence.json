@@ -1,0 +1,69 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-middle-vote-intervals/application.rs": "109bf883989668d3d442f75da44f04ae2dfa634e170b07bd8e9fe6ccca274e41",
+    "proof/padded-v2-middle-vote-intervals/check.py": "7cb529d058f735a1d0bee76b063f244d7b2f3874757d802138c3ae44850f83df",
+    "proof/padded-v2-middle-vote-intervals/completed.rs": "5a0c3582fd7e98a31b2caeab27e7e7c4e566a7a7e216e7127be53311637aec38",
+    "proof/padded-v2-middle-vote-intervals/intervals.rs": "b8c88d69720b07d0297808227733a228e89a81cacf8df2ae32b1783f384dda77",
+    "proof/padded-v2-response-continuation-pricing/price.py": "5472615b03b11cb25887a65a9397503a19fdb9c4cc80601b1d2f71b3a8f00af0",
+    "proof/padded-v2-response-continuation/bridge.rs": "391483e4af31ca3c5b43983f2cee50650f43de648c68181f50970bcf18538c46",
+    "proof/padded-v2-response-continuation/evidence.json": "1b81c35b20ef355ec8f605542fa6707357e79ea9c7f5665009acb08f24fd925b",
+    "proof/padded-v2-serial-release-bound/middle_votes.py": "76308d5037da0ae123e22a62dc5952bade87594412f7cfa36c4e7494e4a8da09",
+    "proof/padded-v2-serial-release-bound/test_middle_votes.py": "cb73d69cd617ad9a3bf17384237b2e91af54a73259bbed127cdb66a8ce0b5a49",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "pricing_tests": 7,
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "drop_unknown_from_upper_mass",
+      "target": "fill_bounds"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "use_left_roster_as_right_denominator",
+      "target": "tight"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "discard_negative_middle_endpoint",
+      "target": "compose_price"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "ignore_upper_simulator_probability",
+      "target": "enclose"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "give_unsupported_tape_zero_allowance",
+      "target": "fallbacks"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 28
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "ARM64 HMAC call-site and post-hash cleanup replay",
+  "source_commit": "2d8c2f3a7ea627265813b2e2af796b81c34285b6",
+  "recorded_date": "2026-11-27",
+  "accepted_scope": "Given the stated frame at the second hash return, both 64-byte pads are zero at normal return. Five local caller ranges and both wipe invocations have separate theorems.",
+  "whole_caller_proved": false,
+  "whole_application_proved": false,
+  "native_hash_contract_discharged": false,
+  "accepted_replay": {
+    "checker_mode": "--caller-lemmas-only",
+    "receipt_local_path": "target/hmac-posthash/receipt.json",
+    "receipt_sha256": "317b08b55315975badac787ec94c3dd39367d800d67cf4a22b1a17e8f0de9560",
+    "proof_log_sha256": "dca19ae53c08ac779f8e18bf9c471087c121052bad344cc2480c820dff40841f",
+    "service_sha256": "d9533e8f5cb17af4d9a3c3b3c18bb5847e57b85b37e3fc247526f99e22fca662",
+    "hmac_relative_offsets": {
+      "helper": 229260,
+      "noise_adapter": 232404,
+      "noise_hash": 231764
+    },
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "seconds": 344.339,
+    "theorem_statement_sha256": {
+      "CLEAR_BYTES_SUBROUTINE_CORRECT": "6cba1bb41e44453b9c2043dda1b67155514165be2ab29eaea5919aafa1a59d04",
+      "CLEAR_BYTES_SUBROUTINE_SAFE": "39317cbbee196b1239eaa2493b787f12a19553417c709a177f8173d74b6dac29",
+      "NOISE_WIPE_SUBROUTINE_CORRECT": "18e052509f537f8c6780c6cc6bac08d529fca96e24e1b0f08366ccd8768098a2",
+      "NOISE_WIPE_SUBROUTINE_SAFE": "da86dda73a728429c7903737670fd847282917b29e1c318f61aa084d6d759387",
+      "HMAC_FIRST_HASH_CALL": "76b3a8b486119b1f04d3b35ae100a1c24a8600b1b4f4e7c2cc9d22ce3fe4f5db",
+      "HMAC_SECOND_HASH_CALL": "018129912d178e96f21c16a0ca73041b3ad9957cb86883487f5235e20d63892c",
+      "HMAC_INNER_WIPE_CALL": "330170bec0f324ae8c9c8cd23a5799fde75ea2104ad2f12af79dd84c45f0c089",
+      "HMAC_OUTER_WIPE_CALL": "5dd0afe8866b3a73b497909cac9c5556e7e8e93e67062591af178450c845c605",
+      "HMAC_EPILOGUE_ACCESSES": "721459566ae8eca8f63c2c101165114ef4084e45d753cb3ad8079f09b0d56d2d",
+      "HMAC_INNER_WIPE_ZERO": "872b8d21c0819535cfc78f58415e758af4e6551c11fd7c82b0169fa6a838e84b",
+      "HMAC_OUTER_WIPE_ZERO": "d03ccd04e95871a38196ae5cb40a1ed9a9d91f0201a0413f04e431f2e8e7b013",
+      "HMAC_POSTHASH_PADS_ZERO": "47fd027170ab83ec32aa64987993b4895010fc76607464abbefe4be89130f230"
+    }
+  },
+  "supplemental_validation": {
+    "native_wipe_checker_tests": 47,
+    "release_gate_tests": 23,
+    "inventory_negative_fixtures_rejected": 7,
+    "release_runtime_suites": [
+      "channel",
+      "crypto_erasure"
+    ],
+    "release_runtime_test_executions": 24,
+    "runtime_log_sha256": "85658ee7afe3e518aa12fd12ac054f75a93a84ebc70a3240bcc04b8fa2f73884",
+    "development_mutation": "Changed both the supplied and asserted +132 instruction from 0x910103e1 to 0x910083e1. Word binding succeeded. HOL rejected the outer call argument goal SP + 32 = SP + 64.",
+    "full_release_gate": false,
+    "nitro_hardware": false
+  }
+}

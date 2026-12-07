@@ -1,0 +1,108 @@
+use std::cell::{Cell, RefCell};
+use response_token_budget::singleton::Support;
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+macro_rules! sample {
+    (real,$app:expr,$journal:expr,$socket:expr,$enable:expr,$deadlines:expr,$poll:expr,$words:expr,$support:expr) => {
+        match $words {
+            Some(words) => response_token_budget::full_record::real_sample(
+                $app,$journal,$socket,$enable,$poll,$deadlines,$support,61440,words[$socket]),
+            None => response_token_budget::policy::real_sample(
+                $app,$journal,$socket,$enable,$deadlines,$poll),
+        }
+    };
+    (comparison,$app:expr,$journal:expr,$socket:expr,$enable:expr,$deadlines:expr,$poll:expr,$words:expr,$support:expr) => {
+        match $words {
+            Some(words) => response_token_budget::full_record::coin_sample(
+                $app,$journal,$socket,$enable,$poll,$support,61440,words[$socket]),
+            None => response_token_budget::policy::committed_sample(
+                $app,$journal,$socket,$enable,$poll,1,61440,0),
+        }
+    };
+}
+include!("profiled_common.rs");
+
+// Common observer input fixed before either arm creates a session.
+const EXPECTED_BODY: u32 = 5;
+
+struct Transcript {
+    flights: Vec<(Vec<u8>,Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    operands: Vec<Vec<u8>>,
+    headers: Vec<Vec<u8>>,
+    accepted: [bool; 2],
+    seals: Vec<Vec<u8>>,
+    frames: Vec<Vec<u8>>,
+    receipts: Vec<Vec<u8>>,
+    records: Vec<Vec<u8>>,
+}
+
+pub(super) fn trials(weights: &[u8], model: &PublicModel<'_,HashModel>, d: Deployment) {
+    // Declare inputs for every run before invoking either application.
+    const MATCH_WORDS: [u16; 2] = [5, 0];
+    let runs = [(false,None), (true,None), (false,Some(MATCH_WORDS))];
+    let support=Support::build();
+    let eligible=support.count(61440);
+    assert_eq!(eligible,93);
+    assert_eq!(support.select(response_token_budget::coins::rank(MATCH_WORDS[0],eligible)),5);
+    assert_eq!(support.select(response_token_budget::coins::rank(MATCH_WORDS[1],eligible)),0);
+    for (quiet,words) in runs {
+        let real=source_world::run(quiet,words,&support,weights,model,d);
+        let committed=comparison_world::run(quiet,words,&support,weights,model,d);
+        assert_eq!(real.accepted, [!quiet,false]);
+        assert_eq!(committed.accepted, [words.is_some(),false]);
+        println!("expected_body={} quiet={} full_word={} selected_accepts={}:{} cancelled_accepts={}:{}",
+            EXPECTED_BODY, quiet, words.is_some(), real.accepted[0], committed.accepted[0],
+            real.accepted[1], committed.accepted[1]);
+        assert_eq!(real.flights,committed.flights);
+        assert_eq!(real.requests,committed.requests);
+        assert_ne!(real.flights[0],real.flights[1]);
+        assert_ne!(real.requests[0],real.requests[1]);
+        assert_eq!(real.records,committed.records);
+        // Both arms send the cancelled socket first, the uncancelled socket second.
+        assert_eq!(real.operands[0],real.records[0]);
+        assert_eq!(committed.operands[0],dummy(true,10));
+        let n=if words.is_some() {15} else {10};
+        assert_eq!(committed.operands[1],dummy(true,n));
+        assert_eq!(real.operands[1].len(),15);
+        assert_eq!(&real.operands[1][1..9], &[0;8]);
+        assert_eq!(real.operands[1][9],0);
+        assert_eq!(real.headers[0],[0,0,0,26]);
+        assert_eq!(committed.headers[0],real.headers[0]);
+        assert_eq!(real.frames[0],committed.frames[0]);
+        assert_eq!(real.receipts[0],committed.receipts[0]);
+        if words.is_some() {
+            assert_eq!(real.operands[1],real.records[1]);
+            assert_eq!(real.headers[1],[0,0,0,31]);
+            assert_eq!(real.headers,committed.headers);
+            assert_eq!(real.seals,[dummy(true,10),dummy(true,15)]);
+            assert_eq!(real.seals,committed.seals);
+            assert_eq!(real.frames.len(),2);
+            assert_eq!(real.receipts.len(),2);
+            assert_eq!(real.records.len(),2);
+            assert_eq!(real.frames,committed.frames);
+            assert_eq!(real.receipts,committed.receipts);
+            println!("fixed_words=[5,0] eligible={} selected_operands={}:{} selected_headers={:?}:{:?} equal_complete_frames={} equal_receipts={} equal_private_records={}",
+                eligible,real.operands[1].len(),committed.operands[1].len(),real.headers[1],committed.headers[1],
+                real.frames.len(),real.receipts.len(),real.records.len());
+            continue;
+        }
+        if quiet {
+            assert!(real.headers[1].is_empty() && committed.headers[1].is_empty());
+            assert_eq!(real.records.len(),1);
+        } else {
+            assert_eq!(real.operands[1],real.records[1]);
+            assert_eq!(real.headers[1],[0,0,0,31]);
+            assert_eq!(committed.headers[1],[0,0,0,26]);
+            assert_eq!(real.headers[1][..3],committed.headers[1][..3]);
+            assert_ne!(real.headers[1][3],committed.headers[1][3]);
+        }
+        println!("quiet={} selected_operands={}:{} cancelled_operands={}:{} selected_headers={:?}:{:?} records_per_arm={}",
+            quiet,real.operands[1].len(),committed.operands[1].len(),real.operands[0].len(),committed.operands[0].len(),
+            real.headers[1],committed.headers[1],real.records.len());
+    }
+}

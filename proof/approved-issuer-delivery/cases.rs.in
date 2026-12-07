@@ -1,0 +1,49 @@
+use confined_boundary::{composition::Handler,Completion};
+
+#[derive(Clone,Copy)]
+enum Behavior { Reverse, Reject, Cancel, Fail, Oversize }
+struct Echo { behavior:Behavior, received:Option<Vec<u8>> }
+impl Handler for Echo {
+    fn invoke(&mut self, request:&[u8], buffer:&mut[u8])->Completion {
+        assert!(self.received.replace(request.to_vec()).is_none());
+        buffer.fill(0xff);
+        match self.behavior {
+            Behavior::Reverse=>{
+                for (dst,src) in buffer.iter_mut().zip(request.iter().rev()) { *dst=*src; }
+                Completion::Complete(request.len().min(buffer.len()))
+            }
+            Behavior::Reject=>Completion::Rejected,
+            Behavior::Cancel=>Completion::Cancelled,
+            Behavior::Fail=>Completion::Failed,
+            Behavior::Oversize=>Completion::Complete(buffer.len()+1),
+        }
+    }
+}
+
+fn main() {
+    let mut issuer=Issuer{generated:0};
+    let cases=[
+        (Behavior::Reverse,0usize,64u32,0u8), (Behavior::Reverse,23,64,0),
+        (Behavior::Reverse,73,17,0), (Behavior::Reverse,61440,61440,0),
+        (Behavior::Reject,3,64,1), (Behavior::Cancel,4,64,2),
+        (Behavior::Fail,5,64,3), (Behavior::Oversize,6,64,3),
+    ];
+    for (behavior,n,cap,expected_status) in cases {
+        let mut deployment=[[8u8;32];4];
+        deployment[3]=hash(&preimage::configuration(61440,cap));
+        let policy=policy::Policy{platform:b"local",measurement:b"fixture",deployment:&deployment};
+        let pair=exchange::connect(&mut Fixture{accept:true},&mut issuer,policy,&[7;32],&deployment,61440,cap).unwrap();
+        let request:Vec<u8>=(0..n).map(|i|(i%251) as u8).collect();
+        let mut handler=Echo{behavior,received:None};
+        let (status,answer)=pair.deliver(&mut handler,b"question",&request);
+        assert_eq!(handler.received.as_deref(),Some(request.as_slice()));
+        assert_eq!(status,expected_status);
+        if status==0 {
+            assert_eq!(answer,request.iter().rev().copied().take(cap as usize).collect::<Vec<_>>());
+        } else {
+            assert!(answer.is_empty());
+        }
+    }
+    assert_eq!(issuer.generated,cases.len());
+    println!("8 approved sessions; 8 handler calls; all client statuses and bodies matched");
+}

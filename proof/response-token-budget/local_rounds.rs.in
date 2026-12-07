@@ -1,0 +1,99 @@
+        let mut journal = app::response_cut_observer::Journal::new();
+        let mut deadlines = owned_application::Deadlines::new();
+        let before = audit.borrow().raw_calls;
+        for s in 0..2 {
+            active.set(Some(s));
+            assert!(app.prepare_response(s));
+            active.set(None);
+            assert!(!app.prepare_response(s));
+        }
+        assert_eq!(audit.borrow().raw_calls,before);
+        assert!(polls.borrow().contains(&(0,0,false)));
+        assert!(polls.borrow().contains(&(1,1,true)));
+
+        use response_token_budget::header_test::accepts;
+        let mut accepted = [false; 2];
+        let mut headers=Vec::new();
+        let mut frames=Vec::new();
+        let mut receipts=Vec::new();
+        let mut records=Vec::new();
+        for s in [1,0] {
+            let ctx=1-s;
+            let before=audit.borrow().raw_calls;
+            let rows=audit.borrow().response_rows.len();
+            let (disabled, empty, delivered) =
+                sample!(MODE,&mut app,&mut journal,s,false,&mut deadlines,Some(s),words,support);
+            assert!(disabled.is_none() && empty.is_empty() && !delivered);
+            assert!(!accepts(&empty,EXPECTED_BODY));
+            assert_eq!(audit.borrow().raw_calls,before);
+            assert_eq!(audit.borrow().response_rows.len(),rows);
+            assert!(sinks[s].borrow().is_empty());
+            let (result,first,delivered)=sample!(MODE,&mut app,&mut journal,s,true,&mut deadlines,
+                if s==0 {Some(1)} else {None},words,support);
+            assert_eq!(audit.borrow().raw_calls,before+1);
+            assert_eq!(audit.borrow().response_inputs.last().unwrap().0,ctx);
+            assert_eq!(delivered,s==0);
+            if delivered {
+                let cancelled=sinks[1].borrow();
+                assert_eq!(cancelled.len(),1);
+                assert_eq!(cancelled[0].len(),10);
+                assert_eq!(&cancelled[0][1..9], &[0;8]);
+                assert_eq!(cancelled[0][9],2);
+                records.push(cancelled[0].clone());
+            }
+            if quiet && s==0 {
+                assert_eq!(result,Some(ResultKind::Silent));
+                accepted[s] = accepts(&first,EXPECTED_BODY);
+                assert!(first.is_empty());
+                assert_eq!(audit.borrow().response_rows.len(),rows);
+                assert!(app.progress(s,Lane::Response,1).is_empty());
+                assert!(!app.complete(s).0);
+                headers.push(first);
+                continue;
+            }
+            assert_eq!(result,Some(ResultKind::Published));
+            assert_eq!(audit.borrow().response_rows.len(),rows+1);
+            let (address,operand,ct)=audit.borrow().response_rows.last().unwrap().clone();
+            assert_eq!(address,ctx);
+            assert_eq!(ct.len(),16+operand.len());
+            let header = if words.is_some() {
+                assert_eq!(first.len(),4);
+                assert!(app.returned(s,Lane::Response,true));
+                first
+            } else {
+                assert_eq!(first,[0,0,0]);
+                assert!(!accepts(&first,EXPECTED_BODY));
+                assert!(!app.returned(s,Lane::Response,true));
+                let last=app.progress(s,Lane::Response,1);
+                assert!(app.returned(s,Lane::Response,true));
+                [first,last].concat()
+            };
+            accepted[s] = accepts(&header,EXPECTED_BODY);
+            assert_eq!(header,(ct.len() as u32).to_be_bytes());
+            assert_eq!(app.progress(s,Lane::Response,ct.len()),ct);
+            assert!(app.returned(s,Lane::Response,true));
+            assert!(app.returned(s,Lane::Response,true));
+            let frame=[header.as_slice(),&ct].concat();
+            assert!(matches!(receive(&mut app,Place::Client(s),&frame),
+                             ReadEnd::Packet(ResultKind::Published)));
+            let receipt=wire(&mut app,s,Lane::Receipt,Some(true));
+            check_receipt(&frame,&receipt);
+            assert!(matches!(receive(&mut app,Place::Receipt(ctx),&receipt),ReadEnd::Receipt(true)));
+            headers.push(header);
+            frames.push(frame);
+            receipts.push(receipt);
+            if s==0 {
+                assert!(app.complete(s).0);
+                let completed=sinks[s].borrow();
+                assert_eq!(completed.len(),1);
+                assert_eq!(completed[0].len(),15);
+                assert_eq!(completed[0][9],0);
+                records.push(completed[0].clone());
+            }
+        }
+        let a=audit.borrow();
+        assert_eq!(a.response_calls,[(0,10),(1,if COMPARISON && words.is_none() {10} else {15})]);
+        let operands=a.response_inputs.iter().map(|(_,m)|m.clone()).collect();
+        Transcript{flights,requests,operands,headers,accepted,frames,receipts,seals:a.seals.clone(),records}
+    })
+}

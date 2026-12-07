@@ -1,0 +1,389 @@
+{
+  "handoff_sha256": "2065faa4316873920a9b6b9bc89000b634f550e48ac067ab6b4f9e4e7deac1d5",
+  "images": {
+    "framed": {
+      "bound": {
+        "constants": {
+          "chacha_constant": "869512f4925e92315dff511768b46527a5e189549284f0ce5dcec5cd221385d3",
+          "cipher_choice": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "cipher_vtable": "4a9e72b18f2ceba352d18b4694ba16dd6ad3703fb6764cf7c7d196d8d8ab3be1",
+          "dalek_a24_plus_one": "c1325e15980ce802526ab1904cc43188f8814e52b627ab50ef4397821c558639",
+          "dalek_iterator": "a15a89733093afdf630e0b837dcd5b69a471e7c04fd24cd9343b97f0f699a1e9",
+          "dalek_one": "01d0fabd251fcbbe2b93b4b927b26ad2a1a99077152e45ded1e678afa45dbec5",
+          "dh_method_slot": "2209011c2ccc6dd0ffbe591142ca2577ea6912f01fea8cb494394b880a368b94",
+          "dh_set_slot": "bb53daf186ae163ae0224c1a82eb40a46a43b1959f84293b30f4affdce8a830f",
+          "dh_zero_mask": "c692107ef96f8ec1f66c0af1544f3a0a74fac31e4001b64585b048b4de2ab017",
+          "nsm_cipher_slot": "cfc6f4f813b46b8bc3cadbd6d02c197852f03f166e2ae73bcdd860c699cef61c",
+          "zero_key": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "snapshots": 45,
+        "snapshots_sha256": "ead0d6b792fd3aba556df0991bd9b35d384412d183acec1f8eae9173e183466f"
+      },
+      "cold_receipt_sha256": "3e94c9c3a4721df929e7297df09b8fa9ce479a5a2ac5222bd05d230a8aaa5e5c",
+      "controls": {
+        "changed accepted tag input": {
+          "pc": "0xb06afc",
+          "refused": "commit exactly the received tag argument 3"
+        },
+        "mismatch requests randomness": {
+          "pc": "0xb08abc",
+          "refused": "fresh response randomness"
+        },
+        "reject publishes a peer": {
+          "pc": "0xb069c4",
+          "refused": "published reader option"
+        },
+        "reversed tag decision": {
+          "pc": "0xb069c0",
+          "refused": "native branch disagrees"
+        },
+        "shifted Snow stack": {
+          "offset_delta": 16,
+          "refused": "Snow stack"
+        },
+        "truncated response": {
+          "pc": "0xb05c60",
+          "refused": "original socket, reply bytes"
+        },
+        "writer substitutes its own key": {
+          "pc": "0xb08af8",
+          "refused": "writer uses generated secret and actual peer"
+        },
+        "wrong retirement source": {
+          "pc": "0xb069b0",
+          "refused": "retire installed receive key argument 1"
+        }
+      },
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "input_report_sha256": "9e647e210a2f3003245970f928e428ddc03c9e6b06756f1fb9f9c5b8b3276125",
+      "kernel_log_sha256": "a0878d6bd8c5123cad74fb1556d6efb906eca4fcdd5d0632a928cb4f9ee0a9f8",
+      "physical_layout": {
+        "key_retired_bytes": 32,
+        "reader_frame_bytes": 656,
+        "reader_return": "0xb08ab8",
+        "response_frame": "0xb06554",
+        "saved_x19_through_x29": true,
+        "snow_base": -4544,
+        "snow_frame_bytes": 1056,
+        "worker_failure": "0xb13848"
+      },
+      "qemu": {
+        "accepted": 12,
+        "changed_tag": 12,
+        "other_recipient": 12
+      },
+      "reader": {
+        "match": {
+          "address_and_instruction_sha256": "6fa149611506cfcc12c5171f0e1e4d90fc2c5873feafcd83b812cf71cd77d2aa",
+          "geometry_pairs": 51,
+          "instructions": 593,
+          "obligations": 1179,
+          "option": 1,
+          "peer_bytes": 32,
+          "retired_bytes": 32,
+          "state": "first expand and SHA256(mixed transcript || received tag)",
+          "unsat_batches": {
+            "Bitwuzla": 16,
+            "Z3": 16
+          }
+        },
+        "mismatch": {
+          "address_and_instruction_sha256": "2c684f34d6c7fed8828e5ab4c16153a7b59a2c1f43ce64cb91e01a5caccd820d",
+          "geometry_pairs": 51,
+          "instructions": 495,
+          "obligations": 1006,
+          "option": 0,
+          "peer_bytes": 0,
+          "retired_bytes": 32,
+          "state": "unchanged",
+          "unsat_batches": {
+            "Bitwuzla": 15,
+            "Z3": 15
+          }
+        }
+      },
+      "source_kernel_elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "statements_sha256": {
+        "CANDIDATE_NOISE_READER_AUTH_RETIRE": "413ef8db82acfc3a35c7ae835270f2e733cec76f6267b87141b4bdb6bb40f2ad",
+        "CANDIDATE_NOISE_READER_COMMIT_TRANSCRIPT": "ac0b3d92f0a0667fb83360406e34167cd8682e20532d1b5c79d1333318d6f2be",
+        "CANDIDATE_NOISE_READER_TAG_DECISION": "24159ca94a50d32ea297f572cacf003542b8879dc91037653a4d6964ae2557b8",
+        "CANDIDATE_SNOW_DECRYPT_ABI_MATCH": "034d32cffb1a00d3e1bd924cc700cf9375582bf27ff150bb1ad74aa797ce3e94",
+        "SNOW_HANDSHAKE_TAG_RFC8439": "f99a8895bc8798f737f0de3d07563b90579900743772edf95b427f505419a27d"
+      },
+      "worker": {
+        "rng_error_empty": {
+          "calls": [
+            "generate"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 145
+        },
+        "rng_error_owned": {
+          "calls": [
+            "generate"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 149
+        },
+        "send_empty": {
+          "calls": [
+            "generate",
+            "write_handshake",
+            "split"
+          ],
+          "endpoint": "0xb06554",
+          "steps": 734,
+          "wire_bytes": 48
+        },
+        "send_owned": {
+          "calls": [
+            "generate",
+            "write_handshake",
+            "split"
+          ],
+          "endpoint": "0xb06554",
+          "steps": 738,
+          "wire_bytes": 48
+        },
+        "tag_mismatch_empty": {
+          "calls": [],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 135
+        },
+        "tag_mismatch_owned": {
+          "calls": [],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 139
+        },
+        "writer_error_empty": {
+          "calls": [
+            "generate",
+            "write_handshake"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 189
+        },
+        "writer_error_owned": {
+          "calls": [
+            "generate",
+            "write_handshake"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 193
+        }
+      }
+    },
+    "original": {
+      "bound": {
+        "constants": {
+          "chacha_constant": "869512f4925e92315dff511768b46527a5e189549284f0ce5dcec5cd221385d3",
+          "cipher_choice": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "cipher_vtable": "4a9e72b18f2ceba352d18b4694ba16dd6ad3703fb6764cf7c7d196d8d8ab3be1",
+          "dalek_a24_plus_one": "c1325e15980ce802526ab1904cc43188f8814e52b627ab50ef4397821c558639",
+          "dalek_iterator": "a15a89733093afdf630e0b837dcd5b69a471e7c04fd24cd9343b97f0f699a1e9",
+          "dalek_one": "01d0fabd251fcbbe2b93b4b927b26ad2a1a99077152e45ded1e678afa45dbec5",
+          "dh_method_slot": "2209011c2ccc6dd0ffbe591142ca2577ea6912f01fea8cb494394b880a368b94",
+          "dh_set_slot": "bb53daf186ae163ae0224c1a82eb40a46a43b1959f84293b30f4affdce8a830f",
+          "dh_zero_mask": "c692107ef96f8ec1f66c0af1544f3a0a74fac31e4001b64585b048b4de2ab017",
+          "nsm_cipher_slot": "cfc6f4f813b46b8bc3cadbd6d02c197852f03f166e2ae73bcdd860c699cef61c",
+          "zero_key": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "snapshots": 45,
+        "snapshots_sha256": "ead0d6b792fd3aba556df0991bd9b35d384412d183acec1f8eae9173e183466f"
+      },
+      "cold_receipt_sha256": "3e94c9c3a4721df929e7297df09b8fa9ce479a5a2ac5222bd05d230a8aaa5e5c",
+      "controls": {
+        "changed accepted tag input": {
+          "pc": "0xb06afc",
+          "refused": "commit exactly the received tag argument 3"
+        },
+        "mismatch requests randomness": {
+          "pc": "0xb08abc",
+          "refused": "fresh response randomness"
+        },
+        "reject publishes a peer": {
+          "pc": "0xb069c4",
+          "refused": "published reader option"
+        },
+        "reversed tag decision": {
+          "pc": "0xb069c0",
+          "refused": "native branch disagrees"
+        },
+        "shifted Snow stack": {
+          "offset_delta": 16,
+          "refused": "Snow stack"
+        },
+        "truncated response": {
+          "pc": "0xb05c60",
+          "refused": "original socket, reply bytes"
+        },
+        "writer substitutes its own key": {
+          "pc": "0xb08af8",
+          "refused": "writer uses generated secret and actual peer"
+        },
+        "wrong retirement source": {
+          "pc": "0xb069b0",
+          "refused": "retire installed receive key argument 1"
+        }
+      },
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "input_report_sha256": "fb1cfb2c3793642548028392fb67d2e3e43cad8fd8f0784c44d549c16b1cd1b4",
+      "kernel_log_sha256": "a0878d6bd8c5123cad74fb1556d6efb906eca4fcdd5d0632a928cb4f9ee0a9f8",
+      "physical_layout": {
+        "key_retired_bytes": 32,
+        "reader_frame_bytes": 656,
+        "reader_return": "0xb08ab8",
+        "response_frame": "0xb06554",
+        "saved_x19_through_x29": true,
+        "snow_base": -4544,
+        "snow_frame_bytes": 1056,
+        "worker_failure": "0xb13848"
+      },
+      "qemu": {
+        "accepted": 12,
+        "changed_tag": 12,
+        "other_recipient": 12
+      },
+      "reader": {
+        "match": {
+          "address_and_instruction_sha256": "6fa149611506cfcc12c5171f0e1e4d90fc2c5873feafcd83b812cf71cd77d2aa",
+          "geometry_pairs": 51,
+          "instructions": 593,
+          "obligations": 1179,
+          "option": 1,
+          "peer_bytes": 32,
+          "retired_bytes": 32,
+          "state": "first expand and SHA256(mixed transcript || received tag)",
+          "unsat_batches": {
+            "Bitwuzla": 16,
+            "Z3": 16
+          }
+        },
+        "mismatch": {
+          "address_and_instruction_sha256": "2c684f34d6c7fed8828e5ab4c16153a7b59a2c1f43ce64cb91e01a5caccd820d",
+          "geometry_pairs": 51,
+          "instructions": 495,
+          "obligations": 1006,
+          "option": 0,
+          "peer_bytes": 0,
+          "retired_bytes": 32,
+          "state": "unchanged",
+          "unsat_batches": {
+            "Bitwuzla": 15,
+            "Z3": 15
+          }
+        }
+      },
+      "source_kernel_elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "statements_sha256": {
+        "CANDIDATE_NOISE_READER_AUTH_RETIRE": "413ef8db82acfc3a35c7ae835270f2e733cec76f6267b87141b4bdb6bb40f2ad",
+        "CANDIDATE_NOISE_READER_COMMIT_TRANSCRIPT": "ac0b3d92f0a0667fb83360406e34167cd8682e20532d1b5c79d1333318d6f2be",
+        "CANDIDATE_NOISE_READER_TAG_DECISION": "24159ca94a50d32ea297f572cacf003542b8879dc91037653a4d6964ae2557b8",
+        "CANDIDATE_SNOW_DECRYPT_ABI_MATCH": "034d32cffb1a00d3e1bd924cc700cf9375582bf27ff150bb1ad74aa797ce3e94",
+        "SNOW_HANDSHAKE_TAG_RFC8439": "f99a8895bc8798f737f0de3d07563b90579900743772edf95b427f505419a27d"
+      },
+      "worker": {
+        "rng_error_empty": {
+          "calls": [
+            "generate"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 145
+        },
+        "rng_error_owned": {
+          "calls": [
+            "generate"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 149
+        },
+        "send_empty": {
+          "calls": [
+            "generate",
+            "write_handshake",
+            "split"
+          ],
+          "endpoint": "0xb06554",
+          "steps": 734,
+          "wire_bytes": 48
+        },
+        "send_owned": {
+          "calls": [
+            "generate",
+            "write_handshake",
+            "split"
+          ],
+          "endpoint": "0xb06554",
+          "steps": 738,
+          "wire_bytes": 48
+        },
+        "tag_mismatch_empty": {
+          "calls": [],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 135
+        },
+        "tag_mismatch_owned": {
+          "calls": [],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 139
+        },
+        "writer_error_empty": {
+          "calls": [
+            "generate",
+            "write_handshake"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 189
+        },
+        "writer_error_owned": {
+          "calls": [
+            "generate",
+            "write_handshake"
+          ],
+          "endpoint": "0xb13848",
+          "error": 4,
+          "steps": 193
+        }
+      }
+    }
+  },
+  "scope": {
+    "equality": "snow_handshake_tag k (word 0) lo hi = received_tag",
+    "match": "reader returns the original 32-byte peer and commits updated chain/transcript",
+    "mismatch": "reader returns None with unchanged state; worker reports error 4 before generating a response",
+    "premises": "same successful offer, incoming bounded stream, stage-4 owner, valid full working stack and separated cipher object, ordinary hash/DH/HMAC and callee returns",
+    "sending": "accepted tag, successful randomness and response writer, responder Split and ordinary drops"
+  },
+  "source_inputs_sha256": {
+    "experiments/static-sha256/check_handshake_roundtrip_vectors.py": "ead6e237f3cb6f594b780731fc6862341a5da40046dbc83660186eb08957383a",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/handshake_roundtrip_vectors.S": "7aaabc485d8d4c569d87a600332c7cfd63501ac293edc003fdd9834079234da1",
+    "experiments/static-sha256/noise-transcript-evidence.json": "35e1027157bbeedf9561f74990897b30980df71779ff3552362ccae3dc25e468",
+    "experiments/static-sha256/noise_reader_cipher_auth.ml": "78f0e5704b8b1fbef1892979055447a6c8424e00c7338a93b8ea74fb1bdc6120",
+    "experiments/static-sha256/snow_decrypt_caller_abi.ml": "e162bf2028002d3d4b8555ddc8a21affccf5ba177f9e9cd689f37288520ccfd1",
+    "experiments/static-sha256/snow_decrypt_return.ml": "3e551caaa1326e9456de0d07843a0a3f22691e242f96b47f909209f44267dcb0",
+    "proof/model-decoder/check_first_flight_verdict.py": "c8b84fd3acafd674d415f55d50131534904ca43e95fd862ee9318d84e5c25b2d",
+    "proof/model-decoder/first_flight_responder-evidence.json": "2065faa4316873920a9b6b9bc89000b634f550e48ac067ab6b4f9e4e7deac1d5",
+    "proof/model-decoder/first_flight_verdict.py": "b8616268bb70072cdf5a761c2f29c1e0cb39bfc0bb780848681512c43d2440e3",
+    "proof/model-decoder/first_flight_verdict_kernel.log.gz": "c78755c7be555c85240de8609f9babee59c41b562d9eeee6e2565cac353afa77",
+    "proof/model-decoder/first_flight_verdict_kernel_receipt.json.gz": "e1da7a31b1df24bb6d78d5d526059ddb108a6392132d4efaf3a2091c92a7402c",
+    "proof/model-decoder/first_flight_verdict_worker.py": "17e363d562a901e6bb48401aabbb0486fea4e01f43c42f1219d3e9eb66cd54e8"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "triton": "1.0.0rc4"
+}

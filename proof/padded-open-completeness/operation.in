@@ -1,0 +1,9 @@
+        ({
+            let ready=open_ready(*k,cap,wire@,old(scratch).len() as nat,old(dest).len() as nat);
+            let auth=P::open_model(old(ch).receive_key(),0,Seq::empty(),wire@.skip(4));
+            let accept=ready && !old(ch).failed() && !old(ch).receive_used() && auth.is_some();
+            &&& accept ==> final(ch).received()==old(ch).received().push(auth.unwrap()) && !final(ch).failed()
+            &&& !accept ==> out.is_none() && final(ch).received()==old(ch).received()
+            &&& ready ==> final(ch).receive_used()
+            &&& ready && !accept ==> final(ch).failed()
+        }),

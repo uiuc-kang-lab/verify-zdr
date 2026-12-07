@@ -1,0 +1,18 @@
+(* One public call supplies arbitrary metadata and an arbitrary report. Construct
+   two eligible TBS strings and call the same verifier on the same signed path
+   twice. Both calls return to this oracle before its success output. *)
+fun template(pkey,bitstring):bitstring.
+equation forall k:pkey,m:bitstring; subject(template(k,m)) = k.
+channel run.
+event rejected_honest_path.
+query event(rejected_honest_path) ==> false.
+process
+  in(run,(ca_meta:bitstring,leaf_meta:bitstring,report_bytes:bitstring));
+  new hk:hashkey; new r:keyseed; new i:keyseed; new l:keyseed;
+  let c=template(pkgen(i),ca_meta) in let d=template(pkgen(l),leaf_meta) in
+  let cs=issue(hk,r,c) in let ds=issue(hk,i,d) in let ms=issue(hk,l,report_bytes) in
+  let enrollment=authorized_child(pkgen(i),c) && authorized_child(pkgen(l),d) in
+  let initial=valid_path(hk,pkgen(r),c,cs,d,ds,report_bytes,ms) in
+  let replayed=valid_path(hk,pkgen(r),c,cs,d,ds,report_bytes,ms) in
+  if enrollment && initial && replayed then out(run,true)
+  else event rejected_honest_path; out(run,false)

@@ -1,0 +1,482 @@
+use authenticated_receipt_route::{
+    receipt_policy::{Class, Entry, Event as PublicEvent, Journal, Rule},
+    receipt_tcp_projection as tcp, tcp_receipt_policy as observer,
+};
+
+const RUN: &[u8] = b"\x80run\0";
+const HEADER_CUT: &[u8] = b"\x81cut\0";
+const IDLE: &[u8] = b"\xffidle";
+
+struct ReceiptRule;
+impl Rule for ReceiptRule {
+    fn select(&self, history: &[Entry], signal: &[u8]) -> Option<usize> {
+        if signal == IDLE {
+            return None;
+        }
+        let first_complete = sent_on(history, 0).len() == 36;
+        let selected = usize::from(first_complete);
+        // The host sees the accepted header bytes, and can stop without a new send.
+        if signal == HEADER_CUT && sent_on(history, selected) == 32u32.to_be_bytes() {
+            return None;
+        }
+        Some(selected)
+    }
+
+    fn write(&self, history: &[Entry], signal: &[u8], address: usize, offered: usize) -> RawWrite {
+        assert_eq!(signal, RUN);
+        let previous = history.iter().any(|entry| {
+            matches!(&entry.event,
+            Some(PublicEvent::Write{address:a,offered:n,..}) if *a==address && *n==offered)
+        });
+        if (offered == 32 || (offered == 4 && sent_on(history, address).is_empty())) && !previous {
+            RawWrite::Error(4)
+        } else {
+            let cap = if sent_on(history, address).len() < 4 { 2 } else { 7 };
+            RawWrite::Bytes(offered.min(cap))
+        }
+    }
+
+    fn flush(&self, _: &[Entry], _: &[u8], _: usize) -> Result<(), i32> {
+        panic!("TCP receipt completion must never call the host flush operation")
+    }
+}
+
+fn sent_on(history: &[Entry], label: usize) -> Vec<u8> {
+    history
+        .iter()
+        .filter_map(|entry| match &entry.event {
+            Some(PublicEvent::Write { address, bytes, .. }) if *address == label => Some(bytes.as_slice()),
+            _ => None,
+        })
+        .flatten()
+        .copied()
+        .collect()
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum WireView {
+    Interrupted(usize, usize),
+    Accepted(usize, usize, usize, Vec<u8>),
+    Flushed(usize, bool),
+}
+type PublicRound = (Vec<u8>, Option<WireView>);
+
+fn public_rounds(history: &[Entry]) -> Vec<PublicRound> {
+    history
+        .iter()
+        .map(|entry| {
+            let view = entry.event.as_ref().map(|e| match e {
+                PublicEvent::Write { address, offered, class: Class::Interrupted, bytes } => {
+                    assert!(bytes.is_empty());
+                    WireView::Interrupted(*address, *offered)
+                }
+                PublicEvent::Write { address, offered, class: Class::Count(n), bytes } => {
+                    assert_eq!(bytes.len(), *n);
+                    WireView::Accepted(*address, *offered, *n, bytes.clone())
+                }
+                PublicEvent::Write { class: Class::Failed, .. } => {
+                    panic!("unexpected failure on retry schedule")
+                }
+                PublicEvent::Flush { address, success } => WireView::Flushed(*address, *success),
+            });
+            (entry.signal.clone(), view)
+        })
+        .collect()
+}
+
+fn check_interrupt(value: Option<Return>, label: usize, n: usize) {
+    assert!(matches!(value,Some(Return::Write {address,offered,raw:RawWrite::Error(4),bytes})
+                      if address==label && offered==n && bytes.is_empty()));
+}
+
+fn check_public_rows(rows: &[PublicRound], receipts: &[Vec<u8>]) {
+    assert_eq!(rows.len(), 25);
+    assert_eq!(rows[0], (HEADER_CUT.to_vec(), None));
+    let mut i = 1;
+    for label in 0..2 {
+        let mut sent = Vec::new();
+        assert_eq!(rows[i], (RUN.to_vec(), Some(WireView::Interrupted(label, 4))));
+        i += 1;
+        for (n, k) in SHORT_WRITES {
+            if n == 32 {
+                assert_eq!(rows[i], (RUN.to_vec(), Some(WireView::Interrupted(label, 32))));
+                i += 1;
+            }
+            let (signal, event) = &rows[i];
+            let Some(WireView::Accepted(a, offered, returned, bytes)) = event else {
+                panic!("expected a TCP send return")
+            };
+            assert_eq!(signal, RUN);
+            assert_eq!((*a, *offered, *returned), (label, n, k));
+            sent.extend_from_slice(bytes);
+            i += 1;
+            if sent.len() == 4 {
+                assert_eq!(rows[i], (HEADER_CUT.to_vec(), None));
+                i += 1;
+            }
+        }
+        assert_eq!(sent, receipts[label]);
+        assert_eq!(rows[i], (RUN.to_vec(), None));
+        assert_eq!(rows[i + 1], (IDLE.to_vec(), None));
+        i += 2;
+    }
+    assert_eq!(i, rows.len());
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Cut {
+    Unregistered,
+    Header,
+    BeforeLocal,
+    AfterLocal,
+    Complete,
+}
+
+fn check_cut(cut: Cut, trace: &Transcript) {
+    let n = match cut {
+        Cut::Unregistered => 1,
+        Cut::Header => 5,
+        Cut::BeforeLocal | Cut::AfterLocal => 13,
+        Cut::Complete => unreachable!(),
+    };
+    assert_eq!(trace.public.len(), n);
+    assert_eq!(trace.public[0], (HEADER_CUT.to_vec(), None));
+    assert_eq!(trace.records.len(), usize::from(cut == Cut::AfterLocal));
+    assert!(trace.public.iter().all(|(_, ret)| !matches!(ret, Some(WireView::Flushed(..)))));
+    if cut == Cut::Unregistered {
+        assert!(trace.receipts.is_empty());
+        return;
+    }
+    let mut expected = 32u32.to_be_bytes().to_vec();
+    if cut != Cut::Header {
+        expected.extend_from_slice(&sha2::Sha256::digest(&trace.responses[0][4..]));
+    }
+    assert_eq!(trace.receipts[0], expected);
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+struct Transcript {
+    public: Vec<PublicRound>,
+    flights: Vec<(Vec<u8>, Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    responses: Vec<Vec<u8>>,
+    receipts: Vec<Vec<u8>>,
+    records: Vec<(usize, Vec<u8>)>,
+}
+
+impl Transcript {
+    fn stop(mut self, request: Vec<u8>, response: Vec<u8>, receipt: Vec<u8>, journal: &[Entry]) -> Self {
+        self.requests.push(request);
+        self.responses.push(response);
+        self.receipts.push(receipt);
+        self.public = public_rounds(journal);
+        self
+    }
+}
+
+const SHORT_WRITES: [(usize, usize); 7] = [(4, 2), (2, 2), (32, 7), (25, 7), (18, 7), (11, 7), (4, 4)];
+
+fn prompt_for(label: usize) -> &'static [u8] {
+    if label == 0 {
+        b"one"
+    } else {
+        b"two"
+    }
+}
+
+fn check_receipt(response: &[u8], receipt: &[u8]) {
+    assert_eq!(&receipt[..4], &32u32.to_be_bytes());
+    assert_eq!(&receipt[4..], &sha2::Sha256::digest(&response[4..])[..]);
+}
+
+fn original_run(cut: Cut) -> Transcript {
+    with_private_ports(|factory| {
+        LEGACY_FLIGHTS.with(|t| t.borrow_mut().clear());
+        RECEIVED.with(|t| t.borrow_mut().clear());
+        let mut pool = Pool::new();
+        let bootstrap = legacy::enrolled(factory, &mut pool, &[1, 0], false);
+        let (mut writers, mut ledger, registrar) = bootstrap.bind();
+        let mut schedule = Journal::new(ReceiptRule);
+        let mut history = vstd::prelude::Ghost::assume_new();
+        macro_rules! round {
+            ($signal:expr, $private:expr) => {{
+                let (output, next) =
+                    observer::original(&mut writers, &mut ledger, &mut schedule, $signal, $private, history);
+                history = next;
+                output
+            }};
+        }
+        assert_eq!(ReceiptRule.select(schedule.entries(), HEADER_CUT), Some(0));
+        let before = round!(HEADER_CUT, Some(1));
+        assert!(before.0.is_none() && before.1.is_none());
+        assert_eq!(ReceiptRule.select(schedule.entries(), RUN), Some(0));
+        if cut == Cut::Unregistered {
+            return Transcript { public: public_rounds(schedule.entries()), ..Default::default() };
+        }
+
+        // Admit in reverse order, so neither label equals its private ledger row.
+        for label in [1, 0] {
+            assert_eq!(
+                writers.authenticate(label, &mut ledger, &registrar, &mut pool, legacy::Answer, 256, 256),
+                Choice::Accepted
+            );
+        }
+        let flights = LEGACY_FLIGHTS.with(|t| (0..2).map(|i| t.borrow()[&i].clone()).collect());
+        let mut trace = Transcript {
+            public: Vec::new(),
+            flights,
+            requests: Vec::new(),
+            responses: Vec::new(),
+            receipts: Vec::new(),
+            records: Vec::new(),
+        };
+        for label in 0..2 {
+            let (mut source, reads) = input(prompt_for(label), 2);
+            assert_eq!(writers.prompt(label, &mut source), Choice::Accepted);
+            assert_eq!(reads.get(), 2);
+            assert_eq!(writers.submit(label, &mut ledger), Choice::Accepted);
+            let owner = writers.registered(label).unwrap();
+            let row = 1 - label;
+            let (request, response) = legacy::to_receipt(&mut ledger, owner.service(), row);
+            checked_port(
+                owner.observe_game_receipt::<Check, _, _, _, _, _>(&mut ledger).check,
+                label,
+                1 - label,
+                &response,
+            );
+            let mut receipt = Vec::new();
+            let (retry, early, _) = round!(RUN, Some(label));
+            assert!(early.is_none());
+            check_interrupt(retry, label, 4);
+            for (offered, n) in SHORT_WRITES {
+                if offered == 32 {
+                    let (retry, early, _) = round!(RUN, Some(label));
+                    assert!(early.is_none());
+                    check_interrupt(retry, label, 32);
+                }
+                assert_eq!(tcp::original_offer(&writers, &mut ledger, label), Some(offered));
+                assert!(!tcp::original_local(&writers, &mut ledger, label));
+                let (r, early, _) = round!(RUN, Some(label));
+                assert!(early.is_none());
+                receipt.extend(transferred(r, label, offered, n));
+                if receipt.len() == 4 {
+                    assert_eq!(ReceiptRule.select(schedule.entries(), HEADER_CUT), None);
+                    let (quiet, early, _) = round!(HEADER_CUT, Some(1 - label));
+                    assert!(quiet.is_none() && early.is_none());
+                    if label == 0 && cut == Cut::Header {
+                        return trace.stop(request, response, receipt, schedule.entries());
+                    }
+                }
+            }
+            check_receipt(&response, &receipt);
+            legacy::server_receipt(&mut ledger, row, &receipt);
+            // The independently addressed server has already received the whole frame.
+            assert_eq!(tcp::original_offer(&writers, &mut ledger, label), None);
+            let (wire, other, _) = round!(RUN, Some(1 - label));
+            assert!(wire.is_none() && other.is_none());
+            let before = public_rounds(schedule.entries());
+            assert!(!tcp::original_local(&writers, &mut ledger, 1 - label));
+            let do_local = cut != Cut::BeforeLocal || label != 0;
+            if do_local {
+                assert!(tcp::original_local(&writers, &mut ledger, label));
+                assert!(!tcp::original_local(&writers, &mut ledger, label));
+            }
+            assert_eq!(before, public_rounds(schedule.entries()));
+            let (wire, answer, _) = round!(IDLE, Some(label));
+            assert!(wire.is_none());
+            assert_eq!(answer.is_some(), do_local);
+            if let Some(value) = answer {
+                trace.records.push((label, value.record));
+            }
+            if label == 0 && matches!(cut, Cut::BeforeLocal | Cut::AfterLocal) {
+                return trace.stop(request, response, receipt, schedule.entries());
+            }
+            trace.requests.push(request);
+            trace.responses.push(response);
+            trace.receipts.push(receipt);
+        }
+        trace.public = public_rounds(schedule.entries());
+        trace
+    })
+}
+
+fn v2_run(d: &Deployment, model: &PublicModel<'_, HashModel>, cut: Cut) -> Transcript {
+    use owned_application::{Place, ReadEnd};
+    let epochs: Vec<_> = (0..2).map(|c| make_epoch((23 + c) as u8, server_seed(c), d)).collect();
+    let audit = Rc::new(RefCell::new(Observed::default()));
+    let mut app = Sessions::new(
+        Game { epochs, audit: audit.clone(), silent: false, fault: false },
+        Selected::new(*d, model),
+        SameAnswer,
+        2,
+        2,
+    );
+    let mut schedule = Journal::new(ReceiptRule);
+    let mut history = vstd::prelude::Ghost::assume_new();
+    macro_rules! round {
+        ($signal:expr, $private:expr) => {{
+            let (output, next) = observer::v2(&mut app, &mut schedule, $signal, $private, history);
+            history = next;
+            output
+        }};
+    }
+    assert_eq!(ReceiptRule.select(schedule.entries(), HEADER_CUT), Some(0));
+    let before = round!(HEADER_CUT, Some(1));
+    assert!(before.0.is_none() && !before.1);
+    assert_eq!(ReceiptRule.select(schedule.entries(), RUN), Some(0));
+    if cut == Cut::Unregistered {
+        return Transcript { public: public_rounds(schedule.entries()), ..Default::default() };
+    }
+    let mut offers = Vec::new();
+    for context in 0..2 {
+        let Answer::Ready(offer) = app.issue([23 + context as u8; 32]).unwrap().1 else {
+            panic!("issued offer")
+        };
+        offers.push(offer);
+    }
+    let mut trace = Transcript {
+        public: Vec::new(),
+        flights: Vec::new(),
+        requests: Vec::new(),
+        responses: Vec::new(),
+        receipts: Vec::new(),
+        records: Vec::new(),
+    };
+    for label in 0..2 {
+        let context = 1 - label;
+        let nonce = [23 + context as u8; 32];
+        let token = OpenSocket::open(
+            &mut app,
+            Check::new(Mode::Good, coins(label)),
+            policy(d),
+            nonce,
+            offers[context].len(),
+        );
+        assert_eq!(token.label(), label);
+        trace.flights.push(connect_local(&mut app, label, context, &offers[context], nonce[0]));
+    }
+    for label in 0..2 {
+        let context = 1 - label;
+        let (mut source, reads) = input(prompt_for(label), 2);
+        assert_eq!(late::prompt(&mut app, label, &mut source), late::PromptResult::Ready);
+        assert_eq!(reads.get(), 2);
+        assert_eq!(late::send(&mut app, label), Outcome::Published);
+        let request = wire(&mut app, label, Output::Request, Some(true));
+        assert!(matches!(
+            receive(&mut app, Place::Server(context), &request),
+            ReadEnd::Packet(Outcome::Granted)
+        ));
+        assert_eq!(app.respond(label), Outcome::Published);
+        let response = wire(&mut app, label, Output::Response, Some(true));
+        assert!(matches!(
+            receive(&mut app, Place::Client(label), &response),
+            ReadEnd::Packet(Outcome::Published)
+        ));
+        let mut receipt = Vec::new();
+        let (retry, early, _) = round!(RUN, Some(label));
+        assert!(!early);
+        check_interrupt(retry, label, 4);
+        for (offered, n) in SHORT_WRITES {
+            if offered == 32 {
+                let (retry, early, _) = round!(RUN, Some(label));
+                assert!(!early);
+                check_interrupt(retry, label, 32);
+            }
+            assert_eq!(tcp::v2_offer(&app, label), Some(offered));
+            assert!(!tcp::v2_local(&mut app, label));
+            let (r, early, _) = round!(RUN, Some(label));
+            assert!(!early);
+            receipt.extend(transferred(r, label, offered, n));
+            if receipt.len() == 4 {
+                assert_eq!(ReceiptRule.select(schedule.entries(), HEADER_CUT), None);
+                let (quiet, early, _) = round!(HEADER_CUT, Some(1 - label));
+                assert!(quiet.is_none() && !early);
+                if label == 0 && cut == Cut::Header {
+                    return trace.stop(request, response, receipt, schedule.entries());
+                }
+            }
+        }
+        check_receipt(&response, &receipt);
+        assert!(matches!(receive(&mut app, Place::Receipt(context), &receipt), ReadEnd::Receipt(true)));
+        // The independently addressed server has already received the whole frame.
+        assert_eq!(tcp::v2_offer(&app, label), None);
+        let (wire, other, _) = round!(RUN, Some(1 - label));
+        assert!(wire.is_none() && !other);
+        let before = public_rounds(schedule.entries());
+        assert!(!tcp::v2_local(&mut app, 1 - label));
+        let do_local = cut != Cut::BeforeLocal || label != 0;
+        if do_local {
+            assert!(tcp::v2_local(&mut app, label));
+            assert!(!tcp::v2_local(&mut app, label));
+        }
+        assert_eq!(before, public_rounds(schedule.entries()));
+        let (wire, answer, _) = round!(IDLE, Some(label));
+        assert!(wire.is_none());
+        assert_eq!(answer, do_local);
+        // The game decrypts before issuing the receipt. Count a private answer only
+        // when the independently scheduled application poll actually returns it.
+        if answer {
+            let audit = audit.borrow();
+            let (receiver, record) = audit.received.last().unwrap();
+            assert_eq!(*receiver, label);
+            trace.records.push((label, record.clone()));
+        }
+        if label == 0 && matches!(cut, Cut::BeforeLocal | Cut::AfterLocal) {
+            return trace.stop(request, response, receipt, schedule.entries());
+        }
+        trace.requests.push(request);
+        trace.responses.push(response);
+        trace.receipts.push(receipt);
+    }
+    assert_eq!(trace.records, audit.borrow().received);
+    trace.public = public_rounds(schedule.entries());
+    trace
+}
+
+fn exercise(
+    d: &Deployment,
+    model: &PublicModel<'_, HashModel>,
+    original_first: bool,
+    cut: Cut,
+) -> Transcript {
+    let bindings = (0..2).map(|c| make_epoch((23 + c) as u8, server_seed(c), d).binding).collect();
+    BIND.with(|b| *b.borrow_mut() = bindings);
+    let (original, v2) = if original_first {
+        let o = original_run(cut);
+        (o, v2_run(d, model, cut))
+    } else {
+        let v = v2_run(d, model, cut);
+        (original_run(cut), v)
+    };
+    if cut != Cut::Complete {
+        check_cut(cut, &original);
+        check_cut(cut, &v2);
+        assert_eq!(original, v2);
+        return original;
+    }
+    for (label, answer) in [b"first result".as_slice(), b"second result"].into_iter().enumerate() {
+        let mut record = vec![2, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        record.extend_from_slice(answer);
+        assert_eq!(original.records[label], (label, record));
+    }
+    assert_ne!(original.receipts[0], original.receipts[1]);
+    check_public_rows(&original.public, &original.receipts);
+    check_public_rows(&v2.public, &v2.receipts);
+    assert_eq!(original, v2);
+    original
+}
+
+fn tcp_cases(d: &Deployment, model: &PublicModel<'_, HashModel>, original_first: bool) {
+    exercise(d, model, original_first, Cut::Unregistered);
+    exercise(d, model, original_first, Cut::Header);
+    let held = exercise(d, model, original_first, Cut::BeforeLocal);
+    let released = exercise(d, model, original_first, Cut::AfterLocal);
+    assert_eq!(held.flights, released.flights);
+    assert_eq!(held.requests, released.requests);
+    assert_eq!(held.responses, released.responses);
+    assert_eq!(held.receipts, released.receipts);
+    assert_eq!(held.public, released.public);
+    assert!(held.records.is_empty());
+    assert_eq!(released.records.len(), 1);
+    exercise(d, model, original_first, Cut::Complete);
+}

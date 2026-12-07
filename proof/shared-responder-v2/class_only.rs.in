@@ -1,0 +1,24 @@
+impl Book<'_>{
+    /// A normal non-error result without authorized cancellation metadata.
+    /// Completing this observation prepares for a subsequent actual public
+    /// syscall entry; it makes no statement about the private callback decision.
+    pub(crate) fn return_class(&mut self,route:Route,ordinal:usize)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).rows().len()==old(self).rows().len(),
+    {
+        if self.clock==usize::MAX{return;}
+        self.clock+=1;
+        assert forall|j:int| 0<=j<self.rows().len() implies #[trigger] self.rows()[j].fits(j,self.clock()) by {
+            assert(old(self).rows()[j].fits(j,old(self).clock()));
+        }
+        let i=route.row;
+        if i>=self.rows.len() || ordinal==usize::MAX{return;}
+        let mut r=self.rows[i];
+        if !r.key.same(&route) || ordinal!=r.ordinal || !matches!(r.stage,State::Inside){return;}
+        r.ordinal+=1;r.stage=State::Idle;
+        self.rows.set(i,r);
+        assert forall|j:int| 0<=j<self.rows().len() implies #[trigger] self.rows()[j].fits(j,self.clock()) by {
+            if i!=j{assert(old(self).rows()[j].fits(j,old(self).clock()));}
+        }
+    }
+}

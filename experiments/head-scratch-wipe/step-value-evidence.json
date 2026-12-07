@@ -1,0 +1,602 @@
+{
+  "profile": "optional native BF16 complete decoder value and outlined head scratch",
+  "candidate_elf_sha256": "dc187634b254e1e3d3149f54e142002e55b02b5be9451c4b62937cf2cd4b8305",
+  "candidate_source_tree": "4e22df1331d193623c090ffdf7d45b6205e1f36e",
+  "native": {
+    "previous_elf_sha256": "46d3c77da338790665bc581297d5679685667d941b7397a1d9dc36ee339595ea",
+    "elf_sha256": "dc187634b254e1e3d3149f54e142002e55b02b5be9451c4b62937cf2cd4b8305",
+    "source_tree": "4e22df1331d193623c090ffdf7d45b6205e1f36e",
+    "previous_numerical_proof": {
+      "record_sha256": "aa25f51a489369a7e3d3b242a869f4b4ed0376fe138fc6866944cff634cb228f",
+      "checked_inputs": 98
+    },
+    "previous_clearing_and_checkpoint": {
+      "record_sha256": "5afac21fc305663205c642a0a05d6c8c943a7ca472c5b91ea6d1b9a4ae437a0c",
+      "checked_inputs": 69
+    },
+    "leaf_correspondence": {
+      "sqrtf": {
+        "instruction_words": 224,
+        "corresponding_local_transfers": 5,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [],
+        "failure_calls": [],
+        "ret": [
+          36,
+          892
+        ]
+      },
+      "memset": {
+        "instruction_words": 65,
+        "corresponding_local_transfers": 12,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [],
+        "failure_calls": [],
+        "ret": [
+          40,
+          60,
+          80,
+          108,
+          124,
+          216,
+          256
+        ]
+      },
+      "embedding": {
+        "instruction_words": 142,
+        "corresponding_local_transfers": 25,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [
+          60,
+          424,
+          444,
+          468,
+          484,
+          500,
+          512,
+          528,
+          544,
+          560
+        ],
+        "failure_calls": [
+          [
+            76,
+            "failure"
+          ],
+          [
+            436,
+            "failure"
+          ],
+          [
+            460,
+            "failure"
+          ],
+          [
+            476,
+            "failure"
+          ],
+          [
+            492,
+            "failure"
+          ],
+          [
+            504,
+            "failure"
+          ],
+          [
+            520,
+            "failure"
+          ],
+          [
+            536,
+            "failure"
+          ],
+          [
+            552,
+            "failure"
+          ],
+          [
+            564,
+            "failure"
+          ]
+        ],
+        "ret": [
+          416
+        ]
+      },
+      "matvec": {
+        "instruction_words": 163,
+        "corresponding_local_transfers": 13,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [
+          596,
+          616,
+          636
+        ],
+        "failure_calls": [
+          [
+            608,
+            "failure"
+          ],
+          [
+            628,
+            "failure"
+          ],
+          [
+            648,
+            "failure"
+          ]
+        ],
+        "ret": [
+          588
+        ]
+      },
+      "silu": {
+        "instruction_words": 259,
+        "corresponding_local_transfers": 15,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [
+          1020
+        ],
+        "failure_calls": [
+          [
+            1032,
+            "failure"
+          ]
+        ],
+        "ret": [
+          1012
+        ]
+      },
+      "norm": {
+        "instruction_words": 204,
+        "corresponding_local_transfers": 26,
+        "ordinary_sqrt_edges": [
+          88,
+          244
+        ],
+        "failure_only_addresses": [
+          696,
+          716,
+          732,
+          748,
+          760,
+          776,
+          792,
+          808
+        ],
+        "failure_calls": [
+          [
+            708,
+            "failure"
+          ],
+          [
+            724,
+            "failure"
+          ],
+          [
+            740,
+            "failure"
+          ],
+          [
+            752,
+            "failure"
+          ],
+          [
+            768,
+            "failure"
+          ],
+          [
+            784,
+            "failure"
+          ],
+          [
+            800,
+            "failure"
+          ],
+          [
+            812,
+            "failure"
+          ]
+        ],
+        "ret": [
+          688
+        ]
+      },
+      "attention": {
+        "instruction_words": 587,
+        "corresponding_local_transfers": 60,
+        "ordinary_sqrt_edges": [
+          372,
+          1852,
+          1880
+        ],
+        "failure_only_addresses": [
+          1912,
+          1944,
+          2024,
+          2048,
+          2176,
+          2196,
+          2276,
+          2300,
+          2312,
+          2332
+        ],
+        "failure_calls": [
+          [
+            1928,
+            "failure"
+          ],
+          [
+            1952,
+            "failure"
+          ],
+          [
+            2036,
+            "failure"
+          ],
+          [
+            2056,
+            "failure"
+          ],
+          [
+            2184,
+            "failure"
+          ],
+          [
+            2204,
+            "failure"
+          ],
+          [
+            2288,
+            "failure"
+          ],
+          [
+            2304,
+            "failure"
+          ],
+          [
+            2324,
+            "failure"
+          ],
+          [
+            2344,
+            "failure"
+          ]
+        ],
+        "ret": [
+          2152
+        ]
+      },
+      "publish": {
+        "instruction_words": 82,
+        "corresponding_local_transfers": 18,
+        "ordinary_sqrt_edges": [],
+        "failure_only_addresses": [
+          276,
+          292,
+          312
+        ],
+        "failure_calls": [
+          [
+            284,
+            "failure"
+          ],
+          [
+            304,
+            "failure"
+          ],
+          [
+            324,
+            "failure"
+          ]
+        ],
+        "ret": [
+          60,
+          72,
+          268
+        ]
+      }
+    },
+    "scratch_checks": {
+      "all_and_only_normalized_bytes_written": "unsat",
+      "spill_adjacent_to_scratch": "unsat",
+      "scratch_inside_frame": "unsat",
+      "caller_save_area_disjoint": "unsat",
+      "head_and_table_lanes": "unsat"
+    },
+    "norm": {
+      "positive_zero_serial_fold": true,
+      "regularized_argument": true,
+      "all_bf16_output_words": true,
+      "sqrt_called_once": true,
+      "ordered_loop_counts": true,
+      "original_return": true,
+      "preserved_registers": true,
+      "complete_read_footprint": true,
+      "complete_write_footprint": true
+    },
+    "float_laws": [
+      "width_128",
+      "subtract_nan",
+      "canonical_subtract_numeric",
+      "canonical_add_commutes"
+    ],
+    "coefficient_table_sha256": "c183c2c27e721f7a5d95b60b33e87b135119b4461baaf49bdfb982d2c793bd14",
+    "position_obligations": [
+      "upper",
+      "index_lower",
+      "vector_rank",
+      "scalar_start",
+      "scalar_table_guard",
+      "table_row_extent"
+    ],
+    "head_value_and_wipe": {
+      "all_3072_rotated_words": true,
+      "each_output_written_once": true,
+      "all_128_coefficients_once_per_head": true,
+      "all_1024_value_words_preserved": true,
+      "all_24_linked_norm_returns": true,
+      "all_24_scratch_zero_snapshots": true
+    },
+    "head_path_instructions": 7848,
+    "outer_lane_windows": {
+      "all_lane_class_masks": 256,
+      "canonical_group_words": 61,
+      "native_residual_groups_per_loop": 128,
+      "residual_lanes_per_group": 8
+    },
+    "layout_and_index_bounds": [
+      "integer_domain_in_affine_hull",
+      "embedding_row",
+      "all_layer_weights",
+      "entire_raw_record",
+      "attention_history",
+      "public_cache_growth",
+      "one_logit_group",
+      "nested_helper_norm_and_caller",
+      "all_28_times_24_wipes"
+    ],
+    "public_entry_to_return": {
+      "layers": 28,
+      "completed_head_wipes": 672,
+      "calls": {
+        "embedding": 1,
+        "norm": 57,
+        "matvec": 197,
+        "head": 56,
+        "publish": 28,
+        "attention": 28,
+        "silu": 28
+      },
+      "outer_instruction_sites": 332,
+      "raw_words_appended": 57344,
+      "public_logit_words": 151936,
+      "original_callee_saves_restored": 12,
+      "normal_return_offset": "0x85c"
+    },
+    "mutations": {
+      "vector_difference_adds": {
+        "position": 17,
+        "word_index": 1,
+        "expected_le": "3a6ebd3e",
+        "altered_le": "46b8dc3e"
+      },
+      "scalar_difference_adds": {
+        "position": 17,
+        "word_index": 60,
+        "expected_le": "70260abe",
+        "altered_le": "8c3c0abe"
+      },
+      "repeat_wipe_store": "retired head scratch is not all zero",
+      "alter_normal_matvec": "different ordinary instruction",
+      "redirect_sqrt_by_one_instruction": "different linked destination",
+      "wrong_query_scale": "incorrect BF16 descriptor at 0x47c, layer 0",
+      "wrong_cache_record_size": "wrong raw append sources or capacity",
+      "wrong_final_layer": "wrong counted backedge",
+      "change_public_success": "incorrect public ABI return"
+    }
+  },
+  "source": {
+    "tree": "4e22df1331d193623c090ffdf7d45b6205e1f36e",
+    "proof": {
+      "production_model_sha256": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+      "proof_sha256": "f12a90c8dd53d60630e8d56305b9eb66591ac410cdd1d668ba459bc8adff9b6b",
+      "partial_module_verified": 3,
+      "strict_whole_decoder_crate_verified": 291,
+      "semantic_controls": [
+        "use V for key cache",
+        "reuse pre-FFN activation",
+        "advance position early",
+        "drop the last layer"
+      ]
+    },
+    "weight_slices": {
+      "native_span_lemmas": 2,
+      "field_count": 11,
+      "wrong_gate_rejected": true
+    },
+    "crate_sources_sha256": {
+      "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+      "src/cache.rs": "2cb6eca86f30a84ae916c143d69153f031b109fd0744c22093a183f61112d01f",
+      "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+      "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+      "src/decoder_cache.rs": "88c893c8f4fa7a01196108380b90c1346565b12dbe0686319cd0348f2dfba579",
+      "src/decoder_isolation.rs": "056c4b615a1f34c4016167aa29bab25db99e34e3ec6b695fb1e2d5ff5945490c",
+      "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+      "src/embedding.rs": "9e4ad5673faf01d91058a5afc9f5ac8493d40efaca0bf8eb1a00f93cd7459abe",
+      "src/float_bits.rs": "674fe9f8f6dd8d449e59f2b12f585c47a4462b1e4552c0edb2d37b4877ebbf41",
+      "src/generation.rs": "33fe1618d859c58e1902e2a7c322fa989ac249a04530779d27c9e946cb818f8a",
+      "src/generation_verified.rs": "76b4040982252f2efacb8058afe95c5f0e1b9dca3b68b7c28c9f385dfc2d7849",
+      "src/kernels.rs": "54641cfb04022852a5e9a27c96d87dd34eb41dad0594417abd4d64a165948379",
+      "src/layered_cache.rs": "bcfc912cbac1a8acfd5a4f2ab8b145196cd9ec93084686fcfb11345db6910a2c",
+      "src/layout.rs": "3540b893318488c2f6732b61d21d9d2b95eeeef93273446d6a837102641ddfae",
+      "src/lib.rs": "0297b6c633fc93f3c58be11216b365abbd46add03f080745409b4fc465e5fc15",
+      "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+      "src/output.rs": "0b2e6f8be55e917558c731ee097bb4ee8cd2b65f0202ee6d31658869e2b0e89d",
+      "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+      "src/request_isolation.rs": "3a0465c6801a6e7f717d9894c416579fcc3da5f9895e9c45510c9aada912613a",
+      "src/rope.rs": "46730588f133156ff2a59eaecf98ee83ab29e3791cbb8de37f8e9a8e66eb81ea",
+      "src/rope_data.rs": "6162fc9ff20ab8845c9f0b6de524b14c6b774ec2f00410ccd9b12d465af112ca",
+      "src/session.rs": "93ceeceaa10c560d53dcb505143572716bd1e0c153c45eddc468518146722585",
+      "src/sqrt.rs": "748564dab2227298420b07a7f5d27eaad492c60edcd84a0f70f1fc15d86352cd",
+      "src/text.rs": "7d67c710cbda410cfd219a704054aae51a0a083cc18e58d588a0af0632179be9",
+      "src/tokenizer.rs": "feee24439ee4f926f86100dedcb2d8129d1cac8ec15d5da20b2265c4fd896d0c",
+      "src/tokenizer_bpe.rs": "94703e68630894e0c1603dc0d30cdcfafa93ef0cd352648370c42ea78443fd93",
+      "src/tokenizer_core.rs": "4e8d01e0dda99017b08a2c58a51b874ee63d2790700fadfd736de7662aac12d9",
+      "src/tokenizer_decode.rs": "332e3045ce1e553a7a8baa851cf67ae2fd68d9b46d074b818dfadd13cf9aaafd",
+      "src/tokenizer_encode.rs": "4e78f3883ad8eb3a5ad403a847b1c6dc1ed59c5b066eb4beca65e2e9ef6c2fe9",
+      "src/tokenizer_format.rs": "a4344865603522c438fd8757e4c44ed72b8cef410204fce12c18676af79d4d88",
+      "src/tokenizer_isolation.rs": "fbc369af66d59f684913be67bde4c0b259a7386d5d75939eb35f6f67447de48f",
+      "src/tokenizer_normalization.rs": "5c5e4fa76ca6020f01189ed5d3dd96aabd348dc8855e66cd67c174aa8df8b91d",
+      "src/tokenizer_pieces.rs": "6657bbfd89278f2d141bf0079cd421648b3c144194c3d3c2d939976f0dd5b1be",
+      "src/tokenizer_tables.rs": "f8f896dab25407cb382f7a95fb745317e369fec68dabcf89773a28669e7e81bc",
+      "src/tokenizer_utf8.rs": "ca3b5f0cca91e4f1cffcd5f86384576bd8e6dfbce2a26db5b6fc4ed3c5eb3af8",
+      "src/transformer.rs": "05b2bd9993edecb48064bc339149ab33dd13716a8b68f52b4ffa8a02c8e3084c",
+      "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc"
+    }
+  },
+  "archive_sha256": {
+    "native.json": "7d49b74d03ff0021dd64aaadc3b34bdecd35440f3e023cd7e7988bd638ddb909",
+    "source.json": "d8a7f24c3c2cff84ea0c7680be4b79423468510dfdad564cf5d3bcce249e85b3"
+  },
+  "files_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "experiments/direct-kv/attention-evidence.json": "004dd571e0214ec9445d81373e9f9e66706481d7e10ce23abbf92a3fda523ef8",
+    "experiments/direct-kv/attention_caller.py": "e15fa5f9a107bd693c06645a59d88c53f97b3885b37cc3fb18dd97b7f5b7340e",
+    "experiments/direct-kv/attention_history.S": "5970a774041189a97193c0656cea35e2ae5476d318a294c5069f9bd2ac0c15fb",
+    "experiments/direct-kv/attention_history.py": "f7153a4381306b5548d04edd463c47f72dd2c24c0acd1ff97b5bd71b0c53b2cc",
+    "experiments/direct-kv/attention_lanes.py": "959a2d82c27d163b3434ea003b89d140e0b296a37adca555c0d4221684666c9a",
+    "experiments/direct-kv/attention_records.py": "67c65fb7fd3bf8728b1a12a38d410ac4c818123422e3e84e7efbff9f4fb9d6e1",
+    "experiments/direct-kv/check_attention.py": "c130195c166e527a70f778b2fd75d1562504c7177d72cac3de1737ad3a1f71d9",
+    "experiments/direct-kv/check_complete_step.py": "40c4bc89187d82e0622d5bbe19f42dc9973d7fe491e8e5519d7e79340dcd16cd",
+    "experiments/direct-kv/check_decoder_tail.py": "b1f898d0d9ac209b33c601c86f648994323912234ab75eef0691624393b4ede4",
+    "experiments/direct-kv/check_native.py": "e360c1affef91dd75c25afc5eba595dd24e6920ac9fa1e43ef09d7806e860856",
+    "experiments/direct-kv/check_numerical.py": "4ddbedd079301aa454afb9b9ed01268ca2efcb73b48e9be93f24c8c0457dd500",
+    "experiments/direct-kv/check_rotary.py": "c6fdb5077482fb0c4c599c09a61c716d0a934788b52b746f8bbfa3ceb41c1c48",
+    "experiments/direct-kv/check_source.py": "b24dd6997f676244a05985694115064e00cc25dd91969ccf3a8f5ae995edbf9d",
+    "experiments/direct-kv/check_weight_binding.py": "31ec5788ac1f95299ef616c6e96b26de1a6a9a81b3e1db6e3e791d152f4b0869",
+    "experiments/direct-kv/compare_model.py": "2ed22f472ab5b4799dad890ffd07395b6b0cd87cfa18768013c96d4433e736f9",
+    "experiments/direct-kv/complete-step-evidence.json": "aa25f51a489369a7e3d3b242a869f4b4ed0376fe138fc6866944cff634cb228f",
+    "experiments/direct-kv/decoder_tail.py": "a0b121fb4d47c0e4e7757a8988c97444ba1470b877542b77991e8637e324c593",
+    "experiments/direct-kv/direct-publication.patch": "dcb6f11ecc6733b81118f2a62bcd455635ddb6690f5670b5f6b8a909e5390a05",
+    "experiments/direct-kv/layout.json": "b797b1fb373816fd7fa739c71467b1eaf5c7d56d6bf89d29e8e233cb236c7d72",
+    "experiments/direct-kv/native-evidence.json": "7e96022f89102bab0a271ee23e8b3fce6013641685218c1c646064c8a9dc3da1",
+    "experiments/direct-kv/native_profile.py": "600858a642955cec3f21e85b2385ed0600380f33017258b4a61fa4577cee039b",
+    "experiments/direct-kv/numerical-evidence.json": "737f72cfa287b80c04395f2eafcbc061f1d03c692bb05bbddd7b0167a200781a",
+    "experiments/direct-kv/numerical-layout.json": "125bbe3b1aca63c4a4bafd999dbb6bd6bf9b7ba3dab213ba69376680e8a1f105",
+    "experiments/direct-kv/numerical_caller.py": "cfa4004bbb86b3472b5e2e659bbeb3ba83ec0c03a7bb605a351d7f3f67797dba",
+    "experiments/direct-kv/numerical_vectors.py": "cd4bb43353c832f8726342cae1eb78f67171a3dba430154b825ddad04aaf1f74",
+    "experiments/direct-kv/prepare.sh": "c0b12be82d79329e0f3025378c62dc66435e32abaae0ffaf09de828736ece049",
+    "experiments/direct-kv/publish_machine.py": "e11ea4dd7b53b42079e1f5da7c9912c93164777ca2ebd8676a3143e4a31ed5bd",
+    "experiments/direct-kv/publish_proof.py": "65fd8386e48241128b23f5a785066f07ea7c7781e02f212d5acbdbec03d3c8e2",
+    "experiments/direct-kv/rotary-evidence.json": "08aaa060674a7392aaace6487990f94c06920fbf13e05948c8d3ac8d84933018",
+    "experiments/direct-kv/rotary_machine.py": "f395828e4ccb9da2230fbee2fb04670601e80bd7c4db40bfd6a936890eff488d",
+    "experiments/direct-kv/rotary_prefix.py": "658bc02db762beb9ca6d6af2bc0e5ced16b31ade0cf66930047da8a97ec2cfbd",
+    "experiments/direct-kv/rotary_vectors.S": "fd5739bfbcf4e84afccec96fce4adccacc58551f27c2ca858e81103da32e18c5",
+    "experiments/direct-kv/rotary_vectors.py": "593b066d9b976c186ff22c4345eb340aa8b76052bd64b34682cdfc6ecdf6c9b9",
+    "experiments/direct-kv/softmax_relocation.py": "799a3a5a3c447b032cb27958419671b81c440ad9ff1aa44ee6a295b6beef97db",
+    "experiments/direct-kv/stack_frame.py": "7c6ce9b1cbd2a720fa962e0538ade152b7a7a74cb11398b118a58d0061dde0ff",
+    "experiments/direct-kv/step_join.py": "47f8f2d3417c92fb026707919331af5a56a31fc6507f072a9a8fe22dcbf37c0c",
+    "experiments/direct-kv/step_slices.rs": "ddba9c872f06b22de47b5f2022e3b2417e1f9f879d313486828b5e865ceb49c7",
+    "experiments/direct-kv/step_solver_runtime.py": "09b425f7fea30ec36b8baf7703a9ec51d4daa689ac2379f4c6119b5dcd10da2f",
+    "experiments/direct-kv/step_source.py": "f4fecd9509d9ef6f2d82a6ef414290c385fb6719242bc78f635ca79243141638",
+    "experiments/direct-kv/step_vectors.py": "0c8bfb8aad358ca76ded4c43dc68afea00ccd2c3c3ff0f4b192d37ac3b0a4c80",
+    "experiments/direct-kv/tail-evidence.json": "60902e3221ad58f21edd8a4703d31138e27feba34e6c2135ec652285ea0209c0",
+    "experiments/direct-kv/tail_arithmetic.py": "ddf57d0beb3b857e47d88ac67ffaca7e7379bf35a6a1149670ce78d010537830",
+    "experiments/direct-kv/tail_vectors.py": "152b69c561f522196a089f7369d7e8d27e3a54d78efe26dc97db4a1fd2043fb2",
+    "experiments/head-scratch-wipe/check_source.py": "e2a4826d1d78bd30a2f6f52f667a252067ec4bb55fbff03234999d5bc76078b9",
+    "experiments/head-scratch-wipe/check_step_value.py": "af00f62b9ab3b2b5a689c6f24d006288364692ffec0734d6524cbddb18e68b8d",
+    "experiments/head-scratch-wipe/check_writes.py": "6f32bc3874c20a6040483912d9227ac54d64cee264a3c0c2d41e4509f4b594c9",
+    "experiments/head-scratch-wipe/clear-head.patch": "fe556e2b9a098549558e8a1bab32eed113ff8e8384b328cad1a94c16eed565d3",
+    "experiments/head-scratch-wipe/compare_text.py": "ded482ea5a5e0600a1a0c037877324e71c20b5a1e9cedbee2083f15a793b8934",
+    "experiments/head-scratch-wipe/evidence.json": "5afac21fc305663205c642a0a05d6c8c943a7ca472c5b91ea6d1b9a4ae437a0c",
+    "experiments/head-scratch-wipe/head_value.py": "44ecb4d2a5c6a4d9f88f17168ecf367518401dafbd8716ddc4ab0896da072499",
+    "experiments/head-scratch-wipe/layout.json": "d9f618ee26592544f9af783f5923d1d07e00ff3f5b207379156b118649b699fd",
+    "experiments/head-scratch-wipe/leaf_transfer.py": "cb2aa6c8d57d6f79871c674d60a408ff45630867ef681d4c339a3c9e808026f2",
+    "experiments/head-scratch-wipe/prepare.sh": "78a28823bd83d96731812df7285dc8b6880e799460fbef5ee9bc187fda704ed5",
+    "experiments/head-scratch-wipe/step_caller.py": "a39240e4d4d6d3ad291cb2f67d3ba08335b087daf5f8cb7c69d23ed22f6a801a",
+    "experiments/head-scratch-wipe/vectors.py": "ab5882cca23960c9cd7973e2e26f819ea18f095c98c84112bd396476771df726",
+    "experiments/static-sha256/candidate.patch": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "proof/model-decoder/attention_path.py": "a637e1809f130366851ba450c9dbe7d849e108f17b39af6b6863a2bc3d5ab507",
+    "proof/model-decoder/attention_vectors.py": "c7b82eb266aeba2cc60b3555db4b9fcf487df42849becc16c4e097b5f6f8adf1",
+    "proof/model-decoder/check_attention_scores.py": "faf6ca57a05d89fc4e4e899c5052cb606a341f9847e6fb505e0f301043db2af3",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_decoder_induction.py": "b9c560930c7fb8adecaa1112d5f90cfb6d50acc848876b77569e56091c0815d3",
+    "proof/model-decoder/check_embedding.py": "2cabb1b0c7edbea4bb89acf170a616cab3b974df804a134ba6b7d1d0d81d65ec",
+    "proof/model-decoder/check_exp_fp_laws.py": "d1140a9ccb12a4e1303f3f0cf7fc489a6f4c39e17a4600fc1cccf23cf0cc77a1",
+    "proof/model-decoder/check_heads.py": "32deaafec0d5d1d68280b3e0f7776a247462f9c6799312bc22e16fdb61c49cef",
+    "proof/model-decoder/check_kv.py": "ea50041741f16cec8a108c65acbd0a01946ef2740985c695a666f4f0b1ece37f",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_matvec.py": "ec6b02df56a7ac658b4dd794c341cc11a0cc443cefaaf5890536ea24948765c3",
+    "proof/model-decoder/check_norm_body.py": "1d13a3737c34ebe180dd3e30bd713db87a9473b2f8a0801f417c4544652152f6",
+    "proof/model-decoder/check_norm_call.py": "80b5cabc29740cd755a2d12e75b28917d242a1e9f8dc966947aa0ddb15f53c05",
+    "proof/model-decoder/check_norm_sqrt.py": "307da5dcc15ae63ff6d54a5bc0d4c3230c1dddb612e99e2eb2ff85b703f9ccfd",
+    "proof/model-decoder/check_softmax.py": "13425d2f589c23049757cf894ad88b5852f582e0d24c5a1b26807f68640985d0",
+    "proof/model-decoder/check_terminal_logits.py": "9da088441571e9f55958885e8052985e7f089ee45a9ccee6923614a0f8c1099a",
+    "proof/model-decoder/decoder_composition.rs": "f12a90c8dd53d60630e8d56305b9eb66591ac410cdd1d668ba459bc8adff9b6b",
+    "proof/model-decoder/decoder_step_reference.py": "53858cf208a03438ab6669ec6f5271541061b0abbc3ff898df2b7663d709288e",
+    "proof/model-decoder/decoder_step_vectors.py": "c1c0a05fb0e7a84d5ab05731454c32f8a89049fa0449ad4a8a09a7bd164d9d62",
+    "proof/model-decoder/decoder_two_steps.S": "0104f68cf43370daa356b278778d3314ce199c4bb6f7ccbea43a59a4b36750bb",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/exp_fp_laws.smt2": "9b5db1e89e7c6d03ec8dba26250397e3eb8c2688891d2a3583880c2d6e2e083b",
+    "proof/model-decoder/first_attention_value_vectors.py": "eb49514d11a6675c60136f7a6b6a7c35d41953345ae1e0cca79beeaf97c75670",
+    "proof/model-decoder/head_path.py": "5bfe42d3cbb512c50cb69dcac175e4cd1759c1e59b133f3794c82f0b992cdecc",
+    "proof/model-decoder/head_vectors.py": "0eddc841eeecbea26af6fbd9ebeea2ea7694b7f978e11cc262004fb6f4decce3",
+    "proof/model-decoder/kv_copy.py": "768c8a09789467fdc6e74b95be3eb2c694c0b7031616bf79be0f15147767e4dc",
+    "proof/model-decoder/kv_cuts.py": "69cc08d0b23efdab4b13a799d819d8a88ff0ae4ec367d00e856050d1d273acc7",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/kv_vectors.py": "54758c3ee3e6155bf38ba2f159c876762718b1db0cf81a5c71a29367f7bd56ae",
+    "proof/model-decoder/large_zero.py": "0b8bf1ae62767f3eec79c7f8b867c713ceed6d2c07274230d5e6ea9ee45844da",
+    "proof/model-decoder/layer_entry.py": "994faaee65f13bd3b03c64c610c8c7b3fc623872b5f7f2a2203e248d8c7195e9",
+    "proof/model-decoder/layer_entry_vectors.py": "b34757a97f9adfcc8fe743e4a8edb603bb3daeb2115fc96718660442877fb7d7",
+    "proof/model-decoder/logit_classes_fixture.S": "26e07e15185f9b11f53b2734656d838420520d07057e68f89a0dd976cba0b7ea",
+    "proof/model-decoder/logit_return.py": "c4b65f1911b1a8e05f9f0edc8f1b756aba46a781f749bc99bc961b0a9239f952",
+    "proof/model-decoder/matvec_caller.py": "10fdd80af32f6eae025e589ac18aff01936bd53e782ee61ae0bd6bc80e93db2b",
+    "proof/model-decoder/matvec_fixture.S": "19760563b7b9d09fe8225b5b11c0aeb2b51e1d3fa0ae01056931eb2e8e80d01e",
+    "proof/model-decoder/matvec_machine.py": "451124533bf4305171003c77460cf16687a85e8ee640781bcbd1cf8ecbdc4d89",
+    "proof/model-decoder/matvec_vectors.py": "b960d34b8378521daae8915159f7fd3f5370719d1f236e6a828e62802cd81d92",
+    "proof/model-decoder/norm_body.py": "00553414d641ba91bcdd6a80905066128b400a730cbb8403d208b57db8e6a2a8",
+    "proof/model-decoder/norm_body_fixture.S": "6383da80e86fd3d2c650b78154f8ab0e71cbfce80ac7c817ab40f2b291957f1a",
+    "proof/model-decoder/norm_call_path.py": "bb5cd21c33bcca9406afec13958d83daf762ef1f550fe1439ba6fb0decd87ea9",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/norm_fp.smt2": "3f041b080fb03702426daf7b47559888e4b323499e850b1c64d3221df4d81e05",
+    "proof/model-decoder/norm_reference.py": "085e0f3f8a1cc009a1053c7e4e78f71e4204d0c837b2af49e1c3883e56fcb7cd",
+    "proof/model-decoder/norm_sqrt.py": "c920e626f13452f23e257760c6af0e56c2f3a765e34d95f9d6bbe23fc0159508",
+    "proof/model-decoder/output_projection.py": "8174c6d2b837f107a836ad889566882c384e65c390ce77b6c2210cc72c2a3ce5",
+    "proof/model-decoder/silu_control.py": "6ecc0bf578f32f2d796a47b77511eaf25ab469c96c644bb90b61be9d7fea7ede",
+    "proof/model-decoder/silu_guard.smt2": "d5450acf45cd915242de0b7f9c64e054a1b6a50c30e43375f479161aba9556f4",
+    "proof/model-decoder/silu_lane.py": "991597614d89ca6508bfbf3a3b2704ea1aef52fc8aecc1c45065101a26048108",
+    "proof/model-decoder/softmax_exp_range.smt2": "b862e40873ed0a10caff9ff0e07c1d0dc9948654ee7498c5cd66a545eaf26026",
+    "proof/model-decoder/softmax_exp_value.py": "6389150af5a769acd6c3f5992dd501841e22f715e6e49e57c189889f21f8f8b6",
+    "proof/model-decoder/softmax_frame.py": "19d836fd15d6ebb58089adb21798001159c2dc1bf5e2b8dee48ede9fe617eaa5",
+    "proof/model-decoder/softmax_scalar.py": "a4b854fef04a5c955e168bf07bec05586a98e5c0e605111bc56c9c6034184cca",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/vectors.py": "7af071e922da40e70341fb75ad8d1794969a77061800fd5e995bdcfc933f19b0",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "src/attention_kernels.rs": "2eb7eccd6b4e22650f5149cdca0ef582bcfe713d1d0a665749223dfd315ec50a",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+    "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/output.rs": "0b2e6f8be55e917558c731ee097bb4ee8cd2b65f0202ee6d31658869e2b0e89d",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/rope.rs": "46730588f133156ff2a59eaecf98ee83ab29e3791cbb8de37f8e9a8e66eb81ea",
+    "src/rope_data.rs": "6162fc9ff20ab8845c9f0b6de524b14c6b774ec2f00410ccd9b12d465af112ca",
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc"
+  },
+  "tools_sha256": {
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "scope": "A normally successful, valid native call under the published BF16 model, ABI, memory and FP premises. Each of 672 scratch wipes is proved at its head boundary and the last wipe at each of 56 helper returns. Subsequent stack reuse, other copies, physical media and operator approval are separate."
+}

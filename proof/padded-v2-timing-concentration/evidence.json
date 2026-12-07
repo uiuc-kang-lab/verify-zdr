@@ -1,0 +1,62 @@
+{
+  "inputs_sha256": {
+    "proof/padded-admitted-dialogue/deadline-evidence.json": "e47f0a9753ec0aac7bc9c0d77e3e928e1e38dc228741b325c66528a3de6cb02d",
+    "proof/padded-admitted-dialogue/deadline.rs": "8209bef8be5b81fc5f6fddc6ed016a7b1c8b86cdd6fcb962f34fb7eff44ff670",
+    "proof/padded-admitted-dialogue/replay_clock.rs": "26e1688331527ddfacced04bde2bf48af063c35d97904a9581c7fc092a2a8aae",
+    "proof/padded-admitted-dialogue/replay_deadline.py": "241dee12c34f5a41049041682c9bc7ffe7df255511f0dbf8ef337d67c626e371",
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-successor-nitro/replay_returns.py": "83c3b711995037cc489e2cc78e3036743dbb0573fec4f16ac8fdd7057a5a0f02",
+    "proof/padded-v2-timing-concentration/check.py": "b5f9f7d357e2c683a7d230943eeb6164e64658f972f30528fd164a9d37f40003",
+    "proof/padded-v2-timing-concentration/concentration.rs": "6eb60fe698ad945dcef84fa90e531123426f621129ebf3b06a7f9906b30b7c47",
+    "proof/padded-v2-timing-concentration/test_witness.py": "a76e72557480f24df9a7bb8e0e0b37c898091fba32c4118471e3d52169e9aef9",
+    "proof/padded-v2-timing-concentration/witness.py": "e7183df6deb3ab20d6c8c6258dd6e6b6d6e5be33d623ff2ad7f1b324446e7087",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f",
+    "proof/padded-x86-nitro/native-client-repeat/public-frames.bin": "c01c74782fe23876364c517e8e05fc130591da39dfee1ad1544203999f6f6681",
+    "proof/padded-x86-nitro/native-client-repeat/socket-returns.json": "3926c0d6375075f53fd8be2b613fc80ad1c6b94ea33da588e6ffa269ebf23813",
+    "proof/padded-x86-nitro/native-client-session-evidence.json": "2351fcd29028f76045ca6f8b16c7fc5535f2e435632935c8947fafe43307f861",
+    "proof/padded-x86-nitro/native-client-session/public-frames.bin": "8b21b1285f8e8a96aef2002d42b8ead1f363f1ab69c82102cf0699381e9a9e19",
+    "proof/padded-x86-nitro/native-client-session/socket-returns.json": "bc56dcc47f54424da7b1f21797f6d148b5b7527da58e094e57f99ebc6b1a81b9",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "treat_band_start_equal_to_deadline_as_after",
+      "target": "band_at_deadline"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "omit_the_late_or_never_lower_bound",
+      "target": "concentration_gap"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 50,
+  "witness_tests": "passed"
+}

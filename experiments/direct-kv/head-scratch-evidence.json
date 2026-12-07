@@ -1,0 +1,48 @@
+{
+  "proof_source": "88ea9863d7f760d22abda69acb839c4e6ea2e2ff",
+  "source_and_component_sha256": {
+    "experiments/direct-kv/check_head_scratch.py": "449a721fa84362ffec60f282d51730caeb0038eddcf9c0a2f80cde83c326a35e",
+    "experiments/direct-kv/rotary_machine.py": "f395828e4ccb9da2230fbee2fb04670601e80bd7c4db40bfd6a936890eff488d",
+    "experiments/direct-kv/tail_arithmetic.py": "ddf57d0beb3b857e47d88ac67ffaca7e7379bf35a6a1149670ce78d010537830",
+    "experiments/direct-kv/decoder_tail.py": "a0b121fb4d47c0e4e7757a8988c97444ba1470b877542b77991e8637e324c593",
+    "experiments/direct-kv/attention_caller.py": "e15fa5f9a107bd693c06645a59d88c53f97b3885b37cc3fb18dd97b7f5b7340e",
+    "experiments/direct-kv/numerical-layout.json": "125bbe3b1aca63c4a4bafd999dbb6bd6bf9b7ba3dab213ba69376680e8a1f105",
+    "experiments/direct-kv/layout.json": "b797b1fb373816fd7fa739c71467b1eaf5c7d56d6bf89d29e8e233cb236c7d72",
+    "experiments/direct-kv/native-evidence.json": "7e96022f89102bab0a271ee23e8b3fce6013641685218c1c646064c8a9dc3da1",
+    "experiments/direct-kv/attention-evidence.json": "004dd571e0214ec9445d81373e9f9e66706481d7e10ce23abbf92a3fda523ef8",
+    "experiments/direct-kv/rotary-evidence.json": "08aaa060674a7392aaace6487990f94c06920fbf13e05948c8d3ac8d84933018",
+    "experiments/direct-kv/tail-evidence.json": "60902e3221ad58f21edd8a4703d31138e27feba34e6c2135ec652285ea0209c0",
+    "proof/model-decoder/head_path.py": "5bfe42d3cbb512c50cb69dcac175e4cd1759c1e59b133f3794c82f0b992cdecc",
+    "proof/model-decoder/check_norm_body.py": "1d13a3737c34ebe180dd3e30bd713db87a9473b2f8a0801f417c4544652152f6"
+  },
+  "raw_report_sha256": "9638058982ce5ba5945af9f625fa74d2f17371bf8c0c5cf7fbc53410a8cc619e",
+  "check": {
+    "elf_sha256": "46d3c77da338790665bc581297d5679685667d941b7397a1d9dc36ee339595ea",
+    "decoder_sha256": "3913f4bbea4449896203b44f3064647e123c91c07b60a228f34db9d882350fd2",
+    "last_normalized_key_head": 7,
+    "scratch_physical_sp_offsets": [
+      288,
+      800
+    ],
+    "suffix_written_scratch_offsets": [
+      288,
+      320
+    ],
+    "architectural_bytes_at_success_return": [
+      320,
+      800
+    ],
+    "source_lanes_half_open": [
+      8,
+      128
+    ],
+    "words": 120,
+    "bytes": 480,
+    "head_model_matches_all_128": true,
+    "rotary_stack_stores_after_final_norm": 0,
+    "scope": "numeric scratch bytes in the former Decoder::step frame through normal architectural RET with separated caller allocations",
+    "mutations": {
+      "extend_pair_store": "overwrites the first sixteen claimed retained bytes"
+    }
+  }
+}

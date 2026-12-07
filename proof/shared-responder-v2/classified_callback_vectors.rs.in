@@ -1,0 +1,161 @@
+pub fn protected_issuer_reply(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use self::issuer_game_test::Wire;
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use APP_CRATE::live_mailbox as live;
+
+    struct Never;
+    impl Handler for Never {
+        fn invoke(&mut self, _: &[u8], _: &mut [u8]) -> Completion {
+            panic!("unexpected private invocation")
+        }
+    }
+    #[derive(Default)]
+    struct Bank {
+        offer: Option<([u8; 32], [u8; 32])>,
+        generated: Option<noise_nk::Initiator<noise::Primitives>>,
+        registered_requests: usize,
+    }
+    struct Driver(Rc<RefCell<Bank>>);
+    impl<'run> live::Callback<'run, noise::Primitives> for Driver {
+        type Projection = Cofactor;
+        fn honest_first(&mut self, ctx: usize, id: usize) -> Option<[u8; 48]> {
+            assert_eq!((ctx, id), (0, 0));
+            let mut bank = self.0.borrow_mut();
+            let (key, binding) = bank.offer.take()?;
+            let mut first = [0; 48];
+            let initiator = noise_nk::initiate(
+                noise::Primitives::new(Box::new(Coins(51))).unwrap(),
+                &key,
+                &binding,
+                &mut first,
+            )?;
+            assert!(bank.generated.replace(initiator).is_none());
+            Some(first)
+        }
+        fn registered(
+            &mut self,
+            ctx: usize,
+        ) -> Option<owned::ExternalInitiator<'run, noise::Primitives>> {
+            assert_eq!(ctx, 0);
+            self.0.borrow_mut().registered_requests += 1;
+            None
+        }
+        fn accepted(
+            &mut self,
+            _: usize,
+            _: [u8; 32],
+            _: owned::ExternalClient<'run, noise::Primitives>,
+        ) {
+            panic!("unexpected key release")
+        }
+    }
+    // The independent sender knows its own complete first packet before any honest wire transfer.
+    // Shared test coins make the two valid Snow packets coincide in the two positive schedules.
+    for (publish, short) in [(true, false), (true, true), (false, false)] {
+        let state = Rc::new(RefCell::new(Bank::default()));
+        let mut signer = Marker {
+            count: 0,
+            refuse: false,
+        };
+        let service = measured::provision(
+            channel::server_primitives(&mut signer, Box::new(DefaultResolver)).unwrap(),
+            *d,
+            256,
+            256,
+        );
+        owned::with_source_rows(|factory| {
+            live::with_live(
+                factory,
+                vec![true],
+                Driver(state.clone()),
+                |port| {
+                    APP_CRATE::Sessions::<Check, _, _, Echo, Mail>::new(
+                        port,
+                        Selected::new(*d, model),
+                        Echo {
+                            calls: Default::default(),
+                            synthetic: None,
+                        },
+                        1,
+                        1,
+                        /*prediction*/
+                    )
+                },
+                |source| {
+                    let mut wire = Wire::default();
+                    let (slot, (independent, other)) = source
+                        .issue_with(
+                            0,
+                            service,
+                            noise::Primitives::new(Box::new(Coins(51))).unwrap(),
+                            Never,
+                            [52; 32],
+                            &mut wire,
+                            |_seat, peer, bytes| {
+                                let o = confined_boundary::offer::decode(bytes).unwrap();
+                                let binding = o.evidence[..32].try_into().unwrap();
+                                assert!(state
+                                    .borrow_mut()
+                                    .offer
+                                    .replace((o.key, binding))
+                                    .is_none());
+                                let mut first = [0; 48];
+                                let p = owned::begin(peer.into_peer(), o.key, binding, &mut first)
+                                    .unwrap();
+                                (first, p)
+                            },
+                        )
+                        .unwrap();
+                    assert_eq!(wire.completed, 1);
+                    let first = if publish {
+                        let private = Mail {
+                            id: *b"unused-1",
+                            body: None,
+                            buffers: sizes(0),
+                            sink: Default::default(),
+                        };
+                        let header = source.client_first(
+                            Check::new(Mode::Good, 51),
+                            policy(d),
+                            [52; 32],
+                            &wire.bytes[4..],
+                            private,
+                            short,
+                        );
+                        if short {
+                            assert_eq!(header, &[0, 0, 0]);
+                            independent
+                        } else {
+                            assert_eq!(header, frame(&independent));
+                            header[4..].try_into().unwrap()
+                        }
+                    } else {
+                        independent
+                    };
+                    let accepted = source.prepare_peer(slot, first);
+                    assert_eq!(accepted, publish);
+                    assert_eq!(state.borrow().registered_requests, usize::from(!publish));
+                    assert!(source.claim(slot).is_none());
+                    let mut second = Wire::default();
+                    if !publish {
+                        assert!(!source.publish(slot, &mut second, false));
+                        assert!(second.bytes.is_empty());
+                        return;
+                    }
+                    assert!(source.publish(slot, &mut second, false));
+                    assert_eq!(second.completed, 1);
+                    assert!(source.claim(slot).is_none());
+                    assert_eq!(second.bytes[..4], 48u32.to_be_bytes());
+                    let flight: [u8; 48] = second.bytes[4..].try_into().unwrap();
+                    assert!(owned::register(other, flight, *b"hidden-1", b"private").is_some());
+                    assert!(noise_nk::finish_initiator(
+                        state.borrow_mut().generated.take().unwrap(),
+                        &flight
+                    )
+                    .is_some());
+                },
+            )
+        });
+        assert_eq!(signer.count, 1);
+    }
+}

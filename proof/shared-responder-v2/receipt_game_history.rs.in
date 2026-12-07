@@ -1,0 +1,70 @@
+verus! {
+/// This cell is shared by the initiator receive replicas at one game context and attempt.
+pub open spec fn receive_cell(row:issued_inputs::Event,attempt:usize,context:usize)->bool {
+    &&& row.port==Input::InitiatorReceive
+    &&& row.address matches query_driver::Address::Message(c,a,_) && c==context+1 && a==attempt+1
+    &&& row.value matches issued_inputs::Value::Receive(n,_) && n==0
+}
+
+impl InstalledReceipt {
+    /// Identify the first use in the selected application's raw port journal.
+    pub proof fn receive_history<'p,'b,C:client::Primitives,N:RawPort,R:ApplicationRoute,H:Checkpoint>(
+        &self,app:&Sessions<'p,C,N,R,H,Deferred<'b>>,socket:&OpenSocket,
+    )
+        requires self.valid(),app.valid(),connected(*app,socket.address(),self.identity()),
+            app.seats()[socket.address() as int].account() is Active,
+            app.seats()[socket.address() as int].account()->Active_0.receipt_write().is_some(),
+        ensures ({
+            let w=app.seats()[socket.address() as int].account()->Active_0;
+            let ack=w.ack().unwrap();let i=ack.cut().len()-1;let x=app.hub().clients().raw();let e=x[i].0;
+            let (a,c)=self.grant().address();let body=w.response().unwrap().ciphertext();
+            &&& 0<=i<x.len()==app.log().len() && ack.cut().is_prefix_of(app.log()) && app.log()[i]==ack.cut().last()
+            &&& e.origin==(app.log()[i].0,app.log()[i].1) && issued_inputs::faithful(e)
+            &&& e.origin.0==Call{channel:Input::InitiatorReceive,context:c,session:a}
+            &&& e.origin.1 matches Payload::Deliver(b) && b@==body
+            &&& e.port==Input::InitiatorReceive && e.address==query_driver::Address::Message((c+1) as u128,(a+1) as u128,1)
+            &&& e.value==issued_inputs::Value::Receive(0,body) && receive_cell(e,a,c)
+            &&& issued_outputs::interpret(e,x[i].1)==(issued_outputs::AnswerView::Receipt(ack.digest()@),None)
+            &&& (x[i].1 matches Some(issued_outputs::Reply::Receipt(frame)) && frame@==w.receipt_write().unwrap().wire()
+                && frame@==seq![0u8,0,0,32]+C::digest(body)@)
+            &&& forall|j:int| 0<=j<x.len() && j!=i ==> !receive_cell((#[trigger] x[j]).0,a,c)
+        }),
+    {
+        let seat=app.seats()[socket.address() as int];let w=seat.account()->Active_0;
+        let ack=w.ack().unwrap();let i=ack.cut().len()-1;let (a,c)=self.grant().address();
+        self.compare_order(app,socket);
+        assert(seat.valid::<C>(app.log()));assert(w.valid::<C>());
+        assert(ack.valid::<C,H>(w.order(),w.grant().unwrap(),w.response().unwrap()));
+        assert(ack.cut().is_prefix_of(app.log()) && app.log()[i]==ack.cut()[i]);
+        let run=app.hub().clients().run();let relay=run.relay();let log=app.log();let xs=app.hub().clients().raw();
+        relay.resources();
+        issued_outputs::issued_public::history(&relay);
+        let normalized=relay.oracle().events();
+        let (e,reply)=xs[i];
+        assert(normalized[i].0==e && issued_inputs::faithful(normalized[i].0));
+        assert(log[i]==(normalized[i].0.origin.0,normalized[i].0.origin.1,normalized[i].1));
+        assert(e.port==log[i].0.channel && e.address==issued_inputs::replica(log[i].0));
+        assert(e.value==issued_inputs::tuple(log[i].1));
+        assert(issued_outputs::view(log[i].2)==issued_outputs::interpret(e,reply).0);
+        assert(reply matches Some(issued_outputs::Reply::Receipt(frame)) && issued_outputs::complete(frame@) && frame@.skip(4)==ack.digest()@);
+        assert(issued_outputs::issued_public::returned_frame(reply)==Some(confined_boundary::effects::frame(ack.digest()@)));
+        assert(confined_boundary::offer::word_bytes(32)==seq![0u8,0,0,32]) by(compute);
+        let calls=wire_origin::charged(log);
+        assert(calls[i]==log[i].0 && calls[i].channel==Input::InitiatorReceive);
+        assert forall|j:int| 0<=j<xs.len() && j!=i implies !receive_cell((#[trigger] xs[j]).0,a,c) by {
+            let other=xs[j].0;
+            assert(other.port==log[j].0.channel && other.address==issued_inputs::replica(log[j].0));
+            assert(calls[j]==log[j].0);
+            if receive_cell(other,a,c) {
+                assert(calls[j].channel==Input::InitiatorReceive && calls[j].session==a);
+                assert(query_driver::lane(calls[j])==query_driver::lane(calls[i]));
+                if j<i {
+                    assert(calls[j].channel!=calls[i].channel || query_driver::lane(calls[j])!=query_driver::lane(calls[i]));
+                } else {
+                    assert(calls[i].channel!=calls[j].channel || query_driver::lane(calls[i])!=query_driver::lane(calls[j]));
+                }
+            }
+        }
+    }
+}
+}

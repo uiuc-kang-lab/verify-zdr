@@ -1,0 +1,13 @@
+verus! {
+impl<'m,'w,V:confined_boundary::server::Primitives,D:public_external::application_lane::Digest>
+    Flight<run_custody::Profile<'m,'w,V,D>> {
+    pub(crate) fn accepts_pending<K:confined_boundary::noise_nk::Primitives,F:confined_boundary::composition::Handler>(
+        &self,p:&confined_boundary::effects::measured_prelude::owned::PendingSecond<K,F>,r:&confined_boundary::effects::measured_prelude::owned::Roster,
+    )->(ok:bool)
+        requires self.sound(),ensures ok==(self.phase()==Phase::Header && self.offset()==0 && self.origin().accepts(*p,r.list(),r.serial())),
+    {
+        if !matches!(self.phase,Phase::Header) || self.cursor!=0 {return false;}
+        self.pending.as_ref().unwrap().accepts_pending(p,r)
+    }
+}
+}

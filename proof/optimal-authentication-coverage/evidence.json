@@ -1,0 +1,89 @@
+{
+  "finite_examples": {
+    "empty_selection_probability": null,
+    "excluded_residual": 12,
+    "excluded_row_credit": 0,
+    "exhaustive_flow_checks_for_seeded_small_laws": 256,
+    "invalid_certificates": {
+      "duplicate weighted cut charge": "duplicate cut index",
+      "equal-priced mask misses an edge": "eligible edge missing from cut",
+      "excess allocation": "native row capacity exceeded",
+      "uncertified feasible association": "association credit does not attain certified cut"
+    },
+    "large_integer_credit": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    "two_by_two_fixture": {
+      "credit": 4,
+      "given_residual": 2,
+      "given_upper": 1,
+      "optimal_residual": 0,
+      "optimal_upper": 0
+    },
+    "weighted_duplicate_credit": 26
+  },
+  "inputs_sha256": {
+    "proof/application-authentication-bound/evaluate.py": "0738dc84cf59286c10a22fa0a8575a44d78016e374765b214ba788dcd155112c",
+    "proof/application-authentication-bound/examples.py": "ae080ebda1d68aa452d8746bdfcb952a0668a30c6350bdb66c8926601ac5ed9b",
+    "proof/application-authentication-coverage/coverage.rs": "db9de35bc6e8b29efd485c9b43dfce48844d8b52e9e7be5a5f9d08addc89375c",
+    "proof/application-authentication-coverage/evaluate.py": "0ab7fa283933d8b2c061615e6b8197ab73dc17d1403bc90c9e47fc87e12b738e",
+    "proof/optimal-authentication-coverage/README.md": "f6bbdfe6a80f92b7538db545677c81668c5ff1b12e2f27a52099e4434cf8ec75",
+    "proof/optimal-authentication-coverage/check.py": "541e829dcaa199579b8913c10827fd649a6f0c5dec00faeaca35216a3365e1a3",
+    "proof/optimal-authentication-coverage/evaluate.py": "0a63b0ac88ea5789823623c07eb714d8db2d07d32ab74e1d3e9ac87340537f5b",
+    "proof/optimal-authentication-coverage/examples.py": "484277ad86cb7de7ecc365b623a33f864b9466f16a55095f330c23cf01005f66",
+    "proof/optimal-authentication-coverage/optimal.rs": "4418e69e2eb7becad5ed4dc338778eba316f886d158da176b2e33a8091794338",
+    "proof/packet-authentication-cost/cost.py": "cc5eb389ae2e224291d5c6919311a68b656dc5582e32d64ca03458260df72d9f",
+    "proof/packet-authentication-origin/events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "interpretation": "instance certificate optimal among all admissible associations for the two fixed supplied finite marginals",
+  "objective": "minimize unmatched selected grid mass plus associated matching-other-sender grid mass",
+  "parents_sha256": {
+    "proof/application-authentication-coverage/evidence.json": "28002b6f25afb061a284a863ce93c9de460cd9c2c25b33f952db7cf8c95b8404"
+  },
+  "population_or_cryptographic_assumptions_discharged": false,
+  "schema": 1,
+  "semantic_controls": {
+    "allow an uncovered eligible edge": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "weak_duality"
+    },
+    "award credit for a matching other sender": {
+      "errors": [
+        "assertion failed"
+      ],
+      "function": "account"
+    },
+    "infer optimality without attaining the cover": {
+      "errors": [
+        "postcondition not satisfied"
+      ],
+      "function": "optimal"
+    },
+    "use game mass on both sides of a column price": {
+      "errors": [
+        "postcondition not satisfied"
+      ],
+      "function": "weak_duality"
+    }
+  },
+  "staged_sha256": {
+    "coverage_transport.rs": "7ea4ae34ee3bfee8764e39aac8845eca3d046c0d8cfd69bb938b22ad858eeaa4",
+    "lib.rs": "b1e32d07fb5540ad6d57454e09946960264457ca6b9873bb62ce4a41826ddda4",
+    "optimal.rs": "4418e69e2eb7becad5ed4dc338778eba316f886d158da176b2e33a8091794338",
+    "packet_events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "strict_verus": 32,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_theorems": [
+    "account",
+    "weak_duality",
+    "optimal",
+    "tickets",
+    "minimum_bound"
+  ]
+}

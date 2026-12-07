@@ -1,0 +1,17 @@
+# Choosing an honest request after another worker runs
+
+Worker A performs its actual packet-game handshake and retains its two directional keys if the handshake succeeds. Worker B chooses its caller and policies from A’s observed handshake. B completes its own stopped experiment before the environment chooses A’s private request body. The choice may depend on B’s returned handshake and traffic view. A then seals the selected request with its retained request key. Its response policy sees that request frame and uses A’s retained response key. If A’s handshake stopped early, no request is sent. The final observer receives both worker views. [Ordered experiment](delayed.rs)
+
+For two independently sampled worker populations, the difference between the final observer’s two acceptance counts, multiplied by the original game scale, is at most the sum of two weighted single-worker fees. The first tester fixes B’s random row, runs B on the handshake it sees from A, and chooses A’s application operands at that time. The second tester fixes A’s row, keeps the established keys private, and runs the rest of A only after observing B. The proof identifies the actual ordered vote with each tester vote for every row pair before summing with the original weights. Each induced policy must meet the original single-worker game’s admissibility conditions. Its budget includes simulating the other worker, replaying its choices, evaluating the environment and voting. [Single-worker fee](../padded-two-starts/two.rs) · [Original row weights](../padded-two-starts/rows.rs)
+
+For stock requests, the executable `prepare_body` checks the reached body’s negotiated cap and inference envelope and invokes the existing padded sender’s operand constructor. In the original arm the plaintext contains the exact request record with its zero request ID. In the alternate arm it is the standard public operand for that cap. The theorem `actual_request` identifies the request frame in the ordered game with that constructor’s frame, including the key and challenge bit. Two distinct admitted bodies give distinct original plaintexts and identical alternate plaintexts at the same cap. [Operand constructor](../padded-selected-send/selected.rs) · [Stock packet format](../padded-stock-operands/README.md) · [Native private submission and packet operand](../padded-delayed-honest-request/README.md)
+
+The schedule covers a suspension before A’s request, with one intervening B execution. The verified causal inputs to the environment at this cut are A’s handshake, B’s view and its fixed exterior state. Applying the theorem to a deployed environment still needs its actual observations at the decision, including any private replies, waits and side observations, with the correct joint law. Extending the bound to arbitrary interleavings also requires representing the other live sessions in each single-worker tester.
+
+Run in the pinned native Rust and Verus environment with `ZDR_VERUS` set to the verifier and `ZDR_VERUS_TOOLS` to its binary directory when a launcher is used.
+
+```sh
+python3 -B proof/padded-delayed-request/check.py > /tmp/padded-delayed-request.json
+```
+
+The checker rebuilds the boundary and roster exports and compiles the ordered experiment with strict verification. Four controls ignore the reached input, swap directional keys, disclose the original operand in both arms, or omit B’s fee. [Checker](check.py) · [Verification receipt](evidence.json)

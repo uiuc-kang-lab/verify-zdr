@@ -1,0 +1,332 @@
+{
+  "arithmetic": {
+    "closed_theorems": [
+      "P384_FIELD_INVERSE",
+      "P384_MONT_UNIT",
+      "P384_MONT_PRODUCT",
+      "P384_MONT_DECODE",
+      "P384_PROJECTIVE_X"
+    ],
+    "field_prime_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+    "hol_source_files": 2201,
+    "radix_bits": 384
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "ec_method": "0x590760",
+  "field_context": {
+    "duplicate_call": "0x3cc6bc",
+    "expected_bits": 384,
+    "group_modulus_offset": 64,
+    "group_montgomery_offset": 120,
+    "mont_modulus_offset": 24,
+    "mont_radix_bits_offset": 88,
+    "setup_call": "0x3cc778"
+  },
+  "native_paths": {
+    "decode_x_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3d3640 BN_from_montgomery"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 182,
+      "return_value": 0,
+      "temporary_gets": 4
+    },
+    "decode_z_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 152,
+      "return_value": 0,
+      "temporary_gets": 4
+    },
+    "exp_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 233,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "general_multilimb_z": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont",
+        "0x3d36a8 BN_mod_sqr",
+        "0x3d3754 BN_mod_mul_montgomery"
+      ],
+      "callback_cut": "0x3a7950",
+      "instructions": 257,
+      "return_value": 1,
+      "temporary_gets": 5
+    },
+    "general_z": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont",
+        "0x3d36a8 BN_mod_sqr",
+        "0x3d3754 BN_mod_mul_montgomery"
+      ],
+      "callback_cut": "0x3a7950",
+      "instructions": 261,
+      "return_value": 1,
+      "temporary_gets": 5
+    },
+    "incompatible_method": {
+      "arithmetic_calls": [],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 37,
+      "return_value": 0,
+      "temporary_gets": 0
+    },
+    "incompatible_nid": {
+      "arithmetic_calls": [],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 43,
+      "return_value": 0,
+      "temporary_gets": 0
+    },
+    "infinity": {
+      "arithmetic_calls": [],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 71,
+      "return_value": 0,
+      "temporary_gets": 0
+    },
+    "inner_temp_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 216,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "missing_mont": {
+      "arithmetic_calls": [],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 164,
+      "return_value": 0,
+      "temporary_gets": 4
+    },
+    "multiply_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont",
+        "0x3d36a8 BN_mod_sqr",
+        "0x3d3754 BN_mod_mul_montgomery"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 254,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "outer_temp_failure": {
+      "arithmetic_calls": [],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 134,
+      "return_value": 0,
+      "temporary_gets": 4
+    },
+    "set_word_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 220,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "square_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont",
+        "0x3d36a8 BN_mod_sqr"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 238,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "subtract_failure": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 225,
+      "return_value": 0,
+      "temporary_gets": 5
+    },
+    "unit_z": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3d3640 BN_from_montgomery"
+      ],
+      "callback_cut": "0x3a7950",
+      "instructions": 189,
+      "return_value": 1,
+      "temporary_gets": 4
+    },
+    "zero_inverse": {
+      "arithmetic_calls": [
+        "0x3d3608 BN_from_montgomery",
+        "0x3cc9a4 BN_set_word",
+        "0x3cc9b8 BN_sub",
+        "0x3cc9d8 BN_mod_exp_mont"
+      ],
+      "callback_cut": "0x3cbd9c",
+      "instructions": 251,
+      "return_value": 0,
+      "temporary_gets": 5
+    }
+  },
+  "native_predicates": {
+    "different_low": 9,
+    "different_top": 5,
+    "unit_or_negative": 11,
+    "zero": 4
+  },
+  "parents_sha256": {
+    "proof/client-p384-order/evidence.json": "155e81afa8796e3cc5410f3ca2d7dd6985ec4d0ba5eb7dce312ca79b80a67882",
+    "proof/client-p384/evidence.json": "5e80a11baabbb056bf52e6f70b2847af2efee412ff97b9c0c387655a2b86228b",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998"
+  },
+  "public_vectors": {
+    "cortex-a53": {
+      "double_scaled": {
+        "return": 1,
+        "x_hex": "08d999057ba3d2d969260045c55b97f089025959a6f434d651d207d19fb96e9e4fe0e86ebe0e64f85b96a9c75295df61",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011"
+      },
+      "generator": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "generator_scaled": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "infinity": {
+        "return": 0,
+        "x_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "negative_scaled": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe"
+      }
+    },
+    "max": {
+      "double_scaled": {
+        "return": 1,
+        "x_hex": "08d999057ba3d2d969260045c55b97f089025959a6f434d651d207d19fb96e9e4fe0e86ebe0e64f85b96a9c75295df61",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011"
+      },
+      "generator": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "generator_scaled": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "infinity": {
+        "return": 0,
+        "x_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a",
+        "z_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "negative_scaled": {
+        "return": 1,
+        "x_hex": "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        "z_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe"
+      }
+    }
+  },
+  "revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "routine_sha256": {
+    "BN_CTX_end": "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b",
+    "BN_CTX_free": "083e70fc9b74cc402fa18a304043cb80c0f6c33482ecc17554edc05945d7fec9",
+    "BN_CTX_get": "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274",
+    "BN_CTX_start": "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b",
+    "BN_MONT_CTX_copy": "179bae042fd790010f6c253c947fe15167029e8aa574e7fd1af7cd5192de3a0e",
+    "BN_MONT_CTX_set": "aa2297cbc16165fc67258ddd505333363e7c3b44076aa9a749b0fdb4b048d2c5",
+    "BN_copy": "26e81606e53aa8b1442eeb4281f6d0ba262ca226efddad717620ec6c2a4409b9",
+    "BN_from_montgomery": "06d773dcd0cb21341022aade1e7cc1c5ccef5184c00ea3459e5f84eaa847b27e",
+    "BN_is_one": "d390d1ba0d1bede7ac0c4fb5af000b933491d3ef93fbafdc475575612c5fdd02",
+    "BN_is_zero": "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794",
+    "BN_mod_exp_mont": "f4681c57c73454f7805c6ea33484722a14e879399887a7ede4551b77e0c578ee",
+    "BN_mod_mul_montgomery": "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651",
+    "BN_mod_sqr": "b6a2e911ec04b7c3f71a8a41caebe099dc05aa02678d73759967291e2f91f21a",
+    "BN_nnmod": "80e9b52491eb1c663c2b303b34c03a8b2ad647533af7761e7e2e4bade8101f74",
+    "BN_num_bits": "6ce90e83d7917b0abf8fe5e29a4d96a0662882332bd24c2621beacbf841690a1",
+    "BN_set_word": "7ccea28bca4ca03daf2525a079ae64ea0d6a0db11c77a3311d43b9e5e4f60b66",
+    "BN_sub": "d610af2def467d4cae5df66da2f7d66ced33e261bd33006d5af0b511e4794d61",
+    "EC_POINT_get_affine_coordinates": "3651cebe6699d1837166ac4a0b0ac1d1a1a51998dc5e06f9435df0bc6525a1f3",
+    "EC_POINT_is_at_infinity": "df935ac3e79f245b21f471643a79d69e49d5c7ad945d08455fd6b3b894fad63a",
+    "ERR_new": "29181ccb08782bbe9e80d122dbc1d6d09f3cd6de516349da211ac287b5b5d88f",
+    "ERR_set_debug": "ce8131c91e9336e3224d625daac02493152e6edd81aba0c988ac7a0c54a6691b",
+    "ERR_set_error": "d0b667c0c44b233868a9d9411238a36073f5403cc938e170558ae090a7b8cdd8",
+    "ossl_ec_GFp_mont_field_decode": "9b140b5c1b1a02ca0fe423cd0d49e935c5e4f9ca4b28ea49f1b801f3c5ab867c",
+    "ossl_ec_GFp_mont_field_inv": "fcdbfcc780f3ee77032e2e82ac8c039a22c3ee98bcc04ff3f1db420a9ed5346e",
+    "ossl_ec_GFp_mont_field_mul": "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25",
+    "ossl_ec_GFp_mont_group_copy": "06a9179b9f7b5aefdd336c5411afe378e87336c3867578073735c46f2cda9bff",
+    "ossl_ec_GFp_mont_group_set_curve": "3943ce60d2bb9249aead553349ec443579ceca68e396cdd23f6837a390bc3de2",
+    "ossl_ec_GFp_simple_group_copy": "e74221b1ef61145db182321e176cdff793565158940759ea642840e45e032719",
+    "ossl_ec_GFp_simple_group_set_curve": "b19bfa9d8a721db5a10ceb307fbb4b5ff09f187f18aa013fd75a5078ecb02455",
+    "ossl_ec_GFp_simple_is_at_infinity": "8d57b612a22adf64ed364bb3de4523a9e9aa7d8b45f1127a0e5c18126e2fc469",
+    "ossl_ec_GFp_simple_point_get_affine_coordinates": "2e2dd17ccb8295fe882054a3852a0696df7b8b96f19ed7c4c2c896d6a31d7cfc",
+    "ossl_ecdsa_simple_verify_sig": "4b8b392d57f69c26175435028bfe0a613daa702e5f238e37021998264208aa02"
+  },
+  "schema": 1,
+  "semantic_controls": [
+    "caller_supplies_y",
+    "fast_path_loads_y",
+    "general_path_loads_y",
+    "inverse_subtracts_one",
+    "callback_reduces_wrong_buffer"
+  ],
+  "slots": {
+    "128": "ossl_ec_GFp_simple_point_get_affine_coordinates",
+    "184": "ossl_ec_GFp_simple_is_at_infinity",
+    "248": "ossl_ec_GFp_mont_field_mul",
+    "272": "ossl_ec_GFp_mont_field_inv",
+    "280": "ossl_ec_GFp_mont_field_encode",
+    "288": "ossl_ec_GFp_mont_field_decode"
+  },
+  "sources_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-affine/affine.ml": "e5d6dcb9073db1bff9d9b32f74999e38204180a2095c685225abb86d655c8f90",
+    "proof/client-p384-affine/algebra.py": "5582536977e25e09dcd0b7e9c413d9c0d753d05e3f05dfb90d4d41c09d71539c",
+    "proof/client-p384-affine/check.py": "2f7ef0d33b6ae9d5cc03e1b9b45762575efd24ca96452645126a1cadfd371afa",
+    "proof/client-p384-affine/native.py": "42e90c50bc2829da1a3ef642294794cdd1d0de99e95898890eda9ed0770f717d",
+    "proof/client-p384-affine/public.c": "dff45ac6593c5248e919d53045fb0546361acf7e3df290c9d6d72bc0bbe88894",
+    "proof/client-p384-affine/vectors_affine.py": "3f307cdfb4b5b637f68e42633f5620b60516106a6a1038c8e4d4f0be8048f7ee",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77"
+  },
+  "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+}

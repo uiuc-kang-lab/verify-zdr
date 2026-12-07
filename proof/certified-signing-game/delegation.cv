@@ -1,0 +1,27 @@
+(* The verifier takes three signed byte strings from the adversary. Each
+   certificate determines the public key used at the next verification. *)
+process
+  in(start,()); new hk:hashkey; new root_seed:keyseed;
+  let root=pkgen(root_seed) in out(start,(hk,root));
+  ((! Nca in(ca,()); new ca_seed:keyseed; let ip=pkgen(ca_seed) in out(ca,ip);
+    ((! Nrootissue in(certify_ca,c:bitstring);
+       if authorized_child(ip,c) then event root_authorized(ip,c);
+       let cs=issue(hk,root_seed,c) in out(certify_ca,cs))
+     |(! Nexternalleaf in(external_leaf,external_d:bitstring);
+       if permits_external(ip,external_d) then
+         event external_ca_grant(ip,subject(external_d),external_d);
+         let sig_d=issue(hk,ca_seed,external_d) in out(external_leaf,sig_d))
+     |(! Nleaf in(leaf,()); new leaf_seed:keyseed; let lp=pkgen(leaf_seed) in out(leaf,lp);
+       ((! Ncaissue in(certify_leaf,d:bitstring);
+          if authorized_child(lp,d) then event ca_authorized(ip,lp,d);
+          let ds=issue(hk,ca_seed,d) in out(certify_leaf,ds))
+        |(! Nreport in(report,m:bitstring); event reported(lp,m);
+          let ms=issue(hk,leaf_seed,m) in out(report,ms))))))
+   |(! Nexternalca in(external_ca,external_c:bitstring);
+     if permits_external(root,external_c) then
+       event external_root_grant(subject(external_c),external_c);
+       let sig_c=issue(hk,root_seed,external_c) in out(external_ca,sig_c))
+   |(! Ncheck in(verify,(c0:bitstring,cs0:signature,d0:bitstring,ds0:signature,m0:bitstring,ms0:signature));
+     if valid_path(hk,root,c0,cs0,d0,ds0,m0,ms0) then
+       event accepted(subject(c0),c0,subject(d0),d0,m0);
+       out(verify,true)))

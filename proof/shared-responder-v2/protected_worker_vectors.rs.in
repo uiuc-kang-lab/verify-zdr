@@ -1,0 +1,37 @@
+pub(crate) struct Tagged(usize);
+thread_local! {static OWNERS:std::cell::RefCell<Vec<usize>>=Default::default();}
+impl Handler for Tagged {
+    fn invoke(&mut self,request:&[u8],out:&mut[u8])->Completion {
+        OWNERS.with(|v|v.borrow_mut().push(self.0));
+        Function.invoke(request,out)
+    }
+}
+pub(crate) fn inputs(d:[[u8;32];4],tag:usize)->(measured::Epoch<BindingProvider>,Toy,Tagged) {
+    (measured::provision(BindingProvider,d,256,256),Toy::local(0x19),Tagged(tag))
+}
+pub(crate) fn link(peer:owned::Peer<Toy>,challenge:Option<[u8;32]>)->Offered {
+    Offered{network:Network{input:challenge.map(|c|frame(&c)).unwrap_or_default().into(),
+        written:vec![],peer:Some(peer),pending:None,ticket:None,first:[0;48],second:[0;48],
+        session:Session{key:[0;32],binding:[0;32]}},offer:vec![]}
+}
+pub(crate) fn check_worker(io:Offered,lane:&super::Lane,tag:usize,
+    submit:impl FnOnce(&[u8],Toy,owned::Ticket<Toy>)->external_continuation::ExternalWriter) {
+    assert_eq!(io.offer,lane.offer);
+    assert_eq!(io.network.first,lane.first);
+    assert_eq!(io.network.second,lane.second);
+    let t=io.network.ticket.unwrap();
+    let packet=frame(t.ciphertext());
+    let before=OWNERS.with(|v|v.borrow().len());
+    let mut writer=submit(&packet,Toy{seed:0,check_keys:true},t);
+    OWNERS.with(|v|assert_eq!(&v.borrow()[before..],&[tag]));
+    let mut sent=Vec::new();
+    while writer.status()==WriteStatus::Pending {
+        let n=writer.pending().len().min(5);
+        sent.extend_from_slice(writer.advance(Transfer::Progress(n)));
+    }
+    let ct=[b"\x02owner-id\0mine".as_slice(),&[0xac;16]].concat();
+    assert_eq!(sent,frame(&ct));
+    let mut receipt=writer.finish(true).unwrap();
+    for b in [&32u32.to_be_bytes()[..],&ReceiptDigest::digest(&ct)] {assert!(receipt.read(Transfer::Progress(b)));}
+    assert!(receipt.accept::<ReceiptDigest>());
+}

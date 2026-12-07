@@ -1,0 +1,26 @@
+#[cfg(not(verus_keep_ghost))]
+pub fn canonical_probe<'run,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler,I:enrollment_io::Io>(
+    run:&mut Enrollments<u32,S,K,F>,factory:owned::SourceFactory<'run>,a:(measured::Epoch<S>,K,F),
+    b:(measured::Epoch<S>,K,F),mut first:impl FnMut(owned::Peer<K>, &[u8])->[u8;48],io:&mut I,swap:bool,
+)->(bool,bool,u32){
+    let mut view=run.lend_issuer(factory);
+    *view.scheduler()+=1;
+    let ch=[17;32];
+    let (a,client_a)=view.allocate(1,a.0,a.1,a.2,ch).unwrap();
+    let (b,client_b)=view.allocate(1,b.0,b.1,b.2,ch).unwrap();
+    let (wa,seat_a,a)=a.context(4,&ch).unwrap();
+    let (wb,seat_b,b)=b.context(4,&ch).unwrap();
+    let fa=first(client_a,&wa);let fb=first(client_b,&wb);
+    let a=a.write(io).unwrap(); let b=b.write(io).unwrap();
+    let (_,a)=owned::row_respond(a,4,&fa).unwrap();
+    let (_,b)=owned::row_respond(b,4,&fb).unwrap();
+    let a=a.write(io).unwrap();let b=b.write(io).unwrap();
+    let (first_result,second_result)=if swap{
+        (view.certify(seat_a,b).is_some(),view.certify(seat_b,a).is_some())
+    }else{
+        (view.certify(seat_b,b).is_some(),view.certify(seat_a,a).is_some())
+    };
+    *view.scheduler()+=1;
+    drop(view);
+    (first_result,second_result,run.app)
+}

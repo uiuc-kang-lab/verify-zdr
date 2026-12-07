@@ -1,0 +1,39 @@
+{
+  "article_sha256": {
+    "check.py": "3f490356a601e10da0daace12270bcafd03f568c3e36ec2ea0ac005ed3fd25ce",
+    "translations.rs": "297a2af7729bae1da9cc077281a44bafe88766062d6d846a91d32561e466f536"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "negative_controls": [
+    "allow_old_asid_without_local_invalidation",
+    "drop_effect_of_local_invalidation",
+    "allow_late_alias",
+    "allow_global_stale_entry",
+    "give_credit_for_other_cpu_flush"
+  ],
+  "parents_sha256": {
+    "proof/guest-worker-context-switch/evidence.json": "58b22bba4a3c14d88e4e66f2242b10b62ae0198a19a536e89d44efb38a5af6d9",
+    "proof/guest-worker-present-pte/evidence.json": "8404c15f4dec467b0a7b577015cb83a7966d23de79b0a3cdd6b246832647c68d"
+  },
+  "schema": "retired-frame-translations-v1",
+  "scope": {
+    "arbitrary_cpu_interleaving": true,
+    "arbitrary_stop": true,
+    "deployment_safe_reassignment": false,
+    "per_cpu_local_invalidation_credit": true,
+    "physical_erasure": false,
+    "regime": "one VMID and stage-1 EL0/EL1 translation regime",
+    "requires_hardware_translation_semantics": true,
+    "requires_no_stale_global_or_other_asid_alias": true,
+    "requires_no_stale_refill_after_barriers": true,
+    "requires_post_clear_table_coverage": true,
+    "theorem": "all_cpus_after_stop"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": 10
+}

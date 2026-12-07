@@ -1,0 +1,73 @@
+// The history function below is an erased witness used after two invocations return.
+// Only actual local callback returns appear in the first-difference conclusion.
+verus! {
+pub open spec fn different_return(p:Seq<bool>,q:Seq<bool>,i:int)->bool {
+    0<=i<p.len() && i<q.len() && p.take(i)==q.take(i) && p[i]!=q[i]
+}
+pub open spec fn witness_rule(p:Seq<bool>,q:Seq<bool>)->model::Policy {
+    |history:Seq<bool>| {
+        let i=history.len() as int;
+        if i<p.len() && p.take(i)==history {Some(p[i])}
+        else if i<q.len() && q.take(i)==history {Some(q[i])}
+        else {None}
+    }
+}
+
+proof fn common_returns(p:Seq<bool>,q:Seq<bool>)
+    requires !(exists|i:int| #[trigger] different_return(p,q,i)),
+    ensures model::follows_policy(witness_rule(p,q),p) && model::follows_policy(witness_rule(p,q),q),
+{
+    let rule=witness_rule(p,q);
+    assert forall|i:int| 0<=i<p.len() implies #[trigger] p[i]==(rule(p.take(i))!=Some(false)) by {
+        assert(p.take(i).len()==i);
+    }
+    assert forall|i:int| 0<=i<q.len() implies #[trigger] q[i]==(rule(q.take(i))!=Some(false)) by {
+        assert(q.take(i).len()==i);
+        if i<p.len() && p.take(i)==q.take(i) {
+            assert(!different_return(p,q,i));
+        }
+    }
+}
+
+/// On equal input, a discrepancy between these actual returned records has an addressed
+/// callback witness unless the two selected checkpoints collide in the approved digest.
+pub fn compare_returned_polls<'a,'b,'r,C:client::Primitives,K:nk::Primitives,S:server::Primitives<Handshake=nk::Handshake<K>>,
+    F:FnMut()->bool,G:FnMut()->bool,I:Io,U:Io,D:public_external::application_lane::Digest>(
+    local:RawService<K,Selected<'a,C,F>>,service:owned::SourceCompleted<'r,S,K,Selected<'b,C,G>>,
+    ctx:usize,left:&mut I,right:&mut U,profile:&public_external::ModelEpoch<'_,'_,D>,
+)->(res:(owned::RecordStreamReport<'static,RawPacket<K>,Selected<'a,C,F>>,owned::ServiceStreamReport<'r,K,Selected<'b,C,G>>))
+    requires local.actor().producer().ready(),service.worker().producer().ready(),
+        owned::source_record::<S,K,Selected<'b,C,G>>(service.original(),service.worker(),service.first(),service.second()),
+        profile.selected(),profile.epoch().valid::<S>(),profile.epoch().context()==service.address().0,
+        profile.epoch().offer()==service.original().encoded(),profile.model().approval()==MODEL_SHA256@,
+        local.context()==service.address().0 && local.actor().limits()==service.worker().limits(),
+        local.actor().producer().shape()==service.worker().producer().shape(),
+        local.receive()==service.worker().channel().receive_key() && local.send()==service.worker().channel().send_key(),
+    ensures ({
+        let a=external::middle(res.0);let b=external::measured(res.1);
+        let h=local.actor().producer();let j=service.worker().producer();
+        let p=res.0.after().callback_decisions();let q=res.1.after().callback_decisions();
+        &&& external::comparison(a,b)
+        &&& a.input==b.input ==> (
+                (record_return(a,b) && (a.plain.is_some() ==> p==q && a.after.last().2==b.after.last().2))
+             || (h.bytes()!=j.bytes() && C::digest(h.bytes())==MODEL_SHA256 && C::digest(j.bytes())==MODEL_SHA256)
+             || (a.plain.is_some() && b.plain==a.plain && exists|i:int| #[trigger] different_return(p,q,i))
+        )
+        &&& final(left).observed()==old(left).observed()+a.prefix && final(right).observed()==old(right).observed()+b.prefix
+    }),
+{
+    let res=external_records(local,service,ctx,left,right,profile);
+    proof {
+        let a=external::middle(res.0);let b=external::measured(res.1);
+        let p=res.0.after().callback_decisions();let q=res.1.after().callback_decisions();
+        if a.input==b.input {
+            let rule=witness_rule(p,q);
+            if !(exists|i:int| #[trigger] different_return(p,q,i)) {common_returns(p,q);}
+            if a.plain.is_none() || (model::follows_policy(rule,p) && model::follows_policy(rule,q)){
+                assert((local.actor().producer().bytes()!=service.worker().producer().bytes()) || record_return(a,b));
+            }
+        }
+    }
+    res
+}
+}

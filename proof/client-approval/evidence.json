@@ -1,0 +1,402 @@
+{
+  "checked_result": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "client_source": "984584d05b04b3012ecb52ed03c71751a395fee9",
+    "code_images": 30,
+    "native_policy_vectors": {
+      "matching_claims": 1,
+      "single_byte_deployment_errors": 128,
+      "single_byte_measurement_errors": 32,
+      "single_byte_report_binding_errors": 32
+    },
+    "root_address": "0x22df13",
+    "root_der_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "scalar_range": {
+      "equal": 7,
+      "greater": 4,
+      "initialization": 0,
+      "less": 4,
+      "return": 2
+    },
+    "semantic_controls": {
+      "COSE evidence length": {
+        "pc": "0x382f70",
+        "rejected_by": "COSE envelope argument 1"
+      },
+      "deployment digest in place of offered peer": {
+        "pc": "0x382f30",
+        "rejected_by": "hash preimage"
+      },
+      "failed signature ignored": {
+        "pc": "0x3831ac",
+        "rejected_by": "expected authorization boundary"
+      },
+      "report pointer replaced by expected binding": {
+        "pc": "0x383364",
+        "rejected_by": "approved report binding"
+      },
+      "reversed scalar comparison": {
+        "pc": "0x51f190",
+        "rejected_by": "next prefix less"
+      },
+      "shifted signed digest": {
+        "pc": "0x3831a0",
+        "rejected_by": "COSE signature argument 3"
+      },
+      "wrong Noise peer": {
+        "pc": "0x38338c",
+        "rejected_by": "Noise constructor argument 1"
+      },
+      "wrong root address": {
+        "pc": "0x38308c",
+        "rejected_by": "PKI argument 1"
+      }
+    },
+    "service_document_evidence_sha256": "70b0ad46804413d9e547e79a0180bdc45a6d543246f1263f12b0768b232a4256",
+    "triton_version": "1.0.0rc4",
+    "unmodified_client_tcp": {
+      "historical_document": [
+        "0x524430",
+        "0x523eec",
+        "0x521af0",
+        "0x382fac",
+        "0x383458"
+      ],
+      "stale": [
+        "0x524430",
+        "0x523eec",
+        "0x521af0",
+        "0x382fac",
+        "0x383440",
+        "0x383458"
+      ],
+      "untrusted_current": [
+        "0x524430",
+        "0x523eec",
+        "0x521af0",
+        "0x382fac",
+        "0x389894",
+        "0x3830ac",
+        "0x383440",
+        "0x383458"
+      ],
+      "wrong_configuration": [
+        "0x524430",
+        "0x383458"
+      ]
+    },
+    "verdicts": {
+      "approve": {
+        "batches": {
+          "Bitwuzla": 59,
+          "Z3": 59
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator",
+          "Noise primitive resolution"
+        ],
+        "conditions": 1922,
+        "endpoint": "0x384ee8",
+        "instruction_trace_sha256": "f5e4fb936ca12e721e6489c8323c83f8cd55c524d152e465dfdb9057bf38e383",
+        "steps": 2238
+      },
+      "binding_mismatch": {
+        "batches": {
+          "Bitwuzla": 55,
+          "Z3": 55
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator"
+        ],
+        "conditions": 1686,
+        "endpoint": "0x3833d0",
+        "instruction_trace_sha256": "ca67410b76d9c252ee1f30d40cb345cd9569cf89f4bf4c3acdf0433fbdefb3cf",
+        "steps": 2101
+      },
+      "deployment_0": {
+        "batches": {
+          "Bitwuzla": 55,
+          "Z3": 55
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator"
+        ],
+        "conditions": 1659,
+        "endpoint": "0x3833d0",
+        "instruction_trace_sha256": "f577853bd653ff730062e37635aed956c820c95cf6240ea607285a657c50a7b2",
+        "steps": 2044
+      },
+      "deployment_1": {
+        "batches": {
+          "Bitwuzla": 55,
+          "Z3": 55
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator"
+        ],
+        "conditions": 1665,
+        "endpoint": "0x3833d0",
+        "instruction_trace_sha256": "b54459a5c8562fe7b4bd7ca64d344b0c089c526a815e465d10f20f223a34dffa",
+        "steps": 2058
+      },
+      "deployment_2": {
+        "batches": {
+          "Bitwuzla": 55,
+          "Z3": 55
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator"
+        ],
+        "conditions": 1671,
+        "endpoint": "0x3833d0",
+        "instruction_trace_sha256": "59592c7b9462796799e7c42e6ef7ccf87e0d26ccaf0f5352272650ca988898d4",
+        "steps": 2072
+      },
+      "deployment_3": {
+        "batches": {
+          "Bitwuzla": 55,
+          "Z3": 55
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature",
+          "measurement SHA256",
+          "deallocate",
+          "identity allocator",
+          "identity allocator"
+        ],
+        "conditions": 1677,
+        "endpoint": "0x3833d0",
+        "instruction_trace_sha256": "7db6f8f02e80783a46c014216af92eb997f407a46a5649e1629b7b290c0ea670",
+        "steps": 2086
+      },
+      "invalid_scalar": {
+        "batches": {
+          "Bitwuzla": 36,
+          "Z3": 36
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range"
+        ],
+        "conditions": 838,
+        "endpoint": "0x383440",
+        "instruction_trace_sha256": "0c4038ad55d20e67942224ccee34f9dae05f7cd524881b92473d7f24ac15091f",
+        "steps": 870
+      },
+      "pki_rejected": {
+        "batches": {
+          "Bitwuzla": 21,
+          "Z3": 21
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI"
+        ],
+        "conditions": 734,
+        "endpoint": "0x383440",
+        "instruction_trace_sha256": "dcfaa2bc0e7648f0b90caf13a83310752c82173c722ddf241aa9d133ae235151",
+        "steps": 807
+      },
+      "signature_rejected": {
+        "batches": {
+          "Bitwuzla": 39,
+          "Z3": 39
+        },
+        "calls": [
+          "TCP write",
+          "TCP write",
+          "TCP read",
+          "TCP read",
+          "SHA256",
+          "SHA256",
+          "SHA256",
+          "clock",
+          "Nitro claims",
+          "PKI",
+          "COSE signing structure",
+          "SHA384",
+          "deallocate",
+          "linked scalar range",
+          "linked scalar range",
+          "COSE signature"
+        ],
+        "conditions": 945,
+        "endpoint": "0x383440",
+        "instruction_trace_sha256": "4c0282adf8761bc7d18fe6e055e24d11972e72142748f8a3401d1ae6d607bf40",
+        "steps": 883
+      }
+    }
+  },
+  "complete_cli_sha256": "e26895ae27ee29af64eae4e2c0809622efdb8a5468a7bff734fc52cd7444ba43",
+  "method": "Native instruction lifting with Triton, Z3 and Bitwuzla; read-only observations of the original executable with loopback TCP, and a direct native policy fixture.",
+  "premises": "Successful full TCP transfers, admitted input and allocation geometry, Nitro claim parsing, trust path and signature verdicts, signing structure, hash values and resolver contract; trust in the root and clock, and hardware issuance are external.",
+  "source_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/client-approval/approval.py": "717eb5111a0dbda03607c7e270e1370e5986441aa8a84f14fbd0c97f767e37d0",
+    "proof/client-approval/check.py": "1bfa1fd127a1a8daed865bf5683bb2e9a05e16455696bd09c911bcfa9ec44be8",
+    "proof/client-approval/layout.json": "fb0323e8534db87c23842fdb65e636f126403af64e7122b4828c5713c649aa47",
+    "proof/client-approval/policy_fixture.S": "82745b7343f719f23ddd11464cfc4132e2dd80f32031018a8385689257c29d1e",
+    "proof/client-approval/signature_range.py": "031918bc7207120bebc7a6a55a216a2b77dc78f3e8701c44897d40875ee3cc49",
+    "proof/client-approval/vectors.py": "1d5ad0add9a0da8ae204952ca88c45ffdd2fb515b566c198f4e09758e60e5a6d",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/check.py": "c6efaf80025dd45152ee6d6b2ebc5080518160672c961672c7381cca1606185c",
+    "proof/nsm-issuer/request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response-interval-evidence.json": "70b0ad46804413d9e547e79a0180bdc45a6d543246f1263f12b0768b232a4256",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/test_binding.py": "c14c139a950e75a6b4d58588c3131326e1373ac6b7f9611990b68846f81709f9",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/boundary/src/attestation_acceptance.rs": "621cf83ccb24c1b9748c0770f780e6aeae510370ed3370c9515bf6dbbbd9ec0d",
+    "tee/boundary/src/attestation_document.rs": "a5fec5d646fccd30b143ee6e0cea96b0c99ff4abba6ce432bd0ca64ec4ce0b92",
+    "tee/boundary/src/attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/nitro_client.rs": "570640566c207f0c7aed0512b10a9a5feeeddddba2243fa5f48af35375be0349",
+    "tee/boundary/src/p384_signature.rs": "d26547cad3df5a74b2dec3130376ca5cbe82b64a4d35963872c88589b31fcb37",
+    "tee/boundary/src/policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3",
+    "tee/boundary/src/preimage.rs": "6a36efbef12854aca6015f2faf2f64809cf597c4a35001bc417904aca5dd065b",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  }
+}

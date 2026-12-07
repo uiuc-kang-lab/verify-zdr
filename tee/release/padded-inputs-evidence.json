@@ -1,0 +1,112 @@
+{
+  "kind": "unsigned-padded-input-inspection-v1",
+  "profile": "padded-v1",
+  "target": "aarch64-unknown-linux-musl",
+  "artifacts": {
+    "nitro-client": {
+      "bytes": 5144704,
+      "sha256": "e7cbdda0e9e49b1ea69fc3870120a805c5a7724cf0a953dd77f206f9fef10882"
+    },
+    "nitro-service": {
+      "bytes": 10451688,
+      "sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e"
+    },
+    "model.bf16": {
+      "bytes": 1192099840,
+      "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    }
+  },
+  "manifest": {
+    "version": 1,
+    "executable_sha256": "0fb8a980070920b3721d8c250c9006bc05104b7bde60f9d448219c04808d536e",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+    "model_bytes": 1192099840
+  },
+  "deployment_json_sha256": "bf3f126ed47c4b8b4b079837f7a7412be3633614b52feda96abeb821701fded0",
+  "deployment_identity_sha256": "11a77f7ac38af449b90635e0c011fa8e43b554d4f2d8b4f4d9d9cfe977ec13e6",
+  "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+  "tokenizer_tables": {
+    "byte_tokens.bin": {
+      "bytes": 1024,
+      "sha256": "686aa5b5be47b58e8b4eee7a5632994d9e3dd851c3f69b7ddfabc39e19aa755a"
+    },
+    "bytes.bin": {
+      "bytes": 976309,
+      "sha256": "4e3242346035668c802100111e09ede417620d50a60fe016571e4c484b9dab58"
+    },
+    "combining.bin": {
+      "bytes": 6480,
+      "sha256": "1111f73fb6239513897a7a36afb4c7e410435a73641c0cb127084db228900fd2"
+    },
+    "compositions.bin": {
+      "bytes": 11280,
+      "sha256": "0366c65468904421ab7a6a76cfede59b28c60e77d0e907bbed24d4b644b8765f"
+    },
+    "decompositions.bin": {
+      "bytes": 49440,
+      "sha256": "30bc388f9049a3fdad8f434db64cebd461742d8287a50081949de2d0908c4aee"
+    },
+    "letters.bin": {
+      "bytes": 5416,
+      "sha256": "fc823051ccd84f636b863e48781554319f3133f9dc91cf1a8901958bd2b29bfe"
+    },
+    "merges.bin": {
+      "bytes": 2422192,
+      "sha256": "e3dcb6e4e7a417785a096e08010417b871e0d610b7996545fab5326fb8095750"
+    },
+    "numbers.bin": {
+      "bytes": 1152,
+      "sha256": "f8ed666282ef0130aaf54d764f8746814c913f94b1d8916a30a75acc758fb89a"
+    },
+    "offsets.bin": {
+      "bytes": 606680,
+      "sha256": "2458ea59d55269abd734d7db37ada3b38563c13796a62c8c9bfc752c7b864a03"
+    },
+    "spaces.bin": {
+      "bytes": 80,
+      "sha256": "e4881dd20399b9a2ec0f4114353958533fd61c17ff04ee2cb6fe391f1c3101ea"
+    }
+  },
+  "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+  "documented_caps": [
+    16392,
+    61440
+  ],
+  "staged_protocol_sha256": "75f74b6380ab413dc68639b72925f7206c0652c3a4b9e081a1342d9fe57416f2",
+  "development_input_files_checked": true,
+  "provided_protocol_checked": true,
+  "image_input_layout_checked": true,
+  "archive_original": {
+    "client": {
+      "bytes": 5138936,
+      "sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38"
+    },
+    "service": {
+      "bytes": 10446184,
+      "sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    },
+    "model": {
+      "bytes": 1192099840,
+      "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    },
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a"
+  },
+  "receipts_sha256": {
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "assurance/evidence/reference-release-profiles.json": "5d1c81ed66d7e10ca89c8a9acd3204c9602382bd30a6ffd80405838dd749735b",
+    "proof/padded-profile-binding/evidence.json": "822ef9a3e4892d94f8a470b73954e13028b191a1703d3d938be3301aed8f0aec",
+    "proof/padded-routed-replay/evidence.json": "71cde3b5b60fa323813b5869af142a4709e7514c0c2e427b9b74a5204a4997cf"
+  },
+  "inspector_source_sha256": {
+    "tee/release/inspect_padded_inputs.py": "ea592f91609c7edd010b2e5af469be6a4b5d7a97a99193c2e1ac52cc18df48a5",
+    "tee/release/gate.py": "34db87234b4c28abec57d82be71522690c62cefcd6849f9adfef9bb4ebd8e31f",
+    "tee/nitro/deploy/package.py": "773ad17f6eaa3042fd5a0201493698ee2cac374d2f8f4cd6624a57333e9a488a",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/src/policy.rs": "188d82e46b1c076733a7d6a859e54e745aaad5848d183d5fda0a04fea290ebcf",
+    "models/tokenizer/manifest.json": "f352da6ccb59c0a327c7bd4d18e7349dac8d856aeee7a227a6cfe1c0c813e4c2"
+  },
+  "production_qualified": false,
+  "operator_authorized": false
+}

@@ -1,0 +1,23 @@
+pub open spec fn client_split_witness<P:Primitives>(c:Channel<P>,i:Initiator<P>,ck:Seq<u8>,h:Seq<u8>)->bool {
+    &&& from_initiate(i)
+    &&& c.endpoint()==Endpoint::Client && c.session()==i.session()
+    &&& c.transcript().len()==2 && c.transcript()[0]==i.first()
+    &&& read_relation::<P>(i.chaining(),i.transcript_hash(),i.ephemeral(),c.transcript()[1],ck,h)
+    &&& c.send_key()==hkdf_first::<P>(ck,Seq::empty())
+    &&& c.receive_key()==hkdf_second::<P>(ck,Seq::empty())
+}
+
+pub open spec fn client_split<P:Primitives>(c:Channel<P>)->bool {
+    exists|i:Initiator<P>,ck:Seq<u8>,h:Seq<u8>| #[trigger] client_split_witness(c,i,ck,h)
+}
+
+pub proof fn matching_keys<P:Primitives>(c:Channel<P>,s:Channel<P>)
+    requires dh_agreement::<P>(),client_split(c),issued_split(s),
+        c.session()==s.session(),c.transcript()==s.transcript(),
+    ensures c.send_key()==s.receive_key(),s.send_key()==c.receive_key(),
+{
+    let (i,ck,h)=choose|i:Initiator<P>,ck:Seq<u8>,h:Seq<u8>| #[trigger] client_split_witness(c,i,ck,h);
+    let second=c.transcript()[1];
+    assert(s.transcript() =~= seq![i.first(),second]);
+    registered_split_agrees(i,s,second,c.send_key(),c.receive_key());
+}

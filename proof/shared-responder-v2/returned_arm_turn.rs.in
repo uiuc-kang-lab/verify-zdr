@@ -1,0 +1,35 @@
+verus! {
+/// All facts about original private delivery are local to its recipient and ledger.
+pub open spec fn original_delivery(grant:Option<Grant>,requested:bool,step:LegacyStep)->bool {
+    &&& !requested ==> step==quiet()
+    &&& step.returned matches Some(r) ==> grant.is_some() && step.observed==answer(grant.unwrap(),r.record@)
+    &&& step.returned.is_none() ==> step.observed.len()==0 && step.authorized.len()==0
+    &&& step.returned.is_some() ==> if step.phase==Some(Phase::ValidatedOnly) {step.authorized.len()==0}
+        else {step.authorized==step.observed && step.phase==Some(Phase::Completed)}
+}
+impl ReturnedCuts {
+    /// Extend only the proof history after the two independently scheduled endpoints returned.
+    pub proof fn receive_arms(&self,grant:Option<Grant>,original:LegacyStep,v2:Option<Output>,
+            want_v2:bool,want_old:bool)->(next:Self)
+        requires self.valid(),original_delivery(grant,want_old,original),!want_v2 ==> v2.is_none(),
+        ensures next.valid(),next.rows()==self.rows().push(next.rows().last()),
+            ({let t=next.rows().last();t.v2()==v2 && t.original()==original && t.recipient()==grant
+                && t.activations()==(want_v2,want_old)}),
+    {
+        let turn=Turn{left:v2,right:original,old_address:grant,v2_called:want_v2,old_scheduled:want_old};
+        assert(turn.certified());
+        let next=Self{rows:Ghost(self.rows().push(turn))};
+        assert forall|i:int| 0<=i<next.rows().len() implies (#[trigger] next.rows()[i]).certified() by {
+            if i<self.rows().len(){assert(next.rows()[i]==self.rows()[i]);}
+        }
+        next
+    }
+}
+impl Turn{
+    pub proof fn equal_parts(&self,other:Turn)
+        requires self.v2()==other.v2(),self.original()==other.original(),self.recipient()==other.recipient(),
+            self.activations()==other.activations(),
+        ensures *self==other,
+    {}
+}
+}

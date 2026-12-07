@@ -1,0 +1,1080 @@
+{
+  "abi": {
+    "ad_bytes": 0,
+    "nonce": 0,
+    "public_request_open": "0xb41eac",
+    "public_response_seal": "0xb42330",
+    "receipt_accept": "0xb05da4",
+    "receipt_hash": "0xb05d88",
+    "receipt_protocol_error": 4,
+    "receipt_reader": "0xb05d6c",
+    "receive_key": "T1",
+    "received_request_wire_bytes": [
+      25,
+      16417
+    ],
+    "request_open_call": "0xb08044",
+    "request_open_return": "0xb08048",
+    "response_seal_call": "0xb0e364",
+    "response_seal_return": "0xb0e368",
+    "response_writer": "0xb05d28",
+    "send_key": "T2",
+    "sent_response_wire_bytes": [
+      26,
+      61466
+    ]
+  },
+  "capstone": "5.0.6",
+  "predecessor_sha256": {
+    "accepted-socket-evidence.json": "8dffe5dace484e51e6ac2c0aded0ffa9f51b515aa1f848f78d361978faca116b",
+    "framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "responder-owner-evidence.json": "84c63443adbed364015d359bc54af3e5614e7175addfb1c05ea55eaabdc0db5b",
+    "response-frame-evidence.json": "1b13f95ea3a9165e6170e6e20d34285c2bfa49b545ba166ce2b8f5c3d928843d",
+    "response-record-evidence.json": "70cf64007f2ebf5f3ef976b84195a61afa3896979bcec602b7d3faa11494eb98",
+    "response_digest_evidence.json": "924e20a68823777872e8d881a3bdb5b458c4996539fb43ce633e935b803edb55",
+    "service_receipt_evidence.json": "29ac74ba5b2b616deb1e8693868eb4866f9eba6dee4ec11ca8d217d4fa4e5da5",
+    "transport-open-complete-evidence.json": "4905e5fa73b7849daf2bf0761d6ef7a412d69fa4be5d2fd17bc8fff03c21e6d8",
+    "transport-seal-evidence.json": "249430051600fa80c856bdedd20c40023868860d1933054e90cdb5c7c26b98f0"
+  },
+  "profiles": {
+    "framed": {
+      "cipher_table_sha256": "4a9e72b18f2ceba352d18b4694ba16dd6ad3703fb6764cf7c7d196d8d8ab3be1",
+      "cuts": {
+        "auth_failure/unreached": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "44d2d7d88621fce271c96fccc81e10a9e3d4653ec03ac7c1dc0f6023dd9abff7",
+          "native_steps": 42,
+          "record_status": null
+        },
+        "bad_budget/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "370413c7f1c634a63d2174f0ce1fce52be23747c865ea82c4e6e7633721a703d",
+          "native_steps": 255,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5b249261b1346864721270c2cccfe7787f585ed38a92d1176522d156cb331125",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "87d5f97db50603d3e10f49fb927fb30eecae46f748d5a1ff8d8b7b6a6c57d45a",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "c29436f2b746ab568052c2ae876cf3ff7e72e40edf6f3d5a5767e2dcf4d4b956",
+          "native_steps": 229,
+          "record_status": 1
+        },
+        "bad_magic_1/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "117f8f1296c3ea2ee95f39edc1b86349700ca8480ff2120b4639c49d6cbfd2e0",
+          "native_steps": 244,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "279046d5ec38bf731b7fba8db08ff01c399a0518d64580e7b949c7fbbd400bb0",
+          "native_steps": 232,
+          "record_status": 1
+        },
+        "bad_magic_2/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "0ebcf07cb14a1730720de834936f2b446e43b73afb16d35fd96b3583e3dbc919",
+          "native_steps": 247,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "55daf17c0cd773a7bbb1001944980f5e8cf0e0490353b300d94fdb60932b76c3",
+          "native_steps": 235,
+          "record_status": 1
+        },
+        "bad_magic_3/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "61722b7bdbb3d121bba44d3f0dbb769ff8ec6d3acceb4f4570c907cadd54d7b1",
+          "native_steps": 250,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "cbd4cafac30dacd66f178cb6c0500979eb9e83187109d78be669287e65b3edf4",
+          "native_steps": 238,
+          "record_status": 1
+        },
+        "cancelled/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "1e9148eff961c1b99e1af4fa25d7a9e6ce4b0649d5e02539dbeaf8c82aede87c",
+          "native_steps": 296,
+          "record_status": 2
+        },
+        "cancelled/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "574781ed05e3c3cafd2add5940e50fffea17e3e2200343d617c337086dfd93ea",
+          "native_steps": 284,
+          "record_status": 2
+        },
+        "chat_error/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "a01920096fbc7fb71c01e73a121c4e7d8cc9c7a9c8519ffd300675529ef194db",
+          "native_steps": 290,
+          "record_status": 1
+        },
+        "chat_error/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "124600380f1a354542a815ebac806f535a02ed7ce96a2fd931b7363f19e90781",
+          "native_steps": 278,
+          "record_status": 1
+        },
+        "completed/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "11761795c0c06bd254f6b1c8b3e32903d5c1ae8cd508a7d3defce07bcdd39cf5",
+          "native_steps": 293,
+          "record_status": 0
+        },
+        "completed/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "918de9e47da72112d542beca061904bbf352191a97f7c64de2735ef8f426f305",
+          "native_steps": 281,
+          "record_status": 0
+        },
+        "invalid_type/unreached": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "ea068e3e771747fca9a57df5b72c59bf956abadc7dc10d9ac5182d123201fd70",
+          "native_steps": 54,
+          "record_status": null
+        },
+        "overcount/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "b8b8a1277ec78fd98bdf7b4e1667840b0a22870fa804e5493c0af2cda9dea160",
+          "native_steps": 297,
+          "record_status": 3
+        },
+        "overcount/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "64d3b8224ff0a3ef4aea63b81de322fcfa55396f6cb5cfc2abc765eb9152ccd4",
+          "native_steps": 285,
+          "record_status": 3
+        },
+        "short_request/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "4f131c3a2ba04d1dc2416952033a19f60efe1826c7ef3144e05bb46eb0f21b7c",
+          "native_steps": 239,
+          "record_status": 1
+        },
+        "short_request/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "730315ead8361938f4c75daa5312ccbeeb75e10a5f8241a65cf38191953ef21b",
+          "native_steps": 227,
+          "record_status": 1
+        },
+        "utf8_error/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "bd024d44d126b5199d4077e04a619ab060ab60def28bcfd3bee361958e8dcc2f",
+          "native_steps": 267,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "95c5921e1607d84e055185ee5f61c38f159fde67c489e081da2ba434c5735366",
+          "native_steps": 255,
+          "record_status": 1
+        }
+      },
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "open_report_sha256": "8c3913dfca719476cf2d3ea9af4296cb12d809d758df0c1c77c377b3ec4dc2ab",
+      "origin_sha256": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+      "owner_steps": 2029,
+      "receipt_compare_sha256": "cb1097e06bc2d22cae7dffc86efb5b115ee8b1a1d60b7240f6bf6fa240c6584c",
+      "receipt_digest_provider_sha256": "89f7aa1fd5a44010889dfa14115ecb9a5bb39da0851c8aeba1f58261b0dfbf0e",
+      "record_report_sha256": "994b6356f557b6ea8dc6d966a240e45c6e15b804f753636a1c40a6a566cc8501",
+      "response_frame_sha256": "096df01ece32ceb94b2fa40c12712b46958de03881ec627379a4c00abd6b9220",
+      "seal_report_sha256": "3e110cd3802af39458c0579c68e0df96c457ef2991add1321248b427e10ba102",
+      "semantic_controls": {
+        "encrypt response capacity": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e358"
+        },
+        "hash plaintext buffer": {
+          "failed_obligation": "receipt hash uses different ciphertext",
+          "pc": "0xb05d80"
+        },
+        "hash wrong length": {
+          "failed_obligation": "receipt hash uses different ciphertext",
+          "pc": "0xb05d84"
+        },
+        "install the receive slot for outgoing response": {
+          "failed_obligation": "send flags and key address must belong to own Split object",
+          "pc": "0xb0e300"
+        },
+        "nonce one": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e34c"
+        },
+        "omit last request ID byte": {
+          "failed_obligation": "wrong encrypted response header",
+          "pc": "0xb4c1fc"
+        },
+        "omit outgoing key retirement": {
+          "failed_obligation": "send key not cleared before frame",
+          "pc": "0xb0e37c"
+        },
+        "omit receive-key retirement": {
+          "failed_obligation": "inbound retirement did not clear",
+          "pc": "0xb08054"
+        },
+        "omit send consumption": {
+          "failed_obligation": "channel spend and live flags",
+          "pc": "0xb0e30c"
+        },
+        "omit send setter": {
+          "failed_obligation": "public seal must receive complete T2",
+          "pc": "0xb0e33c"
+        },
+        "substitute receipt endpoint": {
+          "failed_obligation": "receipt read uses a different socket",
+          "pc": "0xb05d54"
+        },
+        "substitute response endpoint": {
+          "failed_obligation": "response uses a different socket",
+          "pc": "0xb05d18"
+        },
+        "write plaintext buffer": {
+          "failed_obligation": "response uses a different socket or ciphertext extent",
+          "pc": "0xb05d1c"
+        },
+        "wrong associated data size": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e350"
+        }
+      }
+    },
+    "original": {
+      "cipher_table_sha256": "4a9e72b18f2ceba352d18b4694ba16dd6ad3703fb6764cf7c7d196d8d8ab3be1",
+      "cuts": {
+        "auth_failure/unreached": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "44d2d7d88621fce271c96fccc81e10a9e3d4653ec03ac7c1dc0f6023dd9abff7",
+          "native_steps": 42,
+          "record_status": null
+        },
+        "bad_budget/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "370413c7f1c634a63d2174f0ce1fce52be23747c865ea82c4e6e7633721a703d",
+          "native_steps": 255,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "0667b9e1874f1b825311f07502f452ec4cea665ea02e9f4a08b310eeeb74e4b3",
+          "native_steps": 257,
+          "record_status": 1
+        },
+        "bad_budget/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5b249261b1346864721270c2cccfe7787f585ed38a92d1176522d156cb331125",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "87d5f97db50603d3e10f49fb927fb30eecae46f748d5a1ff8d8b7b6a6c57d45a",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "90c45e7cfb26aec31ad2a8db2945dd472fb201fc17c222b7f5709c5449061d0a",
+          "native_steps": 243,
+          "record_status": 1
+        },
+        "bad_magic_0/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "c29436f2b746ab568052c2ae876cf3ff7e72e40edf6f3d5a5767e2dcf4d4b956",
+          "native_steps": 229,
+          "record_status": 1
+        },
+        "bad_magic_1/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "117f8f1296c3ea2ee95f39edc1b86349700ca8480ff2120b4639c49d6cbfd2e0",
+          "native_steps": 244,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5810085841ba1c4e507dcfffe3177bda5fe319a6fc5f6452d753c1fa4a76bb53",
+          "native_steps": 246,
+          "record_status": 1
+        },
+        "bad_magic_1/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "279046d5ec38bf731b7fba8db08ff01c399a0518d64580e7b949c7fbbd400bb0",
+          "native_steps": 232,
+          "record_status": 1
+        },
+        "bad_magic_2/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "0ebcf07cb14a1730720de834936f2b446e43b73afb16d35fd96b3583e3dbc919",
+          "native_steps": 247,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "5577fa2f1acd8d4bd56ddd9e3dd52533df4ccb1c6cc50b319bee6260748a51f9",
+          "native_steps": 249,
+          "record_status": 1
+        },
+        "bad_magic_2/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "55daf17c0cd773a7bbb1001944980f5e8cf0e0490353b300d94fdb60932b76c3",
+          "native_steps": 235,
+          "record_status": 1
+        },
+        "bad_magic_3/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "61722b7bdbb3d121bba44d3f0dbb769ff8ec6d3acceb4f4570c907cadd54d7b1",
+          "native_steps": 250,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "fa44ce6db311d5ff05cc5a62e44f08dd1bceef3c8347684c578679530a578407",
+          "native_steps": 252,
+          "record_status": 1
+        },
+        "bad_magic_3/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "cbd4cafac30dacd66f178cb6c0500979eb9e83187109d78be669287e65b3edf4",
+          "native_steps": 238,
+          "record_status": 1
+        },
+        "cancelled/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "1e9148eff961c1b99e1af4fa25d7a9e6ce4b0649d5e02539dbeaf8c82aede87c",
+          "native_steps": 296,
+          "record_status": 2
+        },
+        "cancelled/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "91020fc89afd703b79bd56cf54c40eefe8352a214a2c9eabfc2b1208610c2a0d",
+          "native_steps": 298,
+          "record_status": 2
+        },
+        "cancelled/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "574781ed05e3c3cafd2add5940e50fffea17e3e2200343d617c337086dfd93ea",
+          "native_steps": 284,
+          "record_status": 2
+        },
+        "chat_error/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "a01920096fbc7fb71c01e73a121c4e7d8cc9c7a9c8519ffd300675529ef194db",
+          "native_steps": 290,
+          "record_status": 1
+        },
+        "chat_error/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "b04d39f448f280ce6c9c1b4f5fca89016b41fd48f70acd45f8bff49ec1b4efe2",
+          "native_steps": 292,
+          "record_status": 1
+        },
+        "chat_error/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "124600380f1a354542a815ebac806f535a02ed7ce96a2fd931b7363f19e90781",
+          "native_steps": 278,
+          "record_status": 1
+        },
+        "completed/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "11761795c0c06bd254f6b1c8b3e32903d5c1ae8cd508a7d3defce07bcdd39cf5",
+          "native_steps": 293,
+          "record_status": 0
+        },
+        "completed/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "7d41e2bdde7cdcbf05f60a6d70e53ae1e38b3e16abce53a3f5974533cd211428",
+          "native_steps": 295,
+          "record_status": 0
+        },
+        "completed/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "918de9e47da72112d542beca061904bbf352191a97f7c64de2735ef8f426f305",
+          "native_steps": 281,
+          "record_status": 0
+        },
+        "invalid_type/unreached": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "ea068e3e771747fca9a57df5b72c59bf956abadc7dc10d9ac5182d123201fd70",
+          "native_steps": 54,
+          "record_status": null
+        },
+        "overcount/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "b8b8a1277ec78fd98bdf7b4e1667840b0a22870fa804e5493c0af2cda9dea160",
+          "native_steps": 297,
+          "record_status": 3
+        },
+        "overcount/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "f0fc7e7558399f7b31a4d543cfa76d04f381fc4ee8aa2fb593beee2b1ca794c5",
+          "native_steps": 299,
+          "record_status": 3
+        },
+        "overcount/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "64d3b8224ff0a3ef4aea63b81de322fcfa55396f6cb5cfc2abc765eb9152ccd4",
+          "native_steps": 285,
+          "record_status": 3
+        },
+        "short_request/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "4f131c3a2ba04d1dc2416952033a19f60efe1826c7ef3144e05bb46eb0f21b7c",
+          "native_steps": 239,
+          "record_status": 1
+        },
+        "short_request/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "1d5831e4076996d5f8b249e8d8fc857b82a0ed47a3bc033cf6e073a796f592e5",
+          "native_steps": 241,
+          "record_status": 1
+        },
+        "short_request/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "730315ead8361938f4c75daa5312ccbeeb75e10a5f8241a65cf38191953ef21b",
+          "native_steps": 227,
+          "record_status": 1
+        },
+        "utf8_error/match": {
+          "end": "0xb05da4",
+          "instruction_trace_sha256": "bd024d44d126b5199d4077e04a619ab060ab60def28bcfd3bee361958e8dcc2f",
+          "native_steps": 267,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_0": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_1": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_2": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/mismatch_3": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "07aab3eaac5e409f4c1a6160ad9a8ae9260db3194dfae1b5e2291ee6085084be",
+          "native_steps": 269,
+          "record_status": 1
+        },
+        "utf8_error/short": {
+          "end": "0xb05d38",
+          "instruction_trace_sha256": "95c5921e1607d84e055185ee5f61c38f159fde67c489e081da2ba434c5735366",
+          "native_steps": 255,
+          "record_status": 1
+        }
+      },
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "open_report_sha256": "98405e7ff0e171e18b9e388d22b994b6d477bc9a76598b82418800bdf25d6cdd",
+      "origin_sha256": "84c63443adbed364015d359bc54af3e5614e7175addfb1c05ea55eaabdc0db5b",
+      "owner_steps": 2029,
+      "receipt_compare_sha256": "cb1097e06bc2d22cae7dffc86efb5b115ee8b1a1d60b7240f6bf6fa240c6584c",
+      "receipt_digest_provider_sha256": "89f7aa1fd5a44010889dfa14115ecb9a5bb39da0851c8aeba1f58261b0dfbf0e",
+      "record_report_sha256": "2029ea49bb62aea8a31b4e6d2e3a1a0620bad9593f1f8f5b231ea8b56a20e8b2",
+      "response_frame_sha256": "b8d83a63e619d69726a6d8d66a2c6eb56ec07faa07c1b9a3dd82d4df0d148ce2",
+      "seal_report_sha256": "a17ad75963a0f4ef3efd7d5514f0c3e2c25c406d666d4dde526e5ed2f021abf8",
+      "semantic_controls": {
+        "encrypt response capacity": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e358"
+        },
+        "hash plaintext buffer": {
+          "failed_obligation": "receipt hash uses different ciphertext",
+          "pc": "0xb05d80"
+        },
+        "hash wrong length": {
+          "failed_obligation": "receipt hash uses different ciphertext",
+          "pc": "0xb05d84"
+        },
+        "install the receive slot for outgoing response": {
+          "failed_obligation": "send flags and key address must belong to own Split object",
+          "pc": "0xb0e300"
+        },
+        "nonce one": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e34c"
+        },
+        "omit last request ID byte": {
+          "failed_obligation": "wrong encrypted response header",
+          "pc": "0xb4c1fc"
+        },
+        "omit outgoing key retirement": {
+          "failed_obligation": "send key not cleared before frame",
+          "pc": "0xb0e37c"
+        },
+        "omit receive-key retirement": {
+          "failed_obligation": "inbound retirement did not clear",
+          "pc": "0xb08054"
+        },
+        "omit send consumption": {
+          "failed_obligation": "channel spend and live flags",
+          "pc": "0xb0e30c"
+        },
+        "omit send setter": {
+          "failed_obligation": "public seal must receive complete T2",
+          "pc": "0xb0e33c"
+        },
+        "substitute receipt endpoint": {
+          "failed_obligation": "receipt read uses a different socket",
+          "pc": "0xb05d54"
+        },
+        "substitute response endpoint": {
+          "failed_obligation": "response uses a different socket",
+          "pc": "0xb05d18"
+        },
+        "write plaintext buffer": {
+          "failed_obligation": "response uses a different socket or ciphertext extent",
+          "pc": "0xb05d1c"
+        },
+        "wrong associated data size": {
+          "failed_obligation": "send ABI length, key, zero nonce",
+          "pc": "0xb0e350"
+        }
+      }
+    }
+  },
+  "source_inputs_sha256": {
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/check_aead_authentication.py": "8d18c6592b0ebf9a608a1ff5d271a9a8d38be9342ac53060b0c7c6d39c95e4a9",
+    "experiments/static-sha256/check_aead_blocks.py": "d687a7a0dfdc83a501b8e403b36ed6534c8ebfaafecb7bf3c0a04d4964024290",
+    "experiments/static-sha256/check_aead_sections.py": "963551d3542be09684736b42e082a838393de8155c0c23539d636295360ebf41",
+    "experiments/static-sha256/check_boundaries.py": "5b8015871eb6f97b118c0f811463df5e0dbf925a07085f888391bc6e62e75846",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "experiments/static-sha256/check_edwards.py": "d79df9106c1a1900b9c8e2fcd0c16593bec30e596ab9db18b9ec8c2f3c06200b",
+    "experiments/static-sha256/check_edwards_group.py": "acc2ec9cd1f6ce55c35f51a03c8884d8bebcbe42bb233ca352bf3f5be00978ed",
+    "experiments/static-sha256/check_edwards_provider.py": "6422a2e6077543ee4e7233662a2da790fc5d1a4424ce73a2be77b816aa9f0459",
+    "experiments/static-sha256/check_edwards_scalar.py": "057eb3dfcc8ac5524a35ab8a7e28a52bfea193cbfeaf9ea372d3df0887a4a03f",
+    "experiments/static-sha256/check_edwards_selector.py": "97aa04a1406cbdc7a36c79200de2106ec30503c231479ebead255cfb9d3d7c16",
+    "experiments/static-sha256/check_edwards_standard.py": "7e4a4812671ff091a40ebae8050a0021e9f7d782f782d46375a1f9d5089590c6",
+    "experiments/static-sha256/check_edwards_table.py": "15f7ac5b9d22f22e1998bbc82bc7b6b4f2f1e71b3cd3f030cd788b6f97df61d9",
+    "experiments/static-sha256/check_handshake.py": "cca2c68eec6b8f7e7e05ca7b12e1e41b740ef890f472306683a36f35b3d96214",
+    "experiments/static-sha256/check_handshake_public.py": "9b4749167c0a97f846ecc8ef2c2ae6fcebe86a3d30a75d0f67728b33d21da4a0",
+    "experiments/static-sha256/check_handshake_verified.py": "f07e429a1acf6c2a0c394de91883eb66443e624204f53166cf915a8fdfe38ffa",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_reader_public.py": "2f34fa95d191adc29e05d105c8b4ffa93a06b0cb500de09599c2d8eaf25a1e37",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/check_responder_initial_vectors.py": "fac789e22b65d188a56c473b789ca9025d9843fbf36680fa7f301b5da56eeaa5",
+    "experiments/static-sha256/check_snow_open_complete.py": "ee6370088079fcaf617d1ffbbfb8f61731fa75d154e409ae1282617b6cf06ab3",
+    "experiments/static-sha256/check_snow_public_open.py": "71eae42f9c15d7b71e3ed9b50e376ec9b4abf8a314e4d909ccedd5bb0a2a87a5",
+    "experiments/static-sha256/check_snow_transport_accept.py": "cc7c653279156615453b5a29e9fad276d2148b5496920be0b4d05398ab8019cf",
+    "experiments/static-sha256/check_snow_transport_length.py": "c94acfac5f886d5d277adfa0f3b6fcfcaccb719c05a5e7475029d37cd9e53f27",
+    "experiments/static-sha256/check_snow_transport_open.py": "b795d513d9ab086f55d0857710120146f53ea09e20ecd2786635139300e282d6",
+    "experiments/static-sha256/check_snow_transport_verdict.py": "10269e2a593dc577f38f47b823d58895db51fe482d9d382e0456bc9d92ba6bbe",
+    "experiments/static-sha256/check_stream_methods.py": "0d577590e90aacc1471f0c895ae3387034e76de4576524656ba0b2424610e075",
+    "experiments/static-sha256/check_stream_model.py": "726778ff308cb0886ed9bbd7fa9101d4765a68d9265b26b527c45ce8a56465dc",
+    "experiments/static-sha256/check_stream_transport.py": "7f8cee4854375c3fb4ee42503be1b85a16fa598b4222c4d1995905ae77deeb52",
+    "experiments/static-sha256/check_writer_public.py": "4b77e3ef12bd9a5e5755a7749b7cd6d8c9d4672d2304a34eec14ef657f89886d",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/chat_format_cuts.py": "258ad8fa68524fb69dd6867cd592f9228c48fd159636f7417a883da1937e060b",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_encrypted_channel.py": "3f6fe5a066e4400590c6c55dba17b571ce43c06313d338aafdb5ff93372da338",
+    "proof/model-decoder/check_finished_channel.py": "f744727325ba4c95ca54167f8ef63cd7bfcba5b7c5cca441f69356ccaca886c2",
+    "proof/model-decoder/check_framed_responder_owner.py": "46f5254cccbf228a169ecdae52f415a0ffa18e9574769329a3d0d8f7df1ef811",
+    "proof/model-decoder/check_large_zero.py": "492ade18aa9686978db76cf9c5da29b013c43f8617a76d413c9c1b671ba39529",
+    "proof/model-decoder/check_responder_owner.py": "b08ab14378c910b037f30b4b290030426f761553afa9cc182718c0fea51a64ee",
+    "proof/model-decoder/check_response_frame.py": "e05e4c68d2aeaad0aa43b6cc81029d6a43b9d822425063416b1cfd3fc742875e",
+    "proof/model-decoder/check_response_record.py": "197c556844b9c1571e4a56c2de7e3cc29242abb392ba46cb74c5ed6b3ec6aeec",
+    "proof/model-decoder/check_service_transport_handoff.py": "ed4281d75e64502342fa6a78ec2085d8276bca451f9a4ec39366ee925117b470",
+    "proof/model-decoder/check_transport_open.py": "9262272a19eb217e61d1c43dc8e986ac69e0f4629427d054127da96c05cc11ee",
+    "proof/model-decoder/check_transport_open32.py": "00f936d561d55f2175e98efef759bd07a5308ead3d7812ae0f32c5a0ccf53095",
+    "proof/model-decoder/check_transport_open_complete.py": "92a37a12048c1b0219739a651cf13f8b2aae439ebd3b5301c0538f54f53305cb",
+    "proof/model-decoder/check_transport_open_length.py": "67498f97f40edd81b9bc4bd9b508b9d21ac734f078c91efdb52c1c67954d9e6c",
+    "proof/model-decoder/check_transport_open_verdict.py": "d82a349aa3ef67915b087f01d40668010a533a8f9546278836d5a774caf99ae2",
+    "proof/model-decoder/check_transport_public_open.py": "38be7d2d718ea277b0798f3b728d3865984237e4dd515a6cef746ff0866e3811",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/finish_byte_machine.py": "8b1469cb6b075e1e7fd10342e1bbb260acbbec40bee7c95bb5d3b92675e0b951",
+    "proof/model-decoder/finish_leaf_abi.py": "1842a7ad3a4143645da4e60019b377889a911e79f4f8dbc501d7020d63f9308f",
+    "proof/model-decoder/first_max_machine.py": "1145f732d45d1306d92762bc178b30fbf97e59a8297b421f3e628b5f22777cae",
+    "proof/model-decoder/format_machine.py": "d3ea1d6130150753cc0e8b21c1940e4b39cc591b9bf9ca82bfb5ddaee51c998e",
+    "proof/model-decoder/framed_owner_vectors.py": "36063edadd2ccb52753a6d411e3031d8470e50551e94aeca5a9dab6b4ce378f8",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/large_zero.py": "0b8bf1ae62767f3eec79c7f8b867c713ceed6d2c07274230d5e6ea9ee45844da",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/prefill_machine.py": "2f703c4cca8999e0c7ccb0a217e87bbee1f361d45b49cba14843a53c606e3401",
+    "proof/model-decoder/responder_owner_machine.py": "32a2bb52cd1b2af42af483852fa5356601214bbe7f12a8f2f5539f0cf2e72492",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/response_frame_syscall.py": "f653ebb5d3f2ac985d2cc1abed6fece9ee9c7825ae0833882d6512ecec31d6d6",
+    "proof/model-decoder/service_channel_handoff.py": "d6950663a7da3ea8932e22dcdf62cfb5cc024950b486ce2ec7d39ce9c2337bfa",
+    "proof/model-decoder/service_transport_handoff.py": "fb18a6e81fa290e15a8679a11816deb7ae16f1f3e27f9aeb4ced882ada250863",
+    "proof/model-decoder/text_machine.py": "da151babdcf315df1e2fa8a7a7c96332b7023994578c032bc953e78b5074ae04",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/model-decoder/transport_kernel_inputs.py": "4e0a8608ced6dd8711d0be799c5cd834925d4d0d6c74d760ed9bb0c25d415591",
+    "proof/model-decoder/transport_memcpy.py": "e5ea4b6b067bb2153e2198d4cab9dd95d4b688cf19cf6d2ddaa5995ddf91085c",
+    "proof/model-decoder/transport_open_state.py": "727596c9ac46ab5af234d8b7e41a76613d7d4d726cb62c6e43d0a518189f046a",
+    "proof/model-decoder/transport_seal_state.py": "6b89ffc66cc61d91eabd04e5b4a946925670088f4f871479e95415ebec76e72d",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba"
+  }
+}

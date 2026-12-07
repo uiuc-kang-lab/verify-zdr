@@ -1,0 +1,199 @@
+{
+  "parents_sha256": {
+    "proof/application-issuance-coupling/evidence.json": "3e49bc611040ee367adc76fb12e8661eadc79ef51e9f6727ecf3e4ce0deee082",
+    "proof/application-issuance-refinement/evidence.json": "10aa203777f671ec8335ce6514e5ae936338d3eebdd87de08aa6e27f8574dc0a",
+    "proof/causal-issuer-sampler/evidence.json": "184f6981225f5b0d727b610473eced861fac9a2ab956ee2b03adf67b24e399cd",
+    "proof/nsm-issuer/probe-evidence.json": "5f37f2f6fe7aef12620e7cba98a326a54343edaf13cc0a074a1442c7d572573c",
+    "proof/nsm-issuer/request-evidence.json": "a7098e7532d2c25354bc7ad78078b98a7d891a9074d38fc8ec65c2233c4663cd",
+    "proof/nsm-issuer/response-interval-evidence.json": "70b0ad46804413d9e547e79a0180bdc45a6d543246f1263f12b0768b232a4256"
+  },
+  "prefix_verification": {
+    "clear_poison_after_failure": "rejected at proof obligation",
+    "pending_published_as_missing": "rejected at proof obligation",
+    "positive": 7,
+    "returned_error_is_setup_denial": "rejected at proof obligation"
+  },
+  "profiles": {
+    "framed": {
+      "caller": {
+        "absent_offer_store": "0xb0e7c4",
+        "call": "0xb0e77c",
+        "callee": "0xb139a4",
+        "cleanup_entry": "0xb0d83c",
+        "code_sha256": "ee0aead278625f441160c0613f2c38f6ee3cfa556821a60bf75a62b10b3f1366",
+        "continuation": "0xb0e780",
+        "steps": 12
+      },
+      "classifier_table_sha256": "96b3332a410f6ca3a1157b0e107cc08027597f33c43a90ca80a4d693be350410",
+      "closed_fd_guest": {
+        "fd": -1,
+        "first_error": 19,
+        "guest_errno": 25,
+        "poison": 1,
+        "same_handle_error": 19
+      },
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "linux_errno_90": {
+        "continuation_sha256": "f98c1872ba2a9aac005cd42f8c587db73686e15a806fe32f0bcb8d6716b7562e",
+        "continuation_steps": 109,
+        "obligations": 226,
+        "releases": [
+          12288,
+          128
+        ],
+        "response_error_code": 7,
+        "response_wipes": 2,
+        "retry_sha256": "b60c7eaa32c3cbefc04f9718b0f40684c3f4c07be65ef0c2a798493d26c685e6",
+        "retry_steps": 17,
+        "solver_batches": {
+          "Bitwuzla": 3,
+          "Z3": 3
+        }
+      },
+      "remaining_linux_errnos": {
+        "continuation_sha256": "c9ae907c2c842d224c995eaba13fdd17f64731eb86a373b4c475c8eb44834672",
+        "continuation_steps": 108,
+        "obligations": 229,
+        "releases": [
+          12288,
+          128
+        ],
+        "response_error_code": 8,
+        "response_wipes": 2,
+        "retry_sha256": "b60c7eaa32c3cbefc04f9718b0f40684c3f4c07be65ef0c2a798493d26c685e6",
+        "retry_steps": 17,
+        "solver_batches": {
+          "Bitwuzla": 3,
+          "Z3": 3
+        }
+      },
+      "request_entry_steps": 1565,
+      "request_trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e"
+    },
+    "original": {
+      "caller": {
+        "absent_offer_store": "0xb0e7c4",
+        "call": "0xb0e77c",
+        "callee": "0xb139a4",
+        "cleanup_entry": "0xb0d83c",
+        "code_sha256": "ee0aead278625f441160c0613f2c38f6ee3cfa556821a60bf75a62b10b3f1366",
+        "continuation": "0xb0e780",
+        "steps": 12
+      },
+      "classifier_table_sha256": "96b3332a410f6ca3a1157b0e107cc08027597f33c43a90ca80a4d693be350410",
+      "closed_fd_guest": {
+        "fd": -1,
+        "first_error": 19,
+        "guest_errno": 25,
+        "poison": 1,
+        "same_handle_error": 19
+      },
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "linux_errno_90": {
+        "continuation_sha256": "f98c1872ba2a9aac005cd42f8c587db73686e15a806fe32f0bcb8d6716b7562e",
+        "continuation_steps": 109,
+        "obligations": 226,
+        "releases": [
+          12288,
+          128
+        ],
+        "response_error_code": 7,
+        "response_wipes": 2,
+        "retry_sha256": "b60c7eaa32c3cbefc04f9718b0f40684c3f4c07be65ef0c2a798493d26c685e6",
+        "retry_steps": 17,
+        "solver_batches": {
+          "Bitwuzla": 3,
+          "Z3": 3
+        }
+      },
+      "remaining_linux_errnos": {
+        "continuation_sha256": "c9ae907c2c842d224c995eaba13fdd17f64731eb86a373b4c475c8eb44834672",
+        "continuation_steps": 108,
+        "obligations": 229,
+        "releases": [
+          12288,
+          128
+        ],
+        "response_error_code": 8,
+        "response_wipes": 2,
+        "retry_sha256": "b60c7eaa32c3cbefc04f9718b0f40684c3f4c07be65ef0c2a798493d26c685e6",
+        "retry_steps": 17,
+        "solver_batches": {
+          "Bitwuzla": 3,
+          "Z3": 3
+        }
+      },
+      "request_entry_steps": 1565,
+      "request_trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e"
+    }
+  },
+  "schema": "nsm_failed_issuance_v1",
+  "scope": {
+    "continued_handle": "poisoned; subsequent granted evidence calls skip ioctl",
+    "emsgsize": 90,
+    "excluded": [
+      "setup grant implementation",
+      "device or cancellation probability",
+      "attestation root or genuine signature",
+      "allocator failure",
+      "unspecified success envelopes",
+      "remote observation of internal grant"
+    ],
+    "linux_errno_inclusive": [
+      1,
+      4095
+    ],
+    "public_caller": "0xb0e77c",
+    "returned": "Missing after separate grant",
+    "stopped": "authorization-only prefix; no completed issuance round",
+    "syscall": "0xb891ac"
+  },
+  "semantic_controls": {
+    "failed_handle_remains_live": "rejected at poisoned",
+    "lost_tls_errno": "rejected at TLS errno to classifier",
+    "publish_present_offer": "rejected at absent offer discriminant",
+    "wrong_emsgsize_code": "rejected at error subcode"
+  },
+  "source_inputs_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/application-issuance-refinement/refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "387890af47c3c7458b8518e4b73812319554b6bc77a6e45beb3dcc80959f6076",
+    "proof/nsm-failed-issuance/README.md": "89561c3a55324a17db8e1942fd59ae95b4ce55c1e05eadcb31564ee24eef70fc",
+    "proof/nsm-failed-issuance/check.py": "07bc5026a569367611ab1d51b2ecf13a5ce5f362c7d24dbb4608756c585b8cba",
+    "proof/nsm-failed-issuance/failure.py": "a2d514fecf86c130bf8cce7a7b69fa5ee32b56220aa371cf1b077d8b67f37885",
+    "proof/nsm-failed-issuance/failure_fixture.S": "584a19c1d496f6e9b261953a2addb4308a03860d0ef8373b0eb68124c1e5fb41",
+    "proof/nsm-failed-issuance/guest.py": "32a8067f9febb44fc6407dd5a4ad7e8b4b7fb1f7693f1785cc2faaeee34f2031",
+    "proof/nsm-failed-issuance/prefix.rs": "7cce45a03d4e3d873c82fea6b656a59f33245730669a000a0926e638498705c8",
+    "proof/nsm-failed-issuance/projection.py": "1660394a20d3b99e2163dcb9d21b77e4233d047dfe1f5821c48efefa93343af0",
+    "proof/nsm-issuer/issuer.ml": "c87e7408ad8f82aaf0a2efc65a6989bf0c20b43eb1d4e4002eb48dd5b6daecfd",
+    "proof/nsm-issuer/layout.json": "58273d101b57fef5fbb8c04321f9640cc80c1a649e5c146ac62a61fceedd3a8a",
+    "proof/nsm-issuer/request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_execution.py": "267f2c5fdb502a7baa140625e74edd3615de0712f3f9aacab108765aa2c440bd",
+    "proof/nsm-issuer/response_fixture.S": "ca71163397b5b05beeee6faa3268ce80851f60240b0409f3227ebdb4508d4b7b",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire-layout.json": "293e8a6c4114557ced6ad54f34e4137ec93e0aa538c1c340f40ca27ab4162a22",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "tee/nitro/src/nsm.rs": "b957faa25426cef6824d8b4e8ca6e4c6835376bb4235e206cde1c096b637d931",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/api/mod.rs": "f189980f7c858bb6db294f631da86bb8fbabf2473bcb140af362ba0066e989a0",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/driver/mod.rs": "5ae78019f309b0ca7c1472d12f21943271a6caad91f5e8ddc8e4c4e40dcdbaa6"
+  },
+  "tools": {
+    "guest_sha256": {
+      "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+      "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+    },
+    "solvers": [
+      "Z3",
+      "Bitwuzla"
+    ],
+    "triton": "1.0.0rc4",
+    "verus": "0.2026.11.22.1ce6a59"
+  }
+}

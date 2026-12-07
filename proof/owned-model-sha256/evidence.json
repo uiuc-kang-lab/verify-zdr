@@ -1,0 +1,68 @@
+{
+  "run_kind": "Supplemental native HOL Light checkpoint replay with exact pinned candidate code and checked imports",
+  "local_articles": {
+    "digest.ml": "a57c4a011c48dece7bf46328278f72e94f83258f1f9fc96fe79a5b24ead82fea",
+    "blocks.ml": "09529d19fb3d9ba494036a7ad40c51977d2c33c324fe0bde7eb5405f1fef9038",
+    "padding.ml": "bc3e8e7f2176c3fc4a204b4ec2b137d02a8f27a12fe192d5179b7362d0dbca65",
+    "length.ml": "4e2cce1341b5eeb84332fad017f815c1190e93110ce918ef14cdef2a20ffc923",
+    "message.ml": "2564cd82907172d91edf1daa6ee4ef4af2151646f1c14c068de0012040b7c3da",
+    "vectors.S": "9c2ad839606d37fd7d7f71a965dd52e47520e88318b0926bbb92407486033004",
+    "vectors.py": "1d0d3e8db0fdd5ff26248a58be849018fccae061df220d33db427f0b6dad1dfa",
+    "check.py": "9b7719b871e3f4b849ba4f95ea118acdebc4db6a8f5020beb718ab1463a9baed",
+    "controls.py": "17dc2ae52d5c8098b2c072e107ae215a6212798d7c2d4ea56eec7eb2a22a2ca3",
+    "layout.json": "ed907a8cccd887bedd53a73023a938ae1b5c7c224dc6d41bdb23eabbeea9eaba"
+  },
+  "imported_proof_receipt_sha256": "64026f96235b7b9fb145135813e17599f8668a1ce9bb9ac7a928eba5819e6cbe",
+  "native_checkpoint_program_sha256": "387d9b6b81ef5c70f4590ed766e54f1a21fbf5b8448bbe5a09f3bfbc38b1f233",
+  "supplement": {
+    "audit.ml": "7cf729e4c5d4ba8ec0df62cb5f256a7617501fd61efd14a51f552903de68d8da",
+    "audit.cmxs": "4eabb00d7d12a6c6d39d4f1233175dea61369e0000f653c57feb41ae54a64083",
+    "audit.cmxs.log": "febd6471f8b7a6da546baef6371daa2b9c027c88868c42887acfa3382bb092c1",
+    "wrongrev.cmxs.log": "08e5aa64d84a94a78528b923c46245ea2a5789c3b8957b5468befdd1a21a00a9",
+    "vectors.json": "336ae4f28cee4437c67edd7f4a6794676dcfad93dd9153a783a0f6be34e3a71b",
+    "controls.log": "df790e7589abbbd9a94ca27e22f612281ffce992474952031939bac9e6228647"
+  },
+  "closed_theorems_sha256": {
+    "CANDIDATE_SHA256_COMPRESS_BLOCKS": "02563790383b5e16b28b1b9ff88ff25568c2f191c48c02b97b18c7c97bda68d4",
+    "CANDIDATE_MEMSET_BOUNDED_ZERO": "321a7a7d5a07efee95fd67571f02e3be7df9372939a998b22ae18bc8eade7a54",
+    "SHA256_MESSAGE_PADDED_RESULT": "5c2dc28b1b525435788169a76d524c3c54b601eb2b07dbf0e678bd2434875a2b",
+    "SHA256_DIGEST_VALUE": "c4e5c360fcce466d03fc2020b0c88bb7b04312379af1efa46559aeefa310ebab",
+    "OWNED_DIGEST_RETURN": "d09c17919c5ef42b461b3a55fa80b5a98746202463db624edc7a905e5fcc236c",
+    "OWNED_DIGEST_BLOCK_COUNT": "859ca4cbb0ac9626d0b7409768c00d23b7f3f67f54cfbcfdb55f065f22f1c6f3",
+    "OWNED_DIGEST_ENTER_BLOCKS": "7f82d6c65ee31ffb51a6c2f8c0d8f8a16e37d63ec8e41c75dfd1a2417075d823",
+    "OWNED_DIGEST_ZERO_MARK": "f1aa3605d2ce36d3618dad682a61aea1e33e5e8c92cd952a2a125f1cd1fe9f05",
+    "OWNED_DIGEST_ZERO_LENGTH": "b6e4117572ccb9db577be000ed87c5520977e6c587c38a8094857dcd4533ef4e",
+    "OWNED_DIGEST_ALIGNED_MESSAGE": "ad78dde5b5112e7f68335eb8bc24e0c256c2c917765161c6ce67d93791fac82d",
+    "OWNED_DIGEST_LAST_COPY_CALL": "2623cb42ecad21edac12435583633e582520b1569594d799d8281bbd09b38884",
+    "OWNED_DIGEST_EMPTY_COPY": "c3e47be34379684b71edf940436b1369b69f231ea2b08b1cfa7ec64a2c6d64b5",
+    "OWNED_DIGEST_BLOCK_MESSAGE": "c4a1e98c26ef6da77785d8f24f7f83a6bb558010e525319bd6cebbd6a9d51b37",
+    "OWNED_LOADER_PRODUCTION_RESULT": "0397f804bdc389950ea6065e1cf3c2a7a3d6c4a5da460186516658a44b2e9e6e",
+    "OWNED_LOADER_PRODUCTION_LAYOUT": "d167cf269d7c1886b7a53b6f61ef4c27d19fb61fabb2b6d8059750e2a28da1eb"
+  },
+  "production_statement": "|- forall cs sp dst src msg.\n       LENGTH msg = 1192099840 /\\\n       owned_digest_layout cs sp src 1192099840 dst\n       ==> ensures arm\n           (\\s.\n                owned_digest_images s /\\\n                read PC s = word 11566608 /\\\n                read SP s = word_add sp (word 352) /\\\n                C_ARGUMENTS [dst; src; word 1192099840] s /\\\n                read X30 s = word 11582348 /\\\n                read (memory :> bytes (src,1192099840)) s =\n                num_of_bytelist msg)\n           (\\s.\n                read PC s = word 11582348 /\\\n                read SP s = word_add sp (word 352) /\\\n                read (memory :> bytes (dst,32)) s =\n                sha256_digest_num\n                (sha256_message_state sha256_standard_iv msg))\n           (MAYCHANGE [SP; X18; X19; X20; X21; X22; X23; X28; X29; X30] ,,\n            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,\n            MAYCHANGE\n            [memory :> bytes (cs,176); memory :> bytes (sp,352);\n             memory :> bytes (dst,32)])",
+  "checked_lengths": "positive multiples of 64 under the Rust slice bound",
+  "vectors": {
+    "candidate": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "short_cases": 196,
+      "production_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+      "production_bytes": 1192099840
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "short_cases": 196,
+      "production_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+      "production_bytes": 1192099840
+    }
+  },
+  "mutants_rejected_per_elf": [
+    "candidate loader owned_digest compress256 memcpy memset IV",
+    "framed loader owned_digest compress256 memcpy memset IV"
+  ],
+  "kernel_negative_control": {
+    "instruction_offset": 320,
+    "original": "REV32 v0.16B, v0.16B",
+    "replacement": "NOP",
+    "counterexample_first_word": "0x01020304"
+  }
+}

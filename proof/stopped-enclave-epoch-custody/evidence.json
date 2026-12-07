@@ -1,0 +1,95 @@
+{
+  "article_sha256": {
+    "check.py": "50d1b7bd0fa9aa281f79aee1ee0ae37b984e647f7ff3ceff60358810eedbc639",
+    "custody.rs": "8c6590a7642dea3dddaf1055828db18f630add0f729bb48df890ff4fea57ec55",
+    "native.py": "7d69db7892f5417b9274aed90de534cc6e3b01ea853a9a118dbc90b7ee2a8ac3"
+  },
+  "init_sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d",
+  "native": {
+    "branch_controls": [
+      "invert_inner_pid_equality",
+      "invert_outer_pid_equality"
+    ],
+    "controller": [
+      11583100,
+      388,
+      "a42b037d50ffdc0a2132052953c026c5f2bf4c832c6356fae778d63b7107d135"
+    ],
+    "fixture": {
+      "pid1": [
+        "exact_service_then_status",
+        "wait_again",
+        "wait_error"
+      ],
+      "service": [
+        "exact_worker_then_poweroff",
+        "kill_then_poweroff",
+        "kill_then_poweroff",
+        "retry",
+        "retry",
+        "kill_then_poweroff",
+        "kill_then_poweroff"
+      ]
+    },
+    "pid1_wait": [
+      4261588,
+      104,
+      "fc9604af900f50fb706e70655344a1b6ec17d198b12741d5b4558e30e3bde774"
+    ]
+  },
+  "parents_sha256": {
+    "proof/eif-bootstrap-identity/evidence.json": "0a8c50df443036c048737f2d1cde89d4508c3a19c759b3ec699a0a0d76607edf",
+    "proof/interleaved-epoch-custody/evidence.json": "36d6910050e9d9cb61289ddcc3d17ee2c255a2ce192224424c7e09ffadc20a00",
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da",
+    "proof/nitro-bootstrap-no-restart/evidence.json": "af852a66319f060bd516e145156eb0f13080f6f37932ea2e2193b8f2c7824858",
+    "proof/retired-byte-custody/evidence.json": "7dafba7aaeffa25e5fd3d0d06049a3e75372c5090fd36057fdcfd4fa9841c7a1"
+  },
+  "schema": "stopped-enclave-epoch-custody/v1",
+  "scope": {
+    "all_copy_inventory_external": true,
+    "arbitrary_interruption_prefixes": true,
+    "deployment_population_verified": false,
+    "eventual_disposition_required": false,
+    "outer_cut": "original service reaped by PID1; worker status independent",
+    "outstanding_aliases_require_acknowledgment": true,
+    "platform_disposition_external": true,
+    "platform_freeze_separate_from_stop": true,
+    "service_cut": "exact original worker reaped by service supervisor under A-WAIT",
+    "source_and_destination_pins": true
+  },
+  "semantic_controls": [
+    "outer_wait_certifies_worker",
+    "request_retires_alias",
+    "omit_destination_pin",
+    "discard_late_write",
+    "release_with_accepted_dma"
+  ],
+  "service_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "sources_sha256": {
+    "tee/boundary/src/lifecycle.rs": "fb419380e12564929478bad295ea7e0d446b5864c34db2f6c32f20fb801d2413",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/nsm.rs": "b957faa25426cef6824d8b4e8ca6e4c6835376bb4235e206cde1c096b637d931"
+  },
+  "strict_theorems": [
+    "one_step",
+    "prefixes",
+    "paired_ticket",
+    "permanently_released",
+    "two_parent_cuts",
+    "actual_reap_history",
+    "protected_pause",
+    "ineffective_stop",
+    "delayed_transfer_witness",
+    "pending_blocks_disposition",
+    "one_alias_ack_is_local"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

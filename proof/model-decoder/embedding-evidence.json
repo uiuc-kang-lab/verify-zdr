@@ -1,0 +1,169 @@
+{
+  "service_profiles": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "qemu": {
+        "max": {
+          "constructor_step_activations": 3,
+          "synthetic_rows": 64,
+          "model_rows": 9,
+          "step_errors": 7
+        },
+        "cortex-a53": {
+          "constructor_step_activations": 3,
+          "synthetic_rows": 64,
+          "model_rows": 9,
+          "step_errors": 7
+        }
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "qemu": {
+        "max": {
+          "constructor_step_activations": 3,
+          "synthetic_rows": 64,
+          "model_rows": 9,
+          "step_errors": 7
+        },
+        "cortex-a53": {
+          "constructor_step_activations": 3,
+          "synthetic_rows": 64,
+          "model_rows": 9,
+          "step_errors": 7
+        }
+      }
+    }
+  ],
+  "packed_weights": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "direct_file_backed_tokens": [
+    0,
+    1,
+    17,
+    1000,
+    65535,
+    65536,
+    75968,
+    151934,
+    151935
+  ],
+  "constructor_to_activation_tokens": [
+    0,
+    75968,
+    151935
+  ],
+  "qemu_version": "10.0.13",
+  "qemu_total_cases": 332,
+  "solver": "Z3 4.16.0",
+  "solver_logic": "QF_AUFBV",
+  "queries_each_elf": {
+    "entry_spill": {
+      "sp": "unsat",
+      "fp": "unsat",
+      "saved_fp": "unsat",
+      "saved_lr": "unsat",
+      "frame": "unsat"
+    },
+    "accepted_token": {
+      "path": "unsat",
+      "first_offset": "unsat",
+      "source_length": "unsat",
+      "row": "unsat",
+      "count": "unsat",
+      "destination": "unsat",
+      "row_in_model": "unsat"
+    },
+    "first_invalid_row": {
+      "bounds_branch": "unsat"
+    },
+    "lane": {
+      "bounds": "unsat",
+      "read_low": "unsat",
+      "read_high": "unsat",
+      "only_store": "unsat",
+      "value": "unsat",
+      "next_input": "unsat",
+      "next_output": "unsat",
+      "exit_flag": "unsat",
+      "earlier_lanes": "unsat",
+      "frame": "unsat"
+    },
+    "continue_loop": {
+      "branch": "unsat"
+    },
+    "finish_loop": {
+      "branch": "unsat"
+    },
+    "normal_return": {
+      "restored_lr": "unsat",
+      "restored_fp": "unsat",
+      "restored_sp": "unsat"
+    },
+    "model_and_activation": {
+      "expected_file_offset": "unsat",
+      "both_bytes_in_table": "unsat",
+      "both_bytes_in_weights": "unsat",
+      "entire_word_in_x": "unsat"
+    }
+  },
+  "native_mutations_each_elf": {
+    "wrong_token_multiplier": "accepted_token.row",
+    "wrong_table_pointer": "accepted_token.row",
+    "short_loop_limit": "accepted_token.count",
+    "wrong_first_offset": "accepted_token.first_offset",
+    "duplicate_high_byte": "lane.value",
+    "wrong_byte_shift": "lane.value",
+    "wrong_high_byte_shift": "lane.value",
+    "repeated_input_byte": "lane.next_input",
+    "short_destination_stride": "lane.next_output",
+    "store_source_offset": "lane.value"
+  },
+  "kernel_judgments": [
+    "CANDIDATE_BF16_STEP_EMBEDDING_CALL",
+    "CANDIDATE_BF16_EMBED_LANE",
+    "CANDIDATE_BF16_EMBED_LOOP_1024",
+    "CANDIDATE_BF16_EMBED_RETURN",
+    "CANDIDATE_BF16_INITIAL_ACTIVATION"
+  ],
+  "kernel_audit": {
+    "hypotheses": 0,
+    "free_variables": 0,
+    "check_axioms": true,
+    "standalone_stock_sources": {
+      "hol_light": {
+        "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+        "matched_ml_files": 980,
+        "matched_source_manifest_sha256": "7f26033288a0077a309ec4dcdcdf19f3922ff768de906db4b6936dc40a75fca1"
+      },
+      "s2n_bignum": {
+        "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+        "matched_ml_files": 416,
+        "matched_source_manifest_sha256": "5ad28600f9a5dbadba2c86500eb02ecf6ddff02919432e427024d850c86963e2"
+      }
+    },
+    "stock_arm_base_source_sha256": "c6c2977b294b6cb0211baf1da44d36f8ba131cda936bf8bc628831e0e7a14a2c",
+    "transcript_sha256": "2e0dd69b52b25fbbc112d9992f662e1fbf61e33d0557b98eb5c6a149c608c414"
+  },
+  "scope": "Default BF16 embeddings on separated immutable mapped model bytes. Source approval binds the digest to the owned model. Subsequent native layer arithmetic is outside this result.",
+  "source_sha256": {
+    "proof/model-decoder/embedding-layout.json": "aef1414658c92f26c0752cf11aa7a19149609c1ecb985713580bc2508eab889b",
+    "proof/model-decoder/check_embedding.py": "2cabb1b0c7edbea4bb89acf170a616cab3b974df804a134ba6b7d1d0d81d65ec",
+    "proof/model-decoder/check_embedding_kernel.py": "639398ba4ec60b1aa5c4a9c04698c507243e524ca170119eb169c7181dc24a0a",
+    "proof/model-decoder/embedding_paths.py": "ee78aabd2fc8e91bcbccbddf5b348256d07632bbf08e853c90d720921c7a3891",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/embedding_fixture.S": "9081f9d9b14145a0ec1ada15859c23bc073fce54d5e256583a39d082db7d17e3",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding.ml": "7a58f619b7f0daf675613b306b7fd24100bc56b32c05629e9076adcd27248068",
+    "proof/model-decoder/embedding_call.ml": "8e2008036be1b6aaae34582da64a027bb0790cda235020c6e0479915b2e23100",
+    "proof/model-decoder/embedding_row.ml": "8d02baaafe63c66a66bc4690d3a84ce981b70fc90352e799380875458ea9a15e",
+    "proof/model-decoder/embedding_return.ml": "94746fc4b7e355f0db2583d229c9df83ba421761be5c354d9b473a3dfb5ecd54",
+    "proof/model-decoder/embedding_activation.ml": "c0c0187203a31a52e8ed190b2504406e1410391690b1e0641081f0a4110a62cc",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc",
+    "tee/producer/src/startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  }
+}

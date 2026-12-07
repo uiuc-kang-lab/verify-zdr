@@ -1,0 +1,51 @@
+    pub(crate) fn publish<'b,'p,'m,'w,C:client::Primitives,G:RawPort,V:measured_server::Primitives,D:ModelDigest,
+        H:Checkpoint,P:PrivatePort<H>,T:returned_socket_write::Host>(self,
+        parts:&mut IssuerParts<'run,'b,Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F>,
+        pending:owned::SourceSecond<'run,S,K,F>,host:&mut T)->(out:InstalledWrite)
+        requires old(parts).application().valid(),pending.original().producer().ready(),
+            owned::source_record::<S,K,F>(pending.original(),pending.worker(),pending.first(),pending.flight()),
+        ensures final(parts).application().valid(),final(parts).rows()==old(parts).rows(),final(parts).roster()==old(parts).roster(),
+            final(parts).application().log()==old(parts).application().log(),final(parts).application().seats()==old(parts).application().seats(),
+            returned_socket_write::keeps(old(parts).application().flights(),final(parts).application().flights(),self.address().1),
+            ({let (slot,ctx)=self.address();
+                let eligible=self.next() matches Next::Bind(r) && (self.state() is Closed)
+                    && r.address()==(slot,ctx) && r.seat().address()==(ctx,pending.worker().who())
+                    && ctx==pending.address().0 && slot<old(parts).rows().len()
+                    && old(parts).rows()[slot as int]==(ctx,Enrollment::<S,K,F>::Closed);
+                !eligible ==> final(parts).application()==old(parts).application() && *final(host)==*old(host)
+                    && out.calls@.len()==0 && out.observed@.len()==0 && !out.installed
+            }),
+            !out.installed ==> self.returned()==self.state(),
+            out.installed ==> (self.returned() matches Row::Bound(ctx,Some(t),b) && t.address()==self.address()
+                && ctx==self.address().1 && b.address()==self.address() && b.certificate().valid()
+                && b.certificate().finished().worker()==pending.worker() && out.calls@.last()==enrollment_io::Call::Flush(true)
+                && final(parts).application().flights().at(ctx).unwrap().phase()==FlightPhase::Flush),
+            owned::legal_transfers(out.calls@),out.observed@==owned::physical_bytes(out.calls@),
+            out.calls@.len()>0 ==> ({let ctx=self.address().1;let before=old(parts).application().flights().at(ctx).unwrap();
+                let after=final(parts).application().flights().at(ctx).unwrap();
+                &&& old(parts).application().flights().at(ctx).is_some() && final(parts).application().flights().at(ctx).is_some()
+                &&& after.origin()==before.origin() && out.observed@==before.wire().take(after.offset() as int)
+                &&& owned::flight_return(Seq::empty(),out.calls@,out.observed@,pending.flight(),48,after.phase()==FlightPhase::Flush)
+                &&& after.phase()==FlightPhase::Flush || after.phase()==FlightPhase::Failed
+                &&& after.phase()==FlightPhase::Failed ==> !out.installed
+            }),
+    {
+        let admissible=match &self.next {
+            Next::Bind(r)=>matches!(self.row,Row::Closed) && r.slot==self.slot && r.ctx==self.ctx
+                && r.seat.for_context(self.ctx) && r.seat.matches_pending(&pending)
+                && self.slot<parts.rows.len() && parts.rows[self.slot].0==self.ctx && matches!(parts.rows[self.slot].1,Enrollment::Closed),
+            _=>false,
+        };
+        if !admissible {
+            self.abandon();
+            let out=InstalledWrite::refused();
+            assert(out.calls@ =~= Seq::empty());assert(out.observed@ =~= Seq::empty());
+            return out;
+        }
+        let result=returned_socket_write::publish_scoped(parts,self.slot,self.ctx,pending,host);
+        let ok=match result.worker {
+            Some(pair)=>self.bind(parts,pair),
+            None=>{self.abandon();false},
+        };
+        InstalledWrite{installed:ok,calls:result.calls,observed:result.observed}
+    }

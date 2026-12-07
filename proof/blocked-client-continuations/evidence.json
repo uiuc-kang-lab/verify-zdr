@@ -1,0 +1,755 @@
+{
+  "certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/blocked-client-continuations/README.md": "ab5b4da71339f68d086a96cb80839c4b5528dfc6e7c7bb2eb4d66fedcaf7796b",
+    "proof/blocked-client-continuations/check.py": "fd7dd472b5ef16592acda5237b74f2b392d0e8843e584e805ff222db2ccddaea"
+  },
+  "native_tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "parents_sha256": {
+    "proof/client-access-monitor/evidence.json": "8fc599cab1fc8b5120f77cb21cfe16b547df7b37fc4c50305caff5acbc65e5b1",
+    "proof/paused-native-client/evidence.json": "49b6a121ce05bd818f2121241e1e5a9c4059af069dcbae949b707e3a3d583963",
+    "proof/two-client-access-observation/evidence.json": "5f0262f9761784f5ad9ec22f9f9db1a4420315b6f0c183e148e1d9aec67a4680"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "continuations": {
+        "close": {
+          "peer_continuation": [
+            "peer write EOF"
+          ],
+          "result": {
+            "guest_socket_received": 87,
+            "guest_socket_sent": 82,
+            "private_error": 3,
+            "receipt_bytes": 0
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "complete": {
+          "peer_continuation": [
+            "to client",
+            "54"
+          ],
+          "result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_bytes": 36,
+            "receipt_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692452
+            ]
+          ]
+        },
+        "corrupt": {
+          "peer_continuation": [
+            "to client",
+            "55"
+          ],
+          "result": {
+            "guest_socket_received": 88,
+            "guest_socket_sent": 82,
+            "private_error": 1,
+            "receipt_bytes": 0
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692632
+            ]
+          ]
+        }
+      },
+      "cut": {
+        "first_hold_word_length": 15,
+        "other_client": {
+          "complete_status": true,
+          "guest_socket_received": 88,
+          "guest_socket_sent": 118,
+          "private_record_length": 16,
+          "private_record_prefix_hex": "02000000000000000000",
+          "receipt_sha256": "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+        },
+        "peer_transfers": [
+          [
+            0,
+            "from client",
+            "0000003089ed6af1b88a103aa20bd4c2c9e6b09c9cb6f4ccae0a93dc9de77eb7168f8664d09f9b961bb17d1439b9a42b55521494"
+          ],
+          [
+            0,
+            "to client",
+            "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85"
+          ],
+          [
+            0,
+            "from client",
+            "0000001abbbe295d10ad018187bcb9e74e6983b54350a03547fa709f6e40"
+          ],
+          [
+            0,
+            "to client",
+            "000000201a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e"
+          ],
+          [
+            1,
+            "from client",
+            "000000307bb159011d40d63cec37dfac8acfbdf31dd5b7f78d8c1ae763ee5af2fd4c0519335e7b6454f4566b41fee28edf472e34"
+          ],
+          [
+            1,
+            "to client",
+            "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34"
+          ],
+          [
+            1,
+            "from client",
+            "0000001a2fba28a51eaa3c067736740b44f46ab2b11f0e70de3a72de1763"
+          ],
+          [
+            1,
+            "to client",
+            "00000020dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2"
+          ],
+          [
+            1,
+            "from client",
+            "00000020a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+          ]
+        ],
+        "waiting": {
+          "pending_read_length": 1,
+          "private_result_ready": false,
+          "receipt_bytes": 0,
+          "received": 87,
+          "sent": 82
+        },
+        "watched_word": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3686136
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            3686580
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3686136
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            3686580
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3692448
+          ],
+          [
+            1,
+            3692452
+          ]
+        ]
+      },
+      "emissions_through_cut": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "negative_controls": {
+        "completed read marked pending": "rejected",
+        "premature first opening": "rejected",
+        "use accepting suffix after a bad tag": "rejected"
+      }
+    },
+    "max": {
+      "continuations": {
+        "close": {
+          "peer_continuation": [
+            "peer write EOF"
+          ],
+          "result": {
+            "guest_socket_received": 87,
+            "guest_socket_sent": 82,
+            "private_error": 3,
+            "receipt_bytes": 0
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "complete": {
+          "peer_continuation": [
+            "to client",
+            "54"
+          ],
+          "result": {
+            "complete_status": true,
+            "guest_socket_received": 88,
+            "guest_socket_sent": 118,
+            "private_record_length": 16,
+            "private_record_prefix_hex": "02000000000000000000",
+            "receipt_bytes": 36,
+            "receipt_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692452
+            ]
+          ]
+        },
+        "corrupt": {
+          "peer_continuation": [
+            "to client",
+            "55"
+          ],
+          "result": {
+            "guest_socket_received": 88,
+            "guest_socket_sent": 82,
+            "private_error": 1,
+            "receipt_bytes": 0
+          },
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692632
+            ]
+          ]
+        }
+      },
+      "cut": {
+        "first_hold_word_length": 15,
+        "other_client": {
+          "complete_status": true,
+          "guest_socket_received": 88,
+          "guest_socket_sent": 118,
+          "private_record_length": 16,
+          "private_record_prefix_hex": "02000000000000000000",
+          "receipt_sha256": "7674e7acef514f1117c37b6f08c3ae40c380c3e77d65869f9a3c87f38af95046"
+        },
+        "peer_transfers": [
+          [
+            0,
+            "from client",
+            "0000003089ed6af1b88a103aa20bd4c2c9e6b09c9cb6f4ccae0a93dc9de77eb7168f8664d09f9b961bb17d1439b9a42b55521494"
+          ],
+          [
+            0,
+            "to client",
+            "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85"
+          ],
+          [
+            0,
+            "from client",
+            "0000001abbbe295d10ad018187bcb9e74e6983b54350a03547fa709f6e40"
+          ],
+          [
+            0,
+            "to client",
+            "000000201a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e"
+          ],
+          [
+            1,
+            "from client",
+            "000000307bb159011d40d63cec37dfac8acfbdf31dd5b7f78d8c1ae763ee5af2fd4c0519335e7b6454f4566b41fee28edf472e34"
+          ],
+          [
+            1,
+            "to client",
+            "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34"
+          ],
+          [
+            1,
+            "from client",
+            "0000001a2fba28a51eaa3c067736740b44f46ab2b11f0e70de3a72de1763"
+          ],
+          [
+            1,
+            "to client",
+            "00000020dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2"
+          ],
+          [
+            1,
+            "from client",
+            "00000020a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+          ]
+        ],
+        "waiting": {
+          "pending_read_length": 1,
+          "private_result_ready": false,
+          "receipt_bytes": 0,
+          "received": 87,
+          "sent": 82
+        },
+        "watched_word": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3686136
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            3686580
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3686136
+          ],
+          [
+            1,
+            5322952
+          ],
+          [
+            1,
+            5327288
+          ],
+          [
+            1,
+            5323068
+          ],
+          [
+            1,
+            5323092
+          ],
+          [
+            1,
+            3686580
+          ],
+          [
+            1,
+            5322704
+          ],
+          [
+            1,
+            5326132
+          ],
+          [
+            1,
+            5322824
+          ],
+          [
+            1,
+            5322840
+          ],
+          [
+            1,
+            3692448
+          ],
+          [
+            1,
+            3692452
+          ]
+        ]
+      },
+      "emissions_through_cut": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "negative_controls": {
+        "completed read marked pending": "rejected",
+        "premature first opening": "rejected",
+        "use accepting suffix after a bad tag": "rejected"
+      }
+    }
+  },
+  "runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "schema": 1,
+  "scope": {
+    "continuation_after_other_exit": true,
+    "deployed_observer_qualified": false,
+    "held_by": "unfinished native recvfrom",
+    "joint_wall_clock_law": null,
+    "production_probability": null,
+    "simultaneously_live_guests": 2
+  },
+  "strict_monitor_obligations": 28
+}

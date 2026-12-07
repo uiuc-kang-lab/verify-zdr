@@ -1,0 +1,28 @@
+{
+  "inputs_sha256": {
+    "proof/packet-uniform-size-guard/evidence.json": "18ec66930e6e171eb239b65fc90358cb12a3b3bca15e065762a01ff530ea00a0",
+    "proof/padded-channel-operations/evidence.json": "3ba92b57f3f27b4788eb9bbf0c68a74c9ffc2f6840c20d1e82919ad661dd320a",
+    "proof/padded-packet-guard/association.rs": "6cf9a6d18c0c2bb954afdd37c7fd89b7e7f4e205c7d33fa1388955edf85303fc",
+    "proof/padded-packet-guard/check.py": "b0d2392afb0920e6a96b76d6a5e046ad0d6777c346615535fc72b43cff27e71e",
+    "proof/padded-packet-submission/evidence.json": "d0496aa5c10047a059ee0325aa371458f806477fd7616c0c60fb0d133007cd9f"
+  },
+  "native_cases": [
+    "primary false 11 10 8 2",
+    "tight false 9 0 0 0",
+    "primary true 11 10 3 7",
+    "tight true 9 5 0 5"
+  ],
+  "one_byte_boundary_controls_per_arm": 12,
+  "rejected_changes": [
+    "allow_short_ciphertext",
+    "use_legacy_response_limit"
+  ],
+  "staged_driver_sha256": "d03459cbdcee979471ead36aa450ddd2b453551fff2f297be95e62fa6873c299",
+  "staged_inputs_sha256": {
+    "examples.rs": "dfedaec2d6773e393a37c6b36851c2bd793a5374c898d00f240beb57add91027",
+    "packet_environment_arguments.rs": "3e90eaf6719fa216a91ac95c7352da9e7545eeaf0f3411356815c4cb3372be27",
+    "query_driver.rs": "29b3ecd27c624bd68d8ac4a3714564c1ed3dbe56fd6c0635b64bae47e443f97b",
+    "witness.rs": "5452150d86e233d12f9cf29dddb10578e2b0dba30258580c95e825001b85690d"
+  },
+  "verified": 112
+}

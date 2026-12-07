@@ -1,0 +1,173 @@
+{
+  "example": {
+    "complete_example": {
+      "assigned_leaf_count": 38,
+      "guarded": "1815676006775355663011111874168674632028765101757987/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "guarded_allowance": 0,
+      "original": "10855508365998393320959781660240498136599724073515677047373780529506957661731/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "original_allowance": 196608,
+      "original_cut_bounds": [
+        "1/8",
+        "1/16"
+      ],
+      "original_guess_upper": "19/32",
+      "target": "1/1208925819614629174706176",
+      "unguarded_before_cut_evidence": null
+    },
+    "controls": [
+      "boolean_query_cap",
+      "boolean_upper",
+      "change_time_unit",
+      "claim_from_another_leaf",
+      "cover_unresolved_length_with_64",
+      "drop_other_arm_refusal",
+      "duplicate_json_key",
+      "duplicate_signed_leaf",
+      "empty_original_population",
+      "inexact_json_number",
+      "missing_wrapper_price",
+      "one_orientation_only",
+      "price_blind_as_exposed",
+      "reuse_subject_scope",
+      "skip_one_stream_block",
+      "swap_first_refusal_arms",
+      "take_credit_for_short_nonpacket_time",
+      "underprice_blind_time",
+      "underprice_exposed_time"
+    ],
+    "empty_estimate": {
+      "guarded_intercept": "111565097647522860385615359221488631109947756647971/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "missing_coefficient": 114,
+      "strict_room": "47778920554411503963312729239225673356975649811589597/57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    },
+    "input_scope_sha256": "44ae067b8bce8637913cc6dc8a68c37f7076c5c372bc58e37d32c8201e6d7e68",
+    "nine": [
+      {
+        "coefficient": 4,
+        "leaf": 0,
+        "oracle": "ChaCha20-IETF-block-zero-low32-vs-random",
+        "through_queries": 4,
+        "total_time": "225"
+      },
+      {
+        "coefficient": 2,
+        "leaf": 23,
+        "oracle": "ChaCha20-IETF-block-zero-low32-vs-random",
+        "through_queries": 1,
+        "total_time": "427/2"
+      },
+      {
+        "coefficient": 2,
+        "leaf": 24,
+        "oracle": "ChaCha20-IETF-block-zero-low32-vs-random",
+        "through_queries": 1,
+        "total_time": "8111/2"
+      },
+      {
+        "coefficient": 2,
+        "leaf": 25,
+        "oracle": "ChaCha20-IETF-block-zero-low32-vs-random",
+        "through_queries": 1,
+        "total_time": "433/2"
+      },
+      {
+        "coefficient": 2,
+        "leaf": 26,
+        "oracle": "ChaCha20-IETF-block-zero-low32-vs-random",
+        "through_queries": 1,
+        "total_time": "8113/2"
+      },
+      {
+        "coefficient": 4,
+        "leaf": 19,
+        "oracle": "ChaCha20-IETF-full-block-vs-random",
+        "through_queries": 259,
+        "total_time": "26763/8"
+      },
+      {
+        "coefficient": 4,
+        "leaf": 21,
+        "oracle": "ChaCha20-IETF-full-block-vs-random",
+        "through_queries": 963,
+        "total_time": "23937/2"
+      },
+      {
+        "coefficient": 4,
+        "leaf": 22,
+        "oracle": "ChaCha20-IETF-full-block-vs-random",
+        "through_queries": 2,
+        "total_time": "215"
+      },
+      {
+        "coefficient": 6,
+        "leaf": 30,
+        "oracle": "ChaCha20-IETF-full-block-vs-random",
+        "through_queries": 4,
+        "total_time": "221"
+      }
+    ],
+    "nine_only": {
+      "guarded_intercept": "589476133054728114638220299519713178537437698201123/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "missing_coefficient": 84
+    }
+  },
+  "inputs_sha256": {
+    "proof/packet-primitive-certificates/README.md": "914a11360ce4025a43ac1f1568eef11f4b110f70a092c56f4dd13dcbf5ba4329",
+    "proof/packet-primitive-certificates/check.py": "0838785b8863e052c435f0e554b28d8f2c7d51b449f438c245f491a7331cf033",
+    "proof/packet-primitive-certificates/examples.py": "62b1438678fc05ee524775721eb2b77a50280a54481fd169a0bbcc60903c0af2",
+    "proof/packet-primitive-certificates/pricing.py": "df13dd7f26432c8b849ae3aacdd02cb26c94c77970ceba6ea101ac951677e8db",
+    "proof/packet-primitive-certificates/strict.py": "8386a04c017406dbfe47af9662be5eb2dbdf4e7379ca049ef8034a7133006b50",
+    "proof/packet-primitive-certificates/substitution.rs": "7cf3eb1cabe564fda06aa1a67e0e042a29d2ed1cdc1a526ed6acf25c54f0f53d"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic_evidence.json": "db1d975d780997f78558231c8d32776fcdbff01c2ff604504f52aa01df8fa9a4",
+    "proof/noise-packets/packet_advantage_bound_evidence.json": "6b051f9173000e6a8e2baba35617d8eac1ab6ab0c89763d7741ddf399695b981",
+    "proof/packet-blind-work/evidence.json": "afc6910112d7648e58a4ea80b6b72a0ee5ed48139715c6adfa7bf92b74cfaf53",
+    "proof/packet-exposed-integrity/evidence.json": "8ead72efe1ccc38d692d5cb4cfe035c02305a015b964c9802baade553efa564b",
+    "proof/packet-exposed-tester-work/evidence.json": "7df90828e48211d3cd603eade50e702f1447f0ead4350ced65e1bc86f93650be",
+    "proof/packet-resource-frontier/evidence.json": "04c9530ff174321e1d384d4efc646b0e0a18a2785399f73f97fe73b72a0def22",
+    "proof/packet-uniform-size-guard/evidence.json": "18ec66930e6e171eb239b65fc90358cb12a3b3bca15e065762a01ff530ea00a0"
+  },
+  "schema": "packet-primitive-certificates-v1",
+  "scope": {
+    "assumptions_and_deployment_established": false,
+    "blind_integrity_leaves": [
+      0,
+      23,
+      24,
+      25,
+      26
+    ],
+    "charges_first_refusals_once": true,
+    "computational_middle_terms": 1,
+    "deployment_rates": null,
+    "exposed_integrity_leaves": [
+      19,
+      21,
+      22,
+      30
+    ],
+    "guard": "common_source_size_guard",
+    "indexed_original_leaves": 38,
+    "real_primitive_advantage_estimates": null,
+    "signed_terms": 45,
+    "two_orientations_per_claim": true
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "strict": {
+    "joined_obligations": 5,
+    "mutations": [
+      "discard_unpriced_advantage",
+      "omit_ideal_addend_when_priced",
+      "omit_reverse_first_refusal"
+    ],
+    "signed_obligations": 135,
+    "signed_source_sha256": "c26bbeaf750acce028002352b1d43dc7dba255823dd144b1994f12834b97cd5f",
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  }
+}

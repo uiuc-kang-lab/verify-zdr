@@ -1,0 +1,373 @@
+{
+  "cleanup_observations": [
+    "0xb05da8",
+    "0xb05dec",
+    "0xb05d44"
+  ],
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "input_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/client_initiate_record_vectors.S": "4460678523688ca8f7376776d6aced6bff6eab690433954ea7a987c32372ed98",
+    "experiments/static-sha256/responder-initial-layout.json": "05044fa616ae0039e31be82ae16d69d5e8e62fd8c3e4bfdea2aa8c16b34a91b1",
+    "proof/model-decoder/accepted-socket-layout.json": "09918215aae5284e298a9e840d9e7ffd96d737676b1c6c11bc3ce9e5ded0698b",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/client_second_socket.S": "a20fc13dc1c83b001a4432232479c677e353c5a2e908e17aecaf3bdad2762381",
+    "proof/model-decoder/client_second_vectors.py": "df4e2304f245a165ead4c3e0ab476aa48bcc926b40e10f2feb5a9c5013dd39fb",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/encrypted_chat_fixture.S": "616cbc1ca78a3e386caeb24f12955c3f31f1036d01aea895f3f70eea0e2c2778",
+    "proof/model-decoder/finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49",
+    "proof/model-decoder/framed-responder-owner-evidence.json": "6a9032c748c8a1fc096a988efc270ab3bdbb26b8e930dd4d334604ce1caba0bd",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/layout.json": "72c989d94ea50ca6a3a91e13ba5865ea4dbf1fe11811ef12f69fa4b208d9e16b",
+    "proof/model-decoder/paired_client_request.S": "1f7ece74144cb242128ffd018d762322927a81ad31d18145ab9418fd46ae9cea",
+    "proof/model-decoder/paired_worker.S": "22fd574212ee183a06073eb2b2124ab4f71b4f985b1c0b0be0542e6353ab9b6b",
+    "proof/model-decoder/responder-owner-client-layout.json": "bcfc117bb7aabfd12cb94573436eb51dafe699a0c9af269ff7023780a237f7c6",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/second_flight_ingress_runtime.S": "c3422d2e435b4b8d3e4a5039e714368993527d6712e44f76167e2877bcc2b235",
+    "proof/model-decoder/second_flight_ingress_vectors.py": "349e9e0cf46d96cd093dee90da8e6924edd28d490895354b244697215bd40c3b",
+    "proof/model-decoder/service_receipt_vectors.py": "550a7edeb5025626fae6800f3ddc6633c4e534eb38b256013db5094e6873a738"
+  },
+  "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "schedules": {
+    "max": {
+      "model-answer": {
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 0,
+            "client_socket_bytes": {
+              "recvfrom": 92,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "fd345bad396f83066ada509b3da40ac3008c51636ba51e3b8f2c4fc1bf1d578d",
+              "receipt": "20ed88175b5cf94a9afb8d0b5641a001b4c67b751161ee1ebc4722aedae66728",
+              "request": "3ff3b109c607e7a085a11cf9a7030baed5974befaecb1ca94c4b2dad9222f202",
+              "response": "afc6fe98a79b6b1c5e036f9d83478e918f6aeaf3fe1fd26e69a15fb0131bfb05",
+              "second": "ea157f64d72a65990bc4e2b6e46f768abd9ea9e74481debb5aa09df70fbd9611"
+            },
+            "private_response_hex": "0200000000000000000032202b2032203d20342e",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 92
+            },
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 0,
+            "client_socket_bytes": {
+              "recvfrom": 92,
+              "sendto": 139
+            },
+            "frame_sha256": {
+              "first": "b3a07843aa3f863b63890b9286944e601a3cf00b523d5bc75c87325b09e4aaeb",
+              "receipt": "975bac41104e5863bd75ba03b0083000e69b695933f4d75df3bd710ff51cce76",
+              "request": "886e37963b8588bd7dcfbae25a15eeca2174ba2c8d0e988a256c4b63d9af1ef0",
+              "response": "ba1b64c9cc00f104870cb53fa563bf6b681de8a0ced1dcab0acf74a08cc2d59a",
+              "second": "0bf88f218c8b57855709107837caf08dd4f92db72189fc25ead6beffa86828c4"
+            },
+            "private_response_hex": "0200000000000000000032202b2032203d20342e",
+            "service_socket_bytes": {
+              "recvfrom": 139,
+              "sendto": 92
+            },
+            "service_verdict": "ff"
+          }
+        },
+        "relay": [
+          {
+            "frame": "0000003043127bf213899d63a53f96ad947b85f6c40f7b3145edb73932708fc5a8966c449304c3f133dfeff040ce881d9228aa13",
+            "phase": "first",
+            "read": "original"
+          },
+          {
+            "frame": "0000003042ce1851f808433c1f1a074989b5b7ed4711361f7fbb4c34d009b4d0cf38136b5c5da180b6ea8e1186a1f1d3890406f7",
+            "phase": "first",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "first",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000030ed8ae5dd1c2cf8b6e97965a014bdc6ee964bb716849586f382f348f42a8df345f2271c035252cc16b017231cede8d4c9",
+            "phase": "second",
+            "read": "original"
+          },
+          {
+            "frame": "000000309bcc6f7a143c3d53649dd79ba962059cacd80bf8f25afcbb28404830d9ea924260e4be7d93c23801e0949c458e45b759",
+            "phase": "second",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "second",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "0000002fcfc82c56d76e5d8b87b4b67790853fdc89f4b2cbce99e1d641cf1620b097cff9d13cd756219613c32a38e44b6320f5",
+            "phase": "request",
+            "read": "original"
+          },
+          {
+            "frame": "0000002f255fa941d34367555e13b2294c230bad448515398279385472f50866c3a298afe8d954303040268cddc9bbb195f47c",
+            "phase": "request",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "request",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "frame": "0000002464db301a801f9f8793a25ce0922c73762360d3d1de9b7f1401a2ac2c84e21738227ac1c3",
+            "phase": "response",
+            "read": "original"
+          },
+          {
+            "frame": "00000024079d50a0b30580712e410dab1b93e1eeef221e6c783e348cfabf3bcba9ac014613d720de",
+            "phase": "response",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "response",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              1
+            ]
+          },
+          {
+            "frame": "00000020263e9601e7df3c02b18845e09a096a1c53f872b8bb3edc6c3c17574327338dba",
+            "phase": "receipt",
+            "read": "original"
+          },
+          {
+            "frame": "0000002007f786a6e83de6a6ab7370e59f2e5aa30934b5e7c639e38609ddc365b659e178",
+            "phase": "receipt",
+            "read": "framed"
+          },
+          {
+            "deliver_to": "framed",
+            "from": "framed",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "deliver_to": "original",
+            "from": "original",
+            "phase": "receipt",
+            "write_sizes": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "service_sha256": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  }
+}

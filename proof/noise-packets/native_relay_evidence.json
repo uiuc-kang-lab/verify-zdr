@@ -1,0 +1,200 @@
+{
+  "build": {
+    "registry_packages": 33,
+    "staged_scheduler_sha256": "9c923fcb221f6b08f1c169befbc9be98815f06be7e5d3e2439bb322f839d51e4",
+    "staged_snow_game_sha256": "e6326856270aa580b3f6ae561e0d732ee0a68b8c9c7b4bf95b37da34511dfcef",
+    "verified_scheduler_items_in_referenced_proof": 213
+  },
+  "input_sha256": {
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/check_native_relay.py": "51e0c7bb9d72696fd7fb2283ad9feb1bb82efb7ab57dd7f32de5a2ea1bd9b700",
+    "proof/noise-packets/check_protected_receipt_work.py": "f6696b900bd2f39feb39741f9efed63d3afa895e1d8db221f62b6703a5baf392",
+    "proof/noise-packets/check_snow_traffic.py": "37f4771e318ed0560e4e5d8c013cff3346221fd5b5d720f722f4c7df6b2d7a1f",
+    "proof/noise-packets/native_relay_vectors.rs": "a6a6c0c48f8390268349daa33c2a06d32f8da191b9d48fd21ec116cd83cf2a60",
+    "proof/noise-packets/protected_receipt_work_evidence.json": "d589d7b87b59f4e31c6b7d624a2fc65979602903a720947971b84340ba587667",
+    "proof/noise-packets/snow_traffic.rs": "42c1b25834021ed32ff4b0fe31089abb7a1c44cae803ae3bcc6764507ed5b1a3",
+    "proof/noise-packets/snow_traffic_evidence.json": "d4020298e7fbfb81947f6a7e79f5d4fe16091472793a47c722f2323cd797ad0a",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58"
+  },
+  "native_image_sha256": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_sha256": {
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "rejected_controls": [
+    "changed_native_response_tag",
+    "different_partition_same_bytes",
+    "reordered_initial_deliveries",
+    "uncrossed_receipt_origin",
+    "invented_private_record_after_auth_failure",
+    "changed_cancelled_status",
+    "accepted_crossed_receipt",
+    "wrong_service_socket_byte_total",
+    "altered_private_answer_same_status_and_length"
+  ],
+  "schedules": {
+    "cortex-a53": {
+      "cross-receipt": {
+        "bytes_delivered": 429,
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "private_response_hex": "02000000000000000001",
+            "service_verdict": "04"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "private_response_hex": "02000000000000000002",
+            "service_verdict": "04"
+          }
+        },
+        "relay_events": 20,
+        "relay_sha256": "6d9ab97ea9fdb9214b1279325c2575204a13337ade6deb821f2956d38b955cec",
+        "relay_writes": 146,
+        "scheduler_reads": 156,
+        "service_receipt_dispatches": 2
+      },
+      "cross-response": {
+        "bytes_delivered": 357,
+        "peers": {
+          "framed": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "private_response_hex": null,
+            "service_verdict": "03"
+          },
+          "original": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "private_response_hex": null,
+            "service_verdict": "03"
+          }
+        },
+        "relay_events": 18,
+        "relay_sha256": "47fc47989f2d64e5c987b72efeb4a40c72f3f8499f6af9460b9378d5b14d313a",
+        "relay_writes": 122,
+        "scheduler_reads": 130,
+        "service_receipt_dispatches": 0
+      },
+      "honest": {
+        "bytes_delivered": 429,
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "private_response_hex": "02000000000000000001",
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "private_response_hex": "02000000000000000002",
+            "service_verdict": "ff"
+          }
+        },
+        "relay_events": 20,
+        "relay_sha256": "f8975141646479da640f2e7d2a0086333a06668c15a6b8b4c050cbef2e2caab1",
+        "relay_writes": 146,
+        "scheduler_reads": 156,
+        "service_receipt_dispatches": 2
+      }
+    },
+    "max": {
+      "cross-receipt": {
+        "bytes_delivered": 429,
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "private_response_hex": "02000000000000000001",
+            "service_verdict": "04"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "private_response_hex": "02000000000000000002",
+            "service_verdict": "04"
+          }
+        },
+        "relay_events": 20,
+        "relay_sha256": "6d9ab97ea9fdb9214b1279325c2575204a13337ade6deb821f2956d38b955cec",
+        "relay_writes": 146,
+        "scheduler_reads": 156,
+        "service_receipt_dispatches": 2
+      },
+      "cross-response": {
+        "bytes_delivered": 357,
+        "peers": {
+          "framed": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "private_response_hex": null,
+            "service_verdict": "03"
+          },
+          "original": {
+            "client_authentication_error": true,
+            "client_private_status": null,
+            "private_response_hex": null,
+            "service_verdict": "03"
+          }
+        },
+        "relay_events": 18,
+        "relay_sha256": "47fc47989f2d64e5c987b72efeb4a40c72f3f8499f6af9460b9378d5b14d313a",
+        "relay_writes": 122,
+        "scheduler_reads": 130,
+        "service_receipt_dispatches": 0
+      },
+      "honest": {
+        "bytes_delivered": 429,
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 1,
+            "private_response_hex": "02000000000000000001",
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 2,
+            "private_response_hex": "02000000000000000002",
+            "service_verdict": "ff"
+          }
+        },
+        "relay_events": 20,
+        "relay_sha256": "f8975141646479da640f2e7d2a0086333a06668c15a6b8b4c050cbef2e2caab1",
+        "relay_writes": 146,
+        "scheduler_reads": 156,
+        "service_receipt_dispatches": 2
+      },
+      "model-answer": {
+        "bytes_delivered": 462,
+        "peers": {
+          "framed": {
+            "client_authentication_error": false,
+            "client_private_status": 0,
+            "private_response_hex": "0200000000000000000032202b2032203d20342e",
+            "service_verdict": "ff"
+          },
+          "original": {
+            "client_authentication_error": false,
+            "client_private_status": 0,
+            "private_response_hex": "0200000000000000000032202b2032203d20342e",
+            "service_verdict": "ff"
+          }
+        },
+        "relay_events": 20,
+        "relay_sha256": "683d2ad0ac08b61fc37d3343ef9f92a4b36faf049a959a4bc86e33fd348610cd",
+        "relay_writes": 158,
+        "scheduler_reads": 168,
+        "service_receipt_dispatches": 2
+      }
+    }
+  }
+}

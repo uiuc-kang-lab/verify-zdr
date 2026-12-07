@@ -1,0 +1,304 @@
+{
+  "baseline_runs": 2,
+  "controls": {
+    "credit request bytes inside seal": "rejected",
+    "erase the pending receive from a held read": "rejected",
+    "release client result while waiting": "rejected",
+    "replace pending open by returned open": "rejected"
+  },
+  "emulator_gated_runs": 2,
+  "executions": {
+    "cortex-a53": {
+      "emulator_holds": [
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x383ef8",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "request"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5138c8",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_entry"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5138cc",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_first_instruction_completed"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3840b4",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3841b0",
+          "public_received": 52,
+          "public_sent": 82,
+          "site": "request_sent"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5137d0",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_entry"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5137d4",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_first_instruction_completed"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3857a0",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3857a4",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "some_arm"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x384354",
+          "public_received": 88,
+          "public_sent": 118,
+          "site": "receipt_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x38420c",
+          "public_received": 88,
+          "public_sent": 118,
+          "site": "request_return"
+        }
+      ],
+      "identical_completion_across_three_runs": {
+        "complete_status": true,
+        "guest_socket_received": 88,
+        "guest_socket_sent": 118,
+        "private_record_length": 16,
+        "private_record_prefix_hex": "02000000000000000000",
+        "receipt_sha256": "b9a486c2ef6e9715587ceb317ac2e4a18141341fa524d197ad628aecd3b8d2e7"
+      },
+      "natural_read_holds": [
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 4,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 0,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 2,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 2,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 32,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 4,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 25,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 11,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 1,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 35,
+          "unfinished_recvfrom": true
+        }
+      ]
+    },
+    "max": {
+      "emulator_holds": [
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x383ef8",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "request"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5138c8",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_entry"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5138cc",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_first_instruction_completed"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3840b4",
+          "public_received": 52,
+          "public_sent": 52,
+          "site": "seal_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3841b0",
+          "public_received": 52,
+          "public_sent": 82,
+          "site": "request_sent"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5137d0",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_entry"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x5137d4",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_first_instruction_completed"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3857a0",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "open_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x3857a4",
+          "public_received": 88,
+          "public_sent": 82,
+          "site": "some_arm"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x384354",
+          "public_received": 88,
+          "public_sent": 118,
+          "site": "receipt_return"
+        },
+        {
+          "guest_result_bytes": 0,
+          "pc": "0x38420c",
+          "public_received": 88,
+          "public_sent": 118,
+          "site": "request_return"
+        }
+      ],
+      "identical_completion_across_three_runs": {
+        "complete_status": true,
+        "guest_socket_received": 88,
+        "guest_socket_sent": 118,
+        "private_record_length": 16,
+        "private_record_prefix_hex": "02000000000000000000",
+        "receipt_sha256": "b9a486c2ef6e9715587ceb317ac2e4a18141341fa524d197ad628aecd3b8d2e7"
+      },
+      "natural_read_holds": [
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 4,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 0,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 2,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 2,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 32,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 4,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 25,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 11,
+          "unfinished_recvfrom": true
+        },
+        {
+          "guest_result_bytes": 0,
+          "next_read_bytes_requested": 1,
+          "peer_open": true,
+          "receipt_bytes": 0,
+          "response_wire_bytes_consumed": 35,
+          "unfinished_recvfrom": true
+        }
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "proof/paused-native-client/README.md": "130fd912f9622e1bbf7689780291848270cb465778b4d030b50bc601f03f2ef0",
+    "proof/paused-native-client/check.py": "aeca3f1a6aabbaca40199ea59a2c311c82793fad804da85ad5eedecf8da49f61"
+  },
+  "live_syscall_log_controls": [
+    "completed receive",
+    "EOF receive",
+    "different requested size"
+  ],
+  "parents_sha256": {
+    "proof/native-client-record-sites/evidence.json": "4d1a75f82a5382a0e58687e545e4d79b5d31b206e8a3d1011f3132d5608de387"
+  },
+  "peer_gated_runs": 2,
+  "public_fixture_frames_sha256": [
+    "a650a91d3150893f8bbf46535cc660a150747e4041ab947b051f54671234d1f2",
+    "9479add3a58174daee38075df78f06f776f8026d433999f96a8a6a016538be73",
+    "bc0a1831ee3ac4a9318eb1c04749150bf7a37c9cf97ec627ef1a4958109356eb",
+    "2116baac66b47cedba873e43154c7bb3eee10e7e5d3e52d397cb4d71257d921d",
+    "b9a486c2ef6e9715587ceb317ac2e4a18141341fa524d197ad628aecd3b8d2e7"
+  ],
+  "runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "schema": 1,
+  "scope": "Post-approval public deterministic Ready fixture; successful first request and response. Phase rendezvous and socket holds are local emulator evidence. Physical attestation, a deployment observer, scheduling frequencies, and a universal native refinement remain external.",
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  }
+}

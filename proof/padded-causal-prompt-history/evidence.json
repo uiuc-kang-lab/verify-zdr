@@ -1,0 +1,50 @@
+{
+  "inputs_sha256": {
+    "proof/padded-causal-prompt-history/check.py": "78748aa3f525920b988553f0defb52bc736fdf72ff5aec60f9dba7262b3b6734",
+    "proof/padded-causal-prompt-history/history.rs": "d5efe949667af3be5fa6522b26571b243fbe3bf6d4e78806de63718cd9416ace",
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-prompt-acceptance/evidence.json": "e510d6808c1fd7ec8e4ef5393825cdf83f38db1270648f675d84f8148ff9c0fb",
+    "proof/padded-prompt-acceptance/gate.rs": "d9e8f84c4a5378847e38216fce1a3b5a706036584acfc94d6a3ce12b4faadadd"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "infer_a_bit_before_completion",
+      "target": "next_is_causal"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "consume_another_sessions_notice",
+      "target": "reconstruct"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "drop_an_original_public_record",
+      "target": "reconstruct"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 29
+}

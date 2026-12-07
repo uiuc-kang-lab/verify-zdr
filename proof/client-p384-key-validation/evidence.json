@@ -1,0 +1,372 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "Cargo.lock": "636c653c5776257ff4ddee3908077556b2b3c25c1ce7233d045c9031af7473e2",
+    "proof/client-p384-affine/affine.ml": "e5d6dcb9073db1bff9d9b32f74999e38204180a2095c685225abb86d655c8f90",
+    "proof/client-p384-equation/kernel.py": "65074b690717e6aba994fd7f934c666407d4ad4d26dfb94b66e320ce8acaaa3e",
+    "proof/client-p384-key-copy/check.py": "ccba9dd9a07feb280a7e50f16fa0f801f885a88826c9c41abf22e7900d42ece4",
+    "proof/client-p384-key-copy/key_machine.py": "ce377ad23b1796e4c97748ff08a296cbf870bf413171fbe4f7eef1c7cb8917ca",
+    "proof/client-p384-key-copy/key_vectors.py": "c0ee4f930a371e45040ea3c0df8ec2efbbdb982d634c60667a9721bf4f25bdb5",
+    "proof/client-p384-key-copy/route.py": "ec8b83017f83dec0d5b7430ebfab396a3dc4bb098eaa033cd3086123273b8b7c",
+    "proof/client-p384-key-validation/check.py": "cb51ee3771b8c305bd22412d28f8853c9799f1e4e9418abe0cb6c3e8da9544c1",
+    "proof/client-p384-key-validation/cofactor.py": "71e9053d9b65b2302a832027d4422d18435260a67639a7eea3ede0ebff70f905",
+    "proof/client-p384-key-validation/join.py": "f43dc9f19e43624cfd570516ad7db265d4aaf504dae562b516ec5623e0df46ad",
+    "proof/client-p384-key-validation/loader.py": "c624b0efbebd5c1f0ad96d066b5863ef5b1d97800fce456c3b8df0b3987b8641",
+    "proof/client-p384-key-validation/math_replay.py": "c9ed85185b21345b353e3f53ac7f376b51555f4622f64164446b9db6d474f90e",
+    "proof/client-p384-key-validation/public.c": "e1428140d68d0ef146d0761eaaea4fe1624ae773b8c7da43bc8ba93ccfb0c845",
+    "proof/client-p384-key-validation/public_replay.py": "4cbf4d8378e744cdc838156b070a0a719eacacc38c67ca877dab625fbc70d286",
+    "proof/client-p384-key-validation/validation.ml": "f35dac618894311c009eb6b9f6ff78c41dceedaa5ede5b835bb3c1b3dc08431e",
+    "proof/client-p384-mont-context/binding_context.py": "955e1999f0fa24c25410efa63ad7fd418c9938be10b46a4641ef8bd3627b4f3c",
+    "proof/client-p384-mont-context/linked_context.py": "d80ae6e92066b2560ad3989f51c4f95778ce0ddb46146879c14c5ec04510c39b",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-sec1-math/curve.ml": "06c6adc991ecb8e37486e32542c46a39dba360bc53711fd35f6ef6e41e4a5270",
+    "proof/client-p384-sec1-math/replay.py": "510636a6533aa722d1ad9abcf148855fd674385073270b7b8f2ca532657b457a",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "tee/nitro/src/verify.rs": "7e062551dc1aa3f51b50bf72c6c7bd7e2d4ccffb7ac4313242cffed26f323087"
+  },
+  "machine": {
+    "group_method_slots": {
+      "128": [
+        "ossl_ec_GFp_simple_point_get_affine_coordinates",
+        "0x3d351c"
+      ],
+      "184": [
+        "ossl_ec_GFp_simple_is_at_infinity",
+        "0x3d419c"
+      ],
+      "192": [
+        "ossl_ec_GFp_simple_is_on_curve",
+        "0x3d41a4"
+      ],
+      "248": [
+        "ossl_ec_GFp_mont_field_mul",
+        "0x3cc888"
+      ],
+      "256": [
+        "ossl_ec_GFp_mont_field_sqr",
+        "0x3cc8e4"
+      ],
+      "288": [
+        "ossl_ec_GFp_mont_field_decode",
+        "0x3ccaac"
+      ],
+      "336": [
+        "ossl_ec_key_simple_check_key",
+        "0x3c5708"
+      ]
+    },
+    "joined_caller": {
+      "absent_calls": [
+        "EC_POINT_mul",
+        "ossl_ec_key_private_check",
+        "ossl_ec_key_pairwise_check"
+      ],
+      "allocations": [
+        "key",
+        "duplicate",
+        "xdst",
+        "ydst",
+        "zdst"
+      ],
+      "callback_public_point": "0x3cb98c",
+      "compared": [
+        "v4",
+        "v3"
+      ],
+      "coordinates": [
+        "x",
+        "y",
+        "z"
+      ],
+      "decodes": [
+        [
+          "zdst",
+          "t0"
+        ],
+        [
+          "xdst",
+          "outer_x"
+        ],
+        [
+          "ydst",
+          "outer_y"
+        ]
+      ],
+      "field_program": [
+        [
+          "mul",
+          "x",
+          "x"
+        ],
+        [
+          "add",
+          "v0",
+          "a"
+        ],
+        [
+          "mul",
+          "v1",
+          "x"
+        ],
+        [
+          "add",
+          "v2",
+          "b"
+        ],
+        [
+          "mul",
+          "y",
+          "y"
+        ]
+      ],
+      "finite_checks": 4,
+      "framed_native_stores": 33,
+      "frames": [
+        "start range",
+        "get outer_x",
+        "get outer_y",
+        "start getter",
+        "get t0",
+        "get t1",
+        "get t2",
+        "get t3",
+        "end getter",
+        "end range",
+        "start curve",
+        "get outer_x",
+        "get outer_y",
+        "get t0",
+        "get t1",
+        "end curve"
+      ],
+      "ordinary_sign_tests": 2,
+      "quick_entry": "0x3c5294",
+      "range_outputs": [
+        "outer_x",
+        "outer_y"
+      ],
+      "reads": 201,
+      "start": "0x38f618",
+      "steps": 894,
+      "validation_entry": "0x3c51f8",
+      "writes": 91
+    },
+    "linked_symbols": {
+      "BN_CTX_end": [
+        "0x3a2f38",
+        140,
+        "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+      ],
+      "BN_CTX_get": [
+        "0x3a2fc4",
+        776,
+        "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+      ],
+      "BN_CTX_start": [
+        "0x3a2e1c",
+        284,
+        "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+      ],
+      "BN_cmp": [
+        "0x3a70b8",
+        172,
+        "cdbb7905b686e034a5391be7445689d516a0d4203fd92b432169fcd1666ec887"
+      ],
+      "BN_from_montgomery": [
+        "0x3a8678",
+        140,
+        "06d773dcd0cb21341022aade1e7cc1c5ccef5184c00ea3459e5f84eaa847b27e"
+      ],
+      "BN_is_negative": [
+        "0x3a7834",
+        16,
+        "93c686e73715017328ce2e92033d3d9b75e63071e8efb377b38152725a99a32a"
+      ],
+      "BN_is_one": [
+        "0x3a7730",
+        52,
+        "d390d1ba0d1bede7ac0c4fb5af000b933491d3ef93fbafdc475575612c5fdd02"
+      ],
+      "BN_is_zero": [
+        "0x3a63a4",
+        16,
+        "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794"
+      ],
+      "BN_mod_add_quick": [
+        "0x3a7c80",
+        52,
+        "0d7c0d177430f1091d1727510791b95679c13c4655d309f9581c23cf49706d47"
+      ],
+      "BN_mod_mul_montgomery": [
+        "0x3a8270",
+        48,
+        "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651"
+      ],
+      "BN_ucmp": [
+        "0x3a6fec",
+        204,
+        "e2dd57409f58d76c9d1eaaf046e0255181a08be198db05e8147b011f3556ec98"
+      ],
+      "EC_GROUP_get0_cofactor": [
+        "0x3c6d30",
+        8,
+        "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851"
+      ],
+      "EC_GROUP_get_field_type": [
+        "0x3c6d58",
+        12,
+        "be64aa3b9abb3522962fe8176f7aad04a8be6d6abd65f04b26db99f346736682"
+      ],
+      "EC_KEY_check_key": [
+        "0x3c51f8",
+        156,
+        "1549172b8c50d4a03221d275dbba0f3d32f87e91fe0c012eaa28cf81f4bc94d7"
+      ],
+      "EC_POINT_get_affine_coordinates": [
+        "0x3c7570",
+        296,
+        "3651cebe6699d1837166ac4a0b0ac1d1a1a51998dc5e06f9435df0bc6525a1f3"
+      ],
+      "EC_POINT_is_at_infinity": [
+        "0x3c7698",
+        164,
+        "df935ac3e79f245b21f471643a79d69e49d5c7ad945d08455fd6b3b894fad63a"
+      ],
+      "EC_POINT_is_on_curve": [
+        "0x3c74cc",
+        164,
+        "96de148e5a00060f86dd3b16e381f8d9809b10547df2479ecdc2f5c5262b9b37"
+      ],
+      "EC_POINT_mul": [
+        "0x3c79a8",
+        388,
+        "8f8cb39d8a0390a113d1dddc814d37cb362f8937f3d10568f09dc77c1e544093"
+      ],
+      "ossl_ec_GFp_mont_field_decode": [
+        "0x3ccaac",
+        88,
+        "9b140b5c1b1a02ca0fe423cd0d49e935c5e4f9ca4b28ea49f1b801f3c5ab867c"
+      ],
+      "ossl_ec_GFp_mont_field_mul": [
+        "0x3cc888",
+        92,
+        "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25"
+      ],
+      "ossl_ec_GFp_mont_field_sqr": [
+        "0x3cc8e4",
+        88,
+        "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631"
+      ],
+      "ossl_ec_GFp_simple_is_at_infinity": [
+        "0x3d419c",
+        8,
+        "8d57b612a22adf64ed364bb3de4523a9e9aa7d8b45f1127a0e5c18126e2fc469"
+      ],
+      "ossl_ec_GFp_simple_is_on_curve": [
+        "0x3d41a4",
+        664,
+        "e2115d455e5dcc12acc61a95cdd9030f9de28b9f2354832e321678c33b2fa4df"
+      ],
+      "ossl_ec_GFp_simple_point_get_affine_coordinates": [
+        "0x3d351c",
+        756,
+        "2e2dd17ccb8295fe882054a3852a0696df7b8b96f19ed7c4c2c896d6a31d7cfc"
+      ],
+      "ossl_ec_key_pairwise_check": [
+        "0x3c55ec",
+        284,
+        "2df9b53a18864d67ddbb568d3ec5f95c229532098c554972c5f90da569de5c76"
+      ],
+      "ossl_ec_key_private_check": [
+        "0x3c5544",
+        168,
+        "23ee3c695429beff5225b1a392e283eba33c476710f96fc5dd4ececa7bf5be92"
+      ],
+      "ossl_ec_key_public_check": [
+        "0x3c5430",
+        276,
+        "e610fb01fb5290fae0055c7cb63c3f1ce22be42cc3c83a037d79e03ee7621100"
+      ],
+      "ossl_ec_key_public_check_quick": [
+        "0x3c5294",
+        412,
+        "442236fd3a869888aac3355e0a65d749481408b8d0052667053366892ae5ef26"
+      ],
+      "ossl_ec_key_simple_check_key": [
+        "0x3c5708",
+        184,
+        "080a7e48d59a4bdf7a7501ae3b3b79c72a525d906284c5864f570e5432d1baf0"
+      ]
+    },
+    "named_group_cofactors": {
+      "duplicated": "top 1, sign 0, word 1",
+      "key_attached": "top 1, sign 0, word 1",
+      "named": "top 1, sign 0, word 1"
+    },
+    "native": {
+      "cases_per_cpu": 24,
+      "cpus": [
+        "max",
+        "cortex-a53"
+      ],
+      "distinct_public_points": 12,
+      "public_outputs_sha256": "6a42c1db6be8e8355aaddf58c35a660f1d9099fa32465b3e1d724a09fde6e00b"
+    },
+    "native_tool_sha256": {
+      "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+      "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+    },
+    "rejected_semantic_controls": {
+      "bypass quick validation": "missing validation predicate or frame cleanup",
+      "omit the X range comparison": "range comparison origin",
+      "read X for Y in both-coordinate getter": "wrong native operand at validation cut",
+      "substitute a for b in the curve test": "compared field expression differs from the checked curve predicate"
+    },
+    "solvers": [
+      "Bitwuzla",
+      "Z3"
+    ],
+    "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+  },
+  "mathematics": {
+    "article_sha256": "e4a1e0a55176788d9d65dab5e6bdd10e6f797d8cd070c9134f199eff931d604d",
+    "closed": [
+      "VALID_KEY_DECODE_ONE",
+      "VALID_KEY_DECODE_BOTH",
+      "VALID_KEY_ORDER"
+    ],
+    "stock_replay": {
+      "article_sha256": "e4a1e0a55176788d9d65dab5e6bdd10e6f797d8cd070c9134f199eff931d604d",
+      "closed": [
+        "VALID_KEY_DECODE_ONE",
+        "VALID_KEY_DECODE_BOTH",
+        "VALID_KEY_ORDER"
+      ],
+      "stock_group": "p384_group",
+      "stock_source_files": 2201,
+      "stock_sources_sha256": {
+        "EC/computegroup.ml": "4a18ea646f99cd26c5016c05670dcb7ae868c09530f44aa8640db4fe862c21b7",
+        "EC/excluderoots.ml": "c248f7afaf9cb752e6b74372dec029bf6b6463d6ba878d0985407b37ddd76ce0",
+        "EC/nistp384.ml": "9f0250df8cd8b381ff8e2e123a0b24b5f6af527e8e7ef3bc984d5a7665a74899",
+        "EC/weierstrass.ml": "20bc62162bbb6b880f3850ace7c843e69c04b9a50b127d64b88e9946b51f9610"
+      }
+    }
+  },
+  "openssl_crypto_sources_sha256": {
+    "ec/ec_key.c": "83e85c07c7913aca4c906efe9a7c3b707bb25ba857ce8d7ab14262cf1f797338"
+  },
+  "parents_sha256": {
+    "proof/client-p384-affine/evidence.json": "4ba386e34a3eb2fee7a154aad486102cf45400ca75d3a0f5b41792d154a977f7",
+    "proof/client-p384-key-copy/evidence.json": "216cfa137fbdf91320aba9b2c87312ec10d3dad38cbb79ae93ff3c756cb5d557",
+    "proof/client-p384-mont-context/evidence.json": "1187a0d2e075fc4c37a4db40f4e008284625ffbc6c0afee11e246ea314f48fd5",
+    "proof/client-p384-mont-decode/evidence.json": "5be84afd0f56e5353c58c569e42238784ce991792289870c9907b102062eac57",
+    "proof/client-p384-point-blind/evidence.json": "3b2b1f8d1536f78efcd6eb7ed195632f9b0eeaeccdbb2f241afa2ee809a7ad02",
+    "proof/client-p384-sec1-math/evidence.json": "fa040bc8684eb4604854bf2d90a33d8ac30fde22b801e1a13a99f801b688caa4",
+    "proof/client-p384-uncompressed-set/evidence.json": "9fcae6ed7053477daeeaa652edc1957c2e0b438b0e5886cedd9ef0a206610eca"
+  },
+  "schema": 1,
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9"
+}

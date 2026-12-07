@@ -1,0 +1,124 @@
+{
+  "revision": "0d33403950e28ae3594b7d7245b51ff8e6f9dac6",
+  "patched_tree": "300a80f92d7283afb69c23c66a9d20cdb7449c6a",
+  "cargo_command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "tee/Cargo.toml",
+    "--target",
+    "aarch64-unknown-linux-musl",
+    "-p",
+    "confined-nitro",
+    "--no-default-features",
+    "--features",
+    "service",
+    "--bin",
+    "nitro-service"
+  ],
+  "rustc": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ],
+  "tools_sha256": {
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "rust-objcopy": "438902a3eea65613f40b37df8aa52c2039953c400b1dde9c98053006b08105ba"
+  },
+  "compiler": [
+    "Debian clang version 19.1.7 (3+b1)",
+    "Target: x86_64-pc-linux-gnu",
+    "Thread model: posix",
+    "InstalledDir: /tmp/zdr-apt/root/usr/lib/llvm-19/bin"
+  ],
+  "inputs_sha256": {
+    "experiments/static-sha256/build_gate_framed.py": "1e225aad228894f7f33eecb91faf89d78f53383ad27eab44f06791b3b17c8ea3",
+    "experiments/static-sha256/framed_layout.py": "b86dba3273b6bb11e742d2185266c663bd4f42e97c718473fcaeec05fb59fa58",
+    "experiments/static-sha256/rebuild_selected.py": "78a10d81b17e718b0265b856319ad145c2c30fd83e778aa064bde7925c7f6f1a",
+    "experiments/static-sha256/check_service_profile.py": "2c2d40ef31f9e0191a0cd03d1ba09d3585f286f690f49faec5bca9af48fd072f",
+    "experiments/static-sha256/candidate.patch": "66f84c7d4647f7801d3b5988f9b26f0975dcec7606c6e4f0a4af9d44fbba816d",
+    "experiments/static-sha256/profile_rustc.py": "62888ee9d1c087b3ae377e8bc93dbd629b5d02a13812f8939441337d61e1bbf9",
+    "experiments/static-sha256/service-profile.json": "411b494490ae68fb365b0d7fefd1d9077178a9278dd066dbb4fbda032a424c1f",
+    "experiments/static-sha256/framing-profile-evidence.json": "552f29767e965b55366cf7ff84426d9ce2cd2d04b1495799db54a0fe7fe92fb3",
+    "assurance/evidence/linux-software-gate-0d33403.json": "60d68238398ceb6d39aae4fae5a2ca7a2c8ed701b030e3de3e1747fec68abfc9"
+  },
+  "source_inputs_sha256": {
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58"
+  },
+  "initial_link_sha256": "f1f58b7de6906f9a2657fec311a76db153d87113b55a01c833f016eb49f722d7",
+  "relinked_sha256": "9e34fb522f3351ef39e99735aa042620889bd538b21cb88d973952d70fb940a2",
+  "load_image_sha256": "6fdaf9ab3a9357b7244f3fb5a1ac996f35b749433a37416aca2b3ba379f419e7",
+  "framed_stripped_sha256": "bc5501603489a5a48edd4fdd35f311cba4daddb3b575761260cb615e80343b3c",
+  "stripped_bytes": 10034240,
+  "load_segments": [
+    [
+      2097152,
+      4,
+      9393792,
+      9393792,
+      "ae3a583d9c877f20109863e8e17bc79845ac5e39758138ee5ba8d76046a5e384"
+    ],
+    [
+      11556480,
+      5,
+      615864,
+      615864,
+      "3dbc2ee20ae6879c787a45dbeb5f3946a98adcdf055f691c6fcaf33742ca0a56"
+    ],
+    [
+      12237880,
+      6,
+      20328,
+      21448,
+      "8677daa46df87eafcf85bb4fc8cc1de397f37d6bdd6ff73078a4f08cb00584b3"
+    ],
+    [
+      12323744,
+      6,
+      2944,
+      9289,
+      "9baa0cfdbaed6ea9aac152412a5f203ba46d645658cbb0323f5d16bf2159adf8"
+    ]
+  ],
+  "fde_covered_ranges": [
+    [
+      11846364,
+      1216
+    ],
+    [
+      11847580,
+      112
+    ],
+    [
+      11847692,
+      140
+    ],
+    [
+      11847832,
+      96
+    ]
+  ],
+  "build_log_sha256": "1b3a01b1fa0094db7274cd96409e7655998599eb8e2ee3333dbbf3dce32625f9",
+  "layout_script_sha256": "8beac422bc9dc86a0226e3886a82f83884afe1ccdc1b3780bc20be5aea47fc6c",
+  "controls": {
+    "missing_offer_function": "expected four distinct input sections for the framed layout",
+    "short_unwind_extent": "unsupported CIE, FDE or covered instruction range",
+    "changed_text_byte": "different executable segment digest"
+  },
+  "operator_approved": false,
+  "whole_application_proved": false,
+  "independent_comparison": {
+    "historical_linked_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "full_program_header_table_equal": true,
+    "all_unstripped_file_backed_PT_LOAD_bytes_equal": true,
+    "stripped_files_compared_byte_for_byte": true,
+    "unstripped_files_equal": false
+  }
+}

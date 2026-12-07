@@ -1,0 +1,62 @@
+{
+  "complete_payload_ranges": {
+    "Receipt": [
+      32,
+      32
+    ],
+    "Request": [
+      25,
+      16417
+    ],
+    "Response": [
+      26,
+      61466
+    ],
+    "SecondFlight": [
+      48,
+      48
+    ]
+  },
+  "frame_caps": {
+    "Receipt": 32,
+    "Request": 61466,
+    "Response": 61466,
+    "SecondFlight": 48
+  },
+  "noncloneable": [
+    "FrameRead",
+    "FrameWrite"
+  ],
+  "production_control": "changed request record bound",
+  "runtime": "42 partitioned round trips, 147 interrupted prefixes, 142 rejected lengths, 4 invalid transfer counts",
+  "semantic_controls": [
+    "accept_wrong_request_minimum",
+    "exclude_maximum_response",
+    "expose_header_and_body_together",
+    "forget_read_interruption",
+    "lose_accepted_bytes",
+    "reject_short_body_before_reading_it",
+    "report_rejected_bytes_as_accepted",
+    "short_receipt",
+    "shrink_wire_cap_to_request_policy",
+    "take_payload_twice",
+    "wrong_canonical_header"
+  ],
+  "source_sha256": {
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/application_frame_vectors.rs": "bc721a43bed27f5bf92bc5103438602fa66be5547de9af8ce8eef75783a295ca",
+    "proof/noise-packets/check_application_frame.py": "4b947a82a80d5f4b313e20b2f4239ca42358c1970cbe2e78b1baa45e4922fe84",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_production_codec": 32
+}

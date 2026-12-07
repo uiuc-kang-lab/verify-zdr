@@ -1,0 +1,62 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_public_context_bootstrap.py": "2a0a60bc9b684d635e44aa63e08d8b118050ce2fcf5d725c6a0be268193e4456",
+    "proof/ideal-attestation/check_sequential_packet_application.py": "1ce5b0375d3c27379f74ceb1c38c24cf9ad8ae2f5a0319a3a2d2225038af2d74",
+    "proof/ideal-attestation/check_typed_setup_reply.py": "8748082e601afb504b0bcf8236ef3eee29cd369cbcdb701ca2eea5df5ac64726",
+    "proof/ideal-attestation/multi_context_setup.rs": "429c0e4e75becbd0fd87c64ed0ee974e752e88ab74eeaa9d5e3f3b211dc7050a",
+    "proof/ideal-attestation/packet_environment.rs": "33a80f4b74b6e0e0a283df0099d74aad4a3e3ff6c4376471e2584e2cd58bbce9",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "387890af47c3c7458b8518e4b73812319554b6bc77a6e45beb3dcc80959f6076",
+    "proof/ideal-attestation/typed_setup_reply.rs": "1650d1c1e22b6a18de3c946e9ce2743ebbec7b7a402575992ab8d1cadcfa61d2",
+    "proof/ideal-attestation/typed_setup_reply_vectors.rs": "a1f680b265b131f59a8ca4a95cbaf7a62af645812b0bbdd857343730f2f0ca98",
+    "proof/noise-packets/prepare_dummy_game.py": "a86bee6da00441aa90f4b9cfb658437a9f0de8f706fa20601df702893332a7cd",
+    "proof/noise-packets/prepare_packets.py": "a66017e85a6aac4310d3a4e546a9a68fcad7b542637a2dc2576d58d415a10f78",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/packet_game.rs": "fe4267758042303b4a9c23ae53ec5060af58f591d8ea550b295f75c5c089cc8a"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/sequential_packet_application_evidence.json": "e0c077fd1c13be41c4a5e732c0ed03752c0f9fd5ddf6c955ca35b52ea83cfd04"
+  },
+  "runtime_vectors": [
+    "forwarded all seven traffic channels including silent receive",
+    "bootstrap Echo contexts=2 calls=5",
+    "bootstrap Swap contexts=1 calls=3",
+    "bootstrap Substitute contexts=1 calls=3",
+    "bootstrap Silent contexts=1 calls=3",
+    "decoded 36 frame pairs and 7 distinct traffic tuples"
+  ],
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": {
+    "accept_trailing_bytes": "postcondition not satisfied",
+    "accept_truncated_tail": "postcondition not satisfied",
+    "bind_response_to_wrong_returned_field": "postcondition not satisfied",
+    "discard_original_reply": "postcondition not satisfied",
+    "discard_responder_flight_status": "assertion failed",
+    "discard_traffic_field": "assertion failed",
+    "drop_first_ready_field": "assertion failed",
+    "identify_silence_and_invalid": "postcondition not satisfied",
+    "replay_a_new_state": "postcondition not satisfied",
+    "substitute_public_coin": "postcondition not satisfied",
+    "swap_returned_components": "postcondition not satisfied",
+    "use_another_contexts_key": "postcondition not satisfied"
+  },
+  "staged_adapter_sha256": "1650d1c1e22b6a18de3c946e9ce2743ebbec7b7a402575992ab8d1cadcfa61d2",
+  "staged_entry_sha256": "377630c7774125c7f8b00842e31d392a9260ecc9b578e3c1fd6455b31a970e4f",
+  "staged_query_driver_sha256": "0c011bf6816e0bc22371a96b00582e43371b0302ce52aeb6720038d464258e1a",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_extended_query_driver": 53,
+  "strict_joined_article": 728,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

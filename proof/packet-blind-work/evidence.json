@@ -1,0 +1,292 @@
+{
+  "cv_bindings": {
+    "0": {
+      "all_typed_bindings": [
+        "c_init2resp_recv(E_i_pub_rcvd_2: G_t, payload1_enc_rcvd_1: bitstring) :="
+      ],
+      "field": "payload1_enc_rcvd_1",
+      "game": 74,
+      "port": "c_init2resp_recv"
+    },
+    "23": {
+      "all_typed_bindings": [
+        "c_resp2init_recv(E_r_pub_rcvd_1: G_t, payload2_enc_rcvd_1: bitstring) :="
+      ],
+      "field": "payload2_enc_rcvd_1",
+      "game": 110,
+      "port": "c_resp2init_recv"
+    },
+    "24": {
+      "all_typed_bindings": [
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :=",
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :="
+      ],
+      "field": "ciphertext_data_rcvd_2",
+      "game": 106,
+      "port": "c_N_init_recv"
+    },
+    "25": {
+      "all_typed_bindings": [
+        "c_resp2init_recv(E_r_pub_rcvd_1: G_t, payload2_enc_rcvd_1: bitstring) :="
+      ],
+      "field": "payload2_enc_rcvd_1",
+      "game": 101,
+      "port": "c_resp2init_recv"
+    },
+    "26": {
+      "all_typed_bindings": [
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :=",
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :=",
+        "c_N_init_recv(counter_rcvd_2: counter_t, ciphertext_data_rcvd_2: bitstring) :="
+      ],
+      "field": "ciphertext_data_rcvd_2",
+      "game": 97,
+      "port": "c_N_init_recv"
+    }
+  },
+  "domain_controls": [
+    "crossed_response_port",
+    "substituted_handshake_field",
+    "single_fixture_not_length_cap",
+    "missing_length_check",
+    "negative_block_charge",
+    "different_domain",
+    "boolean_unit_cost"
+  ],
+  "inputs_sha256": {
+    "proof/packet-blind-work/README.md": "3b6e488acb2887197f4183c5d21532340a9ccba3a970b5773d6715f31b84f775",
+    "proof/packet-blind-work/candidate_link.rs": "d3328f60c194e5d82a4f2cd654d4ff7c8bcc03ee188cc1134b266fae1e67c41a",
+    "proof/packet-blind-work/check.py": "46e83594cc8d1934497adcc5a88b712ab0ca5b935d83b16468be7c0149e5247e",
+    "proof/packet-blind-work/fixtures.py": "e6a4d023038987027fbc1ddef4bf37e6768292a0c529d258b553dad3beac508f",
+    "proof/packet-blind-work/guard.rs": "2c30d73b26607137b453246c179be26dab2ea2353ee64fbb2020eb44a631da20",
+    "proof/packet-blind-work/guard_vectors.rs": "c02493e84fef68aba458ec68d81632b0ed41c7a16c80a3051d851d68cee9d4b7",
+    "proof/packet-blind-work/schedule.rs": "f40d7e2e599af305d93f72ac7fb6f6b9e76b2f4c3b5250737c65b47c0f282a83",
+    "proof/packet-blind-work/stage_work.py": "5ff1423c1f813ae949c50bb835be445207687bb249a153724f901ba8c1820525",
+    "proof/packet-blind-work/tester_work.rs": "dfb0c569caa61c2c9c90157b6a4f693fc393ed954c7ac9dafcd142c0c3748007",
+    "proof/packet-blind-work/verify_inputs.py": "708b6d37834569813dd6592fe774dac1391e7077998bbc2ae82f80e04e5c900f",
+    "proof/packet-blind-work/work.py": "6cf7c0a66b86dd24f308289d98309e2842afcd657979ed0c61e51552b237a521"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/packet_environment_evidence.json": "c71668c3cace4b854262d9f3d526e0bc900fd3e924b7e9f16ed989bb9cf03670",
+    "proof/packet-blind-integrity/evidence.json": "dbdf19b99744b6a400390bc84c63a3bdb7a628583ea75a773f3f95a9757229a0",
+    "proof/packet-schedule-resources/evidence.json": "f2974010dea5d7cc624f474fe8049308ac7521707b442c38eae26e086bc5a468"
+  },
+  "schema": "packet-blind-work-v1",
+  "scope": {
+    "deployed_workload_or_security_advantage": null,
+    "middle_packet_terms": 1,
+    "native_receiver_caps": {
+      "first_payload": 16,
+      "request_wire": 16417,
+      "response_wire": 61466,
+      "second_payload": 16
+    },
+    "original_alias_time_and_certified_rate_units_required": true,
+    "public_domain": "guarded original dispatch or a proved all-hybrids size-conforming program",
+    "public_frame_header_included": false,
+    "reported_elapsed_time": null
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": [
+    "advance_oversized_call",
+    "omit_authenticated_length_block",
+    "shrink_reached_response_cap",
+    "skip_response_framing"
+  ],
+  "source_fixture": {
+    "ordinary_backend_argument_lengths": {
+      "complete": [
+        [
+          "c_init2resp_recv",
+          16
+        ],
+        [
+          "c_init2resp_recv",
+          16
+        ],
+        [
+          "c_resp2init_recv",
+          16
+        ],
+        [
+          "c_N_resp_recv",
+          33
+        ],
+        [
+          "c_N_init_recv",
+          26
+        ]
+      ],
+      "failed": [
+        [
+          "c_init2resp_recv",
+          16
+        ],
+        [
+          "c_init2resp_recv",
+          16
+        ],
+        [
+          "c_resp2init_recv",
+          16
+        ]
+      ],
+      "stopped": [
+        [
+          "c_init2resp_recv",
+          16
+        ]
+      ]
+    },
+    "typed_gate_observation": "two arms: 61466 forwarded with silent reply, 61467 stopped, 15-byte second flight stopped, oversized unavailable receive refused"
+  },
+  "source_revision": "86d0e6e399c220f20587f1c726e7d7534bd7c314",
+  "strict": {
+    "signed_tester_and_guard": 142,
+    "source_scheduler": 235
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "worked": {
+    "rows": [
+      {
+        "blind_certificate_domain": "830837996ab02f7e4a57a6755838517e9da13369b051a4b78090653deb912d29",
+        "bound_variable": "payload1_enc_rcvd_1",
+        "decryption_cap": 4,
+        "game": 74,
+        "inherited_time": {
+          "argument": "time_16",
+          "kind": "time",
+          "upper": null
+        },
+        "leaf": 0,
+        "max_ad_bytes": 32,
+        "max_received_bytes": 16,
+        "max_reduction_work": {
+          "associated_data_bytes": 128,
+          "block_zero_calls": 4,
+          "candidate_wire_bytes": 64,
+          "fixed": 1,
+          "full_tag_comparisons": 4,
+          "mac_blocks": 12,
+          "observer_resumes_and_length_checks": 4
+        },
+        "public_input": "c_init2resp_recv",
+        "weight": 4
+      },
+      {
+        "blind_certificate_domain": "72f52834efdaf899f5c72d5553222d34413feafcbc0335bb59f69f1f00c6584e",
+        "bound_variable": "payload2_enc_rcvd_1",
+        "decryption_cap": 1,
+        "game": 110,
+        "inherited_time": {
+          "argument": "time_27",
+          "kind": "time",
+          "upper": null
+        },
+        "leaf": 23,
+        "max_ad_bytes": 32,
+        "max_received_bytes": 16,
+        "max_reduction_work": {
+          "associated_data_bytes": 32,
+          "block_zero_calls": 1,
+          "candidate_wire_bytes": 16,
+          "fixed": 1,
+          "full_tag_comparisons": 1,
+          "mac_blocks": 3,
+          "observer_resumes_and_length_checks": 1
+        },
+        "public_input": "c_resp2init_recv",
+        "weight": 2
+      },
+      {
+        "blind_certificate_domain": "1f938646f3d0dca1050a94e7644b50b0929ca882ba554f4980906d74e3d37275",
+        "bound_variable": "ciphertext_data_rcvd_2",
+        "decryption_cap": 1,
+        "game": 106,
+        "inherited_time": {
+          "argument": "time_26",
+          "kind": "time",
+          "upper": null
+        },
+        "leaf": 24,
+        "max_ad_bytes": 0,
+        "max_received_bytes": 61466,
+        "max_reduction_work": {
+          "associated_data_bytes": 0,
+          "block_zero_calls": 1,
+          "candidate_wire_bytes": 61466,
+          "fixed": 1,
+          "full_tag_comparisons": 1,
+          "mac_blocks": 3842,
+          "observer_resumes_and_length_checks": 1
+        },
+        "public_input": "c_N_init_recv",
+        "weight": 2
+      },
+      {
+        "blind_certificate_domain": "346bd91445c37b9450ba0797b3647bbd3c91cf186168e6032375858b16244fae",
+        "bound_variable": "payload2_enc_rcvd_1",
+        "decryption_cap": 1,
+        "game": 101,
+        "inherited_time": {
+          "argument": "time_25",
+          "kind": "time",
+          "upper": null
+        },
+        "leaf": 25,
+        "max_ad_bytes": 32,
+        "max_received_bytes": 16,
+        "max_reduction_work": {
+          "associated_data_bytes": 32,
+          "block_zero_calls": 1,
+          "candidate_wire_bytes": 16,
+          "fixed": 1,
+          "full_tag_comparisons": 1,
+          "mac_blocks": 3,
+          "observer_resumes_and_length_checks": 1
+        },
+        "public_input": "c_resp2init_recv",
+        "weight": 2
+      },
+      {
+        "blind_certificate_domain": "d6c22c0ee4c934dd18cd437098f84e7274e149c69f9cf0af070ac469a2ab1789",
+        "bound_variable": "ciphertext_data_rcvd_2",
+        "decryption_cap": 1,
+        "game": 97,
+        "inherited_time": {
+          "argument": "time_24",
+          "kind": "time",
+          "upper": null
+        },
+        "leaf": 26,
+        "max_ad_bytes": 0,
+        "max_received_bytes": 61466,
+        "max_reduction_work": {
+          "associated_data_bytes": 0,
+          "block_zero_calls": 1,
+          "candidate_wire_bytes": 61466,
+          "fixed": 1,
+          "full_tag_comparisons": 1,
+          "mac_blocks": 3842,
+          "observer_resumes_and_length_checks": 1
+        },
+        "public_input": "c_N_init_recv",
+        "weight": 2
+      }
+    ],
+    "weighted_reduction_work": {
+      "associated_data_bytes": 640,
+      "block_zero_calls": 24,
+      "candidate_wire_bytes": 246184,
+      "fixed": 12,
+      "full_tag_comparisons": 24,
+      "mac_blocks": 15428,
+      "observer_resumes_and_length_checks": 24
+    }
+  }
+}

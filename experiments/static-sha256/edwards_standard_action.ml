@@ -1,0 +1,41 @@
+(* Identify the production basepoint and the final 32-byte result with the
+   standard numerical RFC 7748 function at u=9. *)
+let EDWARDS_STANDARD_GENERATOR = prove
+ (`edwards_standard_rep E_25519 (edwards_coordinates edwards_fixed_point)`,
+  REWRITE_TAC[CONJUNCT2 EDWARDS_FIXED_GENERATOR;LET_DEF;LET_END_DEF;edwards_standard_rep;edwards_int_coords;E_25519] THEN
+  SIMP_TAC[EXPROJECTIVE_ALT;FIELD_INTEGER_MOD_RING;PRIME_P25519;INTEGER_MOD_RING_CLAUSES;
+    IN_INTEGER_MOD_RING_CARRIER;p_25519] THEN CONV_TAC(DEPTH_CONV(NUM_RED_CONV ORELSEC INT_RED_CONV)));;
+let EDWARDS_STANDARD_FIXED_ACTION = prove
+ (`!raw:int256. edwards_standard_rep (group_pow edwards25519_group E_25519 (val(dalek_clamped_scalar raw)))
+       (edwards_coordinates(edwards_fixed_result_fields raw))`,
+  GEN_TAC THEN REWRITE_TAC[edwards_fixed_result_fields] THEN
+  SIMP_TAC[EDWARDS_SCALAR_PROJECTIVE_WINDOWS;CONJUNCT1 EDWARDS_FIXED_GENERATOR;
+     EDWARDS_SCALAR_DIGIT_ARRAY_RANGE;EDWARDS_FIXED_CLAMP_LT;ARITH] THEN
+  MP_TAC(MATCH_MP (SPECL[`E_25519`;`edwards_coordinates edwards_fixed_point`;
+     `edwards_scalar_digit_array(dalek_clamped_scalar raw)`]EDWARDS_STANDARD_WINDOWS)
+     (CONJ GENERATOR_IN_GROUP_CARRIER_EDWARDS25519 EDWARDS_STANDARD_GENERATOR)) THEN
+  DISCH_THEN(MP_TAC o SPEC `63`) THEN REWRITE_TAC[EDWARDS_SCALAR_SIGNED_COEFFICIENT;GROUP_NPOW]);;
+let EDWARDS_STANDARD_POWER_XMAP = prove
+ (`!n. montgomery_xmap(integer_mod_ring p_25519) (curve25519_of_edwards25519(group_pow edwards25519_group E_25519 n))
+      = &(purex25519(n,9))`,
+  GEN_TAC THEN MP_TAC(MATCH_MP GROUP_HOMOMORPHISM_POW (MATCH_MP GROUP_ISOMORPHISM_IMP_HOMOMORPHISM
+   (MATCH_MP GROUP_ISOMORPHISMS_IMP_ISOMORPHISM GROUP_ISOMORPHISMS_EDWARDS25519_CURVE25519))) THEN
+  DISCH_THEN(MP_TAC o SPECL[`E_25519`;`n:num`]) THEN REWRITE_TAC[GENERATOR_IN_GROUP_CARRIER_EDWARDS25519;CURVE25519_OF_EDWARDS25519_E25519] THEN
+  DISCH_THEN SUBST1_TAC THEN
+  MP_TAC(ISPECL[`integer_mod_ring p_25519`;`n:num`;`9`;`C_25519`] PUREX25519) THEN
+  REWRITE_TAC[CURVE25519X_CURVE25519_GROUP;FIELD_INTEGER_MOD_RING;PRIME_P25519;INTEGER_MOD_RING_CHAR;
+    GENERATOR_IN_GROUP_CARRIER_CURVE25519] THEN
+  ANTS_TAC THENL [REWRITE_TAC[montgomery_xmap;C_25519;INTEGER_MOD_RING_CLAUSES;p_25519] THEN CONV_TAC INT_REDUCE_CONV;
+    SIMP_TAC[INTEGER_MOD_RING_CLAUSES;INT_OF_NUM_REM;MOD_LT;PUREX25519_BOUND]]);;
+let EDWARDS_STANDARD_FIELDS_XMAP = prove
+ (`!a q. edwards_standard_rep a (edwards_coordinates q) ==>
+    &(edwards_montgomery_u (dalek_field51_number(FST(SND q))) (dalek_field51_number(FST(SND(SND q))))) =
+      montgomery_xmap(integer_mod_ring p_25519)(curve25519_of_edwards25519 a)`,
+  REWRITE_TAC[FORALL_PAIR_THM;edwards_standard_rep;edwards_coordinates;edwards_int_coords;
+    EDWARDS_STANDARD_ENCODED_RATIO;dalek_field51_residue;GSYM P_25519;GSYM INT_OF_NUM_REM] THEN
+  REPEAT GEN_TAC THEN DISCH_THEN(MP_TAC o MATCH_MP EDWARDS_STANDARD_PROJECTIVE_XMAP) THEN MESON_TAC[]);;
+let EDWARDS_STANDARD_FIXED_RFC7748 = prove
+ (`!raw:int256. edwards_montgomery_u (dalek_field51_number(FST(SND(edwards_fixed_result_fields raw))))
+      (dalek_field51_number(FST(SND(SND(edwards_fixed_result_fields raw))))) = rfcx25519(val raw,9)`,
+  GEN_TAC THEN MP_TAC(MATCH_MP EDWARDS_STANDARD_FIELDS_XMAP(SPEC `raw:int256` EDWARDS_STANDARD_FIXED_ACTION)) THEN
+  REWRITE_TAC[EDWARDS_STANDARD_POWER_XMAP;INT_OF_NUM_EQ;rfcx25519;EDWARDS_FIXED_CLAMP_VALUE;ARITH_RULE `9 MOD 2 EXP 255=9`]);;

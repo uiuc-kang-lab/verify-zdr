@@ -1,0 +1,258 @@
+// Calls on the boundary Io trait. Sub-operation timing and OS observations
+// belong to the chosen backend. The call history is erased before execution.
+pub enum Call { Read(nat,Seq<u8>,bool), Write(Seq<u8>,Seq<u8>,bool), Flush(bool) }
+pub type Calls=Seq<Call>;
+
+// Includes the actual bytes consumed before a failure, including a short header.
+pub open spec fn reads(wire:Seq<u8>,cap:nat,maximum:nat,result:Result<usize,Error>)->Calls {
+    if wire.len()<4 {seq![Call::Read(4,wire,false)]}
+    else {
+        let h=wire.take(4);
+        let n=offer::word(wire,0);
+        let first=seq![Call::Read(4,h,true)];
+        if n==0 || n>cap || n>maximum {first}
+        else {first.push(Call::Read(n as nat,wire.skip(4),result.is_ok()))}
+    }
+}
+
+pub open spec fn writes(bytes:Seq<u8>,wire:Seq<u8>,maximum:nat,result:Result<(),Error>,ops:Calls)->bool {
+    let h=offer::word_bytes(bytes.len() as u32);
+    let full=frame(bytes);
+    if bytes.len()==0 || bytes.len()>maximum || bytes.len()>u32::MAX {
+        result==Err(Error::Protocol) && ops.len()==0 && wire.len()==0
+    } else {
+        ||| result==Err(Error::Io) && wire==h.take(wire.len() as int) && ops==seq![Call::Write(h,wire,false)]
+        ||| result==Err(Error::Io) && wire==full.take(wire.len() as int) && wire.take(4)==h && ops==seq![Call::Write(h,h,true),Call::Write(bytes,wire.skip(4),false)]
+        ||| wire==full && ops==seq![Call::Write(h,h,true),Call::Write(bytes,bytes,true),Call::Flush(result.is_ok())]
+            && (result==Ok(()) || result==Err(Error::Io))
+    }
+}
+pub open spec fn prefix_calls(h:Calls,k:Calls)->bool { h==k.take(h.len() as int) && h.len()<=k.len() }
+
+pub open spec fn read_outcome(w:Seq<u8>,cap:nat,max:nat)->Result<usize,Error> {
+    if w.len()<4 { Err(Error::Io) }
+    else {
+        let n=offer::word(w,0);
+        if n==0 || n>cap || n>max {Err(Error::Protocol)}
+        else if w.len()==4+n {Ok(n as usize)} else {Err(Error::Io)}
+    }
+}
+
+pub open spec fn committed(bytes:Seq<u8>)->Calls {
+    let h=offer::word_bytes(bytes.len() as u32);
+    seq![Call::Write(h,h,true),Call::Write(bytes,bytes,true),Call::Flush(true)]
+}
+pub proof fn completed_write(bytes:Seq<u8>,w:Seq<u8>,max:nat,ops:Calls)
+    requires writes(bytes,w,max,Ok(()),ops),
+    ensures ops==committed(bytes), w==frame(bytes)
+{}
+
+// The receiver compares the digest only after an actual receipt frame read.
+// A malformed header or incomplete frame retains its original read error.
+pub open spec fn receipt_result<P:server::Primitives>(ct:Seq<u8>,wire:Seq<u8>)->Result<(),Error> {
+    match read_outcome(wire,32,32) {
+        Err(e)=>Err(e),
+        Ok(n)=>if n==32 && wire==frame(P::digest(ct)@) {Ok(())} else {Err(Error::Protocol)},
+    }
+}
+
+pub open spec fn confirmed<P:server::Primitives>(ct:Seq<u8>,rx:Seq<u8>,tx:Seq<u8>,ops:Calls,result:Result<(),Error>)->bool {
+    ||| rx.len()==0 && result==Err(Error::Io) && writes(ct,tx,61466,Err(Error::Io),ops)
+    ||| tx==frame(ct) && ops==committed(ct)+reads(rx,32,32,read_outcome(rx,32,32))
+        && result==receipt_result::<P>(ct,rx)
+}
+
+// Both arms use the source read limit even when the negotiated cap is lower.
+// A successful read then enforces the negotiated bound before decryption.
+pub open spec fn request_ops(w:Seq<u8>)->Calls { reads(w,61466,61466,read_outcome(w,61466,61466)) }
+pub open spec fn size_ok(w:Seq<u8>,max:u32)->bool {
+    match read_outcome(w,61466,61466) {Ok(n)=>25<=n<=max+25,Err(_)=>false}
+}
+pub open spec fn stopped(w:Seq<u8>,ops:Calls,max:u32,result:Result<(),Error>)->bool {
+    &&& ops==request_ops(w)
+    &&& match read_outcome(w,61466,61466) {
+        Err(e)=>result==Err(e),
+        Ok(n)=>if !size_ok(w,max) { result==Err(Error::Protocol) } else { result.is_err() },
+    }
+}
+
+pub open spec fn complete_read(bytes:Seq<u8>)->Calls {
+    seq![Call::Read(4,offer::word_bytes(bytes.len() as u32),true),Call::Read(bytes.len(),bytes,true)]
+}
+pub open spec fn handshake_calls(ch:Seq<u8>,offer:Seq<u8>,first:Seq<u8>,second:Seq<u8>)->Calls {
+    ((complete_read(ch)+committed(offer))+complete_read(first))+committed(second)
+}
+pub open spec fn fits<P:server::Primitives>(q:u32,r:u32,ops:Calls,result:Result<(),Error>,
+    ans:Option<Seq<u8>>,request:Seq<u8>,receipt:Seq<u8>,delivered:Seq<u8>)->bool {
+    match ans {
+        None=>stopped(request,ops,q,result),
+        Some(ct)=> {
+            let rs=request_ops(request);
+            &&& size_ok(request,q) && 26<=ct.len()<=r+26
+            &&& ops.len()>=rs.len()
+            &&& ops.take(rs.len() as int)==rs
+            &&& confirmed::<P>(ct,receipt,delivered,ops.skip(rs.len() as int),result)
+        },
+    }
+}
+pub open spec fn explained<P:server::Primitives>(q:u32,r:u32,ops:Calls,ans:Option<Seq<u8>>,res:Result<(),Error>)->bool {
+    exists|w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>| #[trigger] fits::<P>(q,r,ops,res,ans,w,rc,tx)
+}
+pub proof fn before_reply<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,w:Seq<u8>)
+    requires stopped(w,ops,q,res),
+    ensures explained::<P>(q,r,ops,None,res)
+{
+    assert(fits::<P>(q,r,ops,res,None,w,Seq::empty(),Seq::empty()));
+}
+pub proof fn after_reply<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,w:Seq<u8>,
+    ct:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>,tail:Calls)
+    requires size_ok(w,q),26<=ct.len()<=r+26, ops==request_ops(w)+tail,confirmed::<P>(ct,rc,tx,tail,res),
+    ensures explained::<P>(q,r,ops,Some(ct),res)
+{
+    assert(ops.take(request_ops(w).len() as int) =~= request_ops(w));
+    assert(ops.skip(request_ops(w).len() as int) =~= tail);
+    assert(fits::<P>(q,r,ops,res,Some(ct),w,rc,tx));
+}
+
+// Project away the requested buffer size or write argument. A backend reply
+// retains the transferred bytes and the success flag of that single call.
+pub enum Feedback { Read(Seq<u8>,bool),Write(Seq<u8>,bool),Flush(bool) }
+pub open spec fn feedback(op:Call)->Feedback {
+    match op {
+        Call::Read(_,v,ok)=>Feedback::Read(v,ok),
+        Call::Write(_,v,ok)=>Feedback::Write(v,ok),
+        Call::Flush(ok)=>Feedback::Flush(ok),
+    }
+}
+pub open spec fn replies(ops:Calls)->Seq<Feedback> { Seq::new(ops.len(),|i:int| feedback(ops[i])) }
+
+pub proof fn feedback_at(a:Calls,b:Calls,i:int)
+    requires replies(a)==replies(b),0<=i<a.len(),
+    ensures a.len()==b.len(),feedback(a[i])==feedback(b[i]),
+{
+    assert(replies(a).len()==a.len());
+    assert(replies(b).len()==b.len());
+    assert(replies(a)[i]==feedback(a[i]));
+    assert(replies(b)[i]==feedback(b[i]));
+}
+pub proof fn same_reads(a:Seq<u8>,b:Seq<u8>,max:nat)
+    requires replies(reads(a,max,max,read_outcome(a,max,max)))==replies(reads(b,max,max,read_outcome(b,max,max))),
+    ensures reads(a,max,max,read_outcome(a,max,max))==reads(b,max,max,read_outcome(b,max,max)),
+        read_outcome(a,max,max)==read_outcome(b,max,max),
+        read_outcome(a,max,max).is_ok() ==> a==b,
+{
+    let x=reads(a,max,max,read_outcome(a,max,max));
+    let y=reads(b,max,max,read_outcome(b,max,max));
+    feedback_at(x,y,0);
+    if a.len()>=4 && b.len()>=4 {
+        assert(a.take(4)==b.take(4));
+        assert(offer::word(a.take(4),0)==offer::word(b.take(4),0));
+        assert(offer::word(a,0)==offer::word(b,0));
+        if x.len()==2 {
+            feedback_at(x,y,1);
+            assert(a =~= a.take(4)+a.skip(4));
+            assert(b =~= b.take(4)+b.skip(4));
+        }
+    }
+    assert(x =~= y);
+}
+
+pub proof fn same_confirmation<P:server::Primitives>(ct:Seq<u8>,a:Seq<u8>,b:Seq<u8>,
+    left:Calls,right:Calls,tx:Seq<u8>,ty:Seq<u8>,x:Result<(),Error>,y:Result<(),Error>)
+    requires 26<=ct.len()<=61466, confirmed::<P>(ct,a,tx,left,x),confirmed::<P>(ct,b,ty,right,y),
+        replies(left)==replies(right),
+    ensures left==right,x==y,
+{
+    if left.len()<=3 {
+        assert(writes(ct,tx,61466,Err(Error::Io),left));
+        assert(writes(ct,ty,61466,Err(Error::Io),right));
+        if left.len()==1 {feedback_at(left,right,0);}
+        else if left.len()==2 {feedback_at(left,right,1);}
+        assert(left =~= right);
+    } else {
+        let ra=reads(a,32,32,read_outcome(a,32,32));
+        let rb=reads(b,32,32,read_outcome(b,32,32));
+        assert(replies(ra) =~= replies(left).skip(3));
+        assert(replies(rb) =~= replies(right).skip(3));
+        same_reads(a,b,32);
+    }
+}
+
+// A common backend reply tape determines the entire completed boundary-call
+// history for the same optional packet. The internal refusal can depend on
+// the protected application when the session emits no response.
+pub proof fn paired_io<P:server::Primitives>(q:u32,r:u32,ans:Option<Seq<u8>>,
+    left:Calls,right:Calls,x:Result<(),Error>,y:Result<(),Error>)
+    requires r<=61440,explained::<P>(q,r,left,ans,x),explained::<P>(q,r,right,ans,y),replies(left)==replies(right),
+    ensures left==right,ans.is_some() ==> x==y,
+{
+    let (a,ra,ta)=choose|w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>| fits::<P>(q,r,left,x,ans,w,rc,tx);
+    let (b,rb,tb)=choose|w:Seq<u8>,rc:Seq<u8>,tx:Seq<u8>| fits::<P>(q,r,right,y,ans,w,rc,tx);
+    match ans {
+        None=>same_reads(a,b,61466),
+        Some(ct)=>{
+            assert(request_ops(a).len()==2 && request_ops(b).len()==2);
+            assert(replies(request_ops(a)) =~= replies(left).take(2));
+            assert(replies(request_ops(b)) =~= replies(right).take(2));
+            same_reads(a,b,61466);
+            assert(replies(left.skip(2)) =~= replies(left).skip(2));
+            assert(replies(right.skip(2)) =~= replies(right).skip(2));
+            same_confirmation::<P>(ct,ra,rb,left.skip(2),right.skip(2),ta,tb,x,y);
+            assert(left =~= left.take(2)+left.skip(2));
+            assert(right =~= right.take(2)+right.skip(2));
+        }
+    }
+}
+
+pub proof fn read_back(bytes:Seq<u8>,cap:nat,limit:nat,res:Result<usize,Error>,ops:Calls)
+    requires cap>=limit,read_outcome(bytes,cap,limit)==res,ops==reads(bytes,cap,limit,res),
+    ensures read_outcome(bytes,limit,limit)==res,ops==reads(bytes,limit,limit,res),
+{}
+pub proof fn no_output<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,w:Seq<u8>,read:Result<usize,Error>)
+    requires ops==request_ops(w),read==read_outcome(w,61466,61466),
+        match read {Err(e)=>res==Err(e),Ok(n)=>if 25<=n<=q+25 {res.is_err()} else {res==Err(Error::Protocol)}},
+    ensures explained::<P>(q,r,ops,None,res)
+{before_reply::<P>(q,r,ops,res,w);}
+pub proof fn failed_output<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,w:Seq<u8>,ct:Seq<u8>,tx:Seq<u8>,tail:Calls)
+    requires size_ok(w,q),26<=ct.len()<=r+26,r<=61440,ops==request_ops(w)+tail,
+        writes(ct,tx,61466,res,tail),res.is_err(),
+    ensures explained::<P>(q,r,ops,Some(ct),res)
+{after_reply::<P>(q,r,ops,res,w,ct,Seq::empty(),tx,tail);}
+pub proof fn finished_output<P:server::Primitives>(q:u32,r:u32,ops:Calls,res:Result<(),Error>,w:Seq<u8>,ct:Seq<u8>,rc:Seq<u8>,tail:Calls)
+    requires size_ok(w,q),26<=ct.len()<=r+26,ops==request_ops(w)+tail,
+        tail==committed(ct)+reads(rc,32,32,read_outcome(rc,32,32)),res==receipt_result::<P>(ct,rc),
+    ensures explained::<P>(q,r,ops,Some(ct),res)
+{after_reply::<P>(q,r,ops,res,w,ct,rc,frame(ct),tail);}
+
+#[verifier::opaque]
+pub open spec fn service_trace<P:server::Primitives,T:Transport>(q:u32,r:u32,ops:Calls,events:Seq<Emission<T>>,result:Result<(),Error>)->bool {
+    &&& events.len()>=2
+    &&& ops[1] is Read && ops[6] is Read
+    &&& ops[1]->Read_1.len()==32 && 0<ops[6]->Read_1.len()<=48
+    &&& ops.take(10)==handshake_calls(ops[1]->Read_1,events[0].bytes(),ops[6]->Read_1,events[1].bytes())
+    &&& explained::<P>(q,r,ops.skip(10),if events.len()==3 {Some(events[2].bytes())} else {None},result)
+}
+pub proof fn service_result<P:server::Primitives,T:Transport>(q:u32,r:u32,ops:Calls,events:Seq<Emission<T>>,
+    result:Result<(),Error>,ch:Seq<u8>,first:Seq<u8>)
+    requires events.len()>=2, ch.len()==32,0<first.len()<=48,
+        ops.len()>=10,ops.take(10)==handshake_calls(ch,events[0].bytes(),first,events[1].bytes()),
+        explained::<P>(q,r,ops.skip(10),if events.len()==3 {Some(events[2].bytes())} else {None},result),
+    ensures service_trace::<P,T>(q,r,ops,events,result),
+{
+    reveal(service_trace);
+    assert(ops.take(10)[1]==ops[1]);assert(ops.take(10)[6]==ops[6]);
+}
+
+// Apply the comparison to the selected service's returned events and to the
+// continuation suffix certified by the measured session. The packet game is
+// responsible for comparing distinct ciphertext distributions across arms.
+pub proof fn service_and_continuation<P:server::Primitives,T:Transport>(q:u32,r:u32,
+    service_ops:Calls,events:Seq<Emission<T>>,ideal:Calls,packet:Option<Seq<u8>>,x:Result<(),Error>,y:Result<(),Error>)
+    requires r<=61440,service_trace::<P,T>(q,r,service_ops,events,x),
+        packet==(if events.len()==3 {Some(events[2].bytes())} else {None}),
+        explained::<P>(q,r,ideal,packet,y),replies(service_ops.skip(10))==replies(ideal),
+    ensures service_ops.skip(10)==ideal,packet.is_some() ==> x==y,
+{
+    reveal(service_trace);
+    paired_io::<P>(q,r,packet,service_ops.skip(10),ideal,x,y);
+}

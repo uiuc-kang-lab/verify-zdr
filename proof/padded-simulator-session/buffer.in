@@ -1,0 +1,6 @@
+verus! {
+impl Buffer {
+    pub(crate) fn session_complete(&self)->(ok:bool) ensures ok==self.ended(), {self.ended}
+    pub(crate) fn session_owner(&self)->(n:usize) ensures n==self.owner(), {self.owner}
+}
+}

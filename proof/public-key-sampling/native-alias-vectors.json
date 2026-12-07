@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "base_commit": "943a9223b10948f8a06334a807cd5dbef808c95c",
+  "runtime": "qemu-aarch64, original file-backed service load segments",
+  "images": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "indices": 45,
+      "ordered_comparisons": {
+        "same_index": 45,
+        "reflected": 40,
+        "distinct": 1940
+      },
+      "setter_calls_including_reset": 90,
+      "native_outputs_sha256": "7ad586f6b14f6e96cc8378c2b307e832a76e7fe9f6331715c5001fdb85856e4e"
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "indices": 45,
+      "ordered_comparisons": {
+        "same_index": 45,
+        "reflected": 40,
+        "distinct": 1940
+      },
+      "setter_calls_including_reset": 90,
+      "native_outputs_sha256": "7ad586f6b14f6e96cc8378c2b307e832a76e7fe9f6331715c5001fdb85856e4e"
+    }
+  ],
+  "inputs": {
+    "proof/public-key-sampling/check_fixed_base_vectors.py": "749c54b63e49a07b216442a3d083af4b4b3b3038255d4ba8f356b74310d3740e",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/edwards-layout.json": "1befd20ddb1861dbc93c5f79064422971020cffdca8930449e680c348cc9a4b3",
+    "experiments/static-sha256/native-boundary-layout.json": "21c0808788e64967b15cade94e9d9323850fafa848578099f0f0174ce74be4e1",
+    "experiments/static-sha256/framing-profile-evidence.json": "552f29767e965b55366cf7ff84426d9ce2cd2d04b1495799db54a0fe7fe92fb3",
+    "experiments/static-sha256/edwards_vectors.S": "464f0340dc2851d22e5dae377f4ed194b6bcc400ae19ddf041b5cee758a3f7a0"
+  },
+  "qemu_sha256": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+  "controls": [
+    "drop-the-opposite-sign Native sign quotient mismatch at (0, 27742317777372353535851937790883648493)",
+    "increase-order-offset Native sign quotient mismatch at (0, 27742317777372353535851937790883648493)"
+  ],
+  "universal_native_quotient_proved": false,
+  "operator_approved": false
+}

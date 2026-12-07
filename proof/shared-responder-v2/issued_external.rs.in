@@ -1,0 +1,85 @@
+// Staged in the registered external continuation crate. The only constructor
+// consumes the V2 second-flight writer's successful flush for this epoch.
+verus! {
+// These are all refusal conditions in the registered response path once the
+// caller supplies its private grant. Reading and grant issuance may still stall.
+pub open spec fn registered_response<K:Aead>(state:ReadState, wire:Seq<u8>, a:Assignment,
+    first:Seq<u8>, second:Seq<u8>, receive:Seq<u8>, grant:ExternalGrant) -> bool {
+    &&& state==ReadState::Ready && 25<=wire.len()<=65535
+    &&& grant.who()==a.owner && grant.binding()==a.session && grant.transcript()==seq![first,second]
+    &&& grant.wire()==wire && K::open_model(receive,0,Seq::empty(),wire)==Some(grant.request())
+    &&& 10<=grant.record().len()<=application_frame::RESPONSE_BODY+10
+}
+
+pub struct IssuedPeer {
+    ready: ExternalReady,
+    source: Ghost<issued_outputs::Material>,
+    epoch: Ghost<IssuedEpoch>,
+}
+
+impl IssuedPeer {
+    pub closed spec fn source(&self) -> issued_outputs::Material { self.source@ }
+    pub closed spec fn epoch(&self) -> IssuedEpoch { self.epoch@ }
+    pub closed spec fn assignment(&self) -> Assignment { self.ready.assignment() }
+    pub closed spec fn prefix(&self) -> Seq<u8> { self.ready.prefix() }
+    pub closed spec fn state(&self) -> ReadState { self.ready.state() }
+    pub closed spec fn valid(&self) -> bool {
+        let m = self.source();
+        let used = self.ready.material();
+        &&& self.ready.valid() && m.context == self.assignment().context + 1
+        &&& self.epoch().context()==self.assignment().context && self.epoch().session()==self.assignment().session
+        &&& used.first() == m.first@ && used.second() == m.second@
+        &&& used.rx() == m.receive@ && used.tx() == m.send@
+    }
+
+    pub fn connect(ticket: issued_outputs::Flushed, epoch: IssuedEpoch, owner: Label) -> (out: Option<Self>)
+        ensures out.is_some() == (ticket.material().context == epoch.context() + 1),
+            out matches Some(p) ==> p.valid() && p.source() == ticket.material()
+                && p.epoch()==epoch && p.assignment()==(Assignment{context:epoch.context(),owner,session:epoch.session()}) && p.prefix().len() == 0 && p.state() == ReadState::Need(4),
+    {
+        let assignment=Assignment{context:epoch.context,owner,session:epoch.session};
+        let m = ticket.bind(assignment.context)?;
+        let ghost origin = m;
+        let mut key = [0u8; 32];
+        let mut tag = [0u8; 16];
+        key.copy_from_slice(&m.second[..32]);
+        tag.copy_from_slice(&m.second[32..]);
+        assert(key@ + tag@ =~= m.second@);
+        let material = Material {
+            first: m.first, second: FirstFlight { key, tag }, receive: m.receive, send: m.send,
+        };
+        let ready = ExternalReady { assignment, material, reader: FrameRead::new(Phase::Request) };
+        Some(IssuedPeer { ready, source: Ghost(origin), epoch: Ghost(epoch) })
+    }
+
+    pub fn read_status(&self) -> (status: ReadState)
+        requires self.valid(), ensures status == self.state(),
+    { self.ready.read_status() }
+
+    pub fn read(&mut self, transfer: Transfer<&[u8]>) -> (active: bool)
+        requires old(self).valid(),
+        ensures final(self).valid(), final(self).source() == old(self).source(), final(self).epoch()==old(self).epoch(),
+            final(self).assignment() == old(self).assignment(), active == (old(self).state() is Need),
+            transfer matches Transfer::Progress(b) ==> (active && 0 < b.len() <= old(self).state()->Need_0
+                ==> final(self).prefix() == old(self).prefix() + b@),
+    { self.ready.read(transfer) }
+
+    pub fn answer<K:Aead>(self, primitive: K, grant: ExternalGrant) -> (out: Option<ExternalWriter>)
+        requires self.valid(),
+        ensures out.is_some()==registered_response::<K>(self.state(),self.prefix().skip(4),self.assignment(),
+                self.source().first@,self.source().second@,self.source().receive@,grant),
+            out matches Some(w) ==> {
+            let m = self.source(); let a = self.assignment(); let wire = self.prefix().skip(4);
+            &&& m.context == a.context + 1 && self.state() == ReadState::Ready
+            &&& self.prefix() == application_frame::frame(wire)
+            &&& a.session==self.epoch().session() && a.context==self.epoch().context()
+            &&& grant.who() == a.owner && grant.binding() == a.session
+            &&& grant.transcript() == seq![m.first@, m.second@] && wire == grant.wire()
+            &&& K::open_model(m.receive@, 0, Seq::empty(), wire) == Some(grant.request())
+            &&& w.valid() && w.assignment() == a && w.cursor() == 0
+            &&& w.ciphertext() == K::seal_model(m.send@, 0, Seq::empty(), grant.record())
+            &&& w.wire() == application_frame::frame(w.ciphertext())
+        },
+    { self.ready.answer(primitive, grant) }
+}
+}

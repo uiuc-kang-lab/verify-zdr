@@ -1,0 +1,116 @@
+// Test environment for the native experiment. Echo is the verified host policy.
+use response_token_budget::signaled_sizing as signaled;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum PrivateCommand { First, Second, Finish }
+
+enum TestEnv {
+    Start,
+    AfterFirst(Vec<u8>),
+    AfterSecond,
+}
+
+impl signaled::Environment for TestEnv {
+    type U = PrivateCommand;
+    fn issue(&self) -> Option<signaled::Command<Self::U>> {
+        let (local, poll, signal) = match self {
+            Self::Start => (PrivateCommand::First, Some(1), vec![0, 1, 2]),
+            Self::AfterFirst(bytes) => {
+                let width = if bytes.as_slice() == [0, 0] { 4 } else { 1 };
+                (PrivateCommand::Second, Some(0), vec![1, 1, width])
+            }
+            Self::AfterSecond => (PrivateCommand::Finish, None, vec![0xee]),
+        };
+        Some(signaled::Command { local, poll, signal })
+    }
+}
+
+macro_rules! signaled_step {
+    (real, $env:expr, $channel:expr, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr, $word:expr) => {{
+        let (issued, result) = signaled::source_step($env, $channel, $app, $journal, $deadlines, $word)
+            .expect("test environment issued a command");
+        (issued, result.map(|(status, bytes, delivered, _)| (status, bytes, delivered)))
+    }};
+    (comparison, $env:expr, $channel:expr, $app:expr, $journal:expr, $deadlines:expr, $cursor:expr, $word:expr) => {{
+        let (issued, result) = signaled::committed_step($env, $channel, $app, $journal, $cursor)
+            .expect("test environment issued a command");
+        (issued, result.map(|r| match r {
+            sizing::Step::Returned(status, bytes, delivered, _) => (status, bytes, delivered),
+            _ => panic!("expected a complete sizing word for the issued response"),
+        }))
+    }};
+}
+
+macro_rules! exercise_signaled {
+    ($mode:ident, $app:ident, $journal:ident, $deadlines:ident, $audit:ident, $sinks:ident) => {{
+        let bits: [bool; 35] = std::array::from_fn(|i| i == 13 || i == 15);
+        let mut cursor = response_token_budget::fair_cursor::Cursor::new(&bits);
+        let mut channel = signaled::Channel::new(signaled::Echo);
+        let mut env = TestEnv::Start;
+        let mut prefixes = Vec::new();
+        let mut frames = Vec::new();
+        for (socket, word, width, poll, local) in [
+            (0, 5, 2, 1, PrivateCommand::First),
+            (1, 0, 4, 0, PrivateCommand::Second),
+        ] {
+            let calls = $audit.borrow().raw_calls;
+            let (issued, result) = signaled_step!($mode, &env, &mut channel, &mut $app, &mut $journal,
+                                                  &mut $deadlines, &mut cursor, word);
+            assert!(matches!(issued.action, signaled::Move::Response((s, true, w)) if s == socket && w == width));
+            assert_eq!(issued.command.local, local);
+            assert_eq!(issued.command.poll, Some(poll));
+            let signal = [socket as u8, 1, width as u8];
+            assert_eq!(issued.command.signal, signal);
+            let (status, bytes, delivered) = result.expect("issued response");
+            assert_eq!(status, Some(ResultKind::Published));
+            assert_eq!(bytes, if socket == 0 { vec![0, 0] } else { vec![0, 0, 0, 26] });
+            // Neither response has reached its client or generated a receipt yet.
+            assert!(!delivered);
+            assert!($sinks.iter().all(|sink| sink.borrow().is_empty()));
+            assert_eq!($audit.borrow().raw_calls, calls + 1);
+            check_cursor!($mode, cursor, (socket + 1) * 16);
+            let past = channel.reads().last().unwrap();
+            assert_eq!(past.signal, signal);
+            assert_eq!((past.read.socket, past.read.enabled, past.read.width, &past.read.bytes),
+                       (socket, true, width, &bytes));
+            let (context, _, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+            assert_eq!(context, 1 - socket);
+            frames.push(ciphertext);
+            env = if socket == 0 { TestEnv::AfterFirst(bytes.clone()) } else { TestEnv::AfterSecond };
+            prefixes.push(bytes);
+        }
+
+        let calls = $audit.borrow().raw_calls;
+        let (issued, result) = signaled_step!($mode, &env, &mut channel, &mut $app, &mut $journal,
+                                              &mut $deadlines, &mut cursor, 0);
+        assert!(result.is_none());
+        assert_eq!(issued.command.local, PrivateCommand::Finish);
+        assert_eq!(issued.command.poll, None);
+        assert_eq!(issued.command.signal, [0xee]);
+        assert_eq!(channel.reads().len(), 2);
+        assert_eq!($audit.borrow().raw_calls, calls);
+        check_cursor!($mode, cursor, 32);
+
+        // The enclosing test driver owns this action. Complete both public
+        // frames and receipts here, after leaving the signaled response path.
+        let mut wire_returns = Vec::new();
+        match issued.action {
+            signaled::Move::Other(signal) if signal == [0xee] => {
+                for (socket, ciphertext) in frames.iter().enumerate() {
+                    finish_frame!($app, wire_returns, socket, 1 - socket, prefixes[socket], *ciphertext);
+                    assert!($app.complete(socket).0);
+                    assert!(!$app.complete(socket).0);
+                }
+            }
+            _ => panic!("enclosing driver expected the frame-finish message"),
+        }
+        assert_eq!($sinks[0].borrow().len(), 1);
+        assert_eq!($sinks[1].borrow().len(), 1);
+        let first = $sinks[0].borrow()[0].clone();
+        let second = $sinks[1].borrow()[0].clone();
+        assert_eq!(second, [2,0,0,0,0,0,0,0,0,2]);
+        Transcript { wire_returns, first_ciphertext_bytes: frames[0].len(),
+                     first_prefix: prefixes[0].clone(), second_prefix: prefixes[1].clone(),
+                     private_records: [first, second] }
+    }};
+}

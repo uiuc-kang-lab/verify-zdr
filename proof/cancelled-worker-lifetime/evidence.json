@@ -1,0 +1,2969 @@
+{
+  "article_sha256": {
+    "check.py": "4aeb1b7b671a27ce757d618441d9fc84358a5363f3cc7b457e505fada90ddbf6",
+    "path.py": "6c007353e50bc4f268f918c1db377911107236553199eed75b5c35522db2f809",
+    "preservation.py": "7cdd25ae1e9f74b9bb96536e888bb48673f061beb5ec32d7c3d707dadf5a1f10"
+  },
+  "parents_sha256": {
+    "proof/decoder-return-lifetime/evidence.json": "5e4f89ae198a8ddcd569101a7a05607f6832855e6886572728f07623936143eb",
+    "proof/machine/lifecycle/receipt.json": "eda0e21ed91290c9bc506e1e89fa58273541ac0bb395fff8f152aa1045c7a3da",
+    "proof/worker-cancellation/evidence.json": "07eb426a0bf7894908f2912cd7f8d4cd7c76228bccd7099191554a0e89b970b9",
+    "proof/worker-lifetime-continuation/evidence.json": "45442adc37b7bc022508f843a43addd81aae09678ef4d95f29873d56d2bfd294"
+  },
+  "profiles": {
+    "framed": {
+      "cases": [
+        {
+          "executed_words_sha256": "75b954c4a52a8c3eaca940d924a7d126d0373c506ef5f2d6b273aa2a830c536f",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 294,
+          "instructions_to_stdio_entry": 231,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "e8b91429994a2bae57fdd97e012f2616ab050e91fe9b2a8be14447498c03bcbb",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 318,
+          "instructions_to_stdio_entry": 255,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "d16a257e7834d93e7551be9ab6034cf4b426d6d03bbf531c82a1f680ecf6003b",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 286,
+          "instructions_to_stdio_entry": 223,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "bef35a0580247e4fa287a54ec3f8a161d68a8bd6efbe001d3f3c741efe1abbe6",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 310,
+          "instructions_to_stdio_entry": 247,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "4da653c1084f975337617b7724124601a52dead40b95e6a6850a85dcfaa50139",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 294,
+          "instructions_to_stdio_entry": 231,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "7f9e3806f5fce84d249db6d085341dadfdf23f80d701e24c615fb1df47e4e8bb",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 318,
+          "instructions_to_stdio_entry": 255,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "98bdb7734d68eaba2f2909c4f3ec4de274daf3fc2b097086b77a0a2bae9e88ef",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 286,
+          "instructions_to_stdio_entry": 223,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "de6ac18dba970a74275e3ee0f20b308ba47a2610224d14ae394f5922f2db008e",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 310,
+          "instructions_to_stdio_entry": 247,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        }
+      ],
+      "controls": [
+        "wrong_exit_status",
+        "wrong_mask_length",
+        "omit_fini_array_walk",
+        "lost_store_exclusive_retry"
+      ],
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "receipt_decision_equality_and_known_zeros": {
+        "16384": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            7880,
+            56
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            7880,
+            56
+          ]
+        },
+        "4096": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            8072,
+            64
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            8072,
+            64
+          ]
+        },
+        "65536": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            7688,
+            0
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            7688,
+            0
+          ]
+        }
+      },
+      "retired_snapshot": {
+        "additional_zero_bytes": 0,
+        "base": "connected_close_entry_sp",
+        "controls": [
+          "arbitrary_preexisting_nonzero_can_survive",
+          "extension_to_active_sp_can_change"
+        ],
+        "deepest_stack_byte_access": -352,
+        "half_open_interval": [
+          -11016,
+          -2848
+        ],
+        "induction": "arbitrary byte, arbitrary original value, one enumerated store, hence all finite prefixes",
+        "nearest_stack_clearance": 2496,
+        "preserved_bytes": 8168
+      }
+    },
+    "original": {
+      "cases": [
+        {
+          "executed_words_sha256": "75b954c4a52a8c3eaca940d924a7d126d0373c506ef5f2d6b273aa2a830c536f",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 294,
+          "instructions_to_stdio_entry": 231,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "e8b91429994a2bae57fdd97e012f2616ab050e91fe9b2a8be14447498c03bcbb",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 318,
+          "instructions_to_stdio_entry": 255,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "d16a257e7834d93e7551be9ab6034cf4b426d6d03bbf531c82a1f680ecf6003b",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 286,
+          "instructions_to_stdio_entry": 223,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "bef35a0580247e4fa287a54ec3f8a161d68a8bd6efbe001d3f3c741efe1abbe6",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 310,
+          "instructions_to_stdio_entry": 247,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d414",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "4da653c1084f975337617b7724124601a52dead40b95e6a6850a85dcfaa50139",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 294,
+          "instructions_to_stdio_entry": 231,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "7f9e3806f5fce84d249db6d085341dadfdf23f80d701e24c615fb1df47e4e8bb",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": false,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ],
+            [
+              "0xbc17b8",
+              1
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 318,
+          "instructions_to_stdio_entry": 255,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "98bdb7734d68eaba2f2909c4f3ec4de274daf3fc2b097086b77a0a2bae9e88ef",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": 0,
+          "instruction_visits_without_svcs": 286,
+          "instructions_to_stdio_entry": 223,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ]
+          ]
+        },
+        {
+          "executed_words_sha256": "de6ac18dba970a74275e3ee0f20b308ba47a2610224d14ae394f5922f2db008e",
+          "exit_syscall": [
+            94,
+            0
+          ],
+          "fini_guard_nonzero": true,
+          "if_exit_group_returns": [
+            93,
+            0
+          ],
+          "image_stores": [
+            [
+              "0xbc1723",
+              1
+            ],
+            [
+              "0xbc1788",
+              4
+            ]
+          ],
+          "inherited_lock_flag": -1,
+          "instruction_visits_without_svcs": 310,
+          "instructions_to_stdio_entry": 247,
+          "kernel_mask_output": [
+            -192,
+            8
+          ],
+          "prior_syscalls": [
+            135,
+            135
+          ],
+          "retry_sites": [
+            "0xb8d960",
+            "0xb8da70",
+            "0xb8e17c",
+            "0xb8e260"
+          ],
+          "site": "0xb0d448",
+          "stack_reads": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ]
+          ],
+          "stack_stores": [
+            [
+              -352,
+              16
+            ],
+            [
+              -336,
+              16
+            ],
+            [
+              -320,
+              16
+            ],
+            [
+              -304,
+              8
+            ],
+            [
+              -304,
+              16
+            ],
+            [
+              -288,
+              16
+            ],
+            [
+              -272,
+              8
+            ],
+            [
+              -256,
+              16
+            ],
+            [
+              -240,
+              16
+            ],
+            [
+              -224,
+              16
+            ],
+            [
+              -208,
+              16
+            ],
+            [
+              -192,
+              8
+            ],
+            [
+              -64,
+              16
+            ],
+            [
+              -48,
+              16
+            ],
+            [
+              -32,
+              8
+            ],
+            [
+              -32,
+              16
+            ],
+            [
+              -16,
+              16
+            ]
+          ],
+          "tested_bootstrap_thread_pointer": "0xbc2230",
+          "tls_stores": [
+            [
+              -160,
+              4
+            ],
+            [
+              -152,
+              1
+            ],
+            [
+              -151,
+              1
+            ],
+            [
+              -104,
+              8
+            ],
+            [
+              -40,
+              4
+            ]
+          ]
+        }
+      ],
+      "controls": [
+        "wrong_exit_status",
+        "wrong_mask_length",
+        "omit_fini_array_walk",
+        "lost_store_exclusive_retry"
+      ],
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "receipt_decision_equality_and_known_zeros": {
+        "16384": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            7880,
+            56
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            7880,
+            56
+          ]
+        },
+        "4096": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            8072,
+            64
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            8072,
+            64
+          ]
+        },
+        "65536": {
+          "existing_small_slots": [
+            8168,
+            88
+          ],
+          "frame_error": [
+            7688,
+            0
+          ],
+          "match": [
+            8168,
+            88
+          ],
+          "short_or_mismatch": [
+            7688,
+            0
+          ]
+        }
+      },
+      "retired_snapshot": {
+        "additional_zero_bytes": 0,
+        "base": "connected_close_entry_sp",
+        "controls": [
+          "arbitrary_preexisting_nonzero_can_survive",
+          "extension_to_active_sp_can_change"
+        ],
+        "deepest_stack_byte_access": -352,
+        "half_open_interval": [
+          -11016,
+          -2848
+        ],
+        "induction": "arbitrary byte, arbitrary original value, one enumerated store, hence all finite prefixes",
+        "nearest_stack_clearance": 2496,
+        "preserved_bytes": 8168
+      }
+    }
+  },
+  "schema": "cancelled-worker-lifetime-v1",
+  "scope": {
+    "active_aio_count_zero": true,
+    "arbitrary_stdio_horizon": "entrance_to___stdio_exit",
+    "asserts_cancellation_will_arise": false,
+    "enabled_pending_at_connected_close": true,
+    "exit_horizon_requires_quiescent_linked_stdio": true,
+    "finite_exclusive_failures_per_eventual_store": true,
+    "from": "connected_close_call_after_reset_and_workspace_drop",
+    "horizon": "first_exit_group_syscall_entry",
+    "kernel_disposal_observed": false,
+    "no_asynchronous_signal_handler_or_interfering_writes": true,
+    "nonaliasing_active_tls_and_static_fields": true,
+    "ordinary_linux_signal_syscall_abi": true,
+    "ordinary_receipt_failure_may_request_exit_zero": true,
+    "physical_epoch_disposition_requires": "successful teardown and A-TEARDOWN",
+    "physical_erasure": false,
+    "restart_or_mapping_reuse_observed": false,
+    "sole_thread_empty_cleanup_and_clean_tsd": true,
+    "stack_separate_from_tls_and_image": true,
+    "supervisor_after_exact_reap": "POWER_OFF and permanent park on return",
+    "supervisor_exact_child_reap_requires": "A-WAIT and worker termination",
+    "uncontended_runtime_locks": true
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/worker-cancellation/machine.py": "b806c24ec7bbb9ec89d17049483b40f3ba9abe19b254b7b8264286b984bab733"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "host_vectors": {
+    "archive_public_span": {
+      "first_sendall_groups": 36,
+      "first_wire_bytes_per_service": [
+        52,
+        52
+      ],
+      "fixtures": [
+        "max/honest",
+        "cortex-a53/honest"
+      ],
+      "public_span_events": [
+        [
+          19,
+          "last_first_write",
+          1
+        ],
+        [
+          37,
+          "last_first_write",
+          0
+        ],
+        [
+          38,
+          "read_second",
+          0
+        ],
+        [
+          39,
+          "read_second",
+          1
+        ]
+      ]
+    },
+    "archived_release_lanes": [
+      1,
+      0
+    ],
+    "archived_reply_lanes": [
+      0,
+      1
+    ],
+    "contrasts": {
+      "blocked_reply_lanes": [
+        1,
+        0
+      ],
+      "genuine_quota_stop": true,
+      "late_higher_owner_waited": true,
+      "opposite_release_reply_lanes": [
+        0,
+        1
+      ],
+      "original_causal_both_orders": true
+    },
+    "policy_reply_lanes": [
+      0,
+      1
+    ],
+    "profiles": {
+      "cortex-a53": {
+        "release_lanes": [
+          1,
+          0
+        ],
+        "reply_frame_sha256": [
+          "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+          "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753"
+        ],
+        "reply_lanes": [
+          0,
+          1
+        ],
+        "service_lanes_in_model": [
+          1,
+          0
+        ],
+        "wires": [
+          "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85",
+          "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34"
+        ]
+      },
+      "max": {
+        "release_lanes": [
+          1,
+          0
+        ],
+        "reply_frame_sha256": [
+          "1fbbcc59a2a881a61318c6ab6b66b8f891779aabe015601b25a7b6626920c5b8",
+          "c371de83297c51169cdabb853b06329add69dff572f83f4f8ead0024ee404753"
+        ],
+        "reply_lanes": [
+          0,
+          1
+        ],
+        "service_lanes_in_model": [
+          1,
+          0
+        ],
+        "wires": [
+          "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85",
+          "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34"
+        ]
+      }
+    }
+  },
+  "inputs_sha256": {
+    "proof/ready-delivery-scheduler/README.md": "81e736199b753af26d142c5a7e6f13ced8262762fcce8017cd0831bd7cc7ada5",
+    "proof/ready-delivery-scheduler/controller.rs": "f64fd2edf9e58d4439f1f67ac723f5aa463bb77b4f4ed82c1700a0f1159bf86f",
+    "proof/ready-delivery-scheduler/policy.rs": "2a1c5dad39c4254bcfabf26eff4401bc8ea53984d0b6a3d4d576db9e1bc3dffe",
+    "proof/ready-delivery-scheduler/ready_stage.py": "e1687418f3a7522e9f5e597827e512fd8c096679d9dc925912ddbbbb95620058",
+    "proof/ready-delivery-scheduler/replay.py": "169cece855b72ecadb0a6ed3312984d45f9e840df570dd10702185b1629e0447",
+    "proof/ready-delivery-scheduler/vectors.rs": "98024a379f4ac35625077921994e6bb05ad998ef4d49a2cdef473d075c8679f8"
+  },
+  "parent_sha256": {
+    "proof/streaming-fifo-scheduler/evidence.json": "19f17c6290d6644f1e462f72484e5fe2ff28cedc014e87a241c6baa4e5616552"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "scope": {
+    "domain": "Two buffered original worker answers; FIFO service, public-owner priority inside each ready pair, forced sibling drain.",
+    "native_hidden_service_order": null,
+    "production_probability": null
+  },
+  "semantic_controls": {
+    "compare_first_owner_twice": {
+      "checked_method": "choose_public",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "fabricate_quota_stop": {
+      "checked_method": "advance",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "forget_owed_sibling": {
+      "checked_method": "action",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "retain_delivered_sibling": {
+      "checked_method": "send",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "reverse_public_owner_priority": {
+      "checked_method": "prefer_old",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "treat_inflight_as_available": {
+      "checked_method": "action",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    },
+    "undercharge_new_release": {
+      "checked_method": "step_laws",
+      "failed_obligations": [
+        "postcondition not satisfied"
+      ]
+    }
+  },
+  "source_revision": "8030c8c7085fbc23567a19212f47c1f01f364c4b",
+  "staged_entry_sha256": "126c5331e61116a29a5d52e69ff51174143fd27e59e94a7ec9cca233b54cd04f",
+  "strict_including_dependencies": 352,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+  "capstone_package_version": "5.0.9",
+  "actual_x86_mappings": 2,
+  "live_breakpoint_execution": false,
+  "unique_prompt_destinations": 4,
+  "unique_completion_destination": "0x1ca90a",
+  "stopped_prefixes": 12,
+  "crossed_process_cases": 12,
+  "positive_interleavings": 6,
+  "negative_controls": [
+    "different process lifetime, pid, thread or socket",
+    "wrong trap cause or non-relocated PC",
+    "completion before acceptance",
+    "duplicate prompt or completion",
+    "receipt-branch condition PC",
+    "wrong executable mapping, policy or client"
+  ],
+  "inputs_sha256": {
+    "proof/padded-x86-nitro/nitro-client-x86.xz": "cc049027d3b2ebbadce6f475382e5c89a2b39326d9b8c89452ee3eae735e5c1d",
+    "proof/padded-x86-nitro/native-write-dispatch-evidence.json": "e97b8e7a01270b7cf1f4906b8007e317754844adf55ea2452dfc6fa4afc0ccbd",
+    "proof/padded-x86-nitro/prompt-acceptance-cut-evidence.json": "c955c24c3fa1f4912ccf7ecfaf4fd7fa418d95b60d4d230b79bb364d4dd8c087",
+    "proof/padded-client-completion-native/evidence.json": "21a8ad307403cb9d989a651f45233ee1bc628a2b3bfd5d77bef89b1848e81cef",
+    "proof/padded-native-v2-event-source/event_source.py": "85274a78dd85ea2396a0b397acbe8b71e658e9d4af4adeaed3c8cf1c082b49a0",
+    "proof/padded-native-v2-event-source/check.py": "c6300d95a5195abbb815d2df3c20f1fb1df2fd54889ddd0d33cca6d58ebc4377",
+    "proof/padded-x86-nitro/prompt_acceptance_cut.py": "b22f98b47f0078dfff8748bf1841f25086961a94c666a1823c3cf8aef87266ab",
+    "proof/padded-client-completion-native/check.py": "e283acb17cab6b9f647a7817063c392e167d6c40b26a01bf165ac3570e7fdf59",
+    "proof/padded-x86-nitro/native-write-dispatch-1/maps-and-socket.json": "b964a9ab126e154c2a04c46e672b1e8382c33452b6008155cde3de533978fb48",
+    "proof/padded-x86-nitro/native-write-dispatch-2/maps-and-socket.json": "fafa1509412e17ec9d38a870639eb7736fa1dab0d4d143e0c755fa66187f6ecb"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "arm_trees_sha256": {
+    "committed_application": "42619c1bf7b448704a03935dd444d53815b44b854c5b8fdc2d583369f50a91af",
+    "owned_application": "9d89c8ad12c87d08f6e8ad0906114e50a8fadae351d4bc09ad2431eb70d3730f"
+  },
+  "campaign": {
+    "eligible_body_lengths": 93,
+    "fixed_full_header_words_by_socket": [
+      5,
+      0
+    ],
+    "observer_expected_body_length": 5,
+    "public_slot": 0,
+    "request_tokens_per_socket": [
+      1,
+      1
+    ],
+    "response_cap": 61440,
+    "token_ceiling": 1
+  },
+  "disabled_calls_with_zero_queries": 12,
+  "executions": [
+    "expected_body=5 quiet=false full_word=false selected_accepts=true:false cancelled_accepts=false:false",
+    "quiet=false selected_operands=15:10 cancelled_operands=10:10 selected_headers=[0, 0, 0, 31]:[0, 0, 0, 26] records_per_arm=2",
+    "expected_body=5 quiet=true full_word=false selected_accepts=false:false cancelled_accepts=false:false",
+    "quiet=true selected_operands=15:10 cancelled_operands=10:10 selected_headers=[]:[] records_per_arm=1",
+    "expected_body=5 quiet=false full_word=true selected_accepts=true:true cancelled_accepts=false:false",
+    "fixed_words=[5,0] eligible=93 selected_operands=15:15 selected_headers=[0, 0, 0, 31]:[0, 0, 0, 31] equal_complete_frames=2 equal_receipts=2 equal_private_records=2",
+    "One-token policy rounds passed on both selected Qwen dispatchers"
+  ],
+  "fixture": "Three independent two-socket schedules per arm with the selected worker, Snow, and addressed private recipients. The local game adapter returns Quiet on the designated admitted Response in the second schedule. The last schedule fixes both words before starting either arm.",
+  "generated_sha256": {
+    "main.rs": "e39fb0f0c2c62fd370a683bafc6803d9f08f6bdc43b83a5c60b5e9200b3c86ac",
+    "profiled_comparison_arm.rs": "2a523ecb0637f9c8d00a6802891328e733defc51faee5f7cf786257e7c379625",
+    "profiled_real_arm.rs": "22d71f614121be6339a1fde5fe876627bc723813dcf6724460e89c4ab54472bc",
+    "profiled_sessions.rs": "6a1acfe7346ac14b547f83dbecca702026faf77c6f3431325c4bb4f92001683e"
+  },
+  "profiled_sessions_sha256": "31d65eaad633d0d09ffe6605f15880f392a264e88594596cc59d4d96195cea7a",
+  "registry_packages": 38,
+  "registry_sha256": "db3b27088a2cf2ea08d7017813e0c110fe62862a8cd11eff693cb65c6bc8d100",
+  "request_id_hex": "0000000000000000",
+  "schema": "selected-one-token-local-policy-rounds/v3",
+  "selected_model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "socket_to_context": [
+    1,
+    0
+  ],
+  "source_sha256": {
+    "buckets.rs": "a6871f2ed1fc06b32df88dc22af3baec8fd4078687586bc195dad9cb649dc831",
+    "coins.rs": "f89e890f84b9483a542c5c033940187a9d9cd7a6d483140439f9ffefb214665f",
+    "full_record.rs": "10f2ce8569816c394044cac9479bf216c0fa63655630c952b119f73e0374649e",
+    "header_test.rs": "3c3b4be53b9a71b7b1126d08b308e2f55c34f2aa85201e7b4384ff036adf7f29",
+    "local.py": "b453072f29d480c8dd4dbe9f0967ef28507a3919ff7768b999b9d19e53953955",
+    "local_rounds.rs.in": "0b768fa1cae1d4e2f1381d964f04a274cae6e7d0ea5fa8401c29098307b8171c",
+    "local_sessions.rs.in": "6a1acfe7346ac14b547f83dbecca702026faf77c6f3431325c4bb4f92001683e",
+    "policy.rs": "ad7306e8105b244d32994e0737717a564c7027bfe6147cd815888acf989b081a",
+    "singleton.rs": "1dd42792315024c3799dbe6d6508a2d7e9f1f446d3fa1b3b7ad259bb4de24ec6"
+  }
+}

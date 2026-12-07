@@ -1,0 +1,75 @@
+{
+  "architecture": "aarch64",
+  "rows": 1024,
+  "columns": 1024,
+  "iterations": 100,
+  "measurements": [
+    {
+      "format": "native",
+      "bit_identical": true,
+      "baseline_ms": [
+        11.664958,
+        8.393084,
+        7.804709,
+        7.3461669999999994,
+        7.267125
+      ],
+      "verified_ms": [
+        10.21275,
+        9.1295,
+        7.9531670000000005,
+        7.316875,
+        7.61325
+      ],
+      "median_ratio": 1.0190215932458213
+    },
+    {
+      "format": "little_endian",
+      "bit_identical": true,
+      "baseline_ms": [
+        7.094792,
+        7.09375,
+        7.307708000000001,
+        7.110667,
+        7.1855
+      ],
+      "verified_ms": [
+        7.259042,
+        7.576166,
+        7.277083,
+        7.44475,
+        7.296375
+      ],
+      "median_ratio": 1.0261168185769352
+    },
+    {
+      "format": "bfloat16",
+      "bit_identical": true,
+      "baseline_ms": [
+        13.151166,
+        13.345834,
+        13.154375,
+        13.135582999999999,
+        13.263
+      ],
+      "verified_ms": [
+        13.151833,
+        13.089542,
+        13.171792,
+        13.121832999999999,
+        13.135416000000001
+      ],
+      "median_ratio": 0.9985587304603982
+    }
+  ],
+  "command": "cargo run --offline --locked --release --example weights_bench",
+  "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "scope": "Public generated fixtures; one host; timing measurements do not prove runtime bounds or side-channel security.",
+  "source_state": "Workspace snapshot including preexisting optional-embedding edits; benchmark built with default features.",
+  "source_sha256": {
+    "examples/weights_bench.rs": "62d7816cdcb192ee61937b995f10597905cc1181a02049d9e1cf4f9803e587e4",
+    "src/weights.rs": "d047851ee4feea44cc409b0e2559d8b9283f28a82344a5160a923eca0d62f7bc",
+    "src/native_float.rs": "8e4a9dce5f86a80e9d8001023859d31d4ddf1123e8f02cd7470f7c2387927dfa",
+    "Cargo.lock": "636c653c5776257ff4ddee3908077556b2b3c25c1ce7233d045c9031af7473e2"
+  }
+}

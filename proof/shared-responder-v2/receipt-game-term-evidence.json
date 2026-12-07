@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "e6edb422a065bd7d59a452110c1b200104b74d87418eb3e5113a3ff18ec538f5",
+  "arguments": [
+    "counter_rcvd",
+    "ciphertext_data_rcvd"
+  ],
+  "cases_sha256": {
+    "false": "66195496f7502efb38482573e641461f12dd4f7cce37089a44adf09f8d93d55e",
+    "random": "72e3961dfb345b2c94e41c8d7f5074c764626fd4c071b6f777c7ede94a3d94f0",
+    "true": "d83eed694ac2858a059e4d12a7a629e1dc4005d10ff200e58718510f6f2c1bb1"
+  },
+  "computational_bounds_and_costs_sha256": "968ac1fdf638322cb1f550c83ff381c4dc9899f5339d650486909623107e5122",
+  "cryptoverif": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub",
+  "digest_sort": "bitstring -> bitstring",
+  "exact_verdict": "RESULT Proved forall observed, plaintext, ciphertext, tag2, payload2, tag1, payload1, prologue: bitstring, counter: counter_t, recv_key, send_key: key_t, point2, point1, pk: G_t; event(issued_receipt(pk, prologue, point1, payload1, tag1, point2, payload2, tag2, send_key, recv_key, counter, ciphertext, plaintext, observed)) ==> (event(rcvd_msg_initiator(pk, prologue, point1, payload1, tag1, point2, payload2, tag2, send_key, recv_key, counter, ciphertext, plaintext)) && (dec(ciphertext, empty_bitstring, recv_key, counter_to_nonce(counter)) = injbot(plaintext)) && (counter = counter_0) && (observed = packet_frame(receipt_digest(ciphertext))))",
+  "generated_source_sha256": "0a33f4bb6726249fba56023d0e78a83dd43ba5962bacfe890db40c7301bdce98",
+  "input_channel": "c_N_init_recv",
+  "inputs_sha256": {
+    "check_issued_membership.py": "6426ba62519d2ef7e2cf8b471ecc74c41c0e5d02faf93da22534159264626106",
+    "check_issued_terms.py": "65fbebdea5ea7921732b0af92205200896ffbbdbecbc3ac91a809d02ed4098af",
+    "check_receipt_game_term.py": "e6566ff6bf68430cb5d39a3f2f8d6a1acd647fbd90fb2e08f1934d0d9608bbe9",
+    "issued-membership-evidence.json": "dd2939711d395d9d10eb59d5a3f811cb4feb9c5f36f04ac55e31137dad1ebceb",
+    "issued_game.py": "deae33880e93b0ec6a0a42fd7d6ea6246f6034a70d5787aef9252ce59dd87990",
+    "receipt_game_term.rs.in": "169b8fb039993318a99728c859dc216a370faa3b6728bf7533fa3729663155f6",
+    "reify.py": "624e1aa86061f5468ccd95a35c69d392a51da8da315e0449e71b567eccb5f406",
+    "stage_receipt_game_term.py": "3774bdaec6c1dd2f728fc5ce926186fdb89a64c743c519a899eff5326668c431"
+  },
+  "interpretation": "C::digest over the received ciphertext body; frame uses BE32 length",
+  "issued_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "issued_parent_sha256": "bf761c1107fa20f700300c7ed8c758322f34502c604937d9d189196a507e9f47",
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "output_channel": "c_client_receipt",
+  "output_term": "packet_frame(receipt_digest(ciphertext_data_rcvd))",
+  "prior_bound_names": [
+    "bit_secrecy",
+    "initiator_receives",
+    "receipt",
+    "responder_receives"
+  ],
+  "query": "query pk:G_t, prologue:bitstring, point1:G_t, payload1:bitstring, tag1:bitstring, point2:G_t, payload2:bitstring, tag2:bitstring, send_key:key_t, recv_key:key_t, counter:counter_t, ciphertext:bitstring, plaintext:bitstring, observed:bitstring;\nevent(issued_receipt(pk, prologue, point1, payload1, tag1, point2, payload2, tag2, send_key, recv_key, counter, ciphertext, plaintext, observed)) ==> event(rcvd_msg_initiator(pk, prologue, point1, payload1, tag1, point2, payload2, tag2, send_key, recv_key, counter, ciphertext, plaintext)) && dec(ciphertext, empty_bitstring, recv_key, counter_to_nonce(counter)) = injbot(plaintext) && counter = counter_0 && observed = packet_frame(receipt_digest(ciphertext)).",
+  "receive_counter_table_key": [
+    "(context,is_initiator,i_N_init_parties)",
+    "counter_rcvd"
+  ],
+  "schema": "issued-initiator-receipt-rule-v1",
+  "tool_sha256": "efef09779b2d080aa362cfc177ac668abbb0b1b94daa25eef8c826df737a4764"
+}

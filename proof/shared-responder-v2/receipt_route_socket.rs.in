@@ -1,0 +1,20 @@
+verus! {
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute> Sockets<'p,C,G,R> {
+    /// All fields are public handshake data from this socket's checked approval and returned flights.
+    pub fn checked_route(&self,id:usize)->(r:Option<(Endpoint,confined_boundary::handshake::Session,Flight)>)
+        requires self.valid(),
+        ensures r.is_some()==(id<self.slots().len() && self.slots()[id as int].view().phase==Phase::Connected),
+            r matches Some((ep,session,first)) ==> ({
+                let s=self.slots()[id as int];let d=self.clients().approvals()[ep.attempt as int];
+                &&& s.binding().attempt==Some(ep.attempt) && ep.attempt<self.clients().approvals().len() && d.valid::<C>()
+                &&& ep.context==d.source().context && (ep.request,ep.response)==(d.accepted.max_request,d.accepted.max_response)
+                &&& ep.model==d.accepted.deployment@[1] && ep.second@==s.view().input && first==s.view().first
+                &&& session==confined_boundary::handshake::Session{key:d.accepted.key,binding:d.accepted.binding}
+            }),
+    {
+        let ep=self.connected(id)?;let s=&self.sockets[id];
+        assert(bound(s.view(),s.binding(),self.clients().approvals(),self.clients().log()));
+        Some((ep,s.session.unwrap(),s.stream.sent_first()))
+    }
+}
+}

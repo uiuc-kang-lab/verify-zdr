@@ -1,0 +1,444 @@
+mod issuer_game_test {
+    use super::*;
+    use confined_boundary::noise_nk::{Primitives as _, Secret as _};
+    use std::cell::Cell;
+    use APP_CRATE::source_join as source;
+
+    pub(super) struct Issuer {
+        pub(super) attempts: Rc<Cell<usize>>,
+        pub(super) accept: bool,
+    }
+    impl EvidenceProvider for Issuer {
+        fn evidence(&mut self, b: [u8; 32]) -> Result<Vec<u8>, channel::Error> {
+            self.attempts.set(self.attempts.get() + 1);
+            if self.accept {
+                Ok(b.to_vec())
+            } else {
+                Err(channel::Error::Evidence)
+            }
+        }
+    }
+    // The test derives both transport keys from the simulated corrupt peer's fixed client coins.
+    pub(super) fn client_keys(
+        key: &[u8; 32],
+        first: &[u8; 48],
+        second: &[u8; 48],
+    ) -> ([u8; 32], [u8; 32]) {
+        let mut p = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+        let e = p.import(&[39u8; 32]);
+        assert_eq!(p.public(&e), first[..32]);
+        let es = p.dh(&e, key).unwrap();
+        let ee = p.dh(&e, second[..32].try_into().unwrap()).unwrap();
+        let init = p.import(&noise_nk::protocol_name());
+        let (ck, _) = noise_nk::hkdf(&mut p, &init, es.bytes());
+        let (ck, _) = noise_nk::hkdf(&mut p, &ck, ee.bytes());
+        let (receive, send) = noise_nk::hkdf(&mut p, &ck, &[]);
+        (*receive.bytes(), *send.bytes())
+    }
+    pub(super) struct Wire {
+        pub(super) bytes: Vec<u8>,
+        pub(super) cutoff: Option<usize>,
+        pub(super) fail_full: Option<usize>,
+        pub(super) flush: bool,
+        pub(super) completed: usize,
+    }
+    impl Default for Wire {
+        fn default() -> Self {
+            Self {
+                bytes: Vec::new(),
+                cutoff: None,
+                fail_full: None,
+                flush: true,
+                completed: 0,
+            }
+        }
+    }
+    impl source::Host for Wire {
+        fn write(&mut self, b: &[u8]) -> (usize, bool) {
+            let n = self
+                .cutoff
+                .map(|n| n.saturating_sub(self.bytes.len()))
+                .unwrap_or(usize::MAX)
+                .min(b.len());
+            self.bytes.extend_from_slice(&b[..n]);
+            (n, n == b.len() && self.fail_full != Some(self.bytes.len()))
+        }
+        fn flush(&mut self) -> bool {
+            self.completed += 1;
+            self.flush
+        }
+    }
+    pub(super) struct ReceiptDigest;
+    impl external_continuation::application_lane::Digest for ReceiptDigest {
+        fn digest(b: &[u8]) -> [u8; 32] {
+            Sha256::digest(b).into()
+        }
+    }
+    pub(super) fn open_response(key: &[u8; 32], ciphertext: &[u8]) -> Vec<u8> {
+        let mut p = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+        let tx = p.import(key);
+        let mut plain = vec![0; ciphertext.len() - 16];
+        assert_eq!(
+            p.open(&tx, 0, &[], ciphertext, &mut plain),
+            Some(plain.len())
+        );
+        plain
+    }
+}
+
+pub fn single_origin(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use self::issuer_game_test::{client_keys, open_response, Issuer, ReceiptDigest, Wire};
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use external_continuation::application_frame::{ReadStatus, Transfer, WriteStatus};
+    use std::cell::Cell;
+    use APP_CRATE::{source_join as source, Handoff};
+    struct Private(Rc<Cell<usize>>);
+    impl Handler for Private {
+        fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+            assert_eq!(body, b"hello");
+            self.0.set(self.0.get() + 1);
+            out[..3].copy_from_slice(b"own");
+            Completion::Complete(3)
+        }
+    }
+    struct Release(Rc<Cell<usize>>, usize);
+    impl source::Split for Release {
+        fn external(
+            &mut self,
+            ctx: usize,
+            key: &[u8; 32],
+            first: &[u8; 48],
+            second: &[u8; 48],
+        ) -> Status {
+            assert_eq!(ctx, 0);
+            self.0.set(self.0.get() + 1);
+            if self.1 == 57 {
+                return Status::Ok;
+            }
+            let (rx, tx) = client_keys(key, first, second);
+            if self.1 == 55 {
+                Status::Leak(tx, rx)
+            } else {
+                Status::Leak(rx, tx)
+            }
+        }
+    }
+    type App<'p, 's, 'm, 'w> = APP_CRATE::Sessions<
+        'p,
+        Check,
+        source::Port<channel::ServerPrimitives<'s, Issuer>, noise::Primitives, Private, Release>,
+        Selected<'m, 'w>,
+        Echo,
+        Mail,
+    >;
+    for case in 0..=60 {
+        let count = Rc::new(Cell::new(0));
+        let submits = Rc::new(Cell::new(0));
+        let releases = Rc::new(Cell::new(0));
+        let mut issuer = Issuer {
+            attempts: count.clone(),
+            accept: true,
+        };
+        let provider = channel::server_primitives(&mut issuer, Box::new(DefaultResolver)).unwrap();
+        let service = measured::provision(provider, *d, 256, 256);
+        let mut run = source::create(vec![false, true], Release(releases.clone(), case), |port| {
+            App::new(
+                port,
+                Selected::new(*d, model),
+                Echo {
+                    calls: Default::default(),
+                    synthetic: None,
+                },
+                1,
+                0, /*prediction*/
+            )
+        });
+        let mut offer = Wire {
+            cutoff: if case == 56 { Some(7) } else { None },
+            ..Wire::default()
+        };
+        let admitted = run.issue(
+            1,
+            service,
+            noise::Primitives::new(Box::new(Coins(39))).unwrap(),
+            Private(submits.clone()),
+            [25; 32],
+            &mut offer,
+        );
+        assert_eq!(count.get(), 1);
+        assert_eq!(releases.get(), 0);
+        if case == 56 {
+            assert!(admitted.is_none());
+            assert_eq!(offer.bytes.len(), 7);
+            assert!(run.claim(0).is_none());
+            continue;
+        }
+        let (slot, peer) = admitted.unwrap();
+        assert!(run.claim(slot).is_none());
+        assert_eq!(offer.completed, 1);
+        assert_eq!(
+            offer.bytes[..4],
+            ((offer.bytes.len() - 4) as u32).to_be_bytes()
+        );
+        let o = confined_boundary::offer::decode(&offer.bytes[4..]).unwrap();
+        let (key, binding) = (o.key, o.evidence.try_into().unwrap());
+        let mut first = [0u8; 48];
+        let client = owned::begin(peer, key, binding, &mut first).unwrap();
+        let mut second = Wire {
+            cutoff: if case < 52 { Some(case) } else { None },
+            fail_full: match case {
+                59 => Some(4),
+                60 => Some(52),
+                _ => None,
+            },
+            flush: case != 52,
+            ..Wire::default()
+        };
+        if case == 58 {
+            first[47] ^= 1;
+        }
+        let published = run.peer(slot, first, &mut second);
+        let before_retry = second.bytes.len();
+        assert!(!run.peer(slot, first, &mut second));
+        assert_eq!(before_retry, second.bytes.len());
+        if case == 57 || case == 58 {
+            assert!(!published && run.claim(slot).is_none());
+            assert_eq!(releases.get(), usize::from(case == 57));
+            assert_eq!(submits.get(), 0);
+            assert_eq!(second.bytes.len(), if case == 57 { 52 } else { 0 });
+            continue;
+        }
+        assert_eq!(releases.get(), 1);
+        assert_eq!(count.get(), 1);
+        if case <= 52 || case >= 59 {
+            assert!(!published && run.claim(slot).is_none());
+            assert_eq!(
+                second.bytes.len(),
+                match case {
+                    59 => 4,
+                    60 => 52,
+                    _ => case,
+                }
+            );
+            assert_eq!(second.completed, usize::from(case == 52));
+            assert_eq!(submits.get(), 0);
+            continue;
+        }
+        assert!(published);
+        let body: [u8; 48] = second.bytes[4..].try_into().unwrap();
+        assert_eq!(second.bytes.len(), 52);
+        assert_eq!(second.completed, 1);
+        let ticket = owned::register(client, body, *b"owner-id", b"hello").unwrap();
+        let wire = frame(ticket.ciphertext());
+        let Some(Handoff::Registered(mut socket)) = run.claim(slot) else {
+            panic!("missing registered handoff")
+        };
+        assert!(run.claim(slot).is_none());
+        let mut pos = 0;
+        while let ReadStatus::Need(n) = socket.read_status() {
+            let n = n.min(5);
+            assert!(socket.read(Transfer::Progress(&wire[pos..pos + n])));
+            pos += n;
+        }
+        assert_eq!(pos, wire.len());
+        let reply = socket
+            .answer(
+                noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                ticket,
+            )
+            .0;
+        if case == 55 {
+            assert!(reply.is_none());
+            assert_eq!(submits.get(), 0);
+            continue;
+        }
+        let mut writer = reply.unwrap();
+        let mut bytes = Vec::new();
+        while writer.status() == WriteStatus::Pending {
+            let n = writer.pending().len().min(7);
+            bytes.extend(writer.advance(Transfer::Progress(n)));
+        }
+        let mut receipt = writer.finish(true).unwrap();
+        let (_, tx) = client_keys(&key, &first, &body);
+        let ct = &bytes[4..];
+        let plain = open_response(&tx, ct);
+        assert_eq!(plain, b"\x02owner-id\x00own");
+        let mut digest: [u8; 32] = Sha256::digest(ct).into();
+        if case == 54 {
+            digest[0] ^= 1;
+        }
+        assert!(receipt.read(Transfer::Progress(&32u32.to_be_bytes())));
+        assert!(receipt.read(Transfer::Progress(&digest)));
+        assert_eq!(receipt.accept::<ReceiptDigest>(), case != 54);
+        assert_eq!(submits.get(), 1);
+    }
+}
+
+pub fn interleaved_issuers(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use confined_boundary::effects::measured_prelude::{self as measured, owned};
+    use external_continuation::application_frame::{ReadStatus, Transfer, WriteStatus};
+    use std::cell::Cell;
+    use APP_CRATE::{source_join as source, Handoff};
+
+    use self::issuer_game_test::{client_keys, open_response, Issuer, ReceiptDigest, Wire};
+    struct Worker {
+        tag: u8,
+        log: Rc<RefCell<Vec<u8>>>,
+    }
+    impl Handler for Worker {
+        fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+            assert_eq!(body, b"owner body");
+            self.log.borrow_mut().push(self.tag);
+            out[0] = self.tag;
+            Completion::Complete(1)
+        }
+    }
+    struct Release(Rc<RefCell<Vec<usize>>>);
+    impl source::Split for Release {
+        fn external(
+            &mut self,
+            ctx: usize,
+            key: &[u8; 32],
+            first: &[u8; 48],
+            second: &[u8; 48],
+        ) -> Status {
+            self.0.borrow_mut().push(ctx);
+            let (rx, tx) = client_keys(key, first, second);
+            Status::Leak(rx, tx)
+        }
+    }
+    type App<'p, 's, 'm, 'w> = APP_CRATE::Sessions<
+        'p,
+        Check,
+        source::Port<channel::ServerPrimitives<'s, Issuer>, noise::Primitives, Worker, Release>,
+        Selected<'m, 'w>,
+        Echo,
+        Mail,
+    >;
+
+    let counts = Rc::new(Cell::new(0));
+    let accepted = Rc::new(RefCell::new(vec![]));
+    let handled = Rc::new(RefCell::new(vec![]));
+    let mut issuers = [
+        Issuer {
+            attempts: counts.clone(),
+            accept: false,
+        },
+        Issuer {
+            attempts: counts.clone(),
+            accept: true,
+        },
+        Issuer {
+            attempts: counts.clone(),
+            accept: true,
+        },
+    ];
+    let mut joined = source::create(vec![false, true], Release(accepted.clone()), |port| {
+        App::new(
+            port,
+            Selected::new(*d, model),
+            Echo {
+                calls: Default::default(),
+                synthetic: None,
+            },
+            3,
+            0, /*prediction*/
+        )
+    });
+    let mut attempts = Vec::new();
+    let mut offers = Vec::new();
+    let mut firsts = Vec::new();
+    for (ctx, issuer) in issuers.iter_mut().enumerate() {
+        let mut wire = Wire::default();
+        let server = channel::server_primitives(issuer, Box::new(Coins(79))).unwrap();
+        let service = measured::provision(server, *d, 256, 256);
+        let peer = noise::Primitives::new(Box::new(Coins(39))).unwrap();
+        let tag = (10 + ctx) as u8;
+        let result = joined.issue(
+            1,
+            service,
+            peer,
+            Worker {
+                tag,
+                log: handled.clone(),
+            },
+            [25; 32],
+            &mut wire,
+        );
+        assert_eq!(counts.get(), ctx + 1);
+        assert!(accepted.borrow().is_empty());
+        if ctx == 0 {
+            assert!(result.is_none() && wire.bytes.is_empty() && wire.completed == 0);
+            assert!(joined.claim(0).is_none());
+            continue;
+        }
+        let (slot, peer) = result.unwrap();
+        assert_eq!(slot, ctx - 1);
+        assert_eq!(wire.completed, 1);
+        assert!(joined.claim(slot).is_none());
+        let o = confined_boundary::offer::decode(&wire.bytes[4..]).unwrap();
+        let key = o.key;
+        let mut first = [0u8; 48];
+        let pending = owned::begin(peer, key, o.evidence.try_into().unwrap(), &mut first).unwrap();
+        offers.push(wire.bytes);
+        firsts.push(first);
+        attempts.push((slot, pending, key, first, tag));
+    }
+    assert_eq!(offers[0], offers[1]);
+    assert_eq!(firsts[0], firsts[1]);
+    let mut peers = vec![];
+    let mut seconds = vec![];
+    let mut requests = vec![];
+    for (slot, pending, key, first, tag) in attempts.into_iter().rev() {
+        let mut wire = Wire::default();
+        assert!(joined.peer(slot, first, &mut wire));
+        assert_eq!(wire.completed, 1);
+        assert_eq!(&wire.bytes[..4], &[0, 0, 0, 48]);
+        let second: [u8; 48] = wire.bytes[4..].try_into().unwrap();
+        let ticket = owned::register(pending, second, *b"owner-id", b"owner body").unwrap();
+        requests.push(ticket.ciphertext().to_vec());
+        seconds.push(second);
+        peers.push((slot, ticket, client_keys(&key, &first, &second).1, tag));
+    }
+    assert_eq!(seconds[0], seconds[1]);
+    assert_eq!(requests[0], requests[1]);
+    assert_eq!(accepted.borrow().as_slice(), &[2, 1]);
+    // Both workers are connected before either claim. Consume the later-issued slot first.
+    for (slot, ticket, tx, expected) in peers {
+        let Some(Handoff::Registered(mut socket)) = joined.claim(slot) else {
+            panic!("missing worker for {slot}")
+        };
+        assert!(joined.claim(slot).is_none());
+        let input = frame(ticket.ciphertext());
+        let mut at = 0;
+        while let ReadStatus::Need(n) = socket.read_status() {
+            let n = n.min(5);
+            assert!(socket.read(Transfer::Progress(&input[at..at + n])));
+            at += n;
+        }
+        assert_eq!(at, input.len());
+        let mut writer = socket
+            .answer(
+                noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                ticket,
+            )
+            .0
+            .unwrap();
+        let mut bytes = vec![];
+        while writer.status() == WriteStatus::Pending {
+            let n = writer.pending().len().min(6);
+            bytes.extend(writer.advance(Transfer::Progress(n)));
+        }
+        let mut receipt = writer.finish(true).unwrap();
+        let ct = &bytes[4..];
+        let result = open_response(&tx, ct);
+        assert_eq!(result, [b"\x02owner-id\0".as_slice(), &[expected]].concat());
+        let digest: [u8; 32] = Sha256::digest(ct).into();
+        for part in [&32u32.to_be_bytes()[..], &digest] {
+            assert!(receipt.read(Transfer::Progress(part)));
+        }
+        assert!(receipt.accept::<ReceiptDigest>());
+    }
+    assert_eq!(counts.get(), 3);
+    assert_eq!(handled.borrow().as_slice(), &[12, 11]);
+}

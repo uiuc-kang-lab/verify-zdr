@@ -1,0 +1,166 @@
+{
+  "bounds": {
+    "admission_scans": "R*(R-1)/2 + refused_scans",
+    "decision_owner_reads_upper": "D + owed",
+    "mark_appends": "R + I + S + D",
+    "polls": "I + D + W",
+    "prior_slots_per_vector": "N*(N-1)/2",
+    "refused_scans_upper": "F*R",
+    "row_appends": "R"
+  },
+  "charged_ports": [
+    "c_N_init_recv",
+    "c_N_init_send_config",
+    "c_N_resp_recv",
+    "c_N_resp_send_config",
+    "c_config_initiator",
+    "c_init2resp_recv",
+    "c_resp2init_recv"
+  ],
+  "erasure_controls": [
+    "extra_unbilled_row_access",
+    "replace_second_public_owner"
+  ],
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "host_vectors": {
+    "archive_public_span": {
+      "first_sendall_groups": 36,
+      "first_wire_bytes_per_service": [
+        52,
+        52
+      ],
+      "fixtures": [
+        "max/honest",
+        "cortex-a53/honest"
+      ],
+      "public_span_events": [
+        [
+          19,
+          "last_first_write",
+          1
+        ],
+        [
+          37,
+          "last_first_write",
+          0
+        ],
+        [
+          38,
+          "read_second",
+          0
+        ],
+        [
+          39,
+          "read_second",
+          1
+        ]
+      ]
+    },
+    "runs": [
+      {
+        "case": "archived_pair",
+        "choice_owner_reads": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "marks": 12,
+        "prior_slots": [
+          3,
+          66
+        ],
+        "rows": 3,
+        "scan_rows": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "waits": 14
+      },
+      {
+        "case": "blocked",
+        "choice_owner_reads_at_cut": 0,
+        "inflight_at_cut": 1,
+        "latest_refused_scan": 2,
+        "retained_at_cut": [
+          2,
+          6
+        ],
+        "waits_at_cut": 37
+      },
+      {
+        "accepted": 32,
+        "accepted_scans": 496,
+        "case": "unserved_backlog",
+        "marks": 32,
+        "refused": 17,
+        "refused_scans": 544,
+        "rows": 32
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "proof/ready-policy-cost/README.md": "3e141a1b2fb1994c58c4d2a0bccc685beb2a005b6f8de78d4d7deda9f15d9cee",
+    "proof/ready-policy-cost/cost_stage.py": "fe0879a4bbed4d4e8aabad5967213fe8c8b769742d30dd3d9ab8bce15ae04769",
+    "proof/ready-policy-cost/growth.rs": "0da21414c4fbc510804acdd72361028864daacfcee10fa8ee47f8c550780bd3d",
+    "proof/ready-policy-cost/ledger.rs": "31aa75babbe64811a217071cd96e5e16e692e1246c41b2a3d6cc043aeea5791b",
+    "proof/ready-policy-cost/replay.py": "41f713ad6c3828c83e53545c8714722d5cea9fa74bbb5627fe32ed85bd655f96",
+    "proof/ready-policy-cost/vectors.rs": "e8accd214ecd281786bd0aaee575a0e50054265225933e233d6d137fad04b39a"
+  },
+  "parent_sha256": {
+    "proof/ready-delivery-scheduler/evidence.json": "5e1e15596451cbbeeae5e49be98e84cb1a7427630e006b303cf2f37b22fd262a"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "scope": {
+    "allocator_copy_bytes": null,
+    "production_probability": null,
+    "relocation_premise": "Each append relocates at most its vector's previous length of existing elements once.",
+    "worker_time": null
+  },
+  "semantic_controls": {
+    "bill_new_element_as_moved": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "observed_push"
+    },
+    "discard_partial_pair_credit": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "last_pair_credit"
+    },
+    "ignore_refused_scan_mass": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "full_admission_bound"
+    },
+    "miss_second_owner_probe": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "cost_choose_public"
+    },
+    "omit_admission_probe": {
+      "diagnostics": [
+        "invariant not satisfied at end of loop body",
+        "postcondition not satisfied"
+      ],
+      "method": "cost_busy"
+    }
+  },
+  "source_revision": "4221dceeafae3c60721821e64b6deb885157fed4",
+  "staged_entry_sha256": "5d1b7b78bd9417a837f01dff124611f6e9186e56c090a884d07358673429b875",
+  "strict_including_dependencies": 384,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

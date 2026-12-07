@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "linked ARM64 SHA256 resolver, reset and hash adapter proof segments",
+  "source_commit": "87c4d7f5ea2b1cd7f28599a1ab19d54c86df413c",
+  "recorded_date": "2026-11-27",
+  "mode": "--hash-dispatch",
+  "whole_application_proved": false,
+  "whole_hash_call_contract_proved": false,
+  "indirect_call_transfers_proved": false,
+  "accepted_replay": {
+    "service_sha256": "d9533e8f5cb17af4d9a3c3b3c18bb5847e57b85b37e3fc247526f99e22fca662",
+    "receipt_local_path": "target/hash-dispatch-verified/receipt.json",
+    "receipt_sha256": "9346181c9a2013c3d16abad8139b3ed8e6d5b7d316c48d1f6574c7a1dba862ca",
+    "proof_log_sha256": "827711a3f87546f2f87a0fb7acb2bfe50b4bfd40d236a1b8b34e4b55c749fa71",
+    "closed_theorem_count": 25,
+    "seconds": 357.532,
+    "new_statement_sha256": {
+      "SHA256_RESOLVER_SELECT": "9174eccd3f95cda30f2cf4e42d2119b6b7df1c4fe867353524f5f8267a73f99e",
+      "SHA256_ALLOCATOR_CALL": "870b0ccbfa2863f73a52828a5face876321823fd2700c26f726d76d2d989d00f",
+      "SHA256_RESOLVER_RETURNS_TABLE": "12988103c7ae0d102882ae2a603ba2d7bcd30c5550984c2a6d2755d0e845aad5",
+      "NSM_HASH_DELEGATE": "539a02fb088d79ae911f03cffe46255870d4f4ba9dcdf41c406824917ba08dfb",
+      "CONSTRUCTOR_REQUESTS_SHA256": "4d86b3fb89f2a813abed2b71b99ff37148b7ade0e6ca593a8faf5a3bac4596e0",
+      "CONSTRUCTOR_CAPTURES_HASH": "373af9c2c6595e780eabdad0d4a35c28f61bf89ec7d7c54ebf0180259f6a784a",
+      "CONSTRUCTOR_STORES_HASH": "65a564c3d154f7533d664fbfd8943594128e957b86eda14ce41ccd033e29387b",
+      "HASH_RESET_CALL_SETUP": "8ef9686eadcb9042dccbf3d629a449ba647f17929174be008ca5f51aa2b09fd3",
+      "HASH_LEFT_INPUT_CALL_SETUP": "e2421f370fd9369537cf0a44ce18f343ef451df8668b052ba003805cc525e6ab",
+      "HASH_RIGHT_INPUT_CALL_SETUP": "2cb4033e230591c7abe6bbab26ae8ae5856fba73900536e940edcd9e44de4bd1",
+      "HASH_RESULT_CALL_SETUP": "06af27358adf9e1ef4d68e266c5373d782abfd91df79150488946ed8be41458b",
+      "HASH_RETURN_FRAME": "83c4f39621b379664615eeed36d00cef9870337aa47ce4a7798d50fad8467ad3",
+      "SHA256_RESET_SUBROUTINE": "5443665e3786563069a6b5ace30b883b13aed7107190b0355653e6b8285c4ab7"
+    },
+    "prior_caller_and_helper_theorems_replayed": [
+      "CLEAR_BYTES_SUBROUTINE_CORRECT",
+      "CLEAR_BYTES_SUBROUTINE_SAFE",
+      "NOISE_WIPE_SUBROUTINE_CORRECT",
+      "NOISE_WIPE_SUBROUTINE_SAFE",
+      "HMAC_FIRST_HASH_CALL",
+      "HMAC_SECOND_HASH_CALL",
+      "HMAC_INNER_WIPE_CALL",
+      "HMAC_OUTER_WIPE_CALL",
+      "HMAC_EPILOGUE_ACCESSES",
+      "HMAC_INNER_WIPE_ZERO",
+      "HMAC_OUTER_WIPE_ZERO",
+      "HMAC_POSTHASH_PADS_ZERO"
+    ],
+    "table_address": "0xbadc28",
+    "concrete_targets": {
+      "nsm": "0xb12e70",
+      "resolver": "0xb41264",
+      "reset": "0xb420c4",
+      "input": "0xb41fe8",
+      "result": "0xb420e8"
+    }
+  },
+  "supplemental_validation": {
+    "native_checker_tests": 49,
+    "release_gate_unit_tests": 23,
+    "inventory_negative_fixtures_rejected": 7,
+    "release_channel_and_crypto_erasure_tests": 24,
+    "release_runtime_log_sha256": "b99dc5b48165224bdd304e26215ac82062cfd51c0d2efca53d7f092b65c5ff74",
+    "development_mutation": "At adapter +88, MOV X1,X20 was replaced with MOV X1,X22 in both the asserted words and supplied code. HOL left the right-input pointer postcondition unproved.",
+    "full_release_gate": false,
+    "nitro_hardware": false
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "selected_client_source": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "replay": "Fresh six-class AArch64 Base kernel replay of the selected X25519 operation and complete geometry witness. Independently checked selected Snow entry, full arithmetic, ABI, copy and bytewise wipe on the same six-class machine model.",
+  "repository_inputs": {
+    "experiments/static-sha256/check_client_x25519.py": "ef8cb706b90a9176772293683188f66368728f23942c981c7dc45795efff60c0",
+    "experiments/static-sha256/check_client_snow_dh.py": "afd8feba32faa007ffa4a60afaa89df6ebce1ddffd41baba9663c56179b2c32b",
+    "experiments/static-sha256/client_curve_calls.py": "63164690af9c814bbd8850dee52c9b9a8969f0376ef14fafff6c13025c2a9152",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "experiments/static-sha256/arm-model/lock.json": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+    "experiments/static-sha256/arm-model/candidate-aarch64.patch": "4f665ab2a99fddb55cfc5dcf3925e9a2d6fabaaa5c9e10e1fa3dfe86d7652a63",
+    "experiments/static-sha256/integration-layout.json": "ca7622554e355fea50f57aef6ca24e932e4b1a085b392cd11ee592d1cb4e3cd6",
+    "experiments/static-sha256/client-x25519-layout.json": "13aa3986188bf9d3456a5f741d737d9ffca5a34c97fb4858e3dbf171b8740cae",
+    "experiments/static-sha256/client-x25519-relocations.json": "5ba902badd40764fa61e763c098fb01e3bddce43fe9345f4d7cf2b9c41e296d7",
+    "experiments/static-sha256/client-snow-dh-layout.json": "404cfb030ca35233ec6825e20e719e14b7f10512bbd2d658d17e5ed9ebc28403",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3",
+    "experiments/static-sha256/client_snow_dh_layout.ml": "2e2cf02fe0cb40501375f57c04108bb32d2b42cb7033ca515915ea932dab6281",
+    "experiments/static-sha256/client_x25519_layout.ml": "69f8db38cbec6c2ba95f6df3d6eec997e404271468c5bde81795e3b044f63c91",
+    "experiments/static-sha256/cipher_dispatch.ml": "04ce26a0f0be8e856c5aef14adf815014091aad9d65fdf789b7bb1d4a2588de3",
+    "experiments/static-sha256/dalek_peer.ml": "e66fc2e289713b0144683e31af1452d30255b24097e88a6397e0610c8681e8ea",
+    "experiments/static-sha256/dalek_scalar.ml": "b310e427ec34c5397d5c3d809fb12f8152bb15ce3d9eebe3ef945ff2f033c500",
+    "experiments/static-sha256/dalek_field.ml": "b090dc847f4627bbb89676ce0dfd7f9fa39df93aa3f44a82279dc034cc173f18",
+    "experiments/static-sha256/dalek_field_mix.ml": "8f5d86132fcb4692268b331298b32b57820a581d170bc6135896827dd7c7b31f",
+    "experiments/static-sha256/dalek_field_square_diff.ml": "6225a1d8a4cf598ae57d4967a1a5d788ed56e1b3e899058158b8f2ec0c9fb49f",
+    "experiments/static-sha256/dalek_field_square.ml": "d2df4bb11f03f046ab830306f1bcfbd0497eb78abe63fad06431ecd103ad9efc",
+    "experiments/static-sha256/dalek_field_pow2k.ml": "b259861d968ea960f98d3e85fcc9debdf7bd578579cb9b5e51a2e3f31abffa58",
+    "experiments/static-sha256/dalek_field_mul.ml": "d5b979bdb23213c2965245f22ed24f3296aadc70b74674ceeb173f7100434c8a",
+    "experiments/static-sha256/dalek_field_live.ml": "6cbde653de2d6c61550727778e0576895f167e8f016e8601488595bb5e41a812",
+    "experiments/static-sha256/dalek_encode.ml": "5dce1d568f2416e28b2df0a2307edfc336e8b0bb6bbd75279b20c40d827239e2",
+    "experiments/static-sha256/dalek_encode_ladder.ml": "dc57e175a7d3c46ffb7eacc0052bab9f360cbc8e2701f95326683272bbbab820",
+    "experiments/static-sha256/dalek_pow_chain.ml": "cbfd614416a1fbdec8e46bad63c6226f39680c6033e3dadd83cbb39b436a0773",
+    "experiments/static-sha256/dalek_affine_pow.ml": "acc75d950399405d7758e33f09d8d2d6f71076dd36af7ed1686c18033824de91",
+    "experiments/static-sha256/dalek_pow22501_caller.ml": "d739fc05a4674ba369097ab909a499780b54b4e29b01d2bc82cab8a7de308772",
+    "experiments/static-sha256/dalek_affine_caller.ml": "8f0f36a4e8302666b1067dc71e6a91247f569adac97382da9926e0b7521c7b6b",
+    "experiments/static-sha256/dalek_inversion_domain.ml": "ea0f9c3ff28a8885c6fedf95b4f8744bef10f6495fb3ca8976f7940af4d4ba9e",
+    "experiments/static-sha256/dalek_ladder.ml": "7c90b0f3a075f30c5e661f466bd157478c5e1d8d4ad9c46a07fb6f87b001b52a",
+    "experiments/static-sha256/dalek_ladder_bits.ml": "fad7db49f060c624cfa71a722a33c8c5f0828e298b8f0c4d267f8bdccd1ba682",
+    "experiments/static-sha256/dalek_ladder_iteration.ml": "8a2a75b3d1e34478fc46421bc19d110ebeea489ecd1e6d05d6f368daa5b983b4",
+    "experiments/static-sha256/dalek_ladder_init.ml": "fdd69a53d89b09f925deb6305bc1c347164ddb4b6845de50d5636ea042bb1b5f",
+    "experiments/static-sha256/dalek_ladder_step.ml": "2bce6effed00f3cb093262e102e524d22e5cd21c449fd26a3ad9cef6fee92ab2",
+    "experiments/static-sha256/dalek_ladder_first.ml": "0a320fcb3c3b12fae86dc1a50c2a49b23393f44776dc2528604546b4928745c5",
+    "experiments/static-sha256/dalek_ladder_entry.ml": "dede3d960ef27c165cfc1f7fae6095b8bee2aca15b1ae5f2401ac58257ac4740",
+    "experiments/static-sha256/dalek_ladder_exit.ml": "77302bfb59e14d59a628b40e1e8247db8678b7b4abc2b1bda49b1cd433436b59",
+    "experiments/static-sha256/dalek_ladder_indices.ml": "0f7065c922ef4f2afd69088a18941059a95735b4087de74860ff8c6b6999455d",
+    "experiments/static-sha256/dalek_ladder_loop.ml": "fa1b882a0c5fd3acf44d1432d7fbdb08e6ac06283e7a27c42b6cfad8dddb3efa",
+    "experiments/static-sha256/dalek_ladder_correspondence.ml": "50f1281441cd22c3e1998d866d5ee2c6958a3f3a3781d94c906f6634e1172331",
+    "experiments/static-sha256/dalek_field_rep.ml": "13aa4754d70d5840c369efaa281b56177c5271e6f155945997b86885351c19df",
+    "experiments/static-sha256/dalek_quotient.ml": "885dfc1ac75b7c93843dfb900ea8b03254de2cb63e995bf64087f14ec00594af",
+    "experiments/static-sha256/dalek_pow_leaves.ml": "9dea7e3b446d720567a87b771994b5be44789c2c0ff4339342f8cf01bcb49da0",
+    "experiments/static-sha256/dalek_pow_native.ml": "72be80703040b7ed8f55b8ef2a573e68afac6790f69ded757f1b35710086be52",
+    "experiments/static-sha256/dalek_affine_native.ml": "3b154679539a527d9ac5a5e1d1f2124b33f44f893491c2f322f9ce424d6d0f09",
+    "experiments/static-sha256/dalek_projective_return.ml": "c226de2974050ba79e6f03eb4935c279644b22745bfa60d8025b651d8ee2112d",
+    "experiments/static-sha256/dalek_differential_tail.ml": "d5f282eee0e235f35f78fbd4d25cbb429b1d8dabfa3cb3a9c8fc57685e8ef842",
+    "experiments/static-sha256/dalek_differential_math.ml": "a8dddc6ae3a292911fd37d774ef80840f5a7e97bd9ceeb6b5427144375d433ad",
+    "experiments/static-sha256/dalek_differential_run.ml": "bcb8572cf7e73e9fc211232868b708f31e72b1a2c14ef96d75e18fef4970bbc4",
+    "experiments/static-sha256/dalek_ladder_points.ml": "42b5956c5ed1615f4180dd118b950364cad972770c3380223f3806541f151415",
+    "experiments/static-sha256/dalek_ladder_rfc.ml": "a0914f018a28f5cdddf2b74b6db380eae978a43428382e22300847aae4536c63",
+    "experiments/static-sha256/dalek_ladder_domain.ml": "cd324d335b1fb95a84ced1778d2259b48ed6e99ba03c7985841452df37b3baf6",
+    "experiments/static-sha256/dalek_final_select.ml": "2be692e2b550321bbfc03d9edaba8411ac5e52ca3bfce0969e9dcd3fb8e9ce99",
+    "experiments/static-sha256/dalek_ladder_entry_domain.ml": "1d6c42a2e7d2b22b46d015213aca07644cfb9f4abb28bbd034014b218bc52c8c",
+    "experiments/static-sha256/dalek_ladder_native.ml": "546041d657567c5621e5834040eed70fe7b8e6287829eb8e28a501549235a7d9",
+    "experiments/static-sha256/dalek_x25519_run.ml": "03b82e7ed6d7f0919d692d12cbbf95b09a46fafd75fb8bfd99568fec7c2bb610",
+    "experiments/static-sha256/dalek_x25519_return.ml": "b6dd87add0ce29d9a196f9db8c5b5eba30d746cb5d47a74f28b79811f9be679d",
+    "experiments/static-sha256/dalek_x25519_inversion_domain.ml": "60d72c1d7596e1ee85541dcc26af5cbc307d375a96e994194639fdac21df6484",
+    "experiments/static-sha256/dalek_x25519_full.ml": "9c6c1dfe9deaaaa06c867465435c0722849086741a31d131c320087f51cfda2a",
+    "experiments/static-sha256/dalek_x25519_native_return.ml": "5dce5e4873fe14f2bee688bf4ceb433935f2b7d167089893b222fb97e3203782",
+    "experiments/static-sha256/noise_dh_snow.ml": "5f181df7734bf4c745974af14a309c5efa6030f2ce95240f4481a620f4cfdd6b",
+    "experiments/static-sha256/noise_dh_snow_return.ml": "0a8ed5991a68951816a7f746b477da0b7bfcaf4be608a3468d6d3560c0152fb4",
+    "experiments/static-sha256/noise_dh_contribution.ml": "70b8b947e8089b9ab9074ecea3a04b33b4414d990ae383aba9793d575bb9730e",
+    "experiments/static-sha256/noise_dh_x25519_entry.ml": "72868446e76c3855321322146575957a163156e27edd5ad6ad32f5c7a962c204"
+  },
+  "linked_symbols": {
+    "client_dalek_nth": {
+      "symbol": "_RNvXs_NtNtNtCs3pgIowhdDUV_4core4iter8adapters3revINtB4_3RevINtNtB6_3map3MapINtNtNtBa_3ops5range5RangejENCNvMsm_NtCscVJNBoYQeEK_16curve25519_dalek6scalarNtB1L_6Scalar7bits_le0EENtNtNtB8_6traits8iterator8Iterator3nthB1N_",
+      "pc": "0x518e04",
+      "bytes": 164,
+      "sha256": "f83a1763e9e4b701fd9f2a263f2bb9c5afc9ee9de2babd56ea786a8ad8b9a7e7"
+    },
+    "dalek_black_box": {
+      "symbol": "_RINvCsMVSDX2UDa2_6subtle9black_boxhECscVJNBoYQeEK_16curve25519_dalek",
+      "pc": "0x518ea8",
+      "bytes": 20,
+      "sha256": "ff526bddf26d2e61ad4732a8b26d51bc2f4af6c80fd7cf02a5ff42ddde3ae49a"
+    },
+    "dalek_affine": {
+      "symbol": "_RNvMs8_NtCscVJNBoYQeEK_16curve25519_dalek10montgomeryNtB5_15ProjectivePoint9as_affine",
+      "pc": "0x517f70",
+      "bytes": 484,
+      "sha256": "5e280757b45dce4f5decb41a9eb8c106697e88ec9c7db1fa4f8c43fa00541f40"
+    },
+    "client_dalek_differential": {
+      "symbol": "_RNvNtCscVJNBoYQeEK_16curve25519_dalek10montgomery27differential_add_and_double",
+      "pc": "0x51845c",
+      "bytes": 960,
+      "sha256": "52858df8af92c70eb77862c0d6469a72aa03ba025f68d918a12ed43fbe187853"
+    },
+    "dalek_pow2k": {
+      "symbol": "_RNvMs8_NtNtNtNtCscVJNBoYQeEK_16curve25519_dalek7backend6serial3u645fieldNtB5_14FieldElement515pow2k",
+      "pc": "0x518154",
+      "bytes": 400,
+      "sha256": "8ea9dde96fbb5bbe47f1f135b4bf6a425c3512152a59ab53d4cd3ac817c920e2"
+    },
+    "dalek_pow22501": {
+      "symbol": "_RNvMs1_NtCscVJNBoYQeEK_16curve25519_dalek5fieldNtNtNtNtNtB7_7backend6serial3u645field14FieldElement518pow22501.llvm.12848280896928960408",
+      "pc": "0x517d04",
+      "bytes": 404,
+      "sha256": "1c20834fcfc74334961a9309515f9c0153e51d3d950a67a1b05d1eef92ee651e"
+    },
+    "dalek_fieldmul": {
+      "symbol": "_RNvXs5_NtNtNtNtCscVJNBoYQeEK_16curve25519_dalek7backend6serial3u645fieldRNtB5_14FieldElement51NtNtNtCs3pgIowhdDUV_4core3ops5arith3Mul3mul",
+      "pc": "0x5188a0",
+      "bytes": 664,
+      "sha256": "48db9f7a7d22422ffae9753f9fa5d19ca1e8a213aee7fb40fca17dfa4a115a96"
+    },
+    "client_dalek_mul": {
+      "symbol": "_RNvXs9_NtCscVJNBoYQeEK_16curve25519_dalek10montgomeryRNtB5_15MontgomeryPointINtNtNtCs3pgIowhdDUV_4core3ops5arith3MulRNtNtB7_6scalar6ScalarE3mul",
+      "pc": "0x518b38",
+      "bytes": 716,
+      "sha256": "ad72f9145fd0ca5d966d3f646829a57ca9b33662806f420e37212179d1d34f72"
+    },
+    "dalek_clamp": {
+      "symbol": "_RNvMs4_NtCscVJNBoYQeEK_16curve25519_dalek10montgomeryNtB5_15MontgomeryPoint11mul_clamped",
+      "pc": "0x517e98",
+      "bytes": 68,
+      "sha256": "3e4d4c0d03d2dfc8646b63cd00dd60b3d3cc366f29b35521da19ccd291c74d0e"
+    },
+    "client_mont_zeroize": {
+      "symbol": "_RNvXs3_NtCscVJNBoYQeEK_16curve25519_dalek10montgomeryNtB5_15MontgomeryPointNtCsdIj8cKG1REp_7zeroize7Zeroize7zeroize",
+      "pc": "0x51881c",
+      "bytes": 132,
+      "sha256": "c352478c30d2c7561125749520de26e8738f4ffbb77db6f97f2c2e2c394bc2f7",
+      "aliases": [
+        "_RNvXsl_NtCscVJNBoYQeEK_16curve25519_dalek6scalarNtB5_6ScalarNtCsdIj8cKG1REp_7zeroize7Zeroize7zeroize"
+      ]
+    },
+    "client_snow_dh": {
+      "symbol": "_RNvXs3_NtNtCs5YlPC6bygw8_4snow9resolvers7defaultNtB5_7Dh25519NtNtB9_5types2Dh2dh",
+      "pc": "0x5141bc",
+      "bytes": 156,
+      "sha256": "f1e9b8d0fe1f3674f1fe51a74175b0bc6f8f9a70bc940cdfc28b22b7fae356db"
+    }
+  },
+  "linked_constants": {
+    "field_one": {
+      "address": "0x305ef0",
+      "bytes": 32,
+      "sha256": "01d0fabd251fcbbe2b93b4b927b26ad2a1a99077152e45ded1e678afa45dbec5"
+    },
+    "ladder_constant": {
+      "address": "0x305f18",
+      "bytes": 40,
+      "sha256": "c1325e15980ce802526ab1904cc43188f8814e52b627ab50ef4397821c558639"
+    },
+    "iterator": {
+      "address": "0x201350",
+      "bytes": 16,
+      "sha256": "a15a89733093afdf630e0b837dcd5b69a471e7c04fd24cd9343b97f0f699a1e9"
+    }
+  },
+  "raw_kernel_log_sha256": "c86c9607aefe029ecb0064fcf5a3bdfb5f12cf076b351b4abe838e4d572a017e",
+  "raw_independent_statement_check_sha256": "c6f58c9d2fadfe3d7a5954f6ca71921a2374d74283b98423bdd04adfbce736e8",
+  "snow_kernel_log_sha256": "d52f9042d5826bca93d9aef4e5b6e5963f44017b6808bf0e0f878d91bade8157",
+  "standalone_program_sha256": {
+    "curvecold": "b61c699c50b1e200e0b311b836279ac68761633c7701190fb6d3f58cad8bfd2f",
+    "csnowrawcold": "960beaceb11cdc7f4d38fb9fa9793d2635a9e4e2ad9b707900e97bb316967256"
+  },
+  "statement_sha256": {
+    "CLIENT_X25519_RFC7748": "f03489fe1304918892becd5b6fe2dd1502966c65868c295715fdd77171625eff",
+    "CLIENT_X25519_RAW_255_RFC": "a76751691f9b29f278d902743983325d5cfb1266ad6841bbd8876ef6e6512f9f",
+    "CLIENT_DALEK_NATIVE_LADDER_LAYOUT_EXAMPLE": "ee5e574d96b4e4dcd6fe8d8d1cbfdb00a52b918104ab5889a0e2325b279fecf7",
+    "CLIENT_DALEK_NATIVE_IMAGES_INHABITED": "3e228f09b771bd3db2f4bc78642df1c001bdce64dd1984e3ffe211ed871c78b7",
+    "CLIENT_X25519_COMPLETE_LAYOUT": "47253a8306821cbc770353c4114bdb021d87c5b4fb8933d5316a2e3dd9641fe5",
+    "CLIENT_SNOW_DH_COMPLETE_RETURN": "19bc62711e157ceaa21253c68ff21d6bdd9f71de367d656dbc523cd557b06c50",
+    "CLIENT_SNOW_DH_RFC7748_RETURN": "b8e919acbaf79fc9eac5839a152ab9af8f043d513f96d2558327b20ea65aace4",
+    "CLIENT_SNOW_DH_RFC7748": "b150ac427109c27939c17c73eaa9e303a2cb1ddff93b606895623c50fdae9904",
+    "CLIENT_SNOW_DH_LAYOUT": "c852899cb0d2f57ce27d06ac94ac8aa3c479d0c39bc2db47cc04cb134c4f97ec"
+  },
+  "rejected_mutations": {
+    "clamp entry": "unexpected linked instructions for dalek_clamp",
+    "ladder ROM address": "unexpected linked instructions for client_dalek_mul",
+    "A24 load": "unexpected linked instructions for client_dalek_differential",
+    "final select": "unexpected linked instructions for client_dalek_mul",
+    "canonical return": "unexpected linked instructions for dalek_affine",
+    "scalar iteration": "unexpected linked instructions for client_dalek_nth",
+    "Snow wipe": "unexpected linked instructions for client_mont_zeroize",
+    "field one": "incorrect X25519 constant field_one at 0x305ef0",
+    "A24 data": "incorrect X25519 constant ladder_constant at 0x305f18",
+    "iterator data": "incorrect X25519 constant iterator at 0x201350"
+  }
+}

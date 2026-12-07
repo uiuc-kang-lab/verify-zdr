@@ -1,0 +1,96 @@
+{
+  "native_execution": "373 synchronized I/O observations on a valid handshake, 359 interrupted returns, 12 malformed or rejected cases, two overlapping clients finishing in reverse order",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "previous_native_execution": "two interleaved native handshakes and opened requests, 12 policy and evidence rejections, origin, budget, silence and fault schedules",
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "accept_silent_finish",
+    "fail_completed_read",
+    "finish_on_short_body",
+    "route_finish_to_zero",
+    "skip_first_flush",
+    "substitute_finished_flight"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "selected_connect": {
+    "erased_bodies_sha256": {
+      "connect": "f40c07dd91f67f13db21ae28e42732e6dd007372c85a6276701f266d7a5b0261",
+      "finish": "8ac00ccf9ca3a834c44607f9e7983f7f4d821d6a99098dcf235439ea7de0e080"
+    },
+    "staged_boundary_sha256": "e7ec8735d98fbcc91139efe331ca2b73e152010d3073a3e35a0091ab2c326fa2",
+    "verified": 752
+  },
+  "source_sha256": {
+    "proof/shared-responder-v2/approved-first-evidence.json": "c6cd96a7db82313b569cd9f2f9e825ee875b8a01dad4a5b6e4aec66a91d19623",
+    "proof/shared-responder-v2/approved_first_vectors.rs": "25c7ee470a344d1d9b8e771eb225a9daa71f994dced2905b38be529ea2955564",
+    "proof/shared-responder-v2/check_approved_first.py": "caf19c2093206767d25d52b14b62e3c2d629ea671a2dca72e758531ecb5dfa44",
+    "proof/shared-responder-v2/check_client_stream.py": "26ec91d15225dbe25573f3f1b96e3d633eeb85c4636add37ad6129491c525a97",
+    "proof/shared-responder-v2/check_connect_calls.py": "e4f7fc46aa505804a167e12eedf15b894847c5295574d6f5105ca4367f5ea54e",
+    "proof/shared-responder-v2/client_stream.rs": "3559b9ee841559ab7d1d976515b129b182ac7e35c64f12883c3eb828c416c9b2",
+    "proof/shared-responder-v2/client_stream_io.rs": "eff8e9480c9266fca6a3f24a4694ab3d21bc6878c01c4ead971b2a451104726a",
+    "proof/shared-responder-v2/client_stream_vectors.rs": "865142fc81ad661b33b9793111da15d5a63967c5953fc0c17f10dfb9a6b281b2",
+    "proof/shared-responder-v2/connect_calls.rs.in": "0c61bad0c73d0cb923ec07f95d08db8be5604919efa9655c15d47a0fb6f05cfc",
+    "proof/shared-responder-v2/retained-wire-evidence.json": "63b68ae86e86f2d444c6507b745b970f1d85cc90a9133d46bf0e19e0d8c0759c",
+    "proof/shared-responder-v2/stage_client_stream.py": "c414eaddfdd8a9af6686073affee06a2cb720e0323bcf8f1941c663261669170",
+    "proof/shared-responder-v2/stream_projection.rs": "a6b152ed26b10c0193436136fa0f04227d8a0ef63307b920c881036c585c68a7",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30"
+  },
+  "staged_source_sha256": {
+    "application_frame": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "approved_first": "697dad1f9ed2a7a3b2a53ca664f59cb4762424e6573968936a0367f01b514456",
+    "client_stream": "3559b9ee841559ab7d1d976515b129b182ac7e35c64f12883c3eb828c416c9b2",
+    "client_stream_io": "eff8e9480c9266fca6a3f24a4694ab3d21bc6878c01c4ead971b2a451104726a",
+    "confined_boundary": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "confined_inference": "78002b5ef505da8f86fdbc9fccc764b36d47d43d75872d7b243562e6e4365fc5",
+    "confined_producer": "9a7990e26d591ae429e5f0d2ae13e8e86700d9b2b5aa51e46c3c3eb42c6c7cf2",
+    "external_continuation": "2cd822363fa48026d29e15bc3a063a88777f8fb83278ad2a32f4873ff5fcb154",
+    "issued_inputs": "1d54dad1c6ec0c344b04f8c180c19068b2e19c7ba5ed79c49cb36d8104f8bbc3",
+    "issued_outputs": "3b14d37a04f2bd047fbd3afe4e3b278a1640990d5147452437ad2b3466e274cd",
+    "public_external": "2c6d79fe1c2ab25393b487badebae1bc570cdacde81fe47b4b27d0cf06868de6",
+    "query_driver": "c1eff01a97eaa6c60c1399b624553a02f9db7303d25987ee5756f70e94f8a44e",
+    "run_custody": "cfdc6fadac580bbb301687550fa177d4170e8de05752cfba2fadb9225513be00",
+    "tokenizer_std_specs": "a539dd3db516b8f0578b35f3614bab0a8dbf498ae82476b7175f08aa46e5c878",
+    "wire_origin": "99e7234d555f869c25cae36ba805186127dba19d99b1c5f038c6f287fd74512c"
+  },
+  "staged_trees_sha256": {
+    "approved_first": "65505550c37c865965f501accb1aef4480eec444e291fdd431e3249f2424589c",
+    "confined_boundary": "277477b2fbb1b8601c88c03b8c55f9b2f9ab625ce13e24790f27bdf81fa0bac0",
+    "external_continuation": "4025f1727efed005e9bebbec82eae09287a170388770d977cb45d10554e65b63",
+    "public_external": "2ec0432ced2c736479df45c06a3c19b3b3e746169298853e3f2b55f340f6fb9b",
+    "run_custody": "8a5c36e5064cb2ac673572284b9d79b8061ab199a5fb0fda5e8859ff4a3ac00c"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 22,
+    "client_stream": 11,
+    "client_stream_io": 13,
+    "confined_boundary": 699,
+    "confined_inference": 444,
+    "confined_producer": 25,
+    "external_continuation": 193,
+    "issued_inputs": 8,
+    "issued_outputs": 23,
+    "public_external": 198,
+    "query_driver": 49,
+    "run_custody": 16,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 34
+  }
+}

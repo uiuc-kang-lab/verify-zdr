@@ -1,0 +1,31 @@
+{
+  "artifact_sha256": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "service": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "original_entries": {
+    "original_initiator_return": 10,
+    "accepted": 20,
+    "changed_tag": 20,
+    "other_recipient": 20,
+    "client_zero_contribution": 20
+  },
+  "external_input": "The public client initializer receives 32 deterministic bytes through its entropy trait.",
+  "linked_execution": "The original client writer and service reader run in separate AArch64 processes. The reader receives the client output bytes.",
+  "source_sha256": {
+    "check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "client_writer_vectors.S": "90c9c8eb186378717dc75d4c8264ebd7caeb31c676f3dce433cdf323f3fd08cf",
+    "client_initiate_record_vectors.S": "4460678523688ca8f7376776d6aced6bff6eab690433954ea7a987c32372ed98",
+    "reader_shared_vectors.S": "151cdfb049c94773de2d57932a510c2f0d04a2578fe06fe9da846613a11c7be5",
+    "client-writer-layout.json": "59273cf82a5306c0af9887d7978820cd2a05d226d38360cc101381d10eca0799"
+  },
+  "output_sha256": "99fb2c4e4bd6a536bcf4dc2cca101081454c67504d8b5a6aa5cab975132ecf52",
+  "rejected_mutations": [
+    "dh_set",
+    "dh_public",
+    "dh_shared",
+    "cipher_set",
+    "cipher_encrypt",
+    "contribution_mask"
+  ]
+}

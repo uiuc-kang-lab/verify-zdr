@@ -1,0 +1,141 @@
+|- forall token private binding lr raw bind ms obj shaobj out receiver.
+       aligned 16 (word_add ms (word 5104)) /\
+       ~(token = word 0) /\
+       ALLPAIRS nonoverlapping [word_add ms (word 5104),544; receiver,64]
+       [word 11567328,668] /\
+       nonoverlapping (word_add ms (word 5104),544) (receiver,64) /\
+       aligned 16 ms /\
+       ALLPAIRS nonoverlapping [ms,5104]
+       [word 11803600,256; word 12112416,188; word 11817860,9464;
+        word 2098448,16; word 11358144,240; word 12112604,208] /\
+       ALLPAIRS nonoverlapping [ms,5104; obj,64; word_add ms (word 5392),32]
+       [word 11803600,256; word 12112416,188; word 11817860,9464;
+        word 2098448,16; word 11358144,240; word 12112604,208] /\
+       nonoverlapping (ms,4992) (word_add ms (word 4992),32) /\
+       aligned 16 ms /\
+       nonoverlapping (ms,4992) (word 2108728,32) /\
+       nonoverlapping (ms,4992) (obj,64) /\
+       ALLPAIRS nonoverlapping [ms,4992; obj,64]
+       [word 11803600,256; word 12112416,188] /\
+       aligned 16 (word_add ms (word 4992)) /\
+       nonoverlapping (word_add ms (word 4992),112) (ms,4992) /\
+       nonoverlapping (word_add ms (word 4992),112) (obj,64) /\
+       nonoverlapping (word_add ms (word 4992),112)
+       (word_add ms (word 5392),32) /\
+       nonoverlapping (obj,64) (word_add ms (word 5392),32) /\
+       ALLPAIRS nonoverlapping
+       [ms,4992; word_add ms (word 4992),112; obj,64;
+        word_add ms (word 5392),32]
+       [word 11595116,312; word 11803872,12; word 12248088,8;
+        word 12248104,8; word 2108728,32; word_add ms (word 5112),32;
+        private,32] /\
+       aligned 16 (word_add ms (word 4576)) /\
+       nonoverlapping (word_add ms (word 4576),1072) (shaobj,105) /\
+       ALLPAIRS nonoverlapping [word_add ms (word 4576),1072; shaobj,105]
+       [word 11567328,668; private,32; binding,32] /\
+       ALLPAIRS nonoverlapping
+       [word_add (word_add ms (word 4576)) (word 848),32;
+        word_add (word_add ms (word 4576)) (word 976),32]
+       [word 11594844,272; word 11806764,36; word 11806544,220;
+        word 11806800,492; word 12112416,188; word 12112816,128;
+        word 11827324,7880; word 2098688,16; word 2108696,16; word 2108712,16] /\
+       11567328 = 11567328 /\
+       aligned 16 (word_add (word_add ms (word 4576)) (word 528)) /\
+       nonoverlapping (word_add (word_add ms (word 4576)) (word 528),480)
+       (word 11567328,668) /\
+       candidate_hash_pair_layout (word_add ms (word 4576))
+       (word_add (word_add ms (word 4576)) (word 536))
+       shaobj
+       (word_add (word_add ms (word 4576)) (word 912))
+       (word_add (word_add ms (word 4576)) (word 976))
+       binding /\
+       candidate_hash_pair_layout (word_add ms (word 4576))
+       (word_add (word_add ms (word 4576)) (word 536))
+       shaobj
+       (word_add (word_add ms (word 4576)) (word 880))
+       (word_add (word_add ms (word 4576)) (word 912))
+       (word_add (word_add ms (word 4576)) (word 816)) /\
+       aligned 16 (word_add (word_add ms (word 4576)) (word 528)) /\
+       nonoverlapping (word_add (word_add ms (word 4576)) (word 528),544)
+       (out,401) /\
+       ALLPAIRS nonoverlapping
+       [word_add (word_add ms (word 4576)) (word 528),544; out,401]
+       [word 11567328,668; private,32; binding,32] /\
+       ALLPAIRS nonoverlapping [ms,5648; obj,64; shaobj,105; out,401]
+       [word 11567328,668; word 11595116,312; private,32; binding,32;
+        word 2098176,16; word 2098848,16; word 11594844,272;
+        word 11806764,36; word 11806544,220; word 11806800,492;
+        word 12112416,188; word 12112816,128; word 11827324,7880;
+        word 2098688,16; word 2108696,16; word 2108712,16] /\
+       nonoverlapping (ms,5648) (obj,64) /\
+       ALLPAIRS nonoverlapping
+       [ms,5648; receiver,64; obj,64; shaobj,105; out,401]
+       [word 11803600,256; word 12112416,188; word 11817860,9464;
+        word 2098448,16; word 11358144,240; word 12112604,208] /\
+       ALLPAIRS nonoverlapping
+       [ms,5648; receiver,64; obj,64; shaobj,105; out,401]
+       [word 11567328,668; word 11595116,312; word 11803872,12;
+        word 12248088,8; word 12248104,8; word 2108728,32; private,32;
+        binding,32; word 2098176,16; word 2098848,16; word 11594844,272;
+        word 11806764,36; word 11806544,220; word 11806800,492;
+        word 12112416,188; word 12112816,128; word 11827324,7880;
+        word 2098688,16; word 2108696,16; word 2108712,16]
+       ==> ensures arm
+           (\s.
+                (aligned_bytes_loaded s (word 11567328)
+                 candidate_build_responder_mc /\
+                 read PC s = word 11567328 /\
+                 read SP s = word_add (word_add ms (word 5104)) (word 544) /\
+                 read X30 s = lr /\
+                 read X0 s = receiver /\
+                 read X1 s = private /\
+                 read X3 s = binding /\
+                 read X8 s = out /\
+                 read (memory :> bytes64 (word_add receiver (word 8))) s =
+                 token /\
+                 read (memory :> bytes64 (word_add receiver (word 24))) s =
+                 obj /\
+                 read (memory :> bytes64 (word_add receiver (word 32))) s =
+                 word 12248040 /\
+                 read (memory :> bytes64 (word_add receiver (word 40))) s =
+                 shaobj) /\
+                noise_writer_fixed_images s /\
+                aligned_bytes_loaded s (word 11595116)
+                candidate_public_adapter_mc /\
+                aligned_bytes_loaded s (word 11803872)
+                candidate_snow_pubkey_mc /\
+                read (memory :> bytes64 (word 12248088)) s = word 11803600 /\
+                read (memory :> bytes64 (word 12248104)) s = word 11803872 /\
+                read (memory :> bytes256 (word 2108728)) s = word 0 /\
+                candidate_hmac_value_domain (word_add receiver (word 8))
+                shaobj
+                s /\
+                read (memory :> bytes128 (word 2098176)) s =
+                word 89552703915144559918594251230737428302 /\
+                read (memory :> bytes128 (word 2098848)) s =
+                word 72054522798582261426671155466146636136 /\
+                read (memory :> bytes256 private) s = raw /\
+                read (memory :> bytes256 binding) s = bind)
+           (\s.
+                read PC s = lr /\
+                read SP s = word_add (word_add ms (word 4576)) (word 1072) /\
+                read (memory :> bytes8 (word_add out (word 400))) s = word 1 /\
+                read (memory :> bytes256 (word_add out (word 56))) s =
+                noise_nk_protocol_name /\
+                read (memory :> bytes256 (word_add out (word 88))) s =
+                noise_handshake_public_hash
+                (noise_handshake_public_hash noise_nk_protocol_name bind)
+                (word (x25519_rfc7748_value raw (word 9))) /\
+                read (memory :> bytes256 (word_add out (word 120))) s = raw /\
+                read (memory :> bytes256 (word_add out (word 152))) s =
+                word (x25519_rfc7748_value raw (word 9)) /\
+                read (memory :> bytes256 (word_add out (word 184))) s = bind /\
+                read (memory :> bytes256 (word_add out (word 336))) s =
+                word (x25519_rfc7748_value raw (word 9)) /\
+                read (memory :> bytes256 (word_add out (word 368))) s = bind)
+           (MAYCHANGE [SP; X18; X19; X20; X21; X22; X28; X29; X30] ,,
+            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,
+            MAYCHANGE
+            [memory :> bytes (ms,5648); memory :> bytes (obj,64);
+             memory :> bytes (shaobj,105); memory :> bytes (out,401);
+             memory :> bytes (word_add receiver (word 8),8)])

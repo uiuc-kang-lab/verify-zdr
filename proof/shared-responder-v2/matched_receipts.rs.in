@@ -1,0 +1,235 @@
+use mixed_receipt::{
+    mixed_observer::{Command, Cuts},
+    Host, HostCall, RawWrite, Return,
+};
+
+#[derive(Default)]
+struct ReadyHost {
+    calls: Vec<HostCall>,
+}
+impl ReadyHost {
+    fn check_receipt(&self, socket: usize) {
+        assert!(matches!(
+            self.calls.as_slice(),
+            [
+                HostCall::Write(header, 4, RawWrite::Bytes(4)),
+                HostCall::Write(body, 32, RawWrite::Bytes(32)),
+                HostCall::Flush(flush, Ok(())),
+            ] if (*header, *body, *flush) == (socket, socket, socket)
+        ));
+    }
+}
+impl Host for ReadyHost {
+    fn write(&mut self, address: usize, offered: usize) -> RawWrite {
+        let accepted = RawWrite::Bytes(offered);
+        self.calls.push(HostCall::Write(address, offered, accepted));
+        accepted
+    }
+    fn flush(&mut self, address: usize) -> Result<(), i32> {
+        self.calls.push(HostCall::Flush(address, Ok(())));
+        Ok(())
+    }
+}
+
+fn accepted(returned: Option<Return>, socket: usize, length: usize) -> Vec<u8> {
+    let Some(Return::Write {
+        address,
+        offered,
+        raw,
+        bytes,
+    }) = returned
+    else {
+        panic!("expected the addressed receipt write")
+    };
+    assert_eq!(
+        (address, offered, raw),
+        (socket, length, RawWrite::Bytes(length))
+    );
+    assert_eq!(bytes.len(), length);
+    bytes
+}
+
+struct SameAnswer;
+impl owned_application::Checkpoint for SameAnswer {
+    const MODEL: Option<[u8; 32]> = None;
+}
+impl Handler for SameAnswer {
+    fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+        assert_eq!(body, b"ZNR1\0\0\0\x02old");
+        out[..6].copy_from_slice(b"result");
+        Completion::Complete(6)
+    }
+}
+
+fn exercise(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use late::PromptResult;
+    use owned_application::{Place, ReadEnd};
+    const ANSWER: &[u8] = b"\x02\0\0\0\0\0\0\0\0\0result";
+    with_private_ports(|factory| {
+        LEGACY_FLIGHTS.with(|f| f.borrow_mut().clear());
+        let epochs: Vec<_> = (0..2)
+            .map(|c| make_epoch((23 + c) as u8, server_seed(c), d))
+            .collect();
+        BIND.with(|x| *x.borrow_mut() = epochs.iter().map(|ep| ep.binding).collect());
+        let mut pool = Pool::new();
+        let scheduler = legacy::bootstrap(&mut pool, &[1, 0], false);
+        let (mut ledger, registrar) = Ledger::bind(factory, scheduler);
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let mut app = Sessions::new(
+            Game {
+                epochs,
+                audit: audit.clone(),
+                silent: false,
+                fault: false,
+            },
+            Selected::new(*d, model),
+            SameAnswer,
+            2,
+            2,
+        );
+        let mut old = Original::new();
+        let (choice, admitted) = old.connect(
+            &mut ledger,
+            &registrar,
+            &mut pool,
+            0,
+            1,
+            legacy::Answer,
+            256,
+            256,
+        );
+        assert_eq!(choice, Choice::Accepted);
+        let (service, slot) = admitted.unwrap();
+        let offers: Vec<_> = (0..2)
+            .map(|n| match app.issue([23 + n; 32]).unwrap().1 {
+                Answer::Ready(b) => b,
+                _ => panic!("enrolled offer"),
+            })
+            .collect();
+        let withheld = late::open(
+            &mut app,
+            Check::new(Mode::Good, coins(1)),
+            policy(d),
+            [23; 32],
+            offers[0].len(),
+        );
+        assert_eq!(withheld, 0);
+        let socket = late::open(
+            &mut app,
+            Check::new(Mode::Good, coins(0)),
+            policy(d),
+            [24; 32],
+            offers[1].len(),
+        );
+        assert_eq!((slot, socket), (0, 1));
+        LEGACY_FLIGHTS
+            .with(|f| connect_existing(&mut app, socket, 1, &offers[1], 24, &f.borrow()[&0]));
+        let (mut oi, old_reads) = input(b"old", 2);
+        let (mut vi, v2_reads) = input(b"old", 2);
+        assert_eq!(
+            poll_inputs(&mut old, &mut oi, true, &mut app, socket, &mut vi, true),
+            (Some(Choice::Accepted), Some(PromptResult::Ready))
+        );
+        assert_eq!((old_reads.get(), v2_reads.get()), (2, 2));
+        assert_eq!(old.submit(&mut ledger), Choice::Accepted);
+        assert_eq!(late::send(&mut app, socket), Outcome::Published);
+        let (old_req, old_resp) = legacy::to_receipt(&mut ledger, &service, slot);
+        let request = wire(&mut app, socket, Output::Request, Some(true));
+        assert_eq!(request, old_req);
+        assert!(matches!(
+            receive(&mut app, Place::Server(1), &request),
+            ReadEnd::Packet(Outcome::Granted)
+        ));
+        assert_eq!(app.respond(socket), Outcome::Published);
+        let response = wire(&mut app, socket, Output::Response, Some(true));
+        assert_eq!(response, old_resp);
+        assert!(matches!(
+            receive(&mut app, Place::Client(socket), &response),
+            ReadEnd::Packet(Outcome::Published)
+        ));
+        let mut cuts = Cuts::new();
+        let mut wire_host = ReadyHost::default();
+        let mut old_host = ReadyHost::default();
+        let mut receipt = Vec::new();
+        let writes = Command {
+            wire_v2: true,
+            wire_old: true,
+            private_v2: false,
+            private_old: false,
+        };
+        for size in [4, 32] {
+            let row = cuts.step(
+                &mut app,
+                socket,
+                &mut wire_host,
+                &mut old,
+                &mut ledger,
+                slot,
+                &mut old_host,
+                writes,
+            );
+            let v2_bytes = accepted(row.v2, socket, size);
+            assert_eq!(v2_bytes, accepted(row.old, socket, size));
+            receipt.extend(v2_bytes);
+        }
+        assert_eq!(&receipt[..4], &32u32.to_be_bytes());
+        assert_eq!(receipt.len(), 36);
+        let returned = cuts.step(
+            &mut app,
+            socket,
+            &mut wire_host,
+            &mut old,
+            &mut ledger,
+            slot,
+            &mut old_host,
+            writes,
+        );
+        assert!(matches!(returned.v2, Some(Return::Flush{address,raw:Ok(())}) if address==socket));
+        assert!(matches!(returned.old, Some(Return::Flush{address,raw:Ok(())}) if address==socket));
+        wire_host.check_receipt(socket);
+        old_host.check_receipt(socket);
+        legacy::server_receipt(&mut ledger, slot, &receipt);
+        assert!(matches!(
+            receive(&mut app, Place::Receipt(1), &receipt),
+            ReadEnd::Receipt(true)
+        ));
+        let delivery = Command {
+            wire_v2: false,
+            wire_old: false,
+            private_v2: true,
+            private_old: true,
+        };
+        let delivered = cuts.step(
+            &mut app,
+            socket,
+            &mut wire_host,
+            &mut old,
+            &mut ledger,
+            slot,
+            &mut old_host,
+            delivery,
+        );
+        assert!(delivered.client);
+        assert_eq!(delivered.record.unwrap().record, ANSWER);
+        assert_eq!(audit.borrow().received, [(0, ANSWER.to_vec())]);
+    });
+}
+
+fn main() {
+    let bytes =
+        std::fs::read(std::env::args_os().nth(1).expect("selected public weights")).unwrap();
+    let sha = owned_application::selected_producer::MODEL_SHA256;
+    let model = PublicModel::<HashModel>::checked(&bytes, sha).unwrap();
+    let d = [
+        [11; 32],
+        sha,
+        [13; 32],
+        ServiceConfig {
+            max_request_bytes: 256,
+            max_response_bytes: 256,
+        }
+        .digest(),
+    ];
+    exercise(&d, &model);
+    println!("Both clients completed after the two addressed 36-byte receipts matched and both services accepted them");
+}

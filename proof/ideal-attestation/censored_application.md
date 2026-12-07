@@ -1,0 +1,25 @@
+# Acceptance bounds when the host can stop mid-operation
+
+Let each arm have known total weight `W`. For every distinct eligible terminal cell `i`, independently justify lower weights `L[i]` and `R[i]` in the actual left and right populations. Then `C = sum(min(L[i], R[i]))` tickets have a common observable verdict. The absolute difference of the actual acceptance counts is at most `W-C`. For positive `W`, the acceptance probability gap is at most `(W-C)/W`; either fair-bit orientation succeeds with probability at most `(2W-C)/(2W)`. Zero total weight gives zero ticket bounds. Counts are already in whole-experiment ticket units, including any suffix-tape multiplicity.
+
+The theorem does not need exact cell weights, common physical sample counts, equal numbers of completed runs or identical protected state. Each lower weight must independently hold for its stated arm. Distinct keys and a single terminal classification per source occurrence prevent overlapping cells from earning credit twice. All unmatched tickets may vote arbitrarily. [Strict application article](censored_application.rs)
+
+## What a stop records
+
+`Outcome::Complete` retains the measured prefix and suffix transcript. A complete history can contribute to the conservative bound when its public handoff closes and its suffix is empty. `Outcome::Interrupted` carries the completed public prefix, the completed suffix history, and the observed in-progress data of a run that actually stopped. Its payoff is the actual observer's final vote on that record. It always contributes to the total and the actual acceptance count, even if it earns zero shared credit.
+
+`Evidence::OnlyPrefix` means the available evidence is an earlier snapshot. It earns zero credit even if its bytes are identical to an independently confirmed terminal stop. The source record's eventual actual vote still counts. The conservative `source` and `measured` theorems never credit an interruption. The optional `native` and `measured_stops` theorems can credit a distinct `Cell::Stopped` for a fully certified **final** observation. That key includes the actual stop tag, prior public events, in-progress bytes and every other observable relevant to the recorded observer, including timing where applicable. A stop during setup or a write need not complete the pending attempt, produce a suffix round, or erase any observed bytes.
+
+## Incomplete witness populations
+
+`witness_populations` permits independent disjoint witness and residual populations on each arm. Their sums must give the known full `W` on both arms. Only witness rows need the certified lower weights and shared ballot per credited cell. Each residual row keeps its own actual verdict; the two residual masses may differ. `lift_bounds` shows that per-key lower weights established on a witness sublaw remain valid when disjoint residual rows are added with the same classification. The calculated credit never scales the witness fraction up to the full population.
+
+## Connection to the measured application
+
+`experiment` uses the actual finite `tickets(p.actual(own),h.bits())` from the measured application. A per-arm stop map yields either the actual observed partial record or the original `measured_application::record`. `measured_weight` preserves the original total `p.total()*2^h.bits()`. `decompose` proves that both weight and acceptance split exactly into completed and interrupted contributions. For a never-stopping map, `uninterrupted` proves equality of both weight and acceptance with the original measured experiment. [Existing complete application proof](closed_public_application.md)
+
+In the ten-ticket fixture the actual acceptance counts are seven and five. The two arms have three and seven terminal interruptions. They expose witness sublaws of weights seven and five. The certified lower counts of the complete cell are two and three; its actual cell weights are four and three. The conservative certificate therefore earns two tickets. Certifying a shared terminal two-byte partial record earns two more. On the left, three records with the same earlier bytes go on to complete; their earlier snapshots earn no stopped credit. [Verified fixture](censored_application_fixture.rs)
+
+The deployment must justify the full observation and payoff maps, common observer, gate, ticket units, common total, disjoint sampling records, and the lower-weight evidence. A stop map is a finite-law description; the theorem does not establish that an implementation chooses its stop from information available at that time. The correspondence between supplied partial events and actual host-observed data, including timing and in-progress I/O, also needs evidence. Arbitrarily selected witness rows provide no population-frequency lower bound without a justified mass assignment.
+
+Replay with `python3 proof/ideal-attestation/check_censored_application.py --verus "$ZDR_VERUS"`. The checker rebuilds the measured application, the closed-history theorem, and this article and its fixture in one strict Verus crate.

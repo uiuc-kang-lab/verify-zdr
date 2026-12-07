@@ -1,0 +1,23 @@
+(* The public RFC entry masks the high bit before reducing the peer coordinate.
+   The zero case includes both canonical zero and noncanonical aliases. *)
+let DALEK_RFC7748_ALL_PEERS = prove
+ (`!raw peer:int256. x25519_rfc7748_value raw peer = rfcx25519(val raw,val peer)`,
+  REPEAT GEN_TAC THEN
+  ABBREV_TAC `u=(val(peer:int256) MOD 2 EXP 255) MOD p_25519` THEN
+  SUBGOAL_THEN `u<p_25519 /\ u<2 EXP 255 /\ u<2 EXP 256` STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `u<p_25519` ASSUME_TAC THENL
+     [EXPAND_TAC "u" THEN REWRITE_TAC[MOD_LT_EQ_LT; p_25519] THEN CONV_TAC NUM_REDUCE_CONV;
+      ASM_REWRITE_TAC[] THEN UNDISCH_TAC `u<p_25519` THEN REWRITE_TAC[p_25519] THEN ARITH_TAC];
+    ALL_TAC] THEN
+  ASM_CASES_TAC `u=0` THENL
+   [SUBGOAL_THEN `(val(peer:int256) MOD 2 EXP 255) MOD p_25519=0` ASSUME_TAC THENL
+     [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `x25519_rfc7748_value raw peer=0` SUBST1_TAC THENL
+     [MATCH_MP_TAC NOISE_DH_ZERO_PEER THEN ASM_REWRITE_TAC[GSYM P_25519];
+      ASM_REWRITE_TAC[rfcx25519; purex25519_def]];
+    ALL_TAC] THEN
+  TRANS_TAC EQ_TRANS `x25519_rfc7748_value raw (word u)` THEN CONJ_TAC THENL
+   [ASM_SIMP_TAC[x25519_rfc7748_value; x25519_projective; LET_DEF; LET_END_DEF;
+                 GSYM P_25519; VAL_WORD; DIMINDEX_256; MOD_LT] THEN EXPAND_TAC "u" THEN REFL_TAC;
+    ASM_SIMP_TAC[DALEK_RFC7748_CANONICAL_PEER; ARITH_RULE `~(u=0) ==> 0<u`;
+                 rfcx25519; MOD_LT] THEN EXPAND_TAC "u" THEN REWRITE_TAC[PUREX25519_MOD]]);;

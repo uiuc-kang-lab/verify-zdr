@@ -1,0 +1,97 @@
+use std::cell::{Cell, RefCell};
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+macro_rules! observed_round {
+    (real,$app:expr,$journal:expr,$deadlines:expr,$watch:expr,$s:expr,$enabled:expr,$n:expr,$poll:expr) => {
+        response_token_budget::disclosed_poll::real_sample(
+            $app,$journal,$deadlines,$watch,$s,$enabled,$n,$poll)
+    };
+    (comparison,$app:expr,$journal:expr,$deadlines:expr,$watch:expr,$s:expr,$enabled:expr,$n:expr,$poll:expr) => {
+        response_token_budget::disclosed_poll::committed_sample(
+            $app,$journal,$watch,$s,$enabled,$n,$poll)
+    };
+}
+
+struct Transcript {
+    flights: Vec<(Vec<u8>, Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    operand: Vec<u8>,
+    frame: Vec<u8>,
+    receipt: Vec<u8>,
+    private: Vec<u8>,
+}
+
+macro_rules! exercise_poll {
+    ($mode:ident,$app:ident,$journal:ident,$deadlines:ident,$watches:ident,$audit:ident,
+     $sinks:ident,$flights:ident,$requests:ident) => {{
+        let watches = $watches.borrow();
+        assert_eq!(owned_application::causal_sizing::decide(&watches[1], 1).selected(), Some(0));
+        assert_eq!(owned_application::causal_sizing::decide(&watches[0], 0).selected(), None);
+        let before = $audit.borrow().raw_calls;
+        let (withheld, empty, delivered, _) = observed_round!(
+            $mode,&mut $app,&mut $journal,&mut $deadlines,&watches[1],1,false,3,Some(0));
+        assert!(withheld.is_none() && empty.is_empty() && !delivered);
+        assert_eq!($audit.borrow().raw_calls, before);
+        let (status, prefix, delivered, _) = observed_round!(
+            $mode,&mut $app,&mut $journal,&mut $deadlines,&watches[1],1,true,3,Some(0));
+        assert_eq!(status, Some(ResultKind::Published));
+        assert_eq!(prefix, [0,0,0]);
+        assert!(!delivered);
+        let (context, operand, ciphertext) = $audit.borrow().response_rows.last().unwrap().clone();
+        assert_eq!((context, operand.len(), ciphertext.len()), (0, 10, 26));
+        assert_eq!($audit.borrow().raw_calls, before + 1);
+        assert_eq!($audit.borrow().response_inputs, [(0, operand.clone())]);
+        assert!($sinks.iter().all(|sink| sink.borrow().is_empty()));
+
+        assert!(!$app.returned(1, Lane::Response, true));
+        let last = $app.progress(1, Lane::Response, 1);
+        assert_eq!(last, [26]);
+        assert!($app.returned(1, Lane::Response, true));
+        let body = $app.progress(1, Lane::Response, ciphertext.len());
+        assert_eq!(body, ciphertext);
+        assert!($app.returned(1, Lane::Response, true));
+        assert!($app.returned(1, Lane::Response, true));
+        let frame = [prefix, last, body].concat();
+        assert!(matches!(receive(&mut $app, Place::Client(1), &frame), ReadEnd::Packet(ResultKind::Published)));
+        let receipt = wire(&mut $app, 1, Lane::Receipt, Some(true));
+        check_receipt(&frame, &receipt);
+        assert!(matches!(receive(&mut $app, Place::Receipt(context), &receipt), ReadEnd::Receipt(true)));
+        assert!($sinks.iter().all(|sink| sink.borrow().is_empty()));
+
+        let before_poll = $audit.borrow().raw_calls;
+        for expected_delivery in [true, false] {
+            let (withheld, bytes, delivered, _) = observed_round!(
+                $mode,&mut $app,&mut $journal,&mut $deadlines,&watches[0],0,false,4,Some(1));
+            assert!(withheld.is_none() && bytes.is_empty());
+            assert_eq!(delivered, expected_delivery);
+            assert_eq!($audit.borrow().raw_calls, before_poll);
+            assert!($sinks[0].borrow().is_empty());
+            assert_eq!($sinks[1].borrow().len(), 1);
+        }
+        let private = $sinks[1].borrow()[0].clone();
+        assert_eq!(private, [2,0,0,0,0,0,0,0,0,2]);
+        Transcript{flights:$flights, requests:$requests, operand, frame, receipt, private}
+    }};
+}
+
+include!("profiled_common.rs");
+
+pub(super) fn trials(weights:&[u8], model:&PublicModel<'_,HashModel>, d:Deployment) {
+    let real = source_world::run(weights, model, d);
+    let committed = comparison_world::run(weights, model, d);
+    assert_ne!(real.flights[0], real.flights[1]);
+    assert_eq!(real.flights, committed.flights);
+    assert_ne!(real.requests[0], real.requests[1]);
+    assert_eq!(real.requests, committed.requests);
+    assert_eq!(real.operand, real.private);
+    assert_eq!(committed.operand, dummy(true, 10));
+    assert_eq!(real.frame, committed.frame);
+    assert_eq!(real.receipt, committed.receipt);
+    assert_eq!(real.private, committed.private);
+    println!("cancel_socket=1 context=0 request_ciphertext=38 response_record={} ciphertext={} returned_header=3+1 receipt_bytes={} private_polls=1:0 private_status={}",
+        real.operand.len(), real.frame.len()-4, real.receipt.len(), real.private[9]);
+}

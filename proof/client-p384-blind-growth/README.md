@@ -1,0 +1,30 @@
+# Bounded BIGNUM growth during P-384 coordinate blinding
+
+After the selected client reaches the field operations with a nonzero blinding scalar, **the five output BIGNUMs and the reusable product temporary may start with only their current live words**. Successful normal growth preserves those words, and the arithmetic follows each change of backing storage. Across all six operations the client makes at most **seven new limb allocations totalling at most 424 requested bytes**. These counts cover the arithmetic after the draw. They exclude allocator bookkeeping, pool and frame allocations, peak heap usage, the draw, and other ECDSA operations. [Caller](../client-p384-blind-caller/README.md) · [Previous sufficient storage condition](../client-p384-blind-storage/README.md) · [Receipt](evidence.json)
+
+The six native calls encode the scalar, multiply Z, square the scalar into a working coordinate, multiply X, update the working coordinate, and multiply Y. Each of the five distinct output objects requests six words and grows at most once. The first short arithmetic path can grow the reusable product temporary twice, first to its actual product size and then to twelve words. Later short calls borrow the same record with its new capacity intact. If the initial capacity of the product temporary is twelve words or more, it uses zero new allocations. The total count is at most the number of initially undersized outputs plus two when the product temporary starts below twelve words. The solver checks both the count and byte bounds over a superset of all physical-width sequences of the six linked calls. [Aggregate arithmetic](budget.py)
+
+## Checked interfaces
+
+- The successful native expansion route takes an owned growable number with live top at most its current capacity. For each growing request up to twelve words it requests the precise fresh size, copies the live words, releases the old owned allocation when present, installs the new pointer and capacity, and preserves the value metadata. The positive-capacity leaf in the predecessor supplies the already-large case. The ordinary and secure allocation flags are both covered. The proofs use symbolic words, flags, capacities, requested counts and region addresses. Zero-top numbers can own a previous allocation or have zero capacity and no backing. [Native service proof](services.py)
+- The real context operations are checked at every possible value of the positive entry use count modulo sixteen, including transitions into and out of a linked block. The proof updates the first borrowed record's backing, capacity, live top, sign and flags with symbolic post-arithmetic fields, releases the frames, then reacquires that same updated record. It verifies the descriptor fields, active counts, cursor, frame bounds, and the stores of the original context services. [Context proof](services.py)
+- Across the 62 native encode, multiply and square width combinations, the field wrapper uses current limb pointers after growth. The memory model checks every modeled operand access against the available backing and excludes retired buffers. It also explores every choice of reusing an earlier released backing base in the same field call. Capacity classes are partitioned at the actual resize thresholds. Each class uses its minimal legal capacity. The positive moving reducer cuts independently establish padding, six numerical-round entry, output selection, and placement on the changed buffers. The original arithmetic kernels retain the numerical contracts proved in the pinned Montgomery articles. Proof-source adaptations are in memory, require unique source anchors, and are reversed byte for byte. [Field wrapper](relocation.py) · [Reducer](reducer.py)
+
+## Remaining conditions
+
+The selected group and field representation, valid canonical operand values, correct descriptors and top fields, native ABI, disjoint ownership and permitted operand aliases follow the predecessor contracts. The field wrappers use their representative object layouts and corresponding valid relocations; the final reducer covers both relative orders of output and temporary. Any undersized writable object must be growable and own its old data. Each requested ordinary or secure allocation must return a live, properly aligned fresh interval of the requested size. Memory copy must preserve the requested bytes, and old-storage release must frame the live caller objects. Heap availability and allocator implementation remain premises.
+
+The outer blinding frame has already acquired its two temporaries. The context has no pending error, matching positive use counts at most 4294967293, two additional preallocated pool descriptors, and two additional preallocated frame indexes at positive depth at most 1073741821. When these descriptors cross a block boundary the pool links must agree in both directions. Context activity is exclusive during these calls. These are sufficient capacity premises on the selected call. Establishing them for every production session, guaranteeing a nonzero draw, and identifying a deployed executable remain separate obligations. A positive return from the caller alone provides no general guarantee about the field helpers. [Caller result and scope](../client-p384-point-blind/README.md)
+
+## Replay
+
+Use the selected ARM64 client, Capstone, Triton with Z3 and Bitwuzla, and the compiler, linker and QEMU pinned by the predecessor. From the repository root run the following command. The default standalone Z3 is the binary under `.tools/verus/verus-x86-linux`.
+
+```sh
+python -B proof/client-p384-blind-growth/check_growth.py "$CLIENT_ELF" \
+    --clang "$CLANG" --lld "$LLD" --qemu "$QEMU" --tmpdir "$TMPDIR" \
+    > "$TMPDIR/blind-growth-evidence.json"
+cmp "$TMPDIR/blind-growth-evidence.json" proof/client-p384-blind-growth/evidence.json
+```
+
+The ordinary public fixture grows fixed integers of each live width with both BIGNUM variants and exercises context release and reborrow at sixteen offsets. The fixture compares preserved values and returns case counts for two emulated ARM64 CPU profiles. [Fixture](public.c)

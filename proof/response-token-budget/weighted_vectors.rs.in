@@ -1,0 +1,114 @@
+fn verify_weighted_choices() {
+    let support = singleton::Support::build();
+    for tickets in [vec![0, 5, 5], vec![5, 5, 0], vec![5], vec![0; 65_536]] {
+        let policy = weighted::Policy::install(&support, 61_440, tickets.clone()).unwrap();
+        let mut counts = vec![0u32; support.count(61_440)];
+        for word in 0..=u16::MAX {
+            let rank = tickets[usize::from(word) % tickets.len()];
+            let decision = policy.decide(7, word);
+            assert_eq!(decision.address(), 7);
+            assert_eq!(decision.selected(), Some(support.select(rank)));
+            counts[rank] += 1;
+        }
+        for (rank, count) in counts.into_iter().enumerate() {
+            assert_eq!(policy.words(rank), count);
+        }
+    }
+    for (cap, tickets) in [(5, vec![]), (4, vec![5]), (61_441, vec![0]),
+                           (61_440, vec![93]), (61_440, vec![0; 65_537])] {
+        assert!(weighted::Policy::install(&support, cap, tickets).is_none());
+    }
+}
+
+fn verify_calibrated_choices() {
+    let support = singleton::Support::build();
+    let mut uneven = vec![0; support.count(61_440)];
+    uneven[0] = 1;
+    uneven[5] = 2;
+    let profiles = [
+        (61_440, uneven),
+        (61_440, vec![u32::MAX; support.count(61_440)]),
+        (5, vec![1, 0, u32::MAX, 2, 0, u32::MAX]),
+        (0, vec![7]),
+    ];
+    for (cap, counts) in profiles {
+        let policy = calibrated::install(&support, cap, &counts).unwrap();
+        let mass: u128 = counts.iter().map(|&x| u128::from(x)).sum();
+        let mut observed = vec![0u32; counts.len()];
+        for word in 0..=u16::MAX {
+            let rank = policy.rank(word);
+            observed[rank] += 1;
+        }
+        let mut before = 0u128;
+        for (rank, &count) in counts.iter().enumerate() {
+            let after = before + u128::from(count);
+            let expected = 65_536 * after / mass - 65_536 * before / mass;
+            assert_eq!(u128::from(observed[rank]), expected);
+            assert_eq!(policy.words(rank), observed[rank]);
+            before = after;
+        }
+        if counts.len() <= 6 {
+            for mask in 0..(1 << counts.len()) {
+                let selected: Vec<_> = (0..counts.len()).filter(|&i| mask & (1 << i) != 0).collect();
+                let words: u128 = selected.iter().map(|&i| u128::from(observed[i])).sum();
+                let reference: u128 = selected.iter().map(|&i| u128::from(counts[i])).sum();
+                let bound = selected.len().min(counts.len() - selected.len()) as u128;
+                assert!((words * mass).abs_diff(65_536 * reference) <= bound * mass);
+            }
+        }
+    }
+    assert!(calibrated::install(&support, 0, &[0]).is_none());
+    assert!(calibrated::install(&support, 5, &[1]).is_none());
+    assert!(calibrated::install(&support, 61_441, &[1]).is_none());
+}
+
+fn verify_uniform_choices() {
+    let support = singleton::Support::build();
+    for cap in (0..=144).chain(std::iter::once(61_440)) {
+        let policy = uniform_policy::install(&support, cap).unwrap();
+        let n = support.count(cap);
+        let mut seen = vec![0u32; n];
+        for word in 0..=u16::MAX {
+            let rank = policy.rank(word);
+            assert_eq!(rank, usize::from(word) % n);
+            seen[rank] += 1;
+        }
+        for (rank, count) in seen.into_iter().enumerate() {
+            let expected = 65_536 / n + usize::from(rank < 65_536 % n);
+            assert_eq!(count as usize, expected);
+            assert_eq!(policy.words(rank), count);
+        }
+    }
+    assert!(uniform_policy::install(&support, 61_441).is_none());
+}
+
+fn verify_interval_choices() {
+    for upper in 1..=256 {
+        for cap in [0, 229, 230, 61_440u32] {
+            let sizes = 1 + cap.min(144 * upper);
+            let mut bodies = vec![0u32; sizes as usize];
+            for word in 0..=u16::MAX {
+                let decision = interval_policy::decision(17, upper, cap, word);
+                let body = decision.selected().unwrap();
+                assert_eq!(decision.address(), 17);
+                assert_eq!(body, u32::from(word) % sizes);
+                bodies[body as usize] += 1;
+            }
+            let mut bands = vec![0u32; ((sizes + 25) / 256 + 1) as usize];
+            for (body, &count) in bodies.iter().enumerate() {
+                let body = body as u32;
+                assert_eq!(count, 65_536 / sizes + u32::from(body < 65_536 % sizes));
+                bands[((body + 26) / 256) as usize] += count;
+            }
+            for (band, &count) in bands.iter().enumerate() {
+                let low = (256 * band as u32).saturating_sub(26);
+                let high = 256 * (band as u32 + 1) - 26;
+                let width = |end: u32| end.min(high).saturating_sub(low);
+                assert_eq!(count, (65_536 / sizes) * width(sizes) + width(65_536 % sizes));
+            }
+            if upper == 256 && cap == 61_440 {
+                assert_eq!((bands[0], bands[144]), (460, 27));
+            }
+        }
+    }
+}

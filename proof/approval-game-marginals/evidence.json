@@ -1,0 +1,88 @@
+{
+  "calculations": {
+    "hypothetical": {
+      "advantage_floor": "4/15",
+      "approval_occurrence_mass": 13,
+      "ideal_threshold_rate": "1/3",
+      "mean_distinct": "11/5",
+      "real_threshold_floor": "3/5",
+      "real_threshold_rate": "3/5",
+      "repeat_mass": 2,
+      "single_game_loss": "1/5",
+      "totals": [
+        5,
+        6,
+        10
+      ],
+      "unpaid_rate": "2/15",
+      "unpaid_units": 8
+    },
+    "observed_deployment_approvals": 0,
+    "overspend_rejections": [
+      "ideal row",
+      "whole game column"
+    ],
+    "small_integer_allocations": 1336
+  },
+  "full_predecessor_join": 749,
+  "inputs_sha256": {
+    "assurance/security-experiment.md": "33d9b9b5f6d37de523eea65d0c4211c25aa4d55a51ac637ca22d5b25b1d083a9",
+    "proof/approval-game-marginals/README.md": "efd949a82b820bd8d012ac13839adf12c72806dc2428c951cf4fb5f650859672",
+    "proof/approval-game-marginals/allocation.rs": "987574798e4052af6f2594377540bf214e8a061b782e4158c60c0b6b9a8d0832",
+    "proof/approval-game-marginals/check.py": "e1d8241e1fc4d73fe74ba1b2396b1d38865f8a536bb7268115abb084210a3b8d",
+    "proof/approval-game-marginals/comparison.rs": "ba6accb8e2c989b1e6df34f8de9386c507862debe0d1e927bff6739b402ea175",
+    "proof/approval-game-marginals/examples.py": "fcd160f291e5790a416e38c64889b311dfd4f53645ec0551d3459f25edd11d83",
+    "proof/approval-game-marginals/watch.rs": "525b0ef57c14347264b44551e145b50a3d56a021816a7737105e0b8c6de12b7a"
+  },
+  "joint_loss_expression": "Psha384(time_4) + Psha384(time_3) + Nleaf * Psign(time_2, Nissue) + 2 * Nleaf^2 * Pkeycoll + Psha256(time_1)",
+  "parents_sha256": {
+    "proof/approval-statement-reuse/evidence.json": "e04c6322704cd44f613299eee578e4530b4b629105c6e624368345f48640c71a",
+    "proof/approval-statement-reuse/resource_evidence.json": "8560940c1841d73d044bbfda3325485f3cbf5e5c3ee8afcdb445000d1de1c6a3"
+  },
+  "production_boundary_tree_sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "schema": "approval-game-marginals/v1",
+  "scope": {
+    "capacity": "Nleaf*Nissue+S with indexed chronological signing ordinals",
+    "comparison": "comparison::public_approval_floor",
+    "cost": "one whole-run CryptoVerif loss on its separate game population",
+    "deployment_advantage": null,
+    "game_population": "complete signing-game traces with indexed leaf histories and their own weights",
+    "ideal_population": "completed original Trial histories, optional source-probe capture",
+    "matrix": "allocation::charge_once",
+    "observer": "threshold of distinct approved nonces on the adversary-owned pre-submit client",
+    "physical_marginals_measured": false,
+    "real_floor": "comparison::report_mass and comparison::mean_to_tail",
+    "real_population": "completed original Trial histories with bounded attempts; raw successful-call mass minus repeated-success mass",
+    "source": "watch::Watch::attempt -> probe::Probe::observe -> setup::test_offer -> client::approve",
+    "ticket_unit": "one unit of 1/(ideal_total * whole_game_total)",
+    "unpaid": "unassigned passing ideal mass plus assigned passing cells in the union of trace, capacity and reached backend exceptions",
+    "v1_grants_online_issuer": false,
+    "whole_game": "comparison::ideal_charge"
+  },
+  "semantic_controls": {
+    "accept_unrelated_game_prefix": "comparison::matched_hit",
+    "credit_wrong_replication_slot": "comparison::matched_hit",
+    "discard_repeat_charge": "comparison::distinct_report",
+    "forget_unmatched_selected_mass": "allocation::decompose",
+    "invert_actual_approval_threshold": "watch::attempt",
+    "omit_hash_backend_disagreement": "comparison::matched_hit",
+    "spend_game_tickets_twice": "allocation::charge_once",
+    "use_ideal_weight_for_game_loss": "comparison::normalize"
+  },
+  "staged_sha256": {
+    "allocation.rs": "987574798e4052af6f2594377540bf214e8a061b782e4158c60c0b6b9a8d0832",
+    "comparison.rs": "ba6accb8e2c989b1e6df34f8de9386c507862debe0d1e927bff6739b402ea175",
+    "lib.rs": "53ffeba739555eec8a4c90c739a0ac7023931c26e41dc0fdfd38937161cae9ae",
+    "probe.rs": "5b09a5f82c7608fa6820cd5260921b79058a1ec0e5c2514cb1c573c4e4920581",
+    "resources.rs": "4f477180b1c3b77db9d83f3b43ff695b25e9128d00b0905322b8d8fea3ea4ba3",
+    "watch.rs": "525b0ef57c14347264b44551e145b50a3d56a021816a7737105e0b8c6de12b7a"
+  },
+  "strict_join": 797,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

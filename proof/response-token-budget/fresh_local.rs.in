@@ -1,0 +1,100 @@
+use confined_inference::{qwen3, text};
+use owned_application::{Place, ReadEnd};
+use response_token_budget::{fresh_publication as fresh, fresh_request::Start, mixed_sizing as mixed};
+use std::cell::Cell;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+
+fn service_poll(fd: std::os::fd::RawFd) -> (i32, i16, bool) {
+    include!("observed_service_poll.rs")
+}
+
+#[derive(Clone, Copy)]
+enum Case { Published, Quiet, Denied }
+
+fn trial(case: Case, weights: &[u8], model: &PublicModel<'_, HashModel>, mut d: Deployment) {
+    let reads = Rc::new(Cell::new(0));
+    let input = Script { text: Some(b"hello"), calls: Rc::clone(&reads) };
+    let mut cache = vec![0; 28 * 2048 * 2048];
+    let mut template = vec![0; 32768];
+    let mut prompt_tokens = vec![0; 4096];
+    let mut generated = vec![0; 256];
+    let mut scratch = vec![0; 32768];
+    let mut normalized = vec![0; 32768];
+    let mut logits = vec![0.; qwen3::VOCAB];
+    let buffers = text::Buffers {
+        template: &mut template, prompt_tokens: &mut prompt_tokens, generated_tokens: &mut generated,
+        tokenizer_scratch: &mut scratch, normalized: &mut normalized, logits: &mut logits,
+    };
+    let (channel, _peer) = UnixStream::pair().unwrap();
+    let polls = Cell::new(0);
+    let callback = || {
+        let (code, _, cancelled) = service_poll(channel.as_raw_fd());
+        assert_eq!((code, cancelled), (0, false));
+        polls.set(polls.get() + 1);
+        cancelled
+    };
+    let worker = owned_application::selected_producer::Selected::<Check, _>::new(weights, &mut cache, buffers, callback).unwrap();
+    d[3] = ServiceConfig { max_request_bytes: 16392, max_response_bytes: 61440 }.digest();
+    let audit = Rc::new(RefCell::new(Observed { quiet: matches!(case, Case::Quiet), ..Observed::default() }));
+    let game = Game { epochs: vec![epoch_with_caps(23, 42, &d, 16392, 61440)], audit: audit.clone(), silent: false, fault: false };
+    let mode = if matches!(case, Case::Denied) { Mode::Unauthenticated } else { Mode::Good };
+    let mut end = fresh::run(game, Selected::new(d,model), worker, Check::new(mode, coins(0)), policy(&d), [23;32], input);
+    let vote = fresh::public_test(&end.issued);
+    if matches!(case, Case::Denied) {
+        assert!(matches!(end.start, Start::Connection));
+        assert!(matches!(end.stage, fresh::Stage::StartStopped));
+        assert!(end.issued.is_none() && !vote);
+        assert_eq!((reads.get(), polls.get()), (0,0));
+        assert!(audit.borrow().opened.is_empty() && audit.borrow().response_inputs.is_empty());
+        assert!(!end.app.complete(0).0);
+        println!("fresh denied stage=connection prompt_reads=0 worker_polls=0 raw_response_queries=0 vote=false");
+        return;
+    }
+    assert!(matches!(end.start, Start::Request(0, late::PromptResult::Ready, Outcome::Published)));
+    assert!(matches!(end.stage, fresh::Stage::Issued));
+    assert_eq!(reads.get(), 2);
+    assert!(polls.get() > 0);
+    let request = [&[1][..], &[0;8], b"ZNR1", &2u32.to_be_bytes(), b"hello"].concat();
+    let response = [&[2][..], &[0;8], &[0], b"Hello!"].concat();
+    assert_eq!(audit.borrow().opened, [(0, request)]);
+    assert_eq!(audit.borrow().response_inputs, [(0, response.clone())]);
+    let (x, status) = end.issued.expect("issued command");
+    assert_eq!(x.command.signal, [4]);
+    assert_eq!(x.command.poll, None);
+    assert!(matches!(x.action, mixed::Move::At(mixed::Action::Submit(0,true,4))));
+    let mixed::Status::Returned(mixed::Return::Bytes(header), false) = status else {panic!("expected addressed read");};
+    if matches!(case, Case::Quiet) {
+        assert!(!vote && header.is_empty());
+        assert!(audit.borrow().response_rows.is_empty() && audit.borrow().seals.is_empty());
+        assert!(end.app.progress(0, Output::Response, 4).is_empty());
+        assert!(end.app.progress(0, Output::Receipt, 4).is_empty());
+        assert!(!end.app.complete(0).0);
+        println!("fresh quiet stage=issued prompt_reads=2 raw_response_queries=1 header_bytes=0 private_completions=0 vote=false");
+        return;
+    }
+    assert!(vote);
+    assert_eq!(header, 32u32.to_be_bytes());
+    let ciphertext = {
+        let log = audit.borrow();
+        let [(ctx, operand, ciphertext)] = &log.response_rows[..] else {panic!("expected one raw publication");};
+        assert_eq!((*ctx, operand), (0, &response));
+        ciphertext.clone()
+    };
+    assert!(end.app.returned(0, Output::Response, true));
+    assert_eq!(end.app.progress(0, Output::Response, 32), ciphertext);
+    assert!(end.app.returned(0, Output::Response, true) && end.app.returned(0, Output::Response, true));
+    let frame = [header, ciphertext].concat();
+    assert!(matches!(receive(&mut end.app, Place::Client(0), &frame), ReadEnd::Packet(Outcome::Published)));
+    assert_eq!(audit.borrow().received, [(0, response)]);
+    assert!(!end.app.complete(0).0);
+    let receipt = wire(&mut end.app, 0, Output::Receipt, Some(true));
+    check_receipt(&frame, &receipt);
+    assert!(matches!(receive(&mut end.app, Place::Receipt(0), &receipt), ReadEnd::Receipt(true)));
+    assert!(end.app.complete(0).0 && !end.app.complete(0).0);
+    println!("fresh published stage=issued prompt_reads=2 raw_response_queries=1 header=00000020 response=Hello! receipt_bytes=36 private_completions=1 vote=true");
+}
+
+pub(super) fn run(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment) {
+    for case in [Case::Published, Case::Quiet, Case::Denied] { trial(case, weights, model, d); }
+}

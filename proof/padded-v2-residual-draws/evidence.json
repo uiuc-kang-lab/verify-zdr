@@ -1,0 +1,49 @@
+{
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-residual-draws/check.py": "f1af0b8adbca61437010ec88847e995f6c42102b9bc57a1cfef20d051a3d3247",
+    "proof/padded-v2-residual-draws/draws.rs": "3da20537bde764e279a4c49142f7a029e12c6f8e6f2bb0f74fd8ffb741c0fae9",
+    "proof/padded-v2-residual-draws/select_units.py": "a3642cb5a7021d1b7ad9b439ff428bb05157b1df29c2332d1ece0e55b4be734d",
+    "proof/padded-v2-residual-draws/words.py": "f9f45139652e4e24ea2e6dc2d8d623f7eaf4aa61af730cd83b0b31dcf509eecc",
+    "proof/padded-v2-zero-miss-budget/budget.rs": "a19cd8708a612b20b288cf0100b83fbcb61323e625edf451058a7484cd9f9ea9",
+    "proof/padded-v2-zero-miss-budget/evidence.json": "7f254cef82605262bcfd9516746fe2c4637abe6da79df7aad6f2b601a9e65cbd",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "truncate_without_preserving_last",
+      "target": "swap_truncate"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "map_rejected_words_into_ranks",
+      "target": "word_partition"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 68
+}

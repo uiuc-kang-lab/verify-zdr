@@ -1,0 +1,12 @@
+impl<P:Primitives> Pair<P> {
+    pub fn from_issued(c:Channel<P>,s:Channel<P>)->(pair:Self)
+        requires crate::handshake::matching(c,s),nk::issued_split(s),
+            c.send_key()==s.receive_key(),c.receive_key()==s.send_key(),
+            !c.failed() && !s.failed() && !c.send_used() && !c.receive_used() && !s.send_used() && !s.receive_used(),
+        ensures pair.valid(),pair.stage()==Phase::Request,pair.client()==c,pair.server()==s,
+    {
+        let ghost (seed,ck,h,e,ck2,h2)=choose|seed:Seq<u8>,ck:Seq<u8>,h:Seq<u8>,e:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>|
+            #[trigger] nk::derived_server_keys(s,seed,ck,h,e,ck2,h2);
+        Pair {client:c,server:s,phase:Phase::Request,flight:Ghost(None)}
+    }
+}

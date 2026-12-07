@@ -1,0 +1,128 @@
+verus! {
+
+/// Installs the public result of the protected initiator write before the
+/// scheduler sends its unchanged, addressed InitiatorFirst(Unit) query.
+pub trait FirstWire {
+    fn install(&mut self,context:usize,attempt:usize,first:&[u8;48]);
+}
+
+/// A first reply is issued once and only to the addressed Unit query.
+pub struct Mailbox { slot:Option<(usize,usize,[u8;48])> }
+impl Mailbox {
+    pub closed spec fn stored(&self)->Option<(usize,usize,[u8;48])>{self.slot}
+    pub fn empty()->(m:Self) ensures m.stored().is_none(),{Self{slot:None}}
+    pub fn reply(&mut self,q:&issued_inputs::Submission<'_>)->(out:Option<Reply>)
+        requires issued_inputs::faithful(q.event()),
+        ensures out.is_some()==(old(self).stored() matches Some((c,a,f)) &&
+            q.event().port==Input::InitiatorFirst && q.event().address==Address::Session((c+1) as u128,(a+1) as u128)
+            && q.event().value==issued_inputs::Value::Unit),
+            final(self).stored()==if out.is_some(){None}else{old(self).stored()},
+            out matches Some(r) ==> r matches Reply::First(p) && issued_outputs::authentic_frame(p)
+                && issued_outputs::flight(p)==old(self).stored().unwrap().2@,
+    {
+        proof {q.describes();}
+        let Some((c,a,_))=&self.slot else{return None;};
+        let (Input::InitiatorFirst,Address::Session(i,j),issued_inputs::Fields::Unit)=(q.port,q.address,q.fields) else{return None;};
+        if i!=*c as u128+1 || j!=*a as u128+1 {return None;}
+        let (_,_,first)=self.slot.take().unwrap();
+        let mut point=[0u8;32];point.copy_from_slice(&first[..32]);
+        let mut tag=Vec::new();tag.extend_from_slice(&first[32..]);
+        let mut frame=vec![0u8,0,0,48];frame.extend_from_slice(&first);
+        assert(offer::word(frame@,0)==48);
+        assert(frame@.skip(4) =~= first@);
+        assert(point@+tag@ =~= first@);
+        Some(Reply::First(issued_outputs::Packet{point,tag,frame}))
+    }
+}
+impl FirstWire for Mailbox {
+    fn install(&mut self,context:usize,attempt:usize,first:&[u8;48])
+        ensures final(self).stored()==Some((context,attempt,*first)),
+    { self.slot=Some((context,attempt,*first)); }
+}
+
+pub struct ArmedFirst<H:Crypto> {
+    state:H, packet:[u8;48], attempt:usize, context:usize,
+    approval:Ghost<client::Approval>, issued:Ghost<Exchange>, first:Ghost<Exchange>,
+}
+impl<H:Crypto> ArmedFirst<H> {
+    pub closed spec fn pending(&self)->H {self.state}
+    pub closed spec fn flight(&self)->Seq<u8> {self.packet@}
+    pub closed spec fn approved(&self)->client::Approval {self.approval@}
+    pub closed spec fn attempt(&self)->usize {self.attempt}
+    pub closed spec fn context(&self)->usize {self.context}
+    pub closed spec fn issue_row(&self)->Exchange {self.issued@}
+    pub closed spec fn first_row(&self)->Exchange {self.first@}
+    pub open spec fn valid(&self)->bool {
+        let s=self.pending();let a=self.approved();let row=self.first_row();
+        &&& s.endpoint()==handshake::Endpoint::Client && s.stage()==1 && s.transcript()==seq![self.flight()]
+        &&& s.session()==(handshake::Session{key:a.key,binding:a.binding})
+        &&& row.0.port==Input::InitiatorFirst && row.0.value==issued_inputs::Value::Unit
+        &&& row.0.address==Address::Session((self.context()+1) as u128,(self.attempt()+1) as u128)
+        &&& row.1 matches Some(Reply::First(p)) && issued_outputs::flight(p)==self.flight()
+            && p.frame@==application_frame::frame(self.flight())
+    }
+    pub fn into_parts(self)->(out:(H,[u8;48]))
+        ensures out.0==self.pending(),out.1@==self.flight(),
+    {(self.state,self.packet)}
+}
+
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute> Clients<'p,C,G,R> {
+    /// Consumes the current armed object once. A failed crypto write, a refused
+    /// scheduler call, or a different returned flight releases no pending key.
+    pub fn first_owned<W:FirstWire>(&mut self,id:usize,wire:&mut W)->(out:Option<ArmedFirst<C::Handshake>>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).approvals()==old(self).approvals(),
+            final(self).pending()==if id<old(self).pending().len(){old(self).pending().update(id as int,None)}else{old(self).pending()},
+            old(self).log().is_prefix_of(final(self).log()),
+            out matches Some(x) ==> ({
+                let d=old(self).approvals()[id as int];let prior=old(self).pending()[id as int].unwrap();
+                &&& x.valid() && old(self).pending()[id as int].is_some() && prior.emits(x.flight())
+                &&& x.pending().session()==prior.session() && x.approved()==d.accepted && x.attempt()==id
+                &&& x.context()==d.source().context && d.valid::<C>()
+                &&& x.issue_row()==old(self).raw()[d.source().at as int] && issued_for(d,x.issue_row())
+                &&& x.first_row()==final(self).raw().last()
+                &&& final(self).raw()==old(self).raw().push(x.first_row())
+            }),
+    {
+        if id>=self.armed.len(){return None;}
+        let Some(h)=self.armed[id].take() else{return None;};
+        proof {
+            assert(self.pending() =~= old(self).pending().update(id as int,None));
+            assert forall|i:int| 0<=i<self.pending().len() implies ((#[trigger] self.pending()[i]) matches Some(v) ==> {
+                let a=self.approvals()[i].accepted;
+                &&& v.session()==(handshake::Session{key:a.key,binding:a.binding})
+                &&& v.endpoint()==handshake::Endpoint::Client && v.stage()==0 && v.transcript().len()==0
+            }) by {if i!=id {assert(self.pending()[i]==old(self).pending()[i]);}}
+            old(self).origin(id);
+        }
+        let ghost d=self.approvals()[id as int];
+        let ghost issued=self.raw()[d.source().at as int];
+        let mut first=[0u8;48];
+        let Some(state)=handshake::initiate(h,&mut first) else{return None;};
+        let ctx=self.context_of(id);
+        wire.install(ctx,id,&first);
+        let (reply,_)=self.run.traffic(id,Payload::First,None);
+        proof {
+            self.traffic_step(old(self));
+            query_driver::owners_step(old(self).run().relay().schedule(),Command::Ask(Input::InitiatorFirst,id));
+        }
+        let Some((Answer::First(f),_))=reply else{return None;};
+        if !policy::same_bytes(&f,&first){return None;}
+        proof {
+            issued_outputs::issued_public::history(&self.run.relay());
+            let i=self.log().len()-1;let at=self.log()[i].0;
+            let (e,y)=self.raw()[i];
+            assert(e.port==Input::InitiatorFirst && e.address==issued_inputs::replica(at));
+            assert(e.value==issued_inputs::tuple(Payload::First));
+            assert(issued_outputs::view(Answer::First(f))==issued_outputs::interpret(e,y).0);
+            let p=y.unwrap()->First_0;
+            assert(issued_outputs::flight(p)==f@);
+            issued_outputs::issued_public::canonical(p.frame@);
+            assert(p.frame@.skip(4) =~= f@);
+            assert(state.transcript() =~= seq![first@]);
+        }
+        Some(ArmedFirst{state,packet:first,context:ctx,attempt:id,approval:Ghost(d.accepted),
+            issued:Ghost(issued),first:Ghost(self.raw().last())})
+    }
+}
+}

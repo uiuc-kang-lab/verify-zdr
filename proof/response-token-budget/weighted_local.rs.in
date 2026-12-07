@@ -1,0 +1,96 @@
+use response_token_budget::{round_law, singleton::Support, weighted::Policy};
+use std::cell::{Cell, RefCell};
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+macro_rules! sample {
+    (real,$app:expr,$journal:expr,$socket:expr,$enabled:expr,$deadlines:expr,$poll:expr,$words:expr,$support:expr,$policy:expr) => {{
+        let word=$words.unwrap()[$socket];
+        // The real round's argument selects a rank in the full eligible table.
+        let rank=$policy.rank(word) as u16;
+        let (result,bytes,private,_row)=round_law::real_round(
+            $app,$journal,$socket,$enabled,$poll,$deadlines,$support,61440,rank);
+        (result,bytes,private)
+    }};
+    (comparison,$app:expr,$journal:expr,$socket:expr,$enabled:expr,$deadlines:expr,$poll:expr,$words:expr,$support:expr,$policy:expr) => {{
+        let (result,bytes,private,_row,_decision)=round_law::weighted_round(
+            $app,$journal,$socket,$enabled,$poll,$policy,$words.unwrap()[$socket]);
+        (result,bytes,private)
+    }};
+}
+include!("weighted_adaptive.rs");
+include!("profiled_common.rs");
+
+const EXPECTED_BODY: u32=5;
+
+struct Transcript {
+    flights:Vec<(Vec<u8>,Vec<u8>)>,
+    requests:Vec<Vec<u8>>,
+    operands:Vec<Vec<u8>>,
+    headers:Vec<Vec<u8>>,
+    accepted:[bool;2],
+    seals:Vec<Vec<u8>>,
+    frames:Vec<Vec<u8>>,
+    receipts:Vec<Vec<u8>>,
+    records:Vec<Vec<u8>>,
+    turns:Vec<(usize,bool,Option<usize>,&'static str,Vec<u8>,bool)>,
+}
+
+enum TrialTranscript {
+    Fixed(Transcript),
+    Adaptive(AdaptiveTrace),
+}
+
+pub(super) fn trials(weights:&[u8], model:&PublicModel<'_,HashModel>, d:Deployment) {
+    // These two public schedules and their words are fixed before any session starts.
+    const SCHEDULES:[(bool,[u16;2]);2]=[(false,[1,0]),(true,[2,0])];
+    let support=Support::build();
+    assert_eq!(support.count(61440),93);
+    let policy=Policy::install(&support,61440,vec![0,5,5]).unwrap();
+    assert_eq!([policy.words(0),policy.words(5),policy.words(1)],[21846,43690,0]);
+    for (quiet,words) in SCHEDULES {
+        assert_eq!([policy.rank(words[0]),policy.rank(words[1])],[5,0]);
+        assert_eq!(policy.decide(0,words[0]).selected(),Some(5));
+        assert_eq!(policy.decide(1,words[1]).selected(),Some(0));
+        let real=source_world::run(quiet,Some(words),&support,&policy,weights,model,d);
+        let ideal=comparison_world::run(quiet,Some(words),&support,&policy,weights,model,d);
+        let expected=if quiet { vec![] } else { vec![0,0,0,31] };
+        let status=if quiet {"silent"} else {"published"};
+        let turns=vec![
+            (1,false,Some(1),"withheld",vec![],false),
+            (1,true,None,"published",vec![0,0,0,26],false),
+            (0,false,Some(0),"withheld",vec![],false),
+            (0,true,Some(1),status,expected.clone(),true),
+        ];
+        assert_eq!(real.turns,turns);
+        assert_eq!(ideal.turns,turns);
+        assert_eq!(real.accepted,[!quiet,false]);
+        assert_eq!(ideal.accepted,real.accepted);
+        assert_eq!(real.flights,ideal.flights);
+        assert_ne!(real.flights[0],real.flights[1]);
+        assert_eq!(real.requests,ideal.requests);
+        assert_ne!(real.requests[0],real.requests[1]);
+        assert_eq!(real.headers,[vec![0,0,0,26],expected]);
+        assert_eq!(ideal.headers,real.headers);
+        assert_eq!(ideal.operands,[dummy(true,10),dummy(true,15)]);
+        assert_eq!(real.operands[0],real.records[0]);
+        assert_eq!(real.operands[1][9],0);
+        assert_eq!(&real.operands[1][10..],b"Hello");
+        assert_eq!(real.records[0].len(),10);
+        assert_eq!(real.records[0][9],2);
+        assert_eq!(ideal.records,real.records);
+        assert_eq!(real.frames.len(),if quiet {1} else {2});
+        assert_eq!(real.receipts.len(),real.frames.len());
+        assert_eq!(real.records.len(),real.frames.len());
+        assert_eq!(real.seals,ideal.seals);
+        assert_eq!(real.frames,ideal.frames);
+        assert_eq!(real.receipts,ideal.receipts);
+        if !quiet {assert_eq!(real.records[1],real.operands[1]);}
+        println!("words={:?} ranks=[5, 0] withheld_per_arm=2 stock_socket=0 stock_status={} stock_header={:?} poll_socket=1 cancelled_private_status={} frames_per_arm={} receipts_per_arm={} private_records_per_arm={}",
+            words,status,real.headers[1],real.records[0][9],real.frames.len(),real.receipts.len(),real.records.len());
+    }
+    adaptive_trials(weights,model,d,&support,&policy);
+}

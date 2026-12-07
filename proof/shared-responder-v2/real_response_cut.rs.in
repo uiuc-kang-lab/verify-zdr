@@ -1,0 +1,11 @@
+/// The true handler and packet lane run on an enabled schedule, even when the
+/// public policy has no size to publish. A stopped schedule leaves this world intact.
+pub fn respond_real_cut(&mut self,enabled:bool,decision:&causal_sizing::Decision)->(out:Option<Outcome>)
+    requires old(self).valid(),
+    ensures final(self).valid(),out.is_some()==enabled,
+        !enabled ==> *final(self)==*old(self),
+        out matches Some(result) ==> final(self).response_call(old(self),decision.socket(),result),
+{
+    if !enabled {return None;}
+    Some(self.respond(decision.address()))
+}

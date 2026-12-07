@@ -1,0 +1,50 @@
+// Reachable state of the two one-use server lanes through arbitrary commands.
+verus! {
+impl Snapshot {
+    pub closed spec fn response_ordered(self)->bool {
+        forall|i:int| 0<=i<self.epochs.len() ==> {
+            let row=#[trigger] self.epochs[i];
+            row.cell[3]!=Phase::Fresh || row.cell[4]==Phase::Fresh
+        }
+    }
+
+    pub proof fn empty_response_order(e:usize,c:usize)
+        ensures Self::empty(e,c).response_ordered(),
+    {}
+
+    pub proof fn keep_response_order(self,cmd:Command)
+        requires self.response_ordered(),
+        ensures self.eval(cmd).0.response_ordered(),
+    {
+        let next=self.eval(cmd).0;
+        assert forall|i:int| 0<=i<next.epochs.len() implies ({
+            let row=#[trigger] next.epochs[i];
+            row.cell[3]!=Phase::Fresh || row.cell[4]==Phase::Fresh
+        }) by {
+            if i<self.epochs.len() {
+                let prior=self.epochs[i];
+                assert(prior.cell[3]!=Phase::Fresh || prior.cell[4]==Phase::Fresh);
+            }
+            match cmd {
+                Command::Ask(ch,id)|Command::Feedback(ch,id,_)=>{
+                    if !client(ch) && ch!=Input::Start && i==id as int && next.epochs!=self.epochs {
+                        let phase=next.epochs[i].cell[index(ch) as int];
+                        assert(next.epochs[i]==Self::changed(self.epochs[i],index(ch),phase));
+                    }
+                },
+                _=>{},
+            }
+        }
+    }
+
+    /// A forwarded request receive is still pending. The previous ordering
+    /// invariant shows its one-use response lane was fresh at entry.
+    pub proof fn receive_opens_send(self,id:usize)
+        requires self.response_ordered(),self.eval(Command::Ask(Input::ResponderReceive,id)).1 is Forward,
+        ensures self.eval(Command::Ask(Input::ResponderReceive,id)).0.eval(Command::Ask(Input::ResponderSend,id)).1 is Forward,
+    {
+        let before=self.epochs[id as int];
+        assert(before.cell[3]==Phase::Fresh && before.cell[4]==Phase::Fresh);
+    }
+}
+}

@@ -1,0 +1,610 @@
+{
+  "build": {
+    "arbiter_staged_sha256": {
+      "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+      "application_lane.rs": "7a4a0a3829322131f5f64e9b83204a03d6bd00b0af0995bdf2009bc5be750cc7",
+      "application_scheduler.rs": "4e063bebcf4560e8e415fd3786c82a2ed817f4c8c5d6b70c17282eea03a7e330",
+      "first_read_pool.rs": "ea8d16ce86498f5f15a338ed25c1145d3989bf5b746ffef5cf3b80c4c63cff54",
+      "flight_history.rs": "4ecf4c0efa2d5ca82fabce331e78c1e14132f948740983c1acdc8ee1446a7a06",
+      "flight_sessions.rs": "c5d8209cbb13efb06f4a2b7015aa834489af50f241033bb903b826f172fa59cb",
+      "flight_stream.rs": "247056339a4f8e298efee7b5dd6384621d97d815acd41ffeac0918c65d4d6252",
+      "pending.rs": "2f8d97eebf9411adda1084c40a5d118208034605ed208f874c04b94ab362ce50",
+      "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+      "query_driver.rs": "34b90dd72f208c02c123f1fcae186ad6b2afbf5defb9733dced46b3b664e077c"
+    },
+    "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+    "registry_packages": 33,
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+    "snow_game_sha256": "e6326856270aa580b3f6ae561e0d732ee0a68b8c9c7b4bf95b37da34511dfcef"
+  },
+  "common_cut": {
+    "cut": {
+      "actual_backend_by_lane": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "client_received": [
+        87,
+        88
+      ],
+      "client_sent": [
+        82,
+        118
+      ],
+      "worker_quota": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "hold": {
+      "actual_backend_by_lane": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "client_received": [
+        87,
+        0
+      ],
+      "client_sent": [
+        82,
+        0
+      ],
+      "worker_quota": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "native_calls_cut": [
+      {
+        "accept_reject": [
+          0,
+          0
+        ],
+        "adapter_open_issues_returns": [
+          0,
+          0
+        ],
+        "adapter_seal_issues_returns": [
+          1,
+          1
+        ],
+        "snow_decrypt_issues_returns": [
+          0,
+          0
+        ],
+        "snow_encrypt_issues_returns": [
+          1,
+          1
+        ]
+      },
+      {
+        "accept_reject": [
+          1,
+          0
+        ],
+        "adapter_open_issues_returns": [
+          1,
+          1
+        ],
+        "adapter_seal_issues_returns": [
+          1,
+          1
+        ],
+        "snow_decrypt_issues_returns": [
+          1,
+          1
+        ],
+        "snow_encrypt_issues_returns": [
+          1,
+          1
+        ]
+      }
+    ],
+    "native_calls_hold": [
+      {
+        "accept_reject": [
+          0,
+          0
+        ],
+        "adapter_open_issues_returns": [
+          0,
+          0
+        ],
+        "adapter_seal_issues_returns": [
+          1,
+          1
+        ],
+        "snow_decrypt_issues_returns": [
+          0,
+          0
+        ],
+        "snow_encrypt_issues_returns": [
+          1,
+          1
+        ]
+      },
+      {
+        "accept_reject": [
+          0,
+          0
+        ],
+        "adapter_open_issues_returns": [
+          0,
+          0
+        ],
+        "adapter_seal_issues_returns": [
+          0,
+          0
+        ],
+        "snow_decrypt_issues_returns": [
+          0,
+          0
+        ],
+        "snow_encrypt_issues_returns": [
+          0,
+          0
+        ]
+      }
+    ],
+    "native_pending_read_length": 1,
+    "native_private_result_ready": false,
+    "native_receipt_bytes": 0,
+    "peer_delivered_record": "020000000000000000007075626c6963",
+    "peer_receipt_frame": "00000020a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc",
+    "transfers": [
+      [
+        0,
+        "from client",
+        "0000003089ed6af1b88a103aa20bd4c2c9e6b09c9cb6f4ccae0a93dc9de77eb7168f8664d09f9b961bb17d1439b9a42b55521494"
+      ],
+      [
+        0,
+        "to client",
+        "00000030eba91e326c95cd76b921a3282937296143d7f3ab482f6feac7eb72672516fc29f93040b39db4df8651a91b2cf9bdea85"
+      ],
+      [
+        0,
+        "from client",
+        "0000001abbbe295d10ad018187bcb9e74e6983b54350a03547fa709f6e40"
+      ],
+      [
+        0,
+        "to client",
+        "000000201a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e"
+      ],
+      [
+        1,
+        "from client",
+        "000000307bb159011d40d63cec37dfac8acfbdf31dd5b7f78d8c1ae763ee5af2fd4c0519335e7b6454f4566b41fee28edf472e34"
+      ],
+      [
+        1,
+        "to client",
+        "00000030f0bf6aed3c381013d06abdc7509d3b3662d25894903df4edad8f1545b6462742b68cfc7fa82b5615bce284f2c967dd34"
+      ],
+      [
+        1,
+        "from client",
+        "0000001a2fba28a51eaa3c067736740b44f46ab2b11f0e70de3a72de1763"
+      ],
+      [
+        1,
+        "to client",
+        "00000020dd9bfdf2df5b62a77b27872c8d7db0f5e7bf36153037418bd6a911dd30baebc2"
+      ],
+      [
+        1,
+        "from client",
+        "00000020a71dc980df10e6c177212f72d2955b4d01441a5ebfee713313993b2fa06e03cc"
+      ]
+    ],
+    "worker_cut_sha256": "00511d48caf29690376a37e0f768942b5e295e1900bca4748c0dd98ad97f746d"
+  },
+  "continuations": {
+    "close": {
+      "after": {
+        "actual_backend_by_lane": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "client_received": [
+          87,
+          88
+        ],
+        "client_sent": [
+          82,
+          118
+        ],
+        "worker_quota": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "client_receive_calls": [],
+      "native_calls_after": [
+        {
+          "accept_reject": [
+            0,
+            0
+          ],
+          "adapter_open_issues_returns": [
+            0,
+            0
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            0,
+            0
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        },
+        {
+          "accept_reject": [
+            1,
+            0
+          ],
+          "adapter_open_issues_returns": [
+            1,
+            1
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            1,
+            1
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        }
+      ],
+      "native_result": {
+        "guest_socket_received": 87,
+        "guest_socket_sent": 82,
+        "private_error": 3,
+        "receipt_bytes": 0
+      },
+      "peer_continuation": [
+        "peer write EOF"
+      ],
+      "receipt_frame": null,
+      "released_record": null,
+      "worker_suffix_sha256": "fa2cf45674ca9550027bff6df52082d097211b2bbafae4581b4a92dc76e40910"
+    },
+    "complete": {
+      "after": {
+        "actual_backend_by_lane": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "client_received": [
+          88,
+          88
+        ],
+        "client_sent": [
+          118,
+          118
+        ],
+        "worker_quota": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "client_receive_calls": [
+        [
+          "InitiatorReceive",
+          "1a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e54",
+          "receipt",
+          "ca42186bc5684d53b0637d173990a2869e8797f4603445fbcaafa495652da9b9"
+        ]
+      ],
+      "native_calls_after": [
+        {
+          "accept_reject": [
+            1,
+            0
+          ],
+          "adapter_open_issues_returns": [
+            1,
+            1
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            1,
+            1
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        },
+        {
+          "accept_reject": [
+            1,
+            0
+          ],
+          "adapter_open_issues_returns": [
+            1,
+            1
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            1,
+            1
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        }
+      ],
+      "native_result": {
+        "complete_status": true,
+        "guest_socket_received": 88,
+        "guest_socket_sent": 118,
+        "private_record_length": 16,
+        "private_record_prefix_hex": "02000000000000000000",
+        "receipt_bytes": 36,
+        "receipt_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f"
+      },
+      "peer_continuation": [
+        "to client",
+        "54"
+      ],
+      "receipt_frame": "00000020ca42186bc5684d53b0637d173990a2869e8797f4603445fbcaafa495652da9b9",
+      "released_record": "020000000000000000007075626c6963",
+      "worker_suffix_sha256": "c2a08a4a0c4b5f9880d87a98b27b57667a405eb9e7a1a6eac272a8fdcdf5ba4e"
+    },
+    "corrupt": {
+      "after": {
+        "actual_backend_by_lane": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "client_received": [
+          88,
+          88
+        ],
+        "client_sent": [
+          82,
+          118
+        ],
+        "worker_quota": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "client_receive_calls": [
+        [
+          "InitiatorReceive",
+          "1a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e55",
+          "silent",
+          "-"
+        ]
+      ],
+      "native_calls_after": [
+        {
+          "accept_reject": [
+            0,
+            1
+          ],
+          "adapter_open_issues_returns": [
+            1,
+            1
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            1,
+            1
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        },
+        {
+          "accept_reject": [
+            1,
+            0
+          ],
+          "adapter_open_issues_returns": [
+            1,
+            1
+          ],
+          "adapter_seal_issues_returns": [
+            1,
+            1
+          ],
+          "snow_decrypt_issues_returns": [
+            1,
+            1
+          ],
+          "snow_encrypt_issues_returns": [
+            1,
+            1
+          ]
+        }
+      ],
+      "native_result": {
+        "guest_socket_received": 88,
+        "guest_socket_sent": 82,
+        "private_error": 1,
+        "receipt_bytes": 0
+      },
+      "peer_continuation": [
+        "to client",
+        "55"
+      ],
+      "receipt_frame": null,
+      "released_record": null,
+      "worker_suffix_sha256": "4bd87d877ddb976d7e3f7f0cc587a63da3415ec613904e9939348edb6a9c52ca"
+    }
+  },
+  "inputs_sha256": {
+    "proof/blocked-client-packet-replay/README.md": "faff8a40f8e78873bf15faf360cccfbb3d2848ba5770bf8d9d966a0f7081080c",
+    "proof/blocked-client-packet-replay/check.py": "1de40bbf9a776e3653fffeb6f86ee9c41a1e2cf153f424235f27133e22f95b4f",
+    "proof/blocked-client-packet-replay/replay.rs": "18306033f6f38dadfd69ac0df7fe435a333312ae1e3e6f50872317b4379493ee"
+  },
+  "native_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "native_profiles": [
+    "cortex-a53",
+    "max"
+  ],
+  "native_runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "observation_controls": {
+    "attribute_success_to_other_client": "suffix actual game operand, outcome, quota or bytes",
+    "charge_first_open_at_cut": "common actual calls, quota counts, delivery order or counters",
+    "count_unsent_final_octet_at_cut": "ordered native wire prefix",
+    "credit_a_response_open_on_EOF": "suffix actual game operand, outcome, quota or bytes",
+    "drop_charge_for_silent_return": "suffix actual game operand, outcome, quota or bytes",
+    "replace_rejected_open_operand_with_emitted_ciphertext": "suffix actual game operand, outcome, quota or bytes"
+  },
+  "parents_sha256": {
+    "proof/blocked-client-continuations/evidence.json": "c6a40d8eaa65814c7a1e601c185dea5ab050c0c290f15b91064b7b7899e810d6",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+    "proof/overlapping-packet-arbiter/evidence.json": "761c237ddfd962349e686110bb53b0b51a19ed8897982ac417f19d4240de9792"
+  },
+  "ports_in_count_order": [
+    "InitiatorReceive",
+    "InitiatorSend",
+    "ResponderReceive",
+    "ResponderSend",
+    "InitiatorFirst",
+    "ResponderFlight",
+    "InitiatorFinish"
+  ],
+  "schema": "blocked-client-packet-replay-v1",
+  "scope": {
+    "all_cuts_validated_before_any_suffix": true,
+    "deployment_schedule_law": null,
+    "live_worker_processes_at_commit": 3,
+    "production_probability": null,
+    "public_fixed_test_inputs": true,
+    "shared_contexts": 2,
+    "workers_per_execution": 1
+  },
+  "strict_native_monitor_obligations_replayed": 28
+}

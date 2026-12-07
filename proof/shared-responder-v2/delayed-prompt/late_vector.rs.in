@@ -1,0 +1,68 @@
+mod legacy;
+use application_scheduler::private_ports::{with_private_ports,ideal_port_events::Ledger};
+use ideal_port_boundary::source_transport_handoff::pool::Pool;
+use owned_application::borrowed_ideal_receipt::late_private_port as late;
+type App<'p,'m,'w,'run,H> = Sessions<'p,Check,Game,Selected<'m,'w>,H,late::Deferred<'run>>;
+#[derive(Clone,Copy)] enum Role{Request,Response}
+fn from_length(r:Role,n:usize)->Vec<u8>{dummy(matches!(r,Role::Response),n)}
+thread_local!{
+    static BIND:RefCell<Vec<[u8;32]>>=const{RefCell::new(Vec::new())};
+    static LEGACY_FLIGHTS:RefCell<std::collections::BTreeMap<usize,(Vec<u8>,Vec<u8>)>>=const{RefCell::new(std::collections::BTreeMap::new())};
+}
+fn binding(c:usize)->[u8;32]{BIND.with(|x|x.borrow()[c])}
+fn server_seed(ctx:usize)->u8{[42,52][ctx]}
+struct Body(Option<Vec<u8>>,usize);
+impl late::PromptSource for Body{fn finish(&mut self)->Option<Vec<u8>>{self.1+=1;self.0.take()}}
+fn main(){
+    let weights=std::fs::read(std::env::args_os().nth(1).expect("selected model weights")).unwrap();
+    let sha=owned_application::selected_producer::MODEL_SHA256;
+    let model=PublicModel::<HashModel>::checked(&weights,sha).expect("approved public model");
+    let d=[[11;32],sha,[13;32],ServiceConfig{max_request_bytes:256,max_response_bytes:256}.digest()];
+    with_private_ports(|factory|{
+        let epochs:Vec<_>=(0..2).map(|c|make_epoch((23+c) as u8,server_seed(c),&d)).collect();
+        BIND.with(|x|*x.borrow_mut()=epochs.iter().map(|ep|ep.binding).collect());
+        let mut pool=Pool::new();
+        let scheduler=legacy::bootstrap(&mut pool,&[1,0],false);
+        let (mut ledger,registrar)=Ledger::bind(factory,scheduler);
+        let audit=Rc::new(RefCell::new(Observed::default()));
+        let mut app=Sessions::new(Game{epochs,audit:audit.clone(),silent:false,fault:false},Selected::new(d,&model),
+            Echo{calls:Default::default(),synthetic:None},2,2);
+        let offers:Vec<_>=(0..2).map(|n|match app.issue([23+n;32]).unwrap().1{Answer::Ready(b)=>b,_=>panic!()}).collect();
+        let a=late::open(&mut app,Check::new(Mode::Good,coins(1)),policy(&d),[23;32],offers[0].len());
+        let b=late::open(&mut app,Check::new(Mode::Good,coins(0)),policy(&d),[24;32],offers[1].len());
+        assert_eq!((a,b),(0,1));
+        let mut pa=Body(Some(b"first body".to_vec()),0);let mut pb=Body(Some(b"second body".to_vec()),0);
+        assert!(late::admit(&mut app,b,&mut ledger,&registrar,&mut pool,legacy::Answer).1.is_none());
+        assert_eq!(late::prompt(&mut app,b,&mut pb),late::PromptResult::Waiting);assert_eq!(pb.1,0);
+        assert_eq!(late::send(&mut app,a),Outcome::Waiting);
+        LEGACY_FLIGHTS.with(|f|connect_existing(&mut app,b,1,&offers[1],24,&f.borrow()[&0]));
+        let (service_b,old_b)=late::admit(&mut app,b,&mut ledger,&registrar,&mut pool,legacy::Answer).1.unwrap();
+        assert_eq!((b,old_b),(1,0));let _=service_b;
+        assert!(late::admit(&mut app,b,&mut ledger,&registrar,&mut pool,legacy::Answer).1.is_none());
+        assert_eq!(late::send(&mut app,b),Outcome::Waiting);
+        LEGACY_FLIGHTS.with(|f|connect_existing(&mut app,a,0,&offers[0],23,&f.borrow()[&1]));
+        let (service_a,old_a)=late::admit(&mut app,a,&mut ledger,&registrar,&mut pool,legacy::Answer).1.unwrap();
+        assert_eq!((a,old_a),(0,1));let _=service_a;
+        assert_eq!(late::prompt(&mut app,a,&mut pa),late::PromptResult::Ready);assert_eq!(pa.1,1);
+        assert_eq!(late::prompt(&mut app,a,&mut pa),late::PromptResult::Already);assert_eq!(pa.1,1);
+        assert_eq!(late::submit_old(&mut app,a,&mut ledger),late::OldSubmit::Accepted);assert_eq!(late::send(&mut app,a),Outcome::Published);
+        assert_eq!(late::send(&mut app,b),Outcome::Waiting);assert_eq!(pb.1,0);
+        assert_eq!(late::submit_old(&mut app,b,&mut ledger),late::OldSubmit::Waiting);
+        assert_eq!(late::prompt(&mut app,b,&mut pb),late::PromptResult::Ready);assert_eq!(pb.1,1);
+        assert_eq!(late::send(&mut app,b),Outcome::Published);assert_eq!(late::submit_old(&mut app,b,&mut ledger),late::OldSubmit::Accepted);
+        assert_eq!(late::submit_old(&mut app,b,&mut ledger),late::OldSubmit::Already);
+        for (s,old,body) in [(a,old_a,b"first body".as_slice()),(b,old_b,b"second body".as_slice())]{
+            let mut wire=Vec::new();wire.extend(app.progress(s,Output::Request,4));assert!(app.returned(s,Output::Request,true));
+            wire.extend(app.progress(s,Output::Request,body.len()+25));assert!(app.returned(s,Output::Request,true));
+            assert!(app.returned(s,Output::Request,true));
+            let mut old_wire=Vec::new();
+            loop{let mut access=ledger.public(old);let Some(n)=access.next(application_scheduler::application_lane::Side::Client,true) else{break;};
+                let (application_scheduler::Outcome::Bytes(bytes),None)=access.wire(application_scheduler::application_lane::Side::Client,
+                    application_scheduler::Event::Write(application_scheduler::application_frame::Transfer::Progress(n))) else{panic!()};
+                old_wire.extend(bytes);
+            }
+            assert_eq!(wire,old_wire);
+        }
+    });
+    println!("Reverse old seats preserved both authenticated handshakes, both original grants and their byte-identical addressed request frames");
+}

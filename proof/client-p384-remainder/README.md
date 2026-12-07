@@ -1,0 +1,33 @@
+# P-384 affine x-coordinate reduction in the selected ARM64 client
+
+The successful ECDSA callback calls `BN_nnmod(u1, X, order, ctx)` at `0x3cbcb8`. The first scratch BIGNUM holds the destination `u1`. The fourth holds the affine x-coordinate `X`. The callback compares the resulting `u1` with the signature's `r` and accepts equality. The ordinary reducer also supports a caller using one BIGNUM for both source and destination. Both layouts yield the same canonical result. [Parent scalar and callback proof](../client-p384/SCALARS.md)
+
+For a field element `0 ≤ x < p`, the linked curve parameters satisfy `p < 2n`. The quotient is zero for `x < n` and one for `x ≥ n`. The remainder is respectively `x` or `x − n`. The integer query establishes the Euclidean quotient identity, remainder range, and equality with `x mod n`. The machine queries cover every unsigned 384-bit input, which includes the full field domain. They check the quotient scratch word, the seventh scratch limb becoming zero, the written destination magnitude and normalized top, the nonnegative sign, and the successful return. The source field prime and order are compared to the values in the selected ELF. [Machine proof](proof.py) · [Source specification](../../tee/boundary/src/p384_signature.rs)
+
+| Linked portion | Checked result |
+| --- | --- |
+| Callback from scratch acquisition through final comparison | The four context slots are distinct on successful acquisition. The affine operation writes slot four, reduction reads it and writes slot one, and the comparison reads slot one and the signature’s first scalar. All 13 possible signed comparator returns from the parent proof give the corresponding equality bit. |
+| `BN_nnmod`, `BN_div`, `bn_div_fixed_top` | Neither input is negative, and the order is nonzero with a full-width top limb. The actual zero-shift instructions produce the six-word order and seven-word padded numerator. The linked code runs a single quotient iteration. |
+| `bn_div_words` and quotient refinement | The two half-word divisions with high numerator word zero return one exactly when the next word is all ones. The enclosing two-word estimate remains one exactly when the top two input limbs are both all ones. For some inputs below the order this estimate is one and requires an add-back. |
+| `bn_mul_words`, `bn_sub_words`, mask loop, `bn_add_words` | The exact in-place limb operations subtract the estimated multiple over seven limbs. A borrow lowers the quotient and causes the masked order to be added back, including carry into the high word. |
+| `bn_rshift_fixed_top`, `bn_correct_top`, cleanup | The actual zero-shift store copies the six low limbs to the requested output. Leading zero limbs are removed at all seven possible result lengths. The successful return restores the caller’s stack pointer, return address and callee-preserved scalar registers. |
+| Modeled helper failures | Nineteen error paths on a one-limb input family and a six-limb input family check all four context gets, the order copy, and each reached expansion, including the padding expansion for the shorter input. All return zero after context cleanup. The parent callback turns reduction failure into −1. |
+
+The replay decodes the selected ELF using Capstone 5.0.6 and interprets the reached AArch64 instructions. Each symbolic branch taken on a witness is included in the SMT proposition for its entire input class. Three queries check disjoint exhaustive coverage of the nine input classes, the seven normalization lengths and the three word-division classes. An unsigned-address query also proves that any disjoint, nonwrapping order and product buffers of 48 and 56 bytes select the same vector masking branch. The estimate and remainder obligations run twice per class and layout. Separately checked summaries for the inner word division and top normalization have their preconditions checked at their call sites. Two more queries check all 14 ordinary ARM condition codes after the actual conditional comparison, over every pair of operand words for each incoming predicate outcome. A false predicate installs NZCV=0000, which makes unsigned HI false. All three narrow word-division classes also establish that this fallback is unreachable there. All positive solver queries require `unsat`. Eight intentionally changed decoded operations and a wrong HI fallback expectation each require a solver counterexample. An additional callback argument substitution must fail the slot binding. [Instruction semantics](machine.py) · [Checker and controls](check_remainder.py)
+
+The model assumes ordinary OpenSSL BIGNUM layout, nonwrapping aligned storage, a valid ABI stack and independent region storage for the input, order, context scratch and output, with the explicitly checked input/output alias as a second layout. Each region uses a representative base address. Successful `bn_wexpand` provides sufficient storage with preserved data and stable modeled addresses. `BN_copy` copies the order, `memset` zeroes its requested range, and `BN_CTX_start/get/end` manage fresh scratch and a balanced frame. A failed get latches failure in that frame. Instruction decoding, the bounded interpreter, Z3 and the pinned artifact reader are part of the checking base. Allocator internals, general OpenSSL division, timing, scalar inversion and multiplication, point multiplication and the derivation of a normalized affine x-coordinate remain separate obligations. The source-to-deployment and issuer premises from the application proof still apply.
+
+## Replay
+
+The harness uses the real P-384 group to obtain the order and calls the original linked `BN_nnmod` with both layouts. It checks 162 public field elements, including zero, the generator coordinate, order and field edges, and 26 valid affine x-coordinates within 24 of the order. The public reference uses integer remainder. Successful result bytes are compared under QEMU for all 324 reductions. [Native harness](native.c) · [Public test inputs](vectors_native.py)
+
+With the selected Linux ARM64 client ELF, the repository Z3, Capstone 5.0.6, the parent proof’s Python dependencies, clang, LLD and qemu-aarch64 installed, run the command below. A scratch directory with space for the original ELF’s load segments is needed.
+
+```sh
+source scripts/env.sh
+PYTHONDONTWRITEBYTECODE=1 python3 proof/client-p384-remainder/check_remainder.py /path/to/nitro-client \
+  --solver "$(dirname "$ZDR_VERUS")/z3" --controls --vectors \
+  --clang clang --lld ld.lld --qemu qemu-aarch64 --tmpdir /dev/shm
+```
+
+The receipt records the selected artifact and parent evidence hashes, the linked routines, solver and tool identities, control outcomes and vector counts. [Complete replay receipt](evidence.json)

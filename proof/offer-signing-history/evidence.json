@@ -1,0 +1,51 @@
+{
+  "certificate_and_cose_initial_octets": [
+    48,
+    132
+  ],
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "derived_subject_key": "signed_subject",
+  "establishes_cryptographic_advantage": false,
+  "from_issuance": "path_from_issuance",
+  "inputs_sha256": {
+    "proof/client-certificate-links/links.rs": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "proof/client-cose-signature/message.rs": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-history/check.py": "c96bc3c13a81a92340a128831dc7a0f64bb3bdc96935a6c860378014fd64866c",
+    "proof/offer-signing-history/history.rs": "7f614bce628fc919e3a209ce30f53665dc4479aa5d2e2b6a9d4870d432d4703d",
+    "proof/offer-signing-history/subject.rs": "892332ba8aa5f779c19464951565bd98882f569525cad7f0fff3d2455712975f"
+  },
+  "issuer_log_before_decision_required": true,
+  "monitored_key_provisioning_required": true,
+  "native_conditional_interface": "RAW_ES384_ACCEPTS_IFF",
+  "parents_sha256": {
+    "proof/client-certificate-links/evidence.json": "c417ed2135c56a46c00cf7192adf2206b1fe99bdbcbc5467f240b19ab9b6f1bc",
+    "proof/client-cose-signature/evidence.json": "9ed63a91859f261ac2909dbab3416c07b6a71b2e91be935c2f87758296321b31",
+    "proof/client-p384-encoded-equation/evidence.json": "b2e0f51c6aa57c0217347d8877cf81a6fae75bb206ee50b1dced303bc78be125",
+    "proof/client-sha384-rust-evp/evidence.json": "6ba52cd312298c064c3f1ae5b469f8c0ee9c31b3009ce02c78dd1a54eae86ec1",
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb"
+  },
+  "root_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+  "schema": 1,
+  "semantic_controls": {
+    "another signing key": "ledger_prefix",
+    "certificate delegates to a different key": "approved_offer_origin",
+    "child verifies own certificate": "approved_offer_origin",
+    "collision witness suppressed": "classify",
+    "future signing entry": "ledger_prefix",
+    "unmonitored delegation suppressed": "anchored_from",
+    "wrong signed domain": "certificate_tag"
+  },
+  "signature_checks_including_cose": [
+    2,
+    17
+  ],
+  "strict_verus_obligations": 707,
+  "theorem": "approved_offer_origin",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

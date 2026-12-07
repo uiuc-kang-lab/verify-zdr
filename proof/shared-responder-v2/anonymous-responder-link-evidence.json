@@ -1,0 +1,232 @@
+{
+  "dependency_closure": {
+    "anonymous_responder_link": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external",
+      "run_custody",
+      "approved_first",
+      "client_stream_io",
+      "client_stream",
+      "owned_application",
+      "responder_origin"
+    ],
+    "application_frame": [],
+    "approved_first": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external",
+      "run_custody"
+    ],
+    "client_stream": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external",
+      "run_custody",
+      "approved_first",
+      "client_stream_io"
+    ],
+    "client_stream_io": [
+      "confined_boundary",
+      "wire_origin"
+    ],
+    "confined_boundary": [],
+    "confined_inference": [
+      "tokenizer_std_specs"
+    ],
+    "confined_producer": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary"
+    ],
+    "external_continuation": [
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "confined_boundary",
+      "issued_outputs"
+    ],
+    "issued_inputs": [
+      "query_driver",
+      "wire_origin"
+    ],
+    "issued_outputs": [
+      "issued_inputs",
+      "wire_origin",
+      "query_driver",
+      "application_frame",
+      "confined_boundary"
+    ],
+    "owned_application": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external",
+      "run_custody",
+      "approved_first",
+      "client_stream_io",
+      "client_stream"
+    ],
+    "public_external": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation"
+    ],
+    "query_driver": [],
+    "responder_origin": [
+      "confined_boundary",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs"
+    ],
+    "run_custody": [
+      "tokenizer_std_specs",
+      "confined_inference",
+      "confined_boundary",
+      "confined_producer",
+      "query_driver",
+      "wire_origin",
+      "issued_inputs",
+      "application_frame",
+      "issued_outputs",
+      "external_continuation",
+      "public_external"
+    ],
+    "tokenizer_std_specs": [],
+    "wire_origin": [
+      "query_driver"
+    ]
+  },
+  "issued_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "ordinary_rust_compiled": [
+    "confined_inference",
+    "confined_boundary",
+    "confined_producer",
+    "query_driver",
+    "wire_origin",
+    "issued_inputs",
+    "application_frame",
+    "issued_outputs",
+    "external_continuation",
+    "public_external",
+    "run_custody",
+    "approved_first",
+    "client_stream_io",
+    "client_stream",
+    "owned_application",
+    "responder_origin",
+    "anonymous_responder_link"
+  ],
+  "predecessor_sha256": "49ced2ebc91732218423386c62ef2e40299ab1e782d51e45dc76bcf0d0a0d256",
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "rejected_changes": [
+    "confuse_the_two_private_traffic_keys",
+    "grant_both_services_before_a_successful_flush",
+    "ignore_different_returned_cancellation_polls",
+    "splice_a_different_measured_offer",
+    "substitute_only_the_public_responder_frame",
+    "use_protected_status_as_matching_key_evidence"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/anonymous-application-evidence.json": "49ced2ebc91732218423386c62ef2e40299ab1e782d51e45dc76bcf0d0a0d256",
+    "proof/shared-responder-v2/anonymous_responder_link.rs": "11f9cefbc2a0c3b491385a76373e1ba93239992af8e56ecdb30d1735fb41825d",
+    "proof/shared-responder-v2/check_anonymous_responder_link.py": "4ef0adfb048028dffff23646e6b66648f4e6f508050deaaeb8525ea3cacc4442",
+    "proof/shared-responder-v2/stage_anonymous_responder_link.py": "a537817d31ca66a1a7d71853eb9e2bbee390bd46d751ed8dc4ac1a0d46e25f73"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "anonymous_responder_link": 5,
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 15,
+    "client_stream_io": 14,
+    "confined_boundary": 763,
+    "confined_inference": 464,
+    "confined_producer": 27,
+    "external_continuation": 208,
+    "issued_inputs": 8,
+    "issued_outputs": 127,
+    "owned_application": 174,
+    "public_external": 201,
+    "query_driver": 50,
+    "responder_origin": 15,
+    "run_custody": 25,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  },
+  "verified_trees_sha256": {
+    "anonymous_responder_link": "a6c3b5f139d73620a7f53a3d0c299f6afd142385ed1c376284d16c925531a836",
+    "application_frame": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "approved_first": "bf3490eaf6a0cf3a4869e83ff395c0bfa310ce926f186f6d4032ae09ef19aa6d",
+    "client_stream": "e49fbc3df51aba183e50c112ca395d6038ce221408539c290495cb5593e1f47a",
+    "client_stream_io": "db0793ebda51697b23f197193c08d54ebb2d108e99b6b8950572168263a8aa7e",
+    "confined_boundary": "eb1f725b67ae8af1d48b6eb48d02b5e97544392f0639131e88ce2c2c250cff61",
+    "confined_inference": "571e396efc991f70d89d3c30f1e139ec07308c9035667ed22c421277c4a27f79",
+    "confined_producer": "0cdce05a8cb028ad27a32a08a891e59115d6a8c06e3fe4266739320467e57b21",
+    "external_continuation": "0cf0590ae8f1106beb68a49a52d481ff1fe32dccbf2b3cf497f01405d0036a61",
+    "issued_inputs": "0fcba5333de05eb7c2b07a31be16b2709050769b168e1cd85d200838d4987e2e",
+    "issued_outputs": "0fcba5333de05eb7c2b07a31be16b2709050769b168e1cd85d200838d4987e2e",
+    "owned_application": "c52ca6ca3167211087075339359fb827b12d8c0976f690f33cebee011cf6ef8f",
+    "public_external": "9244e7a4408221faa2c8644e5a8c95213e0286bbd8702c3e41d29cc3fa0c3c27",
+    "query_driver": "229000cc4e19626a21c9fc2683a3d2df5bcc453623765d6c893220f604d8f736",
+    "responder_origin": "2ab4985a4b2102a42eb35a76118a5b8c5045057237975d7fa4b674312e3a2463",
+    "run_custody": "0fcba5333de05eb7c2b07a31be16b2709050769b168e1cd85d200838d4987e2e",
+    "tokenizer_std_specs": "9e49e7ba134afaf5bacfd03984bdd3d5710f239c15d80166952d06e358ac97e8",
+    "wire_origin": "0fcba5333de05eb7c2b07a31be16b2709050769b168e1cd85d200838d4987e2e"
+  }
+}

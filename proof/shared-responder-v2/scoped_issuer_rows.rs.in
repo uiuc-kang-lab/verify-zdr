@@ -1,0 +1,180 @@
+// Each scoped factory can lend its brand to one existing roster.
+type SourceBrand<'run> = core::marker::PhantomData<&'run mut &'run ()>;
+pub struct SourceFactory<'run> { brand:SourceBrand<'run> }
+pub struct SourceQueued<'run,S:server::Primitives,H:Handler>{
+    service:Enrolled<S,H>,challenge:[u8;32],brand:SourceBrand<'run>,
+}
+pub struct SourceSeat<'run>{ctx:usize,label:Label,brand:SourceBrand<'run>}
+pub struct SourceWriting<'run,S:server::Primitives,H:Handler>{
+    ctx:usize,pending:PendingOffer<S,H>,brand:SourceBrand<'run>,
+}
+pub struct SourceOffered<'run,S:server::Primitives,H:Handler>{
+    ctx:usize,offer:Offered<S,H>,brand:SourceBrand<'run>,
+}
+pub struct SourceSecond<'run,S:server::Primitives,K:nk::Primitives,H:Handler>{
+    ctx:usize,pending:PendingSecond<K,H>,origin:Ghost<Offered<S,H>>,first:Ghost<[u8;48]>,brand:SourceBrand<'run>,
+}
+pub struct SourceCompleted<'run,S:server::Primitives,K:nk::Primitives,H:Handler>{
+    ctx:usize,worker:Ready<K,H>,origin:Ghost<Offered<S,H>>,first:Ghost<[u8;48]>,second:Ghost<Seq<u8>>,brand:SourceBrand<'run>,
+}
+impl<'run,S:server::Primitives,H:Handler> SourceQueued<'run,S,H>{
+    pub closed spec fn enrolled(&self)->Enrolled<S,H>{self.service}
+    pub closed spec fn challenge(&self)->[u8;32]{self.challenge}
+    pub fn context(self,ctx:usize,received:&[u8;32])
+        ->(out:Option<(Vec<u8>,SourceSeat<'run>,SourceWriting<'run,S,H>)>)
+        ensures out matches Some((body,seat,w)) ==> ({
+            let e=self.enrolled();let o=w.prepared();
+            &&& *received==self.challenge() && seat.address()==(ctx,e.who()) && w.address()==seat.address()
+            &&& body@==o.encoded() && o.valid() && o.producer()==e.producer() && o.who()==e.who()
+            &&& o.origin()==(self.challenge(),e.configured().release(),e.configured().limits().0,e.configured().limits().1)
+        }),
+    {
+        if !crate::policy::same_bytes(&self.challenge,received){return None;}
+        proof {assert(*received =~= self.challenge);}
+        let label=self.service.label;
+        let pending=issue_offer(self.service,received)?;
+        let body=pending.offer.body.clone();
+        assert(pending.prepared().who()==label);
+        assert(body@==pending.prepared().encoded());
+        assert(pending.prepared().valid());
+        assert(pending.prepared().producer()==self.service.producer());
+        assert(pending.prepared().origin()==(self.challenge,self.service.configured().release(),self.service.configured().limits().0,self.service.configured().limits().1));
+        Some((body,SourceSeat{ctx,label,brand:self.brand},SourceWriting{ctx,pending,brand:self.brand}))
+    }
+}
+impl<'run> SourceSeat<'run>{
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.label)}
+}
+impl<'run,S:server::Primitives,H:Handler> SourceWriting<'run,S,H>{
+    pub closed spec fn prepared(&self)->Offered<S,H>{self.pending.prepared()}
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.prepared().who())}
+    pub fn write<I:Io>(self,io:&mut I)->(out:Option<SourceOffered<'run,S,H>>)
+        requires self.prepared().valid(),
+        ensures flight_return(old(io).log(),final(io).log(),final(io).observed().skip(old(io).observed().len() as int),
+                self.prepared().encoded(),(176+offer::MAX_EVIDENCE) as nat,out.is_some()),
+            out matches Some(o) ==> o.prepared()==self.prepared() && o.address()==self.address(),
+    {
+        let offer=self.pending.write_offer(io)?;
+        Some(SourceOffered{ctx:self.ctx,offer,brand:self.brand})
+    }
+}
+pub open spec fn source_record<S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>(
+    o:Offered<S,H>,w:Ready<K,H>,first:[u8;48],second:Seq<u8>,
+)->bool{
+    let (nonce,deployment,request,response)=o.origin();
+    &&& o.valid() && w.producer()==o.producer() && w.who()==o.who() && !w.consumed()
+    &&& w.channel().session()==o.start().session() && w.channel().transcript()==seq![first@,second]
+    &&& issued_record::<S,K>(w.channel(),o.encoded(),second,frame(nonce@)+frame(first@),deployment,request,response)
+}
+impl<'run,S:server::Primitives,H:Handler> SourceOffered<'run,S,H>{
+    pub closed spec fn prepared(&self)->Offered<S,H>{self.offer}
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.prepared().who())}
+}
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>
+    SourceSecond<'run,S,K,H>{
+    pub closed spec fn original(&self)->Offered<S,H>{self.origin@}
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.original().who())}
+    pub closed spec fn first(&self)->[u8;48]{self.first@}
+    pub closed spec fn flight(&self)->Seq<u8>{self.pending.flight()}
+    pub closed spec fn worker(&self)->Ready<K,H>{self.pending.worker()}
+    pub fn write<I:Io>(self,io:&mut I)->(out:Option<SourceCompleted<'run,S,K,H>>)
+        requires source_record::<S,K,H>(self.original(),self.worker(),self.first(),self.flight()),
+        ensures flight_return(old(io).log(),final(io).log(),final(io).observed().skip(old(io).observed().len() as int),
+                self.flight(),48,out.is_some()),
+            out matches Some(v) ==> v.address()==self.address() && v.original()==self.original()
+                && v.first()==self.first() && v.second()==self.flight() && v.worker()==self.worker()
+                && source_record::<S,K,H>(v.original(),v.worker(),v.first(),v.second()),
+    {
+        let second=Ghost(self.pending.flight());
+        let worker=self.pending.write_second(io)?;
+        Some(SourceCompleted{ctx:self.ctx,worker,origin:self.origin,first:self.first,second,brand:self.brand})
+    }
+}
+pub fn row_respond<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>(
+    opened:SourceOffered<'run,S,H>,ctx:usize,first:&[u8;48],
+)->(out:Option<([u8;48],SourceSecond<'run,S,K,H>)>)
+    requires opened.prepared().valid(),
+    ensures out matches Some((body,s)) ==> ctx==opened.address().0 && s.address()==opened.address()
+        && s.original()==opened.prepared() && s.first()==*first && s.flight()==body@
+        && source_record::<S,K,H>(s.original(),s.worker(),s.first(),s.flight()),
+{
+    if opened.ctx!=ctx{return None;}
+    let origin=Ghost(opened.offer);
+    let pending=finish_offer(opened.offer,first)?;
+    let body=pending.flight;
+    Some((body,SourceSecond{ctx,pending,origin,first:Ghost(*first),brand:opened.brand}))
+}
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>
+    SourceCompleted<'run,S,K,H>{
+    pub closed spec fn original(&self)->Offered<S,H>{self.origin@}
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.worker.who())}
+    pub closed spec fn first(&self)->[u8;48]{self.first@}
+    pub closed spec fn second(&self)->Seq<u8>{self.second@}
+    pub closed spec fn worker(&self)->Ready<K,H>{self.worker}
+
+}
+
+// The source borrows an existing roster. Allocation and certification inspect this
+// same value, including intervening allocations, for the entire lifetime of the run.
+pub struct SourceLoan<'run,'held>{roster:&'held mut Roster,brand:SourceBrand<'run>}
+pub struct SourceAuthorized<'run,S:server::Primitives,K:nk::Primitives,H:Handler>{
+    completed:SourceCompleted<'run,S,K,H>,members:Ghost<Seq<bool>>,serial:Ghost<u64>,
+}
+impl<'run> SourceFactory<'run>{
+    pub fn borrow_roster<'held>(self,r:&'held mut Roster)->(loan:SourceLoan<'run,'held>)
+        ensures loan.actual()==*old(r),loan.returned()==*final(r),
+    {SourceLoan{roster:r,brand:self.brand}}
+}
+impl<'run,'held> SourceLoan<'run,'held>{
+    pub closed spec fn actual(&self)->Roster{*self.roster}
+    #[verifier::prophetic]
+    pub closed spec fn returned(self)->Roster{*final(self.roster)}
+    pub fn allocate<S:server::Primitives,K:nk::Primitives,H:Handler>(&mut self,owner:usize,
+        epoch:Epoch<S>,k:K,handler:H,challenge:[u8;32])->(out:Option<(SourceQueued<'run,S,H>,Peer<K>)>)
+        requires handler.ready(),
+        ensures final(self).actual().list()==old(self).actual().list(),
+            final(self).actual().serial() as int == old(self).actual().serial() as int + if out.is_some(){1int}else{0int},
+            out.is_some()==(owner<old(self).actual().list().len() && old(self).actual().list()[owner as int] && old(self).actual().serial()<u64::MAX),
+            out matches Some((q,p)) ==> q.enrolled().who()==(Label{client:owner,attempt:old(self).actual().serial()})
+                && p.who()==q.enrolled().who() && q.enrolled().producer()==handler && q.enrolled().configured()==epoch
+                && q.challenge()==challenge,
+    {
+        let (service,peer)=enroll(self.roster,owner,epoch,k,handler)?;
+        Some((SourceQueued{service,challenge,brand:self.brand},peer))
+    }
+    pub fn certify<S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>(
+        &self,seat:SourceSeat<'run>,v:SourceCompleted<'run,S,K,H>,
+    )->(out:Option<SourceAuthorized<'run,S,K,H>>)
+        requires source_record::<S,K,H>(v.original(),v.worker(),v.first(),v.second()),
+            v.original().producer().ready(),
+        ensures out.is_some()==(v.address()==seat.address() && roster_authorizes(self.actual(),v.worker().who())),
+            out matches Some(a) ==> a.finished()==v && a.members()==self.actual().list()
+                && a.serial()==self.actual().serial() && a.valid() && a.finished().address()==seat.address(),
+    {
+        let label=seat.label;
+        if !self.roster.member(label.client) || label.attempt>=self.roster.next{return None;}
+        if v.ctx!=seat.ctx || v.worker.label.client!=label.client || v.worker.label.attempt!=label.attempt{return None;}
+        Some(SourceAuthorized{completed:v,members:Ghost(self.actual().list()),serial:Ghost(self.actual().serial())})
+    }
+}
+pub open spec fn roster_authorizes(r:Roster,l:Label)->bool {
+    l.client<r.list().len() && r.list()[l.client as int] && l.attempt<r.serial()
+}
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>
+    SourceAuthorized<'run,S,K,H>{
+    pub closed spec fn members(&self)->Seq<bool>{self.members@}
+    pub closed spec fn serial(&self)->u64{self.serial@}
+    pub closed spec fn finished(&self)->SourceCompleted<'run,S,K,H>{self.completed}
+    pub open spec fn valid(&self)->bool{
+        let v=self.finished();let w=v.worker();let l=w.who();
+        &&& source_record::<S,K,H>(v.original(),w,v.first(),v.second())
+        &&& w.producer().ready() && l.client<self.members().len() && self.members()[l.client as int]
+        &&& l.attempt<self.serial()
+    }
+}
+pub proof fn allocated_until_certification(before:Roster,after:Roster,current:Roster,owner:usize,label:Label)
+    requires label==(Label{client:owner,attempt:before.serial()}),
+        owner<before.list().len(),before.list()[owner as int],after.list()==before.list(),
+        after.serial() as int==before.serial() as int+1,current.list()==after.list(),after.serial()<=current.serial(),
+    ensures roster_authorizes(current,label),
+{}

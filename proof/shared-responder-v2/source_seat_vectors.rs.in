@@ -1,0 +1,53 @@
+pub fn certified_socket_cases(d:&Deployment,model:&PublicModel<'_,HashModel>){
+    use confined_boundary::{effects::{Io,measured_prelude::{self as measured,owned}},noise_nk::{Primitives as _,Secret as _}};
+    struct Bank{body:Vec<u8>,first:[u8;48],second:[u8;48],status:Option<Status>,stages:usize}
+    struct Raw(Rc<RefCell<Bank>>);
+    impl RawPort for Raw{
+        fn exchange(&mut self,a:&Submission<'_>)->Option<Reply>{
+            let mut b=self.0.borrow_mut();Some(match (a.port,a.address,a.fields){
+                (Input::Start,Address::Root,Fields::Unit)=>Reply::Start(Setup{hash_key:vec![],profile:vec![],anchor:vec![]},Cursor::Genesis),
+                (Input::Context,Address::Context(1),Fields::Issue(Cursor::Genesis,ch))=>{
+                    assert_eq!(ch,&[31;32]);b.stages+=1;Reply::Context(Cursor::NextResponder(1),Issued::Ready(frame(ch),frame(&b.body)))}
+                (Input::ResponderFlight,Address::Session(1,1),Fields::Peer(p,t))=>{
+                    assert_eq!([p,t].concat(),b.first); b.stages+=1;
+                    Reply::Second(Packet{point:b.second[..32].try_into().unwrap(),tag:b.second[32..].to_vec(),frame:frame(&b.second)},b.status.take().unwrap())}
+                _=>return None,
+            })
+        }
+    }
+    struct Sink(Vec<Vec<u8>>,usize);
+    impl Io for Sink{
+        fn read_exact(&mut self,_:&mut[u8])->bool{panic!("unexpected read")}
+        fn write_all(&mut self,b:&[u8])->bool{self.0.push(b.to_vec());true}
+        fn flush(&mut self)->bool{self.1+=1;true}
+    }
+    struct Private;
+    impl Handler for Private{fn invoke(&mut self,_:&[u8],_:&mut[u8])->Completion{panic!("unexpected invocation")}}
+    for external in [true,false]{
+        let b=Rc::new(RefCell::new(Bank{body:vec![],first:[0;48],second:[0;48],status:None,stages:0}));
+        let mut signer=Marker{count:0,refuse:false};
+        let provider=channel::server_primitives(&mut signer,Box::new(DefaultResolver)).unwrap();
+        let service=measured::provision(provider,*d,256,256);
+        let app=APP_CRATE::Sessions::<Check,Raw,_,Echo,Mail>::new(Raw(b.clone()),Selected::new(*d,model),
+            Echo{calls:Default::default(),synthetic:None},1,0,/*prediction*/);
+        let mut run=APP_CRATE::Enrollments::new(app,vec![false,true]);let mut io=Sink(vec![],0);
+        let handoff=owned::with_source_rows(|f|APP_CRATE::socket_probe(&mut run,f,service,
+            noise::Primitives::new(Box::new(Coins(49))).unwrap(),Private,|client,body|{
+            b.borrow_mut().body=body.to_vec();let o=confined_boundary::offer::decode(body).unwrap();
+            let mut first=[0;48];let _p=owned::begin(client,o.key,o.evidence[..32].try_into().unwrap(),&mut first).unwrap();
+            first
+        },|first,second|{
+            let mut b=b.borrow_mut();b.first=*first;b.second=*second;
+            if !external {b.status=Some(Status::Ok);return;}
+            let mut p=noise::Primitives::new(Box::new(DefaultResolver)).unwrap();let e=p.import(&[49;32]);
+            assert_eq!(p.public(&e),first[..32]);let key=confined_boundary::offer::decode(&b.body).unwrap().key;
+            let dh1=p.dh(&e,&key).unwrap();let dh2=p.dh(&e,second[..32].try_into().unwrap()).unwrap();
+            let i=p.import(&noise_nk::protocol_name());let (ck,_)=noise_nk::hkdf(&mut p,&i,dh1.bytes());
+            let (ck,_)=noise_nk::hkdf(&mut p,&ck,dh2.bytes());let(rx,tx)=noise_nk::hkdf(&mut p,&ck,&[]);
+            b.status=Some(Status::Leak(*rx.bytes(),*tx.bytes()));
+        },&mut io,external));
+        assert_eq!(handoff,external);assert_eq!(b.borrow().stages,2);assert_eq!(io.1,2);
+        assert_eq!(io.0.len(),4);assert_eq!(io.0[1],b.borrow().body);assert_eq!(io.0[3],b.borrow().second);
+        drop(run);assert_eq!(signer.count,1);
+    }
+}

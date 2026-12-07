@@ -1,0 +1,48 @@
+{
+  "generated_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "proof/noise-packets/public_external_evidence.json": "29da86d26ad6b91221aa27ea90fe556bd44b46d56a4c6d6d3b95f7c6706b3d9a",
+    "proof/noise-packets/scheduled_external.rs": "ecc03af0a6d190d1f804e88d07359056c015cdcb4e252f2e8540443219589915",
+    "proof/noise-packets/scheduled_external_polls.rs": "13a3abef44c186b3c30b9cf1c7b7db521736417784e0e03f55543fcf17857909",
+    "proof/noise-packets/scheduled_external_producer.rs": "93d03bb50938a275854bb3772dc869026419832649a7782527de42958a741a59",
+    "proof/noise-packets/scheduled_external_vectors.rs": "398be2ec85bab476f523aef52b98437787077fc6b7323c504bdc20f9fc9b0ec0"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "runtime": {
+    "online_specialization": "10 ordered poll, completion, exhaustion, adaptive, rejection and receipt cases; cancellation at poll 3 after one decoder step",
+    "rust_move_rejection": "second writer extraction",
+    "stateful_generic_callback": "10 ordered poll, completion, exhaustion, adaptive, rejection and receipt cases; cancellation at poll 3 after one decoder step"
+  },
+  "semantic_controls": {
+    "emit_on_exhaustion": "postcondition not satisfied",
+    "ignore_cancel": "postcondition not satisfied",
+    "ignore_later_prefill_poll": "invariant not satisfied at end of loop body",
+    "ignore_unavailable": "postcondition not satisfied",
+    "query_future_event": "postcondition not satisfied",
+    "reduce_wire_poll_bound": "postcondition not satisfied",
+    "replay_first_tape_entry": "postcondition not satisfied"
+  },
+  "staged_sha256": {
+    "model/src/generation.rs": "66fee94d77e038257f92a26a00418f39380bcc7115283305a11d3db4a61fcab0",
+    "model/src/generation_verified.rs": "bbd92d72a64bc8d624ff60659a1e9f7d0a67f8fcead2593d9dd6b9601db3ff38",
+    "model/src/lib.rs": "78002b5ef505da8f86fdbc9fccc764b36d47d43d75872d7b243562e6e4365fc5",
+    "model/src/scheduled_external_polls.rs": "13a3abef44c186b3c30b9cf1c7b7db521736417784e0e03f55543fcf17857909",
+    "model/src/text.rs": "4da598858921d81ae07ea3b567fc8f5204375c3ac61d2578a51ca7245eee61f5",
+    "producer/lib.rs": "9a7990e26d591ae429e5f0d2ae13e8e86700d9b2b5aa51e46c3c3eb42c6c7cf2",
+    "proof/noise-packets/application_scheduler.rs": "f7d7559b05d095f3f0e33492192305cc3541c7bdac6be299f277d9c66160f1c6"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 682,
+    "inference": 444,
+    "packet": 191,
+    "producer": 25,
+    "std": 0
+  }
+}

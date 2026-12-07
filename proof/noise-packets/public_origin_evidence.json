@@ -1,0 +1,58 @@
+{
+  "erased": {
+    "registry_packages": 33,
+    "two_peer_schedules": [
+      "Intact",
+      "CrossRequest",
+      "AlterRequest",
+      "CrossResponse",
+      "AlterResponse"
+    ]
+  },
+  "inputs_sha256": {
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_flight_history.py": "b34b19611b886df7caef610ebd5774c6cb94abd628ba4c1604d0c9587bd4c127",
+    "proof/noise-packets/check_public_origin.py": "91deefc916d5407198c9e78220d796d6492e3d761070722bb0a031ef60ced45e",
+    "proof/noise-packets/check_resident_admission.py": "fbeb397571d8eab623cb603f23e83dc174f291aac1369bd54079cbc6c2b05092",
+    "proof/noise-packets/length_dummy.rs": "353231d19e673ba99a618e77fe1ec6c7598715f4f3cf1a4d5d6c03ae1fac39c4",
+    "proof/noise-packets/public_origin.rs": "933daa341d85afa70a9a453ee6396fb6d1d83f1a793b9cba814a88105528533b",
+    "proof/noise-packets/public_origin_vectors.rs": "f3f45cdadba85df82aa4291498e436bc3e1a0b32774071cc6a8f041f9d862a8b",
+    "proof/noise-packets/real_record_oracle_vectors.rs": "622765e226dc6a344cc2fbccc9bd92cfa88849343b1d10c06f37f7223d2ddaab",
+    "proof/noise-packets/resident_admission_evidence.json": "dc3f32405ebca6c12702415a2ed5f7443e0f32e569b2ad7094e88ad5e164bfb5",
+    "proof/noise-packets/resident_admission_vectors.rs": "47a8773236a7ca717b957bfa1cbb0634868b19b087be1959e6dd1e025513fe6f",
+    "proof/noise-packets/snow_traffic.rs": "42c1b25834021ed32ff4b0fe31089abb7a1c44cae803ae3bcc6764507ed5b1a3",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/src/memory.rs": "bdf1aa5957703507b24229716bed46301ae82f058d1d47693e0f625334a9a780",
+    "tee/src/noise.rs": "7f8f3730093882416f2ba0ecb07d5ddccbc602fa941faae824a2657ead4968b6"
+  },
+  "semantic_controls": {
+    "accept_different_wire_bytes": {
+      "diagnostic": "assertion failed",
+      "function": "predicts"
+    },
+    "charge_ambiguous_as_unique_origin": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "authenticated_origin"
+    },
+    "choose_latest_duplicate": {
+      "diagnostic": "invariant not satisfied at end of loop body",
+      "function": "predicts"
+    },
+    "ignore_sender_context": {
+      "diagnostic": "assertion failed",
+      "function": "predicts"
+    },
+    "use_entire_completed_tape": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "prefix_stable"
+    }
+  },
+  "strict_boundary": 707,
+  "strict_scheduler_and_public_filter": 243,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

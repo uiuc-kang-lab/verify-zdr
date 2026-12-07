@@ -1,0 +1,48 @@
+{
+  "architecture": "x86_64",
+  "artifacts": {
+    "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+    "image_sha256": "c3eeb6cad175989c9f6a1907ba2f9792aaebd1fa4d8900c6fb4e9cd877588a52",
+    "model": {
+      "bytes": 1192099840,
+      "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    },
+    "pcrs": {
+      "PCR0": "841634d287c88be6a167f6f122650d31caea8672110d8ee64f5c230b54a9c6d4c486b63cd1d698fad3da9e7cc41473e2",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "5c52ef048749ca785dc401a0cb9f97c1eab976d5fc766a1ac122b2dfb7e1d378240b7a4a27c42ff7e1f4fc7d95fe5b7e"
+    },
+    "policy_sha256": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "relay_sha256": "a203815c78d082515948ea750b3e5cef54b19452a7009407c916d8ce88e871c6",
+    "service_sha256": "4bd12f5712c4e2857bd7dfc411b02ede9f4590b30155b9d11734f1a70f550d5f",
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a"
+  },
+  "input_sha256": {
+    "proof/padded-native-v2-protected-capture/capture.py": "2a3d00357428b57f25130133275cd08db993c7d553c4d99690a40d5a7ac60104",
+    "proof/padded-profile-binding/evidence.json": "822ef9a3e4892d94f8a470b73954e13028b191a1703d3d938be3301aed8f0aec",
+    "proof/padded-x86-nitro/build-evidence.json": "6173673f516ce33eb480ae831fee784f3a0d9f39af494893d4ad9e5aef9cf914",
+    "proof/padded-x86-nitro/host_capture.py": "6f0884d737c79a354a85637f444cc1668e9712f4a6f99f7e79c8ebcdf33f83dc",
+    "proof/padded-x86-nitro/image-evidence.json": "09cc0e9bb2123c8413ff9606318b5523f2299d94ae2c4e7a1625388f7228130a",
+    "proof/padded-x86-nitro/native-client-session/launch-inputs.json": "3de417445591ebc405f71dc1d163f1ca2d9778aa162317191440b44ac53ecf2e",
+    "proof/padded-x86-nitro/native-client-session/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/native-client-session/summary.json": "9f7e5af0f747e0c323a7f0b37204280985136574e08d63fb14f5e30aa07fd771",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/producer/src/lib.rs": "c3dba1ced2603b4c436ef08fa3b10f34591a958f59101e5a2e7491618342f179"
+  },
+  "limits": {
+    "honest_client_token_argument": 2,
+    "max_traffic_block_queries_per_role": 962,
+    "producer_maximum_new_tokens": 256,
+    "request_capacity_bytes": 16392,
+    "response_capacity_bytes": 61440,
+    "sessions_per_epoch": 1
+  },
+  "network": [
+    "native Linux client",
+    "IPv4 loopback TCP observer",
+    "IPv4 loopback Nitro parent relay",
+    "VSOCK to the enrolled enclave"
+  ],
+  "status": "selected_fixed_profile_requires_release_qualification",
+  "suite": "Noise_NK_25519_ChaChaPoly_SHA256"
+}

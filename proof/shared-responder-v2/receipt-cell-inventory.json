@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "e6edb422a065bd7d59a452110c1b200104b74d87418eb3e5113a3ff18ec538f5",
+  "cases_sha256": {
+    "false": {
+      "full_with_monitor": "98f38ebfbcf2b39d23f66037a4c54ea755d4b7e4f39493f0a5f9622201e448a6",
+      "original": "3e405123c66e5079f83e7b652bf5cb67c27c079ca715cdf47e7e468f27006c54",
+      "structural_proof_view": "e9e0155486529fb473f11f98370eaf4f0546c9247204feb8cdc5ad9578140b27"
+    },
+    "random": {
+      "full_with_monitor": "1d5aeb0bd66ea0b821cae28979d2fa51f6ec7f0bdcaeae5b135e19379478cd75",
+      "original": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+      "structural_proof_view": "3ed27b1ca55435a5238068ad1981fb4048ca75d46e4a0c5170f1561ca61725e1"
+    },
+    "true": {
+      "full_with_monitor": "9314a795f3540656b5239f3c79bb27cc0d4082c9c8847db172be24044b31401e",
+      "original": "709829af610340ffacececfa11475edd3efba3ffb62a61c2f7effe55056c891f",
+      "structural_proof_view": "673833f2607805bef63b0c8a7de31f325c80419ea3a653e0c4c367f9c10ac5e0"
+    }
+  },
+  "computational_bounds_and_costs_sha256": "968ac1fdf638322cb1f550c83ff381c4dc9899f5339d650486909623107e5122",
+  "cryptoverif": "Cryptoverif 2.13. Cryptographic protocol verifier, by Bruno Blanchet, Pierre Boutry, David Cad\u00e9, Christian Doczkal, Aymeric Fromherz, Charlie Jacomme, Benjamin Lipp, and Pierre-Yves Strub",
+  "exact_verdicts": [
+    "RESULT Proved forall count: counter_t, key: bitstring; event(recv_cell_insert(key, count)) ==> ((count = counter_0) && (is_initiator <> is_responder) && (event(recv_i_source(key)) || event(recv_r_source(key))))",
+    "RESULT Proved forall count: counter_t, key: bitstring; event(recv_cell_hit(key, count)) ==> (event(recv_cell_insert(key, count)) && (count = counter_0))",
+    "RESULT Proved forall key: bitstring; event(recv_i_source(key)) && event(recv_r_source(key)) ==> false",
+    "RESULT Proved event(recv_table_seeded) ==> false"
+  ],
+  "issued_game_sha256": "f56409a051cd3c340b21a9a8367d1ea10be415017368141ce264af87538be513",
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "receive_cell": [
+    "context",
+    "role tag",
+    "party replica",
+    "counter"
+  ],
+  "schema": "issued-receive-counter-inventory-v1",
+  "scope": [
+    "The original starting process has an empty receive table before issuance.",
+    "Only the two addressed receive calls reach process_msg. Send calls use the separate sent_counters table.",
+    "The two roles have disjoint receive-table addresses. The receive-input replica and ciphertext are absent from that address.",
+    "The zero check precedes lookup. On a miss the monitored insertion completes before decryption, including when decryption fails.",
+    "The monitored startup lookup has no reachable success branch. Erasing the monitors restores each complete original source.",
+    "Physical or unjournaled calls, scheduler completeness and deployment starting state require independent evidence."
+  ],
+  "source_occurrence_counts": {
+    "prepare_msg": 3,
+    "process_msg": 3,
+    "rcvd_counters": 3,
+    "sent_counters": 3
+  },
+  "term_receipt_sha256": "08da9a3a47c0bad0a272751479c0a23f220dabd7c1c8b44e0ed6a18cc13e5950",
+  "tool_sha256": "efef09779b2d080aa362cfc177ac668abbb0b1b94daa25eef8c826df737a4764"
+}

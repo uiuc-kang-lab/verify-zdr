@@ -1,0 +1,23 @@
+# Interleaving addressed Noise flight reads before packet sends
+
+The host can start several workers, read part of one worker’s first flight, switch to another worker, and choose its next operation from the bytes returned so far. Each start reveals only acceptance of the addressed start. The host chooses its reads, packet operands and final vote from its ordered command/reply history. An address becomes available for its application sends only after the cursor has passed its offer and both flight slots and the underlying handshake has an open epoch. [Cursor experiment and roster comparison](cursors.rs)
+
+From a fresh two-socket bank, the checked example starts A and B, consumes their offers, and reads eleven bytes of A’s first flight. It then reads five bytes of B’s first flight. The first four carry the framing header. If the fifth byte equals the host’s tag, the host reads A’s twelfth byte. Otherwise it stops with A’s cursor still at eleven. Both branches leave B at offset five. The example calls for no second-flight source observation. [Fresh-bank and switching proofs](interleave.rs)
+
+The direct experiment evaluates the selected worker’s offer when its offer slot is read. It computes its Noise first packet only for a reached flight slot after approval. The second-flight calculation additionally requires the entire first frame under the selected local read rule. A read returns the addressed slot’s prefix at the current offset. A positive read that exactly fills its budget leaves the cursor at that offset in the same phase. A subsequent positive probe can expose the end of the phase. An absent slot, a zero budget, and an unknown worker have distinct replies. [Reached slot generation](cursors.rs) · [Original stopped rules](../padded-stopped-handshake-game/stopped.rs) · [Original cursor](../padded-worker-population/routing.rs)
+
+For the reduction, a private driver receives the original machine’s aggregate launch event and retains the precomputed handshake history. It reveals only the reply to the current public demand. Each step and every finite stopped history agree pointwise with the direct generator. The acceptance bound thus uses the original worker row weights and the actual policies induced by this cursor driver. For denominator `d`, the scaled difference of the two complete roster scores is bounded by the roster mass times the sum of the supplied worker caps, under the original validity and pricing requirements. Running sibling workers and processing fragments contributes to the induced tester’s cost. [Driver, refinement and bound](cursors.rs) · [Original hybrid](../padded-interleaved-roster/README.md)
+
+The source bridge calls the established packet-origin proofs on the approved first flight and the retained issued second flight. On matching public-key, DH, policy and write witnesses, it identifies the selected phase with the bytes of that actual flight. The executable wrapper calls its addressed `Flight::fragment` using the reached socket, phase, offset and budget. Its returned bytes and short-read flag equal the direct host reply. The first-flight theorem requires no second write or second DH witness. [Native bridge](source.rs) · [Original role operations](../padded-simulator-flights/flights.rs)
+
+The host can suppress, delay or abandon a demand after observing a sibling. The underlying local issuer, approval and per-flight prefix rules remain those of the selected roster row. The `fixed_slot` theorem shows the precise restriction. If two physical executions return different replies to the same target row, phase, offset and budget because a sibling changed the issuer’s content or local cut, this row cannot match both executions. Modeling such a source requires a causal cross-worker generation law. An active replacement packet, wall-clock pending observation or native network failure also needs its own source correspondence. The result covers the packet roster experiment. Applying it to the complete private application and a production setup additionally requires a joint host/endpoint observation model. [Fixed-slot theorem](interleave.rs)
+
+## Reproduction
+
+Use the pinned Verus release with `ZDR_VERUS` pointing to the verifier and `ZDR_VERUS_TOOLS` to its tool directory when using a launcher.
+
+```sh
+python3 -B proof/padded-interleaved-flight-cursors/check.py > /tmp/interleaved-flight-cursors.json
+```
+
+The checker rebuilds the boundary, primitive base, roster, source flight reader and joined experiment, then verifies semantic mutations against the reached cursor and original parent machine. [Checker](check.py) · [Receipt](evidence.json)

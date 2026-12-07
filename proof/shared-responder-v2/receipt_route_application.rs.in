@@ -1,0 +1,27 @@
+verus! {
+impl<'p,C:client::Primitives,N:RawPort,R:ApplicationRoute,H:Checkpoint,B:PrivatePort<H>> Sessions<'p,C,N,R,H,B> {
+    pub fn checked_receipt_socket(&self,id:usize)->(r:Option<(Endpoint,confined_boundary::handshake::Session,[u8;48])>)
+        requires self.valid(),
+        ensures r.is_some()==(id<self.seats().len() && self.hub().slots()[id as int].view().phase==client_stream_io::Phase::Connected),
+            r matches Some((ep,session,first)) ==> ({
+                let s=self.hub().slots()[id as int];let d=self.hub().clients().approvals()[ep.attempt as int];
+                &&& borrowed_ideal_receipt::late_private_port::authenticated(*self,id,ep)
+                &&& session==confined_boundary::handshake::Session{key:d.accepted.key,binding:d.accepted.binding}
+                &&& first==s.view().first
+                &&& s.binding().first_at.is_some() && s.binding().finish_at.is_some()
+                &&& 0<=s.binding().first_at.unwrap()<s.binding().finish_at.unwrap()<self.log().len()
+                &&& self.log()[s.binding().first_at.unwrap()]==(Call{channel:Input::InitiatorFirst,context:ep.context,session:ep.attempt},Payload::First,Answer::First(first))
+                &&& self.log()[s.binding().finish_at.unwrap()]==(Call{channel:Input::InitiatorFinish,context:ep.context,session:ep.attempt},Payload::Finish(ep.second),Answer::Finished)
+            }),
+    {
+        let r=self.hub.checked_route(id);
+        proof {if let Some((ep,_,_))=r{
+            let s=self.hub().slots()[id as int];
+            assert(client_stream::bound(s.view(),s.binding(),self.hub().clients().approvals(),self.log()));
+            let i=s.binding().finish_at.unwrap();
+            if let Payload::Finish(f)=self.log()[i].1 {assert(f =~= ep.second);}
+        }}
+        r
+    }
+}
+}

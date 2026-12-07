@@ -1,0 +1,49 @@
+// Ordinary development adapter. The raw port projects pre-staged public replies;
+// the only physical measured writes are the ones performed below.
+#[cfg(not(verus_keep_ghost))]
+pub fn socket_probe<'run,'p,'m,'w,C:client::Primitives,G:RawPort,V:measured_server::Primitives,D:ModelDigest,H:Checkpoint,
+    P:PrivatePort<H>,S:measured_server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,F:Handler>(
+    run:&mut Enrollments<Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F>,factory:owned::SourceFactory<'run>,
+    ep:measured::Epoch<S>,crypto:K,handler:F,mut stage_offer:impl FnMut(owned::Peer<K>, &[u8])->[u8;48],
+    mut stage_second:impl FnMut(&[u8;48],&[u8;48]),host:&mut impl enrollment_io::Io,external:bool,
+)->bool{
+    struct Writes<T>(T);
+    impl<T:FnMut(Option<&[u8]>)->bool> enrollment_io::Io for Writes<T>{
+        fn read_exact(&mut self,_:&mut[u8])->bool{unreachable!()}
+        fn write_all(&mut self,b:&[u8])->bool{(self.0)(Some(b))}
+        fn flush(&mut self)->bool{(self.0)(None)}
+    }
+    let mut parts=run.lend_issuer(factory);
+    let ch=[31;32];
+    let (q,client)=parts.allocate(1,ep,crypto,handler,ch).unwrap();
+    let (body,seat,writing)=q.context(0,&ch).unwrap();
+    let first=stage_offer(client,&body);
+    let (ctx,answer)=parts.scheduler().issue(ch).unwrap();
+    let Answer::Ready(bytes)=answer else{panic!("model refused fixture offer")};
+    assert_eq!(bytes,body);
+    let slot=parts.rows.len();
+    parts.rows.push((ctx,Enrollment::Waiting));
+    let appointed=parts.reserve_origin(slot,seat).unwrap();
+    let offer=writing.write(host).unwrap();
+    let (second,pending)=owned::row_respond(offer,ctx,&first).unwrap();
+    stage_second(&first,&second);
+    assert_eq!(parts.scheduler().peer(ctx,first),Outcome::Published);
+    let mut real_flush=false;
+    let mut writes=Writes(|arg:Option<&[u8]>|match arg{
+        Some(b)=>{let ok=host.write_all(b);assert!(ok);
+            assert_eq!(parts.scheduler().second_bytes(ctx,b.len()),b);
+            assert!(parts.scheduler().second_return(ctx,ok));ok}
+        None=>{let ok=host.flush();assert!(ok);real_flush=ok;ok}
+    });
+    let completed=pending.write(&mut writes).unwrap();
+    drop(writes);
+    assert!(real_flush);
+    let bound=parts.certify_origin(appointed,completed).unwrap();
+    let SourceClaim::Deferred(bound)=parts.take_certified(bound) else{panic!("early handoff")};
+    assert!(parts.scheduler().second_return(ctx,real_flush));
+    assert_eq!(parts.source_owner(&bound).is_some(),external);
+    let result=parts.take_certified(bound);
+    let available=matches!(result,SourceClaim::Ready(_));
+    assert_eq!(available,external);
+    available
+}

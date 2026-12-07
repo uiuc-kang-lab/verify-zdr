@@ -1,0 +1,88 @@
+{
+  "finite_cases": 5590,
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_header_overlap.py": "c3a835499d7893901c94bd102748d325c72901ea1d0e1a383b7bec37a0ccd372",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/receipt_public_law.rs": "f2d486a9e81f07b5dce8747d034724cf6a1df7ee8d0adc8de8606ee43a81648a",
+    "tee/release/header_calibration.py": "b68a2327c9831a11da6bfa8a007cbb6212af58927a0f0e21843a33aeadff369a",
+    "tee/release/test_header_calibration.py": "f48b3306180791ca25a2ae3094dde4e9d690d44f7ba28a4981ba49de5f4f827a"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/committed_header_writes_evidence.json": "eb6aeb64decd29c6aee1e2f8a98b07de02ce26c0655f1d74523408ddab93fcb9",
+    "proof/ideal-attestation/header_public_groups_evidence.json": "f1aed64b3baad5db749d3d13bd99d98a263675f79c066286fdb3995a3f3daa17"
+  },
+  "semantic_controls": {
+    "accept_unjustified_lower_counts": {
+      "diagnostic": "assertion failed",
+      "function": "partial_coverage"
+    },
+    "claim_one_extra_matched_ticket": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "overlap_bound"
+    },
+    "rescale_the_reference_by_its_own_total": {
+      "diagnostic": "assertion failed",
+      "function": "complete_scan"
+    },
+    "reuse_a_repeated_label": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "certificate_atom"
+    },
+    "skip_reference_domination": {
+      "diagnostic": "assertion failed",
+      "function": "scan_bound"
+    },
+    "use_more_tickets_than_the_source_row": {
+      "diagnostic": "assertion failed",
+      "function": "partial_projection"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_coverage": 18,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "two_schedule_coverage": {
+    "complete_header": {
+      "both_schedules": {
+        "actual_total": 2,
+        "common_numerator": 4,
+        "denominator": 4,
+        "known_total": 2,
+        "reference_total": 2,
+        "tv_upper_numerator": 0
+      },
+      "honest_schedule_only": {
+        "actual_total": 2,
+        "common_numerator": 2,
+        "denominator": 4,
+        "known_total": 1,
+        "reference_total": 2,
+        "tv_upper_numerator": 2
+      }
+    },
+    "first_accepted_chunk": {
+      "both_schedules": {
+        "actual_total": 2,
+        "common_numerator": 4,
+        "denominator": 4,
+        "known_total": 2,
+        "reference_total": 2,
+        "tv_upper_numerator": 0
+      },
+      "honest_schedule_only": {
+        "actual_total": 2,
+        "common_numerator": 2,
+        "denominator": 4,
+        "known_total": 1,
+        "reference_total": 2,
+        "tv_upper_numerator": 2
+      }
+    }
+  }
+}

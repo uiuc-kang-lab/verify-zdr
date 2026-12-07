@@ -1,0 +1,333 @@
+{
+  "inputs_sha256": {
+    "proof/native-conditioned-prefix/README.md": "073ee3de9a4f2883af9cffc0265531f429d84b75309e7492c03396214480b7bd",
+    "proof/native-conditioned-prefix/archive.py": "4fbc1a4109de782bec69ab6e097c2214c09637fedbb01b38fb1007d767c19817",
+    "proof/native-conditioned-prefix/check.py": "85786e3a27c0adb46057d86be34375a3f8e3ed8acfb96c887aa43d3f3333c34d",
+    "proof/native-conditioned-prefix/conditional.rs": "69dc2f3377cd1e67cc95b47b6c8be4f00cd661b78bb90df793cc423028778dd4",
+    "proof/native-conditioned-prefix/journal.rs": "6044d132d825b72c11ec8a582a3897839b863dc6413406d1fe5b838d8fdd5ef4",
+    "proof/native-conditioned-prefix/posterior.rs": "b81d8cd47e14dd019e7a53275467cb4b84e1100db11eb8f8e44e878eb80568c0",
+    "proof/native-conditioned-prefix/receipt.rs": "c28b345e16fcd89507ef588cd9497930b4d9bb1fbdfcce28abd92b230a414999",
+    "proof/native-conditioned-prefix/vectors.rs": "11427b5af018e28486abcad2a84c969589a4ec2c0549ac7083233047f0f6d599"
+  },
+  "measured": {
+    "addressed_length_shared_events_short_vs_answer": 77,
+    "after_77": 6,
+    "after_78": {
+      "model_answer": 3,
+      "short": 3
+    },
+    "all_boundaries": 483,
+    "assigned_weights": [
+      1,
+      2,
+      3
+    ],
+    "cases": [
+      "honest/max",
+      "honest/cortex-a53",
+      "model-answer/max"
+    ],
+    "conditional_outcomes": {
+      "exhausted": 2178,
+      "horizon": 81,
+      "stop": 108
+    },
+    "context_role_order": [
+      "original",
+      "framed"
+    ],
+    "endpoint_event_counts": {
+      "honest/cortex-a53": {
+        "framed/client": 31,
+        "framed/service": 45,
+        "original/client": 31,
+        "original/service": 49
+      },
+      "honest/max": {
+        "framed/client": 31,
+        "framed/service": 45,
+        "original/client": 31,
+        "original/service": 49
+      },
+      "model-answer/max": {
+        "framed/client": 35,
+        "framed/service": 49,
+        "original/client": 35,
+        "original/service": 49
+      }
+    },
+    "full_byte_shared_events_short_vs_answer": 0,
+    "full_token_sha256": {
+      "honest/cortex-a53": "66ab42157e09fb4beb9cf2ab0c46c205d39f9112bf1e7ab8d06bd9ed024b1b4e",
+      "honest/max": "66ab42157e09fb4beb9cf2ab0c46c205d39f9112bf1e7ab8d06bd9ed024b1b4e",
+      "model-answer/max": "a1370c6e3d0906c7cb28e0a129befc3f08fe7e453597261ec36f4ad8ff3eefc1"
+    },
+    "histograms": 528,
+    "length_token_sha256": {
+      "honest/cortex-a53": "fd3eff35b20cce13a89630783b09cba5bfe4edbc56a6de02d064cfad072fd11a",
+      "honest/max": "fd3eff35b20cce13a89630783b09cba5bfe4edbc56a6de02d064cfad072fd11a",
+      "model-answer/max": "b1a8c366f42871d33e0eb9e3ca7761192f6f077739e5c02cfcb48d8f2107bb75"
+    },
+    "lengths": [
+      156,
+      156,
+      168
+    ],
+    "next_event": {
+      "bytes": [
+        38,
+        51
+      ],
+      "destination": "relay",
+      "kind": "read",
+      "phase": "request",
+      "source": "framed/client"
+    },
+    "resumed_queries": 206559,
+    "root_preimages_at_78": {
+      "0/0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "0/1": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "0/2": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "1/0": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "1/1": [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "1/2": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "2/0": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "2/1": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "2/2": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    "root_tickets": 6
+  },
+  "native_images": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_sha256": {
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "original_stage_sha256": {
+    "certificate/proof/ideal-attestation/application_prefix.rs": "9a632b1776a7ea2c93e4127a52e5b85bba9fbf6a2caaf60871ae12af66aa396f",
+    "certificate/proof/ideal-attestation/application_prefix/reservation.rs": "8f7ca6b9230dd5a1bcbc291eedb2d7646edb54f9f0e1782fbcbfe2ca1fb4d574",
+    "certificate/proof/ideal-attestation/application_prefix/rounding.rs": "83a9c9e563ec344ad0a17ce80476bd3da39d6f0e46ebc7e0e062293c336052d6",
+    "certificate/proof/ideal-attestation/credit.rs": "509cd8595a705edabacb5281008b71d8965a277ebf9cc5854a497d94b7f8156c",
+    "certificate/proof/ideal-attestation/driver.rs": "e8975d7401ab00f5ea5e431c4ffabe38bed64ad83ce3c3da9f3919fe040bb0f2",
+    "certificate/proof/ideal-attestation/entropy.rs": "b40a5fcb5263be2806650a2765cbdbd358a347fe114bb24e80312d1d16df93b0",
+    "certificate/proof/ideal-attestation/fixture.rs": "45d2e3c45d60a73af47f857bf29971e05217efbe9a4e9802a6ebe4e652ab47d2",
+    "certificate/proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "certificate/proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "certificate/proof/ideal-attestation/law.rs": "427d1fdc285635bbf3971e86a7d731dbe5eaeede8df5f94a8c05d9dd0752bc8f",
+    "certificate/proof/ideal-attestation/lib.rs": "40bdc98aebf884bde4c9f4721c6c9b52e4c1edfb370c4fb608707c4195fbc0dd",
+    "certificate/proof/ideal-attestation/prefix_budget.rs": "6b047ec9012234d881ca1dba164a0e396d30cc92b26c9c4afa2a6777bef84817",
+    "certificate/proof/ideal-attestation/prefix_interface.rs": "d5167b67c086b6fc3767951efb88a8cff80b9d71f7b679f5c9b3728a9914bed5",
+    "certificate/proof/ideal-attestation/root.rs": "fc62466b3bac192594e26ec4cc89ba28ca3826766402a364a61911f92345bebe",
+    "certificate/proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "certificate/proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "certificate/tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+    "proof/online-application-prefix-driver/evidence.json": "7f334154fe001caa869a22f7bf81519f5555733627813fca66082733cf1c7893"
+  },
+  "roles": {
+    "framed": {
+      "client": "framed/client",
+      "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+      "context": 1,
+      "service": "framed/service",
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "client": "original/client",
+      "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+      "context": 0,
+      "service": "original/service",
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": "native-conditioned-prefix-v1",
+  "scope": {
+    "assigned_cross_fixture_weights": true,
+    "conditional_on_same_run_prefix": true,
+    "deployment_execution_law": null,
+    "new_native_acquisitions": 0,
+    "origin": "native_posterior::invert",
+    "pathwise": "native_conditional::pathwise",
+    "payload_bytes_in_projected_word": false,
+    "production_probability": null,
+    "profiles_are_security_game_arms": false,
+    "projection": [
+      "kind",
+      "phase",
+      "source",
+      "destination",
+      "byte_count"
+    ],
+    "requires_independent_uniform_rank": true,
+    "resume": "native_conditional::resume",
+    "retains_prior_watch": true,
+    "terminal_from_archive_exhaustion": false,
+    "theorem": "relay_acquisition::Record::handoff"
+  },
+  "semantic_controls": {
+    "advance_after_host_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "native_receipt::admit"
+    },
+    "charge_every_root_after_fork": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "native_conditional::conditional"
+    },
+    "discard_sibling_mass_offset": {
+      "diagnostic": "assertion failed",
+      "function": "native_posterior::inverse_step"
+    },
+    "forget_prior_public_legs": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "relay_acquisition::record"
+    },
+    "ignore_item_on_earlier_band": {
+      "diagnostic": "assertion failed",
+      "function": "native_posterior::interval"
+    },
+    "lose_original_history": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "native_conditional::resume"
+    },
+    "omit_source_address": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "native_receipt::encode"
+    },
+    "route_to_wrong_child": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "native_receipt::admit"
+    }
+  },
+  "source_revision": "0d634b4463c679da9f5fca9846f1905afc00607e",
+  "staged_entry_sha256": "70e33986a83db1552261e458ab5ecf602382e46afd50232f063168b2e001bad8",
+  "strict_including_dependencies": 255,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,209 @@
+use authenticated_receipt_route::{OpenSocket, Registered};
+
+// Different private payloads make a crossed delivery observable in this fixture.
+fn fixture_answer(request: &[u8]) -> &'static [u8] {
+    match request {
+        b"ZNR1\0\0\0\x02one" => b"first result",
+        b"ZNR1\0\0\0\x02two" => b"second result",
+        _ => panic!("unexpected fixture request"),
+    }
+}
+
+impl Handler for SameAnswer {
+    fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+        let answer = fixture_answer(body);
+        out[..answer.len()].copy_from_slice(answer);
+        Completion::Complete(answer.len())
+    }
+}
+
+fn exercise(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use owned_application::{Place, ReadEnd};
+    use sha2::Digest as _;
+    with_private_ports(|factory| {
+        LEGACY_FLIGHTS.with(|f| f.borrow_mut().clear());
+        let epochs: Vec<_> = (0..2)
+            .map(|c| make_epoch((23 + c) as u8, server_seed(c), d))
+            .collect();
+        BIND.with(|x| *x.borrow_mut() = epochs.iter().map(|ep| ep.binding).collect());
+        let mut pool = Pool::new();
+        let scheduler = legacy::bootstrap(&mut pool, &[1, 0], false);
+        let (mut ledger, registrar) = Ledger::bind(factory, scheduler);
+        let audit = Rc::new(RefCell::new(Observed::default()));
+        let mut app = Sessions::new(
+            Game {
+                epochs,
+                audit: audit.clone(),
+                silent: false,
+                fault: false,
+            },
+            Selected::new(*d, model),
+            SameAnswer,
+            2,
+            2,
+        );
+        let mut owners = Vec::new();
+        for (attempt, context) in [(0, 1), (1, 0)] {
+            owners.push(
+                Registered::connect(
+                    &mut ledger,
+                    &registrar,
+                    &mut pool,
+                    attempt,
+                    context,
+                    legacy::Answer,
+                    256,
+                    256,
+                )
+                .expect("accepted registrar handoff"),
+            );
+        }
+        let mut tokens = Vec::new();
+        let mut offers = Vec::new();
+        for context in 0..2 {
+            let nonce = [23 + context as u8; 32];
+            let Answer::Ready(offer) = app.issue(nonce).unwrap().1 else {
+                panic!("issued offer")
+            };
+            let token = OpenSocket::open(
+                &mut app,
+                Check::new(Mode::Good, coins(1 - context)),
+                policy(d),
+                nonce,
+                offer.len(),
+            );
+            assert_eq!(token.label(), context);
+            tokens.push(token);
+            offers.push(offer);
+        }
+        for (attempt, context) in [(0, 1), (1, 0)] {
+            LEGACY_FLIGHTS.with(|f| {
+                connect_existing(
+                    &mut app,
+                    tokens[context].label(),
+                    context,
+                    &offers[context],
+                    23 + context as u8,
+                    &f.borrow()[&attempt],
+                )
+            });
+        }
+
+        let mut returned_records = Vec::new();
+        let mut receipts = Vec::new();
+        let mut cuts = Cuts::new();
+        // Each original row was allocated by the fixture's registrar in attempt order.
+        // Only the ordinary service-driving helpers address those internal rows directly.
+        for (slot, owner) in owners.iter_mut().enumerate() {
+            let context = 1 - slot;
+            let token = &tokens[context];
+            let socket = token.label();
+            let (prompt, answer): (&[u8], &[u8]) = match slot {
+                0 => (b"one", b"first result"),
+                _ => (b"two", b"second result"),
+            };
+            let (mut oi, old_reads) = input(prompt, 2);
+            let (mut vi, cli_reads) = input(prompt, 2);
+            assert_eq!(owner.prompt(&mut oi), Choice::Accepted);
+            assert_eq!(
+                late::prompt(&mut app, socket, &mut vi),
+                late::PromptResult::Ready
+            );
+            assert_eq!((old_reads.get(), cli_reads.get()), (2, 2));
+            assert_eq!(owner.submit(&mut ledger), Choice::Accepted);
+            assert_eq!(late::send(&mut app, socket), Outcome::Published);
+            let (old_request, old_response) =
+                legacy::to_receipt(&mut ledger, owner.service(), slot);
+            let request = wire(&mut app, socket, Output::Request, Some(true));
+            assert_eq!(request, old_request);
+            assert!(matches!(
+                receive(&mut app, Place::Server(context), &request),
+                ReadEnd::Packet(Outcome::Granted)
+            ));
+            assert_eq!(app.respond(socket), Outcome::Published);
+            let response = wire(&mut app, socket, Output::Response, Some(true));
+            assert_eq!(response, old_response);
+            assert!(matches!(
+                receive(&mut app, Place::Client(socket), &response),
+                ReadEnd::Packet(Outcome::Published)
+            ));
+
+            let mut wire_host = ReadyHost::default();
+            let mut old_host = ReadyHost::default();
+            let write = Command {
+                wire_v2: true,
+                wire_old: true,
+                private_v2: false,
+                private_old: false,
+            };
+            let private = Command {
+                wire_v2: false,
+                wire_old: false,
+                private_v2: true,
+                private_old: true,
+            };
+            let mut receipt = Vec::new();
+            for size in [4, 32] {
+                let row = owner
+                    .step(
+                        token,
+                        &mut cuts,
+                        &mut app,
+                        &mut wire_host,
+                        &mut ledger,
+                        &mut old_host,
+                        write,
+                    )
+                    .expect("authenticated writer");
+                let bytes = accepted(row.v2, socket, size);
+                assert_eq!(bytes, accepted(row.old, socket, size));
+                receipt.extend(bytes);
+            }
+            let flushed = owner
+                .step(
+                    token,
+                    &mut cuts,
+                    &mut app,
+                    &mut wire_host,
+                    &mut ledger,
+                    &mut old_host,
+                    write,
+                )
+                .expect("authenticated flush");
+            assert!(
+                matches!(flushed.v2, Some(Return::Flush{address,raw:Ok(())}) if address == socket)
+            );
+            assert!(
+                matches!(flushed.old, Some(Return::Flush{address,raw:Ok(())}) if address == socket)
+            );
+            wire_host.check_receipt(socket);
+            old_host.check_receipt(socket);
+            assert_eq!(&receipt[..4], &32u32.to_be_bytes());
+            assert_eq!(&receipt[4..], &sha2::Sha256::digest(&response[4..])[..]);
+            legacy::server_receipt(&mut ledger, slot, &receipt);
+            assert!(matches!(
+                receive(&mut app, Place::Receipt(context), &receipt),
+                ReadEnd::Receipt(true)
+            ));
+            let result = owner
+                .step(
+                    token,
+                    &mut cuts,
+                    &mut app,
+                    &mut wire_host,
+                    &mut ledger,
+                    &mut old_host,
+                    private,
+                )
+                .expect("authenticated return");
+            assert!(result.client);
+            let mut record = vec![2, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            record.extend_from_slice(answer);
+            assert_eq!(result.record.unwrap().record, record);
+            receipts.push(receipt);
+            returned_records.push((slot, record));
+        }
+        assert_eq!(audit.borrow().received, returned_records);
+        assert_ne!(receipts[0], receipts[1]);
+    });
+}

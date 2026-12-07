@@ -1,0 +1,97 @@
+use mixed_receipt::receipt_origin::ReceiptOrigin;
+
+verus! {
+/// An erased observation of a receipt actually installed by an independently scheduled original finish.
+pub ghost struct InstalledReceipt {
+    grant: Grant,
+    identity: Identity,
+    observed: ReceiptOrigin,
+}
+impl InstalledReceipt {
+    pub closed spec fn grant(&self)->Grant { self.grant }
+    pub closed spec fn identity(&self)->Identity { self.identity }
+    pub closed spec fn observed(&self)->ReceiptOrigin { self.observed }
+    pub open spec fn valid(&self)->bool {
+        let o=self.observed(); let id=self.identity(); let g=self.grant();
+        &&& o.seat()==g.seat() && o.endpoint()==id.address() && g.address()==id.address()
+        &&& o.query_context()==id.address().1 && o.framed()
+    }
+
+    /// Both clients may finish at different times. This comparison needs the V2
+    /// order and receipt to exist at the selected observation, after its handshake.
+    pub proof fn compare_order<'p,'b,C:client::Primitives,N:RawPort,R:ApplicationRoute,H:Checkpoint>(
+        &self, app:&Sessions<'p,C,N,R,H,Deferred<'b>>, socket:&OpenSocket,
+    )
+        requires self.valid(),app.valid(),connected(*app,socket.address(),self.identity()),
+            app.seats()[socket.address() as int].account() is Active,
+            app.seats()[socket.address() as int].account()->Active_0.receipt_write().is_some(),
+        ensures ({
+            let id=self.identity();let origin=self.observed();let w=app.seats()[socket.address() as int].account()->Active_0;
+            let order=w.order();let response=w.response().unwrap();let digest=C::digest(response.ciphertext());
+            let wire=app.seats()[socket.address() as int].writer(owned_application::Output::Receipt).unwrap().wire();
+            &&& order.socket()==socket.address() && (order.ep().attempt,order.ep().context)==self.grant().address()
+            &&& order.approval().key==id.session().key && order.approval().binding==id.session().binding
+            &&& (order.ep().request as usize,order.ep().response as usize)==id.limits()
+            &&& 0<=order.first()<order.finish()<order.cut().len()<=app.log().len()
+            &&& app.log()[order.first()]==order.cut()[order.first()]
+            &&& app.log()[order.finish()]==order.cut()[order.finish()]
+            &&& order.cut()[order.first()]==(Call{channel:Input::InitiatorFirst,session:id.address().0,context:id.address().1},Payload::First,Answer::First(id.packets()[0]))
+            &&& order.cut()[order.finish()]==(Call{channel:Input::InitiatorFinish,session:id.address().0,context:id.address().1},Payload::Finish(id.packets()[1]),Answer::Finished)
+            &&& w.response().is_some() && w.ack().is_some() && w.ack().unwrap().digest()==digest
+            &&& wire==seq![0u8,0,0,32]+digest@ && origin.wire()==seq![0u8,0,0,32]+origin.digest()@
+            &&& wire.len()==36 && origin.wire().len()==36 && wire.take(4)==origin.wire().take(4)
+            &&& (wire==origin.wire())==(origin.digest()==digest)
+            &&& origin.ciphertext()==response.ciphertext() ==> ((wire==origin.wire())==(origin.digest()==C::digest(origin.ciphertext())))
+        }),
+    {
+        let n=socket.address();let id=self.identity();let o=self.observed();
+        let seat=app.seats()[n as int];let w=seat.account()->Active_0;
+        app.active_order_handshake(n);
+        assert(seat.valid::<C>(app.log())); assert(w.valid::<C>());
+        let ack=w.ack().unwrap();let response=w.response().unwrap();let d=C::digest(response.ciphertext());
+        let wire=w.receipt_write().unwrap().wire();
+        assert(ack.digest()==d && wire==confined_boundary::effects::frame(d@));
+        assert(confined_boundary::offer::word_bytes(32)==seq![0u8,0,0,32]) by(compute);
+        let b=seq![0u8,0,0,32];
+        assert(wire==b+d@ && o.wire()==b+o.digest()@);
+        assert(wire.take(4) =~= o.wire().take(4));
+        assert(wire.skip(4) =~= d@);
+        assert(o.wire().skip(4) =~= o.digest()@);
+        if wire==o.wire(){assert(d =~= o.digest());}
+        assert(w.order().ep().second =~= id.packets()[1]);
+    }
+}
+impl<'b> Registered<'b> {
+    /// The only executable operation is the original finish. Reading the V2
+    /// client, comparing frames and retaining this certificate are proof-only.
+    pub fn record_installation<G:TrafficOracle,P:PublicProjection,D:Digest,X:Primitives,A:Handler>(
+        &self, ledger:&mut Ledger<'b,G,P,D,X,A>,
+    )->(out:Ghost<Option<InstalledReceipt>>) where G::Reply:SecondReply,
+        requires self.valid(),old(ledger).valid(),
+        ensures final(ledger).valid(),final(ledger).log()==old(ledger).log(),
+            out@.is_some()==(old(ledger).base().matches(self.grant()) &&
+                mixed_receipt::receipt_origin::installs(*old(ledger),*final(ledger),self.grant().seat())),
+            !old(ledger).base().matches(self.grant()) ==> *final(ledger)==*old(ledger),
+            out@ matches Some(v) ==> ({
+                let s=self.grant().seat();let o=v.observed();
+                let prior=old(ledger).base().view().at(s);let next=final(ledger).base().view().at(s);
+                let event=next.applications().last();
+                &&& v.valid() && v.grant()==self.grant() && v.identity()==self.identity()
+                &&& mixed_receipt::receipt_origin::installs(*old(ledger),*final(ledger),s)
+                &&& o.wire()==next.receipt_wire()
+                &&& o.ciphertext()==prior.prefix(application_scheduler::application_lane::Side::Client).skip(4)
+                &&& next.applications()==prior.applications().push(event)
+                &&& event.0.channel==application_scheduler::flight_sessions::first_read_pool::flight_stream::flight_history::query_driver::Input::InitiatorReceive
+                &&& (event.0.session,event.0.context)==self.grant().address()
+                &&& event.1 matches application_scheduler::flight_sessions::In::ReceiveResponse(v) && v@==o.ciphertext()
+                &&& event.2==application_scheduler::flight_sessions::Out::Receipt(o.digest())
+            }),
+    {
+        let r=self.finish_original(ledger);
+        Ghost(match r@ {
+            Some(o)=>Some(InstalledReceipt{grant:self.grant(),identity:self.identity(),observed:o}),
+            None=>None,
+        })
+    }
+}
+}

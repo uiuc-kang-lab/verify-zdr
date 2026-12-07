@@ -1,0 +1,940 @@
+{
+  "inputs_sha256": {
+    "proof/padded-client-successor/dev_session.py": "5208cda62a8bd2884faa091c0d7d90833a80d0f723145ea3c9444472d28da6a6",
+    "proof/padded-client-successor/runtime-evidence.json": "341b869ddc8445fc774b5f19aba1e30fbd0cbf429bc9682b2f4c3cd3a937c4ba",
+    "proof/padded-successor-nitro/audit_interruptions.py": "6c12d3b672b932523eea5b95737f8d3552bf40d282bdcec31b6579ed937b0293",
+    "proof/padded-successor-nitro/evidence.json": "0ea6733b316f4374b45ead2c41b723b1074685c2a4b493acefacb5f9fcc029a1",
+    "proof/padded-successor-nitro/interrupt_session.py": "80920017e879ff74dd39f8e06086e9cf5541959139f7f045e756e5866b7b2b10",
+    "proof/padded-successor-nitro/policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+    "proof/padded-successor-nitro/replay_returns.py": "83c3b711995037cc489e2cc78e3036743dbb0573fec4f16ac8fdd7057a5a0f02",
+    "tee/release/observe_client_session.py": "d163c9432cae7c16df8c800f595d57f6c8261133bf89b6d54487ead5af314c54",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1"
+  },
+  "pairs": [
+    {
+      "cut": 3,
+      "interrupted_role": 0,
+      "pair_sha256": "3ff232e84ac0aa23f7274e697c954d454f0e70ee86a07baa25ed1ff9b21cfd78",
+      "workers": [
+        {
+          "accepted_client_tcp_prefix_bytes": 3,
+          "accepted_client_tcp_prefix_sha256": "9438b9d9b545635be95cf9299e6331aee59f374861f8dec8e43b610cb2c3e2a4",
+          "challenge_sha256": "e5c533cf5212df7c87302e5b3d59d329271c42ea41bb7c49929cf37b055113db",
+          "cid": 29,
+          "client_exit": 1,
+          "client_receipt_wire_bytes": 0,
+          "files_sha256": {
+            "client-response-prefix.bin": "9438b9d9b545635be95cf9299e6331aee59f374861f8dec8e43b610cb2c3e2a4",
+            "client.stderr": "d006eab93387b34fb6d7b3fee4b5b43bb1d59a209235fe608121323b6431d379",
+            "client.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "bfb67cf5f6fe67ed026341d016fcb10f29bb6a9ea03c19882fea6b9bc9891bfc",
+            "socket-returns.json": "00735cc2bdcd3784d4d6933115fa6a1e6ae7692433532a042b2639076f0f1c2c",
+            "summary.json": "67bfd817fd4d0957fb1d17fa66ac448ae9ed3eb5e97a528ee21b0febae450479"
+          },
+          "full_guest_response_wire_sha256": "c63b98d6e51a3b3986fa0d80d26195a381fe45db28aec6e7bd046e5deb2568fe",
+          "full_response_bytes": 61474,
+          "interrupted": true,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158359,
+            1796158359
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4669
+              ],
+              "send_counts": [
+                4673
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                3
+              ],
+              "source": "guest_vsock"
+            }
+          ],
+          "role": 0,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24447011734505,
+            "first_client_response_send_begin_ns": 24447011240708,
+            "last_guest_response_read_end_ns": 24443468179561
+          },
+          "stderr_bytes": 29,
+          "stdout_bytes": 0,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "b44ba077ae4c42ecc3874354e3e682f6dba11d6e446a7a9778c67552081e2ffc",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "29416f3a5370a081a684162810bb8d14a966719f61727d773d36e10d28cf56be",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "07fff58f38a50a78db9337f303adf26dc551eadfd9a1e9cede0a8a7204912a22",
+              "verification_time": 1796158359,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        },
+        {
+          "accepted_client_tcp_prefix_bytes": 61474,
+          "accepted_client_tcp_prefix_sha256": "befc73533f52893a6431a64aadca215ec6fc6865fe7ff46d8a9c225b5bda08be",
+          "challenge_sha256": "6e2e6f6b905fca7ffdd119afc39e394d41a0bc7cdf2a424a2e33615641c272c7",
+          "cid": 31,
+          "client_exit": 0,
+          "client_receipt_wire_bytes": 36,
+          "files_sha256": {
+            "client-response-prefix.bin": "befc73533f52893a6431a64aadca215ec6fc6865fe7ff46d8a9c225b5bda08be",
+            "client.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "client.stdout": "4eeeaa2b74ff4fd8be484d19f321ea7289550af2ec3887782543f6d8edc579cd",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "16130c9b8b73b4c6d26d11565164c887bd393c66c2ba34c572ff3e30d1a95f40",
+            "socket-returns.json": "222b0726d4c920e2529f67e7768014c7abaab7bb8284ea38115013f2908525fb",
+            "summary.json": "0b60a5fa9b3b12c60d63a510c81300441421afb35888dcd6cfd897dc7aeb4c30"
+          },
+          "full_guest_response_wire_sha256": "befc73533f52893a6431a64aadca215ec6fc6865fe7ff46d8a9c225b5bda08be",
+          "full_response_bytes": 61474,
+          "interrupted": false,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158363,
+            1796158363
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4669
+              ],
+              "send_counts": [
+                4673
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                61474
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "receipt",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            }
+          ],
+          "role": 1,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24447014060808,
+            "first_client_response_send_begin_ns": 24447013251547,
+            "last_guest_response_read_end_ns": 24447011015224
+          },
+          "stderr_bytes": 0,
+          "stdout_bytes": 10,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "caf9a9794d4346b66062eecb32b507d7467413850cd2aa82d649af3b4bf1aadd",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "7c14b48889601663960c48a842e0cc46758ad75e3c85777029f4e6ea0216bcb1",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "c6a8aefddb86da37efca764a71d94f5635da5d4dafb3cc83df5aa93f9f26466d",
+              "verification_time": 1796158363,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        }
+      ]
+    },
+    {
+      "cut": 4,
+      "interrupted_role": 1,
+      "pair_sha256": "c9f1ec802d4a3e27fcfd8ad2b9700774f46c4745816a0c5515403c63bb6355fd",
+      "workers": [
+        {
+          "accepted_client_tcp_prefix_bytes": 61474,
+          "accepted_client_tcp_prefix_sha256": "f095aa2e55233c1be3505566da3ab7349ebeb83ae431a7e3465f91bd751910de",
+          "challenge_sha256": "953648bb7554565a08004971d933da9cdaa10c293516eb8f47a3a1e47bc0fb48",
+          "cid": 30,
+          "client_exit": 0,
+          "client_receipt_wire_bytes": 36,
+          "files_sha256": {
+            "client-response-prefix.bin": "f095aa2e55233c1be3505566da3ab7349ebeb83ae431a7e3465f91bd751910de",
+            "client.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "client.stdout": "4eeeaa2b74ff4fd8be484d19f321ea7289550af2ec3887782543f6d8edc579cd",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "1c54e8bedf164bcb07ac9d0174372a2ce793b1e04fe8b1364b1d90d21e0404c3",
+            "socket-returns.json": "52c5a01a6b0c923570ea7254831f61250e97a7063e9ce3fd0138a36ebac3723a",
+            "summary.json": "a65fa345c959a1da9561179f5be16bb03f5dd54440958836c0644f51316462f6"
+          },
+          "full_guest_response_wire_sha256": "f095aa2e55233c1be3505566da3ab7349ebeb83ae431a7e3465f91bd751910de",
+          "full_response_bytes": 61474,
+          "interrupted": false,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158374,
+            1796158374
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4670
+              ],
+              "send_counts": [
+                4674
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                61474
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "receipt",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            }
+          ],
+          "role": 0,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24462146199435,
+            "first_client_response_send_begin_ns": 24462145260601,
+            "last_guest_response_read_end_ns": 24458614124893
+          },
+          "stderr_bytes": 0,
+          "stdout_bytes": 10,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "c31746240e1682d2b559442ee6e4b327cf8a6d5561c817e443497afef8631932",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "227d53f6ad9d6571d3046e7115a3643cd20034b90274d55437e35e6624895300",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "72eb6b5c08fed9f1d8f75e856890dd43bb75a05ff5c8f68b9130f10890d1fe51",
+              "verification_time": 1796158374,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        },
+        {
+          "accepted_client_tcp_prefix_bytes": 4,
+          "accepted_client_tcp_prefix_sha256": "85b6386d678d73e67b0a9f7a346fe547eecd4e25084efb75b6b998255b511a55",
+          "challenge_sha256": "dcd0fcc338cf138fd8e79727c17a3b767fe6af91641a3030cecc922010377465",
+          "cid": 32,
+          "client_exit": 1,
+          "client_receipt_wire_bytes": 0,
+          "files_sha256": {
+            "client-response-prefix.bin": "85b6386d678d73e67b0a9f7a346fe547eecd4e25084efb75b6b998255b511a55",
+            "client.stderr": "d006eab93387b34fb6d7b3fee4b5b43bb1d59a209235fe608121323b6431d379",
+            "client.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "dafd2cac931a7750a40e2ec43333be9280361ebab85936d06806bd0bcfc3205d",
+            "socket-returns.json": "f479be86cfbbe21ec16b6daa6b94ea573cace3792e05f9d3be81ec3ebb901337",
+            "summary.json": "ec296f47ba8c49766f79f879a590b8292a064aacc6f76ba12337dda0c05ba6fb"
+          },
+          "full_guest_response_wire_sha256": "8af059e10edfbe347ede3229c5445a6fb356b498f7309750c81e1ba6893dc641",
+          "full_response_bytes": 61474,
+          "interrupted": true,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158378,
+            1796158378
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4671
+              ],
+              "send_counts": [
+                4675
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                4
+              ],
+              "source": "guest_vsock"
+            }
+          ],
+          "role": 1,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24462143772305,
+            "first_client_response_send_begin_ns": 24462143207940,
+            "last_guest_response_read_end_ns": 24462143010255
+          },
+          "stderr_bytes": 29,
+          "stdout_bytes": 0,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "45319dcc90472f93b640a4bf05ccf19f8cb738ba2c791b692e85b403b43f9309",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "39fb698bf1e9dfdc929d2c465ddf30333a8753838e864ed972a635407ce70cca",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "fb1e0ab5d6b6d97d7d1f3fccc87de195d9b7d29904982152165ac2530f0f8f7a",
+              "verification_time": 1796158378,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        }
+      ]
+    },
+    {
+      "cut": 61473,
+      "interrupted_role": 0,
+      "pair_sha256": "2df473b41100c707ab80fa82bef05687d52fd06d8c2fd57897fb508a38b0b24f",
+      "workers": [
+        {
+          "accepted_client_tcp_prefix_bytes": 61473,
+          "accepted_client_tcp_prefix_sha256": "c73fcd9d560100d030960addd19f7fe5107afa162212636bb22bb11ab745632d",
+          "challenge_sha256": "f1ba151663035b17e035c281d8883f273dddf26e7aa7d2d75500ca3a39aeb5c7",
+          "cid": 27,
+          "client_exit": 1,
+          "client_receipt_wire_bytes": 0,
+          "files_sha256": {
+            "client-response-prefix.bin": "c73fcd9d560100d030960addd19f7fe5107afa162212636bb22bb11ab745632d",
+            "client.stderr": "d006eab93387b34fb6d7b3fee4b5b43bb1d59a209235fe608121323b6431d379",
+            "client.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "cfd98c40f23f4ce1ee58ba2673a416f9a52b9909bd3a5688fc0d85c7411a76dd",
+            "socket-returns.json": "45b9aa009a4018783d4f086080e45ad4b2daa09a8911d5d3b0faa3001e23fc11",
+            "summary.json": "0a8cec8dcbec7e2a4242fc96c90ff9fd006b0224a640d441da66796641bf2c9a"
+          },
+          "full_guest_response_wire_sha256": "1879f84d717feac56bd660d92cdbc74f4d87eeaa41abc6157537f8e6dc6c724b",
+          "full_response_bytes": 61474,
+          "interrupted": true,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158298,
+            1796158298
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4670
+              ],
+              "send_counts": [
+                4674
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                61473
+              ],
+              "source": "guest_vsock"
+            }
+          ],
+          "role": 0,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24385718472817,
+            "first_client_response_send_begin_ns": 24385717922816,
+            "last_guest_response_read_end_ns": 24382235427353
+          },
+          "stderr_bytes": 29,
+          "stdout_bytes": 0,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "c8583ccbef8287fdac522ad198969c8d8bf584cd5370e8289cdbb0fe8bba2a4c",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "866939635472d56b68f24bfb3e1b01d14ecdf75827999cace35c8afe84b63431",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "e9642584c69ef67f6f97ba60523b0a7ffdd6bd35b967288416bf9baa16e4da09",
+              "verification_time": 1796158298,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        },
+        {
+          "accepted_client_tcp_prefix_bytes": 61474,
+          "accepted_client_tcp_prefix_sha256": "ba824840124d0b72eebf4eb8a7adbf7fdb01f5093e0c23308888c413a69d5a0d",
+          "challenge_sha256": "357d0618377f40f644d02b1d5ee79034241446aa898a5ff7530fd2e4dcde34fb",
+          "cid": 28,
+          "client_exit": 0,
+          "client_receipt_wire_bytes": 36,
+          "files_sha256": {
+            "client-response-prefix.bin": "ba824840124d0b72eebf4eb8a7adbf7fdb01f5093e0c23308888c413a69d5a0d",
+            "client.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "client.stdout": "4eeeaa2b74ff4fd8be484d19f321ea7289550af2ec3887782543f6d8edc579cd",
+            "policy.json": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+            "public-frames.bin": "ca85b1864ef6584c1a16cc7044be37c4a584ab1acefd29b266e912d33f144061",
+            "socket-returns.json": "542e1aa7af66eb3d5d6fc235cfb0932559ce7e76dc286bcfe7585b7963e6e4f2",
+            "summary.json": "005b99730854d0c412213ca2a8edd1837db755ba3563e7cb65bc7a1239f15db5"
+          },
+          "full_guest_response_wire_sha256": "ba824840124d0b72eebf4eb8a7adbf7fdb01f5093e0c23308888c413a69d5a0d",
+          "full_response_bytes": 61474,
+          "interrupted": false,
+          "last_call": {
+            "demand": 1,
+            "returned": 0,
+            "socket": "client_loopback"
+          },
+          "offer_window": [
+            1796158301,
+            1796158301
+          ],
+          "phase_returns": [
+            {
+              "destination": "guest_vsock",
+              "phase": "challenge",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "offer",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                4670
+              ],
+              "send_counts": [
+                4674
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "first",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "second",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                48
+              ],
+              "send_counts": [
+                52
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "request",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                16421
+              ],
+              "send_counts": [
+                16425
+              ],
+              "source": "client_loopback"
+            },
+            {
+              "destination": "client_loopback",
+              "phase": "response",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                61470
+              ],
+              "send_counts": [
+                61474
+              ],
+              "source": "guest_vsock"
+            },
+            {
+              "destination": "guest_vsock",
+              "phase": "receipt",
+              "recv_header_counts": [
+                4
+              ],
+              "recv_payload_counts": [
+                32
+              ],
+              "send_counts": [
+                36
+              ],
+              "source": "client_loopback"
+            }
+          ],
+          "role": 1,
+          "socket_events_on_gate_clock": {
+            "final_client_eof_end_ns": 24385720754981,
+            "first_client_response_send_begin_ns": 24385719938926,
+            "last_guest_response_read_end_ns": 24385717689799
+          },
+          "stderr_bytes": 0,
+          "stdout_bytes": 10,
+          "verified_offer_at_window_start": {
+            "configuration_sha256": "eb99358663ba7e8e57740a918ed808a601b0ae115533b118ce34e8b8ab151eb7",
+            "offer_receipt": {
+              "challenge": "6fd0d64c80bfed1ae45c888f4404c9487a11b9e67bfbfba9531583d4097ed054",
+              "max_request_bytes": 16392,
+              "max_response_bytes": 61440,
+              "offer_sha256": "cf9e8b7ec6c916524d0566726bcc88d72c2084989be0bc49df0d290f2967d2a7",
+              "policy_sha256": "cc98a25f355a1806504d2b34c2e4796ca3553629e2d2a29e5381f517ac676dfe",
+              "responder_key": "957c53b3cb5dcda5fb830e7da2e476ce03e7b3eb321228fc78a31bfda550df32",
+              "verification_time": 1796158301,
+              "version": 1
+            },
+            "service_profile": "padded",
+            "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "paired development relay returns and selected-client process observations",
+  "semantic_controls": [
+    {
+      "mutation": "changed byte in accepted response prefix",
+      "rejected_by": "accepted client-side TCP bytes differ from that guest response prefix"
+    },
+    {
+      "mutation": "client data in place of EOF",
+      "rejected_by": "invalid socket return"
+    },
+    {
+      "mutation": "healthy output attributed to interrupted client",
+      "rejected_by": "unexpected selected-client stdout"
+    },
+    {
+      "mutation": "incorrect healthy receipt digest",
+      "rejected_by": "receipt digest does not match response ciphertext"
+    },
+    {
+      "mutation": "reported successful interrupted client",
+      "rejected_by": "inconsistent worker field client_exit"
+    },
+    {
+      "mutation": "release survivor before refusal is checked",
+      "rejected_by": "incorrect pair readiness, cut or healthy release order"
+    },
+    {
+      "mutation": "socket return attributed to a later gate clock",
+      "rejected_by": "gate timestamps disagree with actual returned calls"
+    }
+  ],
+  "verifier_sha256": "fcf7f54e8d095c26fc060393f8eff400fa16da10bd32bc46e27d46b6b46cf817"
+}

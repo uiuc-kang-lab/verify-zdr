@@ -1,0 +1,1202 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "conditional_preservation": {
+    "all_six_finish": true,
+    "field_allocation_free_if_three_coordinate_capacities_at_least_six": true,
+    "no_independent_six_success_premise": true,
+    "outer_range_termination_required_for_a_return": true,
+    "point_theorem": "BLIND_LINKED_P384",
+    "range_failure_preserves_original": true,
+    "remaining_allocation_condition": "at each needed coordinate growth: valid available ordinary musl class-3 slot"
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/client-cose-signature/machine.py": "0ca45903e205d73f282f5a59a5849bb383a9572023cbf8a445297dceef93e192",
+    "proof/client-entropy/check_rng.py": "cda4c4f8ecf4cd33bf981b903c69af2c2eba4edee9800c1829cb36db1f36260c",
+    "proof/client-entropy/consumer.py": "c51db4d9668a2264e840b9e5519271a6e8a7b14d3608e064cc09510d45434d41",
+    "proof/client-entropy/transition.py": "4903fcff61248f16d2e44d079629b876f2cd5fde86a0e2ccba44607eb2d32ee6",
+    "proof/client-p384-batch-affine/batch_vectors.py": "7b6914587ba3a0fe91da7965129ce85d8525f038c64367c28090024ec05db715",
+    "proof/client-p384-batch-affine/check.py": "cd8df4de446c7675925df9762ccf4d6b830602297dac998493925bfbc4e5ba2e",
+    "proof/client-p384-batch-affine/loops.py": "de3aa356059b7b9d853cd85dec3cfe43c1abd18686645959b82151b8bacf746c",
+    "proof/client-p384-blind-storage/check_storage.py": "0f15e7af29cdf91e1cef51b9f7c82bfd16b6f9a0ac8ea4ec7bafe9f3ef4bd676",
+    "proof/client-p384-blind-storage/routes.py": "d86d6e99359ed02cbe7d615b7f80478374870c566d9dee9ca67f20ea2850c916",
+    "proof/client-p384-blinding-reserve/README.md": "ae2c14553724dad02afdfe926b2666850fdbc9ef51e9decf7b6903442f0fbc6f",
+    "proof/client-p384-blinding-reserve/budget.py": "48a102ca543937955981550945e3f734507a2579ceabcb5d44825bd513962971",
+    "proof/client-p384-blinding-reserve/check.py": "8d05c20eaf0090c0be48a2d43af19da0c4517ff9f3a047e44bbea942c2d024f1",
+    "proof/client-p384-blinding-reserve/flow.py": "dc7838d23c775c5095839a38729a5ca2c8949293bc7cc4e5faa1b34306cfc7cd",
+    "proof/client-p384-blinding-reserve/heap.py": "02bfd915b2b149fd6db8d4efa1bb16d4d57988352469866562f1a4c9f2160468",
+    "proof/client-p384-blinding-reserve/observations.py": "6f5a126628590d9adfe631e391bb2e78cb85cb388ae9f6e919d3a9eeac224bfb",
+    "proof/client-p384-blinding-reserve/slots.py": "69ed15a2bd1f6f72c590e7cbc11a04fb5a2c27366d5b42edc9c6ea6be19fa3cb",
+    "proof/client-p384-field-add/native.py": "7473dc61dbc202dd10a4cbfec05b362d5726f18191977afbb2311808207e2073",
+    "proof/client-p384-mont-context/binding_context.py": "955e1999f0fa24c25410efa63ad7fd418c9938be10b46a4641ef8bd3627b4f3c",
+    "proof/client-p384-mont-context/linked_context.py": "d80ae6e92066b2560ad3989f51c4f95778ce0ddb46146879c14c5ec04510c39b",
+    "proof/client-p384-mont-context/neon.py": "9f334cae6c377e2ac1cd85e04f67663237ae5b784ada350177196112bcf7f16c",
+    "proof/client-p384-mont-encode/check_encode.py": "5a5f46f1b3358596e50168d76d47a48a848782c3c33d0c22620a308445fc4038",
+    "proof/client-p384-mont-encode/encode.py": "fee8392040ebf8ae65a2e5a3c31f38a68eebae56bab2e71a2d9c84137d68216e",
+    "proof/client-p384-mont-encode/encode_vectors.py": "4550564aef68ba7f28795eff51cebb482f1f6002ecc548ce6c3de8010b69a2a2",
+    "proof/client-p384-mont-short/check_short.py": "504d567ce985780115fb9b49b4c7c197fc8c195908ddf6f9d1200bee7ba0b57e",
+    "proof/client-p384-mont-short/short_route.py": "990e30162045ccdfdf6e5b1006558e8183bc5d023f7317ba543cd4705a7b1983",
+    "proof/client-p384-mont-short/short_vectors.py": "beb358cce499e6bf86d88e4ab6041b6adf0463085602948ff122e5c6ff86c036",
+    "proof/client-p384-mont-short/square.py": "1e1030ef565f9b7af3e25badd0d25bcf44c78060093f8e1461d33086a5b6fcbf",
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-point-mul/check.py": "5578418699545ec729c9f647f7477f1a21dcda54a5bdb2df760602c32598d85a",
+    "proof/client-p384-point-mul/loop.py": "1a5f11131ccf80aeb530754462d6ea23ca710c27dc387d8e069623fa752804be",
+    "proof/client-p384-point-mul/mulpath.py": "75b2a24181827a5ac82ac1a147653a30c140602987160b2fb5ccac018c98913f",
+    "proof/client-p384-point-mul/mulvectors.py": "5e749a6de44f7b6576b477dff6f8400fb397f8a72ddb465b135cb7082d066435",
+    "proof/client-p384-point-mul/points.py": "8291d46325fb6ec266e18298b410123c8051081df896205f7e5843107764f4ed",
+    "proof/client-p384-products/binding.py": "e624f415fd83409b2cdf6962d9e1a30e6d730063cf652d2bc160c5eb227630fe",
+    "proof/client-p384-products/check_products.py": "1d2cc766bc0eaed494c3748cf45d703456f44da61419de46c909b61eeffdfe14",
+    "proof/client-p384-products/layout.py": "9a785e74d16b76468df0ba3750ae9a4b9e1a220c0eb656e8b438d475a4c6e4d7",
+    "proof/client-p384-products/public_vectors.py": "77e679a4078cafb639f853b25375f8dbc7673121e6d83c20bcee54fc9263e9f4",
+    "proof/client-p384-products/words.py": "45d6d3054a3c71f2ddb93afbde3653dd465ce36f0300142d4295e84c4edbc6af",
+    "proof/client-p384-remainder/machine.py": "b21838fea1e540bf02988bd847b0d7b94fc24ce2331ec93a2d462696318496c6",
+    "proof/client-p384-remainder/proof.py": "93259e4ab0f8a5b07c2b8aadc84616ad80d498517020ac0cc0c655d1a9f88be6",
+    "proof/client-p384-signature-input/execution.py": "a25d9ea50ccd751ced0db8540baeec48e658bb2534eb65c492d97a88f36eb789",
+    "proof/client-p384-signature-input/import_replay.py": "6fee81e68c37f9cab78e49b2486cdf30708b9ba798afe17eade71b85d3107ba1",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "linked": {
+    "BN_CTX_end": [
+      "0x3a2f38",
+      140,
+      "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+    ],
+    "BN_CTX_get": [
+      "0x3a2fc4",
+      776,
+      "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+    ],
+    "BN_CTX_start": [
+      "0x3a2e1c",
+      284,
+      "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+    ],
+    "CRYPTO_calloc": [
+      "0x41f7c8",
+      116,
+      "04b3e29c990a35039133b30a62a49dc346775cb7ace6db7261580dac392e76cc"
+    ],
+    "CRYPTO_zalloc": [
+      "0x429784",
+      216,
+      "1d0ff924ee41a0be93398bb1ceb6ce0c7631cef5361bba56c89961c6ad74436e"
+    ],
+    "__libc_malloc_impl": [
+      "0x561f9c",
+      1112,
+      "a5e9af57089c9e505cfcb7462aa761bfe4afc72bd39f18fc37ffd763125430ac"
+    ],
+    "__unlock": [
+      "0x56d2e0",
+      92,
+      "29c307d041974e8408b0ea3d8fd04d9975fff04eba5e4dc1ede7a2d8fa665e5d"
+    ],
+    "bn_expand2": [
+      "0x3a6540",
+      304,
+      "b8dbf94b8acd2c75b56c0164f218035e2009c268c075fbd54741da3c7d4475eb"
+    ],
+    "bn_wexpand": [
+      "0x3a6838",
+      20,
+      "e7c986c808fcd8adcd6d8a4667fd2d1f4f38dc5ed8da34bad5e65c9f1f3324b9"
+    ],
+    "malloc": [
+      "0x560b5c",
+      4,
+      "d42ccf90f10f117428cac8738d49ef232481bd65d5a14f4abf9e1eeed6bd458a"
+    ],
+    "memcpy": [
+      "0x56c2f0",
+      396,
+      "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    ],
+    "ossl_ec_GFp_simple_blind_coordinates": [
+      "0x3d4da8",
+      424,
+      "8e319b1317e1bfa86b3503d0e5ab137c7ad30f3f34d8b7fcdb09dc9de0d44a55"
+    ],
+    "ossl_ec_GFp_simple_points_make_affine": [
+      "0x3d4800",
+      1120,
+      "a421f75618feb6a5345dbba85a2ce9473613bb37a71e5ddaa34e8dffb89c9009"
+    ],
+    "ossl_ec_wNAF_mul": [
+      "0x3c8f90",
+      2880,
+      "6de00eb9d5fab28be716f81965c2635fdc47f36627ca7d851ffe49c75cc3f7c8"
+    ]
+  },
+  "native": {
+    "cortex-a53": [
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      }
+    ],
+    "max": [
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      },
+      {
+        "completed_field_calls": 6,
+        "coordinate_growths": 1,
+        "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+        "ordinary_allocation_routes": [
+          "existing"
+        ],
+        "same_reborrowed_slots": true
+      }
+    ]
+  },
+  "native_heap": {
+    "available_lowest_bit_index_cases": 32,
+    "class_index": 3,
+    "header_and_rotation_cases_per_index": 4,
+    "ordinary_non_singleton": true,
+    "paths": {
+      "0/0/0": [
+        120,
+        51
+      ],
+      "0/0/1": [
+        109,
+        52
+      ],
+      "0/1/0": [
+        123,
+        52
+      ],
+      "0/1/1": [
+        112,
+        53
+      ],
+      "1/0/0": [
+        120,
+        51
+      ],
+      "1/0/1": [
+        109,
+        52
+      ],
+      "1/1/0": [
+        123,
+        52
+      ],
+      "1/1/1": [
+        112,
+        53
+      ],
+      "10/0/0": [
+        120,
+        51
+      ],
+      "10/0/1": [
+        109,
+        52
+      ],
+      "10/1/0": [
+        123,
+        52
+      ],
+      "10/1/1": [
+        112,
+        53
+      ],
+      "11/0/0": [
+        120,
+        51
+      ],
+      "11/0/1": [
+        109,
+        52
+      ],
+      "11/1/0": [
+        123,
+        52
+      ],
+      "11/1/1": [
+        112,
+        53
+      ],
+      "12/0/0": [
+        120,
+        51
+      ],
+      "12/0/1": [
+        109,
+        52
+      ],
+      "12/1/0": [
+        123,
+        52
+      ],
+      "12/1/1": [
+        112,
+        53
+      ],
+      "13/0/0": [
+        120,
+        51
+      ],
+      "13/0/1": [
+        109,
+        52
+      ],
+      "13/1/0": [
+        123,
+        52
+      ],
+      "13/1/1": [
+        112,
+        53
+      ],
+      "14/0/0": [
+        120,
+        51
+      ],
+      "14/0/1": [
+        109,
+        52
+      ],
+      "14/1/0": [
+        123,
+        52
+      ],
+      "14/1/1": [
+        112,
+        53
+      ],
+      "15/0/0": [
+        120,
+        51
+      ],
+      "15/0/1": [
+        109,
+        52
+      ],
+      "15/1/0": [
+        123,
+        52
+      ],
+      "15/1/1": [
+        112,
+        53
+      ],
+      "16/0/0": [
+        120,
+        51
+      ],
+      "16/0/1": [
+        109,
+        52
+      ],
+      "16/1/0": [
+        123,
+        52
+      ],
+      "16/1/1": [
+        112,
+        53
+      ],
+      "17/0/0": [
+        120,
+        51
+      ],
+      "17/0/1": [
+        109,
+        52
+      ],
+      "17/1/0": [
+        123,
+        52
+      ],
+      "17/1/1": [
+        112,
+        53
+      ],
+      "18/0/0": [
+        120,
+        51
+      ],
+      "18/0/1": [
+        109,
+        52
+      ],
+      "18/1/0": [
+        123,
+        52
+      ],
+      "18/1/1": [
+        112,
+        53
+      ],
+      "19/0/0": [
+        120,
+        51
+      ],
+      "19/0/1": [
+        109,
+        52
+      ],
+      "19/1/0": [
+        123,
+        52
+      ],
+      "19/1/1": [
+        112,
+        53
+      ],
+      "2/0/0": [
+        120,
+        51
+      ],
+      "2/0/1": [
+        109,
+        52
+      ],
+      "2/1/0": [
+        123,
+        52
+      ],
+      "2/1/1": [
+        112,
+        53
+      ],
+      "20/0/0": [
+        120,
+        51
+      ],
+      "20/0/1": [
+        109,
+        52
+      ],
+      "20/1/0": [
+        123,
+        52
+      ],
+      "20/1/1": [
+        112,
+        53
+      ],
+      "21/0/0": [
+        120,
+        51
+      ],
+      "21/0/1": [
+        109,
+        52
+      ],
+      "21/1/0": [
+        123,
+        52
+      ],
+      "21/1/1": [
+        112,
+        53
+      ],
+      "22/0/0": [
+        120,
+        51
+      ],
+      "22/0/1": [
+        109,
+        52
+      ],
+      "22/1/0": [
+        123,
+        52
+      ],
+      "22/1/1": [
+        112,
+        53
+      ],
+      "23/0/0": [
+        120,
+        51
+      ],
+      "23/0/1": [
+        109,
+        52
+      ],
+      "23/1/0": [
+        123,
+        52
+      ],
+      "23/1/1": [
+        112,
+        53
+      ],
+      "24/0/0": [
+        120,
+        51
+      ],
+      "24/0/1": [
+        109,
+        52
+      ],
+      "24/1/0": [
+        123,
+        52
+      ],
+      "24/1/1": [
+        112,
+        53
+      ],
+      "25/0/0": [
+        120,
+        51
+      ],
+      "25/0/1": [
+        109,
+        52
+      ],
+      "25/1/0": [
+        123,
+        52
+      ],
+      "25/1/1": [
+        112,
+        53
+      ],
+      "26/0/0": [
+        120,
+        51
+      ],
+      "26/0/1": [
+        109,
+        52
+      ],
+      "26/1/0": [
+        123,
+        52
+      ],
+      "26/1/1": [
+        112,
+        53
+      ],
+      "27/0/0": [
+        120,
+        51
+      ],
+      "27/0/1": [
+        109,
+        52
+      ],
+      "27/1/0": [
+        123,
+        52
+      ],
+      "27/1/1": [
+        112,
+        53
+      ],
+      "28/0/0": [
+        120,
+        51
+      ],
+      "28/0/1": [
+        109,
+        52
+      ],
+      "28/1/0": [
+        123,
+        52
+      ],
+      "28/1/1": [
+        112,
+        53
+      ],
+      "29/0/0": [
+        120,
+        51
+      ],
+      "29/0/1": [
+        109,
+        52
+      ],
+      "29/1/0": [
+        123,
+        52
+      ],
+      "29/1/1": [
+        112,
+        53
+      ],
+      "3/0/0": [
+        120,
+        51
+      ],
+      "3/0/1": [
+        109,
+        52
+      ],
+      "3/1/0": [
+        123,
+        52
+      ],
+      "3/1/1": [
+        112,
+        53
+      ],
+      "30/0/0": [
+        120,
+        51
+      ],
+      "30/0/1": [
+        109,
+        52
+      ],
+      "30/1/0": [
+        123,
+        52
+      ],
+      "30/1/1": [
+        112,
+        53
+      ],
+      "31/0/0": [
+        120,
+        51
+      ],
+      "31/0/1": [
+        109,
+        52
+      ],
+      "31/1/0": [
+        123,
+        52
+      ],
+      "31/1/1": [
+        112,
+        53
+      ],
+      "4/0/0": [
+        120,
+        51
+      ],
+      "4/0/1": [
+        109,
+        52
+      ],
+      "4/1/0": [
+        123,
+        52
+      ],
+      "4/1/1": [
+        112,
+        53
+      ],
+      "5/0/0": [
+        120,
+        51
+      ],
+      "5/0/1": [
+        109,
+        52
+      ],
+      "5/1/0": [
+        123,
+        52
+      ],
+      "5/1/1": [
+        112,
+        53
+      ],
+      "6/0/0": [
+        120,
+        51
+      ],
+      "6/0/1": [
+        109,
+        52
+      ],
+      "6/1/0": [
+        123,
+        52
+      ],
+      "6/1/1": [
+        112,
+        53
+      ],
+      "7/0/0": [
+        120,
+        51
+      ],
+      "7/0/1": [
+        109,
+        52
+      ],
+      "7/1/0": [
+        123,
+        52
+      ],
+      "7/1/1": [
+        112,
+        53
+      ],
+      "8/0/0": [
+        120,
+        51
+      ],
+      "8/0/1": [
+        109,
+        52
+      ],
+      "8/1/0": [
+        123,
+        52
+      ],
+      "8/1/1": [
+        112,
+        53
+      ],
+      "9/0/0": [
+        120,
+        51
+      ],
+      "9/0/1": [
+        109,
+        52
+      ],
+      "9/1/0": [
+        123,
+        52
+      ],
+      "9/1/1": [
+        112,
+        53
+      ]
+    },
+    "request_bytes": 48,
+    "slot_stride": 64
+  },
+  "normalized_reciprocal": {
+    "claims": 41,
+    "copy_after_successful_memcpy": "0x3a680c",
+    "normalize": "0x3a728c",
+    "steps": 32,
+    "top": 3
+  },
+  "ordinary_coordinate_growth": {
+    "calloc": [
+      [
+        48,
+        27
+      ],
+      [
+        46,
+        28
+      ]
+    ],
+    "copy_live_words": {
+      "1": [
+        14,
+        19
+      ],
+      "2": [
+        13,
+        20
+      ],
+      "3": [
+        13,
+        21
+      ],
+      "4": [
+        13,
+        22
+      ],
+      "5": [
+        17,
+        27
+      ]
+    }
+  },
+  "parents_sha256": {
+    "proof/client-p384-batch-affine/evidence.json": "201067ea5210f0f18f2d5aca2c07d5ad24ebe9eb0bfea10b0cdf80e616a6fa31",
+    "proof/client-p384-blind-caller/evidence.json": "db8b4abd1ab243273fd38bbfffb127f5a90b568935792f48a1b28211a1783d1c",
+    "proof/client-p384-blind-growth/evidence.json": "aa74ef4c1893559fa6ca093a82ada2b17320fca246a5d528457f097acf694af0",
+    "proof/client-p384-blind-storage/evidence.json": "a2fda587a87c0d225223aa0d59402460882cdc93841e9cdc287023a3300f560d",
+    "proof/client-p384-context-pool/evidence.json": "0d6d4586db378f9237b0f2fb1e43115106d32cc91cdd98ee3b13324e6d05fffd",
+    "proof/client-p384-mont-context/evidence.json": "1187a0d2e075fc4c37a4db40f4e008284625ffbc6c0afee11e246ea314f48fd5",
+    "proof/client-p384-native-blinding/evidence.json": "9c7314c064a994fb770dbb5fb6260b7c72f1345b882aaff6e9f76c56d936159d",
+    "proof/client-p384-signature-input/evidence.json": "0e9163ccb4c4c55a6e8771cb1f2ba7b120f67184159596819bfb8207802ef70a",
+    "proof/p384-native-point-combination/evidence.json": "03532f0f970a57d8874d64e1c9f9df7b3cb19c8f5ac57452e1b3d8bda069ff40"
+  },
+  "premises": [
+    "successful preceding ordinary two-row batch of finite table points; canonical field and checked arithmetic contracts",
+    "exclusive valid context, balanced framed helpers, positive baseline pool use <= 2^32-5, frame depth <= 2^30-4",
+    "valid nonwrapping stack, separated owned coordinate and scratch storage; default normal allocation and framed releases",
+    "per needed 48-byte malloc: single-thread path with zero allocator lock, active non-singleton class-3 group, valid available slot and intact sentinel"
+  ],
+  "proves_operator_release": false,
+  "proves_unconditional_heap_availability": false,
+  "retained_pool": {
+    "0": {
+      "claims": 519,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 340
+    },
+    "1": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "10": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "11": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "12": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "13": {
+      "claims": 516,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 337
+    },
+    "14": {
+      "claims": 516,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 337
+    },
+    "15": {
+      "claims": 517,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 340
+    },
+    "2": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "3": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "4": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "5": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "6": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "7": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "8": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    },
+    "9": {
+      "claims": 511,
+      "reborrowed_relative_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 330
+    }
+  },
+  "schema": 1,
+  "semantic_controls": {
+    "drop_last_live_limb": "0x56c3a4",
+    "eleven_word_product": "satisfiable counterexample to strengthened storage claim",
+    "erase_reborrowed_capacity": "0x3a76f0",
+    "one_free_record": "satisfiable counterexample to strengthened storage claim",
+    "return_previous_slot": "0x5622fc",
+    "two_coordinates": "satisfiable counterexample to strengthened storage claim",
+    "uncleared_allocation_bit": "0x562124",
+    "wrong_generator_square_destination": "0x3d4bbc"
+  },
+  "source_flow": {
+    "batch": {
+      "1/1": {
+        "generator_index": 1,
+        "steps": 485,
+        "table_points": 2
+      },
+      "1/2": {
+        "generator_index": 1,
+        "steps": 669,
+        "table_points": 3
+      },
+      "1/3": {
+        "generator_index": 1,
+        "steps": 1037,
+        "table_points": 5
+      },
+      "1/4": {
+        "generator_index": 1,
+        "steps": 1773,
+        "table_points": 9
+      },
+      "2/1": {
+        "generator_index": 2,
+        "steps": 669,
+        "table_points": 3
+      },
+      "2/2": {
+        "generator_index": 2,
+        "steps": 853,
+        "table_points": 4
+      },
+      "2/3": {
+        "generator_index": 2,
+        "steps": 1221,
+        "table_points": 6
+      },
+      "2/4": {
+        "generator_index": 2,
+        "steps": 1957,
+        "table_points": 10
+      },
+      "3/1": {
+        "generator_index": 4,
+        "steps": 1037,
+        "table_points": 5
+      },
+      "3/2": {
+        "generator_index": 4,
+        "steps": 1221,
+        "table_points": 6
+      },
+      "3/3": {
+        "generator_index": 4,
+        "steps": 1589,
+        "table_points": 8
+      },
+      "3/4": {
+        "generator_index": 4,
+        "steps": 2325,
+        "table_points": 12
+      },
+      "4/1": {
+        "generator_index": 8,
+        "steps": 1773,
+        "table_points": 9
+      },
+      "4/2": {
+        "generator_index": 8,
+        "steps": 1957,
+        "table_points": 10
+      },
+      "4/3": {
+        "generator_index": 8,
+        "steps": 2325,
+        "table_points": 12
+      },
+      "4/4": {
+        "generator_index": 8,
+        "steps": 3061,
+        "table_points": 16
+      }
+    },
+    "generator": {
+      "Z_hex": "0x100000000ffffffffffffffff00000001",
+      "Z_top": 3,
+      "group_generator_offset": 8,
+      "point_Z_offset": 32
+    },
+    "tables": {
+      "1/1": [
+        1,
+        2
+      ],
+      "1/2": [
+        1,
+        3
+      ],
+      "1/3": [
+        1,
+        5
+      ],
+      "1/4": [
+        1,
+        9
+      ],
+      "2/1": [
+        2,
+        3
+      ],
+      "2/2": [
+        2,
+        4
+      ],
+      "2/3": [
+        2,
+        6
+      ],
+      "2/4": [
+        2,
+        10
+      ],
+      "3/1": [
+        4,
+        5
+      ],
+      "3/2": [
+        4,
+        6
+      ],
+      "3/3": [
+        4,
+        8
+      ],
+      "3/4": [
+        4,
+        12
+      ],
+      "4/1": [
+        8,
+        9
+      ],
+      "4/2": [
+        8,
+        10
+      ],
+      "4/3": [
+        8,
+        12
+      ],
+      "4/4": [
+        8,
+        16
+      ]
+    }
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "storage": {
+    "bytes_per_coordinate_request": 48,
+    "draw_destination_growth_requests": 0,
+    "maximum_coordinate_growth_requests": 3,
+    "maximum_post_draw_limb_bytes": 144,
+    "requests_equal_number_of_undersized_coordinates": true,
+    "warmed_record_words": [
+      6,
+      6,
+      12,
+      0
+    ],
+    "warmed_relative_frame_count": 3,
+    "warmed_relative_record_count": 4
+  },
+  "tools_sha256": {
+    "capstone": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

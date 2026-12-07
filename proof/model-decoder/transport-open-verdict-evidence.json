@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "proof_source_commit": "28826abd5f10d10a3fe8f82befff1e668da14376",
+  "theorem": "CANDIDATE_SNOW_TRANSPORT_OPEN_VERDICT",
+  "native_entry": "original detached Snow decrypt at 0xb446c0",
+  "native_end": "public caller RET",
+  "scope": "Arbitrary received tag, checked numerical match or mismatch, original register bank and public result. Initialized authenticator, fresh payload stream, copied ciphertext and public saves at the detached entry.",
+  "matching_case": "All output bytes equal RFC-decrypted plaintext, success and full length.",
+  "mismatch_case": "Output equals original ciphertext, public error detail 6.",
+  "kernel": "Both exports closed without hypotheses or free variables in a shared eight-class HOL kernel with checked axioms.",
+  "qualified_dependencies": {
+    "length_source_commit": "2e245585f5c4debd92388b264c01433f7131e83e",
+    "verified_input_count": 109,
+    "length_evidence_sha256": "94edd70e90c7a656689f63c16599431d0bb4b6c1e7f3c1e2086a43889888af97",
+    "12_export_log_sha256": "54b2307641827fb9344197064c702fea28c24eaf4808ab5a1646fa1f0408a2b8"
+  },
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "verdict_report_sha256": "b50d3346b8636d1bc5251247927c27be25d0f893fea330850699578414c9624d",
+      "accepted_and_altered_tag_vector_report_sha256": "7be615bf1138ef98ec8cd05481c3dbcd8db538c0f828c87e2d6ed5d140c8b363"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "verdict_report_sha256": "e72c154df35672a3fff99b331e105ee75119cfce254543cc739facd24710aebd",
+      "accepted_and_altered_tag_vector_report_sha256": "b52568a6bdebda8ad50c996b256ac2a5dbf045def2526e0af34cb34c586c34d8"
+    }
+  },
+  "common_results": {
+    "native_symbols": {
+      "aead_noise_decrypt": {
+        "pc": "0xb41eac",
+        "bytes": 1156,
+        "sha256": "431efcc60174969225608072b48d85bcc9218dfeac09e70c4d00ae03af42d207"
+      },
+      "aead_detached_decrypt": {
+        "pc": "0xb446c0",
+        "bytes": 964,
+        "sha256": "3e2a4245e0b67f3531371bb18cf39891304a465b0df0e14ba7b9103be865c88a"
+      },
+      "aead_stream_apply": {
+        "pc": "0xb44cd4",
+        "bytes": 908,
+        "sha256": "958b6357045f4c64624b53b93ab0009873ff5b3910d7c809fd2ce0e938f28288"
+      },
+      "aead_stream_drop": {
+        "pc": "0xb43d40",
+        "bytes": 264,
+        "sha256": "46cddd156a7938d6fb583fe4dd6160517ff721efa47e272655121c328e3d488c"
+      },
+      "chacha_block": {
+        "pc": "0xb44118",
+        "bytes": 576,
+        "sha256": "2e239bf89f6db39896fd7d6fe347adff33f4286b6f18c95f7f2c1cb3dc53eec8"
+      },
+      "chacha_apply": {
+        "pc": "0xb44358",
+        "bytes": 872,
+        "sha256": "e009a91482ca56fd355ee80d32b8065591b6f4d8d3f6967c37facb8fc8bac547"
+      },
+      "poly_block": {
+        "pc": "0xb45060",
+        "bytes": 292,
+        "sha256": "853b5584c763ee23260d1047dd2e3dbc2be8ad362502e3c5c8b28b38dfea68ae"
+      },
+      "poly_proc": {
+        "pc": "0xb451bc",
+        "bytes": 8,
+        "sha256": "8a4f7cbda0c1f67952658f138cc2c3be35ed8391d3577f49fa02735c6da26b81"
+      },
+      "poly_finalize": {
+        "pc": "0xb45184",
+        "bytes": 56,
+        "sha256": "6aff1e489c3f5111cc1f32006ddd75045ff36c036a37b9862b4e27897c717500"
+      },
+      "poly_final": {
+        "pc": "0xb451c4",
+        "bytes": 292,
+        "sha256": "7067c76063f061652389642fd4be93042d7fb9f116608e7a02589ad223e6a442"
+      },
+      "dalek_black_box": {
+        "pc": "0xb46528",
+        "bytes": 20,
+        "sha256": "ff526bddf26d2e61ad4732a8b26d51bc2f4af6c80fd7cf02a5ff42ddde3ae49a"
+      },
+      "memcpy": {
+        "pc": "0xb8d220",
+        "bytes": 396,
+        "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+      },
+      "memset": {
+        "pc": "0xb8d3b0",
+        "bytes": 260,
+        "sha256": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49"
+      }
+    },
+    "extension_lock_sha256": "4e855b59a5feede8a52664d6839a7c411aadf90ea72058cdc9be8eed0632fcd1",
+    "six_class_lock_sha256": "1cf2492aac98a14e1b7c6729b85a1fa7b70032870dac2ec2082ab03934117c73",
+    "matching_log_sha256": "54b2307641827fb9344197064c702fea28c24eaf4808ab5a1646fa1f0408a2b8",
+    "kernel_log_sha256": "8b8772929c5243b4877837556c2e75a2fe6be0bd8229086a375afcb94ee43e34",
+    "statements_sha256": {
+      "CANDIDATE_SNOW_TRANSPORT_OPEN_VERDICT": "d4113b0f65a186e9004337c54d8a74dda5c4f1de42b975a060e70906447da463",
+      "SNOW_TRANSPORT_VERDICT_GEOMETRY": "980e35fbac5885b715bed32c1d2cf60e3311b0af4776dd3c3d63a70cd426c5b7"
+    }
+  },
+  "independent_cumulative_execution": {
+    "matching_receipt": {
+      "start": "Only the pinned eight-class AArch64 model with the selected linked ELF slices. All stream-tail, ChaCha, numerical Poly1305, public-return dependencies and the added sources were executed in order.",
+      "prerequisite_log_sha256": "fe557bfd3c891699899db5bc3def6a6084c0d71ec522537e2bedd2ea7d67783f",
+      "exports_log_sha256": "7a1844c3d5a12e847b59b6a370167173e1cc7168fa1ab0173506b819f75218d9",
+      "all_statements_match": true
+    },
+    "unified_export_log_sha256": "5ec2ee458cec09933650d8733983e29f0ef626d36be774c824c6d719ee8368ce",
+    "all_statements_match": true
+  },
+  "verified_inputs": {
+    "experiments/static-sha256/check_snow_transport_verdict.py": "10269e2a593dc577f38f47b823d58895db51fe482d9d382e0456bc9d92ba6bbe",
+    "experiments/static-sha256/snow_transport_verdict.ml": "fbc1cf4a73fb0a760df64dc91bf92765436d8632e71589254411ecc754903db0",
+    "proof/model-decoder/check_transport_open_verdict.py": "d82a349aa3ef67915b087f01d40668010a533a8f9546278836d5a774caf99ae2",
+    "proof/model-decoder/snow-open-verdict-kernel.log.gz": "9c1c30c0aa576768568060014bcf348baefb26cd22313ae4def5e000ddba0fc9",
+    "proof/model-decoder/transport-open-length-evidence.json": "94edd70e90c7a656689f63c16599431d0bb4b6c1e7f3c1e2086a43889888af97"
+  }
+}

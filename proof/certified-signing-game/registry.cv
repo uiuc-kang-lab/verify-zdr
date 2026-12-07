@@ -1,0 +1,23 @@
+(* All original signing inputs, certificate and report alike, are in one table.
+   Each public verification takes an explicit claimed signer from its caller.
+   Registration is checked only after successful cryptographic verification. *)
+param Nkey,Nissue,Nverify.
+channel init,enroll,sign_raw,check_raw.
+table monitored(pkey).
+table history(pkey,bitstring).
+event missing_signed_input.
+query event(missing_signed_input) ==> false.
+process
+  in(init,()); new hk:hashkey; out(init,hk);
+  ((! Nkey in(enroll,()); new seed:keyseed; let signer=pkgen(seed) in
+       insert monitored(signer); out(enroll,signer);
+       ! Nissue in(sign_raw,raw:bitstring);
+         insert history(signer,raw);
+         let sig=issue(hk,seed,raw) in out(sign_raw,sig))
+   |(! Nverify in(check_raw,(claimed:pkey,raw0:bitstring,sig0:signature));
+       if check(H(hk,raw0),claimed,sig0) then
+         get monitored(=claimed) in
+           get history(=claimed,=raw0) in out(check_raw,true)
+           else event missing_signed_input; out(check_raw,true)
+         else out(check_raw,true)
+       else out(check_raw,false)))

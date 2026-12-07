@@ -1,0 +1,224 @@
+{
+  "acquisition_fixtures": [
+    "None cap=0 stop=0 attempts=0 authorize=0 issue=0",
+    "None cap=3 stop=129 attempts=1 authorize=1 issue=1",
+    "None cap=3 stop=128 attempts=2 authorize=2 issue=2",
+    "None cap=4 stop=0 attempts=3 authorize=3 issue=2",
+    "ContextSilent cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "ShortKey cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "LongKey cap=3 stop=0 attempts=1 authorize=0 issue=0",
+    "Unowned cap=3 stop=0 attempts=1 authorize=1 issue=0",
+    "NoDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "EmptyDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "HugeDocument cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "MaxDocument cap=1 stop=0 attempts=1 authorize=1 issue=1",
+    "ReadySilent cap=3 stop=0 attempts=1 authorize=1 issue=1",
+    "SwappedFrames cap=3 stop=0 attempts=1 authorize=1 issue=1"
+  ],
+  "controls": {
+    "discard_open_configuration": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_handoff::materializes"
+    },
+    "remove_issuer_rebate": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_handoff::exact"
+    },
+    "replace_retained_packet_words": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "acquired_issuer_handoff::acquire"
+    },
+    "reset_final_provider_state": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "acquired_issuer_handoff::provider_path"
+    },
+    "retain_secret_after_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "issuer_handoff::materializes"
+    },
+    "weaken_open_tie_check": {
+      "diagnostic": "assertion failed",
+      "theorem": "issuer_handoff_criterion::open_criterion"
+    }
+  },
+  "finite_cases": {
+    "checkpoint_without_phase_tag": {
+      "actual": 0,
+      "boundary_erased": 6,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 6,
+      "issuer_erased": 0,
+      "prefix_upper": 6,
+      "protected": 0,
+      "responses": 0,
+      "setup": 6
+    },
+    "empty_support": {
+      "actual": 0,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 0,
+      "issuer_erased": 0,
+      "prefix_upper": 0,
+      "protected": 0,
+      "responses": 0,
+      "setup": 0
+    },
+    "explicit_terminal_erases_residual": {
+      "actual": 0,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 6,
+      "issuer_erased": 0,
+      "prefix_upper": 0,
+      "protected": 0,
+      "responses": 0,
+      "setup": 0
+    },
+    "hidden_state_never_signalled": {
+      "actual": 0,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 6,
+      "issuer_erased": 0,
+      "prefix_upper": 6,
+      "protected": 6,
+      "responses": 0,
+      "setup": 0
+    },
+    "immediate_stop": {
+      "actual": 0,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 6,
+      "issuer_erased": 0,
+      "prefix_upper": 0,
+      "protected": 0,
+      "responses": 0,
+      "setup": 0
+    },
+    "inside_authorization": {
+      "actual": 0,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 6,
+      "issuer_erased": 6,
+      "prefix_upper": 0,
+      "protected": 0,
+      "responses": 6,
+      "setup": 0
+    },
+    "no_query_terminal_or_policy": {
+      "actual": 2,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 2,
+      "issuer_erased": 0,
+      "prefix_upper": 2,
+      "protected": 0,
+      "responses": 0,
+      "setup": 2
+    },
+    "one_sided_open_fibres": {
+      "actual": 72,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 0,
+      "denominator": 144,
+      "issuer_erased": 0,
+      "prefix_upper": 72,
+      "protected": 0,
+      "responses": 0,
+      "setup": 72
+    },
+    "same_logs_different_sealed_state": {
+      "actual": 6,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 6,
+      "denominator": 6,
+      "issuer_erased": 0,
+      "prefix_upper": 6,
+      "protected": 6,
+      "responses": 0,
+      "setup": 0
+    },
+    "seed_correlated_with_residual": {
+      "actual": 4,
+      "boundary_erased": 0,
+      "claims": 0,
+      "continuation": 4,
+      "denominator": 4,
+      "issuer_erased": 0,
+      "prefix_upper": 4,
+      "protected": 4,
+      "responses": 0,
+      "setup": 0
+    }
+  },
+  "identities": {
+    "actual": "claims + responses - issuer_erased + setup + continuation - boundary_erased",
+    "before_suffix": "claims + responses - issuer_erased + setup + protected",
+    "fair_guess_denominator": "2 * left_weight * right_weight",
+    "normalization": "left_weight * right_weight"
+  },
+  "inputs_sha256": {
+    "proof/application-issuance-refinement/vectors.rs": "31d6ad11323d20aad742d72f494e0236a4711cb46e1b3519c00579e46630e63d",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "proof/stopped-issuer-handoff/README.md": "e54655ff0d7e45d3147ef24401a7ee8d9fff78ab7c355650351b957da83d6829",
+    "proof/stopped-issuer-handoff/acquired.rs": "82526a7732d54f66606169abf03847cb73472cfab7b7c5fb01bd338d92d8e687",
+    "proof/stopped-issuer-handoff/finite.py": "5eb304d809375f87318f5acab65ca9922efd81847d321b8b30658ff944b004ca",
+    "proof/stopped-issuer-handoff/handoff.rs": "0b3962311af45251e650e40f19afa6d45f98ec6c5b5f94ed92cdcf0e421d9a21",
+    "proof/stopped-issuer-handoff/replay.py": "dd57d9bc4623a16d1407f7a3af6c6a11d45be0b420b904efedfb26de0ee07f70",
+    "proof/stopped-issuer-handoff/stage_handoff.py": "f7d31fb55f0944cf5b93cb7bc3378d60a9f0ac4126f9b11ccd679f08f47b11a4",
+    "proof/stopped-issuer-handoff/vectors.py": "61ec145149c0b05f279678fa47c2d5c05329579c1a091028fd1ef2800de5449f"
+  },
+  "parents_sha256": {
+    "proof/causal-issuer-sampler/evidence.json": "184f6981225f5b0d727b610473eced861fac9a2ab956ee2b03adf67b24e399cd",
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929"
+  },
+  "scope": {
+    "aws_authorization": null,
+    "deployment_joint_laws": null,
+    "handoff_domain": "nonempty Ready prefix at Limit or Policy",
+    "pre_stop_state_revealed": false,
+    "sampler_tail": "same finite tape; exposed seed may correlate with the protected configuration",
+    "wall_clock_leakage": null
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "source_revision": "45c0ba1684260642d3f49c54a75e8a73d280546a",
+  "staged_sha256": {
+    "acquired.rs": "82526a7732d54f66606169abf03847cb73472cfab7b7c5fb01bd338d92d8e687",
+    "bound.rs": "fc8bbefd3fa0e0710bb428bc6b413fcc97211dcad92416166c1a157802319276",
+    "handoff.rs": "0b3962311af45251e650e40f19afa6d45f98ec6c5b5f94ed92cdcf0e421d9a21",
+    "header_public_groups.rs": "7366f1cc675f2cc8f4db07a718f844874efde30d297b706af96db04759c94a68",
+    "stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075"
+  },
+  "strict_join": 738,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

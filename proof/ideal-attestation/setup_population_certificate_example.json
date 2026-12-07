@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "limit": 1,
+  "strict": false,
+  "suffix_bits": 1,
+  "left": [
+    {"weight":1,"attempts":["ready"],"end":"Limit","history":["ready"],"handoff":true,"residual":{"snapshot":{"epoch":1},"challenger":"g0","words":[8,2]}},
+    {"weight":1,"attempts":["ready"],"end":"Limit","history":["ready"],"handoff":true,"residual":{"snapshot":{"epoch":1},"challenger":"g1","words":[8,2]}},
+    {"weight":1,"attempts":["ready"],"end":"Limit","history":["ready"],"handoff":true,"residual":{"snapshot":{"epoch":1},"challenger":"g2","words":[8,2]}},
+    {"weight":1,"attempts":["stopped"],"end":"Terminal","history":["stopped"],"handoff":false,"residual":{"snapshot":{"epoch":1},"challenger":"g3","words":[8]}}
+  ],
+  "right": [
+    {"weight":2,"attempts":["ready"],"end":"Limit","history":["ready"],"handoff":true,"residual":{"snapshot":{"epoch":1},"challenger":"g1","words":[8,2]}},
+    {"weight":2,"attempts":["stopped"],"end":"Terminal","history":["stopped"],"handoff":false,"residual":{"snapshot":{"epoch":1},"challenger":"g4","words":[8]}}
+  ]
+}

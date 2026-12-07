@@ -1,0 +1,41 @@
+            if matches!(schedule, Schedule::Round | Schedule::RoundRequestFlush | Schedule::RoundResponseFlush
+                | Schedule::RoundClientFlush | Schedule::RoundWithheldReceipt)
+            {
+                let start = Rc::new(RefCell::new(Vec::new()));
+                let request = Rc::new(RefCell::new(Vec::new()));
+                let response = Rc::new(RefCell::new(Vec::new()));
+                let receipt = Rc::new(RefCell::new(Vec::new()));
+                let end = Rc::new(RefCell::new(Vec::new()));
+                let mut send = Connected::new(&start, &request);
+                let mut service = Connected::new(&request, &response);
+                let mut receive = Connected::new(&response, &receipt);
+                let mut ack = Connected::new(&receipt, &end);
+                send.fail_flush = schedule == Schedule::RoundRequestFlush;
+                service.fail_flush = schedule == Schedule::RoundResponseFlush;
+                receive.fail_flush = schedule == Schedule::RoundClientFlush;
+                if schedule == Schedule::RoundWithheldReceipt {
+                    ack.read_limit = 3;
+                }
+                let result = separate_record_origin::returned_round::<_, _, _, ReceiptHash, _, _, _, _>(
+                    client, certified, 0, ID, BODY, &mut send, &mut service, &mut receive, &mut ack);
+                assert_eq!(calls.get(), 1);
+                assert_eq!(result.output.is_some(), !send.fail_flush && !receive.fail_flush);
+                assert_eq!(result.service_ack, (!service.fail_flush).then_some(!send.fail_flush && ack.read_limit != 3));
+                if let Some((label, record)) = result.output {
+                    assert_eq!((label.client, label.attempt), (0, 0));
+                    assert_eq!(record, [&[2u8][..], &ID, b"\0done"].concat());
+                }
+                assert_eq!(service.pos, request.borrow().len());
+                assert!(!response.borrow().is_empty());
+                if !send.fail_flush {
+                    assert_eq!(receive.pos, response.borrow().len());
+                    assert_eq!(&*receipt.borrow(), &frame(&Sha256::digest(&response.borrow()[4..])));
+                }
+                if service.fail_flush {
+                    assert_eq!(ack.pos, 0);
+                }
+                if schedule == Schedule::RoundWithheldReceipt {
+                    assert_eq!(ack.pos, 3);
+                }
+                return frames;
+            }

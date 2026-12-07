@@ -1,0 +1,136 @@
+{
+  "article_sha256": {
+    "check.py": "a973785b4271b7f47e38716498cbfedb5608093b8caa20de936316724f1b346d",
+    "packet_cut.py": "e04697789aa781a0b2ba60e8e5ced417c2e93231b1c2baf9f5dab2222cea7069"
+  },
+  "controls": [
+    "omit_tail_link",
+    "reverse_minimum",
+    "ignore_packet_cursor",
+    "omit_cursor_store",
+    "leave_exhausted_head",
+    "return_zero_after_copy"
+  ],
+  "kernel_banner": "4.14.256-209.484.amzn2.aarch64",
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "linkage": {
+    "data_packet_op": 5,
+    "has_data_call": "0x6f5dfc",
+    "local_receive_shutdown_before_has_data": "0x6f5d50",
+    "peer_shutdown_when_no_data": "0x6f5e18",
+    "recvmsg_dequeue_call": "0x6f5f08",
+    "symbols": {
+      "__vsock_core_init": "0x6f7180",
+      "_copy_to_iter": "0x3a2d24",
+      "virtio_transport_recv_pkt": "0x6fa600",
+      "virtio_transport_stream_dequeue": "0x6fab10",
+      "virtio_transport_stream_has_data": "0x6f9aa0",
+      "virtio_vsock_init": "0x92e410",
+      "vsock_stream_recvmsg": "0x6f5c84"
+    },
+    "transport_table": "0x9e4030"
+  },
+  "native": {
+    "append": [
+      {
+        "instructions": 19,
+        "queue_shape": "empty"
+      },
+      {
+        "instructions": 19,
+        "queue_shape": "one"
+      },
+      {
+        "instructions": 19,
+        "queue_shape": "many"
+      }
+    ],
+    "dequeue": [
+      {
+        "instructions": 67,
+        "next": "queue_empty",
+        "packet_residual_compared_to_requested_residual": "less",
+        "singleton": true
+      },
+      {
+        "instructions": 67,
+        "next": "next_queued_head",
+        "packet_residual_compared_to_requested_residual": "less",
+        "singleton": false
+      },
+      {
+        "instructions": 65,
+        "next": "read_demand_filled_head_removed",
+        "packet_residual_compared_to_requested_residual": "equal",
+        "singleton": true
+      },
+      {
+        "instructions": 65,
+        "next": "read_demand_filled_head_removed",
+        "packet_residual_compared_to_requested_residual": "equal",
+        "singleton": false
+      },
+      {
+        "instructions": 42,
+        "next": "read_demand_filled_head_retained",
+        "packet_residual_compared_to_requested_residual": "more",
+        "singleton": true
+      },
+      {
+        "instructions": 42,
+        "next": "read_demand_filled_head_retained",
+        "packet_residual_compared_to_requested_residual": "more",
+        "singleton": false
+      }
+    ],
+    "entry_instructions": 46,
+    "terminal_return_instructions": 34
+  },
+  "parents_sha256": {
+    "proof/guest-worker-exit-mm/evidence.json": "486504612744cd1441451ba01b48ecb4ac4834a3531d25c90e16c3682030acb9",
+    "proof/guest-worker-present-pte/evidence.json": "8404c15f4dec467b0a7b577015cb83a7966d23de79b0a3cdd6b246832647c68d"
+  },
+  "profiles": {
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "schema": "guest-vsock-dequeue-v1",
+  "scope": {
+    "assumes_successful_copy_to_iter": true,
+    "assumes_valid_stable_objects_and_ordinary_locks": true,
+    "client_tcp_kernel_covered": false,
+    "copy_and_link_validation_helpers_inlined": false,
+    "empty_backlog_forces_eof": false,
+    "positive_demand_limit": 2147483647,
+    "production_segmentation_law": null,
+    "receiver_local_guest_queue_only": true,
+    "sender_commit_equals_receiver_backlog": false
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/guest-worker-exit-mm/image.py": "04c812c1c045f3ec0bc0a556323fdeb147bcf74364538d83ff7b02899be6e058",
+    "proof/guest-worker-present-pte/page.py": "ba288e34ba4088d9877c7d6c30410fb7b246875b95691e154fb0ccbf056a1430"
+  },
+  "solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "source_sha256": {
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  },
+  "transport": {
+    "crate_sha256": "9b7d4dba01e366e2ffbdf0700b1876f747c548db72dced534de41c54945c0148",
+    "guest_read_flags": 0,
+    "lib_rs_sha256": "d85b4d4013e1db41c7d23d95248604f8957d4d648768eca0d0028c533a0a28b3",
+    "version": "0.5.5"
+  }
+}

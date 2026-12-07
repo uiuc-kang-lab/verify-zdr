@@ -1,0 +1,21 @@
+pub(super) fn to_receipt<'b>(
+    ledger: &mut OldHub<'b>,
+    service: &application_scheduler::private_ports::ServicePort<'b>,
+    slot: usize,
+) -> (Vec<u8>, Vec<u8>) {
+    let request = write_all_legacy(ledger, slot, Side::Client);
+    flush_legacy(ledger, slot, Side::Client);
+    read_all_legacy(ledger, slot, Side::Server, &request);
+    ledger.serve(service, ReleaseMode::Record);
+    let response = write_all_legacy(ledger, slot, Side::Server);
+    flush_legacy(ledger, slot, Side::Server);
+    read_all_legacy(ledger, slot, Side::Client, &response);
+    mixed_receipt::receipt_origin::finish(ledger, slot);
+    (request, response)
+}
+pub(super) fn server_receipt(ledger: &mut OldHub<'_>, slot: usize, bytes: &[u8]) {
+    read_all_legacy(ledger, slot, Side::Server, bytes);
+    let (out, work) = ledger.public(slot).wire(Side::Server, Event::Dispatch);
+    assert!(matches!(out, Outcome::Applied(true)));
+    assert!(work.unwrap().compared);
+}

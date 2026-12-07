@@ -1,0 +1,115 @@
+{
+  "inference_baseline": "f05ddb2910ca0e7d35e239b47ee99373cbaa653f",
+  "host": "macOS-26.6.2-arm64-arm-64bit",
+  "rust": "1.100.0",
+  "rust_tests": {
+    "native_passed": 79,
+    "additional_real_model_test_passed": 1,
+    "hardware_tests": 0,
+    "linux_only_nsm_and_vendor_tests": "compiled for ARM64 and x86-64 musl; not executed on macOS"
+  },
+  "real_model_encrypted_session": {
+    "passed": true,
+    "success_reference_exact": true,
+    "cancelled_response_empty": true,
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "fixture": "What is 2 + 2?",
+    "max_new_tokens": 8,
+    "expected_response": "2 + 2 = 4.",
+    "fixture_note": "Original cloud-evicted BF16 file timed out before inference. Regenerated an identical local fixture losslessly from the validated FP32 file; both input and output hashes checked; targeted rerun passed."
+  },
+  "python_packaging_launcher_tests": {
+    "passed": 3,
+    "aws_calls": "mocked only"
+  },
+  "rustfmt": "passed for changed ordinary Rust source; Verus macro source verified separately",
+  "shell_syntax": "passed",
+  "clippy": "not installed; not run",
+  "static_linux_artifacts": {
+    "aarch64/nitro-service": {
+      "sha256": "115ca96453e59e781dd26f107ce31c56d3cef5cc83e9b56ab309294144cd6df1",
+      "bytes": 9411192,
+      "static_elf_checked": true
+    },
+    "aarch64/nitro-relay": {
+      "sha256": "67502526f76031d864f723fdc976106c64ed506d38b1d6fe825b628e6e91b9a8",
+      "bytes": 691000,
+      "static_elf_checked": true
+    },
+    "x86_64/nitro-service": {
+      "sha256": "371bd75e590a552b21ce588854b46260f3df667a34e00bbec0e77ee833ee7e69",
+      "bytes": 9434440,
+      "static_elf_checked": true
+    },
+    "x86_64/nitro-relay": {
+      "sha256": "b612ce9802d1a569fd7afa7adef9290506cc2213030ea3fd8e5d74f9685d1691",
+      "bytes": 662480,
+      "static_elf_checked": true
+    }
+  },
+  "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+  "hardware_validation": "pending: genuine NSM evidence and strict certificate compatibility; vsock/EIF; kernel/bootstrap no-restart; normal/error/cancel/abort/poweroff; peak memory and physical isolation",
+  "validated_at_utc": "2026-11-26T21:36:03.072302+00:00",
+  "service_base_commit": "329416e6427773ec62ec35da84b3518a4740e711",
+  "formal_boundary_proof": {
+    "verus": "0.2026.11.22.1ce6a59",
+    "verified_obligations": 20,
+    "no_cheating": true,
+    "mutated_implementations_rejected_by_failed_proofs": 17,
+    "contract": "tee/boundary/PROOF.md",
+    "scope": "Actual local runtime gates, parsers, prefix selection, binding encoder and public digest equality; not crypto, full adapter/inference composition or hardware guarantees."
+  },
+  "runtime_source_sha256": {
+    "Cargo.lock": "636c653c5776257ff4ddee3908077556b2b3c25c1ce7233d045c9031af7473e2",
+    "Cargo.toml": "799004e80afc2621ba4ea1a3bfc77dd5b5426efaf9afb56c24b170e9cda7fc03",
+    "scripts/bootstrap.sh": "fa7c704686620e8854739855b8d163cccb1803d3405a1c1102028bebbad28beb",
+    "src/cache.rs": "de8f0570605ad7afccde9e90589f96593a54fbc06b145be6c41c6acadba0f6cb",
+    "src/decoder.rs": "1cec787c0458819894bdc9b622c6387dd0de720ce85306d188d5ab5fa60e5809",
+    "src/float_bits.rs": "8197e3d98c4b62d1ff3cbe98e37b486b7bee12f7bd2c684b816d6387308019d8",
+    "src/generation.rs": "fcfe450e63e182de052a8c4ea4982aaac7bdf9f448145acedcb275648a6b4a9c",
+    "src/kernels.rs": "54641cfb04022852a5e9a27c96d87dd34eb41dad0594417abd4d64a165948379",
+    "src/layered_cache.rs": "c6ac50d788280e5c921e886e68335db80b0631bcec2b2b92809cf8b53649bc9b",
+    "src/layout.rs": "3540b893318488c2f6732b61d21d9d2b95eeeef93273446d6a837102641ddfae",
+    "src/lib.rs": "48d778bd97c45e36972187012a2435fd36eca4218deddbea84541aff80bb209c",
+    "src/qwen3.rs": "3dfabfd28188ec49ccb6c13a33c9dc32a44a3fb4190d635c1f0ef2d33948254f",
+    "src/request_isolation.rs": "d9a233d30ac4058e83a80abd80654769772c07373a5ce04cf1f7c5b8b812ff76",
+    "src/session.rs": "5201eb7d9693fcc429f6436ecb1e0783e9877557d2e91584353ccf47f02de568",
+    "src/text.rs": "317002729571ca0ad24c11b56ab287a8542af10a7e291e4f589d48a29f0c845b",
+    "src/tokenizer.rs": "e0c5e8e964e5eddeb404ed00cb62b97657c2b0f83a3318cf373327fde5b449c1",
+    "src/weights.rs": "2bda144a75933d098612f4a806a0272200ec2e5108d3e63ff085c4734b6b3dc5",
+    "tee/Cargo.lock": "0bd938aafb7208c611e332fc00631855c1d3d61cd9e29b8a5ad2751aedcbc17e",
+    "tee/Cargo.toml": "09aee636e36068a36bfe5d7593c694ea5b6090daa26514a2341ab286dd816cdb",
+    "tee/boundary/Cargo.toml": "1e6a64f2e94294cec9f838cf2fef8f9fd8a081d0cf23136c3257fce33ad5ae38",
+    "tee/boundary/src/lib.rs": "62d8eba09614f3d88e6a696ef820f9a5bb7863d216f70ceeb2e1860348b6d614",
+    "tee/boundary/src/records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "tee/boundary/tests/runtime.rs": "740bde1327d13f10ea7653fbf27bcd744a80da7cfe1927479485629018c22849",
+    "tee/nitro/Cargo.toml": "eeedb6954182469f0bb392c4678ce332f5a75a1fff8fcd05ad4598d76d44e441",
+    "tee/nitro/src/bin/client.rs": "95d5f194004cb7fe5a0ad95467caa83a27ec1b011cde1b43387fad478b4645ba",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd",
+    "tee/nitro/src/bin/service.rs": "04d923b7dc1bc06e82d4344187992f93b01063e427b17f4fd67bebe82be74a8a",
+    "tee/nitro/src/config.rs": "e6ccad0942219fdf46760607dcadbce03055bf31d2dd7c7343ab605ec2bbd56d",
+    "tee/nitro/src/inference.rs": "c1ce86b8e4ac05da52ea15513cab2c97de729620ba2d3d6ce546d4ebfbf18a4b",
+    "tee/nitro/src/lib.rs": "e909cd3e6eb29ed77cd770d6c36a4ee62a4573c622206935ce03a04cd71a86dd",
+    "tee/nitro/src/nsm.rs": "c27ca7864a3969e4496575437693cc22267bd4102e86874536a3f651913b478f",
+    "tee/nitro/src/protocol.rs": "e0a8b7970db07b16d94ae5252c512cfce147e93af64b6870c6d963f6012da2d9",
+    "tee/nitro/src/verify.rs": "850dc0a4bc5c47bac5cc9bab143bfac5b0520e6e4bfb9c6a689ff2ca14bce822",
+    "tee/nitro/tests/session.rs": "b8cd6d83b7b7b127d4dd39ef7da9bdec562fce440b3b983b67a359e2138e6b21",
+    "tee/src/artifacts.rs": "9940d3f58881048395ad51cd10b4cbbb5588641a269cd6c699c8bd9862bfb74f",
+    "tee/src/channel.rs": "6b0d47d840e4e3a645292b997c392db309d1bf1b5344920471d9188e0a3cbd69",
+    "tee/src/lib.rs": "27cee77939247fa4136b14d072edea3d4c18778edde793d018775541ef51d644",
+    "tee/src/memory.rs": "350a1e96e878f9b01d390e4eaac69b95baa8c14e57eb576234302be5e81f96a8",
+    "tee/src/policy.rs": "c3eddab6816b51024bce88860dfe928cb2ef1b86cc82aa34a51f54a5b75ca1fe",
+    "tee/src/wire.rs": "0e3a6d5d6e99c11310d190c0f296a93d3d5896daf2f4148f4ab78d7e156dc1f4",
+    "tee/tests/channel.rs": "80a2698fa9989a38c0f21aaafb291c01c0892938d09f2593dea68342b481f8ff",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/Cargo.toml": "56f48491cfda43eb4ca2c8dcf56087125e9061ebdd9c2ed62903165c17d3e793",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/api/mod.rs": "f189980f7c858bb6db294f631da86bb8fbabf2473bcb140af362ba0066e989a0",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/driver/mod.rs": "5ae78019f309b0ca7c1472d12f21943271a6caad91f5e8ddc8e4c4e40dcdbaa6",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/lib.rs": "b90f8b5628b348b7f67cdfcec2fc209ad5500062bb6b7323c19319199a24b4eb"
+  },
+  "validation_log_sha256": {
+    "zdr-tee-security-check.log": "99766941834fc549f03a9e39ae07273841c1fe4d008b8a56e6bbd7c98cffa9e0",
+    "zdr-tee-real-model.log": "2f314c5948450cb1d9459db7889de859de7dc20b474c4f6c7408c0820195d27e",
+    "zdr-tee-aarch64-unknown-linux-musl.log": "d366da46bf5305c569fda81716eb6c2128032d9a8012ed8984a84902a7f2a909",
+    "zdr-tee-x86_64-unknown-linux-musl.log": "2bd19e20bfb29b4c7172169714e1863a62db63f3b9b5098f2137bc8e4dcda382"
+  }
+}

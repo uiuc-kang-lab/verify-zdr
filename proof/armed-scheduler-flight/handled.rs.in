@@ -1,0 +1,6 @@
+/// The selected handler saw the decrypted request and the admitted request limit.
+pub open spec fn handled<H:confined_boundary::composition::Handler>(before:H,after:H,req:Seq<u8>,resp:Seq<u8>,q:u32,r:u32)->bool {
+    &&& confined_boundary::records::request_valid(req,q as usize)
+    &&& exists|p:crate::owned_records::Produced<H>| p.before()==before && p.bytes()==resp
+        && p.valid(req,r) && after.calls()==before.calls().push((req.skip(9),p.output(),p.completion()))
+}

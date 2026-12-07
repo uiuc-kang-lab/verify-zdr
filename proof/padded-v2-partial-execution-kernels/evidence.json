@@ -1,0 +1,68 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-execution-kernel-graph/check.py": "530e3c878241667c323208510db1bf4d2bc2345d41d48f9ae52c47269ab11818",
+    "proof/padded-v2-execution-kernel-graph/evidence.json": "18c2d8b7c78431155f451b7b8fe10987bee634806db1d0a1b778d1a9b8a01a0b",
+    "proof/padded-v2-execution-kernel-graph/graph.rs": "3c69265f87cd4c1754d6e645b556cec6ceeb96a1a2c799935aed10502091435e",
+    "proof/padded-v2-execution-law-transfer/check.py": "d15c5d6cfdefa4ec8fa81a27e3025cdb4eba100d3270766cc944659006010188",
+    "proof/padded-v2-execution-law-transfer/evidence.json": "c206a40744dda9113008be91d85aca3fb32177340ec961f41825b8710fc6b671",
+    "proof/padded-v2-execution-law-transfer/transfer.rs": "584ed02cf73dec293652e8c9545209a26cf0cf9692128d815a4bbba421a67561",
+    "proof/padded-v2-partial-execution-kernels/check.py": "31e40d75f6235e7c196aa013d5a10e80e10e271acfe9773cb8cc0e297790111e",
+    "proof/padded-v2-partial-execution-kernels/partial.rs": "79b740c01b8a71d4bb55f9ec1bc97b7aec247104b4714fb7f4d5ff89f3c8039e",
+    "proof/padded-v2-serial-release-bound/execution_law_transfer.py": "3df44ddaca610acd2d3e26bb61cc51f0f71c644b32cc49254d9de07e269c3650",
+    "proof/padded-v2-serial-release-bound/kernel_graph.py": "92d6638280545c6ecc68433fe86cf96e213e0b8dfee3ca61cd1b3e65f754a07b",
+    "proof/padded-v2-serial-release-bound/partial_kernel_graph.py": "14e978da49405978c897183285cabf294d1732f37f02eee3cf35564c77b34b51",
+    "proof/padded-v2-serial-release-bound/test_execution_law_transfer.py": "8119a4e7932d7eebeb74389db0a61988de2119aface797a433159a27eb55a135",
+    "proof/padded-v2-serial-release-bound/test_kernel_graph.py": "8c128ede4eed42c5e0529a19b81733c9958b58570ddf09e7fdfaba712f471718",
+    "proof/padded-v2-serial-release-bound/test_partial_kernel_graph.py": "351f2546c49e4ef84d248c83f62db0d4e949498478e2896b5b89d35d4eca3671",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "overcredit_the_larger_lower_bound",
+      "target": "residual_masses"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "mark_the_uncertified_product_as_matched",
+      "target": "tensor_valid"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "omit_residual_normalization",
+      "target": "exact_coupling"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "drop_credit_when_residual_is_zero",
+      "target": "exact_coupling"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 92
+}

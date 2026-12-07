@@ -1,0 +1,18 @@
+# One addressed prompt acceptance bit
+
+The V2 prompt completion notice contains the original session ordinal and one bit. On an ordinary trusted completion, the publisher exposes true for a formed request and false for any rejection. Both variants keep their private payload with the client. When processing is pending, the controller waits and leaves its request selection available. Once processing completes, the selected session can take its one positive request attempt or its one negative disposition. Duplicate completions stay silent and a repeated selection cannot spend the request again. The controller and publisher each use an indexed slot lookup. [V2 permission](../../assurance/security-experiment-v2.md#prompt-acceptance) · [Checked controller and publisher](gate.rs)
+
+For every finite reached prefix, the public controller reproduces the protected request choices, including prefixes that end before completion or before selection. An address identifies one enrollment for the life of the slot. A completion or selection on another session leaves this slot untouched. The checked counts show at most one completion notice and one request decision per session over the entire prefix. Two independent private environments give the same request decisions whenever their permitted addressed inputs agree. The projection of a completion depends only on its address and result bit, including when the formed request contents or rejection reasons differ. The proof models a cut with no notice as an inert input to the controller. [Stopped-prefix and counting theorems](gate.rs)
+
+At an original honest stock request cut, the application adapter supplies the exact move selected by the protected packet machine. The selected action must route to the same addressed request, on a registered honest session with its request phase and one-use gate open. The trusted notice must be available in the permitted view by that decision, and the source must retain the original formed input or have no packet operand on rejection. Under the original aligned channel and physical-transition conditions, the joined theorem proves equality of the full successor application state. A public routing decline or a corrupt-client operation follows its existing path. This removes the need to assume a separate match on the presence bit at the qualified request cut. [Application join](application.rs) · [Original request-presence test](../padded-request-presence-test/README.md)
+
+The selected x86 instruction checks identify the three ordinary refusal edges and the successful formation edge before the TCP request call. Release use requires a trusted event delivery mechanism that reports exactly the addressed bit at the checked cut and a session binding that carries the formed operand into the original request action. The staged adapter consumes a projection of the available trusted notices. The retained native client evidence establishes the event sites. Packet cryptography, write and partial-read timing, and the remaining source-to-deployment laws still enter the full application comparison. [Native prompt completion cuts](../padded-x86-nitro/README.md#prompt-acceptance-completion-cuts)
+
+Replay from the pinned proof environment. The second command verifies the publisher, controller and stopped-prefix theorem in isolation. The shared V2 runner also performs the full application replay.
+
+~~~sh
+python3 -B proof/padded-prompt-acceptance/check.py
+python3 -B proof/padded-prompt-acceptance/check.py --gate-only
+~~~
+
+[Checker and negative controls](check.py) · [Strict verification receipt](evidence.json) · [V2 replay with shared imports](../check-padded-v2-frontier.py)

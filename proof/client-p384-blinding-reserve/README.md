@@ -1,0 +1,32 @@
+# Workspace established before P-384 coordinate blinding
+
+In the selected ARM64 signature verifier, successful normalization of the two wNAF tables supplies the scratch storage required for coordinate blinding. After the first table point has been copied, the draw destination already has six limbs. Following a retained nonzero draw, only the copied point’s X, Y and Z can need limb growth. Each undersized coordinate requests exactly 48 bytes once. The sum of these requests is at most 144 bytes.
+
+The six field calls complete and preserve the group point if the three coordinate buffers already have six limbs, or if each needed replacement has an available slot satisfying the concrete allocator conditions below. This discharges the separate field-success assumption under those conditions. A failed range call preserves the point without entering the six field calls. [Original blinding return paths](../client-p384-point-blind/README.md) · [Private draw](../client-p384-native-blinding/README.md) · [Evidence](evidence.json)
+
+## Where the storage comes from
+
+1. The original named-group constructor, group duplicate and group attached to the key all store the standard generator with unit Z. The canonical Montgomery representation of one has three words. Across all 16 window pairs, the first entry in the second table is physically written by copying that generator. Its index in the contiguous array passed to batch normalization is 1, 2, 4 or 8, depending on the public-key window. [Generator and table cuts](flow.py)
+2. The selected batch routine holds two scratch records. In the reverse pass its successful field multiplication at `0x3d49f0` reserves six words in the second record. It writes the selected generator’s reciprocal into the generator’s Z. The native top correction reduces its six raw field words to three, and the successful coordinate copy preserves that top. The original final square at `0x3d4bc8` takes the three-word path. It reserves six words in the first batch record, borrows the next two records, grows the product scratch to twelve words when needed, and uses two additional frame-index entries. Native table and batch replays track field operations through all 16 window pairs. Independent nonzero field factors stand for the other Z values. The selected finite, nonidentity bases have prime order, so all their positive odd multiples used in these tables are finite. The earlier batch theorem also establishes the reciprocal list for arbitrary input lists. [Batch proof](../client-p384-batch-affine/README.md) · [Finite odd multiples](../client-p384-blind-caller/README.md)
+3. The remaining batch helpers retain the scratch backing under their ordinary storage contracts. The native empty-accumulator paths call no context-taking helper between successful normalization and the first copied point’s blinding. Both SMT solvers check the actual batch release and subsequent reuse of the same four records at every pool-block offset. They check the frame, cursor, capacities and backing addresses. The first two records become λ and the blinding temporary. The third supplies the product, and the fourth may be borrowed by the short square. [Context execution](slots.py) · [Native field growth and retention](../client-p384-blind-growth/README.md)
+4. Across all reviewed field widths, each output needs six words and each product workspace needs at most twelve. An additional native replay puts the reverse multiplication’s output in a separate record from both inputs. The budget proof composes all width choices across the six operations. It derives exactly one growth per originally undersized point coordinate. The RNG still requests its own 48-byte temporary per attempt. Those temporary allocations precede the six field operations. [Resource composition](budget.py)
+
+## When a required coordinate allocation succeeds
+
+For each of the at most three replacement requests, the real ordinary OpenSSL zero allocator reaches musl `malloc(48)`. A sufficient state is single-threaded allocator mode, a zero allocator lock and a valid active ordinary non-singleton size-class-three group with a nonempty availability mask. Its selected slot is within the group, owned by the allocator, disjoint from live storage, and has the intact end marker required by musl. The linked allocator takes its first available slot, produces its aligned 48-byte payload and clears exactly that bit. The symbolic checks cover all 32 possible selected bit positions, both old-header branches and both offset-rotation branches. They check every native memory operand and the actual metadata writes. The zero allocator initializes all 48 bytes. The original `memcpy` preserves every old live limb, including the maximum five-word case. These checks use ordinary allocation, valid memory and framed release of old owned storage. [Allocator and copy proof](heap.py)
+
+This is a per-request heap condition. An intervening release can change the active allocator group. The proof does not require allocating three buffers in advance. The earlier native field computations retain their valid modulus, coordinate, ABI, exclusive-context and memory-framing conditions. Baseline pool use is positive and at most `2^32−5`, and baseline frame depth is at most `2^30−4`. Valid stack space, correct earlier arithmetic, earlier successful batch setup, RNG availability for scaling, and deployment remain qualified. Other allocator states may also succeed.
+
+For all six public archive signature invocations on each of QEMU Cortex-A53 and Max, the observer tracked the same two batch temporaries into the blinder and the two additional records into the generator’s short square. Every observed blinder made one 48-byte coordinate growth request. The observed allocations took the checked existing-slot path and each invocation reached the final unit-Z flag store. These observations use the original client load segments and ordinary RNG. [Native replay](observations.py)
+
+## Replay
+
+Use the pinned project Triton, Capstone, Z3, LLVM, AArch64-capable Clang, Rust LLD and QEMU. A scratch directory holds the linked public fixture and temporary traces.
+
+```sh
+python -B proof/client-p384-blinding-reserve/check.py --check \
+    --elf "$TRUSTED_CLIENT" --z3 "$Z3" --clang "$CLANG" \
+    --lld "$LLD" --qemu "$QEMU_AARCH64" --work "$PROOF_SCRATCH"
+```
+
+The optional `--source` selects a full source tree for a sparse checkout. The negative controls change only copied proof inputs. [Replay driver](check.py)

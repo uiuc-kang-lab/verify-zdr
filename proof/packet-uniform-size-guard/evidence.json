@@ -1,0 +1,140 @@
+{
+  "cv_controls": [
+    "reverse_hidden_branches",
+    "cross_request_dummy"
+  ],
+  "fixture": {
+    "arms": {
+      "false": {
+        "first_cut": 2,
+        "guard_votes": 8,
+        "ordinary_votes": 10,
+        "total": 11
+      },
+      "true": {
+        "first_cut": 7,
+        "guard_votes": 3,
+        "ordinary_votes": 10,
+        "total": 11
+      }
+    },
+    "limit_controls_per_arm": 12,
+    "ordinary_registered_sends": [
+      [
+        "c_N_init_send_config",
+        17,
+        false
+      ],
+      [
+        "c_N_resp_send_config",
+        10,
+        false
+      ]
+    ],
+    "tight": {
+      "false": {
+        "first_cut": 0,
+        "guard_votes": 0,
+        "ordinary_votes": 0,
+        "total": 9
+      },
+      "true": {
+        "first_cut": 5,
+        "guard_votes": 0,
+        "ordinary_votes": 5,
+        "total": 9
+      }
+    }
+  },
+  "inputs_sha256": {
+    "proof/packet-uniform-size-guard/README.md": "49532259cfb4bde81a08eb1150795c0801df4302721f829060cfe71fdebb9b8c",
+    "proof/packet-uniform-size-guard/check.py": "f2dedab3128b0ed2467617b56f4ddfb65bf5f207c3bc265ce7f77386c0136808",
+    "proof/packet-uniform-size-guard/guard.rs": "3167dbbac1d792eee803afacccee2bc5d1570b02eee79a5111159f31ad72bd51",
+    "proof/packet-uniform-size-guard/lengths.rs": "a984b0aeb781001b1d103fbfd7241ab65776ee1116d0806b08ca9f86e1cfe824",
+    "proof/packet-uniform-size-guard/prefix.rs": "e24587655c8df03c1fadae3e24a4a56750745ade014c2ceb1a60b414f382c06e",
+    "proof/packet-uniform-size-guard/projection.rs": "5d3a35c3cd7d98abb77187144adf6ae4d228f35cedbac809b7667accbd7f40cd",
+    "proof/packet-uniform-size-guard/source_join.rs": "2858107f29a4c5086d118b49df0516c12027f8e9cd50edc9199d0fcace1521eb",
+    "proof/packet-uniform-size-guard/stage_guard.py": "7254ad2f57bf68457aa10deabedf3eefae6cb3812ee3ccf8d8b4cd153bbe764c",
+    "proof/packet-uniform-size-guard/vectors.rs": "dd36f07265c16bf59aa3e5ce70ed4be3211d9d8bd30ec19ef25fa2b3c881ed90"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/packet-blind-work/evidence.json": "afc6910112d7648e58a4ea80b6b72a0ee5ed48139715c6adfa7bf92b74cfaf53",
+    "proof/packet-exposed-integrity/evidence.json": "8ead72efe1ccc38d692d5cb4cfe035c02305a015b964c9802baade553efa564b"
+  },
+  "ranges": {
+    "first_payload": [
+      16,
+      16
+    ],
+    "request_open": [
+      25,
+      16417
+    ],
+    "request_send": [
+      9,
+      16401
+    ],
+    "response_open": [
+      26,
+      61466
+    ],
+    "response_send": [
+      10,
+      61450
+    ],
+    "second_payload": [
+      16,
+      16
+    ]
+  },
+  "schema": "packet-uniform-size-guard-v1",
+  "scope": {
+    "arbitrary_original_cut_masses": null,
+    "caller_runtime_and_original_block_advantages": null,
+    "deployment_workload_or_advantage": null,
+    "guard_is_common_and_online": true,
+    "one_middle_packet_term": true,
+    "one_refusal_charge_per_original_execution": true,
+    "original_ineligible_refusals_preserved": true,
+    "reads_payload_contents_for_gate": false,
+    "source_association_is_per_wire": true
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "source_envelope": {
+    "computational_weights": [
+      4,
+      4,
+      4,
+      6
+    ],
+    "denominator": 81129638414606681695789005144064,
+    "ideal_upper": "9771/5070602400912917605986812821504",
+    "weighted_ideal_units": 156336
+  },
+  "strict": {
+    "gate": 73,
+    "source": 237
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_intermediate_games": [
+    78,
+    85,
+    90,
+    114
+  ],
+  "verus_controls": [
+    "crossed_response_send_cap",
+    "cut_unavailable_size_miss",
+    "discard_original_refusal_mass",
+    "drop_silent_policy_feedback",
+    "lose_native_send_occurrence",
+    "shorten_dummy_representation",
+    "unguarded_request_send"
+  ]
+}

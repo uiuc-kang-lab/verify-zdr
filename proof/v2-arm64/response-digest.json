@@ -1,0 +1,1748 @@
+{
+  "checker_sha256": "d5f212e05f9093176a1ef3d9f867cd4aea6b4b9d3d0a604f920a0f1a598414a2",
+  "client_sha256": "bd93ed4e2708748e61ffcb55ec767df8a203c7a731226e7c3b6e0ca2abd061fa",
+  "imported_hol_statement_sha256": {
+    "CANDIDATE_MEMCPY_BOUNDED_COPY": "a443e8608cf8ed171cec3f0d2398ed2ea25faf835d03734834fbd85e57d02b3a",
+    "CANDIDATE_MEMSET_BOUNDED_ZERO": "321a7a7d5a07efee95fd67571f02e3be7df9372939a998b22ae18bc8eade7a54",
+    "CANDIDATE_SHA256_COMPRESS_BLOCKS": "02563790383b5e16b28b1b9ff88ff25568c2f191c48c02b97b18c7c97bda68d4",
+    "OWNED_DIGEST_RETURN": "d09c17919c5ef42b461b3a55fa80b5a98746202463db624edc7a905e5fcc236c",
+    "SHA256_DIGEST_VALUE": "c4e5c360fcce466d03fc2020b0c88bb7b04312379af1efa46559aeefa310ebab",
+    "SHA256_MESSAGE_PADDED_RESULT": "5c2dc28b1b525435788169a76d524c3c54b601eb2b07dbf0e678bd2434875a2b"
+  },
+  "input_lengths": {
+    "distinct": 61441,
+    "max": 61466,
+    "min": 26
+  },
+  "native_helpers": {
+    "compress256": {
+      "bytes": 7880,
+      "revised_pc": "0x51a1fc",
+      "sha256": "d20b6bb68c9d8fb02239c918f129026030f1f729d450e7ba674bb6340a40aa7e"
+    },
+    "memcpy": {
+      "bytes": 396,
+      "revised_pc": "0x56c310",
+      "sha256": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    },
+    "memset": {
+      "bytes": 260,
+      "revised_pc": "0x56c4a0",
+      "sha256": "2a52240d821daa128ae5807efe5c891560354e39f06b1b92d992e229112cbe49"
+    }
+  },
+  "partitions": [
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 123,
+      "prefix": false,
+      "remainder": 26,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 124,
+      "prefix": false,
+      "remainder": 27,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 125,
+      "prefix": false,
+      "remainder": 28,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 126,
+      "prefix": false,
+      "remainder": 29,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 127,
+      "prefix": false,
+      "remainder": 30,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 128,
+      "prefix": false,
+      "remainder": 31,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 129,
+      "prefix": false,
+      "remainder": 32,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 130,
+      "prefix": false,
+      "remainder": 33,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 131,
+      "prefix": false,
+      "remainder": 34,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 132,
+      "prefix": false,
+      "remainder": 35,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 133,
+      "prefix": false,
+      "remainder": 36,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 134,
+      "prefix": false,
+      "remainder": 37,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 135,
+      "prefix": false,
+      "remainder": 38,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 136,
+      "prefix": false,
+      "remainder": 39,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 137,
+      "prefix": false,
+      "remainder": 40,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 138,
+      "prefix": false,
+      "remainder": 41,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 139,
+      "prefix": false,
+      "remainder": 42,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 140,
+      "prefix": false,
+      "remainder": 43,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 141,
+      "prefix": false,
+      "remainder": 44,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 142,
+      "prefix": false,
+      "remainder": 45,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 143,
+      "prefix": false,
+      "remainder": 46,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 144,
+      "prefix": false,
+      "remainder": 47,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 145,
+      "prefix": false,
+      "remainder": 48,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 146,
+      "prefix": false,
+      "remainder": 49,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 147,
+      "prefix": false,
+      "remainder": 50,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 148,
+      "prefix": false,
+      "remainder": 51,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 149,
+      "prefix": false,
+      "remainder": 52,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 150,
+      "prefix": false,
+      "remainder": 53,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 151,
+      "prefix": false,
+      "remainder": 54,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "b56c689bb899ab1da46630f596a79d1138b50fc0dd1d930c94ca43c626212486",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 71,
+      "obligations": 152,
+      "prefix": false,
+      "remainder": 55,
+      "unsat_batches": {
+        "Bitwuzla": 6,
+        "Z3": 6
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 190,
+      "prefix": false,
+      "remainder": 56,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 191,
+      "prefix": false,
+      "remainder": 57,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 192,
+      "prefix": false,
+      "remainder": 58,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 193,
+      "prefix": false,
+      "remainder": 59,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 194,
+      "prefix": false,
+      "remainder": 60,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 195,
+      "prefix": false,
+      "remainder": 61,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "039af76c69e52c71cb4339088e27dd2725c4c13d13b3830951a0cd84e19d4043",
+      "calls": [
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 79,
+      "obligations": 196,
+      "prefix": false,
+      "remainder": 62,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "992914427259e28713eb6ebd6d88f640768812966970381a175ae5c700dde375",
+      "calls": [
+        "copy_suffix",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 72,
+      "obligations": 193,
+      "prefix": false,
+      "remainder": 63,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 134,
+      "prefix": true,
+      "remainder": 0,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 135,
+      "prefix": true,
+      "remainder": 1,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 136,
+      "prefix": true,
+      "remainder": 2,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 137,
+      "prefix": true,
+      "remainder": 3,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 138,
+      "prefix": true,
+      "remainder": 4,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 139,
+      "prefix": true,
+      "remainder": 5,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 140,
+      "prefix": true,
+      "remainder": 6,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 141,
+      "prefix": true,
+      "remainder": 7,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 142,
+      "prefix": true,
+      "remainder": 8,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 143,
+      "prefix": true,
+      "remainder": 9,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 144,
+      "prefix": true,
+      "remainder": 10,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 145,
+      "prefix": true,
+      "remainder": 11,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 146,
+      "prefix": true,
+      "remainder": 12,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 147,
+      "prefix": true,
+      "remainder": 13,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 148,
+      "prefix": true,
+      "remainder": 14,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 149,
+      "prefix": true,
+      "remainder": 15,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 150,
+      "prefix": true,
+      "remainder": 16,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 151,
+      "prefix": true,
+      "remainder": 17,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 152,
+      "prefix": true,
+      "remainder": 18,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 153,
+      "prefix": true,
+      "remainder": 19,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 154,
+      "prefix": true,
+      "remainder": 20,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 155,
+      "prefix": true,
+      "remainder": 21,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 156,
+      "prefix": true,
+      "remainder": 22,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 157,
+      "prefix": true,
+      "remainder": 23,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 158,
+      "prefix": true,
+      "remainder": 24,
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 159,
+      "prefix": true,
+      "remainder": 25,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 160,
+      "prefix": true,
+      "remainder": 26,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 161,
+      "prefix": true,
+      "remainder": 27,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 162,
+      "prefix": true,
+      "remainder": 28,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 163,
+      "prefix": true,
+      "remainder": 29,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 164,
+      "prefix": true,
+      "remainder": 30,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 165,
+      "prefix": true,
+      "remainder": 31,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 166,
+      "prefix": true,
+      "remainder": 32,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 167,
+      "prefix": true,
+      "remainder": 33,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 168,
+      "prefix": true,
+      "remainder": 34,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 169,
+      "prefix": true,
+      "remainder": 35,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 170,
+      "prefix": true,
+      "remainder": 36,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 171,
+      "prefix": true,
+      "remainder": 37,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 172,
+      "prefix": true,
+      "remainder": 38,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 173,
+      "prefix": true,
+      "remainder": 39,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 174,
+      "prefix": true,
+      "remainder": 40,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 175,
+      "prefix": true,
+      "remainder": 41,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 176,
+      "prefix": true,
+      "remainder": 42,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 177,
+      "prefix": true,
+      "remainder": 43,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 178,
+      "prefix": true,
+      "remainder": 44,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 179,
+      "prefix": true,
+      "remainder": 45,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 180,
+      "prefix": true,
+      "remainder": 46,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 181,
+      "prefix": true,
+      "remainder": 47,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 182,
+      "prefix": true,
+      "remainder": 48,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 183,
+      "prefix": true,
+      "remainder": 49,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 184,
+      "prefix": true,
+      "remainder": 50,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 185,
+      "prefix": true,
+      "remainder": 51,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 186,
+      "prefix": true,
+      "remainder": 52,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 187,
+      "prefix": true,
+      "remainder": 53,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 188,
+      "prefix": true,
+      "remainder": 54,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "cff81f224498bcc460de68dc47ccae5b981b24e02e8f69d2baeb77f60412dfb2",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "last_padding_block"
+      ],
+      "instructions": 77,
+      "obligations": 189,
+      "prefix": true,
+      "remainder": 55,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 227,
+      "prefix": true,
+      "remainder": 56,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 228,
+      "prefix": true,
+      "remainder": 57,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 229,
+      "prefix": true,
+      "remainder": 58,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 230,
+      "prefix": true,
+      "remainder": 59,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 231,
+      "prefix": true,
+      "remainder": 60,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 232,
+      "prefix": true,
+      "remainder": 61,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "edeed20e960950750606f42ecf5381f1f1b8b6c6077713d12947ea0a0d307e73",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "zero_after_marker",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 85,
+      "obligations": 233,
+      "prefix": true,
+      "remainder": 62,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    },
+    {
+      "address_and_instruction_sha256": "6c7d650d48cec83f4b2a76ab84ddae1021125b47905e89f230bc6a44d7381a26",
+      "calls": [
+        "full_blocks",
+        "copy_suffix",
+        "first_padding_block",
+        "last_padding_block"
+      ],
+      "instructions": 78,
+      "obligations": 230,
+      "prefix": true,
+      "remainder": 63,
+      "unsat_batches": {
+        "Bitwuzla": 8,
+        "Z3": 8
+      }
+    }
+  ],
+  "stock_digest_sha256": "924e20a68823777872e8d881a3bdb5b458c4996539fb43ce633e935b803edb55",
+  "wrapper_sha256": "e13548bc20179fe040e210171c4ff06b029be7224770b9c1d56426758e852deb"
+}

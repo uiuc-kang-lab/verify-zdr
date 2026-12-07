@@ -1,0 +1,44 @@
+{
+  "proof_source_commit": "648f121759b30f2a68dfcbf696bc95233cceeb4a",
+  "strict_source_replay": {
+    "strict": "verification results:: 287 verified, 0 errors",
+    "sequence_theorem": "prefix_replay",
+    "semantic_controls": [
+      "reuse the first token",
+      "discard the previous raw cache",
+      "report the first logits again"
+    ],
+    "hashes": {
+      "src/generation_verified.rs": "76b4040982252f2efacb8058afe95c5f0e1b9dca3b68b7c28c9f385dfc2d7849",
+      "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+      "src/decoder_cache.rs": "29d34a1c2b40c78ea45252ffbefa96015673b862e259293bac1eab842bf2742a",
+      "proof/model-decoder/decoder_composition.rs": "f12a90c8dd53d60630e8d56305b9eb66591ac410cdd1d668ba459bc8adff9b6b",
+      "proof/model-decoder/decoder_sequence.rs": "595ca25c1e8e96a83a369224c4c663ba1e70a6cea9781760278be7d8bc23b474"
+    }
+  },
+  "source_receipt_sha256": "aafd88422f3d17e5bfec15cce5f3544828c09fa62aa89aab6c79389f2ae181ef",
+  "checked_files_sha256": {
+    "src/generation_verified.rs": "76b4040982252f2efacb8058afe95c5f0e1b9dca3b68b7c28c9f385dfc2d7849",
+    "src/decoder_model.rs": "49b5de63157d5de8675b2b8f1c4e76458d7c6c01d3773d52778f0df6b0a708ff",
+    "src/decoder_cache.rs": "29d34a1c2b40c78ea45252ffbefa96015673b862e259293bac1eab842bf2742a",
+    "proof/model-decoder/decoder_composition.rs": "f12a90c8dd53d60630e8d56305b9eb66591ac410cdd1d668ba459bc8adff9b6b",
+    "proof/model-decoder/decoder_sequence.rs": "595ca25c1e8e96a83a369224c4c663ba1e70a6cea9781760278be7d8bc23b474",
+    "proof/model-decoder/check_decoder_sequence.py": "4c365e7681a0c451f904c49a34710000d92301f34d7fd4aee35bc8a3a435f7a3"
+  },
+  "one_step_record_sha256": "bc8325196c89ed396f3f5a45ca666c456adf64109011604a701fdef68ecfc8a6",
+  "physical_prefix_preserved": true,
+  "selected_service_elf_sha256": [
+    "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+    "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+  ],
+  "maximum_successful_calls": 2048,
+  "minimum_successful_calls_for_logit_claim": 1,
+  "finite_token_domain": [
+    0,
+    151935
+  ],
+  "source_specification": "generation_verified::replay",
+  "native_one_step_basis": "decoder_composition::successful_decoder",
+  "generation_loop_proved_here": false,
+  "whole_application": false
+}

@@ -1,0 +1,13 @@
+impl<'run> SourceSeat<'run> {
+    pub fn matches_opened<S:server::Primitives,H:Handler>(&self,o:&SourceOffered<'run,S,H>)->(ok:bool)
+        ensures ok==(self.address()==o.address()),
+    {
+        self.ctx==o.ctx && self.label.client==o.offer.label.client && self.label.attempt==o.offer.label.attempt
+    }
+    pub fn matches_pending<S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler>(
+        &self,p:&SourceSecond<'run,S,K,H>)->(ok:bool)
+        ensures ok==(self.address()==(p.address().0,p.worker().who())),
+    {
+        self.ctx==p.ctx && self.label.client==p.pending.worker.label.client && self.label.attempt==p.pending.worker.label.attempt
+    }
+}

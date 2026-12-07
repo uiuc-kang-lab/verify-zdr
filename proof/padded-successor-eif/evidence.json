@@ -1,0 +1,82 @@
+{
+  "unsigned_eif": {
+    "bytes": 1213874632,
+    "sha256": "13ce6236b320537a09692b9f157e71deb950c7c1a4a663ebb34e88c13c7e197d"
+  },
+  "verification": {
+    "version": 4,
+    "architecture": "aarch64",
+    "sections": 5,
+    "ramdisks": 2,
+    "crc32": "bfc10299",
+    "measurements": {
+      "PCR0": "a27f39c3af36cb4b3786756c9aa7112595ea0f3d38240e6c56e6c03c171404945bf1da234443db8a8dc19b04d809eb3a",
+      "PCR1": "a69e4ceb3c6e64451b0fc9af5e5cf679eb77425a2e285f3161984edc78c5f1cd8edfdd14632a42917836de9c2fbefc7a",
+      "PCR2": "1d6130cf95035225da721edfda7f085d45ffab2cff17fac6689ce6c98387616ba8dd883e6a27a5cd978fb1de74b67caf"
+    },
+    "bootstrap_components": {
+      "kernel": {
+        "bytes": 10547712,
+        "sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9"
+      },
+      "cmdline": {
+        "bytes": 84,
+        "sha256": "b2863fac918fe57e9083ef434e8ac09a01ab97673f3d14c0afc1c017758ceb44"
+      },
+      "init": {
+        "bytes": 737336,
+        "sha256": "a056a462b30ff749e536e4ec5846388a4048abf10c65d4623333d52c8f724c88"
+      },
+      "nsm.ko": {
+        "bytes": 22904,
+        "sha256": "86154e77eeeea24b7835787ea0b0bc20758293703ffca15f346bf78b5788ef7b"
+      }
+    },
+    "customer_ramdisk_files": {
+      "rootfs/service": {
+        "bytes": 10451648,
+        "sha256": "b200063f434a9eef2ecd32ea1501d155d26c2beaa57f830451ff653ef6220e18"
+      },
+      "rootfs/model.bf16": {
+        "bytes": 1192099840,
+        "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+      },
+      "rootfs/deployment.json": {
+        "bytes": 315,
+        "sha256": "5307da36b4c4dfa924d56bfbbf978b5fbac8aa16546c5cd65db0cbf3d99a6c1c"
+      },
+      "rootfs/MODEL-LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "cmd": {
+        "bytes": 9,
+        "sha256": "0ba104fedf265609e6c4b386c2fbf85d06adc39d08684b7334bc09f396c92ec2"
+      },
+      "env": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "inventory": [
+    {
+      "dev": "directory",
+      "init": "file",
+      "nsm.ko": "file"
+    },
+    {
+      "rootfs": "directory",
+      "rootfs/service": "file",
+      "rootfs/model.bf16": "file",
+      "rootfs/deployment.json": "file",
+      "rootfs/MODEL-LICENSE": "file",
+      "cmd": "file",
+      "env": "file"
+    }
+  ],
+  "rejected": [
+    "embedded length differs: rootfs/service",
+    "embedded length differs: init"
+  ]
+}

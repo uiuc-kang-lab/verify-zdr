@@ -1,0 +1,18 @@
+                let mut v2_host = ShortHost::default();
+                let mut original_host = ShortHost::default();
+                let probe = Command { wire_v2: true, wire_old: true, private_v2: true, private_old: true };
+                let result = owner.step(token, &mut cuts, &mut app, &mut v2_host,
+                    &mut ledger, &mut original_host, probe).expect("the two authenticated sessions are live");
+                assert!(!result.client && result.record.is_none());
+                let observed = if early == Some(First::Original) {
+                    assert!(result.v2.is_none() && v2_host.writes.is_empty());
+                    assert_eq!(original_host.writes, [(socket,4,2)]);
+                    result.old
+                } else {
+                    assert!(result.old.is_none() && original_host.writes.is_empty());
+                    assert_eq!(v2_host.writes, [(socket,4,2)]);
+                    result.v2
+                };
+                assert_eq!(transferred(observed, socket, 4, 2), [0,0]);
+                assert!(v2_host.flushes.is_empty() && original_host.flushes.is_empty());
+                return;

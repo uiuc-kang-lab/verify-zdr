@@ -1,0 +1,385 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "curve_comparison_return": {
+    "-6": 0,
+    "-5": 0,
+    "-4": 0,
+    "-3": 0,
+    "-2": 0,
+    "-1": 0,
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "decoded_program": {
+    "compare": [
+      "v4",
+      "v3"
+    ],
+    "coordinates": [
+      "x",
+      "y",
+      "one"
+    ],
+    "field_operations": 5,
+    "status": 1,
+    "steps": [
+      [
+        "mul",
+        "x",
+        "x"
+      ],
+      [
+        "add",
+        "v0",
+        "a"
+      ],
+      [
+        "mul",
+        "v1",
+        "x"
+      ],
+      [
+        "add",
+        "v2",
+        "b"
+      ],
+      [
+        "mul",
+        "y",
+        "y"
+      ]
+    ],
+    "unit_flag": 1
+  },
+  "decoder_library_sha256": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+  "field_reduction": {
+    "distinct_addresses": 648,
+    "entry": "BN_nnmod",
+    "first_materialized_objects": 5,
+    "modulus": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+    "result": "normalized nonnegative x mod p; unchanged for x<p",
+    "symbolic_input_classes": 9
+  },
+  "hol": {
+    "article_sha256": "d090e60b9d175c6f6fabb997a8d0da8989715a65f1b55a095cd74e23cbb149f2",
+    "closed": [
+      "SETTER_DECODED_GATE",
+      "SETTER_UNIT_PROJECTION",
+      "SETTER_ENCODED_EQUALITY",
+      "SETTER_MONT_ADD",
+      "SETTER_SELECTED_P384"
+    ],
+    "source_files": 2201
+  },
+  "inputs_sha256": {
+    "Cargo.lock": "636c653c5776257ff4ddee3908077556b2b3c25c1ce7233d045c9031af7473e2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-p384-mont-context/binding_context.py": "955e1999f0fa24c25410efa63ad7fd418c9938be10b46a4641ef8bd3627b4f3c",
+    "proof/client-p384-mont-context/linked_context.py": "d80ae6e92066b2560ad3989f51c4f95778ce0ddb46146879c14c5ec04510c39b",
+    "proof/client-p384-mont-encode/check_encode.py": "5a5f46f1b3358596e50168d76d47a48a848782c3c33d0c22620a308445fc4038",
+    "proof/client-p384-mont-encode/encode.py": "fee8392040ebf8ae65a2e5a3c31f38a68eebae56bab2e71a2d9c84137d68216e",
+    "proof/client-p384-point-blind/trace.py": "767b9ce64561fabb0473786a35ef8434da6e31cf54de3e9f3e7efbaa1e71ccf1",
+    "proof/client-p384-point-double/algebra.py": "b1582ea19c64ca84ffb785444925bd6b4cfb9bd8dbe9fa542ed9b5c1f2476f96",
+    "proof/client-p384-products/check_products.py": "1d2cc766bc0eaed494c3748cf45d703456f44da61419de46c909b61eeffdfe14",
+    "proof/client-p384-products/layout.py": "9a785e74d16b76468df0ba3750ae9a4b9e1a220c0eb656e8b438d475a4c6e4d7",
+    "proof/client-p384-products/words.py": "45d6d3054a3c71f2ddb93afbde3653dd465ce36f0300142d4295e84c4edbc6af",
+    "proof/client-p384-remainder/machine.py": "b21838fea1e540bf02988bd847b0d7b94fc24ce2331ec93a2d462696318496c6",
+    "proof/client-p384-remainder/proof.py": "93259e4ab0f8a5b07c2b8aadc84616ad80d498517020ac0cc0c655d1a9f88be6",
+    "proof/client-p384-uncompressed-set/check.py": "79f97e0b21db62d009e59909209c4941814754d33a59ee1c9bcb1626e65a66a6",
+    "proof/client-p384-uncompressed-set/geometry.py": "6b9efc78e6ebbc7aa18cbac8dd4cd4226e9586505843b8b13775d067aca99438",
+    "proof/client-p384-uncompressed-set/oncurve.ml": "e76798ea4974f266855d487c2b537b38f205817faaf444f1b1fd5e8a0755e41b",
+    "proof/client-p384-uncompressed-set/physical.py": "f2347bf7dc2b80a0f96ca9d0502494926b33bcc0894e2c5915badbada02a162f",
+    "proof/client-p384-uncompressed-set/public.c": "c8f92346b9712ce206cb535edd0c7a590615d046135f098d64b5325f89a8038c",
+    "proof/client-p384-uncompressed-set/public_replay.py": "66a54eb24417140b9dc08ad2065cb3b9babbda8a2db4c5d8c0e78464344b82df",
+    "proof/client-p384-uncompressed-set/reduction.py": "df3476605539aef7d6dbaf043d39c5d6f6cc9a05509c3fb35b1489f069d3c34a",
+    "proof/client-p384-uncompressed-set/setter.py": "b1c8e27b236ad072013966b92b21b3eae62a752fadb65d66681a54e511d48fb0",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/scalars.py": "ae19b94877c33cd8ee9707bfa0ca7fa392a7cbb0f851ca84f0e314a80a804e91",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "linked_symbols": {
+    "BN_CTX_end": [
+      "0x3a2f38",
+      140,
+      "3ee5ef1c980efcdccfad2e32b88111e46794d2aa5d3d7b1b4309d548521bd56b"
+    ],
+    "BN_CTX_free": [
+      "0x3a2c8c",
+      400,
+      "083e70fc9b74cc402fa18a304043cb80c0f6c33482ecc17554edc05945d7fec9"
+    ],
+    "BN_CTX_get": [
+      "0x3a2fc4",
+      776,
+      "6db801630d30e2d850a12fd22694c0828c7fa98d7a20632d96b8028a886ab274"
+    ],
+    "BN_CTX_start": [
+      "0x3a2e1c",
+      284,
+      "eb4b65406fac030e417b62f3a40e4a433cbcef8299c84e19aaf7e95358d6001b"
+    ],
+    "BN_copy": [
+      "0x3a679c",
+      156,
+      "26e81606e53aa8b1442eeb4281f6d0ba262ca226efddad717620ec6c2a4409b9"
+    ],
+    "BN_is_one": [
+      "0x3a7730",
+      52,
+      "d390d1ba0d1bede7ac0c4fb5af000b933491d3ef93fbafdc475575612c5fdd02"
+    ],
+    "BN_is_zero": [
+      "0x3a63a4",
+      16,
+      "fbb102f23d1513ee8968ebd59306b620102436acbff06cbdf8e4a299ccce7794"
+    ],
+    "BN_mod_add_quick": [
+      "0x3a7c80",
+      52,
+      "0d7c0d177430f1091d1727510791b95679c13c4655d309f9581c23cf49706d47"
+    ],
+    "BN_mod_mul_montgomery": [
+      "0x3a8270",
+      48,
+      "9fbc351eadc8fa4146cce1420e33dbddd05b25e7ec9e29c0f9db6459a6868651"
+    ],
+    "BN_nnmod": [
+      "0x3a7950",
+      188,
+      "80e9b52491eb1c663c2b303b34c03a8b2ad647533af7761e7e2e4bade8101f74"
+    ],
+    "BN_to_montgomery": [
+      "0x3a7844",
+      12,
+      "97e2185734fc396c688076474ccceebfbe3009e2612a070515d15f09dbe964aa"
+    ],
+    "BN_ucmp": [
+      "0x3a6fec",
+      204,
+      "e2dd57409f58d76c9d1eaaf046e0255181a08be198db05e8147b011f3556ec98"
+    ],
+    "BN_value_one": [
+      "0x3a61a0",
+      12,
+      "9363dececeeb115b8ca30f01ba022a9f9a10a071454092ea658f518a373e2df3"
+    ],
+    "EC_POINT_is_at_infinity": [
+      "0x3c7698",
+      164,
+      "df935ac3e79f245b21f471643a79d69e49d5c7ad945d08455fd6b3b894fad63a"
+    ],
+    "EC_POINT_is_on_curve": [
+      "0x3c74cc",
+      164,
+      "96de148e5a00060f86dd3b16e381f8d9809b10547df2479ecdc2f5c5262b9b37"
+    ],
+    "EC_POINT_set_Jprojective_coordinates_GFp": [
+      "0x3c734c",
+      168,
+      "122d4dda838d04418eff3cb8fe28a1b7bdc622aee10e724dd71a6265926e0bd8"
+    ],
+    "EC_POINT_set_affine_coordinates": [
+      "0x3c73f4",
+      216,
+      "eb11f7ec503b71a351a1fe7aa757a6a5e87519d492f9910fb6fa5a4367e56835"
+    ],
+    "ERR_new": [
+      "0x3e9cec",
+      244,
+      "29181ccb08782bbe9e80d122dbc1d6d09f3cd6de516349da211ac287b5b5d88f"
+    ],
+    "ERR_set_debug": [
+      "0x3e9de0",
+      256,
+      "ce8131c91e9336e3224d625daac02493152e6edd81aba0c988ac7a0c54a6691b"
+    ],
+    "ERR_set_error": [
+      "0x3e9ee0",
+      108,
+      "d0b667c0c44b233868a9d9411238a36073f5403cc938e170558ae090a7b8cdd8"
+    ],
+    "ossl_ec_GFp_mont_field_encode": [
+      "0x3cca54",
+      88,
+      "b1db0186ed9d5dcaf936922226ddfd0c80e487f0fa492e3082be7441343132b2"
+    ],
+    "ossl_ec_GFp_mont_field_mul": [
+      "0x3cc888",
+      92,
+      "213e21ff7ca9b504bcee6ded2d5bb41924e4c34555e28a92ebd1e03d337e3d25"
+    ],
+    "ossl_ec_GFp_mont_field_set_to_one": [
+      "0x3ccb04",
+      100,
+      "299794ceb86e0b391f9358a517b115efd0226159acb84bc3f9219d5effe1d819"
+    ],
+    "ossl_ec_GFp_mont_field_sqr": [
+      "0x3cc8e4",
+      88,
+      "8de840380a9363311258a159d8fbcdc1cb44dc905eeb1caef5135a03a8958631"
+    ],
+    "ossl_ec_GFp_simple_is_at_infinity": [
+      "0x3d419c",
+      8,
+      "8d57b612a22adf64ed364bb3de4523a9e9aa7d8b45f1127a0e5c18126e2fc469"
+    ],
+    "ossl_ec_GFp_simple_is_on_curve": [
+      "0x3d41a4",
+      664,
+      "e2115d455e5dcc12acc61a95cdd9030f9de28b9f2354832e321678c33b2fa4df"
+    ],
+    "ossl_ec_GFp_simple_oct2point": [
+      "0x3d0e50",
+      772,
+      "b1007ea63be0a87239577096fe6d5fe1042c418cfeba7cff34e0922882c58e51"
+    ],
+    "ossl_ec_GFp_simple_point_set_affine_coordinates": [
+      "0x3d3474",
+      168,
+      "320cf24fd375fafdae9ea9d1302665908c893db52ec9b0190fb03865d37a5db1"
+    ],
+    "ossl_ec_GFp_simple_set_Jprojective_coordinates_GFp": [
+      "0x3d5b90",
+      376,
+      "f6a23df798160d96d68246ee392da67ac0f630fbba64a7664b4542b6805c0be2"
+    ]
+  },
+  "method_slots": {
+    "120": [
+      "ossl_ec_GFp_simple_point_set_affine_coordinates",
+      "0x3d3474"
+    ],
+    "184": [
+      "ossl_ec_GFp_simple_is_at_infinity",
+      "0x3d419c"
+    ],
+    "192": [
+      "ossl_ec_GFp_simple_is_on_curve",
+      "0x3d41a4"
+    ],
+    "248": [
+      "ossl_ec_GFp_mont_field_mul",
+      "0x3cc888"
+    ],
+    "256": [
+      "ossl_ec_GFp_mont_field_sqr",
+      "0x3cc8e4"
+    ],
+    "280": [
+      "ossl_ec_GFp_mont_field_encode",
+      "0x3cca54"
+    ],
+    "296": [
+      "ossl_ec_GFp_mont_field_set_to_one",
+      "0x3ccb04"
+    ]
+  },
+  "native": {
+    "cases_per_profile": 10,
+    "ordinary_points": [
+      "SEC2 generator",
+      "negative generator",
+      "zero X",
+      "upper X",
+      "archived public key 0",
+      "archived public key 1",
+      "archived public key 2",
+      "archived public key 3",
+      "archived public key 4",
+      "archived public key 5"
+    ],
+    "profiles": [
+      "max",
+      "cortex-a53"
+    ],
+    "public_output_sha256": "ee373e02db243e0adfe0ee7be65a61778531a9b31cc6bf0c814759bbd0e95b45"
+  },
+  "native_group_shapes": {
+    "duplicated": {
+      "distinct_coordinates": 3,
+      "group_field_tops": {
+        "64": 6,
+        "96": 6,
+        "104": 6,
+        "128": 3
+      },
+      "native_field_and_montgomery_prime_equal": true,
+      "new_point_curve_name": 715
+    },
+    "key_attached": {
+      "distinct_coordinates": 3,
+      "group_field_tops": {
+        "64": 6,
+        "96": 6,
+        "104": 6,
+        "128": 3
+      },
+      "native_field_and_montgomery_prime_equal": true,
+      "new_point_curve_name": 715
+    },
+    "named": {
+      "distinct_coordinates": 3,
+      "group_field_tops": {
+        "64": 6,
+        "96": 6,
+        "104": 6,
+        "128": 3
+      },
+      "native_field_and_montgomery_prime_equal": true,
+      "new_point_curve_name": 715
+    }
+  },
+  "native_tool_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "normalized_comparison_queries": 9,
+  "octet_caller": "0x3d112c",
+  "openssl_crypto_sources_sha256": {
+    "bn/bn_mod.c": "c1bea100c5ce0d09fd04cdb62d906e65382112dd8fa7bcc5d4834b6ae98c1cfe",
+    "ec/ec_lib.c": "a30a0ec04a9789d1a5a6059362923c21407c963c81dbfa6fa1db57e3926603ff",
+    "ec/ecp_mont.c": "0c3a39e076989d460913ad5e5a5e41c038bc114c17eb8098f3484401f302f451",
+    "ec/ecp_oct.c": "8b16b5e369d4dadd4b884f667825f56593857da83b852d2327f51b5f7370f38c",
+    "ec/ecp_smpl.c": "3838b36e04cc6e3c9215ccda751e504ef51171d809d4987841869865d9b65150"
+  },
+  "parents_sha256": {
+    "proof/client-p384-field-add/evidence.json": "af9ab7a55642882a393cfdfc10d737dec0f1ac6c9deb4f29e373cdfbd8044912",
+    "proof/client-p384-mont-context/evidence.json": "1187a0d2e075fc4c37a4db40f4e008284625ffbc6c0afee11e246ea314f48fd5",
+    "proof/client-p384-mont-decode/evidence.json": "5be84afd0f56e5353c58c569e42238784ce991792289870c9907b102062eac57",
+    "proof/client-p384-mont-encode/evidence.json": "718e504c2013516498acbfb713b5283ab6bc61ed04cb75936824707c386c294f",
+    "proof/client-p384-mont-product/evidence.json": "d429f2a9ee1c44358ceb8289d22fceab5e8947ab767f852f69a14e79f4916d6e",
+    "proof/client-p384-mont-short/evidence.json": "ca542d62e29796e865a7e12801dc7bea69a54bc5147835d219c2b7b6a3577a09",
+    "proof/client-p384-point-blind/evidence.json": "3b2b1f8d1536f78efcd6eb7ed195632f9b0eeaeccdbb2f241afa2ee809a7ad02",
+    "proof/client-p384-remainder/evidence.json": "8d860770380acaae403a68550b21ce8e8ca3bada400b17743ece44a878f3f4f5",
+    "proof/client-p384/scalar-evidence.json": "5e0fc4f40c387180b7e57ac7c50372a0fcb6af558dc4be9a319ca5df1f6dc998"
+  },
+  "rejected_semantic_controls": {
+    "compare Y square with itself": "wrong compared curve expression",
+    "drop unit Z flag": "curve check did not receive the initialized unit point",
+    "reuse input X when storing Y": "curve check did not receive the initialized unit point",
+    "reverse curve comparison": "wrong caller result for curve comparison",
+    "use coefficient a for the second addition": "wrong compared curve expression",
+    "use group coefficient as encoded one": "group one copy"
+  },
+  "schema": 1,
+  "setter_entry": "0x3c73f4",
+  "solver_sha256": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "static_one": {
+    "bn": "0x58dff8",
+    "sign": 0,
+    "top": 1,
+    "word": 1,
+    "word_pointer": "0x239598"
+  },
+  "triton_sha256": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f"
+}

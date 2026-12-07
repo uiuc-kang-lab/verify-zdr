@@ -1,0 +1,41 @@
+{
+  "exhaustive_pairs_of_three_ticket_laws": 100,
+  "illustrative_case": {
+    "absolute_accept_probability_gap_upper": "3/7",
+    "case_sha256": "c6af679ec3de0f6b5e7ceb0b8689d47d4a2e614a4df57f0b5d6362f10648a9b6",
+    "closed_public": {
+      "absolute_accept_probability_gap_upper": "3/7",
+      "closed_public_overlap": 4,
+      "fair_bit_guess_success_upper": "5/7",
+      "joint_first_difference": {
+        "protected_only": 6,
+        "public": 1
+      },
+      "matched_closed_joint_tickets": 0,
+      "measurement_sha256": "34482d8eaa7521274cfb6099489da43155911fc91c5cb99fc7bd07bd31e1a31d",
+      "original_weight_per_arm": 7,
+      "uncovered_weight_per_arm": 3
+    },
+    "fair_bit_guess_success_upper": "5/7",
+    "fair_suffix_tapes": 4,
+    "packet_and_setup_gap_upper": "1"
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_application_bound.py": "7398d8600ec58e526c30b42268970dc8994620171d6cb301505584ce937e4115",
+    "proof/ideal-attestation/check_closed_public_replay.py": "5c9fd86c8e1851518ecc87ec7ed04e44c01f4d6f7fd9b3a4e2cb765dfb6baffc",
+    "proof/ideal-attestation/measured_prefix_kernel.py": "de0a7ad5cbfa06b9835243adf3dcfb6d458cbd0aceb5594d0e5bd18157e522dc",
+    "proof/ideal-attestation/replay_application_bound.py": "4d992b7ad46bf295482166d39f52b2899453242042e917cd93d43b0efc4d7c52",
+    "proof/ideal-attestation/replay_closed_public_application.py": "751ece7375510c0f523c40c9c21f3bbb59eac9353f6d52c690f984bbcd82d89f",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/application_bound_evidence.json": "af2ed343f1ef0b514c5063a145de9c94fe113fbf68fc753f1bc6652118e8223e",
+    "proof/ideal-attestation/closed_public_application_evidence.json": "19334fac49a49e3479e944e17f22bf37c2baf78903fe9039712562829d69841e"
+  },
+  "rejected_inputs": {
+    "boolean weight": "public endpoint weight must be a nonnegative integer",
+    "conflicting gate": "conflicting handoff decisions on the same public history",
+    "mismatched units": "public endpoint laws require equal total weight in common units",
+    "numeric handoff": "handoff must be a boolean"
+  }
+}

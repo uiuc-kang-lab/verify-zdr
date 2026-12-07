@@ -1,0 +1,63 @@
+{
+  "article_threads": 1,
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-pricing-evidence/check.py": "a668dcdd317263adde80f187f06491cd283c46a3bcef6bbf1b4cc85da2fcfd4a",
+    "proof/padded-v2-release-pricing/check.py": "407fb9e31b5de99047f2d37ba6f9914b4aa049b3e2d6a2d0f0c7bf9ead80c879",
+    "proof/padded-v2-reply-reserves/check.py": "f8b8d5ff5522856bc3a7402c943f0d4ab8779f55137bb8fbc644178f0d2a62b1",
+    "proof/padded-v2-reply-reserves/prepare_branch.py": "c4b973e2561ba378cfc3a19be4898cde412c4094e5ef30540d382b9819a8a0fa",
+    "proof/padded-v2-reply-reserves/reserves.rs": "1c28c3b8ba888361a537a756104f870471ee5c2c3a1933969a2b34b9625a6a5d",
+    "proof/padded-v2-reply-reserves/test_prepare.py": "0a6045f736c9a22cdda0e2a3729fb243bee7a1d261a82c7a64037edecb7b7538",
+    "proof/padded-v2-serial-release-bound/branch_audit.py": "e31aee5b4a7da616388a7996b04d29568878f1f0fdfc06b2a17e84a8cdf83515",
+    "proof/padded-v2-transport-cut/build_action.py": "bc3cbf62de9702210b6063cb2e6824a85ebe343e4fd0f66f876abca53349a642",
+    "proof/padded-v2-transport-cut/check.py": "3c513641a0bcc827b2996ee66dc6d977b021a00c893b524e34faea28f7e037a8",
+    "proof/padded-v2-transport-cut/evidence.json": "ca3164522bb681694cccf9b8cc8f89a22948e3a1c6e2ff3b1479df706626b812",
+    "proof/padded-v2-transport-cut/pairing.py": "2a9c95b9694cc745c69646bbc79df345c5a77ac1ebbbd674a5d9f75f6f7340af",
+    "proof/padded-v2-transport-cut/test_pairing.py": "d0fdab9ea5c90abb548051c4fd6d31a75fac0268db2dbb491a0cc1f9fdd5c738",
+    "proof/padded-v2-transport-cut/transport.rs": "ece5cdd9b53336af53d2532be98bd5853f5542b6beee89e0c827505d73adde94",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "preparation_tests": 7,
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "discard_the_original_positive_reply_mass",
+      "target": "paired_mass_le_minimum"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "claim_optimality_without_per_reply_saturation",
+      "target": "saturating_coupling_optimal"
+    },
+    {
+      "error": "assertion failed",
+      "mutation": "infer_saturation_from_an_ordinary_upper_bound",
+      "target": "unit_score_saturates"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 22
+}

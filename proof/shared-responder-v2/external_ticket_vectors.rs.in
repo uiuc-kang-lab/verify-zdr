@@ -1,0 +1,43 @@
+// Both fresh rosters enroll their first request under the same public inputs.
+fn external_ticket_brand_cases(d: &Deployment) {
+    use confined_boundary::effects::{Io, measured_prelude::{self as measured, owned}};
+    struct Sink;
+    impl Io for Sink {
+        fn read_exact(&mut self, _: &mut [u8]) -> bool { unreachable!() }
+        fn write_all(&mut self, _: &[u8]) -> bool { true }
+        fn flush(&mut self) -> bool { true }
+    }
+    struct Idle;
+    impl Handler for Idle {
+        fn invoke(&mut self, _: &[u8], _: &mut [u8]) -> Completion { unreachable!() }
+    }
+    fn issue<'run>(d: &Deployment, loan: &mut owned::SourceLoan<'run,'_>) -> owned::ExternalTicket<'run,noise::Primitives> {
+        let mut issuer=Marker{count:0,refuse:false};
+        let service=channel::server_primitives(&mut issuer,Box::new(Coins(79))).unwrap();
+        let epoch=measured::provision(service,*d,256,256);
+        let client=noise::Primitives::new(Box::new(Coins(39))).unwrap();
+        let (queued,peer)=loan.allocate_external(0,epoch,client,Idle,[25;32]).unwrap();
+        let (body,seat,start)=queued.context(8,&[25;32]).unwrap();
+        let offer=confined_boundary::offer::decode(&body).unwrap();
+        let offered=start.write(&mut Sink).unwrap();
+        let mut first=[0;48];
+        assert_eq!(offer.evidence.len(),33);
+        let binding=offer.evidence[..32].try_into().unwrap();
+        let initiator=owned::begin_external(&seat,peer,offer.key,binding,&mut first).unwrap();
+        let (second,_)=owned::row_respond(offered,8,&first).unwrap();
+        let (_,_,client)=initiator.complete(8,&offer.key,&first,&second).unwrap();
+        client.ticket(*b"owner-id",b"owner body").unwrap()
+    }
+    fn same_run<'r,K:confined_boundary::noise_nk::Primitives>(_:&owned::ExternalTicket<'r,K>,_:&owned::ExternalTicket<'r,K>) {}
+    owned::with_source_rows(|first|{
+        let mut roster=owned::Roster::new(vec![true]);
+        let left=issue(d,&mut first.borrow_roster(&mut roster));
+        owned::with_source_rows(|second|{
+            let mut roster=owned::Roster::new(vec![true]);
+            let right=issue(d,&mut second.borrow_roster(&mut roster));
+            assert_eq!(left.ciphertext(),right.ciphertext());
+            same_run(&left,&left);
+            same_run(&right,&right);
+        });
+    });
+}

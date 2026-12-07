@@ -1,0 +1,142 @@
+{
+  "conditional_integer_examples": {
+    "cost": 47,
+    "custom_evaluator_calls": 2,
+    "erased_accept": [
+      23,
+      0
+    ],
+    "fair_bit_guess_success_upper": "303/512",
+    "large_ratio_length": 4819,
+    "naive_pooled_gap": "29/112",
+    "negative_inputs": {
+      "conditional_on_zero": "a zero-weight seed uses an omitted or null case",
+      "duplicate_seed": "seed labels must be distinct strings",
+      "positive_empty_fiber": "a positive seed requires positive conditional ticket weight",
+      "positive_without_case": "a positive seed requires a conditional case",
+      "separate_arm_weights": "seed requires exactly case, seed, weight"
+    },
+    "positive_seeds": [
+      {
+        "case_sha256": "615ec562b938d076d68917494029680ac8eecd6b0e8622be2c836bd4b95cc11d",
+        "conditional_cost": 23,
+        "conditional_tickets": 64,
+        "seed": "challenge A",
+        "seed_weight": 1,
+        "ticket_factor": 1
+      },
+      {
+        "case_sha256": "6115880b1cf935e29f6ace0ed08157685d5c86f0b237e52fc92a4083dd567976",
+        "conditional_cost": 2,
+        "conditional_tickets": 16,
+        "seed": "challenge B",
+        "seed_weight": 3,
+        "ticket_factor": 12
+      }
+    ],
+    "proper_gap": "47/256",
+    "tagged_accept": [
+      47,
+      0
+    ],
+    "unequal_arm_weights_with_zero_conditional_gap": "1/2",
+    "weight_per_arm": 256,
+    "zero_total_probability": null
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_application_bound.py": "7398d8600ec58e526c30b42268970dc8994620171d6cb301505584ce937e4115",
+    "proof/ideal-attestation/check_policy_mixture.py": "e24923e00aff0b5d8588f47b163a703ad9940912e43472571a47024b5b0ff76b",
+    "proof/ideal-attestation/check_represented_setup.py": "6f9fadbecb7ad274aac46e2a407681b1a036a4c18dabd597f9610f82a5f01bdb",
+    "proof/ideal-attestation/policy_mixture.md": "ba387e755e696da0e31db7941e0824734c076410b742954b424c22c0802632ec",
+    "proof/ideal-attestation/policy_mixture.py": "0fdf097387be9d5b1038f30179ff3424d55281242efca97f7575bab1212809cb",
+    "proof/ideal-attestation/policy_mixture.rs": "e7694d90a1849897e24c52a2c40a0c090ab8c0c7253e5b94aa880ed7da9088a8",
+    "proof/ideal-attestation/policy_mixture_application.rs": "f7dd3f6bdb81df3eeb7761c68ce20b091e3b055c54391c7bf7cea87a195573e1",
+    "proof/ideal-attestation/policy_mixture_vectors.py": "ca898871de7a028d44a1659285db40758f2e57dfc2efede6132309021608e0ba",
+    "proof/ideal-attestation/replay_application_bound.py": "4d992b7ad46bf295482166d39f52b2899453242042e917cd93d43b0efc4d7c52"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/application_bound_evidence.json": "af2ed343f1ef0b514c5063a145de9c94fe113fbf68fc753f1bc6652118e8223e",
+    "proof/ideal-attestation/represented_setup_evidence.json": "a6363fec7a0b4461ac6f11be7eb24f56daa0704bf35fb2b7c42f72184b053cb9"
+  },
+  "semantic_controls": {
+    "allow_distinct_conditional_policies": "precondition not satisfied",
+    "claim_a_free_positive_fiber": "postcondition not satisfied",
+    "discard_conditional_cost_refinement": "postcondition not satisfied",
+    "erase_the_public_prefix_with_the_seed": "postcondition not satisfied",
+    "lose_a_previous_refinement": "assertion failed",
+    "pool_raw_seed_tickets": "assertion failed",
+    "resample_the_reference_seed": "assertion failed",
+    "skip_equal_per_seed_mass": "assertion failed",
+    "waive_reverse_conditional_gap": "requires not satisfied"
+  },
+  "staged_experiment_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "4b10086e71e563514124032d9bb5462c0206c42606075b2f050995385a5ed1fe",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/checked_packet_expression.rs": "f5c3461f0ccdaaea270103e5dbb07e74d2ee2b982933525894007958c6b05c2e",
+    "proof/ideal-attestation/device_prefix.rs": "d95d63e0ebcc3d339323590d2ea6ee3ff283e0ee707252bef7dfdc3e17a2cf5d",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/ideal-attestation/header_public_groups.rs": "44f1c745554620b36229e58bba0c04041f62a3dc0875db8633b9eff3e8a395c5",
+    "proof/ideal-attestation/header_robust_calibration.rs": "63f3451dbe400e8b5ae47c1bdea5214b00fc2b9f62b33baaf95fe685c0567f86",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a",
+    "proof/ideal-attestation/joint_addressed_projection.rs": "4095dafa102e0b23089fc9610ac158464c2c9c071f30e1434cffb8590b332f4c",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/measured_application.rs": "f705291d2de615d3cbe32d8b153f37a4b28f4d2ddf6745850b0162b7aa338c61",
+    "proof/ideal-attestation/measured_application_endpoints.rs": "00e55db0a064ece33addd6c82c14548341379df0e095f49fa348db1aec45e4ed",
+    "proof/ideal-attestation/middle_packet_instance.rs": "306767dd35f3261592ad3b03bbc6b5c12f6e0753374e1eee28a5afa8461c3bf3",
+    "proof/ideal-attestation/middle_packet_machine.rs": "e275b7d87ec231889fa24027de5e5d5aab4d15f52fd6cf2a1f42ef8bbc4bccac",
+    "proof/ideal-attestation/middle_packet_reduction.rs": "31632652d5f00c66415b278397bd575c7ce7d052487f82bdcbaf2ee3d5922dfc",
+    "proof/ideal-attestation/multi_context_setup.rs": "429c0e4e75becbd0fd87c64ed0ee974e752e88ab74eeaa9d5e3f3b211dc7050a",
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/ideal-attestation/packet_environment.rs": "33a80f4b74b6e0e0a283df0099d74aad4a3e3ff6c4376471e2584e2cd58bbce9",
+    "proof/ideal-attestation/packet_environment_arguments.rs": "3e90eaf6719fa216a91ac95c7352da9e7545eeaf0f3411356815c4cb3372be27",
+    "proof/ideal-attestation/packet_environment_witness.rs": "ef88291887f40db6a29eaaf91679605ee9661890d71636fca96225f284fa58be",
+    "proof/ideal-attestation/policy_mixture.rs": "e7694d90a1849897e24c52a2c40a0c090ab8c0c7253e5b94aa880ed7da9088a8",
+    "proof/ideal-attestation/policy_mixture_application.rs": "f7dd3f6bdb81df3eeb7761c68ce20b091e3b055c54391c7bf7cea87a195573e1",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "6701e9d6464330016c312481422aff64a0fda76492ed2ec1f82ba85bb6dc3bc9",
+    "proof/ideal-attestation/reached_packet_application.rs": "2d71c9b308e944d5f0bd69a06d6016371c92e7fc620985cfe300bcaec9bbf92a",
+    "proof/ideal-attestation/reached_packet_driver.rs": "415a632b4c9d238f5e6a0166885114584a3163cb1e1bdd78c6c91edeb9800412",
+    "proof/ideal-attestation/reached_packet_fixture.rs": "3484fb2baedefffc15272c197f50cf29779407d93f8fc8b8472da98ff2f9b56b",
+    "proof/ideal-attestation/represented_setup_application.rs": "c18041bb1d3678206fd1a25f8a7fcd68f67dbb8cdaaa4c5761ffa891072f0c20",
+    "proof/ideal-attestation/represented_setup_complete.rs": "abec623e0a23963e875f1ea9afc6d14c89a1a54bfcb98bf774e0186b47c80c52",
+    "proof/ideal-attestation/represented_setup_rows.rs": "25ba90cbcd736d789a9c77462134ec68c99cd0a35078d28ed04be3ef8090217a",
+    "proof/ideal-attestation/retained_packet_driver.rs": "a320be812b9b8a921c85b8184c795c093ac92ed681addbb8910795ed3ab82b7c",
+    "proof/ideal-attestation/retained_packet_driver_fixture.rs": "75293afa124609b6f0811a4954a6b445194dd07fdffa3970624e38583493c2f8",
+    "proof/ideal-attestation/sequential_packet_application.rs": "44b63bb28ce5fa583caa38a4876002014688fe616f528821745b496fee83708e",
+    "proof/ideal-attestation/sequential_packet_driver.rs": "9abbc759a8eae6437472f601d580abf4efd37e7aed945033f6be6669b78b1c40",
+    "proof/ideal-attestation/sequential_packet_fixture.rs": "02c604f0685c8ed32692c4a24499ba05d2a0165852c727ae4d27c2fe7f3e140c",
+    "proof/ideal-attestation/sequential_query_budget.rs": "d9eef37187331fa3a7302f6beebf87ed36c7716dc43ee95790908d9b48235560",
+    "proof/ideal-attestation/sequential_query_budget_application.rs": "f16e0d38b1fe8829e951bef1a852181fc95d7328af2d874a98f15cef3eb7a96b",
+    "proof/ideal-attestation/setup_population_application.rs": "da48de4df40e88bb312b9b107726082aa1bfdf5ff800ec37ec2170a91b2a23b8",
+    "proof/ideal-attestation/setup_population_complete.rs": "870d165c6e30e0e4a399b4e9567831dc2343a93025e022563f190f0df9f60ab0",
+    "proof/ideal-attestation/setup_population_coupling.rs": "7c6e0f88cd7e56b7ba8201f7d70536e9f9fab5731e57fcb9f25797281be766ab",
+    "proof/ideal-attestation/unconditioned_packet_application.rs": "7d418decaba91acc28dca5fafbbf5a5b76cb1582c85ab5d5c7d963318dfc72a3",
+    "proof/ideal-attestation/unconditioned_packet_application_fixture.rs": "e60d6574ffa649eb7334dd0d78bf71cb58a57e91f51076d1ac87a2ecdc2e4e80",
+    "proof/ideal-attestation/unconditioned_packet_application_runtime.rs": "89137015b68bf7a01044d3ee91ab6cccb98d190253f4a7943bfbe46929f1737d",
+    "proof/noise-packets/application_frame.rs": "9fafcded34f7eb3bce3ae97970ae8d165fe0b99b1fed0fc5cb210f811196d731",
+    "proof/noise-packets/header_deadline_profile.rs": "a29ce64b941bb7c4401c3d49735ac654a8cf2dda7f86dcae08ea945878d1822a",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "staged_query_driver_sha256": "0c011bf6816e0bc22371a96b00582e43371b0302ce52aeb6720038d464258e1a",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_extended_query_driver": 53,
+  "strict_joined_article": 814,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

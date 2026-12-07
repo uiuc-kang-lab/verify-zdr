@@ -1,0 +1,698 @@
+{
+  "block_cases": {
+    "16/disjoint": {
+      "actual_output_bytes": 16,
+      "blocks": 1,
+      "in_place": false,
+      "instructions": 53,
+      "solver_claims": 28
+    },
+    "16/in-place": {
+      "actual_output_bytes": 16,
+      "blocks": 1,
+      "in_place": true,
+      "instructions": 53,
+      "solver_claims": 28
+    },
+    "48/disjoint": {
+      "actual_output_bytes": 48,
+      "blocks": 3,
+      "in_place": false,
+      "instructions": 154,
+      "solver_claims": 42
+    },
+    "48/in-place": {
+      "actual_output_bytes": 48,
+      "blocks": 3,
+      "in_place": true,
+      "instructions": 154,
+      "solver_claims": 42
+    }
+  },
+  "byte_certificate": {
+    "applications": {
+      "byte XOR": 15607,
+      "byte substitution": 3844,
+      "multiply by 02": 4992
+    },
+    "certificate_sha256": "3cb153ffb344ea2000e79fabff31d43c4aab908e12fe0346a4c06ba73fa698fa",
+    "universal_shapes": 102
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "feature_tables": {
+    "ARM AES": {
+      "claims": 14,
+      "instructions": 10,
+      "returned_table": "0x5c69a0"
+    },
+    "other": {
+      "claims": 14,
+      "instructions": 10,
+      "returned_table": "0x5c69b8"
+    }
+  },
+  "inputs_sha256": {
+    "experiments/arm64-client/profiles.json": "92f3b87ab4b9e59eddbfd9d75fb82644c670a10cb460b3604e1521327af186e5",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/client-cose-signature/machine.py": "0ca45903e205d73f282f5a59a5849bb383a9572023cbf8a445297dceef93e192",
+    "proof/client-entropy/check_rng.py": "cda4c4f8ecf4cd33bf981b903c69af2c2eba4edee9800c1829cb36db1f36260c",
+    "proof/client-entropy/consumer.py": "c51db4d9668a2264e840b9e5519271a6e8a7b14d3608e064cc09510d45434d41",
+    "proof/client-entropy/transition.py": "4903fcff61248f16d2e44d079629b876f2cd5fde86a0e2ccba44607eb2d32ee6",
+    "proof/client-p384-blinding-reserve/observations.py": "6f5a126628590d9adfe631e391bb2e78cb85cb388ae9f6e919d3a9eeac224bfb",
+    "proof/client-p384-field-add/native.py": "7473dc61dbc202dd10a4cbfec05b362d5726f18191977afbb2311808207e2073",
+    "proof/client-p384-signature-input/execution.py": "a25d9ea50ccd751ced0db8540baeec48e658bb2534eb65c492d97a88f36eb789",
+    "proof/client-p384-signature-input/import_replay.py": "6fee81e68c37f9cab78e49b2486cdf30708b9ba798afe17eade71b85d3107ba1",
+    "proof/client-p384/dispatch.py": "80ca9083064d356804575b65bddb1e63efbea0850050cf0dca9c0c5d397cd3ab",
+    "proof/client-p384/fixture.S": "8931771069bffb9408170b7e8e87958ed79a97f46a23853724660db049955f77",
+    "proof/client-p384/vectors.py": "687ca2f52ec224d49635a40488df42bd18a8156ff632b1bb0bb8b737690556d3",
+    "proof/client-reseed-aes-physical/README.md": "ff7eeb8d87999360ae8c4d61ee80546d4a8c95cde1dc3c06b1b2af09c9874b3a",
+    "proof/client-reseed-aes-physical/archived.py": "3f16fb31810594f7ed1d666f28163901d27411cfbcccb40ad64c2ec8e375381f",
+    "proof/client-reseed-aes-physical/certificate.py": "2a0799677653f85bd7f6c0fa46932ef94a9d58de742284c7091db01efc76a914",
+    "proof/client-reseed-aes-physical/check.py": "0fed7698c02e3742c950c216bb7f4191b4a3a5a16ef472afe78afd0b3869d988",
+    "proof/client-reseed-aes-physical/fips.py": "cc7eb3ff85b20ac0e6aa220d6a1afe5fe8fe7a760ee6dec688ef1c47c1bed399",
+    "proof/client-reseed-aes-physical/fixtures.py": "fe422ee7287fe7ee671b49a0ba5b5c6d07a7b56af2679d8651c5602288b57b40",
+    "proof/client-reseed-aes-physical/kat.S": "af0b96451ff149fb9f79a7294b86ee7fa64d074e0737265be220169f5a292202",
+    "proof/client-reseed-aes-physical/machine_aes.py": "bfe4dae2c4733c55826d0cde0c5bdc5d0c88ddd43deb88849afd6e6c1054af54",
+    "proof/client-reseed-aes-physical/provider.py": "8ff5399b3183bcc8425279d5e34fcfbc9b49e36ba64277158f068c8dcab278c0",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "tee/nitro/aws-root.der": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe"
+  },
+  "linked": {
+    "EVP_CipherUpdate": {
+      "bytes": 16,
+      "pc": "0x403850",
+      "sha256": "7b8301192db0a690f52d9723b983d1a3f0c977789cc06fa02426b5b7cf1713d7"
+    },
+    "EVP_EncryptUpdate": {
+      "bytes": 404,
+      "pc": "0x403860",
+      "sha256": "f24c3784ac88aaa1f288cfc91f59f77727f05243a988b88564bedb8922630dd6"
+    },
+    "aes_v8_ecb_encrypt": {
+      "bytes": 2676,
+      "pc": "0x3f0d00",
+      "sha256": "0b7582f449dc9b2c0526842621037eb926d03508419e69c9c58d03addca68c3e"
+    },
+    "aes_v8_set_encrypt_key": {
+      "bytes": 520,
+      "pc": "0x3f09a0",
+      "sha256": "77d4cf31817d0bcd288f3e1db7f878c8c1ac13995f79ba8077db163ecf362170"
+    },
+    "cipher_hw_aes_arm_initkey": {
+      "bytes": 72,
+      "pc": "0x4905f0",
+      "sha256": "2d8e634a4d9aad8be38d13efee39dea1aeefdbd08332e403f8218fc746186f96"
+    },
+    "cipher_hw_aes_initkey": {
+      "bytes": 504,
+      "pc": "0x490664",
+      "sha256": "fe2b9914954abcd7fa1f9f1bf9aacd001ea99299485b075d2d0e11ff79147737"
+    },
+    "ossl_cipher_generic_block_update": {
+      "bytes": 1380,
+      "pc": "0x50dc44",
+      "sha256": "0e74d043fe0ebb82344d245845ec505caabb5fe9078ed5b3f978a7f7ed808fcf"
+    },
+    "ossl_cipher_hw_generic_ecb": {
+      "bytes": 148,
+      "pc": "0x511848",
+      "sha256": "e084e224cef74c92f8e4015fa76dd69b9541230288c2b5469ed477d2ad2dbfb5"
+    },
+    "ossl_prov_cipher_hw_aes_ecb": {
+      "bytes": 40,
+      "pc": "0x490578",
+      "sha256": "d913ea068944bea6540e8163abe51f1051743d11fac692fd4ac4acddcc0a7577"
+    }
+  },
+  "native_archives": {
+    "cortex-a53": [
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+        "used_expansion_schedule": true
+      }
+    ],
+    "max": [
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "7e16cc254a29b75fdf52cf4f9e3541bb10aa35975181ebcd0150a00c9cf6230f",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "d7612052ddae1f796552df4258081afac0d4a5fe50ce53a59774eb41bc90b740",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "6bf5ddbd77f9308d1605c5c294cc1fe167b50f585d2db25f37969185b49018c1",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "280ef4be19a41f98eb8890afab3b1becc47d55519849bc8f33c1f32d6f38a140",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "8c18e59b69f5804ebfa6dc758a8b849f8772856d0781eab7992a703f37de8299",
+        "used_expansion_schedule": true
+      },
+      {
+        "ecb_lengths": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          16,
+          16,
+          16
+        ],
+        "expanded_key_bits": [
+          256,
+          256,
+          256
+        ],
+        "final_contexts_share_raw_key": true,
+        "in_place": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "input_sha256": "628428b6f0d2da1a9b94a81921de10af146144e7ca2e29fb1698c740e348bd23",
+        "used_expansion_schedule": true
+      }
+    ]
+  },
+  "native_known_answers": {
+    "cortex-a53": [
+      {
+        "ciphertext": "8ea2b7ca516745bfeafc49904b496089",
+        "in_place": false,
+        "round_keys_and_count": "3f9364c622a730554f53814f981c76993b2623bc832d5dee8e41982825122c62",
+        "vector": "FIPS 197 AES-256"
+      },
+      {
+        "ciphertext": "8ea2b7ca516745bfeafc49904b496089",
+        "in_place": true,
+        "round_keys_and_count": "3f9364c622a730554f53814f981c76993b2623bc832d5dee8e41982825122c62",
+        "vector": "FIPS 197 AES-256"
+      },
+      {
+        "ciphertext": "f3eed1bdb5d2a03c064b5a7e3db181f8591ccb10d410ed26dc5ba74a31362870b6ed21b99ca6f4f9f153e7b1beafed1d",
+        "in_place": false,
+        "round_keys_and_count": "2c3457034009000351b2dbaf0d0c2ae8e66fc7c186329ef033020c9907a42ded",
+        "vector": "SP 800-38A F.1.5"
+      },
+      {
+        "ciphertext": "f3eed1bdb5d2a03c064b5a7e3db181f8591ccb10d410ed26dc5ba74a31362870b6ed21b99ca6f4f9f153e7b1beafed1d",
+        "in_place": true,
+        "round_keys_and_count": "2c3457034009000351b2dbaf0d0c2ae8e66fc7c186329ef033020c9907a42ded",
+        "vector": "SP 800-38A F.1.5"
+      }
+    ],
+    "max": [
+      {
+        "ciphertext": "8ea2b7ca516745bfeafc49904b496089",
+        "in_place": false,
+        "round_keys_and_count": "3f9364c622a730554f53814f981c76993b2623bc832d5dee8e41982825122c62",
+        "vector": "FIPS 197 AES-256"
+      },
+      {
+        "ciphertext": "8ea2b7ca516745bfeafc49904b496089",
+        "in_place": true,
+        "round_keys_and_count": "3f9364c622a730554f53814f981c76993b2623bc832d5dee8e41982825122c62",
+        "vector": "FIPS 197 AES-256"
+      },
+      {
+        "ciphertext": "f3eed1bdb5d2a03c064b5a7e3db181f8591ccb10d410ed26dc5ba74a31362870b6ed21b99ca6f4f9f153e7b1beafed1d",
+        "in_place": false,
+        "round_keys_and_count": "2c3457034009000351b2dbaf0d0c2ae8e66fc7c186329ef033020c9907a42ded",
+        "vector": "SP 800-38A F.1.5"
+      },
+      {
+        "ciphertext": "f3eed1bdb5d2a03c064b5a7e3db181f8591ccb10d410ed26dc5ba74a31362870b6ed21b99ca6f4f9f153e7b1beafed1d",
+        "in_place": true,
+        "round_keys_and_count": "2c3457034009000351b2dbaf0d0c2ae8e66fc7c186329ef033020c9907a42ded",
+        "vector": "SP 800-38A F.1.5"
+      }
+    ]
+  },
+  "parents_sha256": {
+    "proof/client-ctr-post-reseed-law/evidence.json": "3017a113256eb528886d7c6adef11a75036a68dfb651cd0c6dd3074700119bd4"
+  },
+  "provider_installs": {
+    "CTR/0": {
+      "claims": 33,
+      "instructions": 49,
+      "mode_function": "0x3f2860",
+      "schedule_offset": 192
+    },
+    "CTR/1": {
+      "claims": 35,
+      "instructions": 55,
+      "mode_function": "0x3f1e20",
+      "schedule_offset": 192
+    },
+    "ECB/0": {
+      "claims": 35,
+      "instructions": 49,
+      "mode_function": "0x3f0d00",
+      "schedule_offset": 192
+    },
+    "ECB/1": {
+      "claims": 36,
+      "instructions": 52,
+      "mode_function": "0x3f0d00",
+      "schedule_offset": 192
+    }
+  },
+  "provider_updates": {
+    "16/disjoint": {
+      "calls": [
+        "0x50dc44",
+        "0x511848",
+        "0x3f0d00"
+      ],
+      "claims": 85,
+      "instructions": 131,
+      "returned": 16
+    },
+    "16/in-place": {
+      "calls": [
+        "0x50dc44",
+        "0x511848",
+        "0x3f0d00"
+      ],
+      "claims": 85,
+      "instructions": 131,
+      "returned": 16
+    },
+    "48/disjoint": {
+      "calls": [
+        "0x50dc44",
+        "0x511848",
+        "0x3f0d00"
+      ],
+      "claims": 85,
+      "instructions": 131,
+      "returned": 48
+    },
+    "48/in-place": {
+      "calls": [
+        "0x50dc44",
+        "0x511848",
+        "0x3f0d00"
+      ],
+      "claims": 85,
+      "instructions": 131,
+      "returned": 48
+    }
+  },
+  "result": {
+    "admitted_alias": [
+      "exact in-place",
+      "disjoint"
+    ],
+    "archive_key_installs": 3,
+    "archive_reseed_update_lengths": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      16,
+      16,
+      16
+    ],
+    "blocks_per_update": [
+      1,
+      3
+    ],
+    "key_bytes": 32,
+    "provider_schedule_offset": 192,
+    "round_keys": 15,
+    "schedule_bytes_with_round_count": 244,
+    "standard": "FIPS 197 AES-256"
+  },
+  "schedule": {
+    "instructions": 198,
+    "rounds": 14,
+    "solver_claims": 37,
+    "stored_round_keys": 15
+  },
+  "schema": "selected-reseed-arm-aes256-v1",
+  "scope": {
+    "arm_aes_capability": true,
+    "ctr_mode_keystream_encryption": false,
+    "ecb_block_encryption": true,
+    "full_EVP_init_above_hardware_callback": false,
+    "ideal_cipher_replacement": false,
+    "operator_release": false,
+    "production_entropy": false,
+    "raw_install_entry": "cipher_hw_aes_arm_initkey",
+    "requires_state_and_schedule_lifetime_between_calls": true,
+    "software_fallback_algorithm": false,
+    "valid_returning_usable_EVP_and_mode_state": true
+  },
+  "semantic_controls": {
+    "discard EVP output length": "0x4038dc",
+    "keep a canceled symbolic byte": "SMT satisfiable",
+    "lose key schedule object offset": "0x490680",
+    "pass decrypt to hardware": "0x511890",
+    "skip one-block MixColumns": "0x3f0d20",
+    "skip three-block second-lane MixColumns": "0x3f113c",
+    "wrong AES-256 SubWord operand": "0x3f0b6c"
+  },
+  "source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "tools_sha256": {
+    "capstone": "fb3e851989440c51fa026fa5be0441a5d5f09d3c4018f6521138762bfbf473b8",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "libLTO-65e12eb3.so.14": "a811e5dadadfd34a6a33b80f95bed15a200a8d3392b2a0e4a33024056f52ff1d",
+    "libRemarks-98ab5e92.so.14": "0dfb34f852b453d61a609c9d49961a431ad87540970692c72cc0d603c48d1c11",
+    "libbitwuzla-495c4b8f.so.0": "457bec64965a803d45b821af6ffc5e03fba1803bb6d1a8a9b727dcff827862c2",
+    "libbitwuzlabb-84e709d0.so": "b1e66fc74bb747b4bf6b4e350f25480e9bb70b41e86a59571952ab1db9d2bd2b",
+    "libbitwuzlabv-3a6257bc.so": "b776a1eab36ad998fe7edf020b78eea93330969a1e87eaaa24dfcc458f8ded48",
+    "libbitwuzlals-3bd6181e.so": "b307cdf014f787bf6fbde992a5ee3ef75ab4aa3c725548a82f2bf219096f3a9f",
+    "libcapstone-03fe7a41.so.5": "c571a61a2326de66eb79518f55cbb86aa81e3ea5cc0249510755ff82469cd19d",
+    "libgmp-6484b607.so.10": "e57a9e4a40f741ec8792c20d15d3c7b3d5fe5e8f8bee6e3a35e41d65e4ef5a43",
+    "libz3-b6cc142a.so": "0c8462f8f5cbfff5e5b5461915a85103a56c1959d1da81a1eafcad7cb47dd528",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "triton": "2919f08b961f05575f9f59e1f3f432c0cd0d22f689242fdfb15a9fdaba622b0f",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

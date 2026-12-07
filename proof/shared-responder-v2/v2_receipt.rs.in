@@ -1,0 +1,25 @@
+verus! {
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>> Sessions<'p,C,G,R,H,P>{
+    pub open spec fn receipt_writer(&self,s:usize)->Option<Write>{
+        if s<self.seats().len(){self.seats()[s as int].writer(Output::Receipt)}else{None}
+    }
+    pub open spec fn receipt_window(&self,s:usize)->Option<(bool,Seq<u8>)>{
+        match self.receipt_writer(s) {
+            Some(w)=>match w.part(){
+                Part::Header|Part::Body=>Some((false,w.wire().subrange(w.cursor() as int,w.limit()))),
+                Part::Flush=>Some((true,Seq::empty())),_=>None,
+            },None=>None,
+        }
+    }
+    pub fn receipt_offer(&self,s:usize)->(out:Option<(bool,usize)>)
+        requires self.valid(),
+        ensures out==match self.receipt_window(s){Some(v)=>Some((v.0,v.1.len() as usize)),None=>None},
+        out matches Some((_,n)) ==> n==self.receipt_window(s).unwrap().1.len(),
+    {
+        if s>=self.seats.len(){return None;}
+        let Account::Active(a)=&self.seats[s].account else{return None;};
+        let w=a.receipt_write.as_ref()?;
+        w.receipt_offer()
+    }
+}
+}

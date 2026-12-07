@@ -1,0 +1,227 @@
+{
+  "common_stage_sha256": {
+    "literal_observation.rs": "14ac54e263a66267cc1adcbd0755b1e68867240c489f38c70e685f1c546cecce",
+    "multiplexed_session_relay.rs": "46bbd055c5bc5dab35fd495bb4e346ba256114546ebac71564f19fcad7011592",
+    "observer.rs": "c2ad9f527b285cd51a1019193f4579c5d7a60cf7b48c8436e4f481543d8834b4",
+    "reader_compare.rs": "407c45167a999c20ce64f95a91ebdbf5c61c738ba426824d8526187d8eed3fda",
+    "reader_diagnostic.rs": "ff448d81ee591dfca0daff3a567a5ee1099be18a5a141211d942dcef6c684f0b",
+    "reader_physical.rs": "7a2eb6df9137a22e8c03142501a21cf74f4d91ffb2f1f95b9784be4089dc2f22"
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/stopped-reader-schedule-loss/README.md": "038266b76abd8e24dc38cc2d6fa2a2868c624a10768f0906866db8c5cab99fe5",
+    "proof/stopped-reader-schedule-loss/application.rs": "e06f72bbad1ef5740856b8c5f341c064a950565762242851cc999c6231befefa",
+    "proof/stopped-reader-schedule-loss/check.py": "57880b69049cc550a6ec6dc0a8cf0fbc371e8bd258dba4385b94c1653a837cc7",
+    "proof/stopped-reader-schedule-loss/compare.rs": "407c45167a999c20ce64f95a91ebdbf5c61c738ba426824d8526187d8eed3fda",
+    "proof/stopped-reader-schedule-loss/diagnostic.rs": "ff448d81ee591dfca0daff3a567a5ee1099be18a5a141211d942dcef6c684f0b",
+    "proof/stopped-reader-schedule-loss/physical.rs": "7a2eb6df9137a22e8c03142501a21cf74f4d91ffb2f1f95b9784be4089dc2f22",
+    "proof/stopped-reader-schedule-loss/reader_cases.py": "7d7cf2adb0747925088b6da8592a1ab2728ab0ed0cbe5e840d6417eff98f13d9",
+    "proof/stopped-reader-schedule-loss/reader_stage.py": "578306fb4a0a18d5d6d2541f6c725af1b26340cc41f72d3c87a9334fdb5628af",
+    "proof/stopped-reader-schedule-loss/runner.rs": "490c553ae5b3ba1e5e856aa3a5143963ec64df7fdf987318d36995b32cf60752"
+  },
+  "parents_sha256": {
+    "proof/committed-tcp-reader/evidence.json": "f4c3617e584b7f0668af6f44854e6973f0155c0bfa885bc21f99cf89b7c56108",
+    "proof/observed-full-byte-driver/evidence.json": "6025bbcfec1ab54c5e19533780011c578461bea15e487e0293b7eaf4e89df38e",
+    "proof/stopped-committed-reader/evidence.json": "34795b1483093e063dc0adf5f91cf909ebc6b0e0f1948b86462c52a4b0609351"
+  },
+  "runtime": {
+    "archived_cpu_profiles": [
+      "framed/cortex-a53",
+      "framed/max",
+      "original/cortex-a53",
+      "original/max"
+    ],
+    "comparisons": 36,
+    "installations": 1,
+    "native_reexecution": false,
+    "physical_views": {
+      "eof0": [
+        0
+      ],
+      "eof1": [
+        1,
+        0
+      ],
+      "eof2": [
+        2,
+        0
+      ],
+      "eof4": [
+        4,
+        0
+      ],
+      "header": [
+        4
+      ],
+      "pending": [
+        2
+      ],
+      "split": [
+        2,
+        2
+      ]
+    },
+    "rank_count": 8,
+    "reports": {
+      "0": {
+        "coded_yes": 0,
+        "first": {
+          "eof_before_first_byte": "aligned",
+          "invented_eof_at_pending": "aligned",
+          "matching_eof": "aligned",
+          "matching_pending": "aligned",
+          "missing_eof": "aligned",
+          "missing_payload": "aligned",
+          "spurious_terminal": "aligned",
+          "wrong_contents": "aligned",
+          "wrong_direction": "aligned",
+          "wrong_first_return": "aligned",
+          "wrong_phase": "aligned",
+          "wrong_size": "aligned"
+        },
+        "native_yes": 0,
+        "payload": 0,
+        "schedule": 0,
+        "weight": 31
+      },
+      "1": {
+        "coded_yes": 2,
+        "first": {
+          "eof_before_first_byte": "0:label",
+          "invented_eof_at_pending": "aligned",
+          "matching_eof": "aligned",
+          "matching_pending": "aligned",
+          "missing_eof": "aligned",
+          "missing_payload": "0:payload",
+          "spurious_terminal": "aligned",
+          "wrong_contents": "aligned",
+          "wrong_direction": "aligned",
+          "wrong_first_return": "0:label",
+          "wrong_phase": "aligned",
+          "wrong_size": "aligned"
+        },
+        "native_yes": 2,
+        "payload": 2,
+        "schedule": 3,
+        "weight": 31
+      },
+      "9": {
+        "coded_yes": 22,
+        "first": {
+          "eof_before_first_byte": "0:label",
+          "invented_eof_at_pending": "1:extra",
+          "matching_eof": "aligned",
+          "matching_pending": "aligned",
+          "missing_eof": "1:missing",
+          "missing_payload": "0:payload",
+          "spurious_terminal": "1:label",
+          "wrong_contents": "1:payload",
+          "wrong_direction": "1:label",
+          "wrong_first_return": "0:label",
+          "wrong_phase": "1:label",
+          "wrong_size": "1:label"
+        },
+        "native_yes": 8,
+        "payload": 7,
+        "schedule": 14,
+        "weight": 31
+      }
+    }
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": "stopped-reader-schedule-loss-v1",
+  "scope": {
+    "ambiguity_bound": "schedule_loss::ambiguous",
+    "application": "reader_application::complete",
+    "buckets": [
+      "MissingReturn",
+      "ExtraReturn",
+      "Label",
+      "Payload"
+    ],
+    "coding_rule_discloses_ghost_commits": false,
+    "deployment_schedule_probability": null,
+    "direct_additional_numerator": "W*(B*EL+A*ER)",
+    "direct_denominator": "2*A*B*W",
+    "exact_coded_word_required": false,
+    "first_only": true,
+    "middle_terms": 1,
+    "one_shared_simulator": true,
+    "passive_owner_projection": true,
+    "pending_is_public_terminal": false,
+    "per_arm_additional_numerator": "2*W*N*(schedule+payload)",
+    "per_arm_denominator": "2*A*W*N",
+    "physical_measure": "same positive source row has a qualified FIFO realization",
+    "prior_write_generation_cost_retained": true,
+    "realization": "physical_schedule::read_only",
+    "separate_adaptive_feedback_requires_prefix_realization": true,
+    "universal_os_law": null,
+    "weighted_bound": "schedule_loss::counted"
+  },
+  "semantic_controls": {
+    "accept_wrong_literals": {
+      "diagnostic": "assertion failed",
+      "function": "schedule_loss::prefix"
+    },
+    "assign_larger_collision_mass": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "schedule_loss::ambiguous"
+    },
+    "double_charge": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "schedule_loss::counted"
+    },
+    "drop_terminal_bit": {
+      "diagnostic": "assertion failed",
+      "function": "schedule_loss::prefix"
+    },
+    "erase_missing_return": {
+      "diagnostic": "assertion failed",
+      "function": "schedule_loss::prefix"
+    },
+    "erase_observed_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "physical_schedule::read_only"
+    },
+    "ignore_stop": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "schedule_loss::prefix"
+    },
+    "pending_is_eof": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "schedule_loss::prefix"
+    },
+    "skip_ordinary_byte_comparison": {
+      "diagnostic": "invariant not satisfied at end of loop body",
+      "function": "reader_diagnostic::same"
+    }
+  },
+  "source_revision": "6c4a57d5df9713142eaac2a52d0aef40fe8cf13b",
+  "staged_application_sha256": "b0ca161c1c4aeed9b2e357c42b9ac8caf39fb2d3a6c7019c2bd9181ca3b67bfd",
+  "staged_executable_sha256": "d79c6910d4560a1b56de1111a558d40603e4b2573ff7bc850b4a87c5d3ca4cad",
+  "strict_application": 1037,
+  "strict_executable": 330,
+  "strict_imports": [
+    {
+      "boundary": 733,
+      "inference": 475,
+      "joint_environment": 34,
+      "producer": 80,
+      "public_observer_and_product": 247,
+      "scheduler": 307,
+      "std": 0
+    },
+    53
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

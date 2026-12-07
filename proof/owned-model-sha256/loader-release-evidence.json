@@ -1,0 +1,79 @@
+{
+  "scope": "Actual loader hash call, complete numeric SHA-256, all 32 comparison branches, publication and ordinary success RET on both pinned service images",
+  "owned_loader_receipt_sha256": "d379e5bb1b249746083c2d66704aa8b6bd82b987e457deb7db6d3071b588d45b",
+  "sha256_receipt_sha256": "c94cac093682d9ff88cac47937d4ad64f5b7aeba8bfa31fee9462348a22657d8",
+  "sha256_provider_theorem_sha256": "0397f804bdc389950ea6065e1cf3c2a7a3d6c4a5da460186516658a44b2e9e6e",
+  "images": {
+    "original": {
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "loader_static_sha256": "9c9670bd45df8e21a8768e7a425b7adb6e860eea4f9ed0377f7e0dddc4afa4b0",
+      "provider_role": "candidate",
+      "approved_digest_le_word": "0xe90518cf5371b6a41542676cd5251160326c439cd3bf9b702f6536d7f69340a7"
+    },
+    "framed": {
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "loader_static_sha256": "261376944f8d785d87a2dfc414c4342146c5b4535942324a87de1debf79d1054",
+      "provider_role": "framed",
+      "approved_digest_le_word": "0xe90518cf5371b6a41542676cd5251160326c439cd3bf9b702f6536d7f69340a7"
+    }
+  },
+  "production_model": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "loader_body_sha256": "404254e4d04a8f6d48eba6da723fc343fc2908a2be03f6183a440e648f2fed37",
+  "call": {
+    "slice_load_pc": "0xb0bb80",
+    "bl_pc": "0xb0bb88",
+    "sha_entry_pc": "0xb07e10",
+    "sha_return_pc": "0xb0bb8c",
+    "accepted_pc": "0xb0bd90",
+    "mismatch_clear_pc": "0xb0bdd4",
+    "success_ret_pc": "0xb0bdd0",
+    "sha_iv_addr": "0x202d18",
+    "sha_iv_loaded_hex": "67e6096a85ae67bb72f36e3c3af54fa57f520e518c68059babd9831f19cde05b",
+    "result_address": "loader SP+32",
+    "expected_pointer": "X23",
+    "publication_pointer": "X22",
+    "hash_stack_bytes": 528,
+    "loader_frame_bytes": 192
+  },
+  "proof_sources_sha256": {
+    "caller_sha.ml": "f277d0311a21c0e94a5b67cda03a22b0f0f7bae4e26d97de21082e6430d03ba8",
+    "caller_accept.ml": "e752981687b47e9a49ea0e9f188c727f5ae0df80bd0cf85f26c20b6cf7d844d2",
+    "caller_compare.ml": "19b7148a074e75b2d0590b90cdf5de912500381ad268ee811391dee8577057cf",
+    "caller_result.ml": "28a629bbc1de87e5ed7434673da3bbb442e2b5d0e7f1c0e4383b33b9e700995e",
+    "check_applied.py": "c16cc36fd5dd5eb23928faa36f848e9be1f8969ea636350b4e88fa81353e3ebf"
+  },
+  "closed_theorems_sha256": {
+    "OWNED_DIGEST_BLOCK_BANKED": "6d79ebf7bcd87fa3d0d524fcc60d0ea75113f76c510de0210536fc81ec7752ea",
+    "OWNED_LOADER_SHA_CALL": "ec9ce7ef2788f1b60b70de35a7637b4b6e8d0632bd9cd8cf4c3393b1231a764e",
+    "OWNED_LOADER_EQUAL_RETURN": "f60dfb297a52d0aa2ed402c75b033cbe158f6af567b5201b4f3aed855add3046",
+    "OWNED_LOADER_DIGEST_DECISION": "513238881d0b32014389f695f5cd5b1628fae4bd1fd259d3d1f86d578d3f0f26",
+    "OWNED_LOADER_SHA256_ACCEPT": "af9aa3f666c4f57d3016af32dc9159884879637013b6b36e7445d08059314034",
+    "OWNED_LOADER_SHA256_POLICY_DECISION": "bea6a74027c2cfafd1225125a3f4cfad892463bb395fa3bb1d46a267f2e95aee",
+    "OWNED_LOADER_SHA256_LAYOUT_WITNESS": "ef2d23d0904535ad8347e2fe4ed374ea854b8190b5268b7a88892eccd6dae682",
+    "OWNED_LOADER_RELEASE_CHECKPOINT": "eb190f91abaafdb7676aa9d2b9f80bc18695ecf9a1cad9ef818dffcaa16390d6"
+  },
+  "policy_decision_statement": "|- forall cs sp owner expected out msg approved.\n       LENGTH msg = 1192099840 /\\\n       owned_loader_sha_layout cs sp owner expected out\n       ==> ensures arm\n           (\\s.\n                aligned_bytes_loaded s (word 11581952) owned_loader_mc /\\\n                owned_digest_images s /\\\n                read PC s = word 11582336 /\\\n                read SP s = word_add sp (word 352) /\\\n                read X22 s = out /\\\n                read X23 s = expected /\\\n                read (memory :> bytes64 (word_add sp (word 360))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 368))) s = owner /\\\n                read (memory :> bytes64 (word_add sp (word 376))) s =\n                word 1192099840 /\\\n                read (memory :> bytes (owner,1192099840)) s =\n                num_of_bytelist msg /\\\n                read (memory :> bytes256 expected) s = approved)\n           (\\s.\n                read PC s =\n                (if word\n                    (sha256_digest_num\n                    (sha256_message_state sha256_standard_iv msg)) =\n                    approved\n                 then word 11582864\n                 else word 11582932) /\\\n                read SP s = word_add sp (word 352) /\\\n                read X22 s = out /\\\n                read X23 s = expected /\\\n                read (memory :> bytes64 (word_add sp (word 360))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 368))) s = owner /\\\n                read (memory :> bytes64 (word_add sp (word 376))) s =\n                word 1192099840 /\\\n                read (memory :> bytes (word_add sp (word 384),32)) s =\n                sha256_digest_num\n                (sha256_message_state sha256_standard_iv msg) /\\\n                read (memory :> bytes256 expected) s = approved)\n           (MAYCHANGE [SP; X18; X19; X20; X21; X22; X23; X24; X28; X29; X30] ,,\n            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,\n            MAYCHANGE\n            [memory :> bytes (cs,176); memory :> bytes (sp,352);\n             memory :> bytes (word_add sp (word 352),192);\n             memory :> bytes (out,56)])",
+  "release_checkpoint_statement": "|- forall cs sp owner expected out msg.\n       LENGTH msg = 1192099840 /\\\n       owned_loader_sha_layout cs sp owner expected out\n       ==> ensures arm\n           (\\s.\n                aligned_bytes_loaded s (word 11581952) owned_loader_mc /\\\n                owned_digest_images s /\\\n                read PC s = word 11582336 /\\\n                read SP s = word_add sp (word 352) /\\\n                read X22 s = out /\\\n                read X23 s = expected /\\\n                read (memory :> bytes64 (word_add sp (word 360))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 368))) s = owner /\\\n                read (memory :> bytes64 (word_add sp (word 376))) s =\n                word 1192099840 /\\\n                read (memory :> bytes (owner,1192099840)) s =\n                num_of_bytelist msg /\\\n                read (memory :> bytes256 expected) s =\n                word\n                105397899186633942691270370790065206065989077900328380940066084493457620156583)\n           (\\s.\n                read PC s =\n                (if word\n                    (sha256_digest_num\n                    (sha256_message_state sha256_standard_iv msg)) =\n                    word\n                    105397899186633942691270370790065206065989077900328380940066084493457620156583\n                 then word 11582864\n                 else word 11582932) /\\\n                read SP s = word_add sp (word 352) /\\\n                read X22 s = out /\\\n                read X23 s = expected /\\\n                read (memory :> bytes64 (word_add sp (word 360))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 368))) s = owner /\\\n                read (memory :> bytes64 (word_add sp (word 376))) s =\n                word 1192099840 /\\\n                read (memory :> bytes (word_add sp (word 384),32)) s =\n                sha256_digest_num\n                (sha256_message_state sha256_standard_iv msg) /\\\n                read (memory :> bytes256 expected) s =\n                word\n                105397899186633942691270370790065206065989077900328380940066084493457620156583)\n           (MAYCHANGE [SP; X18; X19; X20; X21; X22; X23; X24; X28; X29; X30] ,,\n            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,\n            MAYCHANGE\n            [memory :> bytes (cs,176); memory :> bytes (sp,352);\n             memory :> bytes (word_add sp (word 352),192);\n             memory :> bytes (out,56)])",
+  "accept_statement": "|- forall cs sp owner expected out lr msg.\n       LENGTH msg = 1192099840 /\\\n       owned_loader_sha_layout cs sp owner expected out\n       ==> ensures arm\n           (\\s.\n                aligned_bytes_loaded s (word 11581952) owned_loader_mc /\\\n                owned_digest_images s /\\\n                read PC s = word 11582336 /\\\n                read SP s = word_add sp (word 352) /\\\n                read X22 s = out /\\\n                read X23 s = expected /\\\n                read (memory :> bytes64 (word_add sp (word 360))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 368))) s = owner /\\\n                read (memory :> bytes64 (word_add sp (word 376))) s =\n                word 1192099840 /\\\n                read (memory :> bytes64 (word_add sp (word 488))) s = lr /\\\n                read (memory :> bytes (owner,1192099840)) s =\n                num_of_bytelist msg /\\\n                read (memory :> bytes (expected,32)) s =\n                sha256_digest_num\n                (sha256_message_state sha256_standard_iv msg))\n           (\\s.\n                read PC s = lr /\\\n                read SP s = word_add sp (word 544) /\\\n                read (memory :> bytes64 out) s = word 1192099840 /\\\n                read (memory :> bytes64 (word_add out (word 8))) s = owner /\\\n                read (memory :> bytes64 (word_add out (word 16))) s =\n                word 1192099840 /\\\n                read (memory :> bytes (word_add out (word 24),32)) s =\n                sha256_digest_num\n                (sha256_message_state sha256_standard_iv msg))\n           (MAYCHANGE [SP; X18; X19; X20; X21; X22; X23; X24; X28; X29; X30] ,,\n            MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI ,,\n            MAYCHANGE\n            [memory :> bytes (cs,176); memory :> bytes (sp,352);\n             memory :> bytes (word_add sp (word 352),192);\n             memory :> bytes (out,56)])",
+  "run": {
+    "kind": "HOL Light supplemental replay from unchanged native numerical predecessor",
+    "parent_program_sha256": "7cf729e4c5d4ba8ec0df62cb5f256a7617501fd61efd14a51f552903de68d8da",
+    "log_sha256": "5493d85e6b9dca38ba963e9f3e2a2b312b92907d85d3a257ba615aee21078b82",
+    "program_sha256": "b2ed63972d4c1c8c7842d8044fbd8da5aa19d605619be8daddda64a3b8788d84",
+    "compiled_sha256": "3fa8beeab9ff6caa45651af4387768d5d21ad38b67750fcfb9414be14a1f7329"
+  },
+  "changed_first_expected_byte_load": {
+    "pc": "0xb0bb90",
+    "original_word": "0x394002ea",
+    "changed_word": "0x394006ea",
+    "expected_bytes_hex": "0001",
+    "computed_first_byte": 0,
+    "original_checked": true,
+    "changed_rejected": true,
+    "positive_log_sha256": "e16d26f791dc5b7763b351e06f684471efbf96d865241a9389a94508a201b458",
+    "negative_log_sha256": "b53eb5311002a56eef2a03309508fda0d743081361d3d766d1ec8059cd32fa92"
+  }
+}

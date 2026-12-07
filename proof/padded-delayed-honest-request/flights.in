@@ -1,0 +1,7 @@
+verus! {
+impl<P:Primitives> Complete<P>{
+    pub(crate) fn into_private_roles(self)->(roles:(client::Established<Channel<P>>,Channel<P>))
+        ensures roles==(self.left(),self.right()),
+    {(self.client,self.service)}
+}
+}

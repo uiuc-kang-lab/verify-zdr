@@ -1,0 +1,133 @@
+{
+  "erased_production_bodies_sha256": {
+    "effects::read_frame": "d96070f21dfcf033ef18f377d87f1b979115f17a037a8cf0e2872fdc043c8489",
+    "effects::write_frame": "655e97b5b74ed111170d2dde1dd9617fa3dffc66dabda68006521174916c68fc",
+    "noise_nk::finish_responder": "daa94b793b40e5e513a9e637d058649bbdecce22f34269b28f31d7cacd3c6e09",
+    "noise_nk::open_once": "ade3944d7cc8b3356cf076860bc20c3dd5c7fc40f9dcbe808fa1c1d486c6ebf0",
+    "noise_nk::seal_once": "8882282b6f368f737c9bc366aaf43a333b8300b52b69b1ea1b499a4ddb2a15e8",
+    "server::encode": "b17c4c22b4ff59eab3726e11b35f2e717e92a1be83104675d3b4b1197f1e0e9a",
+    "server::finish": "2e6d81e65e9992b806e18039693ef911239a3cd67a26fb4389c148bdd1debd80",
+    "server::start": "2880b7c4a5b6ae82f19c7dd809d2491b585c9068ddfa3769a5f5f14914dba983"
+  },
+  "exercised_trees_sha256": {
+    "committed_application": "aa3bf6bea169593fec18c342f2c7987cb7864914b3a39a1943ac9b4b97efa930",
+    "confined_boundary": "21259897a892ccefda4fbc8cedfe4b9e2f928be886a07911b783f0040223dbcd",
+    "external_continuation": "0cf0590ae8f1106beb68a49a52d481ff1fe32dccbf2b3cf497f01405d0036a61",
+    "issued_outputs": "73fb76121f3a1c2f20ddd55ce3c6907f877a8ab3332f6dc18bd8efe4e0e7c56c",
+    "owned_application": "72f2534a22647ba8f4242268ba465d3fd4019a35e20469129b9c78fcd61d33ac",
+    "run_custody": "73fb76121f3a1c2f20ddd55ce3c6907f877a8ab3332f6dc18bd8efe4e0e7c56c"
+  },
+  "native_execution": [
+    "Both typed protected replies flushed their measured flight without releasing a worker",
+    "Both live typed mailboxes reached certified worker responses and receipts across reverse completions and write stops",
+    "Both protected row stores preserved live reservations across future slots and repeated operations",
+    "335 raw submissions matched the Context and ResponderFlight admission rules",
+    "Both certified sockets answered the enrolled request, rejected a wrong ticket, corrupted packet and receipt, and withheld dispatch on pending flush and partial input",
+    "Certified sockets waited for the returning flush and matched the registered release in both variants",
+    "Independent registered loans minted identical request ciphertext and retained distinct ticket lifetimes",
+    "Registered client split and ticket matched at seven enrollment and handshake cuts",
+    "Both roster loans certified reverse completions and rejected swapped seats for the same owner and context",
+    "Joined registered sockets completed under both dispatchers",
+    "both dispatchers routed identical handshakes to their own enrolled workers, waited for pending enrollment and completed a concurrent honest receipt",
+    "registered submission at authenticated arrival, seven refusal schedules per dispatcher, and a foreign enrollment still usable",
+    "four paired external sockets, first differing byte at offset 11, different route eligibility and two receipts under independently supplied keys",
+    "both socket dispatchers completed interleaved honest, registered and public-model receipts and rejected all 53 failed second-flight prefixes",
+    "paired poll histories and addressed records through pre-poll rejection, first, middle and final cancellation, and a stop past the natural return",
+    "public predictions across eight overlapping client calls, five stopped headers and three paired checkpoint returns",
+    "fragmented request, response and receipt reads, five receipt schedules and an overlapping stopped server read",
+    "both fixed bits, two overlapping clients, byte-for-byte stock requests, responses and receipts, owner-bound private completions, refusal schedules and selected-checkpoint inference, rejection and cancellation"
+  ],
+  "native_fixture_sha256": "85bbac4c20f356246d2404f9eb93551c91c043609a7fb3afcd6dcf175c57b534",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "accept_duplicate_flush_return",
+    "drop_deferred_row",
+    "refuse_a_matching_registered_context",
+    "refuse_all_registered_replies",
+    "reopen_stale_slot",
+    "replace_registered_ticket_context",
+    "reply_advance_wrong_context",
+    "reply_echo_wrong_challenge",
+    "reply_exchange_external_key_directions",
+    "reply_replace_generated_flight",
+    "reply_report_different_source_key",
+    "reply_use_different_offer_key",
+    "reverse_pending_flush",
+    "spend_external_ticket_in_other_context",
+    "store_other_offer",
+    "store_other_worker",
+    "take_first_prepared_row"
+  ],
+  "rejected_ownership": [
+    "mix_real_loans_with_identical_ticket_bytes"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/branded_ticket_ownership.py": "03d83a72e3974ab03f00146659b863645c50a4a8f02516476fbb6fea635b6b0a",
+    "proof/shared-responder-v2/certified-application-evidence.json": "84d0532197c3510fc2c1ecf8d1ff3015382d9516b8927e52056752e6feaee31c",
+    "proof/shared-responder-v2/check_registered_dispatch.py": "bd87a130960dad94923296aecfc839ae1feef03e52b01d2973049db0e3ffd48c",
+    "proof/shared-responder-v2/external_ticket.rs.in": "2ac00e4f30710e5ddbed4e3f9ce9844a2ff92b8959f1203f076c96aaef51fe49",
+    "proof/shared-responder-v2/external_ticket_vectors.rs.in": "b4891b3044464a7a85ee6e1b241064ecd8da3da2b8325e8c5e3bb964c31bb133",
+    "proof/shared-responder-v2/issuer_replies.rs": "794ce479258445c5de970f1bb91a8f2a4afb0fdb989e75173a8b535fd5eab0d2",
+    "proof/shared-responder-v2/issuer_replies_vectors.rs.in": "fb0415cf404ee09b3b1bb247bec66c1d5ca801fe6b1269f4a69b5ab82fd9925c",
+    "proof/shared-responder-v2/live_mailbox.rs": "6f4135f900df73501823de26379d9a523d88dc59df719bdb755204da37a07ed7",
+    "proof/shared-responder-v2/live_row_identity.rs.in": "7fd5c7116ec70b43256526978c0f3ee71a5b952984824c03648a8b17d6bdf4c4",
+    "proof/shared-responder-v2/live_row_store.rs": "923a80be5725bd5794cf84d7fd3e65bf06683d3a971f101989608f4f6eef37d2",
+    "proof/shared-responder-v2/registered_client_acceptance.rs.in": "ead8ef90c3a81125ff67cbab3dae1f435ccdde8f2a0441c707fdae6a59590f73",
+    "proof/shared-responder-v2/registered_client_completion.rs.in": "a68d98e47e1606b3457bf91740c4b08f702bcc3de4d9297089ba6f04d4ac9ab1",
+    "proof/shared-responder-v2/scoped_offer_key.rs.in": "0aebe75bcbd10f4aed9fde2451586d73121cdf051c64d77e9d40b5839995186f",
+    "proof/shared-responder-v2/stage_branded_tickets.py": "30adbb220a7084917dc1d764dcc5037b324cbf5ed0e508994024c05deff68858",
+    "proof/shared-responder-v2/stage_issuer_replies.py": "310dce71741ba5a096e56cfcb9ed5c6e637369f402276f8e51457d20aa18fcee",
+    "proof/shared-responder-v2/stage_live_rows.py": "f636c1969dc101b598069052a1d9df022140a1651bb59d05daff354f0947cc1d",
+    "proof/shared-responder-v2/stage_registered_completion.py": "7af83a079c5d4ef4480d9903804ef86527bd0ee8c22f373c1cbcd8a66b1b93dc"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 15,
+    "client_stream_io": 14,
+    "committed_application": 169,
+    "confined_boundary": 746,
+    "confined_inference": 464,
+    "confined_producer": 27,
+    "external_continuation": 208,
+    "issued_inputs": 8,
+    "issued_outputs": 46,
+    "owned_application": 149,
+    "public_external": 199,
+    "query_driver": 50,
+    "run_custody": 21,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  },
+  "verified_additions": {
+    "committed_application": 12,
+    "confined_boundary": 7,
+    "external_continuation": 1,
+    "issued_outputs": 6,
+    "owned_application": 12
+  },
+  "verified_trees_sha256": {
+    "committed_application": "7b6cbbd76e3498bebc442ac2c87eff7738de12973deb7edec43b018479c55b17",
+    "confined_boundary": "21259897a892ccefda4fbc8cedfe4b9e2f928be886a07911b783f0040223dbcd",
+    "external_continuation": "0cf0590ae8f1106beb68a49a52d481ff1fe32dccbf2b3cf497f01405d0036a61",
+    "issued_outputs": "bacccd126c12766268a2a26711750aa52a654ecec643ec5a0f2bbf7302e0cae5",
+    "owned_application": "ddb2e66b466a407c0a5596e427981557fae709b3e2e1e9ac043a6a1272dbc3ed",
+    "run_custody": "bacccd126c12766268a2a26711750aa52a654ecec643ec5a0f2bbf7302e0cae5"
+  }
+}

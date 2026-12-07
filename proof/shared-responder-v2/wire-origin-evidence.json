@@ -1,0 +1,190 @@
+{
+  "controls": {
+    "accept_counter_one": "postcondition not satisfied",
+    "accept_length_only": "invariant not satisfied at end of loop body",
+    "address_the_first_replica": "postcondition not satisfied",
+    "answer_other_client": "postcondition not satisfied",
+    "change_message_nonce": "postcondition not satisfied",
+    "grant_after_failed_flush": "postcondition not satisfied",
+    "ignore_first_collision": "postcondition not satisfied",
+    "ignore_reply_cursor": "postcondition not satisfied",
+    "ignore_request_owner": "invariant not satisfied at end of loop body",
+    "omit_packet_tag_comparison": "postcondition not satisfied",
+    "omit_responder_count": "assertion failed",
+    "publish_external_packet_twice": "postcondition not satisfied",
+    "reuse_initial_cursor": "postcondition not satisfied",
+    "reverse_external_keys": "postcondition not satisfied",
+    "roll_back_refused_cursor": "postcondition not satisfied",
+    "skip_challenge_echo": "postcondition not satisfied",
+    "suppress_allowed_response": "postcondition not satisfied",
+    "swap_flight_components": "postcondition not satisfied",
+    "treat_unexpected_reply_as_silence": "postcondition not satisfied"
+  },
+  "issued_input_schema": {
+    "outer_count_order": [
+      "#c_N_init_recv",
+      "#c_N_init_send_config",
+      "#c_N_resp_recv",
+      "#c_N_resp_send_config",
+      "#c_config_initiator",
+      "#c_init2resp_recv",
+      "#c_resp2init_recv",
+      "n_C",
+      "n_M",
+      "n_S"
+    ],
+    "replication": {
+      "initiator": [
+        "!i_N_init_parties<=n_S",
+        "c_config_initiator",
+        "c_resp2init_recv",
+        "!i_Nis<=n_M",
+        "c_N_init_send_config",
+        "!i_Nir<=n_M",
+        "c_N_init_recv"
+      ],
+      "process": [
+        "c_start",
+        "!i_C<=n_C",
+        "c_new_context"
+      ],
+      "responder": [
+        "!i_N_resp_parties<=n_S",
+        "c_init2resp_recv",
+        "!i_Nrs<=n_M",
+        "c_N_resp_send_config",
+        "!i_Nrr<=n_M",
+        "c_N_resp_recv"
+      ]
+    },
+    "tuples": {
+      "c_N_init_recv": "counter_rcvd:counter_t,ciphertext_data_rcvd:bitstring",
+      "c_N_init_send_config": "plaintext_data_0:bitstring,use_original:bool,counter:counter_t",
+      "c_N_resp_recv": "counter_rcvd:counter_t,ciphertext_data_rcvd:bitstring",
+      "c_N_resp_send_config": "plaintext_0:bitstring,use_original:bool,counter:counter_t",
+      "c_config_initiator": "",
+      "c_init2resp_recv": "E_i_pub_rcvd:G_t,payload1_enc_rcvd:bitstring",
+      "c_new_context": "previous:v2_cursor_t,challenge:bitstring",
+      "c_resp2init_recv": "E_r_pub_rcvd:G_t,payload2_enc_rcvd:bitstring",
+      "c_start": ""
+    }
+  },
+  "issued_output_schema": {
+    "c_N_init_recv": [
+      [
+        "c_client_receipt",
+        "wire_receipt"
+      ]
+    ],
+    "c_N_init_send_config": [
+      [
+        "c_N_init_send",
+        "(counter,ciphertext_data_send,packet_frame(ciphertext_data_send))"
+      ]
+    ],
+    "c_N_resp_recv": [],
+    "c_N_resp_send_config": [
+      [
+        "c_N_resp_send",
+        "(counter,ciphertext_data_send,packet_frame(ciphertext_data_send))"
+      ]
+    ],
+    "c_config_initiator": [
+      [
+        "c_init2resp_send",
+        "(E_i_pub_sent,payload1_enc,packet_frame(packet_join(G_to_bitstring(E_i_pub_sent),payload1_enc)))"
+      ]
+    ],
+    "c_init2resp_recv": [
+      [
+        "c_resp2init_send",
+        "(E_r_pub_sent,payload2_enc,Leak(T_r_recv,T_r_send),packet_frame(packet_join(G_to_bitstring(E_r_pub_sent),payload2_enc)))"
+      ],
+      [
+        "c_resp2init_send",
+        "(E_r_pub_sent,payload2_enc,Ok,packet_frame(packet_join(G_to_bitstring(E_r_pub_sent),payload2_enc)))"
+      ]
+    ],
+    "c_new_context": [
+      [
+        "c_context_ready",
+        "(cursor,v2_ready(packet_frame(challenge),packet_frame(offer)))"
+      ],
+      [
+        "c_context_ready",
+        "(cursor,v2_refused)"
+      ]
+    ],
+    "c_resp2init_recv": [
+      [
+        "c_wait_before_2nd_part",
+        "Leak(T_i_send,T_i_recv)"
+      ],
+      [
+        "c_wait_before_2nd_part",
+        "Ok"
+      ]
+    ],
+    "c_start": [
+      [
+        "c_public_hash",
+        "(key_hash,v2_profile,v2_anchor(issuer_seed),v2_genesis)"
+      ]
+    ]
+  },
+  "native_execution": {
+    "observations": {
+      "addressed_tuples": "14 Snow schedules, 180 issued-game calls",
+      "issued_replies": "14 Snow schedules, 180 issued-game calls\n270 host write cuts, 106 external flush cuts, 6 terminal fault schedules",
+      "normalized": "14 Snow schedules, 180 issued-game calls"
+    },
+    "registry_packages": 38
+  },
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/ideal-attestation/check_dummy_epoch.py": "add5c9da1c5d239a1b7df99dd6127b6dc2ad8e7559c973aa30e667afa4f9c87f",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "proof/shared-responder-v2/check_wire_origin.py": "8a24f063f46254dbfa5c79337180abebec7cb903642c10f7f5988cceb3a5604f",
+    "proof/shared-responder-v2/check_wire_origin_game.py": "405e8b3d251c68769bb5c165d54ec6acfb9f4c5b066074e369b9ec1bf5df1210",
+    "proof/shared-responder-v2/interleaved-evidence.json": "06d8282e991937227a5c2dd2205b0f7640b7c95ec0cf95c1efbdb6f7fd5dafae",
+    "proof/shared-responder-v2/issued-bound-evidence.json": "d5e94695b59d8f2ac7cf8b2ed858f63c56a5de39b7d0b5ea2731a3746aeb948e",
+    "proof/shared-responder-v2/issued-keys-evidence.json": "99755cd2bb9680b24c4192022c5e8bbfd9c4c9f255a814c70af9741a539afee0",
+    "proof/shared-responder-v2/issued_input_schema.py": "44173ba68c04a1ddd51be3b9c39399db84bf31acdc80f02bb80874a2fc53fd04",
+    "proof/shared-responder-v2/issued_inputs.rs": "2ce0951080fcba21b53e3542a602505b3ac853a2d1095bf4d64b557e4baff5f3",
+    "proof/shared-responder-v2/issued_inputs_vectors.rs": "f14ff8e6a84837c3ab83ce4d0cac7f8fcdbbc233f6cc27a506f3cbd22cd1d61e",
+    "proof/shared-responder-v2/issued_outputs.rs": "393b3cfd4d8d08b12cb2cb0edb25588e94543c8d25ff24969ff26d80d001e61d",
+    "proof/shared-responder-v2/issued_outputs_vectors.rs": "be336e36980f04390f283d33bb04ba4d561de2c88cf91fde930aa18472b83e1c",
+    "proof/shared-responder-v2/issued_public.rs": "e81d6008f6471a9e0f58e29070ff2394dd1b678051e30839aed9a2f681415922",
+    "proof/shared-responder-v2/wire-origin-game-evidence.json": "0f8ba0f41f8ca2083db1c34e51cb80528a88546dacba1a3feb8236a4c60c0ce4",
+    "proof/shared-responder-v2/wire_origin.rs": "77d82e9e5fa64cf8469864c0110f9fb94b4fccf4a843e7e53e2d8a9351fe2e67",
+    "proof/shared-responder-v2/wire_origin_game.py": "d7857cd370544431ad2c173ea2552ff7c719eec8e282b881c47f6872297c2ab9",
+    "proof/shared-responder-v2/wire_origin_law.rs": "e504400fa09d9fec3643c862b62a91ac47ccfbd8b4e650a48c072b081e0d597c",
+    "proof/shared-responder-v2/wire_origin_schedule.rs.in": "ffd0b3c61216c0453c69d8de3b69457626f6fbffa3c434e6ab45e01c3c1a8aa1",
+    "proof/shared-responder-v2/wire_origin_vectors.rs": "abd4468e78a7c15864f78becb18d87baaadf144b2a14cb8ce6d1c3ce1a347691",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/Cargo.toml": "40e69d1fb0120565494b927e017b6032b71addeb02b4f76b98ecf884b19d7946",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "staged_boundary_sha256": "4ad50b0c616d47487e022a2811043f66b21a034edc46c6dea9a16351eba7ecf6",
+  "staged_scheduler_sha256": "8f87c214e71f52a61328e1c0028cc4fafb5acb1d46eb1ab9c18b35d4acd9eb81",
+  "strict_verified": {
+    "application_frame": 32,
+    "confined_boundary": 682,
+    "issued_inputs": 7,
+    "issued_outputs": 19,
+    "relay_and_law": 33,
+    "scheduler": 47
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

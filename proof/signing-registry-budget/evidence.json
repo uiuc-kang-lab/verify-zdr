@@ -1,0 +1,73 @@
+{
+  "inputs_sha256": {
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/packet_runtime_envelope.py": "39f0fa472bf5ae2fc870470b4f69579c6580a3a41897a192080bfdb25d6e6ea6",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-history/check.py": "c96bc3c13a81a92340a128831dc7a0f64bb3bdc96935a6c860378014fd64866c",
+    "proof/offer-verifier-queries/erasure.py": "23a2472eb7d52ea57f29d788a89119a2bf9d4bfc2d6484d74f440e646037d258",
+    "proof/signing-registry-budget/README.md": "a66a3b7c14b867f03e3d6f962aeeaf771cb885a4bb805378ec00d12421aad989",
+    "proof/signing-registry-budget/budget.rs": "8ff640ba22f5794f1ac395d810e9c76776430be7ab62eade32f37cd75c03d48a",
+    "proof/signing-registry-budget/calculator.py": "586ca4ef63894114ed168fdcedf8d636f26576d9cc42a848e8c3c86776fdb3f6",
+    "proof/signing-registry-budget/check.py": "5f81510a2b3f35a6af1024631eef4e9aa34066c413e5180a90fe4a06744c304d",
+    "proof/signing-registry-budget/source.py": "bc50161e70e1a27e569e84b9bbe87323fcf13b01c1f19aaba2d1165d59dc44b3"
+  },
+  "operation_coefficient_comparisons": 2106,
+  "parents_sha256": {
+    "proof/certified-signing-game/evidence.json": "c648880745b0fc772899801cbb1e341ecba60dd182dc455cd407e12d377980ec",
+    "proof/offer-signing-reduction/evidence.json": "08108b83dfca01596da2e7d672fc4d69be42e830fa69dad3ad3044f18f371f0a",
+    "proof/offer-verifier-budget/evidence.json": "c3c96cee7ffb9c467198aa5d7c8441084f33d747fef61908754bb24611a44793",
+    "proof/offer-verifier-queries/evidence.json": "9d3fcedc295a56ba2e5d2d1cee3207a3bdd574ea67080352af2d5770357582b1",
+    "proof/receipt-owner-advantage/evidence.json": "7bf1b71ca176dbe237dae592823929c302c8f6aba8add20bbd26f9cfc7aa067e"
+  },
+  "positive": {
+    "caps": {
+      "#sign_raw": 5,
+      "Nissue": 4,
+      "Nkey": 3,
+      "Nverify": 37
+    },
+    "empty_horizon_counts": {
+      "#sign_raw": 0,
+      "Nissue": 1,
+      "Nkey": 1,
+      "Nverify": 1
+    },
+    "example_input_sha256": "f69de582d26a905752695fea29a9f747a141f084f582188d5e19abb8d8965b4e",
+    "receipt_gap_tickets": [
+      4,
+      19
+    ],
+    "runtime_upper": {
+      "time_1": "1205/7",
+      "time_2": "5996/7",
+      "time_3": "8882/7"
+    },
+    "synthetic_registry_probability_upper": "13/40000"
+  },
+  "registry_model_sha256": "5c516d5cd47bcce56c2c6e7be0ecbf10abc5826b1e5c03ad341d2110f801dc69",
+  "registry_transcript_sha256": "ab588cbf9220a7f963d24adc98da959e6d0c7d53405d3a60423e33f547390705",
+  "rejected_calculator_controls": [
+    "replace all sign_raw submissions by maximum per handle",
+    "discard additional registry verification calls",
+    "charge a game-10 direct signature as 96 bytes",
+    "truncate signing inputs to application verifier limit",
+    "sign certificate omits a per-handle query",
+    "smaller hash reduction runtime",
+    "reuse prices under a larger signature domain",
+    "floating point price",
+    "negative enrollment budget",
+    "invalid key-collision probability",
+    "nonmonotone signed resource polynomial",
+    "change Game 10 si to a signing input",
+    "normalize zero-weight population"
+  ],
+  "restored_verifier_query_bounds_sha256": "58bab4722c507d3bbdf9c5c23139ee8d0d86451b7ffe41d4a4a1c3b8b0c048ec",
+  "schema": 1,
+  "source_controls": [
+    "exclude unrelated checks",
+    "underprice normalized signature",
+    "collapse all handle budgets"
+  ],
+  "strict_verus_obligations": 752
+}

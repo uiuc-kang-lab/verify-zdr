@@ -1,0 +1,199 @@
+{
+  "finite_experiments": {
+    "clipped_middle": {
+      "application_accept": [
+        64,
+        0
+      ],
+      "full_cap": 64,
+      "full_packet_accept": [
+        16,
+        48
+      ],
+      "matched_packet_accept": [
+        16,
+        0
+      ],
+      "matched_stopped": 0,
+      "middle_cap": 16,
+      "prefix_matched": 1,
+      "prefix_mismatched": 3,
+      "signed_gap": 32,
+      "weight": 64
+    },
+    "closed_handoffs": {
+      "application_accept": [
+        48,
+        16
+      ],
+      "full_cap": 32,
+      "full_packet_accept": [
+        32,
+        32
+      ],
+      "matched_packet_accept": [
+        32,
+        16
+      ],
+      "matched_stopped": 3,
+      "middle_cap": 16,
+      "prefix_matched": 3,
+      "prefix_mismatched": 1,
+      "signed_gap": 0,
+      "weight": 112
+    },
+    "empty_matched_law": {
+      "application_accept": [
+        0,
+        0
+      ],
+      "full_cap": 16,
+      "full_packet_accept": [
+        0,
+        0
+      ],
+      "matched_packet_accept": [
+        0,
+        0
+      ],
+      "matched_stopped": 2,
+      "middle_cap": 0,
+      "prefix_matched": 0,
+      "prefix_mismatched": 1,
+      "signed_gap": 0,
+      "weight": 48
+    },
+    "hidden_survivor_bias": {
+      "application_accept": [
+        48,
+        16
+      ],
+      "full_cap": 32,
+      "full_packet_accept": [
+        32,
+        32
+      ],
+      "matched_packet_accept": [
+        32,
+        16
+      ],
+      "matched_stopped": 0,
+      "middle_cap": 16,
+      "prefix_matched": 3,
+      "prefix_mismatched": 1,
+      "signed_gap": 0,
+      "weight": 64
+    },
+    "native_orientation_runs": 5184,
+    "null_support": {
+      "application_accept": [
+        0,
+        0
+      ],
+      "full_cap": 0,
+      "full_packet_accept": [
+        0,
+        0
+      ],
+      "matched_packet_accept": [
+        0,
+        0
+      ],
+      "matched_stopped": 0,
+      "middle_cap": 0,
+      "prefix_matched": 0,
+      "prefix_mismatched": 0,
+      "signed_gap": 0,
+      "weight": 0
+    },
+    "true_joint_and_product_of_marginals": [
+      [
+        48,
+        16
+      ],
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_measured_application.py": "9303ee1a99ff22cc108c15effe81fdbcdeed0b8bf24884168433775683d70b10",
+    "proof/ideal-attestation/check_middle_packet_reduction.py": "93eed317054d9a8b9a4b6b7d19727530a92e6a90f1d8cfce8d170774e8de1b15",
+    "proof/ideal-attestation/check_unconditioned_packet_application.py": "45e653c326d4d1ccc67605dbd8c74a314a03180594a1f204c4f2ac6c8d3db845",
+    "proof/ideal-attestation/unconditioned_packet_application.rs": "7d418decaba91acc28dca5fafbbf5a5b76cb1582c85ab5d5c7d963318dfc72a3",
+    "proof/ideal-attestation/unconditioned_packet_application_fixture.rs": "e60d6574ffa649eb7334dd0d78bf71cb58a57e91f51076d1ac87a2ecdc2e4e80",
+    "proof/ideal-attestation/unconditioned_packet_application_replay.rs": "56e9b1f9abaaf29d53791b5ea503d8067720d24636215aa9907345c629fa7695",
+    "proof/ideal-attestation/unconditioned_packet_application_runtime.rs": "89137015b68bf7a01044d3ee91ab6cccb98d190253f4a7943bfbe46929f1737d",
+    "proof/ideal-attestation/unconditioned_packet_application_vectors.py": "b1ebeaabf80f0d30f9e7585018b90c650305d99e576315aff06ecb91b6146525"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/measured_application_evidence.json": "54cca1ff1cc4e1bf0df492a2b73a3396bda79c7e89c8c34373074109885f7f6e",
+    "proof/ideal-attestation/middle_packet_reduction_evidence.json": "ac8a9fdcf8639379e74e882f03f33117874f3d88947858a68ee2c143a057ebae"
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": {
+    "assume_independent_lane_namespaces": "precondition not satisfied",
+    "charge_suffix_calls_only": "assertion failed",
+    "discard_public_bootstrap_history": "assertion failed",
+    "discard_reversed_signed_bound": "precondition not satisfied",
+    "drop_complement_for_closed_prefix": "postcondition not satisfied",
+    "drop_reference_prefix_charge": "postcondition not satisfied",
+    "erase_divergent_empty_handoffs": "postcondition not satisfied",
+    "forget_which_program_is_complemented": "postcondition not satisfied",
+    "lose_suffix_denominator_on_mismatch": "postcondition not satisfied",
+    "omit_survivor_transfer_charge": "postcondition not satisfied",
+    "run_packet_after_denied_handoff": "postcondition not satisfied",
+    "sample_survivors_for_full_packet": "postcondition not satisfied",
+    "use_only_equal_setup_weight": "assertion failed"
+  },
+  "staged_experiment_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "4b10086e71e563514124032d9bb5462c0206c42606075b2f050995385a5ed1fe",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/checked_packet_expression.rs": "f5c3461f0ccdaaea270103e5dbb07e74d2ee2b982933525894007958c6b05c2e",
+    "proof/ideal-attestation/device_prefix.rs": "d95d63e0ebcc3d339323590d2ea6ee3ff283e0ee707252bef7dfdc3e17a2cf5d",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "proof/ideal-attestation/header_public_groups.rs": "46f5799af7413085261db7ff8c97cd31923d51a11691d21ad06e19d02cc1cbd7",
+    "proof/ideal-attestation/header_robust_calibration.rs": "63f3451dbe400e8b5ae47c1bdea5214b00fc2b9f62b33baaf95fe685c0567f86",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a",
+    "proof/ideal-attestation/joint_addressed_projection.rs": "4095dafa102e0b23089fc9610ac158464c2c9c071f30e1434cffb8590b332f4c",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_header_callback_bound.rs": "86dbd87a38c3195b62ee1251f1fee596eefa014db8c446e3f85080621228c876",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/measured_application.rs": "f705291d2de615d3cbe32d8b153f37a4b28f4d2ddf6745850b0162b7aa338c61",
+    "proof/ideal-attestation/measured_application_endpoints.rs": "00e55db0a064ece33addd6c82c14548341379df0e095f49fa348db1aec45e4ed",
+    "proof/ideal-attestation/middle_packet_instance.rs": "306767dd35f3261592ad3b03bbc6b5c12f6e0753374e1eee28a5afa8461c3bf3",
+    "proof/ideal-attestation/middle_packet_machine.rs": "e275b7d87ec231889fa24027de5e5d5aab4d15f52fd6cf2a1f42ef8bbc4bccac",
+    "proof/ideal-attestation/middle_packet_reduction.rs": "c995d879cc888db6bfd84bbaf57f41b9a8365d73913071b252b82731ec6f0386",
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/ideal-attestation/packet_environment.rs": "33a80f4b74b6e0e0a283df0099d74aad4a3e3ff6c4376471e2584e2cd58bbce9",
+    "proof/ideal-attestation/packet_environment_arguments.rs": "3e90eaf6719fa216a91ac95c7352da9e7545eeaf0f3411356815c4cb3372be27",
+    "proof/ideal-attestation/packet_environment_witness.rs": "ef88291887f40db6a29eaaf91679605ee9661890d71636fca96225f284fa58be",
+    "proof/ideal-attestation/unconditioned_packet_application.rs": "7d418decaba91acc28dca5fafbbf5a5b76cb1582c85ab5d5c7d963318dfc72a3",
+    "proof/ideal-attestation/unconditioned_packet_application_fixture.rs": "e60d6574ffa649eb7334dd0d78bf71cb58a57e91f51076d1ac87a2ecdc2e4e80",
+    "proof/ideal-attestation/unconditioned_packet_application_runtime.rs": "89137015b68bf7a01044d3ee91ab6cccb98d190253f4a7943bfbe46929f1737d",
+    "proof/noise-packets/application_frame.rs": "9fafcded34f7eb3bce3ae97970ae8d165fe0b99b1fed0fc5cb210f811196d731",
+    "proof/noise-packets/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_joined_article": 602,
+  "strict_query_driver": 43,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

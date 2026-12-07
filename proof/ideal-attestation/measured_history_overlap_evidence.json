@@ -1,0 +1,58 @@
+{
+  "finite_example": {
+    "actual_first_difference": 4,
+    "arm_total": 8,
+    "closed_overlap": 2,
+    "first_difference_lower": 3,
+    "matched_closed": 2,
+    "matched_open": 2,
+    "open_overlap": 3,
+    "two_step_width_eight": {
+      "actual_first_difference": 32,
+      "closed_overlap": 16,
+      "first_difference_lower": 24,
+      "matched_closed": 16,
+      "matched_open": 16,
+      "open_overlap": 24,
+      "total": 64
+    }
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/check_measured_application.py": "9303ee1a99ff22cc108c15effe81fdbcdeed0b8bf24884168433775683d70b10",
+    "proof/ideal-attestation/check_measured_history_overlap.py": "7829669899b0d883c54a22c88e21af6a35496f6157a4afb1a793b0af77a5af59",
+    "proof/ideal-attestation/continuation.rs": "81071f94e70cb348642a521489c0b3902ea4a195ecda2c27ec080ce2842773c6",
+    "proof/ideal-attestation/coupling.rs": "75dabe2adbf55e7d975ed1da03dfb0b3690b533e829fa27099a0e2d86062d709",
+    "proof/ideal-attestation/measured_application_endpoints.rs": "00e55db0a064ece33addd6c82c14548341379df0e095f49fa348db1aec45e4ed",
+    "proof/ideal-attestation/measured_history_overlap.rs": "1f3a70b20d9d5ab6e630d5dae0a3401924383264dc951eb9f9940a89d0330562",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/measured_application_evidence.json": "54cca1ff1cc4e1bf0df492a2b73a3396bda79c7e89c8c34373074109885f7f6e"
+  },
+  "semantic_controls": {
+    "allow_missing_positive_rows": "assertion failed",
+    "charge_open_against_closed": "postcondition not satisfied",
+    "compare_only_history_length": "postcondition not satisfied",
+    "discard_exported_ticket_weight": "assertion failed",
+    "drop_reference_projection": "precondition not satisfied",
+    "insert_repeated_history": "assertion failed",
+    "take_larger_cell_mass": "postcondition not satisfied",
+    "use_device_table_twice": "postcondition not satisfied",
+    "waive_first_difference_loss": "postcondition not satisfied"
+  },
+  "staged_sources_sha256": {
+    "device_prefix.rs": "d95d63e0ebcc3d339323590d2ea6ee3ff283e0ee707252bef7dfdc3e17a2cf5d",
+    "finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "lib.rs": "bbd9087f166905210e0154ab4709a625fe432af8a0ccba71b47a4e7c2268934d",
+    "measured_application_endpoints.rs": "00e55db0a064ece33addd6c82c14548341379df0e095f49fa348db1aec45e4ed",
+    "measured_history_overlap.rs": "1f3a70b20d9d5ab6e630d5dae0a3401924383264dc951eb9f9940a89d0330562"
+  },
+  "strict_verified": 94,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

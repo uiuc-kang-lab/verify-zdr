@@ -1,0 +1,74 @@
+// Exhaust the two setup bits against the same fresh source used by the enrolled replay.
+use confined_inference::{qwen3,text};
+use response_token_budget::{four_setup::{self,Setup},fresh_batch::Input,mixed_sizing as mixed};
+use std::cell::Cell;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+
+fn service_poll(fd:std::os::fd::RawFd)->(i32,i16,bool) {include!("observed_service_poll.rs")}
+
+struct Storage {
+    cache:Vec<u32>, template:Vec<u8>, prompt:Vec<u32>, generated:Vec<u32>,
+    scratch:Vec<u32>, normalized:Vec<u8>, logits:Vec<f32>,
+}
+impl Storage {
+    fn new()->Self {
+        Self{cache:vec![0;28*2048*2048],template:vec![0;32768],prompt:vec![0;4096],generated:vec![0;256],
+            scratch:vec![0;32768],normalized:vec![0;32768],logits:vec![0.;qwen3::VOCAB]}
+    }
+}
+
+pub(super) fn run(weights:&[u8],model:&PublicModel<'_,HashModel>,mut d:Deployment) {
+    d[3]=ServiceConfig{max_request_bytes:16392,max_response_bytes:61440}.digest();
+    let mut storage:[Storage;3]=std::array::from_fn(|_|Storage::new());
+    let peers:[_;3]=std::array::from_fn(|_|UnixStream::pair().unwrap());
+    let visits:[_;3]=std::array::from_fn(|_|Rc::new(Cell::new(0)));
+    let polls:[_;3]=std::array::from_fn(|_|Cell::new(0usize));
+    let audits=[Setup::Enabled,Setup::Quiet,Setup::Denied].map(|s|
+        Rc::new(RefCell::new(Observed{quiet:s==Setup::Quiet,..Observed::default()})));
+    let mut inputs=Vec::new();
+    for (i,b) in storage.iter_mut().enumerate() {
+        let fd=peers[i].0.as_raw_fd();let counter=&polls[i];
+        let callback=move ||{
+            let (code,_,cancelled)=service_poll(fd);
+            assert_eq!((code,cancelled),(0,false));
+            counter.set(counter.get()+1);cancelled
+        };
+        let buffers=text::Buffers{template:&mut b.template,prompt_tokens:&mut b.prompt,generated_tokens:&mut b.generated,
+            tokenizer_scratch:&mut b.scratch,normalized:&mut b.normalized,logits:&mut b.logits};
+        let worker=owned_application::selected_producer::Selected::<Check,_>::new(weights,&mut b.cache,buffers,callback).unwrap();
+        inputs.push(Input{
+            game:Game{epochs:vec![epoch_with_caps(23,42,&d,16392,61440)],audit:audits[i].clone(),silent:false,fault:false},
+            route:Selected::new(d,model),handler:worker,
+            checker:Check::new(if i==2{Mode::Unauthenticated}else{Mode::Good},coins(0)),
+            policy:policy(&d),nonce:[23;32],source:Script{text:Some(b"hello"),calls:visits[i].clone()},
+        });
+    }
+    let [enabled,quiet,denied]=inputs.try_into().ok().unwrap();
+    let (rows,count)=four_setup::execute(enabled,quiet,denied);
+    assert_eq!(rows.iter().map(|r|r.setup).collect::<Vec<_>>(),[Setup::Unavailable,Setup::Denied,Setup::Quiet,Setup::Enabled]);
+    assert!(rows.iter().all(|r|r.weight==1));assert_eq!(count,1);
+    assert_eq!(rows.iter().map(|r|r.value.accept).collect::<Vec<_>>(),[false,false,false,true]);
+    assert!(rows[0].value.issued.is_none() && rows[1].value.issued.is_none());
+    for (i,expected) in [(2,Vec::new()),(3,32u32.to_be_bytes().to_vec())] {
+        let (issued,status)=rows[i].value.issued.as_ref().unwrap();
+        assert_eq!(issued.command.signal,[4]);assert_eq!(issued.command.poll,None);
+        assert!(matches!(issued.action,mixed::Move::At(mixed::Action::Submit(0,true,4))));
+        let mixed::Status::Returned(mixed::Return::Bytes(bytes),false)=status else{panic!("missing public read");};
+        assert_eq!(bytes,&expected);
+    }
+    assert_eq!(visits.map(|v|v.get()),[2,2,0]);
+    assert!(polls[0].get()>0 && polls[1].get()>0 && polls[2].get()==0);
+    let response=[&[2][..],&[0;8],&[0],b"Hello!"].concat();
+    for i in 0..2 {assert_eq!(audits[i].borrow().response_inputs,[(0,response.clone())]);}
+    assert!(audits[2].borrow().response_inputs.is_empty());
+    assert!(audits[1].borrow().response_rows.is_empty() && audits[2].borrow().response_rows.is_empty());
+    let good=audits[0].borrow();
+    let [(socket,operand,ciphertext)]=good.response_rows.as_slice() else{panic!("expected exactly one publication");};
+    assert_eq!((*socket,operand,ciphertext.len()),(0,&response,32));
+    println!("source setup=00 case=enabled weight=1 header=00000020 raw_length=32 vote=1");
+    println!("source setup=01 case=quiet weight=1 header=empty raw_length=absent vote=0");
+    println!("source setup=10 case=denied weight=1 issued=absent raw_length=absent vote=0");
+    println!("source setup=11 case=unavailable weight=1 issued=absent raw_length=absent vote=0");
+    println!("four-case source total=4 published=1 failed=3");
+}

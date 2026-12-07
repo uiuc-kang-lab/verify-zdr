@@ -1,0 +1,288 @@
+pub fn live_mailbox_cases(d: &Deployment, model: &PublicModel<'_, HashModel>) {
+    use confined_boundary::{
+        effects::measured_prelude::{self as measured, owned},
+        noise_nk::{Primitives as _, Secret as _},
+    };
+    use std::cell::Cell;
+    use APP_CRATE::{live_mailbox as live, source_join as source};
+
+    struct Issuer {
+        attempts: Rc<Cell<usize>>,
+        accept: bool,
+    }
+    impl EvidenceProvider for Issuer {
+        fn evidence(&mut self, b: [u8; 32]) -> Result<Vec<u8>, channel::Error> {
+            self.attempts.set(self.attempts.get() + 1);
+            if self.accept {
+                Ok(b.to_vec())
+            } else {
+                Err(channel::Error::Evidence)
+            }
+        }
+    }
+    struct Worker {
+        tag: u8,
+        log: Rc<RefCell<Vec<u8>>>,
+    }
+    impl Handler for Worker {
+        fn invoke(&mut self, body: &[u8], out: &mut [u8]) -> Completion {
+            assert_eq!(body, b"owner body");
+            self.log.borrow_mut().push(self.tag);
+            out[0] = self.tag;
+            Completion::Complete(1)
+        }
+    }
+    type Waiting<'run> = Rc<
+        RefCell<
+            std::collections::BTreeMap<usize, owned::ExternalInitiator<'run, noise::Primitives>>,
+        >,
+    >;
+    type Clients = Rc<
+        RefCell<
+            std::collections::BTreeMap<usize, (owned::ExternalClient<noise::Primitives>, [u8; 32])>,
+        >,
+    >;
+    struct Release<'run> {
+        waiting: Waiting<'run>,
+        clients: Clients,
+        at: Rc<RefCell<Vec<usize>>>,
+    }
+    impl<'run> source::Split for Release<'run> {
+        fn external(
+            &mut self,
+            ctx: usize,
+            key: &[u8; 32],
+            first: &[u8; 48],
+            second: &[u8; 48],
+        ) -> Status {
+            let start = self.waiting.borrow_mut().remove(&ctx).unwrap();
+            let (receive, send, client) = start.complete(ctx, key, first, second).unwrap();
+            assert!(self
+                .clients
+                .borrow_mut()
+                .insert(ctx, (client, send))
+                .is_none());
+            self.at.borrow_mut().push(ctx);
+            Status::Leak(receive, send)
+        }
+    }
+    #[derive(Default)]
+    struct Wire(Vec<u8>, usize, Option<usize>);
+    impl source::Host for Wire {
+        fn write(&mut self, v: &[u8]) -> (usize, bool) {
+            let n = self
+                .2
+                .map(|cut| cut.saturating_sub(self.0.len()))
+                .unwrap_or(v.len())
+                .min(v.len());
+            self.0.extend_from_slice(&v[..n]);
+            (n, n == v.len())
+        }
+        fn flush(&mut self) -> bool {
+            self.1 += 1;
+            true
+        }
+    }
+    struct Digest;
+    impl external_continuation::application_lane::Digest for Digest {
+        fn digest(b: &[u8]) -> [u8; 32] {
+            Sha256::digest(b).into()
+        }
+    }
+    type App<'run, 'p, 's, 'm, 'w> = APP_CRATE::Sessions<
+        'p,
+        Check,
+        live::Port<
+            'run,
+            channel::ServerPrimitives<'s, Issuer>,
+            noise::Primitives,
+            Worker,
+            Release<'run>,
+        >,
+        Selected<'m, 'w>,
+        Echo,
+        Mail,
+    >;
+
+    for randomized in [false, true] {
+        let counts = Rc::new(Cell::new(0));
+        let released = Rc::new(RefCell::new(vec![]));
+        let handled = Rc::new(RefCell::new(vec![]));
+        let mut issuers = [
+            Issuer {
+                attempts: counts.clone(),
+                accept: false,
+            },
+            Issuer {
+                attempts: counts.clone(),
+                accept: true,
+            },
+            Issuer {
+                attempts: counts.clone(),
+                accept: true,
+            },
+            Issuer {
+                attempts: counts.clone(),
+                accept: true,
+            },
+            Issuer {
+                attempts: counts.clone(),
+                accept: true,
+            },
+        ];
+        owned::with_source_rows(|factory| {
+            let waiting: Waiting<'_> = Default::default();
+            let clients: Clients = Default::default();
+            let release = Release {
+                waiting: waiting.clone(),
+                clients: clients.clone(),
+                at: released.clone(),
+            };
+            live::with_live(
+                factory,
+                vec![false, true],
+                release,
+                |port| {
+                    App::new(
+                        port,
+                        Selected::new(*d, model),
+                        Echo {
+                            calls: Default::default(),
+                            synthetic: None,
+                        },
+                        4,
+                        0,
+                        /*prediction*/
+                    )
+                },
+                |source| {
+                    let mut attempts = Vec::new();
+                    let mut wires = Vec::new();
+                    for (ctx, signer) in issuers.iter_mut().enumerate() {
+                        let mut host = Wire::default();
+                        let ep = channel::server_primitives(
+                            signer,
+                            if randomized {
+                                Box::new(DefaultResolver)
+                            } else {
+                                Box::new(Coins(79))
+                            },
+                        )
+                        .unwrap();
+                        let service = measured::provision(ep, *d, 256, 256);
+                        let client = noise::Primitives::new(if randomized {
+                            Box::new(DefaultResolver)
+                        } else {
+                            Box::new(Coins(39))
+                        })
+                        .unwrap();
+                        let tag = (10 + ctx) as u8;
+                        let pair = source.issue_with(
+                            1,
+                            service,
+                            client,
+                            Worker {
+                                tag,
+                                log: handled.clone(),
+                            },
+                            [25; 32],
+                            &mut host,
+                            |seat, peer, wire| {
+                                let o = confined_boundary::offer::decode(wire).unwrap();
+                                let mut first = [0; 48];
+                                let cp = owned::begin_external(
+                                    seat,
+                                    peer,
+                                    o.key,
+                                    o.evidence.try_into().unwrap(),
+                                    &mut first,
+                                )
+                                .unwrap();
+                                assert!(seat.for_context(ctx));
+                                assert!(waiting.borrow_mut().insert(ctx, cp).is_none());
+                                first
+                            },
+                        );
+                        if ctx == 0 || ctx == 4 {
+                            assert!(pair.is_none() && host.0.is_empty() && host.1 == 0);
+                            continue;
+                        }
+                        let (slot, peer) = pair.unwrap();
+                        assert_eq!(slot, ctx - 1);
+                        assert_eq!(host.1, 1);
+                        assert!(source.claim(slot).is_none());
+                        wires.push(host.0);
+                        attempts.push((slot, peer, tag));
+                    }
+                    assert_eq!(counts.get(), 4);
+                    if !randomized {
+                        assert_eq!(wires[0], wires[1]);
+                        assert_eq!(wires[1], wires[2]);
+                    }
+                    let mut peers = Vec::new();
+                    for (slot, first, tag) in attempts.into_iter().rev() {
+                        assert!(source.prepare_peer(slot, first));
+                        assert!(!source.prepare_peer(slot, first));
+                        // No wire operation has started. A different context may run meanwhile.
+                        assert!(source.claim(slot).is_none());
+                        peers.push((slot, tag));
+                    }
+                    assert_eq!(released.borrow().as_slice(), &[3, 2, 1]);
+                    assert!(handled.borrow().is_empty());
+                    let mut ready = Vec::new();
+                    for (slot, tag) in peers {
+                        let mut host = Wire::default();
+                        if slot == 2 {
+                            host.2 = Some(3);
+                        }
+                        if slot == 2 {
+                            assert!(!source.publish(slot, &mut host, true));
+                            assert_eq!(host.0, [0, 0, 0]);
+                            assert_eq!(host.1, 0);
+                            assert!(source.claim(slot).is_none());
+                            assert!(!source.return_flush(slot));
+                            continue;
+                        }
+                        assert!(source.publish(slot, &mut host, true));
+                        assert_eq!(host.1, 1);
+                        assert!(!source.publish(slot, &mut host, false));
+                        assert!(source.claim(slot).is_none());
+                        assert_eq!(host.0.len(), 52);
+                        let (client, send) = clients.borrow_mut().remove(&(slot + 1)).unwrap();
+                        let t = client.ticket(*b"owner-id", b"owner body").unwrap();
+                        ready.push((slot, t, send, tag));
+                    }
+                    if !randomized {
+                        assert_eq!(ready[0].1.ciphertext(), ready[1].1.ciphertext());
+                    }
+                    assert!(handled.borrow().is_empty());
+                    for (slot, ticket, tx, tag) in ready {
+                        assert!(source.return_flush(slot));
+                        assert!(!source.return_flush(slot));
+                        let socket = source.claim(slot).unwrap();
+                        assert!(source.claim(slot).is_none());
+                        let (wire, valid) = socket
+                            .transact::<_, _, Digest>(
+                                noise::Primitives::new(Box::new(DefaultResolver)).unwrap(),
+                                ticket,
+                                |ct| Sha256::digest(ct).into(),
+                            )
+                            .unwrap();
+                        assert!(valid);
+                        let ct = &wire[4..];
+                        let mut crypto = noise::Primitives::new(Box::new(DefaultResolver)).unwrap();
+                        let tx = crypto.import(&tx);
+                        let mut plain = vec![0; ct.len() - 16];
+                        assert_eq!(crypto.open(&tx, 0, &[], ct, &mut plain), Some(plain.len()));
+                        assert_eq!(plain, [b"\x02owner-id\0".as_slice(), &[tag]].concat());
+                    }
+                    assert!(waiting.borrow().is_empty());
+                    assert_eq!(clients.borrow().len(), 1);
+                    assert!(clients.borrow().contains_key(&3));
+                },
+            )
+        });
+        assert_eq!(handled.borrow().as_slice(), &[12, 11]);
+        assert_eq!(counts.get(), 4);
+    }
+}

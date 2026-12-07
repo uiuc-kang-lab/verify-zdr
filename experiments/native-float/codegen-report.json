@@ -1,0 +1,19 @@
+{
+  "host": "Darwin-arm64",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "rustc_verbose": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "build": "cargo rustc --offline --locked --release --manifest-path experiments/native-float/Cargo.toml --example codegen -- --emit=asm,llvm-ir",
+  "instructions_identical": true,
+  "instruction_count_per_function": 146,
+  "hardware_float_multiply": "fmul.4s",
+  "hardware_float_add": "fadd",
+  "instruction_words_sha256": "8a999ef980bff3ee523efc5cf72ed4266f82a9a8873f762b3605414d920541c8",
+  "binary_sha256": "6916265d7b7ef033778fff92c8556c4d85e1fe82db2fea4a1f526c6e0fa48476",
+  "sources_sha256": {
+    "experiments/native-float/lib.rs": "6eafa149963bc40365f034702565a137c1aa5cb9db52961565047e1f48d905ac",
+    "experiments/native-float/bit_contracts.rs": "d944cda7200cf7fc41eb6759078d8f2082a554c9bc412440038cebf5c5f2f1b7",
+    "experiments/native-float/examples/codegen.rs": "3acac8faa23f2cbe8f498e50b40cc939d44e06258d234cfaba372d474ee4a13b",
+    "src/session.rs": "5201eb7d9693fcc429f6436ecb1e0783e9877557d2e91584353ccf47f02de568"
+  },
+  "scope": "Fixed 64-element dot, pinned compiler and this host; no TEE or compiler-correctness claim."
+}

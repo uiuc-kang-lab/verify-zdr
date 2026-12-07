@@ -1,0 +1,41 @@
+pub enum Stage {
+    Challenge,
+    OfferRead,
+    Refused(usize),
+    Flight(usize),
+}
+
+pub struct Decision<R,T:Transport> {
+    pub report:Report<R,T>,
+    pub stage:Ghost<Stage>,
+}
+
+pub open spec fn eligible<P:client::Primitives>(expected:policy::Policy,nonce:&[u8;32],raw:Seq<u8>)->bool {
+    exists|a:client::Approval| client::approval_matches::<P>(expected,raw,nonce,a)
+}
+
+pub open spec fn public_checks<P:client::Primitives>(expected:policy::Policy,raw:Seq<u8>)->bool {
+    &&& offer::valid(raw)
+    &&& 0<offer::word(raw,164)<=offer::MAX_APPLICATION
+    &&& 0<offer::word(raw,168)<=offer::MAX_APPLICATION
+    &&& raw.subrange(132,164)==P::digest(crate::preimage::configuration_input(
+            offer::word(raw,164) as u32,offer::word(raw,168) as u32))@
+    &&& forall|i:int| 0<=i<4 ==> #[trigger] expected.deployment@[i]@==raw.subrange(36+32*i,68+32*i)
+}
+
+pub proof fn necessary<P:client::Primitives>(expected:policy::Policy,nonce:&[u8;32],raw:Seq<u8>)
+    requires eligible::<P>(expected,nonce,raw),
+    ensures public_checks::<P>(expected,raw),
+{
+    let a=choose|a:client::Approval|client::approval_matches::<P>(expected,raw,nonce,a);
+    assert forall|i:int| 0<=i<4 implies #[trigger] expected.deployment@[i]@==raw.subrange(36+32*i,68+32*i) by {
+        if i==0 {} else if i==1 {} else if i==2 {} else { assert(i==3); }
+    }
+}
+
+pub proof fn offer_prefix(start:Seq<u8>,end:Seq<u8>)
+    requires exists|w:Seq<u8>|end==start+w,
+    ensures prefix(start,end),
+{
+    assert(end.take(start.len() as int) =~= start);
+}

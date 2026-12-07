@@ -1,0 +1,78 @@
+{
+  "finite_schedule_examples": {
+    "0_bits_3_rounds": {
+      "first_private": 1,
+      "first_public": 0,
+      "previously_different_prefixes": 0,
+      "stopped_prefixes": 6,
+      "weight": 4
+    },
+    "2_bits_0_rounds": {
+      "first_private": 0,
+      "first_public": 0,
+      "previously_different_prefixes": 0,
+      "stopped_prefixes": 0,
+      "weight": 4
+    },
+    "2_bits_3_rounds": {
+      "first_private": 3,
+      "first_public": 188,
+      "previously_different_prefixes": 48,
+      "stopped_prefixes": 18,
+      "weight": 256
+    }
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "efe910ef11ae215cba8653cae71f300b44c1ad2dcc55dd31b0b3eff38005741d",
+    "proof/ideal-attestation/causal_round_loss_vectors.py": "bdce52f7e684604c30dd3fbf95dab946ea840e85d654aa430ad2bd68d62a8f0f",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/check_causal_round_loss.py": "cbfd6120200c43171ff8fa233061ca981914dd4d4c42965beed89da710a7cdf2",
+    "proof/ideal-attestation/check_causal_trial_sampling.py": "72b671f03b3b4e7d30cf9ad04ff1aea2b257119e8876b2664d241d45b6b7a20f",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/causal_trial_sampling_evidence.json": "26848d51a685e8a13306a1c878795661906e3b75a12cd6350be4414a68e7dfd7"
+  },
+  "semantic_controls": {
+    "charge_no_private_branch": {
+      "diagnostic": "assertion failed",
+      "function": "class_bound"
+    },
+    "discard_failed_prefix_multiplicity": {
+      "diagnostic": "assertion failed",
+      "function": "class_bound"
+    },
+    "drop_fresh_block": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "block_sum"
+    },
+    "drop_ideal_arm_cost": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "application_budget"
+    },
+    "give_private_difference_priority": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "original_first"
+    },
+    "hide_wrong_private_recipient": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "original_first"
+    },
+    "omit_private_loss": {
+      "diagnostic": "assertion failed",
+      "function": "local_loss"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_conditional_loss_and_application": 92,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

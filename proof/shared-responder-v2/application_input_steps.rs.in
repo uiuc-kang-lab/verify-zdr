@@ -1,0 +1,235 @@
+use confined_boundary::server::Primitives as ServerPrimitives;
+use application_read::{Reader,Phase as ReadPhase,Status as ReadStatus};
+
+verus! {
+pub enum InputStep {Enter,Bytes(Vec<u8>),Return(bool)}
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum Place {Client(usize),Server(usize),Receipt(usize)}
+pub enum ReadEnd {Pending,Io,Malformed,Packet(Outcome),Receipt(bool)}
+pub open spec fn passed(r:Reader,b:Seq<u8>,max:nat)->bool {
+    r.valid() && r.phase()==ReadPhase::Taken && r.maximum()==max && r.wire()==confined_boundary::effects::frame(b)
+}
+pub open spec fn advanced(r:Reader,t:Reader,a:InputStep,ok:bool)->bool {
+    &&& t.valid() && t.maximum()==r.maximum() && r.wire().is_prefix_of(t.wire()) && r.calls().is_prefix_of(t.calls())
+    &&& match a {
+        InputStep::Enter=>ok==(!r.active() && matches!(r.phase(),ReadPhase::Header|ReadPhase::Body))
+            && t.active()==(ok || r.active()) && t.wire()==r.wire() && t.phase()==r.phase() && t.calls()==r.calls(),
+        InputStep::Bytes(b)=>ok==(r.active() && 0<b.len()<=r.end()-r.wire().len())
+            && t.active()==r.active() && t.phase()==r.phase() && t.calls()==r.calls()
+            && t.wire()==if ok{r.wire()+b@}else{r.wire()},
+        InputStep::Return(success)=>ok==(r.active() && success==(r.end()==r.wire().len()))
+            && t.wire()==r.wire() && (if ok {
+                &&& !t.active() && t.calls()==r.calls().push(if r.phase()==ReadPhase::Header{(4nat,r.wire(),success)}else{r.body(success)})
+                &&& t.phase()==if !success {ReadPhase::IoError}else if r.phase()==ReadPhase::Body{ReadPhase::Ready}
+                    else if 0<confined_boundary::offer::word(r.wire(),0)<=r.maximum(){ReadPhase::Body}else{ReadPhase::LengthError}
+            }else{t==r}),
+    }
+}
+impl Reader {
+    fn step(&mut self,action:InputStep)->(ok:bool)
+        requires old(self).valid(),ensures advanced(*old(self),*final(self),action,ok),
+    {
+        match action {InputStep::Enter=>self.enter(),InputStep::Bytes(b)=>{
+            let ok=self.progress(&b);assert(old(self).wire()==self.wire().take(old(self).wire().len() as int));ok
+        },InputStep::Return(ok)=>self.returned(ok)}
+    }
+}
+impl<H:Checkpoint,P:PrivatePort<H>> Seat<P,H> {
+    fn answer(&self)->(out:Option<&Write>)
+        ensures (match out{Some(w)=>Some(*w),None=>None})==self.writer(Output::Response),
+    {
+        match &self.account {
+            Account::Active(w)=>w.response_write.as_ref(),Account::Ended(t)=>t.as_ref(),_=>None,
+        }
+    }
+}
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>> Sessions<'p,C,G,R,H,P> {
+    pub open spec fn reader(&self,where_:Place)->Option<Reader> {
+        match where_ {
+            Place::Client(i)=>if i<self.seats().len() && self.seats()[i as int].account() is Active {
+                let w=self.seats()[i as int].account()->Active_0;
+                if w.request_write().part()==Part::Done && !w.attempted_open(){Some(w.reader())}else{None}
+            }else{None},
+            Place::Server(ctx)|Place::Receipt(ctx)=>{
+                let choice=self.contexts().index_of_first(ctx);
+                if choice.is_none(){None}else{
+                    let s=self.servers()[choice.unwrap()];
+                    match where_ {
+                        Place::Server(_)=>if s.accepting(){Some(s.input())}else{None},
+                        _=>if self.receiving_receipt(s){Some(s.receipt())}else{None},
+                    }
+                }
+            }
+        }
+    }
+    pub open spec fn receiving_receipt(&self,s:Server)->bool {
+        s.owner() matches Some(i) && i<self.seats().len() && (self.seats()[i as int].writer(Output::Response) matches Some(w) && w.part()==Part::Done
+            && (w.origin() matches Some(o) && o.context()==s.id() && o.socket()==i))
+    }
+    fn receipt_owner(&self,i:usize)->(out:Option<usize>)
+        requires i<self.servers().len(),
+        ensures out.is_some()==self.receiving_receipt(self.servers()[i as int]),out matches Some(k) ==> Some(k)==self.servers()[i as int].owner()
+            && k<self.seats().len() && self.seats()[k as int].writer(Output::Response).is_some(),
+    {
+        let k=self.servers[i].owner?;let s=self.seats.get(k)?;let w=s.answer()?;
+        if matches!(w.status(),Part::Done) && w.belongs(self.servers[i].context,k){Some(k)}else{None}
+    }
+    pub fn dispatch_read(&mut self,at:Place)->(out:ReadEnd)
+        requires old(self).valid(),
+        ensures final(self).valid(),old(self).log().is_prefix_of(final(self).log()),
+            matches!(out,ReadEnd::Pending|ReadEnd::Io|ReadEnd::Malformed) ==> *final(self)==*old(self),
+            (out is Io)==(old(self).reader(at) matches Some(r) && r.phase()==ReadPhase::IoError),
+            (out is Malformed)==(old(self).reader(at) matches Some(r) && r.phase()==ReadPhase::LengthError),
+            (out is Packet || out is Receipt) ==> (old(self).reader(at) matches Some(r) && r.phase()==ReadPhase::Ready),
+            (out matches ReadEnd::Packet(Outcome::Published) && at is Client) ==> ({
+                let w=final(self).seats()[at->Client_0 as int].account()->Active_0;
+                w.ack().unwrap().cut()==final(self).log() && w.response().unwrap().ciphertext()==old(self).reader(at).unwrap().wire().skip(4)
+            }),
+            (out matches ReadEnd::Packet(Outcome::Granted) && at is Server) ==> (
+                exists|i:int| 0<=i<final(self).seats().len() && {
+                    let a=(#[trigger] final(self).seats()[i]).account();let w=a->Active_0;
+                    a is Active && w.grant()==Some(final(self).log()) && w.order().ep().context==at->Server_0
+                        && w.order().ciphertext()==old(self).reader(at).unwrap().wire().skip(4)
+                }),
+            out matches ReadEnd::Receipt(matched) ==> ({
+                let ctx=at->Receipt_0;let i=old(self).contexts().index_of_first(ctx).unwrap();
+                let server=old(self).servers()[i];let w=old(self).seats()[server.owner().unwrap() as int].writer(Output::Response).unwrap();
+                &&& at is Receipt && old(self).receiving_receipt(server) && w.part()==Part::Done
+                &&& (w.origin() matches Some(o) && o.identifies(w.wire()) && o.published().is_prefix_of(old(self).log())
+                    && o.context()==ctx && o.socket()==server.owner().unwrap())
+                &&& matched==(server.receipt().wire().skip(4)==R::Provider::digest(w.wire().skip(4))@)
+                &&& final(self).log()==old(self).log() && final(self).seats()==old(self).seats()
+            }),
+    {
+        let Some(state)=self.read_status(at) else{return ReadEnd::Pending;};
+        match state.phase {
+            ReadPhase::IoError=>return ReadEnd::Io,ReadPhase::LengthError=>return ReadEnd::Malformed,
+            ReadPhase::Ready=>{},_=>return ReadEnd::Pending,
+        }
+        match at {
+            Place::Client(id)=>{
+                let Account::Active(w)=&mut self.seats[id].account else{unreachable!()};
+                let bytes=w.incoming.take().unwrap();assert(passed(w.incoming,bytes@,61466));
+                proof {self.keep(old(self),Some(id));self.establish();}
+                ReadEnd::Packet(self.client_receive(id,bytes))
+            },
+            Place::Server(ctx)=>{
+                let i=self.server(ctx).unwrap();
+                let bytes=self.servers[i].input.take().unwrap();let read=Ghost(self.servers[i as int].input);
+                assert(passed(read@,bytes@,61466));proof {self.server_edit(old(self),i);}
+                ReadEnd::Packet(self.server_receive(ctx,bytes,read))
+            },
+            Place::Receipt(ctx)=>{
+                let i=self.server(ctx).unwrap();let id=self.receipt_owner(i).unwrap();
+                let receipt=self.servers[i].receipt.take().unwrap();
+                proof {self.server_edit(old(self),i);}
+                let w=self.seats[id].answer().unwrap();
+                ReadEnd::Receipt(w.receipt::<R::Provider>(&receipt))
+            },
+        }
+    }
+    pub fn read_status(&self,at:Place)->(out:Option<ReadStatus>)
+        requires self.valid(),
+        ensures out.is_some()==self.reader(at).is_some(),out matches Some(s) ==> {
+            let r=self.reader(at).unwrap();r.valid() && s.phase==r.phase() && s.active==r.active() && s.remaining==r.end()-r.wire().len()
+        },
+    {
+        match at {
+            Place::Client(id)=>{
+                let seat=self.seats.get(id)?;let Account::Active(w)=&seat.account else{return None;};
+                if w.tried || !matches!(w.request_write.status(),Part::Done){return None;}
+                Some(w.incoming.status())
+            }
+            Place::Server(ctx)|Place::Receipt(ctx)=>{
+                let i=self.server(ctx)?;let s=&self.servers[i];assert(s.sound());
+                if matches!(at,Place::Receipt(_)) {self.receipt_owner(i)?;Some(s.receipt.status())}
+                else if s.accepts(){Some(s.input.status())}else{None}
+            }
+        }
+    }
+    proof fn server_edit(&self,prior:&Self,i:usize)
+        requires prior.valid(),self.seats()==prior.seats(),self.hub()==prior.hub(),self.handler()==prior.handler(),
+            i<prior.servers().len(),self.servers().len()==prior.servers().len(),
+            forall|j:int| 0<=j<self.servers().len() && j!=i ==> #[trigger] self.servers()[j]==prior.servers()[j],
+            self.servers()[i as int].sound(),self.servers()[i as int].id()==prior.servers()[i as int].id(),
+        ensures self.valid(),self.contexts()==prior.contexts(),
+    {
+        assert(self.contexts() =~= prior.contexts());
+        assert forall|j:int| 0<=j<self.servers().len() implies (#[trigger] self.servers()[j]).sound() by {
+            if j!=i {assert(prior.servers()[j].sound());}
+        }
+        self.establish();
+    }
+    pub fn input(&mut self,at:Place,action:InputStep)->(accepted:bool)
+        requires old(self).valid(),ensures final(self).valid(),final(self).log()==old(self).log(),
+            final(self).reader(at).is_some()==old(self).reader(at).is_some(),
+            accepted ==> old(self).reader(at).is_some(),
+            old(self).reader(at) matches Some(r) ==> advanced(r,final(self).reader(at).unwrap(),action,accepted),
+            forall|other:Place| other!=at ==> #[trigger] final(self).reader(other)==old(self).reader(other),
+            forall|i:int| 0<=i<old(self).seats().len() ==> (#[trigger] final(self).seats()[i]).port()==old(self).seats()[i].port(),
+    {
+        let applied=match at {
+            Place::Client(id)=>{
+                if id>=self.seats.len(){return false;}
+                let Account::Active(w)=&mut self.seats[id].account else{return false;};
+                if w.tried || !matches!(w.request_write.status(),Part::Done){return false;}
+                let ok=w.incoming.step(action);
+                proof {self.keep(old(self),Some(id));self.establish();}ok
+            },
+            Place::Server(ctx)|Place::Receipt(ctx)=>{
+                let Some(i)=self.server(ctx) else{return false;};let receipt=matches!(at,Place::Receipt(_));
+                if receipt && self.receipt_owner(i).is_none(){return false;}
+                if !receipt && !self.servers[i].accepts(){return false;}
+                let s=&mut self.servers[i];assert(s.sound());
+                let ok=if receipt{s.receipt.step(action)}else{s.input.step(action)};
+                proof {self.server_edit(old(self),i);}ok
+            }
+        };
+        assert(self.contexts()==old(self).contexts());
+        assert forall|other:Place| other!=at implies #[trigger] self.reader(other)==old(self).reader(other) by {
+            match other {
+                Place::Client(k)=>{
+                    if k<self.seats().len(){assert(self.seats()[k as int]==old(self).seats()[k as int]);}
+                },
+                Place::Server(c)|Place::Receipt(c)=>{
+                    self.contexts().index_of_first_ensures(c);
+                    if let Some(j)=self.contexts().index_of_first(c){
+                        let s=self.servers()[j];let prev=old(self).servers()[j];
+                        assert(s.id()==c);
+                        match at {
+                            Place::Server(ctx)|Place::Receipt(ctx)=>{if ctx!=c {assert(s==prev);}},
+                            _=>{assert(s==prev);},
+                        }
+                        if let Some(k)=s.owner(){
+                            if k<self.seats().len(){
+                                assert(self.seats()[k as int].writer(Output::Response)==old(self).seats()[k as int].writer(Output::Response));
+                            }
+                        }
+                        assert(self.receiving_receipt(s)==old(self).receiving_receipt(prev));
+                    }
+                },
+            }
+        }
+        applied
+    }
+}
+impl Server {
+    pub closed spec fn owner(&self)->Option<usize>{self.owner}
+    pub closed spec fn input(&self)->Reader{self.input}
+    pub closed spec fn receipt(&self)->Reader{self.receipt}
+    pub closed spec fn accepting(&self)->bool{!self.used && (self.second matches Some(s) && s.writer.part()==Part::Done)}
+    fn accepts(&self)->(ok:bool) ensures ok==self.accepting(),{
+        !self.used && matches!(&self.second,Some(s) if matches!(s.writer.status(),Part::Done))
+    }
+}
+}
+
+verus! {impl Write {
+    fn receipt<S:ServerPrimitives>(&self,b:&[u8])->(yes:bool)
+        requires self.valid(),
+        ensures yes==(b@==S::digest(self.wire().skip(4))@),
+    {
+        let d=S::sha256(self.payload());
+        policy::same_bytes(b,&d)
+    }
+}}

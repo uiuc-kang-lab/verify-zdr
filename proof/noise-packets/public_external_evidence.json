@@ -1,0 +1,58 @@
+{
+  "generated_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "assurance/evidence/encrypted-model-9a01ad8.json": "144c74cfe74035e7f7d9a552d98e68b52fe7aefc4f8da7ff44eaae31a50b974f",
+    "proof/ideal-attestation/owned-evidence.json": "ba0c9629b0b9e0d29b0dda867f075a9086790ffc0c68a957a0364547d1edd9b8",
+    "proof/noise-packets/check_public_external.py": "477f9572d959e97c1707cc34851b979559eee2514995985f6b5723430b372c88",
+    "proof/noise-packets/external_continuation_evidence.json": "b3f133c60772a5c93d23b9c05b83a5a02ef451518ac5ba07612be6f35e3a4e99",
+    "proof/noise-packets/public_external.rs": "2104fe38b832848f74dbc7d8fa8d9a3c2cf9ae841ba3da9fbffb2d0672a8a81a",
+    "proof/noise-packets/public_external_producer.rs": "89577b4a60b2d420dc248b3d72c815fb0b1ed01a542310fac43881083902b228",
+    "proof/noise-packets/public_external_vectors.rs": "6e753be742cad4ecbdd4cdf023b9a18ba53e5c7ab9b8d960423064cae4be1005"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "runtime": {
+    "original_generic_producer": "public model verified; 2048-token context-limit completion, cancellation, bad UTF-8, bad tag, bad envelope, failed flush, wrong receipt",
+    "rust_move_rejections": [
+      "ExternalReady",
+      "PublicAnswer",
+      "ExternalWriter",
+      "ExternalReceipt"
+    ],
+    "specialized": "public model verified; 2048-token context-limit completion, cancellation, bad UTF-8, bad tag, bad envelope, failed flush, wrong receipt"
+  },
+  "semantic_controls": {
+    "ignore_public_model_digest": "postcondition not satisfied",
+    "invert_public_cancellation": "assertion failed",
+    "open_with_response_key": "assertion failed",
+    "replace_authenticated_request_body": "precondition not satisfied",
+    "seal_status_and_id_only": "assertion failed"
+  },
+  "staged_sha256": {
+    "model/src/generation.rs": "93f5472aea8c566da0e14c452a958e30607a164084f4ddce1dc1b62ec8a4e794",
+    "model/src/generation_verified.rs": "e5a54706e4c2cd1c2a9f6877a3a7f9d4dfad8786287426af360c56263fde4c57",
+    "model/src/text.rs": "9c13e22fe866368dcfe19d45c905426827f7ee38f188360c7ec9b69453db204b",
+    "producer/lib.rs": "87e1cc0abde3ca4254f5ce802ca240892814d5958fa59cd8f17204b45406044b",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/application_lane.rs": "e1bfa3bff75164e288ccdd3f55c40798b8ba43e21a9b0eef82fb50094f7291ad",
+    "proof/noise-packets/application_scheduler.rs": "7b69ab9984abcf54b14c9ddd8a72fd5b9554626c0cdb8671aa199eb763c6544f",
+    "proof/noise-packets/first_read_pool.rs": "cb7c439f7a4fa82323de0787356abc5179c6364bb75505e4412664d62180e0a2",
+    "proof/noise-packets/flight_history.rs": "4f7f143fbff4c2150ee0d1ea701f3d59110270506a30c7d0914f2085d2746965",
+    "proof/noise-packets/flight_sessions.rs": "75231367afa324810bc0b27d82f7859f700aced2475f25b824488cca8ada15d5",
+    "proof/noise-packets/flight_stream.rs": "394ac504069c19785e391d262e6f223088332fce980314223b92cb4d1eceba73",
+    "proof/noise-packets/public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "proof/noise-packets/query_driver.rs": "9a867b27a2a12efcf8f1827c423ba249b68bd6c1d66ef54f3826a153e5292192"
+  },
+  "tool_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 682,
+    "inference": 427,
+    "packet": 189,
+    "producer": 20,
+    "std": 0
+  }
+}

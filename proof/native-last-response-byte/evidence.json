@@ -1,0 +1,530 @@
+{
+  "accepted_last_byte": 84,
+  "archived_paired_runner_sha256": "85ed644aca5d79d7a70062cd36bce58577672dcee4ec26786f3c040a55a600f2",
+  "associated_data_bytes": 0,
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "common_transfers_sha256": "fa2a74355d02d3fc25ba48e3f3f7ae8473acfa20eb7ee6a62909bdf2a35f2d86",
+  "common_watched_word": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      5322952
+    ],
+    [
+      1,
+      5327288
+    ],
+    [
+      1,
+      5323068
+    ],
+    [
+      1,
+      5323092
+    ],
+    [
+      1,
+      5322704
+    ],
+    [
+      1,
+      5326132
+    ],
+    [
+      1,
+      5322824
+    ],
+    [
+      1,
+      5322840
+    ],
+    [
+      1,
+      3686136
+    ],
+    [
+      1,
+      5322952
+    ],
+    [
+      1,
+      5327288
+    ],
+    [
+      1,
+      5323068
+    ],
+    [
+      1,
+      5323092
+    ],
+    [
+      1,
+      3686580
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      5322952
+    ],
+    [
+      1,
+      5327288
+    ],
+    [
+      1,
+      5323068
+    ],
+    [
+      1,
+      5323092
+    ],
+    [
+      1,
+      5322704
+    ],
+    [
+      1,
+      5326132
+    ],
+    [
+      1,
+      5322824
+    ],
+    [
+      1,
+      5322840
+    ],
+    [
+      1,
+      3686136
+    ],
+    [
+      1,
+      5322952
+    ],
+    [
+      1,
+      5327288
+    ],
+    [
+      1,
+      5323068
+    ],
+    [
+      1,
+      5323092
+    ],
+    [
+      1,
+      3686580
+    ],
+    [
+      1,
+      5322704
+    ],
+    [
+      1,
+      5326132
+    ],
+    [
+      1,
+      5322824
+    ],
+    [
+      1,
+      5322840
+    ],
+    [
+      1,
+      3692448
+    ],
+    [
+      1,
+      3692452
+    ]
+  ],
+  "common_watched_word_sha256": "f8c83f2025e42f16aeb408ed4f9fb0cafa6868c4cb402dd20f6333d715ad5154",
+  "controls": {
+    "credit_open_on_eof": "EOF projection",
+    "credit_receipt_on_rejection": "receipt projection",
+    "dropped_decrypt_return": "observed native suffix",
+    "wrong_last_byte_class": "full tag last-byte predicate"
+  },
+  "hol_statement_sha256": {
+    "CANDIDATE_CHACHA20_BLOCK": "84dfeb558112ec1926f1039e1ce5ac5d78abb32d6390d0883c408580066eace1",
+    "CANDIDATE_CHACHA20_BULK_SUBROUTINE": "e3cebd8f5f9bca7cb615b3b9710077a63d04c2b20913ff75eb9a27c28de0a3ed",
+    "CANDIDATE_MUSL_MEMCPY": "4dc928682da493ec3eaeaaf0160757a7ccba071de5f784f04d8d1065071ae12e",
+    "CANDIDATE_POLY1305_FINAL": "1342dfb18a7c59c7c8a3bd51f233206f70042f5a20551ddcc4d5bdaec45865f9",
+    "CANDIDATE_POLY1305_PROC_BLOCK": "3a19a72df750178abcb42fb986e70a6b98b78492f4a742971ee44f62f31205b7",
+    "CLIENT_AEAD_VERIFY_AND_ROUTE": "eb7f7c42d127caea1821692fb2c310ba13ba569a3b63aceb82a6452ad5e180e7",
+    "CLIENT_SNOW_DECRYPT_KEY_DERIVATION": "8070d57ef6f42bf8a74a0f72f56726c1c7d273d52c327b08fc163e5a6a7060b4",
+    "POLY1305_FULL_BLOCK_MAC": "f0ab0cb199fcac19baadc142103fa97cb1f54fd4d8506a668e0f6089a671f1bc"
+  },
+  "monitor_certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "native_caller_paths": {
+    "complete": {
+      "address_and_instruction_sha256": "6fd2c0eb85c080a0a747438b3b972a14ace984bf9caecbba3868ed69a1ec1a0e",
+      "instructions": 239,
+      "obligations": 263,
+      "public_calls": [
+        "sha256(ciphertext)",
+        "write_frame(digest,32)"
+      ],
+      "unsat_batches": {
+        "Bitwuzla": 27,
+        "Z3": 27
+      }
+    },
+    "tag_difference": {
+      "address_and_instruction_sha256": "48f57d0dc05e6e38d26f0dff9b18b50c525c9cff6597c95894160b806597335e",
+      "instructions": 1840,
+      "obligations": 778,
+      "unsat_batches": {
+        "Bitwuzla": 23,
+        "Z3": 23
+      }
+    },
+    "tag_match": {
+      "address_and_instruction_sha256": "dc5eba78674649c9d8bff1e36aed12be20b288d57f52003c4d1d38c29262059b",
+      "instructions": 1847,
+      "obligations": 792,
+      "unsat_batches": {
+        "Bitwuzla": 25,
+        "Z3": 25
+      }
+    },
+    "tag_reject": {
+      "address_and_instruction_sha256": "48608ec5166ff15ed1be82f1905e886e81d07b53aa8f0abd8c188d8e4dcd4ad8",
+      "instructions": 140,
+      "obligations": 141,
+      "public_calls": [],
+      "unsat_batches": {
+        "Bitwuzla": 7,
+        "Z3": 7
+      }
+    }
+  },
+  "native_tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "nonce": 0,
+  "parents_sha256": {
+    "proof/blocked-client-continuations/evidence.json": "c6a40d8eaa65814c7a1e601c185dea5ab050c0c290f15b91064b7b7899e810d6",
+    "proof/blocked-client-packet-replay/evidence.json": "15367d13e76cbdd9380f904d42b372c5ae39a9b361084702db6875a2502f332e",
+    "proof/client-access-monitor/evidence.json": "8fc599cab1fc8b5120f77cb21cfe16b547df7b37fc4c50305caff5acbc65e5b1",
+    "proof/model-decoder/client_application_verdict_evidence.json": "bb1dd507a57e50a743987d2200de329e055b74a5e1feae7bd358898537d14216",
+    "proof/model-decoder/client_response_open_evidence.json": "ca67ce14c0ef058c086db2e25ad57742c716a0da8a1bb2131abb8d52c4a87828",
+    "proof/queued-authentication-verdict/evidence.json": "e529fb7c7bdf8bd4d1af60f9e1f111e7a340d5d76cbd5055cd397198a548a6e4"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "class_rows": {
+        "accept": {
+          "marks": [
+            0,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "receipt_bytes": 36,
+          "receipt_wire_hex": "00000020ca42186bc5684d53b0637d173990a2869e8797f4603445fbcaafa495652da9b9",
+          "receipt_wire_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f",
+          "response_opens": 1,
+          "slot0_received_after": 88,
+          "slot0_sent_after": 118,
+          "verdict": "accept",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692452
+            ]
+          ]
+        },
+        "eof": {
+          "marks": [
+            0
+          ],
+          "receipt_bytes": 0,
+          "receipt_wire_hex": "",
+          "receipt_wire_sha256": null,
+          "response_opens": 0,
+          "slot0_received_after": 87,
+          "slot0_sent_after": 82,
+          "verdict": "eof",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "reject": {
+          "marks": [
+            0,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "receipt_bytes": 0,
+          "receipt_wire_hex": "",
+          "receipt_wire_sha256": null,
+          "response_opens": 1,
+          "slot0_received_after": 88,
+          "slot0_sent_after": 82,
+          "verdict": "reject",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692632
+            ]
+          ]
+        }
+      },
+      "expanded_rows_sha256": "7ef8e542d5ab13ca6a6493e095d46a91aa02278706439cff241c5fb6141fd01d",
+      "finish_executions": 256,
+      "measured_pc_sequences_sha256": "c3036c1deea7669eb84cb31d56449e82defe125f4b40d3debff3f298f508dce8",
+      "public_guest_inputs_sha256": "f12d132a30ea42e21fc306b20001ebbdbde2f26ed871d9936a06719bf3ebc7cd",
+      "verdict_codes": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRARRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE"
+    },
+    "max": {
+      "class_rows": {
+        "accept": {
+          "marks": [
+            0,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "receipt_bytes": 36,
+          "receipt_wire_hex": "00000020ca42186bc5684d53b0637d173990a2869e8797f4603445fbcaafa495652da9b9",
+          "receipt_wire_sha256": "15399a342106cc09727d8c30e65b486ec19a04b655fc0c68d8d02e2a8b2c472f",
+          "response_opens": 1,
+          "slot0_received_after": 88,
+          "slot0_sent_after": 118,
+          "verdict": "accept",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692452
+            ]
+          ]
+        },
+        "eof": {
+          "marks": [
+            0
+          ],
+          "receipt_bytes": 0,
+          "receipt_wire_hex": "",
+          "receipt_wire_sha256": null,
+          "response_opens": 0,
+          "slot0_received_after": 87,
+          "slot0_sent_after": 82,
+          "verdict": "eof",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "reject": {
+          "marks": [
+            0,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "receipt_bytes": 0,
+          "receipt_wire_hex": "",
+          "receipt_wire_sha256": null,
+          "response_opens": 1,
+          "slot0_received_after": 88,
+          "slot0_sent_after": 82,
+          "verdict": "reject",
+          "watched_suffix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5322704
+            ],
+            [
+              1,
+              5326132
+            ],
+            [
+              1,
+              5322824
+            ],
+            [
+              1,
+              5322840
+            ],
+            [
+              1,
+              3692448
+            ],
+            [
+              1,
+              3692632
+            ]
+          ]
+        }
+      },
+      "expanded_rows_sha256": "7ef8e542d5ab13ca6a6493e095d46a91aa02278706439cff241c5fb6141fd01d",
+      "finish_executions": 256,
+      "measured_pc_sequences_sha256": "c3036c1deea7669eb84cb31d56449e82defe125f4b40d3debff3f298f508dce8",
+      "public_guest_inputs_sha256": "f12d132a30ea42e21fc306b20001ebbdbde2f26ed871d9936a06719bf3ebc7cd",
+      "verdict_codes": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRARRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE"
+    }
+  },
+  "provenance": {
+    "last_byte": "public exhaustive input, followed by EOF",
+    "marks": "compiled verified monitor on the supplied paired prefix and the corresponding watched suffix",
+    "receipt_bytes": "length of the public receipt frame, zero for absence",
+    "receipt_wire_hex": "archived accepted frame checked against the native paired frame commitment; empty on other octets by the checked no-write branch and on archived EOF",
+    "receipt_wire_sha256": "SHA-256 over the framed receipt when present",
+    "receive_operand_hex": "31 published ciphertext and tag bytes plus the selected last octet; none on EOF",
+    "response_opens": "count of the measured original opener PC; zero on archived EOF",
+    "slot0_received_after": "archived for 0x54, 0x55 and EOF; otherwise derived from the supplied completed one-byte read",
+    "slot0_sent_after": "archived for 0x54, 0x55 and EOF; otherwise derived from the checked no-write branch",
+    "verdict": "original finish branch for every octet; archived EOF",
+    "watched_suffix": "leading slot-0 selection supplied; six freshly executed instruction PCs for every octet; archived EOF has no PCs"
+  },
+  "receive_key_sha256": "f51e9a16a80488941732ae6930bedc10b65ec753dd2300322afbfdd5bae599f9",
+  "response_ciphertext_prefix_hex": "1a4b0d3e256c4584d5ae532f1fcd2390aff7e456bccdacccd64b10eabf481e",
+  "runner_sha256": "2d308c5baea929bd499752a5d57c93913a0710830f737c6f63ee9a21532fb2d0",
+  "schema": "native_last_response_byte_v1",
+  "scope": {
+    "counts": "prior measured counts for original final byte, one-bit change and EOF; other totals derived from fixed frame length and checked caller outputs",
+    "fresh_finish_inputs_per_cpu": 256,
+    "fresh_socket_runs": 0,
+    "join": "fixed public T2, same 32-byte wire body, fresh Awaiting flags, zero request ID, 61440 response maximum, valid disjoint destination and native cipher object",
+    "measured": "six original watched PCs and one opener per completed byte, including actual caller verdict; EOF from prior two-client run",
+    "output_contract": "one successful ordinary final-byte read or EOF; socket remains writable for the accepted receipt",
+    "prior_eof_per_cpu": 1,
+    "prior_paired_runs_per_cpu": 3,
+    "private_memory_observed": false,
+    "production_probability": null,
+    "receipt": "accepted wire from checked public transcript and paired receipt commitment; rejecting frames produce no write by native caller proof",
+    "runner_entry": "0x385714",
+    "runner_symbol": "Awaiting::finish",
+    "supplied": "archived paired prefix and explicit slot-0 reselection; companion schedule is not rerun"
+  },
+  "source_inputs_sha256": {
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/client-access-monitor/check.py": "03e84520645901ac61559759cc732035267932d751c697f12ec7242c4699ea6b",
+    "proof/client-access-monitor/driver.rs": "ebbd3befa745bff34c6fa2bad299558ce3704366243c36cfe722d5ac47abb250",
+    "proof/client-access-monitor/monitor.rs": "139219d6116ed7927767914f43045c30ea3b6213dcc988fed01c5d245af0bb40",
+    "proof/client-provider-prefixes/control.py": "8fc2f0b3b861b83b470d9247c8d6fda68affb34b7dab8ba231e29cdbeffcf3d9",
+    "proof/client-provider-prefixes/evidence.json": "892b2d03771fa1ca2de8f939ba94ce5bad249e50a331265641a5d07e68812f4e",
+    "proof/client-provider-prefixes/prefix.rs": "d6f78194633dc65652cf3febe2cf49e134ce847f539c8eaa101a9d95b1e41f0a",
+    "proof/duplex-application-response/replay.py": "d473439d6018fb9f9bc29f49b705248a444341599b5c3b8c76b8644358a5b0ea",
+    "proof/model-decoder/client_application_verdict.py": "631fe708fe5244422dafa6ab6e5e17bdc7779a2884e955e7f29aceda3017a948",
+    "proof/model-decoder/client_application_verdict_fixture.S": "c1f81347fb577bb27be3a3de47ddb217c82e97a6fd759301d5916172a7565eb9",
+    "proof/model-decoder/client_response_open.py": "7c4b9450443fc2130142fbb806557913da24cdfdb683232f2c8db0e7f239ec62",
+    "proof/model-decoder/client_second_socket.S": "a20fc13dc1c83b001a4432232479c677e353c5a2e908e17aecaf3bdad2762381",
+    "proof/native-client-record-sites/sites.py": "92c3a5a1d68416d5bed48b240e310357e2c61dbe548bb77aa8357fd44d5ef144",
+    "proof/native-last-response-byte/README.md": "c2609d385ebdd89b6314611021917dc0562057c8350d3eccd7b6e63287dda72a",
+    "proof/native-last-response-byte/check.py": "d1627a6d56bf308c591f36851ad798373a7b0206fabc254dab224eb3532b2d79",
+    "proof/native-last-response-byte/finish.S": "8b5c84c7abeb17ce1bfb5a01f44b2298c5fbaea8de7bffabe51eaea1c446d2da",
+    "proof/native-last-response-byte/finish.py": "0c2d7df346faeb459e5add1791a5e930d1841318674d9c97fc0e74e4ad27cc63",
+    "proof/native-last-response-byte/rows.py": "7a0c1d5aa0bcdaf3eee120bccf429a31f7b8019622f77173c63afe31c00c6330"
+  },
+  "strict_monitor_obligations": 28
+}

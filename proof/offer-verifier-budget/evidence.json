@@ -1,0 +1,38 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "deployment_call_trace_and_costs_verified": false,
+  "includes_inflight_and_rejected_attempts": true,
+  "inputs_sha256": {
+    "proof/client-certificate-links/links.rs": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "proof/client-cose-signature/message.rs": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-history/history.rs": "7f614bce628fc919e3a209ce30f53665dc4479aa5d2e2b6a9d4870d432d4703d",
+    "proof/offer-signing-history/subject.rs": "892332ba8aa5f779c19464951565bd98882f569525cad7f0fff3d2455712975f",
+    "proof/offer-signing-reduction/check.py": "93f3b8bdc3004d704a753dc99a29d9774367a92001ce9d3288925e0b1b3faff4",
+    "proof/offer-signing-reduction/registry.rs": "07fb3430825289d4545e9bce08b634859b32bcb9ce5f3bdfc66236899b72b648",
+    "proof/offer-verifier-budget/budget.rs": "9f83db5e4c8a26c727e2ba3e8b14ffb2c8647e9a969b3ccdfe377bca98c56f21",
+    "proof/offer-verifier-budget/check.py": "3d3a2fb8fa83139a38be9f1b21090fce9764079d53f7c060ce6572394b10cb74",
+    "tee/boundary/src/attestation_der.rs": "9f08d6d46e65c904395420cd946e4dc8b9d635c13ed31adc82ff76ccf97ded53",
+    "tee/boundary/src/attestation_parser.rs": "d54fc2626fc4eafd87ac972828b63e48219df984caed349c7b174737a897dfff"
+  },
+  "max_certificate_and_report_checks": [
+    16,
+    1
+  ],
+  "maximum_certificate_input_bytes": 1024,
+  "maximum_checks_per_started_attempt": 17,
+  "maximum_cose_input_bytes": 16297,
+  "maximum_signed_input_bytes_per_attempt": 32681,
+  "minimum_cose_envelope_overhead_bytes": 87,
+  "parents_sha256": {
+    "proof/offer-signing-reduction/evidence.json": "08108b83dfca01596da2e7d672fc4d69be42e830fa69dad3ad3044f18f371f0a"
+  },
+  "semantic_controls": {
+    "discard previous interleaved checks": "partition",
+    "exclude the last report": "query_budget",
+    "omit a signed input byte": "query_budget",
+    "undersize the COSE message": "report_limit"
+  },
+  "strict_verus_obligations": 723,
+  "theorem": "query_budget"
+}

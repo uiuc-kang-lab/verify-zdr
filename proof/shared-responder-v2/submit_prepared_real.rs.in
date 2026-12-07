@@ -1,0 +1,8 @@
+pub fn submit_prepared_real(&mut self,enabled:bool,socket:usize)->(out:Option<Outcome>)
+    requires old(self).valid(),
+    ensures final(self).valid(),out.is_some()==enabled,!enabled ==> *final(self)==*old(self),
+        out matches Some(result) ==> final(self).prepared_return(old(self),socket,result),
+{
+    if !enabled {return None;}
+    Some(self.finish_prepared(socket))
+}

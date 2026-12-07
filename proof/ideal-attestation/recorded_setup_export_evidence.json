@@ -1,0 +1,76 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_recorded_setup_export.py": "fe92fe0141ee621499d025acd174404f95b72a1ed2751fcfb84a795a5cbe9b81",
+    "proof/ideal-attestation/check_setup_population.py": "1fdabb8d150d702ecd8b21f12897a9525430fa488edec101ab1093c3866a2148",
+    "proof/ideal-attestation/recorded_setup_export.rs": "e39cfd73408ab3f3eda7b85108750996d95bb3104c744490a9575c64199cd23a",
+    "proof/ideal-attestation/recorded_setup_export_json.rs": "f006fa585b86719e013322a74aabf0400100ae3106d6dd0d4ad5eedf69839881",
+    "proof/ideal-attestation/recorded_setup_export_label.rs": "c2beb328eb121a981ed88c631c2635e86fadfd3e6d598245644ec3c78a488a1a",
+    "proof/ideal-attestation/recorded_setup_export_samples.json": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82",
+    "proof/ideal-attestation/recorded_setup_export_vectors.rs": "e532b08124280d58ac4c638e7c72c282f9ad61f3b7f05ded95d98485fda59433",
+    "proof/ideal-attestation/sequential_packet_vectors.rs": "72b06245e3985954d002aafc14f3df96cbab8b1c6729ddb8c672e16142c87830",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/setup_population_evidence.json": "8d82326c7ded9268fd7b8267d20bf70bf56462a01bf1a0c0537401ecde24a581"
+  },
+  "public_fixture": {
+    "end_reasons": [
+      "Limit",
+      "Terminal",
+      "Terminal",
+      "Policy",
+      "Limit"
+    ],
+    "extra_checks": [
+      "zero capacity epoch refusal",
+      "empty batch",
+      "existing suffix consumes the same retained driver and port"
+    ],
+    "fixture_sha256": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82",
+    "label_codec": "u16-be",
+    "positive_full_public_atoms": 4,
+    "schema_version": 1,
+    "total_weight": 7,
+    "weighted_occurrences": [
+      3,
+      2,
+      1,
+      1,
+      0
+    ]
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "semantic_controls": {
+    "conflate_silent_and_ready": "postcondition not satisfied",
+    "discard_actual_reply": "postcondition not satisfied",
+    "drop_returned_offer": "postcondition not satisfied",
+    "erase_occurrence_weights": "assertion failed",
+    "export_unrelated_label": "postcondition not satisfied",
+    "guess_handoff": "postcondition not satisfied",
+    "move_feedback_to_another_context": "postcondition not satisfied",
+    "put_extra_bits_in_unused_public_slot": "postcondition not satisfied",
+    "replace_actual_format_label": "postcondition not satisfied",
+    "replace_retained_snapshot": "postcondition not satisfied",
+    "reset_private_initial_words": "postcondition not satisfied"
+  },
+  "staged_entry_sha256": "f18bad86d5aaefa29beb5cca1f2c448997db105ae5b01c3eaf94c8b609304337",
+  "staged_query_driver_sha256": "0c011bf6816e0bc22371a96b00582e43371b0302ce52aeb6720038d464258e1a",
+  "staged_sequential_driver_sha256": "9928a99d8f82a77151b7f30ba2d04099fb1457df53262e663a3a637c2c38c244",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_extended_query_driver": 53,
+  "strict_joined_article": 778,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

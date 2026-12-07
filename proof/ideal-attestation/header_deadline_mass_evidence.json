@@ -1,0 +1,36 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_header_deadline_mass.py": "549914ff655a854b193503b8a55f7361aeac9c089bfb00b369fad4898f2a3125",
+    "proof/ideal-attestation/check_public_response_header.py": "ecc17efb7ad8c063f47f43cbec455bc0deafbf2817deea61a47c228f7d6f4484",
+    "proof/ideal-attestation/header_deadline_mass.rs": "39298ba1dff4f0d1476cbaf24a06cb452441351bd9faded6710a028071804be5",
+    "proof/ideal-attestation/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "proof/ideal-attestation/header_deadline_vectors.rs": "ccdddcfaad06d78c07c959e708e3be625301f3fe8143013e9466b78e15d9b422",
+    "proof/ideal-attestation/public_response_header.rs": "c20a3691108a0f6fb3c0872d4cce7c9451760d9754e61b77c4e252f3915f7a1d",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/public_response_header_evidence.json": "5d010951f8ac745daaaabc309b717f06d265451a506dfe40abfc3932b58a6c20"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "semantic_controls": {
+    "choose_the_least_weight": "invariant not satisfied at end of loop body",
+    "claim_an_extra_unit_of_unavoidable_loss": "postcondition not satisfied",
+    "compare_the_whole_offer_to_a_partial_write": "assertion failed",
+    "discard_one_acknowledged_byte": "postcondition not satisfied",
+    "omit_tickets_from_the_profile_sum": "invariant not satisfied at end of loop body",
+    "score_a_miss_as_a_match": "invariant not satisfied at end of loop body",
+    "skip_the_last_permitted_body": "assertion failed",
+    "wait_matches_an_accepted_transfer": "postcondition not satisfied"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": "43 fixed-cut groups plus mixed acknowledgements: 6 of 13 miss at optimum; all admissible offers scored",
+  "verified": 87
+}

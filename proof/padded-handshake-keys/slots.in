@@ -1,0 +1,33 @@
+pub open spec fn mix_key<P:Primitives>(ck:Seq<u8>,secret:Seq<u8>,peer:Seq<u8>)->Seq<u8> {
+    hkdf_first::<P>(ck,P::dh_model(secret,peer).unwrap())
+}
+pub open spec fn slots<P:Primitives>(ch:Channel<P>,ck:Seq<u8>,client:bool)->bool {
+    let q=hkdf_first::<P>(ck,Seq::empty());let r=hkdf_second::<P>(ck,Seq::empty());
+    ch.send_key()==(if client{q}else{r}) && ch.receive_key()==(if client{r}else{q})
+}
+pub open spec fn server_witness<P:Primitives>(c:Channel<P>,start:Seq<u8>,sk:Seq<u8>,e:Seq<u8>)->bool {
+    let q=c.transcript()[0].take(32);
+    e.len()==32 && c.transcript()[1].take(32)==P::public_model(e)
+        && slots(c,mix_key::<P>(mix_key::<P>(start,sk,q),e,q),false)
+}
+impl<P:Primitives> Handshake<P> {
+    pub closed spec fn seed(&self)->Seq<u8> {
+        match self.state {Stage::PendingInitiator(i)=>i.ephemeral(),Stage::NewResponder(r)=>r.private(),_=>Seq::empty()}
+    }
+    pub closed spec fn first_ck(&self)->Seq<u8> {
+        match self.state {Stage::PendingInitiator(i)=>i.chaining(), Stage::NewResponder(r)=>r.chaining(),_=>Seq::empty()}
+    }
+    pub proof fn initial_facts(&self)
+        requires self.grounded(),
+        ensures self.endpoint()==Endpoint::Client ==> self.seed().len()==32 &&
+            self.transcript()[0].take(32)==P::public_model(self.seed()) &&
+            self.first_ck()==mix_key::<P>(protocol_model(),self.seed(),self.session().key@),
+            self.endpoint()==Endpoint::Server ==> self.seed().len()==32 &&
+                self.session().key@==P::public_model(self.seed()) && self.first_ck()==protocol_model(),
+    {}
+    pub proof fn final_facts(&self,c:Channel<P>)
+        requires self.grounded(),self.permits(c),
+        ensures self.endpoint()==Endpoint::Client ==> slots(c,mix_key::<P>(self.first_ck(),self.seed(),c.transcript()[1].take(32)),true),
+            self.endpoint()==Endpoint::Server ==> exists|e:Seq<u8>| #[trigger] server_witness(c,self.first_ck(),self.seed(),e),
+    {}
+}

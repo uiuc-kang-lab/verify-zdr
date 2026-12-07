@@ -1,0 +1,7 @@
+(* The first explicit external grant on these accepted bytes, or exact
+   enrollment and report issuance all the way to the leaf. *)
+query i:pkey,c:bitstring,l:pkey,d:bitstring,m:bitstring;
+  event(accepted(i,c,l,d,m)) ==>
+    event(external_root_grant(i,c)) ||
+    (event(root_authorized(i,c)) && (event(external_ca_grant(i,l,d)) ||
+    (event(ca_authorized(i,l,d)) && event(reported(l,m))))).

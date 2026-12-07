@@ -1,0 +1,2247 @@
+{
+  "schema_version": 1,
+  "description": "Reviewed source inventory and trust obligations, not an automatic call graph or proof that every semantic assumption has been discovered.",
+  "source_roots": [
+    "src",
+    "proof/stdlib/src",
+    "tee/src",
+    "tee/boundary/src",
+    "tee/nitro/src",
+    "tee/producer/src"
+  ],
+  "global_premises": [
+    "P-TOOLCHAIN",
+    "P-HARDWARE",
+    "P-OS",
+    "P-BOOT",
+    "P-CLIENT",
+    "P-CONFIG-RELEASE",
+    "P-COMPILATION"
+  ],
+  "premises": [
+    {
+      "id": "P-TOOLCHAIN",
+      "disposition": "retain",
+      "statement": "Verus/vstd/SMT and their underlying proof logic are sound. For the separate computational component, CryptoVerif parsing, transformations, probability accounting and the pinned proof library are sound. These retained proof-checking premises are distinct from compilation/runtime correspondence, primitive security assumptions and the unverified instruction validator."
+    },
+    {
+      "id": "P-HARDWARE",
+      "disposition": "retain",
+      "statement": "Nitro hardware/firmware/NSM and AWS attestation keys provide their documented isolation and truthful authenticated evidence. Residual bytes stay inaccessible throughout disposal and until safe memory reassignment. This does not require or establish universal physical destruction of every residual byte."
+    },
+    {
+      "id": "P-OS",
+      "disposition": "retain",
+      "statement": "The measured guest kernel enforces memory isolation, syscall effects, descriptor semantics, signals, process identity and protected execution; the host cannot inspect protected guest memory."
+    },
+    {
+      "id": "P-BOOT",
+      "disposition": "narrow",
+      "statement": "The measured bootstrap invokes the hardened service once per enclave epoch, establishes the intended descriptors and environment, never restarts it after failure, and prevents snapshot/clone rollback of live secrets."
+    },
+    {
+      "id": "P-CLIENT",
+      "disposition": "retain",
+      "statement": "The client endpoint and its OS are trusted; it obtains an authentic allowlist and release verification key and protects client plaintext and its entropy."
+    },
+    {
+      "id": "P-CRYPTO-PRIMITIVES",
+      "disposition": "prove",
+      "statement": "The selected X25519, ChaCha20-Poly1305, SHA-256/SHA-384, ECDSA and certificate-signature implementations refine their exact mathematical algorithms and byte-level specifications. This is implementation correspondence, not an unconditional proof of cryptographic hardness."
+    },
+    {
+      "id": "P-NOISE-REFINEMENT",
+      "disposition": "prove",
+      "statement": "The checked fixed-profile NK scheduler refines exact symbolic byte expressions and handshake/transport contracts. Checked packet encodings, model-expression equalities and the X25519 clamping/removed-bits bijection narrow the byte bridge. Native primitive arithmetic, connection to computational typed domains and fixed SHA256, and the full attestation/service simulator remain open. No whole-service simulator follows from scheduling alone."
+    },
+    {
+      "id": "P-ENTROPY",
+      "disposition": "narrow",
+      "statement": "NSM entropy and client RNG bytes have sufficient entropy and independence; key generation separates sessions and directions. Random key uniqueness is probabilistic, not a deterministic source theorem."
+    },
+    {
+      "id": "P-ATTESTATION-CLAIMS",
+      "disposition": "prove",
+      "statement": "Native policy wrapper field copies and trusted root/time selection faithfully instantiate checked attestation acceptance. The checked acceptance function binds original evidence, parsed fields, freshness, restricted certificate path, original signature inputs and fixed Nitro output claims; individual cryptographic implementations and truthful NSM statements remain premises."
+    },
+    {
+      "id": "P-PKI",
+      "disposition": "narrow",
+      "statement": "The explicitly restricted certificate profile is appropriate for the authorized AWS signing hierarchy and pinned root. Production DER framing, fixed P384/SHA384 algorithms, exact issuer/subject byte matching, validity arithmetic, basic/key-usage constraints, path length, optional key identifiers and path linkage are checked. This is not general RFC5280 name normalization, alternate-path search, revocation checking or proof of AWS key custody; native curve/signature arithmetic is tracked separately."
+    },
+    {
+      "id": "P-CLOCK",
+      "disposition": "retain",
+      "statement": "Client wall clock accurately represents policy time; checked timestamp-window arithmetic alone cannot establish clock accuracy."
+    },
+    {
+      "id": "P-STREAM",
+      "disposition": "narrow",
+      "statement": "Each native unbuffered read/write call transfers exactly its reported prefix; errors and Interrupted transfer nothing; read and flush emit no application bytes. Arbitrary Read/Write implementations do not acquire this property from their Rust trait bound."
+    },
+    {
+      "id": "P-LIFECYCLE-ADAPTER",
+      "disposition": "prove",
+      "statement": "LinuxPlatform methods satisfy the checked lifecycle snapshot contracts, including one pre-secret fork, PID ownership, parent-death handling, hardening and shutdown/park effects."
+    },
+    {
+      "id": "P-ALLOC",
+      "disposition": "narrow",
+      "statement": "Allocator-owned buffers, stacks, model copies, crypto state and scratch reside inside protected memory; Rust borrow rules and trusted runtime allocations prevent aliases outside the boundary."
+    },
+    {
+      "id": "P-ZEROIZE",
+      "disposition": "prove",
+      "statement": "The zeroize-backed owners and destructors clear their covered allocations on normal cleanup. Selected explicit initialized-slice clears share the reviewed native clear_bytes operation. Accepted native-wipe evidence covers selected helper and Noise adapter bytes under recorded memory/ABI premises. The conditional HMAC entry-to-return theorem covers both pads and caller restoration. Applying it to production requires native hash domain, termination and frame proofs. The composed access trace remains open. Other callers and destructors remain open. Compiler spills, registers, aborts, snapshots and physical residual destruction are not established by these source wrappers."
+    },
+    {
+      "id": "P-ARTIFACT-LOADER",
+      "disposition": "prove",
+      "statement": "The native loader primitives supply a faithful private SecretBuffer view, allocation, single read/probe and error mapping, SHA-256 over that buffer and clear effect. Size limits, exact-copy/retry/EOF decisions, digest acceptance and immutable capability construction are checked in artifact_loader."
+    },
+    {
+      "id": "P-CONFIG-RELEASE",
+      "disposition": "narrow",
+      "statement": "The executed image, model, tokenizer and configuration match independently authorized deployment identities; manifests, policy parsing, release provenance and signature-key custody are authentic."
+    },
+    {
+      "id": "P-FLOAT",
+      "disposition": "prove",
+      "statement": "Native FP32 operations, comparisons and casts satisfy native_model with the configured rounding/subnormal behavior and no unmodeled reassociation or contraction; numerical real-analysis accuracy is a different claim."
+    },
+    {
+      "id": "P-BIT-UTF8-STDLIB",
+      "disposition": "narrow",
+      "statement": "The explicit to_bits/from_bits, black_box identity and from_utf8 specifications, and inherited vstd library specifications, correctly describe the used Rust operations."
+    },
+    {
+      "id": "P-TABLES",
+      "disposition": "narrow",
+      "statement": "Pinned public tokenizer and RoPE bytes have the intended provenance and immutable deployment identity. Checked indexing/algorithm models do not prove Hugging Face equivalence or table generation."
+    },
+    {
+      "id": "P-CANCEL",
+      "disposition": "retain",
+      "statement": "Cancellation may return either boolean and suppress completion; the callback has no unmodeled memory or output effects and obeys Rust borrowing. Equal-status response independence does not promise equal availability."
+    },
+    {
+      "id": "P-INFERENCE-ADAPTER",
+      "disposition": "prove",
+      "statement": "The native workspace/allocation wrapper passes the intended immutable model and exclusive fixed buffers to the concrete checked Producer; any cleanup and tokenizer-digest construction are faithful."
+    },
+    {
+      "id": "P-CALLBACK-COMPAT",
+      "disposition": "retain",
+      "statement": "Arbitrary compatibility handlers and custom protocol adapters have no concrete inference/effect theorem unless separately verified; they are outside the production-producer security claim."
+    },
+    {
+      "id": "P-CRYPTO-HARDNESS",
+      "disposition": "retain",
+      "statement": "The named computational assumptions for the selected primitives hold with the stated resource bounds. The Noise component specifically uses combined X25519/HKDF multi-instance PRF-ODH, HKDF PRF, nonce-respecting AEAD confidentiality/integrity, hash collision resistance and exponent-collision terms. Signature unforgeability and entropy assumptions enter later attestation/service composition. The current keyed-family result does not by itself instantiate fixed SHA-256 or give a numerical deployed-service bound."
+    },
+    {
+      "id": "P-COMPILATION",
+      "disposition": "prove",
+      "statement": "The selected Rust/LLVM compilation, linking, runtime, FFI and standard-memory operations preserve the checked source behavior in the exact deployed executable. Current component pilots do not discharge this whole-artifact correspondence obligation; hardware/OS semantics remain separately retained."
+    },
+    {
+      "id": "P-INSTRUCTION-VALIDATOR",
+      "disposition": "prove",
+      "statement": "Mach-O/ELF extraction and symbol/loader mapping correctly associate selected code words with the reported binary and ABI. The separate machine-assurance track has checked A64 decoder, bounded execution/frame/fetch and source-spec obligations for selected service leaves; CPU semantics, Python extraction/orchestration and all uncovered code remain outside those proofs. Neither component establishes whole-service compilation correctness."
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "X-TIMING-ACCESS",
+      "statement": "Whole-program timing, cache/branch/power behavior and host-observable memory-access patterns are outside the baseline confidentiality theorem. Optional embedding logical-trace proofs do not lift this exclusion."
+    },
+    {
+      "id": "X-METADATA",
+      "statement": "The untrusted host observes permitted public protocol fields, packet lengths/order, scheduling, termination/failure behavior and whether a receipt occurs. The numeric response status and response body remain encrypted and are released to the authorized client. The theorem does not eliminate inference from allowed host-visible metadata."
+    },
+    {
+      "id": "X-AVAILABILITY",
+      "statement": "Denial of service, termination, bounded latency and eventual successful transfer/shutdown are not security guarantees of the partial-correctness proofs."
+    },
+    {
+      "id": "X-TCB-COMPROMISE",
+      "statement": "Compromise of assumed-correct hardware, guest kernel, cryptographic primitives, trusted client or authorized policy/signing keys is outside the conditional threat model."
+    },
+    {
+      "id": "X-PHYSICAL",
+      "statement": "Physical attacks beyond the selected platform guarantee and complete forensic byte erasure are not established by the source proofs."
+    },
+    {
+      "id": "X-CLIENT-RETENTION",
+      "statement": "Client plaintext retention or disclosure after authorized release is outside server-side confinement."
+    },
+    {
+      "id": "X-GLOBAL-ROLLBACK",
+      "statement": "Global durable history, multi-epoch rollback resistance and platform cloning are not proved; no-live-secret snapshot/rollback is an explicit retained bootstrap/platform premise."
+    }
+  ],
+  "components": [
+    {
+      "id": "C-CORE-STORAGE",
+      "scope": "Request-local storage and current-request reset models",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-ALLOC"
+      ],
+      "anchors": [
+        {
+          "path": "src/request_isolation.rs",
+          "text": "pub fn reset_decoder_state("
+        },
+        {
+          "path": "src/session.rs",
+          "text": "pub struct Session"
+        },
+        {
+          "path": "src/cache.rs",
+          "text": "pub struct KvCache"
+        }
+      ],
+      "coverage": "Checked contracts cover initialized-prefix access, reset/replay and storage isolation; these are source and logical-state claims, not physical clearing or a whole-program noninterference theorem."
+    },
+    {
+      "id": "C-INFERENCE",
+      "scope": "Actual decoder/generation/text computation and dependence",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-FLOAT",
+        "P-ALLOC",
+        "P-CANCEL",
+        "P-TABLES"
+      ],
+      "anchors": [
+        {
+          "path": "src/generation_verified.rs",
+          "text": "pub fn generate<F: FnMut() -> bool>"
+        },
+        {
+          "path": "src/decoder.rs",
+          "text": "pub fn step(&mut self, token: usize, logits: &mut [f32])"
+        },
+        {
+          "path": "src/text.rs",
+          "text": "pub fn chat_bounded_checked<F:FnMut()->bool>"
+        }
+      ],
+      "coverage": "Verus contracts describe the selected implementation and conditional current-request dependence, not arbitrary callbacks, real-valued numerical accuracy, availability or all hardware observations."
+    },
+    {
+      "id": "C-NATIVE-FLOAT",
+      "scope": "Floating-point bridge and bit library premises",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-FLOAT",
+        "P-BIT-UTF8-STDLIB",
+        "P-INSTRUCTION-VALIDATOR"
+      ],
+      "anchors": [
+        {
+          "path": "src/native_float.rs",
+          "text": "pub open spec fn native_model()"
+        },
+        {
+          "path": "src/float_bits.rs",
+          "text": "#![verus::trusted]"
+        },
+        {
+          "path": "src/float_bits.rs",
+          "text": "pub assume_specification<T> [core::hint::black_box::<T>]"
+        }
+      ],
+      "coverage": "native_model remains a required source hypothesis; bit conversions and black_box are explicit trusted specifications. Separate machine-assurance ELF evidence proves selected actual service leaves against a checked result-value execution model, with explicit ABI/architecture/extraction premises. It does not validate other call sites, default-build inlining, all operations, or whole-service native_model."
+    },
+    {
+      "id": "C-TOKENIZER",
+      "scope": "Checked tokenizer algorithms and public table access",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-BIT-UTF8-STDLIB",
+        "P-TABLES"
+      ],
+      "anchors": [
+        {
+          "path": "src/tokenizer_tables.rs",
+          "text": "pub fn token_bytes("
+        },
+        {
+          "path": "src/tokenizer_core.rs",
+          "text": "verus!"
+        },
+        {
+          "path": "src/tokenizer_isolation.rs",
+          "text": "verus!"
+        }
+      ],
+      "coverage": "Checked contracts cover exact implementation algorithms and current-input/history dependence under pinned tables; they do not establish upstream tokenizer equivalence or table provenance."
+    },
+    {
+      "id": "C-UTF8",
+      "scope": "Explicit standard-library UTF-8 boundary",
+      "premises": [
+        "P-BIT-UTF8-STDLIB",
+        "P-TOOLCHAIN"
+      ],
+      "anchors": [
+        {
+          "path": "proof/stdlib/src/lib.rs",
+          "text": "pub assume_specification[core::str::from_utf8]"
+        },
+        {
+          "path": "src/tokenizer_utf8.rs",
+          "text": "core::str::from_utf8"
+        }
+      ],
+      "coverage": "The external Utf8Error representation and from_utf8 behavior are explicit trusted standard-library specifications, not verified executable bodies."
+    },
+    {
+      "id": "C-EMBEDDING",
+      "scope": "Optional oblivious-embedding implementation and observation model",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-BIT-UTF8-STDLIB",
+        "P-TABLES"
+      ],
+      "anchors": [
+        {
+          "path": "src/embedding.rs",
+          "text": "pub fn scan("
+        },
+        {
+          "path": "src/embedding.rs",
+          "text": "pub proof fn attacker_cannot_distinguish("
+        },
+        {
+          "path": "src/weights.rs",
+          "text": "oblivious-embeddings"
+        }
+      ],
+      "coverage": "The optional feature proves equality of its declared logical access/guard observations; it does not certify the default build, CPU timing, microarchitectural traces or complete machine-code behavior."
+    },
+    {
+      "id": "C-PUBLIC-DATA",
+      "scope": "Public immutable model dimensions and generated RoPE bytes",
+      "premises": [
+        "P-TABLES",
+        "P-CONFIG-RELEASE"
+      ],
+      "anchors": [
+        {
+          "path": "src/rope_data.rs",
+          "text": "// @generated by experiments/rope-generator"
+        },
+        {
+          "path": "src/rope.rs",
+          "text": "ROPE_BITS"
+        }
+      ],
+      "coverage": "Public data are part of deployment identity. Checked indexing does not establish numerical generation or external-source correctness."
+    },
+    {
+      "id": "C-BOUNDARY",
+      "scope": "Checked offer, policy, handshake, request/response and capability composition",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-NOISE-REFINEMENT",
+        "P-ATTESTATION-CLAIMS",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/client.rs",
+          "text": "pub struct Established"
+        },
+        {
+          "path": "tee/boundary/src/handshake.rs",
+          "text": "pub trait Crypto"
+        },
+        {
+          "path": "tee/boundary/src/composition.rs",
+          "text": "pub trait Transport"
+        }
+      ],
+      "coverage": "Executable protocol decisions have checked contracts. Trait primitive contracts remain obligations for their concrete unverified runtime implementations; no entire dependency is thereby verified."
+    },
+    {
+      "id": "C-OBSERVER",
+      "scope": "Symbolic observer confidentiality theorem",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-NOISE-REFINEMENT",
+        "P-CRYPTO-PRIMITIVES",
+        "P-ENTROPY",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/confidentiality.rs",
+          "text": "pub proof fn checked_trace_confidentiality"
+        },
+        {
+          "path": "tee/boundary/src/confidentiality.rs",
+          "text": "pub proof fn observer_cannot_recover_private"
+        }
+      ],
+      "coverage": "Ideal-term non-deducibility is proved for the declared observer; computational refinement, key guessing bounds, authorized metadata and semantic inference remain outside this theorem."
+    },
+    {
+      "id": "C-FRESHNESS",
+      "scope": "One application attempt per direction",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-NOISE-REFINEMENT",
+        "P-ENTROPY",
+        "P-BOOT"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/freshness.rs",
+          "text": "pub trait Nonces"
+        },
+        {
+          "path": "tee/boundary/src/freshness.rs",
+          "text": "pub struct Guarded"
+        }
+      ],
+      "coverage": "Checked consuming nonce budget and counter checks apply to one session, including failures; entropy independence and exclusion of live-state rollback remain assumptions."
+    },
+    {
+      "id": "C-IO-CHECKED",
+      "scope": "Checked framing and exact stream loops",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-STREAM"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/effects.rs",
+          "text": "pub trait Io"
+        },
+        {
+          "path": "tee/boundary/src/stream.rs",
+          "text": "pub trait Raw"
+        },
+        {
+          "path": "tee/boundary/src/stream.rs",
+          "text": "pub fn write_all"
+        },
+        {
+          "path": "tee/nitro/src/protocol.rs",
+          "text": "resolver:BoxedCryptoResolver,producer:&mut confined_producer::Producer<'_,F>,\n)->io::Result<()> {\n    let deployment=[identity.executable,identity.model,identity.tokenizer,identity.configuration];\n    let mut primitives=server_primitives(provider,resolver).map_err(failed)?;"
+        }
+      ],
+      "coverage": "Framing/emission origins and byte accounting are checked above one-call primitives. Safety holds for finite execution prefixes; no retry or syscall liveness guarantee is made."
+    },
+    {
+      "id": "C-LIFECYCLE-CHECKED",
+      "scope": "Checked one-worker lifecycle controller",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-LIFECYCLE-ADAPTER",
+        "P-OS",
+        "P-HARDWARE",
+        "P-BOOT"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/lifecycle.rs",
+          "text": "pub trait Platform"
+        },
+        {
+          "path": "tee/boundary/src/lifecycle.rs",
+          "text": "pub fn execute"
+        }
+      ],
+      "coverage": "Checked controller enforces single-worker/session decisions and permanent park after returned shutdown; native syscall effects and final physical disposal remain premises."
+    },
+    {
+      "id": "C-COSE-CHECKED",
+      "scope": "Definite-profile outer COSE span parser and freshness arithmetic",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-CLOCK"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/attestation_parser.rs",
+          "text": "pub fn decode("
+        },
+        {
+          "path": "tee/boundary/src/attestation_parser.rs",
+          "text": "pub fn fresh_timestamp("
+        }
+      ],
+      "coverage": "Soundness/completeness against valid_layout, exact borrowed fields and bounded timestamp arithmetic are checked. Signed payload and signing bytes are covered separately by C-DOCUMENT-CHECKED; certificate validation and hardware profile compatibility remain premises."
+    },
+    {
+      "id": "C-PRODUCER",
+      "scope": "Concrete production Handler implementation",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-FLOAT",
+        "P-CANCEL",
+        "P-INFERENCE-ADAPTER",
+        "P-TABLES"
+      ],
+      "anchors": [
+        {
+          "path": "tee/producer/src/lib.rs",
+          "text": "impl<'a,F:FnMut()->bool> Handler for Producer"
+        },
+        {
+          "path": "tee/producer/src/lib.rs",
+          "text": "pub proof fn response_independent_of_history"
+        },
+        {
+          "path": "tee/producer/src/service.rs",
+          "text": "pub fn serve<"
+        },
+        {
+          "path": "tee/producer/src/startup.rs",
+          "text": "pub fn load_and_serve<"
+        },
+        {
+          "path": "tee/producer/src/startup.rs",
+          "text": "pub fn from_authenticated<"
+        }
+      ],
+      "coverage": "Actual Producer and the production service wrapper are checked together with effects::serve: every response ciphertext comes from one authenticated input prefix, one current-request model invocation and its selected response. Same-status response history independence remains conditional; computational security, native effect closure and compiled behavior are separate."
+    },
+    {
+      "id": "A-CLIENT-PRIMITIVES",
+      "scope": "Native claim mapping, initiator construction and hashing",
+      "premises": [
+        "P-ATTESTATION-CLAIMS",
+        "P-NOISE-REFINEMENT",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/channel.rs",
+          "text": "impl<V: EvidenceVerifier> checked_client::Primitives for ClientPrimitives<'_, V>"
+        },
+        {
+          "path": "tee/src/channel.rs",
+          "text": "fn verify_evidence("
+        }
+      ],
+      "coverage": "Native evidence wrapper conversion and SHA256 remain unverified; initiator construction delegates to the checked NK Handshake with the approved key/binding."
+    },
+    {
+      "id": "A-SERVER-PRIMITIVES",
+      "scope": "Native responder key generation, builder and evidence request",
+      "premises": [
+        "P-NOISE-REFINEMENT",
+        "P-CRYPTO-PRIMITIVES",
+        "P-ENTROPY",
+        "P-ATTESTATION-CLAIMS",
+        "P-ZEROIZE",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/channel.rs",
+          "text": "impl<P: EvidenceProvider> checked_server::Primitives for ServerPrimitives<'_, P>"
+        },
+        {
+          "path": "tee/src/channel.rs",
+          "text": "fn generate("
+        }
+      ],
+      "coverage": "Native private-key ownership, generation and evidence device mapping remain unverified; responder construction delegates to checked NK state transitions."
+    },
+    {
+      "id": "A-NOISE-HANDSHAKE",
+      "scope": "Checked fixed-profile NK handshake and transport scheduling",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-CRYPTO-PRIMITIVES",
+        "P-NOISE-REFINEMENT",
+        "P-ENTROPY",
+        "P-ZEROIZE",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/noise_nk.rs",
+          "text": "impl<P:Primitives> Crypto for Handshake<P>"
+        },
+        {
+          "path": "tee/boundary/src/noise_nk.rs",
+          "text": "impl<P:Primitives> Transport for Channel<P>"
+        }
+      ],
+      "coverage": "Production checked code constructs exact HMAC/HKDF bytes, initialization, es/ee messages, transcript hashes, directional Split and transport operations; each application direction is consumed before AEAD and failures poison state. Native primitive correspondence and computational typed-byte/model composition remain open."
+    },
+    {
+      "id": "A-SNOW-TRANSPORT",
+      "scope": "Native cryptographic primitive adapters used by checked NK",
+      "premises": [
+        "P-NOISE-REFINEMENT",
+        "P-CRYPTO-PRIMITIVES",
+        "P-ENTROPY",
+        "P-ZEROIZE",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/noise.rs",
+          "text": "impl noise_nk::Primitives for Primitives"
+        },
+        {
+          "path": "tee/src/noise.rs",
+          "text": "pub struct Secret"
+        }
+      ],
+      "coverage": "Only resolver selection and single RNG, X25519, SHA256, ChaChaPoly and wipe operations remain native. Explicit slice wipe delegates to memory::clear_bytes. The HMAC post-hash proof establishes pad zeroing from the second hash return. The Linux image has segment proofs for SHA256 resolver/table selection, adapter argument setup and the final copy/return. SHA256 reset has a native initialization and frame theorem. Indirect-call semantics, input and result methods, full receiver-domain establishment and whole-hash correctness remain open. Snow handshake/transport scheduling is no longer used on the production path; legacy public type aliases point to checked code."
+    },
+    {
+      "id": "A-NITRO-VERIFIER",
+      "scope": "Native Nitro cryptographic primitives, trusted root/time selection and output copying",
+      "premises": [
+        "P-PKI",
+        "P-CLOCK",
+        "P-HARDWARE",
+        "P-ATTESTATION-CLAIMS",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/verify.rs",
+          "text": "impl EvidenceVerifier for NitroVerifier"
+        },
+        {
+          "path": "tee/nitro/src/verify.rs",
+          "text": "impl attestation_path::Primitives for NativeVerifier"
+        },
+        {
+          "path": "tee/nitro/src/verify.rs",
+          "text": "impl checked::Primitives for NativeVerifier"
+        },
+        {
+          "path": "tee/nitro/src/verify.rs",
+          "text": "fn verify_with_root_der("
+        }
+      ],
+      "coverage": "Production calls checked attestation_acceptance::verify and its restricted DER/profile/path validator. Native code supplies only SHA256/SHA384, raw-point P384/ECDSA verification, trusted root/time selection and output field copying. No native X509 decode or whole-chain verification boolean remains. Curve membership/signature arithmetic and the wrapper effect/field correspondence are still premises."
+    },
+    {
+      "id": "A-STREAM-NATIVE",
+      "scope": "Actual unbuffered std/VSOCK single-call adapter",
+      "premises": [
+        "P-STREAM",
+        "P-OS",
+        "P-TOOLCHAIN"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/protocol.rs",
+          "text": "impl<S:Read+Write> Raw for StreamIo<'_,S>"
+        },
+        {
+          "path": "tee/nitro/src/protocol.rs",
+          "text": "fn io_step("
+        }
+      ],
+      "coverage": "Single native read/write/flush and Interrupted/error mapping remain trusted; checked loops now replace std read_exact/write_all on protocol paths. Buffered or arbitrary Read/Write implementations need separate justification."
+    },
+    {
+      "id": "A-RECEIPT-HASH",
+      "scope": "Native received-ciphertext receipt hash",
+      "premises": [
+        "P-CRYPTO-PRIMITIVES",
+        "P-TOOLCHAIN",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/protocol.rs",
+          "text": "impl effects::Hash for ReceiptHash"
+        }
+      ],
+      "coverage": "Checked protocol selects the actual ciphertext prefix to hash; native SHA-256 computation remains trusted."
+    },
+    {
+      "id": "A-LINUX-PLATFORM",
+      "scope": "Native lifecycle, hardening and service bootstrap",
+      "premises": [
+        "P-LIFECYCLE-ADAPTER",
+        "P-OS",
+        "P-HARDWARE",
+        "P-BOOT",
+        "P-ALLOC",
+        "P-CONFIG-RELEASE",
+        "P-CANCEL",
+        "P-FLOAT"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "impl confined_boundary::lifecycle::Platform for LinuxPlatform"
+        },
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "fn harden_before_fork("
+        },
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "fn run("
+        },
+        {
+          "path": "tee/nitro/src/bin/service/fp_environment.rs",
+          "text": "pub fn establish()"
+        },
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "let model = authenticate_private_copy(\n        &mut File::open(\"/model.bf16\")?,\n        manifest.model_bytes,\n        manifest.model_bytes,\n        identity.model,\n    )?;"
+        },
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "let mut producer=workspace.producer(model.bytes(),||"
+        },
+        {
+          "path": "tee/nitro/src/bin/service.rs",
+          "text": "protocol::serve_model(&mut stream,identity,&mut nsm,Box::new(NsmResolver),&mut producer)?;"
+        }
+      ],
+      "coverage": "Trusted mapping covers hardening, one pre-secret fork, wait/kill, PDEATHSIG, descriptor closure, session construction, poll cancellation and poweroff/park. Tests do not execute real shutdown. The worker now establishes and checks architecture FP controls before serving; asm instruction semantics, preservation by OS/FFI and linkage remain premises."
+    },
+    {
+      "id": "A-NSM",
+      "scope": "NSM evidence, entropy and resolver selection",
+      "premises": [
+        "P-HARDWARE",
+        "P-ENTROPY",
+        "P-ATTESTATION-CLAIMS",
+        "P-ZEROIZE",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/nsm.rs",
+          "text": "impl EvidenceProvider for Nsm"
+        },
+        {
+          "path": "tee/nitro/src/nsm.rs",
+          "text": "impl Random for Nsm"
+        },
+        {
+          "path": "tee/nitro/src/nsm.rs",
+          "text": "fn fill_random("
+        },
+        {
+          "path": "tee/nitro/src/nsm.rs",
+          "text": "impl CryptoResolver for NsmResolver"
+        }
+      ],
+      "coverage": "Checked entropy::fill handles copying, wipe calls and poisoning. Candidate ARM64 cutpoints establish the evidence binding, serde field selection, committed option bytes with sufficient Vec capacity, ioctl arguments and decoded document transfer. Allocation, complete serialization and decoding, kernel and device execution, native wipe effects and resolver delegation remain partial. Hardware governs issuance and entropy quality."
+    },
+    {
+      "id": "A-ARTIFACTS",
+      "scope": "Native single-operation primitives for authenticated model loading",
+      "premises": [
+        "P-ARTIFACT-LOADER",
+        "P-ALLOC",
+        "P-ZEROIZE",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CONFIG-RELEASE",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/artifacts.rs",
+          "text": "pub fn authenticate_private_copy<R: Read>("
+        },
+        {
+          "path": "tee/src/artifacts.rs",
+          "text": "impl<R: Read> Primitives for NativeReader"
+        },
+        {
+          "path": "tee/src/artifacts.rs",
+          "text": "let inner = checked::load(&mut NativeReader(reader), expected_len, maximum_len, &expected_sha256)"
+        },
+        {
+          "path": "tee/src/artifacts.rs",
+          "text": "pub fn bytes(&self) -> &[u8] {\n        self.inner.bytes()"
+        }
+      ],
+      "coverage": "Production wrapper delegates size/read/EOF/hash-acceptance decisions to checked artifact_loader::load; native allocation, one read, probe, SHA-256, SecretBuffer view/clear and error mapping remain unverified primitives."
+    },
+    {
+      "id": "A-MEMORY",
+      "scope": "Native allocations, budgets and wiping owners",
+      "premises": [
+        "P-ALLOC",
+        "P-ZEROIZE",
+        "P-OS",
+        "P-HARDWARE"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/memory.rs",
+          "text": "pub struct SecretBuffer"
+        },
+        {
+          "path": "tee/src/memory.rs",
+          "text": "pub struct MemoryBudget"
+        },
+        {
+          "path": "tee/src/memory.rs",
+          "text": "pub fn clear("
+        },
+        {
+          "path": "tee/src/memory.rs",
+          "text": "pub fn clear_bytes(bytes: &mut [u8])"
+        }
+      ],
+      "coverage": "MemoryBudget is accounting only. SecretBuffer explicit clearing delegates to the shared native clear_bytes zeroize wrapper; normal-drop and slice clearing are runtime tested. The native-wipe checker has accepted extracted ARM64 helper and Noise tail-adapter evidence. Its HMAC post-hash theorem covers both 64-byte pads under explicit cleanup-entry conditions. Reaching those conditions through both hash calls remains open. Other caller paths, allocation/destructor cleanup, maximum protected resident memory and physical erasure remain open."
+    },
+    {
+      "id": "A-INFERENCE",
+      "scope": "Native workspace construction and tokenizer digest",
+      "premises": [
+        "P-INFERENCE-ADAPTER",
+        "P-ALLOC",
+        "P-ZEROIZE",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CANCEL",
+        "P-CONFIG-RELEASE",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/inference.rs",
+          "text": "pub struct Workspace"
+        },
+        {
+          "path": "tee/nitro/src/inference.rs",
+          "text": "pub fn tokenizer_digest()"
+        },
+        {
+          "path": "tee/nitro/src/inference.rs",
+          "text": "Producer::new(weights,&mut self.cache,text::Buffers {"
+        }
+      ],
+      "coverage": "Native allocation/digest wrappers are unverified even though they invoke checked qwen planning, Producer construction and inference bodies."
+    },
+    {
+      "id": "A-CONFIG-CLIENT",
+      "scope": "Native deployment parsing, policy wrappers and trusted client I/O",
+      "premises": [
+        "P-CONFIG-RELEASE",
+        "P-CLIENT",
+        "P-ATTESTATION-CLAIMS",
+        "P-ENTROPY"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/config.rs",
+          "text": "pub struct ClientPolicy"
+        },
+        {
+          "path": "tee/nitro/src/config.rs",
+          "text": "pub struct Manifest"
+        },
+        {
+          "path": "tee/nitro/src/bin/client.rs",
+          "text": "fn main("
+        },
+        {
+          "path": "tee/src/policy.rs",
+          "text": "impl Policy"
+        },
+        {
+          "path": "tee/nitro/src/config.rs",
+          "text": "model: hex(&self.model_sha256)?,"
+        }
+      ],
+      "coverage": "Configuration deserialization, trusted policy source, claim-wrapper conversions and client plaintext I/O remain native. Checked allowlist functions do not authenticate the source of policy."
+    },
+    {
+      "id": "A-COMPATIBILITY",
+      "scope": "Public helper and arbitrary callback compatibility APIs",
+      "premises": [
+        "P-CALLBACK-COMPAT",
+        "P-STREAM",
+        "P-INFERENCE-ADAPTER"
+      ],
+      "anchors": [
+        {
+          "path": "tee/src/channel.rs",
+          "text": "struct Callback<F>"
+        },
+        {
+          "path": "tee/nitro/src/protocol.rs",
+          "text": "struct Callback<F>"
+        },
+        {
+          "path": "tee/src/wire.rs",
+          "text": "pub fn read_frame("
+        }
+      ],
+      "coverage": "Generic callback semantics and portable std-based wire helpers are not the concrete producer/effects theorem. Production protocol selects checked effects and Checked<StreamIo>."
+    },
+    {
+      "id": "U-RELAY",
+      "scope": "Untrusted parent relay",
+      "premises": [
+        "P-STREAM"
+      ],
+      "anchors": [
+        {
+          "path": "tee/nitro/src/bin/relay.rs",
+          "text": "//! Untrusted parent: opaque byte copying only."
+        }
+      ],
+      "coverage": "Relay is attacker-controlled for confidentiality purposes. No reliance on relay confidentiality/integrity is introduced; it can deny service or expose already allowed traffic observations."
+    },
+    {
+      "id": "M-GLUE",
+      "scope": "Module and feature declarations",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-CONFIG-RELEASE"
+      ],
+      "anchors": [
+        {
+          "path": "src/lib.rs",
+          "text": "#![no_std]"
+        },
+        {
+          "path": "tee/src/lib.rs",
+          "text": "pub mod channel;"
+        },
+        {
+          "path": "tee/nitro/src/lib.rs",
+          "text": "pub mod config;"
+        },
+        {
+          "path": "tee/boundary/src/lib.rs",
+          "text": "pub mod stream;"
+        }
+      ],
+      "coverage": "Module classification is not a proof. Feature selection and linkage must match the separately validated deployment artifact."
+    },
+    {
+      "id": "C-ARTIFACT-CHECKED",
+      "scope": "Authenticated private model loading decisions and immutable capability",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-ARTIFACT-LOADER",
+        "P-ALLOC",
+        "P-ZEROIZE",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/artifact_loader.rs",
+          "text": "pub fn load<"
+        },
+        {
+          "path": "tee/boundary/src/artifact_loader.rs",
+          "text": "pub struct Authenticated<"
+        }
+      ],
+      "coverage": "Checked size-before-allocation, exact read/retry, one-byte EOF probe, hashing of actual owned bytes, digest acceptance and cleanup on allocated error paths. Single read/allocation/hash/zeroize operations remain native premises; EOF means the probe result, not permanent source exhaustion."
+    },
+    {
+      "id": "C-ENTROPY-CHECKED",
+      "scope": "NSM reply copying, wipe calls and absorbing failure state",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-ENTROPY",
+        "P-HARDWARE",
+        "P-ZEROIZE"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/entropy.rs",
+          "text": "pub fn fill<"
+        },
+        {
+          "path": "tee/boundary/src/entropy.rs",
+          "text": "pub trait Source"
+        }
+      ],
+      "coverage": "Checked exact reply-prefix copying, bounded request count, complete destination wipe on failure, one wipe per returned chunk and permanent poisoning. NSM reply fidelity, entropy quality and concrete wipe implementation remain premises."
+    },
+    {
+      "id": "C-DOCUMENT-CHECKED",
+      "scope": "Signed Nitro document schema, exact claim extraction and COSE signing bytes",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-ALLOC"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/attestation_document.rs",
+          "text": "pub fn parse("
+        },
+        {
+          "path": "tee/boundary/src/attestation_document.rs",
+          "text": "pub fn signature_structure("
+        }
+      ],
+      "coverage": "Checked soundness and completeness against an independent bounded definite-length CBOR grammar; unique required/optional typed fields, strict UTF8, bounded unique PCRs and certificate lists, full consumption and original-byte claim mapping/copies. Exact canonical Sig_structure retains original protected/payload bytes. No DER, signature, issuer-authenticity or genuine-NSM compatibility theorem is implied."
+    },
+    {
+      "id": "C-DER-CHECKED",
+      "scope": "Original-byte DER certificate framing and inspected field decoding",
+      "premises": [
+        "P-TOOLCHAIN"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/attestation_der.rs",
+          "text": "pub fn decode("
+        },
+        {
+          "path": "tee/boundary/src/attestation_der.rs",
+          "text": "pub fn signing_leaf("
+        }
+      ],
+      "coverage": "Checked exact Certificate framing, original TBS field routing, canonical inspected DER lengths, EC/P384 OIDs and point shape, unique keyUsage lookup/bit interpretation. The separate checked path component enforces the restricted policy; curve membership and signature arithmetic remain primitive premises. Opaque Name/CRL distribution-point values are not a general ASN1 validation theorem."
+    },
+    {
+      "id": "C-ACCEPTANCE-CHECKED",
+      "scope": "Evidence-to-policy acceptance orchestration",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-PKI",
+        "P-CLOCK",
+        "P-HARDWARE",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/attestation_acceptance.rs",
+          "text": "pub fn verify<"
+        },
+        {
+          "path": "tee/boundary/src/attestation_acceptance.rs",
+          "text": "pub fn measurement_preimage("
+        }
+      ],
+      "coverage": "One accepted witness binds original evidence, typed fields, freshness, exact pinned root, a checked restricted certificate path, original TBS/COSE signature inputs and fixed Nitro measurement/report-data profile. Native primitives are specified individually; no premise assumes a complete chain or final evidence is authenticated."
+    },
+    {
+      "id": "C-PKI-CHECKED",
+      "scope": "Restricted Nitro original-byte certificate path validation",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-PKI",
+        "P-CLOCK",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/attestation_path.rs",
+          "text": "pub fn profile("
+        },
+        {
+          "path": "tee/boundary/src/attestation_path.rs",
+          "text": "pub fn verify<"
+        },
+        {
+          "path": "tee/boundary/src/attestation_path.rs",
+          "text": "pub open spec fn certified<"
+        }
+      ],
+      "coverage": "Checked pinned root-first chain, Gregorian validity arithmetic, exact issuer/subject bytes, optional AKI/SKI matching, mandatory critical basic constraints and key usage, CA/leaf purposes, path lengths, fixed P384/SHA384 profile, unique supported extensions and exact original TBS signature inputs. Unknown extensions/constraints fail closed; noncritical CRL distribution points are opaque and no revocation is checked. Individual hash/curve/signature implementations remain premises."
+    },
+    {
+      "id": "C-CRYPTO-BUFFER-BRIDGE",
+      "scope": "Candidate combined-buffer AEAD adaptation for the proof-reuse backend",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-CRYPTO-PRIMITIVES",
+        "P-ALLOC",
+        "P-ZEROIZE",
+        "P-COMPILATION"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/crypto_bridge.rs",
+          "text": "pub fn seal<P:InPlace>"
+        },
+        {
+          "path": "tee/boundary/src/crypto_bridge.rs",
+          "text": "pub fn open<P:InPlace>"
+        }
+      ],
+      "coverage": "Declared source contracts cover exact key/nonce/associated-data forwarding, capacity checks, authenticated-prefix copying, preserved output tails, and staging/output wipe calls. The isolated candidate harness uses this bridge; production crypto remains unchanged. Native AEAD arithmetic, wipe execution, allocation and compiled erasure remain explicit premises; upstream proof replay does not automatically discharge them."
+    },
+    {
+      "id": "C-PACKET-COUPLING",
+      "scope": "Adaptive client packet and receipt experiment",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-STREAM",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS",
+        "P-NOISE-REFINEMENT",
+        "P-ATTESTATION-CLAIMS"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/receipt_experiment.rs",
+          "text": "pub proof fn reduction<"
+        },
+        {
+          "path": "tee/boundary/src/receipt_attempts.rs",
+          "text": "pub fn monitored<"
+        },
+        {
+          "path": "tee/boundary/src/receipt_schedule.rs",
+          "text": "pub proof fn cached_budget<"
+        },
+        {
+          "path": "tee/boundary/src/receipt_channel_hybrid.rs",
+          "text": "pub proof fn three_hybrids<"
+        },
+        {
+          "path": "tee/boundary/src/receipt_channel_trace.rs",
+          "text": "pub proof fn application_test_bound<"
+        },
+        {
+          "path": "tee/boundary/src/receipt_public_law.rs",
+          "text": "pub proof fn matching_public_marginals<"
+        }
+      ],
+      "coverage": "Finite weighted adaptive polls of the client stream reduce to reached packet and monitored-origin events. The public test bound charges each side for the observed phase or write cut and the concrete public driver, and includes the Noise channel bound once. Applying it to a deployment requires its joint law, driver and cryptographic bounds."
+    },
+    {
+      "id": "C-SIGNED-ORIGIN",
+      "scope": "Signed Nitro report origin and finite challenge sampling",
+      "premises": [
+        "P-TOOLCHAIN",
+        "P-ATTESTATION-CLAIMS",
+        "P-PKI",
+        "P-CRYPTO-PRIMITIVES",
+        "P-CRYPTO-HARDNESS",
+        "P-ENTROPY"
+      ],
+      "anchors": [
+        {
+          "path": "tee/boundary/src/signed_origin.rs",
+          "text": "pub proof fn authenticated_report<"
+        },
+        {
+          "path": "tee/boundary/src/signed_fields.rs",
+          "text": "pub proof fn determinate("
+        },
+        {
+          "path": "tee/boundary/src/challenge_sampling.rs",
+          "text": "pub proof fn challenge_bound("
+        }
+      ],
+      "coverage": "The source proofs identify the exact verified signed fields and bound repeated challenges under uniform sampling. Native signature arithmetic, trusted hardware issuance and entropy behavior require their own evidence."
+    }
+  ],
+  "sources": [
+    {
+      "path": "proof/stdlib/src/lib.rs",
+      "category": "trusted-specification",
+      "components": [
+        "C-UTF8"
+      ],
+      "coverage": "Explicit trusted UTF-8 library specification and checked caller wrapper, with private standard-library error type opaque."
+    },
+    {
+      "path": "src/attention_kernels.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/cache.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/decoder.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/decoder_attention.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/decoder_cache.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/decoder_isolation.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/decoder_model.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/embedding.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-EMBEDDING"
+      ],
+      "coverage": "Optional feature proof concerns explicitly modeled logical accesses and guards; not full CPU observation or default deployment assurance."
+    },
+    {
+      "path": "src/float_bits.rs",
+      "category": "trusted-specification",
+      "components": [
+        "C-NATIVE-FLOAT"
+      ],
+      "coverage": "Explicit assume_specification library bridge; no application implementation proof is inferred."
+    },
+    {
+      "path": "src/generation.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/generation_verified.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/kernels.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/layered_cache.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/layout.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/lib.rs",
+      "category": "module-glue",
+      "components": [
+        "M-GLUE"
+      ],
+      "coverage": "Feature/module wiring; declarations do not establish executable coverage or artifact correspondence."
+    },
+    {
+      "path": "src/native_float.rs",
+      "category": "mixed-checked-and-trusted",
+      "components": [
+        "C-NATIVE-FLOAT"
+      ],
+      "coverage": "Checked wrapper contracts conditional on native_model; compiler/hardware FP correspondence remains required."
+    },
+    {
+      "path": "src/output.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/qwen3.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/request_isolation.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/rope.rs",
+      "category": "mixed-checked-and-trusted",
+      "components": [
+        "C-PUBLIC-DATA"
+      ],
+      "coverage": "Checked index and exact bit conversion around trusted generated public table content."
+    },
+    {
+      "path": "src/rope_data.rs",
+      "category": "public-data",
+      "components": [
+        "C-PUBLIC-DATA"
+      ],
+      "coverage": "Generated immutable values are classified as public data, not certified by a numerical generation theorem."
+    },
+    {
+      "path": "src/session.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CORE-STORAGE"
+      ],
+      "coverage": "Partial source coverage: declared bounds, storage/layout and isolation contracts; no physical memory-erasure or OS theorem."
+    },
+    {
+      "path": "src/sqrt.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/text.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/tokenizer.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_bpe.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_core.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_decode.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_encode.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_format.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_isolation.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_normalization.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_pieces.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_tables.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-TOKENIZER"
+      ],
+      "coverage": "Partial source coverage: implementation algorithms, checked accesses and relational contracts under fixed public table values and standard-library premises."
+    },
+    {
+      "path": "src/tokenizer_utf8.rs",
+      "category": "trusted-specification",
+      "components": [
+        "C-UTF8"
+      ],
+      "coverage": "Explicit trusted UTF-8 library specification and checked caller wrapper, with private standard-library error type opaque."
+    },
+    {
+      "path": "src/transformer.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "src/weights.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-INFERENCE",
+        "C-EMBEDDING"
+      ],
+      "coverage": "Partial source coverage: executable/model contracts and dependence under native arithmetic, model/shape and callback premises; no general numerical accuracy or side-channel claim."
+    },
+    {
+      "path": "tee/boundary/src/agreement.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/artifact_loader.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ARTIFACT-CHECKED"
+      ],
+      "coverage": "Checked size-before-allocation, exact read/retry, one-byte EOF probe, hashing of actual owned bytes, digest acceptance and cleanup on allocated error paths. Single read/allocation/hash/zeroize operations remain native premises; EOF means the probe result, not permanent source exhaustion."
+    },
+    {
+      "path": "tee/boundary/src/attestation_acceptance.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ACCEPTANCE-CHECKED"
+      ],
+      "coverage": "One accepted witness binds original evidence, typed fields, freshness, exact pinned root, a checked restricted certificate path, original TBS/COSE signature inputs and fixed Nitro measurement/report-data profile. Native primitives are specified individually; no premise assumes a complete chain or final evidence is authenticated."
+    },
+    {
+      "path": "tee/boundary/src/attestation_der.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-DER-CHECKED"
+      ],
+      "coverage": "Checked exact Certificate framing, original TBS field routing, canonical inspected DER lengths, EC/P384 OIDs and point shape, unique keyUsage lookup/bit interpretation. The separate checked path component enforces the restricted policy; curve membership and signature arithmetic remain primitive premises. Opaque Name/CRL distribution-point values are not a general ASN1 validation theorem."
+    },
+    {
+      "path": "tee/boundary/src/attestation_document.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-DOCUMENT-CHECKED"
+      ],
+      "coverage": "Checked soundness and completeness against an independent bounded definite-length CBOR grammar; unique required/optional typed fields, strict UTF8, bounded unique PCRs and certificate lists, full consumption and original-byte claim mapping/copies. Exact canonical Sig_structure retains original protected/payload bytes. No DER, signature, issuer-authenticity or genuine-NSM compatibility theorem is implied."
+    },
+    {
+      "path": "tee/boundary/src/attestation_parser.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-COSE-CHECKED"
+      ],
+      "coverage": "Checked outer definite-envelope grammar, original spans and time arithmetic; excludes signed-document/PKI verification."
+    },
+    {
+      "path": "tee/boundary/src/attestation_path.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PKI-CHECKED"
+      ],
+      "coverage": "Checked pinned root-first chain, Gregorian validity arithmetic, exact issuer/subject bytes, optional AKI/SKI matching, mandatory critical basic constraints and key usage, CA/leaf purposes, path lengths, fixed P384/SHA384 profile, unique supported extensions and exact original TBS signature inputs. Unknown extensions/constraints fail closed; noncritical CRL distribution points are opaque and no revocation is checked. Individual hash/curve/signature implementations remain premises."
+    },
+    {
+      "path": "tee/boundary/src/binding_experiment.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Ghost Verus proof of the first reached packet discrepancy or unauthorized receipt on the actual adaptive history and the mass of those events over finite weighted tapes."
+    },
+    {
+      "path": "tee/boundary/src/binding_game.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Ghost finite chronological transcript and weighted coupling proof. A missing submission, a stale signing table or a reached primitive mismatch remains an explicit loss term."
+    },
+    {
+      "path": "tee/boundary/src/binding_monitor.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN",
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Ghost monitor over the actual checked client I/O entry. An unauthorized receipt yields a certified raw verification query, a 159- or 161-byte SHA-256 collision, or a named leaf, hardware or responder-key exception."
+    },
+    {
+      "path": "tee/boundary/src/challenge_sampling.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Finite sampling and challenge collision bounds under independent uniform draws."
+    },
+    {
+      "path": "tee/boundary/src/client.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/composition.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/confidentiality.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-OBSERVER"
+      ],
+      "coverage": "Symbolic ideal-channel observer closure, not a computational security proof."
+    },
+    {
+      "path": "tee/boundary/src/crypto_bridge.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-CRYPTO-BUFFER-BRIDGE"
+      ],
+      "coverage": "Candidate adapter contracts over explicit native AEAD/wipe premises, with source verification and semantic mutation checks required by the release gate. No production backend adoption, native primitive correctness or physical-erasure claim."
+    },
+    {
+      "path": "tee/boundary/src/effects.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Checked packet origins, exact authenticated input to selected response, at-most-one producer invocation, framing and partial-write application trace under primitive contracts."
+    },
+    {
+      "path": "tee/boundary/src/entropy.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ENTROPY-CHECKED"
+      ],
+      "coverage": "Checked exact reply-prefix copying, bounded request count, complete destination wipe on failure, one wipe per returned chunk and permanent poisoning. NSM reply fidelity, entropy quality and concrete wipe implementation remain premises."
+    },
+    {
+      "path": "tee/boundary/src/entropy_clamping.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ENTROPY-CHECKED"
+      ],
+      "coverage": "The concrete five removed clamp bits and discarded reply bytes form two independent finite coordinates for each valid target tuple. A fixed public schedule and uniform conditional NSM byte law are premises."
+    },
+    {
+      "path": "tee/boundary/src/public_key_sampling.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ENTROPY-CHECKED"
+      ],
+      "coverage": "The checked fixed-base sign-quotient counting argument ranks valid clamped scalar bytes, enumerates colliding two-draw pairs, and injects multi-session winning NSM tapes into a bounded range. The concrete fixed-base coordinate law and conditional device entropy remain premises."
+    },
+    {
+      "path": "tee/boundary/src/entropy_sampling.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ENTROPY-CHECKED"
+      ],
+      "coverage": "The actual fill contract extends previous successful runs, preserving the retained 32 bytes per fill and exactly classifying discarded final-reply bytes. Finite surplus indices enumerate the raw tape fiber for each output tuple."
+    },
+    {
+      "path": "tee/boundary/src/finite_oracle.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Finite weighted product and demand-sampling semantics, normalization and uniform atom counts for arbitrary finite alphabets."
+    },
+    {
+      "path": "tee/boundary/src/freshness.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-FRESHNESS"
+      ],
+      "coverage": "Checked per-session nonce-attempt budget, not probabilistic cross-session entropy uniqueness."
+    },
+    {
+      "path": "tee/boundary/src/handshake.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/lib.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY",
+        "M-GLUE"
+      ],
+      "coverage": "Module wiring plus checked one-shot Gate capability; native adapters and deployment remain premises."
+    },
+    {
+      "path": "tee/boundary/src/lifecycle.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-LIFECYCLE-CHECKED"
+      ],
+      "coverage": "Checked controller finite-prefix safety under Platform contracts, not syscall or teardown correctness."
+    },
+    {
+      "path": "tee/boundary/src/nitro_client.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-ACCEPTANCE-CHECKED"
+      ],
+      "coverage": "Connects the Nitro authority, original COSE bytes, acceptance policy and approved Noise client session. The native verifier, initiator, time and root are premises."
+    },
+    {
+      "path": "tee/boundary/src/noise_encoding.rs",
+      "category": "checked-contracts",
+      "components": [
+        "A-NOISE-HANDSHAKE"
+      ],
+      "coverage": "Checked fixed-width framing injectivity and local NK byte-expression/algebra bridge. This is not an automated CryptoVerif semantics translation or primitive implementation theorem."
+    },
+    {
+      "path": "tee/boundary/src/noise_nk.rs",
+      "category": "checked-contracts",
+      "components": [
+        "A-NOISE-HANDSHAKE"
+      ],
+      "coverage": "Production checked code constructs exact HMAC/HKDF bytes, initialization, es/ee messages, transcript hashes, directional Split and transport operations; each application direction is consumed before AEAD and failures poison state. Native primitive correspondence and computational typed-byte/model composition remain open."
+    },
+    {
+      "path": "tee/boundary/src/offer.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/online_distribution.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Finite weighted reachability bounds and state projections for adaptive product-law computations."
+    },
+    {
+      "path": "tee/boundary/src/online_entropy.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Exact observable marginal and normalization across independent public hash parameters, adversary tapes, leaf seeds and signing randomness."
+    },
+    {
+      "path": "tee/boundary/src/online_extract.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Submission of a real source-selected query against the current oracle archive, and zero unmatched mass under shared prefix, capacity and primitive agreement."
+    },
+    {
+      "path": "tee/boundary/src/online_loss.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Applications selecting a game query under the online adapter are bounded by the demand-sampled game-loss mass plus unmatched executions."
+    },
+    {
+      "path": "tee/boundary/src/online_oracle.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Bounded multi-leaf signing, verification and SHA-256 comparison transition system, including exact public replies and per-leaf limits."
+    },
+    {
+      "path": "tee/boundary/src/online_policy.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Reconstruct the routing directory from public replies and emit the exact query returned by the monitored production client."
+    },
+    {
+      "path": "tee/boundary/src/p384_signature.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PKI-CHECKED",
+        "C-ACCEPTANCE-CHECKED"
+      ],
+      "coverage": "The checked 96-byte P-384 representation forwards the exact point, digest and ordered pair of signature components only when both positive integers are below the P-384 subgroup order. The certificate profile checks compressed or uncompressed SEC 1 tags, coordinate widths and field bounds. Point recovery, curve membership, SHA-384 and signature arithmetic are native premises."
+    },
+    {
+      "path": "tee/boundary/src/packet_game.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Connects fixed packet encodings to source handshake and application operations. The cryptographic packet distribution requires a separate argument."
+    },
+    {
+      "path": "tee/boundary/src/policy.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/preimage.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/prompt.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Tracks the bounded trusted-client input prefix, EOF, interruptions and exact error using the single-read contract."
+    },
+    {
+      "path": "tee/boundary/src/receipt_attempts.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Binds first-poll snapshots to the monitored client attempt, approval and observed writes."
+    },
+    {
+      "path": "tee/boundary/src/receipt_channel_hybrid.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Bounds a fixed public wire test across the two monitored source laws and a public Noise trace using reached discrepancies and a channel distinguishing bound."
+    },
+    {
+      "path": "tee/boundary/src/receipt_channel_trace.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Constructs the reached packet trace for adaptive polls. Charges each side for its phase or write cut and the difference observed with the concrete public driver."
+    },
+    {
+      "path": "tee/boundary/src/receipt_demand.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Derives the exact framed ciphertext, header and digest-byte intervals visible at each write cut."
+    },
+    {
+      "path": "tee/boundary/src/receipt_experiment.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Bounds finite weighted distinguishing and unauthorized-receipt events on the adaptive source trajectory. The incoming joint tape distribution is a premise."
+    },
+    {
+      "path": "tee/boundary/src/receipt_gate.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Reconstructs the receipt prefix and derives monitored epoch ownership or an issuance, hash-collision or key-reuse event."
+    },
+    {
+      "path": "tee/boundary/src/receipt_public_law.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Compares separately weighted laws on the joint public auxiliary input and packet trace, including repeated atoms and zero-weight draws."
+    },
+    {
+      "path": "tee/boundary/src/receipt_schedule.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Checks the adaptive simulator and its distinct ciphertext digest queries over public phase and packet inputs."
+    },
+    {
+      "path": "tee/boundary/src/records.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/responder_reuse.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "The first responder-key reuse charge in the adaptive receipt experiment splits into repeated enrollment and distinct-draw collisions. The latter is bounded by the raw-device marginal and the fixed-base collision count at the public fill schedule. The deployed marginal, enrollment records and mathematical quotient remain premises."
+    },
+    {
+      "path": "tee/boundary/src/server.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-BOUNDARY"
+      ],
+      "coverage": "Partial source coverage: declared executable protocol/encoding/capability contracts, conditional on actual primitive implementations."
+    },
+    {
+      "path": "tee/boundary/src/signed_fields.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Proves determinacy of the signed Nitro payload fields and the byte intervals used for accepted claims."
+    },
+    {
+      "path": "tee/boundary/src/signed_origin.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-SIGNED-ORIGIN"
+      ],
+      "coverage": "Links accepted raw-message verification queries to monitored issuance, signature loss or missing hardware coverage."
+    },
+    {
+      "path": "tee/boundary/src/stdout.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-IO-CHECKED"
+      ],
+      "coverage": "The complete-status capability authorizes the exact response body. The checked trusted-client writer tracks partial progress, interruptions, zero writes, native errors and a single flush under its per-call sink contract."
+    },
+    {
+      "path": "tee/boundary/src/stream.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Checked exact-read/write prefix accounting over Raw single-call contracts."
+    },
+    {
+      "path": "tee/boundary/src/transcript.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PACKET-COUPLING"
+      ],
+      "coverage": "Projects the source writes to framed packet streams and proves observable prefix replay for scheduled polls."
+    },
+    {
+      "path": "tee/nitro/src/bin/client.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-CONFIG-CLIENT"
+      ],
+      "coverage": "Native configuration/policy wrappers and trusted client behavior; trust origin and conversions remain obligations."
+    },
+    {
+      "path": "tee/nitro/src/bin/relay.rs",
+      "category": "untrusted-host",
+      "components": [
+        "U-RELAY"
+      ],
+      "coverage": "Attacker-controlled byte relay; availability and network metadata are excluded observations, not a trusted secrecy component."
+    },
+    {
+      "path": "tee/nitro/src/bin/service.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-LINUX-PLATFORM"
+      ],
+      "coverage": "Native LinuxPlatform plus service initialization uses checked lifecycle but syscall/refinement, allocations, loading and measured bootstrap remain trusted."
+    },
+    {
+      "path": "tee/nitro/src/bin/service/fp_environment.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-LINUX-PLATFORM",
+        "C-NATIVE-FLOAT"
+      ],
+      "coverage": "Architecture-specific FP control setup/readback and semantic smoke tests; assembly/OS preservation remain native premises."
+    },
+    {
+      "path": "tee/nitro/src/config.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-CONFIG-CLIENT"
+      ],
+      "coverage": "Native configuration/policy wrappers and trusted client behavior; trust origin and conversions remain obligations."
+    },
+    {
+      "path": "tee/nitro/src/inference.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-INFERENCE"
+      ],
+      "coverage": "Allocation, buffer wiring and digest wrappers are native; concrete Producer and model routines are checked callees."
+    },
+    {
+      "path": "tee/nitro/src/lib.rs",
+      "category": "module-glue",
+      "components": [
+        "M-GLUE"
+      ],
+      "coverage": "Feature/module wiring; declarations do not establish executable coverage or artifact correspondence."
+    },
+    {
+      "path": "tee/nitro/src/nsm.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-NSM"
+      ],
+      "coverage": "Checked entropy::fill handles copying, wipe calls and poisoning. Candidate ARM64 cutpoints establish the evidence binding, serde field selection, committed option bytes with sufficient Vec capacity, ioctl arguments and decoded document transfer. Allocation, complete serialization and decoding, kernel and device execution, native wipe effects and resolver delegation remain partial. Hardware governs issuance and entropy quality."
+    },
+    {
+      "path": "tee/nitro/src/protocol.rs",
+      "category": "mixed-checked-and-trusted",
+      "components": [
+        "A-STREAM-NATIVE",
+        "A-RECEIPT-HASH",
+        "A-COMPATIBILITY",
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Native primitive error mapping, hashing, allocation and compatibility wrapper; actual protocol orchestration and retry loops are checked callees."
+    },
+    {
+      "path": "tee/nitro/src/verify.rs",
+      "category": "mixed-checked-and-trusted",
+      "components": [
+        "A-NITRO-VERIFIER",
+        "C-ACCEPTANCE-CHECKED",
+        "C-PKI-CHECKED"
+      ],
+      "coverage": "Production calls checked attestation_acceptance::verify and its restricted DER/profile/path validator. Native code supplies only SHA256/SHA384, raw-point P384/ECDSA verification, trusted root/time selection and output field copying. No native X509 decode or whole-chain verification boolean remains. Curve membership/signature arithmetic and the wrapper effect/field correspondence are still premises."
+    },
+    {
+      "path": "tee/producer/src/client_receipt.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PRODUCER",
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Verification-only composition of the checked client receipt operation with a concrete model invocation for matching responder send and client receive event fields. The cross-session cryptographic correspondence remains an explicit premise."
+    },
+    {
+      "path": "tee/producer/src/lib.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PRODUCER"
+      ],
+      "coverage": "Concrete Handler source proof links actual tokenizer/inference result; all contract preconditions and same-status qualification remain."
+    },
+    {
+      "path": "tee/producer/src/service.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PRODUCER",
+        "C-IO-CHECKED"
+      ],
+      "coverage": "Actual Producer and the production service wrapper are checked together with effects::serve: every response ciphertext comes from one authenticated input prefix, one current-request model invocation and its selected response. Same-status response history independence remains conditional; computational security, native effect closure and compiled behavior are separate."
+    },
+    {
+      "path": "tee/producer/src/startup.rs",
+      "category": "checked-contracts",
+      "components": [
+        "C-PRODUCER",
+        "C-ARTIFACT-CHECKED"
+      ],
+      "coverage": "Verification-only startup composition runs the checked model loader, borrows its authenticated contents in the real producer constructor, and serves against the same deployment. It binds the model digest and BF16 interpretation to permitted responses, conditional on the native loader primitives and any external deployment approval."
+    },
+    {
+      "path": "tee/src/artifacts.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-ARTIFACTS"
+      ],
+      "coverage": "Production wrapper delegates size/read/EOF/hash-acceptance decisions to checked artifact_loader::load; native allocation, one read, probe, SHA-256, SecretBuffer view/clear and error mapping remain unverified primitives."
+    },
+    {
+      "path": "tee/src/channel.rs",
+      "category": "mixed-checked-and-trusted",
+      "components": [
+        "A-CLIENT-PRIMITIVES",
+        "A-SERVER-PRIMITIVES",
+        "A-NOISE-HANDSHAKE",
+        "A-SNOW-TRANSPORT",
+        "A-COMPATIBILITY"
+      ],
+      "coverage": "Native adapters and ownership/API wiring call checked boundary functions; this file is not itself a completely verified channel implementation."
+    },
+    {
+      "path": "tee/src/lib.rs",
+      "category": "module-glue",
+      "components": [
+        "M-GLUE"
+      ],
+      "coverage": "Feature/module wiring; declarations do not establish executable coverage or artifact correspondence."
+    },
+    {
+      "path": "tee/src/memory.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-MEMORY"
+      ],
+      "coverage": "Native allocation/accounting/wiping wrappers with tests. Explicit slice clearing shares clear_bytes; accepted native-wipe evidence is scoped to extracted helper/adapter bytes and recorded memory/ABI premises. A conditional HMAC theorem covers both pads and caller restoration from entry to return. Production hash contracts and the composed access trace remain outstanding. It does not establish all cleanup paths, physical erasure or resident memory."
+    },
+    {
+      "path": "tee/src/noise.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-SNOW-TRANSPORT"
+      ],
+      "coverage": "Only resolver selection and single RNG, X25519, SHA256, ChaChaPoly and wipe operations remain native. Explicit slice wipe delegates to memory::clear_bytes. The HMAC post-hash proof establishes pad zeroing from the second hash return. The Linux image has segment proofs for SHA256 resolver/table selection, adapter argument setup and the final copy/return. SHA256 reset has a native initialization and frame theorem. Indirect-call semantics, input and result methods, full receiver-domain establishment and whole-hash correctness remain open. Snow handshake/transport scheduling is no longer used on the production path; legacy public type aliases point to checked code."
+    },
+    {
+      "path": "tee/src/policy.rs",
+      "category": "trusted-native-adapter",
+      "components": [
+        "A-CONFIG-CLIENT"
+      ],
+      "coverage": "Native configuration/policy wrappers and trusted client behavior; trust origin and conversions remain obligations."
+    },
+    {
+      "path": "tee/src/wire.rs",
+      "category": "compatibility-only",
+      "components": [
+        "A-COMPATIBILITY"
+      ],
+      "coverage": "Legacy portable framing helper; production Nitro uses checked effects/stream route. No inference theorem for arbitrary users."
+    }
+  ],
+  "limitations": [
+    "Coverage is a manually reviewed classification with anchored declarations; it is not a transitive call-graph or assumption-completeness proof.",
+    "Listing a file as checked-contracts asserts only the declared coverage statement, never that all code, configuration branches, dependencies or compiled instructions are verified.",
+    "Dependency crates, vendored patches, public model assets, build scripts and release/bootstrap artifacts require separate dependency/artifact inventories; this inventory explicitly enumerates first-party Rust under its fixed source roots.",
+    "Hashes bind a report to source contents; they do not authenticate a release or prove correctness."
+  ],
+  "dependency_profiles": [
+    {
+      "id": "service-aarch64-unknown-linux-musl",
+      "manifest": "tee/Cargo.toml",
+      "package": "confined-nitro",
+      "features": "service",
+      "target": "aarch64-unknown-linux-musl",
+      "rustup_toolchain": "1.100.0",
+      "edges": "normal,build",
+      "claim": "Selected Cargo dependency/feature graph, not evidence of compiled units or deployed linkage."
+    },
+    {
+      "id": "service-x86_64-unknown-linux-musl",
+      "manifest": "tee/Cargo.toml",
+      "package": "confined-nitro",
+      "features": "service",
+      "target": "x86_64-unknown-linux-musl",
+      "rustup_toolchain": "1.100.0",
+      "edges": "normal,build",
+      "claim": "Selected Cargo dependency/feature graph, not evidence of compiled units or deployed linkage."
+    },
+    {
+      "id": "client-aarch64-unknown-linux-musl",
+      "manifest": "tee/Cargo.toml",
+      "package": "confined-nitro",
+      "features": "client",
+      "target": "aarch64-unknown-linux-musl",
+      "rustup_toolchain": "1.100.0",
+      "edges": "normal,build",
+      "claim": "Selected Cargo dependency/feature graph, not evidence of compiled units or deployed linkage."
+    },
+    {
+      "id": "client-x86_64-unknown-linux-musl",
+      "manifest": "tee/Cargo.toml",
+      "package": "confined-nitro",
+      "features": "client",
+      "target": "x86_64-unknown-linux-musl",
+      "rustup_toolchain": "1.100.0",
+      "edges": "normal,build",
+      "claim": "Selected Cargo dependency/feature graph, not evidence of compiled units or deployed linkage."
+    },
+    {
+      "id": "machine-assurance-aarch64-unknown-linux-musl",
+      "manifest": "tee/Cargo.toml",
+      "package": "confined-nitro",
+      "features": "machine-assurance",
+      "target": "aarch64-unknown-linux-musl",
+      "rustup_toolchain": "1.100.0",
+      "edges": "normal,build",
+      "claim": "Distinct service feature profile preserving arithmetic call boundaries for exact ELF symbol validation. This graph is not whole-executable proof and does not certify the default optimized service."
+    }
+  ],
+  "trust_marker_scan_scope": "Conservative text guard over first-party Rust: ignores only whole-line //, /// and //! comments; scans inline/block comments and strings as text, so those can produce reviewed false positives. Counts and exact source-line anchors must match. Gate::admit method names are recorded name collisions, not proof escapes. This is not a Rust semantic parser or a complete assumption/TCB analysis.",
+  "trust_markers": [
+    {
+      "path": "proof/stdlib/src/lib.rs",
+      "kind": "assume-specification",
+      "anchor": "pub assume_specification[core::str::from_utf8](bytes: &[u8])",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "proof/stdlib/src/lib.rs",
+      "kind": "external-body",
+      "anchor": "#[verifier::external_body]",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "proof/stdlib/src/lib.rs",
+      "kind": "external-type-specification",
+      "anchor": "#[verifier::external_type_specification]",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "src/float_bits.rs",
+      "kind": "assume-specification",
+      "anchor": "pub assume_specification [f32::from_bits](bits: u32) -> (value: f32)",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "src/float_bits.rs",
+      "kind": "assume-specification",
+      "anchor": "pub assume_specification [f32::to_bits](value: f32) -> (bits: u32)",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "src/float_bits.rs",
+      "kind": "assume-specification",
+      "anchor": "pub assume_specification<T> [core::hint::black_box::<T>](value: T) -> (result: T)",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "src/float_bits.rs",
+      "kind": "trusted-module",
+      "anchor": "#![verus::trusted]",
+      "count": 1,
+      "classification": "trusted-premise",
+      "premises": [
+        "P-BIT-UTF8-STDLIB"
+      ],
+      "reason": "Explicit reviewed standard-library specification or opaque error representation; behavioral premise remains separately inventoried."
+    },
+    {
+      "path": "tee/boundary/src/composition.rs",
+      "kind": "admit",
+      "anchor": "let _admitted = gate.admit(RequestDisposition::DecryptedAndWellFormed);",
+      "count": 1,
+      "classification": "name-collision",
+      "premises": [],
+      "reason": "Application Gate admission method/call, not the Verus proof admit primitive."
+    },
+    {
+      "path": "tee/boundary/src/lib.rs",
+      "kind": "admit",
+      "anchor": "pub fn admit(&mut self, disposition: RequestDisposition) -> (allowed: bool)",
+      "count": 1,
+      "classification": "name-collision",
+      "premises": [],
+      "reason": "Application Gate admission method/call, not the Verus proof admit primitive."
+    }
+  ]
+}

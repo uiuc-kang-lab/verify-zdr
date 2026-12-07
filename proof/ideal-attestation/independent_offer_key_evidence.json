@@ -1,0 +1,53 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_independent_offer_key.py": "0aa93c95d9be01be2569e15d79cee9b54b9aa5b9e00b950013d36e73728e7da2",
+    "proof/ideal-attestation/independent_offer_key.rs": "5543391d8ff8af83ad581fdb3a310d5c8c3dd61443c65290c4a80a2425163f25",
+    "proof/ideal-attestation/independent_offer_key_vectors.rs": "18d4ec9d35fa1ec7aea7038c80c779b1bf73f624509a8427a16f4ea9d0104b83",
+    "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "tee/boundary/src/entropy_clamping.rs": "d834a1c5635deb05d5fb63daa1b17a59b9705893b375d18625c19e4766be6856",
+    "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/public_key_sampling.rs": "a5873af337fa19f1497dd33dc83217750d2279607861be8f58ede7350c7d88b0"
+  },
+  "parents_sha256": {
+    "experiments/static-sha256/native-responder-constructor-evidence.json": "3716fab309b8440d0227e0928bc87b1b091554912aa1498865ad110a36768102",
+    "proof/noise-packets/packet_context_origin_evidence.json": "ae611b1cf13015362da517d7f769f88e32d5d003015ac2beb538d87679c5e778",
+    "proof/public-key-sampling/collision-count-evidence.json": "0032fd8a22e56f3c3c7831629705139673e716ecd0afd3cf593f827aebd0d2cb"
+  },
+  "pinned_native_and_sampling": {
+    "fixed_target_max_numerator": 2,
+    "fixed_target_uniform_clamped_denominator": "3618502788666131106986593281521497120414687020801267626233049500247285301248",
+    "independent_pair_statement_sha256": "cc9b9cb2a556ec7d55c79c124e3faee0f831a4fdebd9ba05ed377b6f89de2f65",
+    "kernel_log_sha256": "5a165b310e56f89895fbe41b2f57a9acc4eb65568471a61031302ed9a19f51fc",
+    "native_statement_sha256": {
+      "CANDIDATE_FIXED_BASE_RFC7748": "6bb09988e76fd21b0b24e692a54a8195f78569ab53a95cbbd1101f6e73a223d6",
+      "CANDIDATE_NOISE_WRITER_FIXED_BASE_RULE": "7e338a77c844d430b725d9e5b7403dff0b9feb91f781824997724d7d889a7452",
+      "CANDIDATE_RESPONDER_ORIGINAL_EXECUTION": "46671dfddb63c4b1c60eaad9fd2f3753d6bbf438b0b0a43f7ee4d1830774d74a",
+      "DALEK_FIXED_BASE_ENCODED_REMAINDERS": "9b40cf8d0890a9c704aa7d26342eec80bd26726bb060281a9418c811f1b397c0"
+    },
+    "original_service_elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+    "two_independent_native_clamped_pairs": {
+      "equal": "3618502788666131106986593281521497120442429338578639979768901438038168949742",
+      "total": "13093562431584567480052758787310396608866568184172259157933165472384535185618698219533080369303616628603546736510240284036869026183541572213314110357504"
+    }
+  },
+  "public_vectors": "6 public ZTO1 field comparisons",
+  "semantic_controls": {
+    "bound every target by one input": "postcondition not satisfied",
+    "count unattempted draws after stopping": "postcondition not satisfied",
+    "credit a suppressed one-draw offer": "assertion failed",
+    "declare distinct public bytes equal": "postcondition not satisfied",
+    "double the mass of a matching prefix": "postcondition not satisfied",
+    "treat every published key as a hit": "postcondition not satisfied"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 682,
+    "conditional_key_article": 27
+  }
+}

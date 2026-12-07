@@ -1,0 +1,4 @@
+            result.is_ok()==(!old(self).receive_used() && !old(self).failed()
+                && 16<=ciphertext.len()<=65535 && old(plaintext).len()+16>=ciphertext.len()
+                && P::open_model(old(self).receive_key(),0,Seq::empty(),ciphertext@).is_some()),
+            result matches Ok(n) ==> n+16==ciphertext.len() && !final(self).failed(),

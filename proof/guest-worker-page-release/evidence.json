@@ -1,0 +1,149 @@
+{
+  "article_sha256": {
+    "check.py": "5e682e2f5065784771e82ad446c6946999272b7ad1a84e1c18fefc4d88a38223",
+    "release.py": "208de9c1b89a37d2967ba78ec2f1c9ad4abcee04c6fde6c3786e3af7483b6e85"
+  },
+  "kernel_sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9",
+  "native": [
+    {
+      "active_lru": false,
+      "initial_refs": "two_or_more",
+      "native_metadata_stores": 37,
+      "percpu_inserted": false,
+      "same_frame_returned": false,
+      "steps": 258
+    },
+    {
+      "active_lru": true,
+      "initial_refs": "two_or_more",
+      "native_metadata_stores": 37,
+      "percpu_inserted": false,
+      "same_frame_returned": false,
+      "steps": 258
+    },
+    {
+      "active_lru": false,
+      "initial_refs": "one",
+      "native_metadata_stores": 74,
+      "percpu_inserted": true,
+      "same_frame_returned": false,
+      "steps": 558
+    },
+    {
+      "active_lru": true,
+      "initial_refs": "one",
+      "native_metadata_stores": 77,
+      "percpu_inserted": true,
+      "same_frame_returned": false,
+      "steps": 569
+    },
+    {
+      "active_lru": false,
+      "initial_refs": "one",
+      "native_metadata_stores": 90,
+      "percpu_inserted": true,
+      "same_frame_returned": true,
+      "steps": 713
+    },
+    {
+      "active_lru": true,
+      "initial_refs": "one",
+      "native_metadata_stores": 93,
+      "percpu_inserted": true,
+      "same_frame_returned": true,
+      "steps": 724
+    }
+  ],
+  "negative_controls": [
+    "lose_original_gather_page",
+    "increment_instead_of_drop_reference",
+    "free_even_when_reference_survives",
+    "keep_old_hot_list_head",
+    "read_free_list_tail_instead_of_hot_head",
+    "lose_reacquired_page_reference",
+    "clear_a_different_frame_after_ordinary_returns"
+  ],
+  "parents_sha256": {
+    "proof/guest-worker-anonymous-pte/evidence.json": "ede10d97e60679ce7ce24672d15a4fa04dfdd6ea70bf1f1abe593d5f661b5a98",
+    "proof/guest-worker-present-pte/evidence.json": "8404c15f4dec467b0a7b577015cb83a7966d23de79b0a3cdd6b246832647c68d"
+  },
+  "profiles": {
+    "framed": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded"
+    },
+    "original": {
+      "exit_syscall": [
+        94,
+        0
+      ],
+      "retired_interval_relative_to_close_sp": [
+        -11016,
+        -2848
+      ],
+      "service_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "schema": "guest-worker-page-release-v1",
+  "scope": {
+    "all_aliases_revoked": false,
+    "dma_exclusion_proved": false,
+    "frame_bytes": 4096,
+    "gather_count_at_checked_release": 1,
+    "guaranteed_eventual_reuse": false,
+    "held_reference_blocks_allocator_release": true,
+    "last_reference_enters_percpu_hot_list": true,
+    "native_stores_before_clear_classified_as_metadata": true,
+    "next_anonymous_clear_receives_same_pfn": true,
+    "observed_reallocation": false,
+    "other_reallocation_paths_proved": false,
+    "physical_erasure": false,
+    "reached_matching_allocation_returns_original_pfn": true,
+    "remote_tlb_invalidation_proved": false,
+    "requires_architectural_and_noninterference_conditions_for_zero_publication": true,
+    "requires_ordinary_stable_anon_page_and_helpers": true,
+    "requires_outer_allocators_reach_checked_cuts": true,
+    "requires_progress_past_each_cut": true,
+    "requires_same_cpu_zone_migration_class_and_intact_hot_head": true,
+    "requires_selected_singleton_full_mm_gather": true,
+    "retired_interval_bytes": 8168,
+    "safe_reuse_proved": false
+  },
+  "semantics_sha256": {
+    "proof/client-p384-order/binding.py": "28b0a36af8a2f8296ab25373414f4bcfe3f058fd0655c1704cf58cc55d66c01b",
+    "proof/client-p384-order/width.py": "e781ac51109ffb1a57f7c4e6c71fe56972784154218ab0360dcee16d574d91b5",
+    "proof/guest-worker-anonymous-pte/fault.py": "398b8cb66efb495677008df6506d12cd44e1c90bbc76be049097812f35862e6c",
+    "proof/guest-worker-context-switch/switching.py": "f2b8d14d6b84dd82ac8ed6e8c92acf279185adafbe019568b0f2e903f48ff0de",
+    "proof/guest-worker-exit-mm/image.py": "04c812c1c045f3ec0bc0a556323fdeb147bcf74364538d83ff7b02899be6e058",
+    "proof/guest-worker-present-pte/page.py": "ba288e34ba4088d9877c7d6c30410fb7b246875b95691e154fb0ccbf056a1430"
+  },
+  "solvers": [
+    "Z3",
+    "Bitwuzla"
+  ],
+  "symbols": {
+    "__alloc_pages_nodemask": "0x116fc4",
+    "__cpu_clear_user_page": "0x1b040",
+    "__handle_mm_fault": "0x147780",
+    "alloc_pages_vma": "0x171c64",
+    "free_hot_cold_page": "0x1156ac",
+    "free_hot_cold_page_list": "0x115c80",
+    "free_pages_and_swap_cache": "0x15e6a0",
+    "get_page_from_freelist": "0x115fc0",
+    "release_pages": "0x11e08c",
+    "tlb_finish_mmu": "0x143040",
+    "tlb_flush_mmu_free": "0x141b80",
+    "unmap_page_range": "0x1438e4"
+  },
+  "tools": {
+    "capstone": "5.0.6",
+    "triton-library": "1.0.0rc4"
+  }
+}

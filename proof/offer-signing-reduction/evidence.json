@@ -1,0 +1,42 @@
+{
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/certified-signing-game/pki.cvl": "421b723724751ce8cff2d0f11aad8ccee133052c785da90ca7793e3ee6791d1d",
+    "proof/certified-signing-game/registry.cv": "b4cdc510ae495a0d3dd203918f3ca70288f300d81a50722ef1ba527575d40843",
+    "proof/offer-qualification/check.py": "2948a6ce7480fa585df35980a0c13e68359ee6bd748a3a3fae518638903ef28d",
+    "proof/offer-signing-reduction/check.py": "93f3b8bdc3004d704a753dc99a29d9774367a92001ce9d3288925e0b1b3faff4",
+    "proof/offer-signing-reduction/registry.rs": "07fb3430825289d4545e9bce08b634859b32bcb9ce5f3bdfc66236899b72b648"
+  },
+  "parents_sha256": {
+    "proof/certified-signing-game/evidence.json": "c648880745b0fc772899801cbb1e341ecba60dd182dc455cd407e12d377980ec",
+    "proof/offer-signing-history/evidence.json": "513a411402c5d6242e2a76793fcc61e869f573dac3b78161b17e3e60778e6d95"
+  },
+  "registry": {
+    "bound": "Psha384(time_3) + Psha384(time_2) + Nkey * Psign(time_1, Nissue) + 4 * Nkey^2 * Pkeycoll",
+    "model_sha256": "5c516d5cd47bcce56c2c6e7be0ecbf10abc5826b1e5c03ad341d2110f801dc69",
+    "query": "event(missing_signed_input) ==> false",
+    "time_definitions": {
+      "time_1": "#sign_raw * time(H, maxlength(game 9: raw)) + Nverify * time(H, maxlength(game 9: raw0)) + Nverify * Nissue * time(= bitstring, maxlength(game 9: raw), maxlength(game 9: raw0)) + Nverify * time(([1,Nverify])) + time + (Nverify - 1) * time(check, maxlength(game 9: sig0)) + (Nkey * Nissue - Nissue) * time(sign_r) + (Nkey - 1) * time(skgen) + (Nkey - 1) * time(pkgen)",
+      "time_2": "time + time(game 10) = time + (Nkey + Nverify * #sign_raw + 2 * Nverify * Nkey) * time(pkgen) + #sign_raw * time(H, maxlength(game 10: raw)) + #sign_raw * time(sign_r) + #sign_raw * time(skgen) + (Nverify * #sign_raw + Nverify) * time(check, maxlength(game 10: si)) + Nverify * time(H, maxlength(game 10: raw0)) + Nverify * Nissue * time(= bitstring, maxlength(game 10: raw), maxlength(game 10: raw0)) + Nverify * time(([1,Nverify]))",
+      "time_3": "time + time(game 12) = time + (Nkey + Nverify * Nissue * Nkey + Nverify * Nkey) * time(pkgen) + #sign_raw * time(H, maxlength(game 12: raw)) + #sign_raw * time(sign_r) + #sign_raw * time(skgen) + Nverify * time(H, maxlength(game 12: raw0)) + (Nverify * Nissue * Nkey + Nverify) * time(check, maxlength(game 12: sig0)) + Nverify * Nissue * time(= bitstring, maxlength(game 12: raw), maxlength(game 12: raw0)) + Nverify * time(([1,Nverify]))"
+    },
+    "transcript_sha256": "ab588cbf9220a7f963d24adc98da959e6d0c7d53405d3a60423e33f547390705"
+  },
+  "requires_accurate_ordered_online_embedding": true,
+  "requires_consistent_key_identity_and_enrollment": true,
+  "schema": 1,
+  "semantic_controls": {
+    "check enrollment of parent instead of subject": "follow",
+    "erase earlier missing event at enrollment": "table_correspondence",
+    "lookup under another message": "table_correspondence",
+    "omit final report check from the embedding": "follow",
+    "use the final log for an earlier lookup": "causal"
+  },
+  "source_theorem": "approved_offer_origin",
+  "strict_verus_obligations": 712,
+  "theorems": [
+    "approved_offer_registry",
+    "causal",
+    "table_correspondence"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "pins_sha256": {
+    "proof/padded-successor-nitro/check_interrupted_prefix.py": "226da74ab997688d7262b97fb160e1f629d7fb2a7d473dff7caf5c0b88b81d2e",
+    "proof/padded-successor-nitro/interrupted_prefix_replay.rs": "9a43d58fd87e5a533447536d55b51d61a850c9628936376b7ad665307789d000",
+    "proof/padded-successor-nitro/interruption-audit.json": "3cb8e34f14fea4e62f56353d2023db7f30fb28e63506353d806150efc8fbe71e",
+    "proof/padded-successor-nitro/returned-prefix-evidence.json": "03ffe4cf88522975672ba82521458d5cdf431b16c3a1826bbf1b90d788460302"
+  },
+  "projection_source_sha256": "fd636a8193f28a58433212f608cb205e7391224c76a6e7278692612031416862",
+  "proof_counts": {
+    "fresh_boundary": 682,
+    "projector_and_return_bridge": 5
+  },
+  "returned_prefix_source_sha256": "a3f33fe0f6819f07d6ebdb6f5e5a32b945f8fc9515ed8f87199aef72e73277b3",
+  "runs": [
+    {
+      "final_client_eof": true,
+      "interrupted": true,
+      "native_calls_including_eof": 19,
+      "pair_cut": 3,
+      "receipt_egress": 0,
+      "receipt_ingress": 0,
+      "rejected": [
+        "altered accepted prefix",
+        "inserted receipt return",
+        "missing final client EOF"
+      ],
+      "response_egress": {
+        "header": 3,
+        "payload": 0
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16513,
+        "client_send": 4728,
+        "guest_recv": 66199,
+        "guest_send": 16513
+      },
+      "worker": 0
+    },
+    {
+      "final_client_eof": true,
+      "interrupted": false,
+      "native_calls_including_eof": 22,
+      "pair_cut": 3,
+      "receipt_egress": 36,
+      "receipt_ingress": 36,
+      "rejected": [],
+      "response_egress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16549,
+        "client_send": 66199,
+        "guest_recv": 66199,
+        "guest_send": 16549
+      },
+      "worker": 1
+    },
+    {
+      "final_client_eof": true,
+      "interrupted": false,
+      "native_calls_including_eof": 22,
+      "pair_cut": 4,
+      "receipt_egress": 36,
+      "receipt_ingress": 36,
+      "rejected": [],
+      "response_egress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16549,
+        "client_send": 66200,
+        "guest_recv": 66200,
+        "guest_send": 16549
+      },
+      "worker": 0
+    },
+    {
+      "final_client_eof": true,
+      "interrupted": true,
+      "native_calls_including_eof": 19,
+      "pair_cut": 4,
+      "receipt_egress": 0,
+      "receipt_ingress": 0,
+      "rejected": [
+        "altered accepted prefix",
+        "inserted receipt return",
+        "missing final client EOF"
+      ],
+      "response_egress": {
+        "header": 4,
+        "payload": 0
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16513,
+        "client_send": 4731,
+        "guest_recv": 66201,
+        "guest_send": 16513
+      },
+      "worker": 1
+    },
+    {
+      "final_client_eof": true,
+      "interrupted": true,
+      "native_calls_including_eof": 19,
+      "pair_cut": 61473,
+      "receipt_egress": 0,
+      "receipt_ingress": 0,
+      "rejected": [
+        "altered accepted prefix",
+        "inserted receipt return",
+        "missing final client EOF"
+      ],
+      "response_egress": {
+        "header": 4,
+        "payload": 61469
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16513,
+        "client_send": 66199,
+        "guest_recv": 66200,
+        "guest_send": 16513
+      },
+      "worker": 0
+    },
+    {
+      "final_client_eof": true,
+      "interrupted": false,
+      "native_calls_including_eof": 22,
+      "pair_cut": 61473,
+      "receipt_egress": 36,
+      "receipt_ingress": 36,
+      "rejected": [],
+      "response_egress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "response_ingress": {
+        "header": 4,
+        "payload": 61470
+      },
+      "streams": {
+        "client_recv": 16549,
+        "client_send": 66200,
+        "guest_recv": 66200,
+        "guest_send": 16549
+      },
+      "worker": 1
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ]
+}

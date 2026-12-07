@@ -1,0 +1,23 @@
+
+verus! {
+pub open spec fn clip(prediction:u32,cap:u32)->nat {
+    if prediction<=cap {prediction as nat}else{cap as nat}
+}
+
+/// Two independently initialized sessions can have different approval, packet
+/// or prompt outcomes. Only their stock prediction and the authenticated cap
+/// on a successful arm enter the at-most-one claim.
+pub fn pair<C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,S:Source>(
+    left:&mut Sessions<'_,C,G,R,H,Stock<S>>,right:&mut Sessions<'_,C,G,R,H,Stock<S>>,
+    socket:usize,first:usize,second:usize,
+)->(out:((bool,Ghost<Option<(Order,Read<S>)>>),(bool,Ghost<Option<(Order,Read<S>)>>)))
+    requires old(left).valid(),old(right).valid(),first<=16384,second<=16384,first!=second,
+        old(left).prediction().request_body==old(right).prediction().request_body,
+    ensures final(left).valid(),final(right).valid(),
+        out.0.0 && out.1.0 ==> out.0.1@.unwrap().0.ep().request!=out.1.1@.unwrap().0.ep().request,
+{
+    let a=test(left,socket,first);
+    let b=test(right,socket,second);
+    (a,b)
+}
+}

@@ -1,0 +1,93 @@
+//! Returned and pending calls of the selected trusted client's bounded stdin loop.
+use confined_boundary::prompt::{ReadStep, Source};
+use vstd::prelude::*;
+
+verus! {
+pub enum Return<E> { Bytes(Seq<u8>), Interrupt, Error(E) }
+
+pub struct Call<E> {
+    pub prior: Seq<u8>,
+    pub offered: nat,
+    pub outcome: Return<E>,
+}
+impl<E> Call<E> {
+    pub open spec fn after(&self)->Seq<u8> {
+        match self.outcome {
+            Return::Bytes(b) => self.prior+b,
+            _ => self.prior,
+        }
+    }
+    pub open spec fn continues(&self)->bool {
+        match self.outcome {
+            Return::Bytes(b)=> b.len()>0,
+            Return::Interrupt=>true,
+            Return::Error(_)=>false,
+        }
+    }
+}
+
+pub open spec fn prefix<E>(calls:Seq<Call<E>>)->Seq<u8> {
+    if calls.len()>0 {calls.last().after()} else {Seq::empty()}
+}
+
+pub open spec fn open_read<E>(limit:nat, calls:Seq<Call<E>>)->bool {
+    prefix(calls).len()<limit && (calls.len()==0 || calls.last().continues())
+}
+
+// Each returned invocation came from the next available slice of the same buffer.
+pub open spec fn history<E>(limit:nat,calls:Seq<Call<E>>)->bool
+    decreases calls.len(),
+{
+    if calls.len()==0 { true } else {
+        let prior=calls.drop_last(); let last=calls.last();
+        &&& history(limit,prior)
+        &&& open_read(limit,prior)
+        &&& last.prior==prefix(prior)
+        &&& last.offered==limit-last.prior.len()
+        &&& last.outcome matches Return::Bytes(b) ==> b.len()<=last.offered
+    }
+}
+
+
+pub open spec fn matches_cut<E>(calls:Seq<Call<E>>,cut:super::Cut)->bool {
+    let n=(super::MAX_INPUT+1) as nat;
+    &&& history(n,calls) && prefix(calls)==cut.bytes
+    &&& match cut.end {
+        super::End::Eof=>finished(n,calls,Result::<Option<usize>,E>::Ok(Some(cut.bytes.len() as usize))),
+        super::End::Full=>finished(n,calls,Result::<Option<usize>,E>::Ok(None)),
+        super::End::Error=>exists|e:E| #[trigger] finished(n,calls,Result::<Option<usize>,E>::Err(e)),
+    }
+}
+
+pub proof fn before_return<E>(limit:nat, calls:Seq<Call<E>>, at:int)
+    requires history(limit,calls), 0<=at<calls.len(),
+    ensures history(limit,calls.take(at)), open_read(limit,calls.take(at)),
+        calls[at].prior==prefix(calls.take(at)), calls[at].offered==limit-prefix(calls.take(at)).len(),
+    decreases calls.len(),
+{
+    let previous=calls.drop_last();
+    if at+1<calls.len() {
+        before_return(limit,previous,at);
+        assert(previous.take(at) =~= calls.take(at));
+    }else{assert(previous =~= calls.take(at));}
+}
+
+// This obligation occurs before the actual Source::read, including a call
+// which never returns. The next writable suffix is fixed by earlier returns.
+proof fn at_read<E>(limit:nat,calls:Seq<Call<E>>,seen:Seq<u8>,offered:nat)
+    requires history(limit,calls), open_read(limit,calls),
+        prefix(calls)==seen, offered==limit-seen.len(),
+    ensures offered>0,
+{}
+
+pub open spec fn finished<E>(limit:nat,calls:Seq<Call<E>>,out:Result<Option<usize>,E>)->bool {
+    &&& history(limit,calls)
+    &&& match out {
+        Ok(Some(n))=>calls.len()>0 && calls.last().outcome==Return::<E>::Bytes(Seq::empty())
+            && prefix(calls).len()==n && n<limit,
+        Ok(None)=>prefix(calls).len()==limit && (calls.len()==0 || calls.last().continues()),
+        Err(e)=>calls.len()>0 && calls.last().outcome==Return::Error(e) && prefix(calls).len()<limit,
+    }
+}
+// SELECTED READ LOOP
+}

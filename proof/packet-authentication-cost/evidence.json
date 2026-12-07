@@ -1,0 +1,115 @@
+{
+  "conclusions_sha256": "09b03f95da0100046b40a1fecd7134fde57497035371142070f87601110a452f",
+  "controls": {
+    "drop_receive_guard": "different event scope",
+    "initiator_receives_drop_reciprocal": "sat",
+    "initiator_receives_halve_collision": "sat",
+    "responder_receives_drop_reciprocal": "sat",
+    "responder_receives_halve_collision": "sat",
+    "substitute_secrecy": "changed binder, direction, or probability",
+    "swap_direction_cost": "changed binder, direction, or probability",
+    "swap_receive_event_bytes": "different event site",
+    "unbind_plaintext": "changed binder, direction, or probability",
+    "wrong_send_role": "Unexpected or duplicate proof query"
+  },
+  "cryptoverif_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4",
+  "expression_sha256": {
+    "initiator_receives": "6a2f86415dc67d31d415e029661ca77982a7a1255745c0d98bd253d0169b1874",
+    "responder_receives": "bdf817fc0e02746fb5acb6ed26bb1b64826372e57f16370b65ca92f9b899ef52"
+  },
+  "finite_arithmetic": {
+    "remove_correspondence_probability_premise": "requires not satisfied",
+    "strict_boundary": 682,
+    "strict_event_arithmetic": 38
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "independent_matching_game_replays": 2,
+  "inputs_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/prepare_dummy_game.py": "a86bee6da00441aa90f4b9cfb658437a9f0de8f706fa20601df702893332a7cd",
+    "proof/noise-packets/query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "proof/noise/check.py": "45f0820b716dd931a5ef490e3dfd8a91fe5504902f960bac86dfd388eb3b6b99",
+    "proof/packet-authentication-cost/check.py": "5fe440b0466f333c047e7dddcb4d4b682c2951641a578cce361c0987e900fcf2",
+    "proof/packet-authentication-cost/conclusion.py": "ba441dfc1f23f311260dabd1ca1fc000c49c88564dfda34d6f30b7c72101143a",
+    "proof/packet-authentication-cost/conclusions.json": "09b03f95da0100046b40a1fecd7134fde57497035371142070f87601110a452f",
+    "proof/packet-authentication-cost/cost.py": "cc5eb389ae2e224291d5c6919311a68b656dc5582e32d64ca03458260df72d9f",
+    "proof/packet-authentication-cost/polynomial.py": "e1b7f8192c417f39002c524fc3fb0b3ee0d1a5a04d5bb6be2049b3505f750704",
+    "proof/packet-authentication-cost/tickets.rs": "d3ed636925549e331ae1ad82b49646ea9a3d56145dc330896216e45cb8c61463",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "tee/boundary/src/receipt_channel_hybrid.rs": "a6c832464d11528290dea6fa069c1072d17c945f0f652131557574101d4a1be1"
+  },
+  "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+  "parents_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic_evidence.json": "db1d975d780997f78558231c8d32776fcdbff01c2ff604504f52aa01df8fa9a4",
+    "proof/noise-packets/application_call_budget_evidence.json": "7720de6c19ffc125015075e26eb3da84c745f0901dce245f25f53c12c03f370f",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/query-driver-evidence.json": "ccc763ce1b36ae09b8f0bb7824bb48aa03a98eade48e956aa6b626a9d81375e2"
+  },
+  "polynomial_identities": {
+    "initiator_receives": {
+      "call_variables": 35,
+      "coefficient_and_leaf_sort": "Real",
+      "monomials": 40,
+      "outcome": "unsat"
+    },
+    "responder_receives": {
+      "call_variables": 35,
+      "coefficient_and_leaf_sort": "Real",
+      "monomials": 40,
+      "outcome": "unsat"
+    }
+  },
+  "synthetic_regressions": {
+    "initiator_receives": {
+      "mismatched_query": "different query domain",
+      "synthetic_bound": "2/17",
+      "ticket_caps": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        4
+      ],
+      "unjustified_input": "supply the value and scope",
+      "weights": [
+        1,
+        8,
+        9,
+        17,
+        34,
+        35
+      ]
+    },
+    "responder_receives": {
+      "mismatched_query": "different query domain",
+      "synthetic_bound": "2/17",
+      "ticket_caps": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        4
+      ],
+      "unjustified_input": "supply the value and scope",
+      "weights": [
+        1,
+        8,
+        9,
+        17,
+        34,
+        35
+      ]
+    }
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

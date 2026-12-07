@@ -1,0 +1,13 @@
+    pub(crate) fn receipt_offer(&self)->(out:Option<(bool,usize)>)
+        requires self.valid(),
+        ensures out==match self.part(){
+            Part::Header|Part::Body=>Some((false,(self.limit()-self.cursor()) as usize)),
+            Part::Flush=>Some((true,0)),_=>None,
+        },
+    {
+        match self.part{
+            Part::Header=>Some((false,4-self.cursor)),
+            Part::Body=>Some((false,self.bytes.len()-self.cursor)),
+            Part::Flush=>Some((true,0)),_=>None,
+        }
+    }

@@ -1,0 +1,108 @@
+verus! {
+pub struct Delivered<K:nk::Primitives> {
+    pub request:Vec<u8>,pub response:Vec<u8>,pub opened_request:Vec<u8>,pub opened_response:Vec<u8>,pub receipt:[u8;32],
+    end:Pair<K>,sent:Ghost<(Pair<K>,Pair<K>)>,rows:Ghost<Seq<run_custody::Exchange>>,
+}
+impl<K:nk::Primitives> Delivered<K> {
+    pub closed spec fn packets(&self)->(Seq<u8>,Seq<u8>){(self.request@,self.response@)}
+    pub closed spec fn private(&self)->(Seq<u8>,Seq<u8>){(self.opened_request@,self.opened_response@)}
+    pub closed spec fn digest(&self)->[u8;32]{self.receipt}
+    pub closed spec fn send_states(&self)->(Pair<K>,Pair<K>){self.sent@}
+    pub closed spec fn current(&self)->Pair<K>{self.end}
+    pub closed spec fn rows(&self)->Seq<run_custody::Exchange>{self.rows@}
+    pub open spec fn from_session(&self,initial:Pair<K>,request:Seq<u8>,response:Seq<u8>)->bool {
+        let xs=self.rows();let n=xs.len() as int;
+        let (rq,rs)=self.packets();
+        &&& self.current().valid() && self.current().stage()==Phase::Done && self.current().stable_keys(&initial)
+        &&& self.private()==(request,response)
+        &&& self.send_states().0.valid() && self.send_states().0.stable_keys(&initial)
+        &&& self.send_states().0.stage()==Phase::RequestOnWire && self.send_states().0.on_wire()==Some((request,rq))
+        &&& K::open_model(initial.client().send_key(),0,Seq::empty(),rq)==Some(request)
+        &&& self.send_states().1.valid() && self.send_states().1.stable_keys(&initial)
+        &&& self.send_states().1.stage()==Phase::ResponseOnWire && self.send_states().1.on_wire()==Some((response,rs))
+        &&& K::open_model(initial.server().send_key(),0,Seq::empty(),rs)==Some(response)
+        &&& n>=4
+        &&& xs[n-4].0.port==query_driver::Input::InitiatorSend && xs[n-4].0.value==issued_inputs::Value::Send(request,false,0)
+        &&& xs[n-4].1 matches Some(issued_outputs::Reply::Request(0,ct,_)) && ct@==rq
+        &&& xs[n-3].0.port==query_driver::Input::ResponderReceive && xs[n-3].0.value==issued_inputs::Value::Receive(0,rq) && xs[n-3].1.is_none()
+        &&& xs[n-2].0.port==query_driver::Input::ResponderSend && xs[n-2].0.value==issued_inputs::Value::Send(response,false,0)
+        &&& xs[n-2].1 matches Some(issued_outputs::Reply::Response(0,ct,_)) && ct@==rs
+        &&& xs[n-1].0.port==query_driver::Input::InitiatorReceive && xs[n-1].0.value==issued_inputs::Value::Receive(0,rs)
+        &&& xs[n-1].1 matches Some(issued_outputs::Reply::Receipt(w)) && issued_outputs::wraps(w@,self.digest()@)
+        &&& forall|i:int| n-4<=i<n ==> (#[trigger] xs[i]).0.address==query_driver::Address::Message(1,1,1)
+    }
+}
+
+impl<'p,K:nk::Primitives,C:client::Primitives,R:ApplicationRoute> Connected<'p,K,C,R> {
+    /// Perform four addressed traffic calls on this live scheduler and check every returned frame.
+    pub fn deliver(mut self,req:Vec<u8>,resp:Vec<u8>)->(out:Option<Delivered<K>>)
+        requires self.installed(),self.scheduler().valid(),self.resident().valid(),self.resident().stage()==Phase::Request,
+            self.scheduler().approvals().len()==1 && self.scheduler().approvals()[0].source().context==0,primitive_laws::<K>(),
+        ensures out matches Some(d) ==> d.from_session(self.resident(),req@,resp@)
+            && d.digest()==C::digest(d.packets().1) && d.rows().len()==self.scheduler().raw().len()+4,
+    {
+        use std::rc::Rc;
+        proof {issued_outputs::issued_public::history(&self.clients.run().relay());}
+        let mut pair=self.pair.take()?;
+        let ghost original=pair;let ghost prior=self.clients.raw();let ghost reqbytes=req@;let ghost respbytes=resp@;
+        let a=Rc::new(pair.send(&req)?);
+        proof {assert(pair.on_wire()==Some((req@,a@)));}
+        let ghost request_send=pair;
+        self.control.seal(true,Rc::clone(&a));
+        let Some((Answer::Cipher(onwire),_))=self.clients.forward(0,Payload::Request(req,false),None).0 else{return None;};
+        if !policy::same_bytes(&onwire,&a){return None;}
+        proof {issued_outputs::issued_public::history(&self.clients.run().relay());}
+        let ghost x1=self.clients.raw();
+        proof {
+            let r=x1.last();assert(r.0.port==query_driver::Input::InitiatorSend);
+            match r.1 {Some(issued_outputs::Reply::Request(..))=>{},_=>{}}
+        }
+        let plaintext=pair.open(&onwire)?;
+        self.control.open((*onwire).clone(),None);
+        let Some((Answer::Quiet,wire_origin::Owner::One(0)))=self.clients.forward(0,Payload::Receive((*onwire).clone()),None).0 else{return None;};
+        proof {issued_outputs::issued_public::history(&self.clients.run().relay());}
+        let ghost x2=self.clients.raw();
+        proof {assert(x2.last().0.port==query_driver::Input::ResponderReceive);match x2.last().1 {Some(_)=>{},None=>{}}}
+        let b=Rc::new(pair.send(&resp)?);
+        proof {assert(pair.on_wire()==Some((resp@,b@)));}
+        let ghost response_send=pair;
+        self.control.seal(false,Rc::clone(&b));
+        let Some((Answer::Cipher(reply),_))=self.clients.forward(0,Payload::Response(resp,false),Some(0)).0 else{return None;};
+        if !policy::same_bytes(&reply,&b){return None;}
+        proof {issued_outputs::issued_public::history(&self.clients.run().relay());}
+        let ghost x3=self.clients.raw();
+        proof {
+            let r=x3.last();assert(r.0.port==query_driver::Input::ResponderSend);
+            match r.1 {Some(issued_outputs::Reply::Response(..))=>{},_=>{}}
+        }
+        let opened=pair.open(&reply)?;
+        let digest=C::sha256(&reply);
+        self.control.open((*reply).clone(),Some(digest));
+        let Some((Answer::Receipt(bytes),_))=self.clients.forward(0,Payload::Deliver((*reply).clone()),None).0 else{return None;};
+        if !policy::same_bytes(&bytes,&digest){return None;}
+        proof {
+            issued_outputs::issued_public::history(&self.clients.run().relay());
+            let r=self.clients.raw().last();assert(r.0.port==query_driver::Input::InitiatorReceive);
+            match r.1 {Some(issued_outputs::Reply::Receipt(_))=>{},_=>{}}
+            let xs=self.clients.raw();let n=xs.len() as int;
+            assert(xs[n-4]==x1.last() && xs[n-3]==x2.last() && xs[n-2]==x3.last());
+            assert(xs.len()==prior.len()+4);
+            assert(pair.valid() && pair.stage()==Phase::Done && pair.stable_keys(&original));
+            assert(K::open_model(original.client().send_key(),0,Seq::empty(),onwire@)==Some(reqbytes));
+            assert(K::open_model(original.server().send_key(),0,Seq::empty(),reply@)==Some(respbytes));
+            assert(plaintext@==reqbytes && opened@==respbytes);
+            assert(x1.last().0.value==issued_inputs::Value::Send(reqbytes,false,0));
+            assert(x1.last().1 matches Some(issued_outputs::Reply::Request(0,c,_)) && c@==onwire@);
+            assert(x2.last().0.value==issued_inputs::Value::Receive(0,onwire@) && x2.last().1.is_none());
+            assert(x3.last().0.value==issued_inputs::Value::Send(respbytes,false,0));
+            assert(x3.last().1 matches Some(issued_outputs::Reply::Response(0,c,_)) && c@==reply@);
+            assert(r.0.value==issued_inputs::Value::Receive(0,reply@));
+            assert(r.1 matches Some(issued_outputs::Reply::Receipt(w)) && issued_outputs::wraps(w@,digest@));
+            assert forall|i:int| n-4<=i<n implies (#[trigger] xs[i]).0.address==query_driver::Address::Message(1,1,1)
+                by {if i!=n-4 && i!=n-3 && i!=n-2 {assert(i==n-1);}}
+        }
+        Some(Delivered{request:(*onwire).clone(),response:(*reply).clone(),opened_request:plaintext,
+            opened_response:opened,receipt:digest,end:pair,sent:Ghost((request_send,response_send)),rows:Ghost(self.clients.raw())})
+    }
+}
+}

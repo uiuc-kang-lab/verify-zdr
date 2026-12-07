@@ -1,0 +1,144 @@
+{
+  "archive_shapes": {
+    "checked_public_length_cases": 18,
+    "native_completed_suffixes": {
+      "framed": {
+        "frame_sha256": {
+          "first": "fd345bad396f83066ada509b3da40ac3008c51636ba51e3b8f2c4fc1bf1d578d",
+          "receipt": "20ed88175b5cf94a9afb8d0b5641a001b4c67b751161ee1ebc4722aedae66728",
+          "request": "3ff3b109c607e7a085a11cf9a7030baed5974befaecb1ca94c4b2dad9222f202",
+          "response": "afc6fe98a79b6b1c5e036f9d83478e918f6aeaf3fe1fd26e69a15fb0131bfb05",
+          "second": "ea157f64d72a65990bc4e2b6e46f768abd9ea9e74481debb5aa09df70fbd9611"
+        },
+        "inbound_suffix_wire_bytes": 92,
+        "outbound_suffix_wire_bytes": 139,
+        "suffix_payload_lengths": [
+          48,
+          48,
+          47,
+          36,
+          32
+        ]
+      },
+      "original": {
+        "frame_sha256": {
+          "first": "b3a07843aa3f863b63890b9286944e601a3cf00b523d5bc75c87325b09e4aaeb",
+          "receipt": "975bac41104e5863bd75ba03b0083000e69b695933f4d75df3bd710ff51cce76",
+          "request": "886e37963b8588bd7dcfbae25a15eeca2174ba2c8d0e988a256c4b63d9af1ef0",
+          "response": "ba1b64c9cc00f104870cb53fa563bf6b681de8a0ced1dcab0acf74a08cc2d59a",
+          "second": "0bf88f218c8b57855709107837caf08dd4f92db72189fc25ead6beffa86828c4"
+        },
+        "inbound_suffix_wire_bytes": 92,
+        "outbound_suffix_wire_bytes": 139,
+        "suffix_payload_lengths": [
+          48,
+          48,
+          47,
+          36,
+          32
+        ]
+      }
+    },
+    "native_prefix_scope": "The five recorded frames begin at the approved handshake state. The native fixture supplies no challenge or offer capture.",
+    "rejected_shapes": [
+      "bool_output",
+      "boolean_length",
+      "challenge",
+      "first",
+      "missing_receipt",
+      "offer_high",
+      "offer_low",
+      "output_byte_count",
+      "output_cap",
+      "prompt_byte_count",
+      "prompt_cap",
+      "receipt",
+      "request",
+      "response",
+      "second"
+    ]
+  },
+  "directions": [
+    "client-to-service",
+    "service-to-client",
+    "client-to-service",
+    "service-to-client",
+    "client-to-service",
+    "service-to-client",
+    "client-to-service"
+  ],
+  "inputs_sha256": {
+    "proof/client-session-frames/README.md": "b92aded8848ed8f71e411ba1ae2bdad145974f7518fcafc7a4541e273c11e2ce",
+    "proof/client-session-frames/check.py": "2f6995adccce7faf8409ba5e45617d0ede7736303c591a61abf7c3ad62efc0d7",
+    "proof/client-session-frames/frames.rs": "38aa15e2993ed877c6bf33c1a8193ab9b11b371b422c5635d9eb6f5251242178",
+    "proof/client-session-frames/session_frames.py": "b3ba7400e50efc0aedddb1b5a42446346e051029de9c06cfe0f6dd4a4da9b361",
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/packaged-offer/check.py": "6b0dc1138e024e785fe0f99184a6c5b2f46becee483809e922903c1206102a4f",
+    "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/handshake.rs": "27e2b4ec7547dc7772e9cecdbf628c1cc0519b457689742044e9654e6e1c1c30",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "tee/boundary/src/stdout.rs": "4da20eb00ed2a2c4be972ebf67acdb43619027c332991c20d7c5e13e8f8f98c7",
+    "tee/boundary/src/stream.rs": "0ec80120950aadbdde7a5a42f95d808c764f32748f7d7902c3b6af3c5e645875",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee",
+    "proof/packaged-offer/evidence.json": "8651e7a32f0e730069855a45589d37f35557af55c0c0f97b6500ad1f084d17ea"
+  },
+  "phases": [
+    "challenge",
+    "offer",
+    "first",
+    "second",
+    "request",
+    "response",
+    "receipt"
+  ],
+  "semantic_controls": {
+    "attribute_receipt_to_adjacent_stream_offset": [
+      "postcondition not satisfied"
+    ],
+    "authenticate_another_nonce": [
+      "precondition not satisfied"
+    ],
+    "digest_response_header_instead_of_ciphertext": [
+      "assertion failed"
+    ],
+    "hash_unconsumed_response_capacity": [
+      "assertion failed"
+    ],
+    "ignore_receipt_flush_failure": [
+      "assertion failed"
+    ],
+    "log_peer_receive_as_client_send": [
+      "postcondition not satisfied"
+    ],
+    "omit_private_record_header": [
+      "assertion failed"
+    ],
+    "skip_public_offer_byte": [
+      "postcondition not satisfied"
+    ],
+    "swap_wire_directions": [
+      "assertion failed"
+    ]
+  },
+  "staged_modules_sha256": {
+    "client.rs": "835aa7137640ee2da35f20122a2ceed79b27cb87d78f0ce2f1eb94fa1cd22c27",
+    "client_session_frames.rs": "87290adc987395b1e456839b90cbd95bd8f0681db62d47cb358c916d39f2b058",
+    "effects.rs": "43e5b4227181d576999f53b00abddd8ebc42e0e487709798900bffa9dae8eea8"
+  },
+  "strict_joined_boundary": 742,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "closed_example_fraction": "1/8",
+  "example_case_sha256": "615ec562b938d076d68917494029680ac8eecd6b0e8622be2c836bd4b95cc11d",
+  "example_fraction": "23/64",
+  "example_overlap": {
+    "closed": 2,
+    "open": 13
+  },
+  "example_prefix": {
+    "bad": 2,
+    "matched_closed": 2,
+    "matched_open": 12,
+    "total": 16
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "input_controls": {
+    "different_acquired_format": "the same acquired transcript has different public labels",
+    "different_common_gate": "the same public history has different handoff decisions",
+    "erase_certificate_charge": "reported charges or optimality differ from independent replay",
+    "give_setup_words_to_other_row": "open acquisition has too few retained words for the suffix",
+    "omit_positive_witnesses": "positive matched handoff mass requires both acquisition populations",
+    "replace_computed_prefix": "the measured replay supplies the prefix counts",
+    "reuse_a_shorter_horizon": "acquisition has a different setup horizon or suffix bit count",
+    "reverse_the_measured_columns": "right population differs from the measured left endpoint measure",
+    "stop_and_request": "the shared acquisition policy both stops and continues at the same history",
+    "substitute_measured_residual": "right population differs from the measured right endpoint measure"
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_application_bound.py": "7398d8600ec58e526c30b42268970dc8994620171d6cb301505584ce937e4115",
+    "proof/ideal-attestation/measured_prefix_kernel.py": "de0a7ad5cbfa06b9835243adf3dcfb6d458cbd0aceb5594d0e5bd18157e522dc",
+    "proof/ideal-attestation/measured_prefix_kernel_tests.py": "fb7678d7b9344bc5b5c9b635670034091122ffa24dd0a675345ca9c8c774e02c",
+    "proof/ideal-attestation/replay_application_bound.py": "4d992b7ad46bf295482166d39f52b2899453242042e917cd93d43b0efc4d7c52",
+    "proof/ideal-attestation/setup_population_certificate.py": "8d5c59cff6638684ffe6b038a1fa46ab6492fdfd9c95014041754a897771cfe5",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b",
+    "proof/ideal-attestation/setup_population_certificate_replay.py": "2a88ca6fa98e2770ea1f003732ebefe93cb95c20ecdc384ab5d11cfd20d00277",
+    "proof/ideal-attestation/setup_population_certificate_tests.py": "025a193ad998985b997bacd9a69fbd59cbcd01d559b6b5d9252282978590ab20",
+    "proof/noise-packets/application_risk_calculator.py": "fefe836fdc7c0489cf77c8806d9d93912ce8c9b890a75501390592a07648d65a",
+    "proof/noise-packets/application_risk_checks.py": "b45b2a32e6983c4db234d34e4dced597c90fea0d3194f1b396127586a0a67910"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/measured_history_overlap_evidence.json": "224febd5d5839e7b46b8fba37665b3828dfdb9759da43b97e77920eb6cbddb89",
+    "proof/ideal-attestation/setup_population_evidence.json": "8d82326c7ded9268fd7b8267d20bf70bf56462a01bf1a0c0537401ecde24a581",
+    "proof/noise-packets/application_risk_evidence.json": "7926c1b1b52fc1fa7b183fcd4768a2f9c023956c6453542d525063ae39d1fcdc",
+    "proof/noise-packets/sequential_packet_calculator_evidence.json": "d2c322a4a43aacecde7f870f96043ca881bf4ac2c02137865fbccf7d1587c3cb"
+  }
+}

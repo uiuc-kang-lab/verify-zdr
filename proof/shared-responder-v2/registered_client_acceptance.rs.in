@@ -1,0 +1,40 @@
+// These laws also guarantee that a genuine second flight can be opened.
+// Agreement of keys after two successful reads needs only dh_agreement.
+pub open spec fn peer_correctness<P:Primitives>()->bool{
+    &&& dh_agreement::<P>()
+    &&& forall|bytes:Seq<u8>| #[trigger] P::sha(bytes).len()==32
+    &&& forall|a:Seq<u8>,b:Seq<u8>| a.len()==32 && b.len()==32 ==>
+        #[trigger] P::dh_model(a,P::public_model(b))==P::dh_model(b,P::public_model(a))
+    &&& forall|key:Seq<u8>,ad:Seq<u8>| key.len()==32 && ad.len()==32 ==>
+        #[trigger] P::open_model(key,0,ad,P::seal_model(key,0,ad,Seq::empty()))==Some(Seq::empty())
+}
+pub open spec fn from_initiate<P:Primitives>(i:Initiator<P>)->bool{
+    let s=i.session();
+    &&& i.ephemeral().len()==32
+    &&& write_relation::<P>(protocol_model(),P::sha(P::sha(protocol_model()+s.binding@)+s.key@),
+        i.ephemeral(),s.key@,i.first(),i.chaining(),i.transcript_hash())
+}
+
+pub proof fn accepts_issued_second<P:Primitives>(i:Initiator<P>,service:Channel<P>,second:[u8;48])
+    requires from_initiate(i),peer_correctness::<P>(),issued_split(service),
+        service.session()==i.session(),service.transcript()==seq![i.first(),second@],
+    ensures accepts_packet::<P>(i.chaining(),i.transcript_hash(),i.ephemeral(),second@),
+{
+    let (s,ck1,h1,e,ck2,h2)=choose|s:Seq<u8>,ck1:Seq<u8>,h1:Seq<u8>,e:Seq<u8>,ck2:Seq<u8>,h2:Seq<u8>|
+        #[trigger] derived_server_keys(service,s,ck1,h1,e,ck2,h2);
+    let h0=P::sha(P::sha(protocol_model()+i.session().binding@)+i.session().key@);
+    accepted_flight_chain::<P>(protocol_model(),h0,i.ephemeral(),s,i.first(),i.chaining(),ck1,i.transcript_hash(),h1);
+    let public=P::public_model(e);
+    let shared=P::dh_model(e,P::public_model(i.ephemeral())).unwrap();
+    let key=hkdf_second::<P>(ck1,shared);
+    let ad=P::sha(h1+public);
+    let tag=P::seal_model(key,0,ad,Seq::empty());
+    assert(second@==public+tag);
+    assert(public.len()==32);
+    assert(second@.take(32) =~= public);
+    assert(second@.subrange(32,48) =~= tag);
+    assert(P::dh_model(i.ephemeral(),public)==Some(shared));
+    assert(exists|j:int| 0<=j<32 && shared[j]!=0);
+    assert(ad.len()==32 && key.len()==32);
+    assert(P::open_model(key,0,ad,tag)==Some(Seq::<u8>::empty()));
+}

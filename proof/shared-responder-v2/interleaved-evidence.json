@@ -1,0 +1,49 @@
+{
+  "boundary_source_tree_sha256": "fb66f162e7ceaefe3acb0eccd2d5493bd1d6f3e6f25ad05c628ce9b5572c7a42",
+  "inputs_sha256": {
+    "proof/ideal-attestation/coupling-evidence.json": "d461abfb80d79fd0fa5cb45bebcaecdb0258990632bbb5d0bf19ebbf7efa137f",
+    "proof/ideal-attestation/middle_packet_reduction.rs": "c995d879cc888db6bfd84bbaf57f41b9a8365d73913071b252b82731ec6f0386",
+    "proof/ideal-attestation/packet_environment_evidence.json": "c71668c3cace4b854262d9f3d526e0bc900fd3e924b7e9f16ed989bb9cf03670",
+    "proof/ideal-attestation/prelude-evidence.json": "2e324fadefef65922ca3d6f885ccdc164a88d836beeda94700ed3f759e207ab5",
+    "proof/shared-responder-v2/check_interleaved.py": "08fb657d7d4fee110a9f1e182d8ad372ecefc98efdb80cbaca29dcc4171c3410",
+    "proof/shared-responder-v2/forward.rs": "be3ae7c3d74d66938b94ad04ef303d661ed261ef1b4c9e1267e106505010f7dc",
+    "proof/shared-responder-v2/interleaved.rs": "da66409a2d2d1d2a646703f7c9c1e14cbfbb38b7899b2a05041f3b551a16427e",
+    "proof/shared-responder-v2/interleaved_examples.rs": "8fb3ad3523ae79dcecbcdde11bf19ed7a0030747c87b9329adb778005816cafb",
+    "proof/shared-responder-v2/interleaved_game.rs": "e7ba50d4ae7b5c146f9e53e133d80b1a48e07e207c199c2075bef0859ad6cd38",
+    "proof/shared-responder-v2/interleaved_vectors.rs": "24e7615c146cdef097951c4ce90fdfb7949b14d736a3c132d105cf5042e8cb0d",
+    "proof/shared-responder-v2/scheduled.rs": "345ba2513210415524056066b6fffcb76fb3518c206ed6a0285375bdaf4f71a8"
+  },
+  "mixed_execution": "6 paired runs, 2486 matched service observations, 71 matched scheduler observations",
+  "production_prefix_sha256": "f92f9918064cf6d7929cfd90420b7942c1d4a90c92854430f0e145a9307cd120",
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "scope": "Finite shared-responder application bound with full trial marginal premises, two first-discrepancy terms and one shared-bit advantage. Worker and packet fixtures use test providers. Release correspondence, permitted challenger setup and numerical bounds remain open.",
+  "sealed_port_source_sha256": "84e8ed13fbf3c03c242621c0886fd71892a94685cfd8c40d0ee77bab8e17128b",
+  "semantic_controls": {
+    "discard_observer_tape_at_setup": "postcondition not satisfied",
+    "drop_packet_game_cost": "postcondition not satisfied",
+    "drop_private_delivery_discrepancy": "postcondition not satisfied",
+    "fail_to_count_packet_submission": "postcondition not satisfied",
+    "ignore_private_connection_notifications": "assertion failed",
+    "ignore_reached_responder_discrepancy": "postcondition not satisfied",
+    "replace_ideal_trial_law_with_weight": "precondition not satisfied",
+    "retain_consumed_packet_words": "assertion failed",
+    "substitute_epoch_for_application_command": "postcondition not satisfied"
+  },
+  "staged_boundary_source_tree_sha256": "9e5374aba6887e6e8f9965881f787e3fc7801348bcbc791351c33cf71a044e33",
+  "staged_driver_sha256": "0d369fbcec845cef47cd3b7fcd170bc6da5ee09d703d34cfeae81260710d04ba",
+  "strict_verified": {
+    "confined_boundary": 684,
+    "interleaved": 80,
+    "query_driver": 43
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

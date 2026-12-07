@@ -1,0 +1,132 @@
+// The public offer and the registered worker originate in this one Started value.
+#[cfg(verus_keep_ghost)]
+use crate::noise_nk::Channel;
+
+pub struct Offered<S: server::Primitives, H: Handler> {
+    started: server::Started<S::Handshake>,
+    function: H,
+    label: Label,
+    body: Vec<u8>,
+    origin: Ghost<([u8;32], [[u8;32];4], u32, u32)>,
+}
+
+impl<S: server::Primitives, H: Handler> Offered<S,H> {
+    pub closed spec fn start(&self) -> server::Started<S::Handshake> { self.started }
+    pub closed spec fn producer(&self) -> H { self.function }
+    pub closed spec fn who(&self) -> Label { self.label }
+    pub closed spec fn encoded(&self) -> Seq<u8> { self.body@ }
+    pub closed spec fn origin(&self) -> ([u8;32], [[u8;32];4], u32, u32) { self.origin@ }
+
+    pub open spec fn valid(&self) -> bool {
+        let (nonce, deployment, request, response) = self.origin();
+        &&& self.start().valid() && self.start().encoded(self.encoded())
+        &&& 176 < self.encoded().len() <= 176 + offer::MAX_EVIDENCE
+        &&& self.start().request_limit() == request && self.start().response_limit() == response
+        &&& server::bound::<S>(self.start(), &nonce, &deployment, request, response)
+    }
+
+    pub fn offer(&self) -> (body:&[u8])
+        ensures body@ == self.encoded(),
+    { self.body.as_slice() }
+}
+
+// A returned failure may have exposed the whole frame. The capability is
+// released precisely when both writes and the flush returned successfully.
+pub open spec fn flight_return(prior:Calls, end:Calls, wire:Seq<u8>, bytes:Seq<u8>,
+    maximum:nat, ok:bool) -> bool {
+    let ops = end.skip(prior.len() as int);
+    &&& prefix_calls(prior, end)
+    &&& writes(bytes, wire, maximum, if ok { Ok(()) } else { Err(Error::Io) }, ops)
+    &&& ok == (ops == committed(bytes))
+}
+
+pub struct PendingOffer<S: server::Primitives, H: Handler> { offer: Offered<S,H> }
+
+impl<S: server::Primitives, H: Handler> PendingOffer<S,H> {
+    pub closed spec fn prepared(&self) -> Offered<S,H> { self.offer }
+
+    pub fn write_offer<I:Io>(self, io:&mut I) -> (out:Option<Offered<S,H>>)
+        requires self.prepared().valid(),
+        ensures final(io).received() == old(io).received(),
+            extension(old(io).observed(), final(io).observed(), frame(self.prepared().encoded())),
+            flight_return(old(io).log(), final(io).log(), final(io).observed().skip(old(io).observed().len() as int),
+                self.prepared().encoded(), (176 + offer::MAX_EVIDENCE) as nat, out.is_some()),
+            out matches Some(v) ==> v == self.prepared()
+                && final(io).observed() == old(io).observed() + frame(v.encoded()),
+    {
+        write_frame(io, &self.offer.body, 176 + offer::MAX_EVIDENCE).ok()?;
+        Some(self.offer)
+    }
+}
+
+pub fn issue_offer<S: server::Primitives, H: Handler>(service: Enrolled<S,H>, nonce: &[u8;32])
+    -> (out: Option<PendingOffer<S,H>>)
+    ensures out matches Some(p) ==> ({
+        let v = p.prepared();
+        &&& v.valid() && v.producer() == service.producer() && v.who() == service.who()
+        &&& v.origin() == (*nonce, service.configured().release(), service.configured().limits().0, service.configured().limits().1)
+    }),
+{
+    let Epoch {mut provider, deployment, request, response} = service.epoch;
+    let started = server::start(&mut provider, nonce, &deployment, request, response)?;
+    let mut body = vec![0u8;started.offer_length()];
+    let encoded = started.encode(body.as_mut_slice());
+    assert(encoded);
+    Some(PendingOffer {
+        offer: Offered {started, function: service.function, label: service.label, body,
+            origin: Ghost((*nonce, deployment, request, response))},
+    })
+}
+
+pub struct PendingSecond<C: nk::Primitives, H: Handler> {
+    worker: Ready<C,H>,
+    flight: [u8;48],
+}
+
+impl<C: nk::Primitives, H: Handler> PendingSecond<C,H> {
+    pub closed spec fn worker(&self) -> Ready<C,H> { self.worker }
+    pub closed spec fn flight(&self) -> Seq<u8> { self.flight@ }
+
+    pub fn write_second<I:Io>(self, io:&mut I) -> (out:Option<Ready<C,H>>)
+        ensures final(io).received() == old(io).received(),
+            extension(old(io).observed(), final(io).observed(), frame(self.flight())),
+            flight_return(old(io).log(), final(io).log(), final(io).observed().skip(old(io).observed().len() as int),
+                self.flight(), 48, out.is_some()),
+            out matches Some(w) ==> w == self.worker()
+                && final(io).observed() == old(io).observed() + frame(self.flight()),
+    {
+        write_frame(io, &self.flight, 48).ok()?;
+        Some(self.worker)
+    }
+}
+
+pub fn finish_offer<S:server::Primitives<Handshake=nk::Handshake<C>>, C:nk::Primitives, H:Handler>(
+    offer:Offered<S,H>, first:&[u8],
+) -> (out:Option<PendingSecond<C,H>>)
+    requires offer.valid(),
+    ensures out matches Some(p) ==> ({
+        let w = p.worker();
+        let (nonce, deployment, request, response) = offer.origin();
+        let input = frame(nonce@) + frame(first@);
+        &&& !w.consumed() && w.who() == offer.who() && w.producer() == offer.producer()
+        &&& w.limits() == (request,response)
+        &&& w.channel().session() == offer.start().session()
+        &&& w.channel().transcript() == seq![first@,p.flight()]
+        &&& !w.channel().receive_used() && !w.channel().send_used() && !w.channel().failed()
+        &&& established::<S>(w.channel(), offer.encoded(), p.flight(), input, deployment, request, response)
+        &&& issued_record::<S,C>(w.channel(), offer.encoded(), p.flight(), input, deployment, request, response)
+    }),
+{
+    let mut second = [0u8;48];
+    let (transport, req, resp) = offer.started.finish(first, &mut second)?;
+    proof {
+        let (nonce, deployment, request, response) = offer.origin();
+        let input = frame(nonce@) + frame(first@);
+        assert(established::<S>(transport, offer.encoded(), second@, input, deployment, request, response));
+        identify_issued_record::<S,C>(transport, offer.encoded(), second@, input, deployment, request, response);
+    }
+    Some(PendingSecond {
+        worker: Ready {label: offer.label, transport, function: offer.function, req, resp, used: false},
+        flight: second,
+    })
+}

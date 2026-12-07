@@ -1,0 +1,90 @@
+{
+  "finite_tests": {
+    "exhaustive_votes": 15810,
+    "largest_unscaled_deviation": 16,
+    "small_entropy_space_max": 31,
+    "small_mass_max": 8
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/total-public-rank/README.md": "62e0912d79658598876430df0ad557deddd8a150d2b7db5b869bfcb8060067c2",
+    "proof/total-public-rank/application.rs": "378d4b0bdc5d39971d2410a4ce7ef683d11ef055c0c264ac594a83b4c7acc126",
+    "proof/total-public-rank/check.py": "7a5b0916d8f880e9fd01d9119427c140d352721e8ce9f1575c2fd8df24ab67f9",
+    "proof/total-public-rank/lift_stability.rs": "a69c70dd9b302478493d96e6a44924ba731127f73dd8c95cd868d3bce214cd06",
+    "proof/total-public-rank/rank.rs": "ca4d9fabf407f902f6880bedd40c6b8d37c5099c1561f690084c94a914aed38f",
+    "proof/total-public-rank/rank_stage.py": "696deaefa9dd493eb94ca705ae71b2b80bbacfab60f499268bd566e5ccff4359",
+    "proof/total-public-rank/runner.rs": "31932ecccdc48a09dad08afb2651b3fd34fd5b2f5d00206bcb7298d9e360ed9f"
+  },
+  "parents_sha256": {
+    "proof/stopped-reader-schedule-loss/evidence.json": "f8e9bb1754dc91a146d15842991f6d2c0aedcffd8458f9ba6cb8e6c6cdabc725"
+  },
+  "runtime": "120 decoded cases; zero mass preserves prior; 18 boundary ranks",
+  "schema": "total-public-rank-v1",
+  "scope": {
+    "application": "reader_application::wide_draw::application",
+    "conditional_rank_error": "j*(T-j)/(T*N), j=N mod T",
+    "deployment_entropy_or_time": null,
+    "draw_independent_of_table_bits_and_private_inputs_required": true,
+    "entropy_space": 340282366920938463463374607431768211456,
+    "entry": "total_rank::observe_bytes",
+    "mass_max": 4294967295,
+    "packet_middle_terms": 1,
+    "preserves_original_stopping_rule": true,
+    "public_common_table_and_calibration_required": true,
+    "two_arm_direct_guess_changed": false,
+    "uniform_draw_bits": 128,
+    "uniform_strict_bits": 98,
+    "zero_rejection_for_positive_mass": true
+  },
+  "semantic_controls": {
+    "assign_only_one_reference": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "total_rank::calibrated"
+    },
+    "erase_partial_block": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "total_rank::residues"
+    },
+    "erase_prior": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "total_rank::observe"
+    },
+    "omit_native_loss": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "total_rank::side"
+    },
+    "skip_literal_bytes": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "total_rank::observe_bytes"
+    },
+    "truncate_entropy": {
+      "diagnostic": "assertion failed",
+      "function": "total_rank::rank"
+    }
+  },
+  "strict_application": 1065,
+  "strict_executable": 354,
+  "strict_imports": [
+    {
+      "boundary": 733,
+      "inference": 475,
+      "joint_environment": 34,
+      "producer": 80,
+      "public_observer_and_product": 247,
+      "scheduler": 307,
+      "std": 0
+    },
+    53
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

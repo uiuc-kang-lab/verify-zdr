@@ -1,0 +1,47 @@
+// This operation lives inside the protected enrollment module and accepts
+// the actual ciphertext and plaintext from one authenticated peer read.
+verus! {
+pub open spec fn assigned_packet<D:nk::Primitives>(t:Ticket<D>,owner:Label,session:Session,
+    first:Seq<u8>,second:Seq<u8>,wire:Seq<u8>,plain:Seq<u8>)->bool {
+    &&& t.who()==owner && t.link()==(session,seq![first,second])
+    &&& t.sealed()==wire && t.submitted()==plain
+}
+pub fn packet_grant<C:nk::Primitives,H:Handler,D:nk::Primitives>(
+    r:&mut Ready<C,H>,t:Ticket<D>,owner:Label,session:Session,first:&[u8;48],second:&[u8],wire:&[u8],plain:&[u8],
+)->(out:Option<ExternalGrant>)
+    requires old(r).producer().ready(),t.minted(),
+    ensures (!(assigned_packet(t,owner,session,first@,second@,wire@,plain@) && matches(*old(r),t,wire@)))
+            ==> *final(r)==*old(r) && out.is_none(),
+        final(r).consumed()==(old(r).consumed() || (assigned_packet(t,owner,session,first@,second@,wire@,plain@)
+            && matches(*old(r),t,wire@))),
+        final(r).producer().calls()!=old(r).producer().calls() ==> assigned_packet(t,owner,session,first@,second@,wire@,plain@)
+            && invocation(*old(r),t,wire@,final(r).producer()),
+        out matches Some(g) ==> ({
+            &&& final(r).consumed() && g.who()==owner && g.who()==old(r).who() && g.binding()==session
+            &&& g.transcript()==seq![first@,second@] && g.wire()==wire@ && g.request()==plain@
+            &&& records::response_valid(g.record(),t.owner_id(),old(r).limits().1 as usize)
+            &&& exists|buf:Seq<u8>,end:Completion|
+                final(r).producer().calls()==old(r).producer().calls().push((plain@.skip(9),buf,end))
+                && old(r).producer().allowed(plain@.skip(9),buf,end)
+                && composition::response_for(plain@,buf,end,g.record(),old(r).limits().1 as usize)
+        }),
+{
+    if owner.client!=t.label.client || owner.attempt!=t.label.attempt
+        || !crate::same_digest(&session.key,&t.session.key) || !crate::same_digest(&session.binding,&t.session.binding)
+        || !crate::policy::same_bytes(first,&t.first) || !crate::policy::same_bytes(second,&t.second)
+        || !crate::policy::same_bytes(wire,&t.cipher) || !crate::policy::same_bytes(plain,&t.plain) {
+        return None;
+    }
+    assert(session.key =~= t.session.key && session.binding =~= t.session.binding);
+    assert(seq![first@,second@] =~= seq![t.first@,t.second@]);
+    assert(assigned_packet(t,owner,session,first@,second@,wire@,plain@));
+    let (enrolled,f,s)=r.transport.owner_link();
+    if r.label.client!=owner.client || r.label.attempt!=owner.attempt
+        || !crate::same_digest(&enrolled.key,&session.key) || !crate::same_digest(&enrolled.binding,&session.binding)
+        || !crate::policy::same_bytes(&f,first) || !crate::policy::same_bytes(&s,second) {return None;}
+    assert(enrolled.key =~= session.key && enrolled.binding =~= session.binding);
+    assert(seq![f@,s@] =~= seq![first@,second@]);
+    assert(matches(*r,t,wire@));
+    external_grant(r,t,wire)
+}
+}

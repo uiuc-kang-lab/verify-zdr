@@ -1,0 +1,65 @@
+{
+  "source_revision": "92fb313e97ea52c969824a025a775ee29c184031",
+  "client_source_revision": "984584d05b04b3012ecb52ed03c71751a395fee9",
+  "elf_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "full_local_receipt_sha256": "6039766c0190c2453e079d54e580f60c65f0d4ef811069c46385e7ffc1b3e6ef",
+  "logs": {
+    "hol-build.log": "0bbd839922e84edf6f9c510426695b8f6e6b9aef9a14b116935c3f326d0891e4",
+    "inline.log": "ef81b80eecea55e2ac7215d253b529533323c4c8d78cfb57a7722d881bf138c9",
+    "hol-clean.log": "a3ae4285599f72618a6d2f68df21ff53aad5c2dc8fae3033c5515c0ad8f8be1b",
+    "kernel.log": "13557a8c4ae757c7269398dcf683cc54dd2dba565cb3a2398197e99ebea24e34",
+    "compile.log": "76418c821c11fb2ff89380229a5643aeb4e6df84d85549b1cffed6d46ec30636",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "upstream": {
+    "s2n_bignum": {
+      "archive_sha256": "ce75a15d5b76db5489644e6d28abb568b784981eb63eed5c84a2c557487de6a2",
+      "source_files": 2067,
+      "source_manifest_sha256": "2eb1cad9bd1b826fa44ea47502f8362f64230eb6b3b8d4a74e56af33e97a6435"
+    },
+    "hol_light": {
+      "archive_sha256": "b214ec9cf686b7169ea07d1931ad57a6a45ccc5b814fc989c37dd2bd751ab456",
+      "source_files": 2201,
+      "source_manifest_sha256": "9d6e5760380562b57e626f653a963982ece5d3bd15c67d8a154f45dd9eb15563"
+    }
+  },
+  "proof_inputs": {
+    "proof/client-sha384/check_memory.py": "ad8d1c3c2e3cb7745fb31353f9b30d60a5b1da7dec6d29b11d99b523cd262878",
+    "proof/client-sha384/memory_entry.ml": "ed2f69ef60cbba450c7308dc73d2ce9c2ff38ef3d957c13d719798f0dd9c6f30",
+    "experiments/static-sha256/memcpy_value.ml": "eec57a02d13a882378d7282ae81a80fa97ede3301992f5a74a45feaa9a2aef07",
+    "proof/client-sha384/memory_copy.ml": "9102b6f66f1d17f119f240568864bc71035efef8543f98796f1f3935f059e7ed",
+    "proof/client-sha384/memory_zero.ml": "c9c62ea950ab08f69c0ce63f044baed3e6e4cf0450f808c9346a1f35f7fba81e",
+    "proof/client-sha384/memory_zero_medium.ml": "ce589a3409a1cf70a71116aaede2858f467d95c5dcedcd3bb5bf661d100ff721",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "proof/crypto-reuse/curves/check.py": "5245788519523337d6bfdd686556c1abd6b25a0c2e52078339e27a57fc9c1beb",
+    "proof/crypto-reuse/curves/lock.json": "3715f61200518d223d65e7e6f8d98bef81023ae7c8f21b16e97f1bd52bcef3b3"
+  },
+  "closed_theorem_sha256": {
+    "CANDIDATE_MEMCPY_BOUNDED_COPY": "a443e8608cf8ed171cec3f0d2398ed2ea25faf835d03734834fbd85e57d02b3a",
+    "CLIENT_MEMCPY_MEDIUM_VIEW": "93e92902cace3d83f5c7081eaab70c29a794f3a5802f36b207f67c1ced2339ee",
+    "CLIENT_MEMCPY_BOUNDED_COPY": "26c98352333df2ed0b084bb2e71ec58ca3fd812a092f1f92ebca8be223ba514a",
+    "CLIENT_MEMSET_SMALL_ZERO": "63fd8f639156515a057e82eeffe16e8a9334f17a09a8ac197314a0314bcaefd5",
+    "CLIENT_MEMSET_MEDIUM_PREFIX": "c3bcfca771c60ddab6098ae10a4280b1a498b0c24a522782d4d000f83c258084",
+    "CLIENT_MEMSET_MEDIUM_TAIL": "11a532fb1d67cd95b2503d5845dff2d852a9c5034da90cd6e9248245ab03e0ef",
+    "CLIENT_MEMSET_BOUNDED_ZERO": "43f00f6447ff770ebdfcaecf698bab8dad78d19795ac144d4e1a4735a3051201"
+  },
+  "kernel_axioms_checked": true,
+  "whole_application_proved": false,
+  "runtime_checks": {
+    "binding_controls": 8,
+    "log_sha256": {
+      "all-controls.log": "c88347145ddb3e11a7ba8143d02d4a74b89c3dafafac46553e9cafe4884ca50c"
+    },
+    "inputs_sha256": {
+      "proof/client-sha384/test_memory_binding.py": "987679f2d38e88c40417d793b6c921d69d7dfffd95674f21cd925cf8ffdf4cd1",
+      "proof/client-sha384/test_binding.py": "03fff6c6f13dc1ad633dfe8d4de065237db7fe70f2846e08350898d74965649a"
+    }
+  },
+  "maximum_copy_length": 128,
+  "maximum_padding_clear_length": 112
+}

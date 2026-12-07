@@ -1,0 +1,53 @@
+{
+  "inputs_sha256": {
+    "proof/padded-prompt-acceptance/check.py": "eb8d2e9434cf8391aa9d07d66476d0728d662fe3fc3f2362a169a008974ccb45",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-execution-graph-histories/check.py": "841289f7c57220702bf66f681e08d3cd6c33da8dd774ab41fb59de97f396ac25",
+    "proof/padded-v2-execution-graph-histories/histories.rs": "cc334023e67ef485549b4860b9dc65a9411a47d20623f2e1d9124a3aa64129f8",
+    "proof/padded-v2-serial-release-bound/kernel_graph_histories.py": "b8179fb2edbb2065100d590fefadf8c0cdffc8eeae5cd488ef4cc05020c64c29",
+    "proof/padded-v2-serial-release-bound/test_kernel_graph_histories.py": "dd7c938fabc7012637117a0ac8342e827af348881f4811584a3b88d753eb9ce2",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f"
+  },
+  "rejected": [
+    {
+      "error": "assertion failed",
+      "mutation": "discard_the_modeled_public_projection",
+      "target": "edge_projects"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "allow_a_second_incoming_edge_to_change_the_full_history",
+      "target": "edge_reconstructs"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "treat_unknown_ballots_as_agreeing",
+      "target": "unknown_ballot_earns_no_agreement"
+    }
+  ],
+  "runtime_tests": "passed",
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "rustc_sha256": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "3a80116e5d31914824e8f261ed84255680e5d5348c36efe32230679dde462769",
+      "libverus_builtin_macros.so": "8bb81d91dc8d5fbe6428cbce38af21106e73301efca397239e2db7941659ff8b",
+      "libverus_state_machines_macros.so": "ff49901bd62a48f0c6612d7248508a21cad07a5f627c4a4f3cde23ca46059a80",
+      "libvstd.rlib": "1eb7ba534ca30adcfeb6019d1dadf9b6f51204b632ed4f8133904e1cf4f575cf",
+      "rust_verify": "23895691bb65cb463a3ce9a18f08ca580864a55c0ec96d07323d5d18575c3c9d",
+      "version.json": "2b9bedeec174840d6d14bd9965090f4848d96ff89363775586d840772bc9ce2d",
+      "verus": "f9cfec4d787f9f4872790cce072d21461967d073d784f55869b98c580a078a5b",
+      "vstd.vir": "35c86bffd37d5a75d9ee4327354b466ac27e5dade6fd6fde8710e4fab64e3aca",
+      "z3": "06be7345658204eea8ce892a2fbe7741bd5bbde30d25842b8e395430ec88b94a"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 8
+}

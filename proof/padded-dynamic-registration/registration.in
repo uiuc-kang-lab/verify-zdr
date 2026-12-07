@@ -1,0 +1,11 @@
+verus! {
+pub proof fn same_install<P:Primitives>(r:Enrollment<P>,prior:a::Config,addr:Address,own:m::Bytes,step:Step)
+    requires r.origin()==crate::entry::designate_recipient::<P>(prior,addr,r.owner(),own,r.request(),step),
+    ensures crate::dynamic::adopt(prior,addr,r.owner(),r.config())==r.config(),
+        r.config().parties.initial[r.owner()]==armed(r.seat().channel().receive_key(),own),
+{
+    let z=crate::dynamic::adopt(prior,addr,r.owner(),r.config());let c=r.config();
+    assert(z.encode =~= c.encode);
+    assert(z.parties.initial =~= c.parties.initial);assert(z.parties.corrupt =~= c.parties.corrupt);
+}
+}

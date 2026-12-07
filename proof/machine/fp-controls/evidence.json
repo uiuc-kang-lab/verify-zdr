@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "worker": {
+    "session_instructions": 653,
+    "reachable_session_instructions": 653,
+    "initial_guard": "0xb0cab4",
+    "final_guard": "0xb0d360",
+    "failure_targets": [
+      "0xb0cb24",
+      "0xb0d3dc"
+    ],
+    "service_call": "0xb0d37c"
+  },
+  "only_fpcr_writer": "0xb0ea00",
+  "page_scan": {
+    "4096": {
+      "base": "0xb05000",
+      "words": 154624
+    },
+    "16384": {
+      "base": "0xb04000",
+      "words": 155648
+    },
+    "65536": {
+      "base": "0xb00000",
+      "words": 163840
+    }
+  },
+  "strict_verus_obligations": 9,
+  "errors": 0,
+  "negative_controls": [
+    "additional FPCR writer",
+    "write in page alignment padding",
+    "nonzero source register",
+    "removed ISB",
+    "read status instead of control",
+    "reversed readback result",
+    "test wrong result bit",
+    "branch to service on failure",
+    "skip final guard from entry",
+    "use arbitrary register value in place of XZR in the trace theorem"
+  ],
+  "images": {
+    "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d": {
+      "page_sha256": {
+        "4096": "c29fde70505168d433ace93fd39d534d936363a5296c74f16c94d35a4eadcb40",
+        "16384": "3b34b9533b452af3192e220ad18d6b4f422c42d30bd2f5281ada09a9f7267f27",
+        "65536": "4acab621d91016b43451185d1c4490505ff90097171ee6cff353d7eba68fd4cd"
+      },
+      "qemu": {
+        "max": 14,
+        "cortex-a53": 14
+      },
+      "checker_output_sha256": "a5c6ddf8deaf455cded4108d2c7434de0caab70058cdc42b21f93e05871f80e4",
+      "qemu_output_sha256": "a71ada075890ac43ca080f9b16b7ff8292385745ae5b7efd3191108eafbee81d"
+    },
+    "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded": {
+      "page_sha256": {
+        "4096": "9e1850ccb639e3e5d4402d03277adaac4913af8e96ac07e472509839f55d8645",
+        "16384": "76ea80dbfd79a9c74e1cdaa18d029f9d2f25065ded8127b8f150e4f11059611c",
+        "65536": "866c2683482cf134a4cc57468f0563de0c02cead922cefe2b5ca19bed4699612"
+      },
+      "qemu": {
+        "max": 14,
+        "cortex-a53": 14
+      },
+      "checker_output_sha256": "25a38af6b2e0c8f9bfa430403bdc3050ed1cceb796dffda189fe5735e537fb2f",
+      "qemu_output_sha256": "40c448c2f7574f7b15e1d1335ed1ab7755520c08fb5ba2aed603e85add1ac098"
+    }
+  },
+  "checked_source_sha256": {
+    "proof/machine/fp-controls/check_fp_controls.py": "7525ae693ba525205b28516df537512ab4a6b9ed1298cdf5e742c904a2f031a6",
+    "proof/machine/fp-controls/fp_control_trace.rs": "045dc8db4ce585c1ef1a90afb9457a6b33eed9644b82ea22a8f6adfb65a36dea",
+    "proof/machine/fp-controls/fp_controls_fixture.S": "56af4126d4bf2a5c215686f20069772c76fc4f9a433813afd5c948749f837d41",
+    "proof/machine/fp-controls/fp_controls_vectors.py": "da218d3d8950eb7f64e65b523c4fc453adb372e6351d2a536c9c783de455d537",
+    "proof/machine/check.py": "cda2aff144e278230719f5d6165def4a65faa8d328d40f12ee916086a8546af2",
+    "proof/compiler-pilot/check.py": "437ef839554d8fb0689096f61f3680ed74b4d621c675534a16a878cc98a42fce",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "tee/nitro/src/bin/service.rs": "b94c6c109ab6c0ca61aaf663dc58be0d056a706c1a13ea5c0531e1389d3b7969",
+    "tee/nitro/src/bin/service/fp_environment.rs": "25bce3089be381e02651d1e6250b69300d304b70731cfbe37d0834875baf4a89"
+  },
+  "tools_sha256": {
+    "python": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765",
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+  },
+  "ordinary_el0_instruction_effects": true,
+  "os_thread_state_preservation_assumed": true,
+  "ordinary_abi_returns_assumed": true,
+  "immutable_executable_pages_assumed": true,
+  "operator_approved": false,
+  "whole_application": false
+}

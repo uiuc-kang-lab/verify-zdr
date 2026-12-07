@@ -1,0 +1,56 @@
+verus! {
+pub open spec fn receipt_window(p:Position,prefix:Seq<u8>,wire:Seq<u8>)->Option<(bool,Seq<u8>)>{
+    match p {
+        Position::Application(Stage::Writing(application_frame::Phase::Receipt))=>Some((false,
+            wire.subrange(prefix.len() as int, if prefix.len()<4 {4int} else {wire.len() as int}))),
+        Position::Application(Stage::Flushing(application_frame::Phase::Receipt))=>Some((true,Seq::empty())),
+        _=>None,
+    }
+}
+/// A raw return qualifies the actual writer bytes and the preserved prefix on every receipt write.
+pub open spec fn receipt_effect(p:Position,prior:Seq<u8>,wire:Seq<u8>,e:Event,out:Outcome,next:Position,prefix:Seq<u8>)->bool{
+    match (p,e) {
+        (Position::Application(Stage::Writing(application_frame::Phase::Receipt)),Event::Write(t))=>{
+            let offered=receipt_window(p,prior,wire).unwrap().1;
+            let n=match t {application_frame::Transfer::Progress(k) if k<=offered.len()=>k as int,_=>0};
+            &&& out matches Outcome::Bytes(b) && b@==offered.take(n) && prefix==prior+b@
+            &&& next==Position::Application(match t{
+                application_frame::Transfer::Interrupted=>Stage::Writing(application_frame::Phase::Receipt),
+                application_frame::Transfer::Progress(k) if 0<k<=offered.len()=>{
+                    if prefix.len()==wire.len(){Stage::Flushing(application_frame::Phase::Receipt)}
+                    else{Stage::Writing(application_frame::Phase::Receipt)}
+                },_=>Stage::Closed,
+            })
+        },
+        (Position::Application(Stage::Flushing(application_frame::Phase::Receipt)),Event::Flush(ok))=>
+            out==Outcome::Applied(true) && next==Position::Application(if ok{Stage::Done}else{Stage::Closed}),
+        _=>true,
+    }
+}
+impl<'a,G:TrafficOracle,P:PublicProjection,H:Digest,X:ResidentPrimitives,A:Handler>
+WireAccess<'a,G,P,H,X,A> where G::Reply:SecondReply {
+    pub open spec fn receipt(&self)->Option<(bool,Seq<u8>)>{
+        if self.view().active(self.index()){
+            let row=self.view().at(self.index());
+            receipt_window(row.position(Side::Client),row.prefix(Side::Client),row.receipt_wire())
+        }else{None}
+    }
+    pub fn receipt_offer(&self)->(out:Option<(bool,usize)>)
+        requires self.view().valid(),
+        ensures out==match self.receipt(){Some(v)=>Some((v.0,v.1.len() as usize)),None=>None},
+        out matches Some((_,n)) ==> n==self.receipt().unwrap().1.len(),
+    {
+        if self.index>=self.all.rows.len(){return None;}
+        let entry=&self.all.rows[self.index];
+        if entry.private.is_none(){return None;}
+        let s=self.all.scheduler.as_ref().unwrap();
+        let attempt=entry.attempt;
+        assert(SharedConversations::<G,P,H,X,A>::fits(self.view().entries()[self.index as int],self.view().machine()));
+        assert(self.view().at(self.index).attempt_id()==attempt);
+        if attempt>=s.clients.seats.len(){return None;}
+        let Seat::Application(l)=&s.clients.seats[attempt] else{return None;};
+        assert(s.clients.seats@[attempt as int].fits(Side::Client,attempt));
+        l.receipt_offer()
+    }
+}
+}

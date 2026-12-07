@@ -1,0 +1,102 @@
+{
+  "erased": {
+    "compile_controls": {
+      "cannot rebind a foreign board seat": "lifetime may not live long enough",
+      "held private length is inaccessible": "E0616",
+      "permit cannot be replayed": "E0382",
+      "public permit cannot expose the private record": "E0609"
+    },
+    "coverage": "two concurrent Noise sessions, same private request ID, two addressed private answers, both public frames and receipts checked; no release before each fourth header byte, wrong-worker cancellation and repeat issuance rejected",
+    "public_body_lengths": [
+      5,
+      0
+    ],
+    "registered_packages": 38,
+    "selected_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "source_headers": "two interleaved source response writers: partial headers and interruptions suppressed; exact fourth-byte release, retry, wrong worker, cancellation and truncation checked",
+    "true_success_record": "02747275652d4944210048656c6c6f"
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_ideal_private_completion.py": "1ec82ca1fafc883bd453296aedc66b7f77a73709ee3f56402bd24c8297b9f330",
+    "proof/ideal-attestation/check_scheduled_ideal_release.py": "0a18e7febbd0cfe130b8125a58ab1dc45f00c301939b2404816d9b7dd56bbddf",
+    "proof/ideal-attestation/dummy_epoch.rs.in": "f7a85e061d3d6bbaa2bd2b0d53d40532ae0cfdc219b58cbeeee41319b350013b",
+    "proof/ideal-attestation/ideal_private_completion.rs": "33a8d48c56adf309989df4bdd57a7b04ddb5fbb4556ce2001a792fc6c737e378",
+    "proof/ideal-attestation/scheduled_ideal_release.rs": "379018855020d6b89c7e7a3c552d560f3ddc2385c2af6046de27c38a384f7eba",
+    "proof/ideal-attestation/scheduled_ideal_release_header.rs": "97b6c469bd91f55ecb105cbd0c329a1f0c9df7308b1a5f909a16a3f1188f7d24",
+    "proof/ideal-attestation/scheduled_ideal_release_header_vectors.rs": "747c2ff94a3ee079cd2c0e1c52b8cd36f47480adc342a32f724b6c6394c344b6",
+    "proof/ideal-attestation/scheduled_ideal_release_vectors.rs": "32e8b38369c55af6d46de2ea85fdac1f352ed7c8bb7e425b99a825d7baa7d09f",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/application_identity.patch": "c0807de5ea89dc8257c0155bea49c2fa0eeb4246a717c5000319dd819d1efbb7",
+    "proof/noise-packets/application_lane.rs": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "proof/noise-packets/application_scheduler.rs": "e5ede82f8eb0a5c24e89300bd5d122d151d5f8386d2b39364cdec43db3e0e7a0",
+    "proof/noise-packets/application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "proof/noise-packets/check_application_identity.py": "cd3774cbc0e92ada5623d4e78a05fc883a58dc9f9487d442be072ead0c8119e6",
+    "proof/noise-packets/check_application_scheduler.py": "7276fd18938d1c627e6504b091832bf8de4a69d53a8d06278e98f8af79958789",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/nitro/local-validation.json": "713cfcfb39b3e4b5d7c0a00e91793b5d0ae4c925bc18784b192dce3f5fc1018c"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/ideal_private_completion_evidence.json": "abe0a8a3ce7312e1d4e8aebf29925ed482ce3244786643238d8c8db916e24a42"
+  },
+  "scope": "Public lengths come from the actual accepted fourth byte of each registered source response header. Earlier header prefixes, physical enrollment, projection availability in the ideal world, source and ideal pairing, and the joint deployment law remain separate obligations.",
+  "semantic_controls": {
+    "attribute a public header to another epoch": [
+      "postcondition not satisfied"
+    ],
+    "cancel using another worker identifier": [
+      "postcondition not satisfied"
+    ],
+    "issue again after an earlier public release": [
+      "postcondition not satisfied"
+    ],
+    "pass an unrelated length into Noise": [
+      "postcondition not satisfied"
+    ],
+    "register under a different scheduler context": [
+      "postcondition not satisfied"
+    ],
+    "release from a different context": [
+      "postcondition not satisfied"
+    ],
+    "return the tag and envelope as body bytes": [
+      "postcondition not satisfied"
+    ],
+    "reuse a physical worker in another seat": [
+      "assertion failed"
+    ]
+  },
+  "staged_producer": {
+    "client_receipt.rs": "92b3ca0fb8e8631a19ddb179bf0c683e54d3f85320768ba88f28cb66e1a45fb9",
+    "ideal_private_completion.rs": "ffa35c2e0dced923c2f126a5348e7e490aa56972bf293f66e45f63376e87e3c0",
+    "lib.rs": "39249bed3ebb58df7c3199627525f145e0235df7dfd38fd3d993b4437b08e2b2",
+    "scheduled_ideal_release.rs": "379018855020d6b89c7e7a3c552d560f3ddc2385c2af6046de27c38a384f7eba",
+    "service.rs": "583cce317c99b49c1118c63db0b6182e27b559ea72bbfa215a4c6f6453b94e4f",
+    "startup.rs": "8b9a39ecc4a592e0c1cf3a828111d11ad09625e3d509a602f135497375a4a119"
+  },
+  "staged_scheduler": {
+    "application_frame.rs": "9624c4cfb3532f52350be8e89cb55477c8e38d54d8c5ec60575e90c1a326c7ce",
+    "application_lane.rs": "b28e57fe9557c625a6637beea29e010417c6d385303157dc1fd795945d7f880f",
+    "application_scheduler.rs": "7b02df5d4218ff4c9af3559fd2df7db46b56a0b019fd89a587d6f74ea86ec4ec",
+    "first_read_pool.rs": "9929e2f9ce5c314114a44fc158bb2b7a53dc437b5504b014fdd1e7b9668ca5d2",
+    "flight_history.rs": "aaab2ce49fd71f3a31f248b39585430bcad13a7048e4a5c89651ea363caad7ca",
+    "flight_sessions.rs": "d7d1132f6e079651686b97967484ab9fc92207b2311dcb1e8638349bd116c753",
+    "flight_stream.rs": "94c56e57f6ac0e53b1b978f6c391d9230ce388d380f483601260c677799c3898",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "23a0b3c3b963867f014d991af74f221855874f0ca7c9c022b5806a0e1c29d35d"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "boundary": 704,
+    "joint_environment": 34,
+    "producer_and_projection": 41,
+    "production_inference": 419,
+    "source_scheduler": 179,
+    "tokenizer_std_specs": 0
+  }
+}

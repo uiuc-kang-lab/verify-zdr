@@ -1,0 +1,656 @@
+{
+  "archive": {
+    "archive_output_sha256": {
+      "cortex-a53": "866eea7e412c1778da7df3c8c63193ee2c1ca4b10ec7514ae39aa6f4d3ff7fb4",
+      "max": "866eea7e412c1778da7df3c8c63193ee2c1ca4b10ec7514ae39aa6f4d3ff7fb4"
+    },
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "cpus": {
+      "cortex-a53": {
+        "cose": {
+          "digest_sha384": "22267e688ab36dbdb834215455a298897c9da6131648e6b9045ccff8cfcf84ab030dd5bda769f3f1b1d7ae5435b252d8",
+          "signature_sha256": "8d01c507e16b0d216b2e1020371b7a0663d8296bbae5a63c4260208f442323db",
+          "verifier_return": 1
+        },
+        "links": [
+          {
+            "child": "ca1",
+            "child_der_sha256": "196ef4f4da81f5627fbed2e71fbbbfbe89cbc81750aa7d8dec78a3e79dc00caf",
+            "child_tbs_sha256": "7831e3eca0c56d9d4b604d37aef67bbefad7ac5126bb2eec6d459334c732ff4e",
+            "digest_sha384": "3f7596ec8da2c1b80712bc47847de4a4f2eb74fdb5b7c3a394534041e82869f3af73e8253a0a3b41dde11a4621612f0e",
+            "link_return": 1,
+            "parent": "root",
+            "parent_der_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+            "parent_key_sha256": "fb7059380c01ce8378535808971f48adb2611f2d332c9e18bbfa1b84cf7cade2",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "461518ecb675beef89d13ed4b7fd7c4050304d5020f4d1f18a10baa819c8b582",
+            "tbs_bytes": 585,
+            "verifier_return": 1
+          },
+          {
+            "child": "ca2",
+            "child_der_sha256": "3dc1a614f7884607ceeb127f9943a81a184e616bf1a1e8c0c2aa6a9d40b8d92b",
+            "child_tbs_sha256": "962d37900746fb77d25154f9c8cbf66d397b979afc69fcffc30b48450fb346f7",
+            "digest_sha384": "c5cf428a8a4c169106e667ae36aaffebe81257b87ee7813eabd4d10b8ac77dc81f50c758d8012493993766e6fd7a53ef",
+            "link_return": 1,
+            "parent": "ca1",
+            "parent_der_sha256": "196ef4f4da81f5627fbed2e71fbbbfbe89cbc81750aa7d8dec78a3e79dc00caf",
+            "parent_key_sha256": "5445f98c99e633c420d6aeee99915c4efea160ae9cace6dac1bd7f203d014426",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "916b0f2432e5b92b960af688beca10702c6db8279ca4d886aa226ee379c8d33b",
+            "tbs_bytes": 671,
+            "verifier_return": 1
+          },
+          {
+            "child": "ca3",
+            "child_der_sha256": "f018a04c341c00379d6d458bc743bde16bc1ddee50e4a2fb12add06f0d817eb5",
+            "child_tbs_sha256": "bb7e40a106c1d6579f128df9011efe90132b9706f471d9ae4dd76dd7f87fb76c",
+            "digest_sha384": "7897f20bc5a61d418af16b32f3a894a98885fcf794613a3c6cb9db1ac8f0f8d3cc19c9531981c929515983ed758a7900",
+            "link_return": 1,
+            "parent": "ca2",
+            "parent_der_sha256": "3dc1a614f7884607ceeb127f9943a81a184e616bf1a1e8c0c2aa6a9d40b8d92b",
+            "parent_key_sha256": "b86c52a681dc8f984ed29ce82f55ad995c163c28fb487bb93e49b2de416a8080",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "95440623b6d9b844f30f35fdb8150d6acd7ca8d8c4448cc6097a6667bd81c9d3",
+            "tbs_bytes": 521,
+            "verifier_return": 1
+          },
+          {
+            "child": "leaf",
+            "child_der_sha256": "f731f58f14ffd7b406ae3e6bfd6ff087de600f803d43d21abec132dc4cb63afe",
+            "child_tbs_sha256": "c78afe2fa26a1a6249f25ed15a46b2510711905a6c9a330b9629a1359c2515e4",
+            "digest_sha384": "74c6e6fe83016b6cf9095cce6897f22a12089503df676fd19f32e0d6aace02f00e2eadf9cc22187d1ad3b437900973fe",
+            "link_return": 1,
+            "parent": "ca3",
+            "parent_der_sha256": "f018a04c341c00379d6d458bc743bde16bc1ddee50e4a2fb12add06f0d817eb5",
+            "parent_key_sha256": "d0dba19af97520efd8347861ce70cb1094d73fa7fce47f30fdeaeaaef680b6b0",
+            "path_return_pc": "0x389dbc",
+            "raw_signature_sha256": "a405e7ee7bb9fd994bb6008039507862b88c019427a9bb80689a63a1a85fd949",
+            "tbs_bytes": 517,
+            "verifier_return": 1
+          }
+        ],
+        "returned_leaf_point_sha256": "c850a39d88e754d513b8ad0874457ce1dea822fcbe74092c83100b3187932515",
+        "root_self_signature_calls": 0
+      },
+      "max": {
+        "cose": {
+          "digest_sha384": "22267e688ab36dbdb834215455a298897c9da6131648e6b9045ccff8cfcf84ab030dd5bda769f3f1b1d7ae5435b252d8",
+          "signature_sha256": "8d01c507e16b0d216b2e1020371b7a0663d8296bbae5a63c4260208f442323db",
+          "verifier_return": 1
+        },
+        "links": [
+          {
+            "child": "ca1",
+            "child_der_sha256": "196ef4f4da81f5627fbed2e71fbbbfbe89cbc81750aa7d8dec78a3e79dc00caf",
+            "child_tbs_sha256": "7831e3eca0c56d9d4b604d37aef67bbefad7ac5126bb2eec6d459334c732ff4e",
+            "digest_sha384": "3f7596ec8da2c1b80712bc47847de4a4f2eb74fdb5b7c3a394534041e82869f3af73e8253a0a3b41dde11a4621612f0e",
+            "link_return": 1,
+            "parent": "root",
+            "parent_der_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+            "parent_key_sha256": "fb7059380c01ce8378535808971f48adb2611f2d332c9e18bbfa1b84cf7cade2",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "461518ecb675beef89d13ed4b7fd7c4050304d5020f4d1f18a10baa819c8b582",
+            "tbs_bytes": 585,
+            "verifier_return": 1
+          },
+          {
+            "child": "ca2",
+            "child_der_sha256": "3dc1a614f7884607ceeb127f9943a81a184e616bf1a1e8c0c2aa6a9d40b8d92b",
+            "child_tbs_sha256": "962d37900746fb77d25154f9c8cbf66d397b979afc69fcffc30b48450fb346f7",
+            "digest_sha384": "c5cf428a8a4c169106e667ae36aaffebe81257b87ee7813eabd4d10b8ac77dc81f50c758d8012493993766e6fd7a53ef",
+            "link_return": 1,
+            "parent": "ca1",
+            "parent_der_sha256": "196ef4f4da81f5627fbed2e71fbbbfbe89cbc81750aa7d8dec78a3e79dc00caf",
+            "parent_key_sha256": "5445f98c99e633c420d6aeee99915c4efea160ae9cace6dac1bd7f203d014426",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "916b0f2432e5b92b960af688beca10702c6db8279ca4d886aa226ee379c8d33b",
+            "tbs_bytes": 671,
+            "verifier_return": 1
+          },
+          {
+            "child": "ca3",
+            "child_der_sha256": "f018a04c341c00379d6d458bc743bde16bc1ddee50e4a2fb12add06f0d817eb5",
+            "child_tbs_sha256": "bb7e40a106c1d6579f128df9011efe90132b9706f471d9ae4dd76dd7f87fb76c",
+            "digest_sha384": "7897f20bc5a61d418af16b32f3a894a98885fcf794613a3c6cb9db1ac8f0f8d3cc19c9531981c929515983ed758a7900",
+            "link_return": 1,
+            "parent": "ca2",
+            "parent_der_sha256": "3dc1a614f7884607ceeb127f9943a81a184e616bf1a1e8c0c2aa6a9d40b8d92b",
+            "parent_key_sha256": "b86c52a681dc8f984ed29ce82f55ad995c163c28fb487bb93e49b2de416a8080",
+            "path_return_pc": "0x389d1c",
+            "raw_signature_sha256": "95440623b6d9b844f30f35fdb8150d6acd7ca8d8c4448cc6097a6667bd81c9d3",
+            "tbs_bytes": 521,
+            "verifier_return": 1
+          },
+          {
+            "child": "leaf",
+            "child_der_sha256": "f731f58f14ffd7b406ae3e6bfd6ff087de600f803d43d21abec132dc4cb63afe",
+            "child_tbs_sha256": "c78afe2fa26a1a6249f25ed15a46b2510711905a6c9a330b9629a1359c2515e4",
+            "digest_sha384": "74c6e6fe83016b6cf9095cce6897f22a12089503df676fd19f32e0d6aace02f00e2eadf9cc22187d1ad3b437900973fe",
+            "link_return": 1,
+            "parent": "ca3",
+            "parent_der_sha256": "f018a04c341c00379d6d458bc743bde16bc1ddee50e4a2fb12add06f0d817eb5",
+            "parent_key_sha256": "d0dba19af97520efd8347861ce70cb1094d73fa7fce47f30fdeaeaaef680b6b0",
+            "path_return_pc": "0x389dbc",
+            "raw_signature_sha256": "a405e7ee7bb9fd994bb6008039507862b88c019427a9bb80689a63a1a85fd949",
+            "tbs_bytes": 517,
+            "verifier_return": 1
+          }
+        ],
+        "returned_leaf_point_sha256": "c850a39d88e754d513b8ad0874457ce1dea822fcbe74092c83100b3187932515",
+        "root_self_signature_calls": 0
+      }
+    },
+    "document_sha256": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "historical_unix_seconds": 1680004560,
+    "root_sha256": "641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b",
+    "schema": 1
+  },
+  "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "inputs_sha256": {
+    "proof/client-certificate-links/check_links.py": "5e9b0ceda35115bde1a769dbf9411badd09b36b4f082306d3eb987b634070125",
+    "proof/client-certificate-links/links.rs": "a0fb6dc3c930453570665c8a969dd61b98831fe4645975446a2248349492c6c8",
+    "proof/client-certificate-links/machine.py": "5725bad5c36b5fbdcc916c67bde3bd9617dc7c6a7a80c138c8f7b479948d2f71",
+    "proof/client-certificate-links/observe.py": "45f7d9c9baefcd83352a3a759c84ae53fe04ac5915bdd0800d65a654206ac964",
+    "proof/client-cose-signature/message.rs": "3b40398b58ae8feb66b3d97b10a68492161297ce35425f7338289e9e6a63a3d1",
+    "proof/client-cose-signature/replay.py": "558530cdb26f2f08c58beda2e021d8bbe19a9c1285fc6b3f1bd151a4c1d723ed",
+    "proof/nsm-issuer/request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "proof/offer-qualification/evidence.json": "8d21edd7bbd64b7c72d54af027a9ff6da094be3918e22310fccf7601f53c87bb",
+    "tee/boundary/src/attestation_path.rs": "6a4f5d8a5f54f8dee12fb98ae6aa83603fe03de59259ff7aa02fbeca08ed9e0e"
+  },
+  "linked_code_sha256": {
+    "0x389618": "938e73ebc29ef132d711bc165a6d174a9f3e8d9610cfbdccb6e422af6c7fd1ba",
+    "0x38f3ec": "ac4e08b8262124b854d09e51c5425556d3e59e8a8c3f678abb013428ef867be5",
+    "0x38f7fc": "805b3b3a8a1f6a9aa378a769071bd6960c4c20cf540a2ac526a8fe352857cdf4"
+  },
+  "machine_controls": {
+    "key": "P-384 argument",
+    "sign": "scalar pointer",
+    "tbs": "child TBS hash argument",
+    "tbs_len": "child TBS hash argument"
+  },
+  "parents_sha256": {
+    "proof/client-cose-signature/evidence.json": "9ed63a91859f261ac2909dbab3416c07b6a71b2e91be935c2f87758296321b31",
+    "proof/client-p384-caller-width/evidence.json": "1c393709f1658a0084bc92f29ce3fea8610a0a3485ce0d1f134edcfac0903908",
+    "proof/client-p384-verdict/evidence.json": "7745a0914976ed1114d6b18e00a9ed658024f9889ee3083ce2fa95a25065de9d"
+  },
+  "source_controls": {
+    "parent TBS in place of child TBS": "semantic obligation rejected",
+    "parent key replaced with child key": "semantic obligation rejected",
+    "unequal initial octets allowed": "semantic obligation rejected"
+  },
+  "strict_verus_obligations": 698,
+  "symbolic": {
+    "comparison_induction": {
+      "ids": {
+        "last": 9,
+        "mismatch": 8,
+        "more": 9
+      },
+      "names": {
+        "last": 9,
+        "mismatch": 8,
+        "more": 9
+      }
+    },
+    "link_paths": {
+      "different/unused/unused": {
+        "calls": [
+          "names"
+        ],
+        "instructions": 35,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/absent/accepted": {
+        "calls": [
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 93,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/absent/hash_failed": {
+        "calls": [
+          "hash"
+        ],
+        "instructions": 52,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/absent/invalid_r": {
+        "calls": [
+          "hash",
+          "r"
+        ],
+        "instructions": 82,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/absent/invalid_s": {
+        "calls": [
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 85,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/absent/rejected": {
+        "calls": [
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 93,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/different/unused": {
+        "calls": [
+          "ids"
+        ],
+        "instructions": 93,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/empty/accepted": {
+        "calls": [
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 151,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/empty/hash_failed": {
+        "calls": [
+          "hash"
+        ],
+        "instructions": 110,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/empty/invalid_r": {
+        "calls": [
+          "hash",
+          "r"
+        ],
+        "instructions": 140,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/empty/invalid_s": {
+        "calls": [
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 143,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/empty/rejected": {
+        "calls": [
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 151,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/length/unused": {
+        "calls": [],
+        "instructions": 84,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/missing/unused": {
+        "calls": [],
+        "instructions": 41,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/same/accepted": {
+        "calls": [
+          "ids",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 151,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/same/hash_failed": {
+        "calls": [
+          "ids",
+          "hash"
+        ],
+        "instructions": 110,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "empty/same/invalid_r": {
+        "calls": [
+          "ids",
+          "hash",
+          "r"
+        ],
+        "instructions": 140,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/same/invalid_s": {
+        "calls": [
+          "ids",
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 143,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "empty/same/rejected": {
+        "calls": [
+          "ids",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 151,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "length/unused/unused": {
+        "calls": [],
+        "instructions": 31,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/absent/accepted": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 95,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/absent/hash_failed": {
+        "calls": [
+          "names",
+          "hash"
+        ],
+        "instructions": 54,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/absent/invalid_r": {
+        "calls": [
+          "names",
+          "hash",
+          "r"
+        ],
+        "instructions": 84,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/absent/invalid_s": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 87,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/absent/rejected": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 95,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/different/unused": {
+        "calls": [
+          "names",
+          "ids"
+        ],
+        "instructions": 95,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/empty/accepted": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 153,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/empty/hash_failed": {
+        "calls": [
+          "names",
+          "hash"
+        ],
+        "instructions": 112,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/empty/invalid_r": {
+        "calls": [
+          "names",
+          "hash",
+          "r"
+        ],
+        "instructions": 142,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/empty/invalid_s": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 145,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/empty/rejected": {
+        "calls": [
+          "names",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 153,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/length/unused": {
+        "calls": [
+          "names"
+        ],
+        "instructions": 86,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/missing/unused": {
+        "calls": [
+          "names"
+        ],
+        "instructions": 43,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/same/accepted": {
+        "calls": [
+          "names",
+          "ids",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 153,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/same/hash_failed": {
+        "calls": [
+          "names",
+          "ids",
+          "hash"
+        ],
+        "instructions": 112,
+        "solver_batches": {
+          "Bitwuzla": 1,
+          "Z3": 1
+        }
+      },
+      "same/same/invalid_r": {
+        "calls": [
+          "names",
+          "ids",
+          "hash",
+          "r"
+        ],
+        "instructions": 142,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/same/invalid_s": {
+        "calls": [
+          "names",
+          "ids",
+          "hash",
+          "r",
+          "s"
+        ],
+        "instructions": 145,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      },
+      "same/same/rejected": {
+        "calls": [
+          "names",
+          "ids",
+          "hash",
+          "r",
+          "s",
+          "verify"
+        ],
+        "instructions": 153,
+        "solver_batches": {
+          "Bitwuzla": 2,
+          "Z3": 2
+        }
+      }
+    }
+  }
+}

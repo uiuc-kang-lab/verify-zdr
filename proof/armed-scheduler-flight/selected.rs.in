@@ -1,0 +1,34 @@
+verus! {
+impl<'p,K:nk::Primitives,C:client::Primitives,R:ApplicationRoute> Connected<'p,K,C,R> {
+    /// Run the registered producer on the admitted plaintext and its authenticated checkpoint.
+    pub fn infer<'a,F:FnMut()->bool>(self,req:Vec<u8>,weights:&'a[u8],cache:&'a mut[u32],
+        buffers:confined_inference::text::Buffers<'a>,cancel:F)->(out:Option<Delivered<K>>)
+        requires self.installed(),self.scheduler().valid(),self.resident().valid(),self.resident().stage()==Phase::Request,
+            self.limits().0<=61440 && self.limits().1<=61440,self.scheduler().approvals().len()==1,
+            self.scheduler().approvals()[0].source().context==0,primitive_laws::<K>(),
+            confined_inference::native_float::native_model(),forall|f:F|f.requires(()),
+        ensures out matches Some(d) ==> ({
+            &&& self.model()==crate::selected_worker::MODEL_SHA256 && self.model()==C::digest(weights@)
+            &&& d.from_session(self.resident(),req@,d.private().1) && d.digest()==C::digest(d.packets().1)
+            &&& exists|body:Seq<u8>,c:confined_boundary::Completion| #[trigger] confined_producer::permitted_response(
+                confined_inference::decoder::bf16_weights(weights@),buffers.shape(),req@,body,c,d.private().1,self.limits().1 as usize)
+        }),
+    {
+        if !policy::same_bytes(&self.model,&crate::selected_worker::MODEL_SHA256){return None;}
+        assert(self.model =~= crate::selected_worker::MODEL_SHA256);
+        let mut h=crate::selected_worker::Selected::<C,F>::new(weights,cache,buffers,cancel)?;
+        let ghost prior=h;let ghost limits=self.limits();let ghost original=self;
+        let d=self.handle(req,&mut h)?;
+        proof {
+            let p=choose|p:crate::owned_records::Produced<crate::selected_worker::Selected<'a,C,F>>|
+                p.before()==prior && p.bytes()==d.private().1 && p.valid(req@,limits.1)
+                && h.calls()==prior.calls().push((req@.skip(9),p.output(),p.completion()));
+            crate::selected_worker::invocation(prior,req@.skip(9),p.output(),p.completion());
+            assert(req@.skip(9) =~= req@.subrange(9,req@.len() as int));
+            assert(confined_producer::permitted_response(confined_inference::decoder::bf16_weights(weights@),buffers.shape(),
+                req@,p.output(),p.completion(),d.private().1,limits.1 as usize));
+        }
+        Some(d)
+    }
+}
+}

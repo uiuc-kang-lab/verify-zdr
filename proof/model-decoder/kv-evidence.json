@@ -1,0 +1,234 @@
+{
+  "proof_source_commit": "d00f88c469a177c8a6ac87f1a26e80cffaf5c21e",
+  "link": {
+    "from": "0xb3ef44",
+    "attention_call": "0xb3f040",
+    "attention_entry": "0xb3ade0",
+    "reset_rejection_cut": "0xb3f2c0",
+    "memcpy": "0xb8d220",
+    "cache_word_at_position": "57344 * position",
+    "appended_words": 2048,
+    "layers": 28,
+    "position_range": [
+      0,
+      2047
+    ]
+  },
+  "artifacts": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_receipt_sha256": "262938c07b04f1d381cf4d0a50d5cd60a2bbca58c856a66b36ee4a90ce07f205",
+      "qemu_receipt_sha256": "8182e1ed9cd0775e5e590ea7477a5d34d7a012df96c5e7d6107afcea1f2b9249"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_receipt_sha256": "41c99204d912f42100fdd6e32590027d81b0855eb3f7188ea4ecd0df95d065a1",
+      "qemu_receipt_sha256": "8415b40950e85482a7f3cbdbe5c363ded463a6fb286e7e6fe7293b4c5741f4fe"
+    }
+  },
+  "symbolic_verification": {
+    "routine_sha256": {
+      "model_step": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7",
+      "norm": "4aed6deb3826fef7d8d2d948f13cb7a00987024fa6167c0a63b9e846e94a5e29",
+      "attention": "d8a7af79ee24d89e13b305f36cba62a988d0f00e1e97c543bfeb3309dabf8a9d",
+      "memcpy": "c0734e8f428146fcf55f78b9ec07ae4634db888898fd0239c1f5376907318b3c"
+    },
+    "previous_heads": {
+      "all_24_normal_returns": true,
+      "all_3072_rotated_words": true,
+      "each_output_written_once": true,
+      "all_128_coefficients_once_per_head": true,
+      "all_1024_value_words_preserved": true
+    },
+    "copy": {
+      "every_byte": true,
+      "source_read_extent": true,
+      "original_dst_and_nonvolatiles": true
+    },
+    "copy_instructions": 649,
+    "cut_obligations": {
+      "key_staging": {
+        "linked_call": "unsat",
+        "original_link": "unsat",
+        "source": "unsat",
+        "destination": "unsat",
+        "bytes": "unsat",
+        "frame": "unsat",
+        "incoming_live": "unsat"
+      },
+      "value_staging": {
+        "linked_call": "unsat",
+        "original_link": "unsat",
+        "source": "unsat",
+        "destination": "unsat",
+        "bytes": "unsat",
+        "frame": "unsat",
+        "incoming_live": "unsat"
+      },
+      "full_position": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat"
+      },
+      "pending_layer": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat"
+      },
+      "width": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat"
+      },
+      "inactive": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat"
+      },
+      "short_storage": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat"
+      },
+      "ready": {
+        "exact_guard": "unsat",
+        "frame": "unsat",
+        "target": "unsat",
+        "caller_live": "unsat",
+        "live_fields": "unsat"
+      },
+      "next_word": {
+        "exact_guard": "unsat",
+        "exact_write_relation": "unsat",
+        "loads": "unsat",
+        "stores": "unsat",
+        "written_word": "unsat",
+        "updated_length": "unsat",
+        "all_other_bytes": "unsat",
+        "next_indices": "unsat",
+        "loop_live": "unsat"
+      },
+      "last_word": {
+        "exact_guard": "unsat",
+        "exact_write_relation": "unsat",
+        "loads": "unsat",
+        "stores": "unsat",
+        "written_word": "unsat",
+        "updated_length": "unsat",
+        "all_other_bytes": "unsat",
+        "next_indices": "unsat",
+        "loop_live": "unsat"
+      },
+      "equal_used": {
+        "guard": "unsat",
+        "no_store": "unsat"
+      },
+      "excess_used": {
+        "guard": "unsat",
+        "no_store": "unsat"
+      },
+      "attention": {
+        "layer_zero_nonterminal": "unsat",
+        "all_register_arguments": "unsat",
+        "state_and_stack_argument": "unsat",
+        "original_return_address": "unsat",
+        "only_stores": "unsat",
+        "linked_target": "unsat"
+      }
+    },
+    "induction_and_geometry": [
+      "valid_metadata_passes_all_guards",
+      "every_iteration_takes_the_store",
+      "next_length_and_offset",
+      "loop_rank_and_terminal",
+      "word_address_and_machine_width",
+      "empty_published_range",
+      "one_more_word",
+      "previous_bytes_survive",
+      "outside_record_survives",
+      "published_record_order",
+      "source_key_or_value",
+      "packed_layout",
+      "staging_and_call_frames",
+      "metadata_updates_separate",
+      "scratch_record_survives_to_attention",
+      "attention_available"
+    ],
+    "controls": {
+      "wrong_key_source": "key_staging.source",
+      "short_value_copy": "value_staging.bytes",
+      "overwrite_key_staging": "value_staging.destination",
+      "reversed_full_guard": "full_position.exact_guard",
+      "accept_wrong_record_width": "width.exact_guard",
+      "short_storage_threshold": "short_storage.exact_guard",
+      "skip_every_other_source": "next_word.next_indices",
+      "store_from_wrong_register": "last_word.exact_write_relation",
+      "fail_to_advance_used": "next_word.exact_write_relation",
+      "advance_two_layers": "attention.state_and_stack_argument",
+      "wrong_attention_query": "attention.all_register_arguments",
+      "short_attention_output": "attention.state_and_stack_argument",
+      "copy_wrong_inner_pair": "memcpy.every_byte",
+      "copy_wrong_final_pair": "memcpy.every_byte"
+    }
+  },
+  "qemu_per_elf": {
+    "packed_weights_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "token_and_position": [
+      [
+        0,
+        0
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        151935,
+        2047
+      ]
+    ],
+    "cpu": [
+      "max",
+      "cortex-a53"
+    ],
+    "accepted_calls": 6,
+    "cache_words": 12288,
+    "preserved_query_words": 12288,
+    "physical_staging_words_at_attention": 12288,
+    "checked_rejection_guards": [
+      "full",
+      "next_layer",
+      "width",
+      "inactive",
+      "remaining"
+    ],
+    "record_sha256": {
+      "0/0": "3b863001b0016ab260fe8769421742fb93eb088c29813635328cf8dcf9a36585",
+      "17/1": "aacc1146bea0908195f602e7a9a65b4c7c6ee3c4792615b6e87c655998819db6",
+      "151935/2047": "1bd07421051d3299fcd2294658c6b9ee3b26c8bedd8d58e64fdcbe8e235fc04c"
+    }
+  },
+  "default_assembly_fixture_same_object_as_parent": true,
+  "tool_versions": {
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "cvc5_python": "1.4.2",
+    "qemu": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+  },
+  "source_sha256": {
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "src/decoder_cache.rs": "29d34a1c2b40c78ea45252ffbefa96015673b862e259293bac1eab842bf2742a",
+    "src/layered_cache.rs": "c6ac50d788280e5c921e886e68335db80b0631bcec2b2b92809cf8b53649bc9b",
+    "src/cache.rs": "de8f0570605ad7afccde9e90589f96593a54fbc06b145be6c41c6acadba0f6cb",
+    "src/decoder_attention.rs": "3a62bc73fbc6d1466f556ff71828acd1d8b459d3c57d68b45c18096874a369f0",
+    "proof/model-decoder/check_kv.py": "ea50041741f16cec8a108c65acbd0a01946ef2740985c695a666f4f0b1ece37f",
+    "proof/model-decoder/kv_cuts.py": "69cc08d0b23efdab4b13a799d819d8a88ff0ae4ec367d00e856050d1d273acc7",
+    "proof/model-decoder/kv_copy.py": "768c8a09789467fdc6e74b95be3eb2c694c0b7031616bf79be0f15147767e4dc",
+    "proof/model-decoder/kv_vectors.py": "54758c3ee3e6155bf38ba2f159c876762718b1db0cf81a5c71a29367f7bd56ae",
+    "proof/model-decoder/embedding_fixture.S": "6c7442cde2c1efa3b2abac0cdb4718cd01d6724f89d5bcf147c8aa1a6243888b"
+  }
+}

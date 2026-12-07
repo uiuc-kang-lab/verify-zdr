@@ -1,0 +1,64 @@
+{
+  "erased_controls": [
+    "wire cannot deliver",
+    "wire cannot replace owner",
+    "ticket consumed once"
+  ],
+  "input_sha256": {
+    "proof/noise-packets/check_protected_conversation.py": "4f78effd3a58e5cda8248af9434f820f6354012ca55820e63c37bc5c49c8316f",
+    "proof/noise-packets/check_protected_receipt_work.py": "f6696b900bd2f39feb39741f9efed63d3afa895e1d8db221f62b6703a5baf392",
+    "proof/noise-packets/check_response_authority.py": "adf302f2365b259ae2576ec48fbf4a5c5b99d20a018453bd7e2845f3a243ee29",
+    "proof/noise-packets/check_service_receipt_observation.py": "e316d6679e0536aaa34187c48f5018c343fb1a95e382a2249c1241ac20647a65",
+    "proof/noise-packets/protected_conversation_evidence.json": "d29272450bd3d4529f66d8d09605be15182753541857bec94199bb720d935a58",
+    "proof/noise-packets/protected_receipt_work.patch": "e81f679d4bde5c5281eae5dd8525f8381278c20a1092b72a0383e4a217bbd853",
+    "proof/noise-packets/protected_receipt_work.rs": "59d0aaddbd5c6e7d084219cbce5bde6239a4f1ebe9e0792f0e8a0d0751cc3e82",
+    "proof/noise-packets/protected_receipt_work_vectors.rs": "8a5ee8e1f4aaa458a57ded43938ce56bf57eda1f8b59c719e3c7343c313af88e",
+    "proof/noise-packets/service_receipt_observation_evidence.json": "40f05c7e3bb1e0b5327826bdc8aa6abbbac219628048cd7bed13f35d521f93f1"
+  },
+  "runtime": {
+    "protected": "seven joint conversations, validated private delivery, protected sends and receives, final receipt flush and nonzero status",
+    "receipt_and_result": "seven protected schedules, exact service hash inputs, terminal retries and private result gated by client flush"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "semantic_controls": {
+    "observe_the_attempt_instead_of_the_responder_epoch": {
+      "diagnostics": [
+        "assertion failed",
+        "postcondition not satisfied"
+      ],
+      "method": "observed_wire"
+    },
+    "point_to_the_previous_game_row": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "serve"
+    },
+    "release_on_service_hash_before_client_flush": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "observed_wire"
+    }
+  },
+  "staged_sha256": {
+    "application_frame.rs": "1966ad8d37ac6f00b7cef504cb5f6d7eaa7b1d41f109695595891f2d50b2cd2e",
+    "application_lane.rs": "4056ce289073f341f5b145b5b612e0c88d7e51ffb4d4163aed4dece67a910265",
+    "application_scheduler.rs": "9c923fcb221f6b08f1c169befbc9be98815f06be7e5d3e2439bb322f839d51e4",
+    "client_application_verdict.rs": "e533623fd14bc680f9e16165f857f1f7e040d539686711a9571da87e07e64128",
+    "first_read_pool.rs": "7f24bfb1360f83d3bf548c7571767338f63a634c8c848ff3006ccf230f2036e4",
+    "flight_history.rs": "150b864918b5cbf303fec5713675f1568e076026f631af7c9b65a52c41dc9d1c",
+    "flight_sessions.rs": "7b06f2f9627eb4275078abf95af4d6fba54dbee477e692c6654fb2ecc612b688",
+    "flight_stream.rs": "7873cb9f94f8c6ed8b3e722481654b38d3f0c42d9acd3d0a258e11bc6b0bbfa5",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "0dab4ed21a091fe146043a88d5e0b77577b648f65b070a981e67f9885d7cc5dc"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_joined_items": 213,
+  "verified_production_boundary": 682
+}

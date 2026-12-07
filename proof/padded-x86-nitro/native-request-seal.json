@@ -1,0 +1,114 @@
+{
+  "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+  "capacity_range": [
+    1,
+    61440
+  ],
+  "original_header_bytes": 9,
+  "packed_bytes_over_capacity": 13,
+  "ciphertext_bytes_over_capacity": 29,
+  "frame_bytes_over_capacity": 33,
+  "write_syscall": "x86_64 sendto, MSG_NOSIGNAL",
+  "verified_short_return_cleanup": true,
+  "response_read": {
+    "wire_bytes_over_capacity": 34,
+    "plaintext_workspace_over_capacity": 14,
+    "record_workspace_over_capacity": 10,
+    "syscall": "x86_64 recvfrom",
+    "flags": 0
+  },
+  "cleanup_checker_sha256": "f99eb084d646e5f13c1e6ecf5ba0ac255338499c25dbc3ce65de11c32d7af915",
+  "response_record": {
+    "tag": 2,
+    "identifier": 0,
+    "max_status": 3,
+    "zero_padding": true,
+    "receipt_bytes": 32
+  },
+  "response_open": {
+    "compared_tag_bytes": 16,
+    "key_reset_bytes": 32,
+    "provider": "Snow CipherChaChaPoly",
+    "wrong_success_count": "assert_failed",
+    "decrypt_error": "wipe and refuse"
+  },
+  "hardware_frames": [
+    {
+      "receipt_digest": "55c5d0ee06bb84a22f12a0acbba9ea8a2ecd851531d50b3180bcb26a7b1a0b24",
+      "response_capacity": 61440,
+      "response_bytes": 61474,
+      "launch_id": "i-0db0389bf245d2b27-enc1a236c23611fd3c",
+      "offer_capacity": 16392,
+      "frame_length": 16425,
+      "header": "00004025"
+    },
+    {
+      "receipt_digest": "bdba87a79df9647f5b8dff160ec4f95170b96154d4cd69270044f5c81380cdab",
+      "response_capacity": 61440,
+      "response_bytes": 61474,
+      "launch_id": "i-0db0389bf245d2b27-enc1a236c551560b3e",
+      "offer_capacity": 16392,
+      "frame_length": 16425,
+      "header": "00004025"
+    }
+  ],
+  "session_replay_sha256": "2351fcd29028f76045ca6f8b16c7fc5535f2e435632935c8947fafe43307f861",
+  "cancellation": {
+    "phases": [
+      "request header",
+      "request ciphertext"
+    ],
+    "errno_range": [
+      1,
+      4095
+    ],
+    "retry_errno": 4,
+    "pre_call_mask": 8,
+    "interrupted_mask": 57,
+    "interrupted_value": 8,
+    "unwind_entry": "0x4fd150",
+    "forced_unwind_entry": "0x5683f0",
+    "stop_callback": "0x4fd010",
+    "frames_without_language_handler": 8,
+    "startup_cancellation_exits": [
+      "exit(0)",
+      "SYS_exit(0)"
+    ],
+    "empty_cleanup_list": [
+      "end of stack",
+      "saved stack reached",
+      "continue"
+    ]
+  },
+  "stop_checker_sha256": "996a592c3db8b72bf8ec1c2639e7fe4976b2243dcd99b60b2d140c9dae45dd66",
+  "unwind_decoder_sha256": "e44ffe487aa5c4a56bb93577d9b0d7ba51e833e6114ac161cfb321a44dcd73c0",
+  "controls": [
+    "body cap guard",
+    "request tag and identifier",
+    "seal operands",
+    "wire length",
+    "ciphertext write suffix",
+    "response wire allocation",
+    "response recvfrom operands",
+    "response open operands",
+    "response record tag",
+    "nonzero response padding",
+    "receipt writer operands",
+    "private record copy",
+    "authentication tag decision",
+    "decrypt count assertion",
+    "mark receive failed",
+    "startup cancellation registration",
+    "restored startup context",
+    "cancellation thread exit syscall",
+    "stop callback decision",
+    "longjmp operands",
+    "unexpected CIE or language handler",
+    "forced unwind arguments",
+    "pre-syscall cancellation",
+    "interrupted cancellation mask",
+    "mark thread exiting",
+    "interrupted error kind"
+  ],
+  "checker_sha256": "0fe158b73af62ef212443c9e074dc2706094d06bcf48c0c29934b1ad9e4d744b"
+}

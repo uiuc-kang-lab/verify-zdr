@@ -1,0 +1,75 @@
+{
+  "client_sha256": "e7cbdda0e9e49b1ea69fc3870120a805c5a7724cf0a953dd77f206f9fef10882",
+  "eif": {
+    "bytes": 1213878688,
+    "sha256": "ea227364f57883eb9ff1643767e140c4cb8e6b049844706b4f3caddd42ee3fcc"
+  },
+  "inputs_sha256": {
+    "proof/padded-arm64-eif/client-check.py": "0e4cc444f874310738836b6b6662f76c5a58cd28a2c53bc47483aee0fb7701e9",
+    "proof/padded-arm64-eif/deployment.json": "bf3f126ed47c4b8b4b079837f7a7412be3633614b52feda96abeb821701fded0",
+    "proof/padded-arm64-eif/evidence.json": "4f8c2613fc97d34a65ddf6206a4a48750000111ba3827fe486e0dd8b70bd91b7",
+    "proof/padded-arm64/evidence.json": "5e479bcdf726d388de851a4b79a927793e319e78e5e9b3ec584bcac09a4b0c54",
+    "proof/padded-joint-schedule/replay-evidence.json": "db20ba9b99a10bb27d39adc15f61655fffb81e7149b2bea93e09a262039a9357",
+    "tee/nitro/deploy/package.py": "773ad17f6eaa3042fd5a0201493698ee2cac374d2f8f4cd6624a57333e9a488a",
+    "tee/nitro/tests/fixtures/aws-attestation/att_doc_sample.bin": "c9f773ce17c720028abc33639bb4ba3e61077164bbfa410510e4b545d7d1ebfe",
+    "tee/release/gate.py": "34db87234b4c28abec57d82be71522690c62cefcd6849f9adfef9bb4ebd8e31f",
+    "tee/release/packaged_policy.py": "8f70c9d1f7bcd0f21034e14fbe634db6e46a8e5d3112474f06319fb5b3ec6853",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad"
+  },
+  "local_socket_streams": [
+    {
+      "client_sha256": "3752864c4251a62288f6c2e327f7a8e4eba4ad0c98dfcebf893e441d57f82626",
+      "payload_bytes": {
+        "challenge": 32,
+        "first": 48,
+        "offer": 1348,
+        "receipt": 32,
+        "request": 16421,
+        "response": 61470,
+        "second": 48
+      },
+      "service_sha256": "78e9e304de7dd361757588e808474c8c711b8518bb4f7876fedd4d686f875f6f",
+      "worker": 0
+    },
+    {
+      "client_sha256": "cd8616acc2113d65470ae3c69fa44da8152bd39709ab7cc975cf79c6a992109e",
+      "payload_bytes": {
+        "challenge": 32,
+        "first": 48,
+        "offer": 1348,
+        "receipt": 32,
+        "request": 16421,
+        "response": 61470,
+        "second": 48
+      },
+      "service_sha256": "ce803f9f55d6e1f8a327f064e008e0b1fefb18cd39f66a1658156d7145944c44",
+      "worker": 1
+    }
+  ],
+  "pcrs": {
+    "PCR0": "f530951aae7e080b3fbc7ace3f34a421c4cf70eaa0429cef22b5258b0027988fc1d672775c5c87cc9753112e2ab76948",
+    "PCR1": "1d0ae1aa74f89dcc8cc483ee769f0bf5afcedd41f18f158bdeb0b026ba362a9a1a1ac2d052380f697e76dde4f6b7efb7",
+    "PCR2": "ba3669be731a3b5efb5f02426fc7d65bd88b9966834c09d1104a4e524da46660d6d389d45de3305fef7796d721f74857"
+  },
+  "policy_bytes": 675,
+  "policy_sha256": "f4f155ced2f716b6e152ac9f78eea543d79c813768d1609a190c10d0b600e2b7",
+  "profile": "padded-v1",
+  "qemu_sha256": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+  "qemu_version": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "rejected": {
+    "stock_domain_same_document": {
+      "additional_client_bytes": 0,
+      "challenge_frame_bytes": 36,
+      "client_exit": 1,
+      "offer_sha256": "b0c87d7e5850e628a483ab37f44dbd243f6e42260d73c2cf6de2fa50fa046367",
+      "stdout_bytes": 0
+    },
+    "unbound_historical_aws_document": {
+      "additional_client_bytes": 0,
+      "challenge_frame_bytes": 36,
+      "client_exit": 1,
+      "offer_sha256": "ba45c3b505ab9d592e46d2727ef1001143e0c1e036477a2be49f1ca75337855e",
+      "stdout_bytes": 0
+    }
+  }
+}

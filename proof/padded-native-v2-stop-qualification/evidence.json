@@ -1,0 +1,48 @@
+{
+  "inputs_sha256": {
+    "proof/padded-native-v2-event-ingress/ingress.py": "cb0fd1d47eb5e949095ba496ec4514b41d3cf0271d9f0863ee8a226b72913fe1",
+    "proof/padded-native-v2-event-source/event_source.py": "85274a78dd85ea2396a0b397acbe8b71e658e9d4af4adeaed3c8cf1c082b49a0",
+    "proof/padded-native-v2-live-events/collector.py": "8a3bf7da3302788813e7d3267bf6fe56675af9c3c0d082e03fc1faeea35c150b",
+    "proof/padded-native-v2-live-events/linux.py": "d23b7f53fa13218666aeae9484273937479e87faa48cf27600ed8d008d6f90d2",
+    "proof/padded-native-v2-live-qualification/check.py": "745ce60533e1e3722c3c3e7bfb692c0646fb1dbb2865d8355666121f2a113995",
+    "proof/padded-native-v2-live-qualification/record.py": "5b8f6a50782bfbe040fdfddd93aca88dda091419ecc47dd02ea2e0394dbb3bf1",
+    "proof/padded-native-v2-qualification/check.py": "8bf53346cdec419149e094549b38bf3e2586f1eb6782f8897d940b98843884b9",
+    "proof/padded-native-v2-stop-capture/check.py": "7dba28b2e7cb2db83fc565ce3ca29ecfa86c1577db12a1c4983d4ab6af7ebd04",
+    "proof/padded-native-v2-stop-capture/record.py": "105e5172c287c01eedf795feda136eb3ebbd0cf828fdd466a465a675bdd91986",
+    "proof/padded-native-v2-stop-capture/verify.py": "5c7a07490985533e5abe935f4f3c614649c41c171922e229a30e45c2693aaf61",
+    "proof/padded-native-v2-stop-qualification/check.py": "39472d4e1be96cee2c65948550e15ba60af87c89f7dce70161dd20bce677b42e",
+    "proof/padded-native-v2-stop-qualification/qualify.py": "6d7c69f1973c14919956a7d8afa66e14780b14c4163e995dafdd548a4ffe5185",
+    "proof/padded-successor-nitro/replay_returns.py": "83c3b711995037cc489e2cc78e3036743dbb0573fec4f16ac8fdd7057a5a0f02",
+    "proof/padded-x86-nitro/image-evidence.json": "09cc0e9bb2123c8413ff9606318b5523f2299d94ae2c4e7a1625388f7228130a",
+    "proof/padded-x86-nitro/native-client-session-evidence.json": "2351fcd29028f76045ca6f8b16c7fc5535f2e435632935c8947fafe43307f861",
+    "proof/padded-x86-nitro/native-client-session/policy.json": "65b02e2fa311490b41abb3e931f6b88a3454d1811166a981450e6c617fc27012",
+    "proof/padded-x86-nitro/native-client-session/public-frames.bin": "8b21b1285f8e8a96aef2002d42b8ead1f363f1ab69c82102cf0699381e9a9e19",
+    "proof/padded-x86-nitro/native-client-session/socket-returns.json": "bc56dcc47f54424da7b1f21797f6d148b5b7527da58e094e57f99ebc6b1a81b9",
+    "proof/padded-x86-nitro/nitro-client-x86.xz": "cc049027d3b2ebbadce6f475382e5c89a2b39326d9b8c89452ee3eae735e5c1d",
+    "tee/release/gate.py": "34db87234b4c28abec57d82be71522690c62cefcd6849f9adfef9bb4ebd8e31f",
+    "tee/release/observer_tcp_returns.py": "578ef543edd05ee16cb2959a6e81fabcb74cf668940b0f35ff27e0c3f781525f",
+    "tee/release/padded_qualification.py": "f17394a5691d2d9dd603c723343b01f619a2be071c295b9de42a0b68145aa1ad",
+    "tee/release/qualify_offer.py": "302e26c53eced75e7321f398c6ad4b8dbba950e0a8b04ed15f4b591d4876aae1",
+    "tee/release/qualify_witnessed_session.py": "15673ea9b2566783439dbf6f6cd3e5379059df1cdf359a5b22afb7a2b296c98c",
+    "tee/release/run_padded_v2.py": "2afac37621d0d840aee2cbd4bcb649077949d0e39e74a0fa6f240bf8f6394fd0"
+  },
+  "live_x86_witness": false,
+  "qualified_fixture_cuts": [
+    "before full challenge",
+    "pending response send",
+    "same response send returned"
+  ],
+  "rejected": [
+    "revised stop sample under old signature",
+    "journal re-encoding under old signature",
+    "pending signature reused after return",
+    "wrong observer SPKI",
+    "crossed address",
+    "crossed launch",
+    "omitted reached challenge",
+    "same signer",
+    "wrong policy signature",
+    "protected receipt overwrite"
+  ],
+  "uses_real_ephemeral_operator_and_observer_signatures": true
+}

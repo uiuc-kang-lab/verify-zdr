@@ -1,0 +1,751 @@
+{
+  "parents_sha256": {
+    "proof/application-issuance-refinement/evidence.json": "10aa203777f671ec8335ce6514e5ae936338d3eebdd87de08aa6e27f8574dc0a",
+    "proof/nsm-failed-issuance/evidence.json": "cd9e4f9941085fe77b1136f868cdd1d4f9003e7aa18b7ac669f01a425253c4b0",
+    "proof/nsm-issuer/request-evidence.json": "a7098e7532d2c25354bc7ad78078b98a7d891a9074d38fc8ec65c2233c4663cd",
+    "proof/nsm-issuer/response-interval-evidence.json": "70b0ad46804413d9e547e79a0180bdc45a6d543246f1263f12b0768b232a4256"
+  },
+  "profiles": {
+    "framed": {
+      "caller": {
+        "absent_offer_store": "0xb0e7c4",
+        "call": "0xb0e77c",
+        "callee": "0xb139a4",
+        "cleanup_entry": "0xb0d83c",
+        "code_sha256": "ee0aead278625f441160c0613f2c38f6ee3cfa556821a60bf75a62b10b3f1366",
+        "continuation": "0xb0e780",
+        "steps": 12
+      },
+      "direct_decoder_guest": {
+        "BufferTooSmall": {
+          "cortex-a72": {
+            "decoded_error_code": 6,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 6,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "EmptyIovec": {
+          "cortex-a72": {
+            "decoded_error_code": null,
+            "serde_tag": "0xffffffffffffffff"
+          },
+          "max": {
+            "decoded_error_code": null,
+            "serde_tag": "0xffffffffffffffff"
+          }
+        },
+        "InputTooLarge": {
+          "cortex-a72": {
+            "decoded_error_code": 7,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 7,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InternalError": {
+          "cortex-a72": {
+            "decoded_error_code": 8,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 8,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidArgument": {
+          "cortex-a72": {
+            "decoded_error_code": 1,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 1,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidIndex": {
+          "cortex-a72": {
+            "decoded_error_code": 2,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 2,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidOperation": {
+          "cortex-a72": {
+            "decoded_error_code": 5,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 5,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidResponse": {
+          "cortex-a72": {
+            "decoded_error_code": 3,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 3,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "ReadOnlyIndex": {
+          "cortex-a72": {
+            "decoded_error_code": 4,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 4,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "Success": {
+          "cortex-a72": {
+            "decoded_error_code": 0,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 0,
+            "serde_tag": "0x8000000000000007"
+          }
+        }
+      },
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "native_post_syscall": {
+        "BufferTooSmall": {
+          "code": 6,
+          "obligations": 892,
+          "payload_hex": "a1654572726f726e427566666572546f6f536d616c6c",
+          "poison": 1,
+          "received_bytes": 22,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 22,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 628,
+          "trace_sha256": "ccc959adf7595ec8c0a061da919ea78b94e6ab5d5f8d660c6a42c2fb15d548d5"
+        },
+        "EmptyIovec": {
+          "code": 8,
+          "obligations": 231,
+          "payload_hex": "",
+          "poison": 1,
+          "received_bytes": 0,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 0,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "DecodeError",
+          "solver_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          },
+          "steps": 142,
+          "trace_sha256": "de66e6b6afdb3439679f869594417f2041b996b13e7e00882c2c66660aca78f4"
+        },
+        "InputTooLarge": {
+          "code": 7,
+          "obligations": 911,
+          "payload_hex": "a1654572726f726d496e707574546f6f4c61726765",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 642,
+          "trace_sha256": "6a99416c0fb86c4f6d786c3c667bf734b7ca4c874bb410dc5c809e55683c06cc"
+        },
+        "InternalError": {
+          "code": 8,
+          "obligations": 928,
+          "payload_hex": "a1654572726f726d496e7465726e616c4572726f72",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 657,
+          "trace_sha256": "cf3e46bddfe750dd789e054c266a739c0e15fd955415eb1d2e44262aea89bdc4"
+        },
+        "InvalidArgument": {
+          "code": 1,
+          "obligations": 902,
+          "payload_hex": "a1654572726f726f496e76616c6964417267756d656e74",
+          "poison": 1,
+          "received_bytes": 23,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 23,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 635,
+          "trace_sha256": "64b3721f382a5af65ae63bbfdef84fca1dc84aef4178112a2fd90836ba6eb07c"
+        },
+        "InvalidIndex": {
+          "code": 2,
+          "obligations": 882,
+          "payload_hex": "a1654572726f726c496e76616c6964496e646578",
+          "poison": 1,
+          "received_bytes": 20,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 20,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 618,
+          "trace_sha256": "47ea3d88c405f715148363db6dec5e097e72572223f262f7c2ed8f501b36fb85"
+        },
+        "InvalidOperation": {
+          "code": 5,
+          "obligations": 826,
+          "payload_hex": "a1654572726f7270496e76616c69644f7065726174696f6e",
+          "poison": 1,
+          "received_bytes": 24,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 24,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 572,
+          "trace_sha256": "2d5b175aa59f24ef02b1e1bd08d171ab6b6a91fd650121adaa89f930d464ed1b"
+        },
+        "InvalidResponse": {
+          "code": 3,
+          "obligations": 919,
+          "payload_hex": "a1654572726f726f496e76616c6964526573706f6e7365",
+          "poison": 1,
+          "received_bytes": 23,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 23,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 650,
+          "trace_sha256": "beb6c6dd38f18f55eae0672eca9213181955124cb00410f2c391eb31fbabfcf2"
+        },
+        "ReadOnlyIndex": {
+          "code": 4,
+          "obligations": 894,
+          "payload_hex": "a1654572726f726d526561644f6e6c79496e646578",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 627,
+          "trace_sha256": "343a0282748a3c14d9b543de3a4c156a3bd5b85f255ab6df34eb1a588ac245f6"
+        },
+        "Success": {
+          "code": 0,
+          "obligations": 844,
+          "payload_hex": "a1654572726f726753756363657373",
+          "poison": 1,
+          "received_bytes": 15,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 15,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 587,
+          "trace_sha256": "9de7e8513146fd66581f1f88249448588bc87f62c8cb4ea2d82025449b7db9e4"
+        }
+      },
+      "request_prefix": {
+        "executed_code_sha256": "cdaed1c68cd15fa38a9b00c018ad706ba21201d9aa64ad62414e2f96ca34098a",
+        "instructions": 1565,
+        "trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e"
+      }
+    },
+    "original": {
+      "caller": {
+        "absent_offer_store": "0xb0e7c4",
+        "call": "0xb0e77c",
+        "callee": "0xb139a4",
+        "cleanup_entry": "0xb0d83c",
+        "code_sha256": "ee0aead278625f441160c0613f2c38f6ee3cfa556821a60bf75a62b10b3f1366",
+        "continuation": "0xb0e780",
+        "steps": 12
+      },
+      "direct_decoder_guest": {
+        "BufferTooSmall": {
+          "cortex-a72": {
+            "decoded_error_code": 6,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 6,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "EmptyIovec": {
+          "cortex-a72": {
+            "decoded_error_code": null,
+            "serde_tag": "0xffffffffffffffff"
+          },
+          "max": {
+            "decoded_error_code": null,
+            "serde_tag": "0xffffffffffffffff"
+          }
+        },
+        "InputTooLarge": {
+          "cortex-a72": {
+            "decoded_error_code": 7,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 7,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InternalError": {
+          "cortex-a72": {
+            "decoded_error_code": 8,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 8,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidArgument": {
+          "cortex-a72": {
+            "decoded_error_code": 1,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 1,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidIndex": {
+          "cortex-a72": {
+            "decoded_error_code": 2,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 2,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidOperation": {
+          "cortex-a72": {
+            "decoded_error_code": 5,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 5,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "InvalidResponse": {
+          "cortex-a72": {
+            "decoded_error_code": 3,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 3,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "ReadOnlyIndex": {
+          "cortex-a72": {
+            "decoded_error_code": 4,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 4,
+            "serde_tag": "0x8000000000000007"
+          }
+        },
+        "Success": {
+          "cortex-a72": {
+            "decoded_error_code": 0,
+            "serde_tag": "0x8000000000000007"
+          },
+          "max": {
+            "decoded_error_code": 0,
+            "serde_tag": "0x8000000000000007"
+          }
+        }
+      },
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "native_post_syscall": {
+        "BufferTooSmall": {
+          "code": 6,
+          "obligations": 892,
+          "payload_hex": "a1654572726f726e427566666572546f6f536d616c6c",
+          "poison": 1,
+          "received_bytes": 22,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 22,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 628,
+          "trace_sha256": "ccc959adf7595ec8c0a061da919ea78b94e6ab5d5f8d660c6a42c2fb15d548d5"
+        },
+        "EmptyIovec": {
+          "code": 8,
+          "obligations": 231,
+          "payload_hex": "",
+          "poison": 1,
+          "received_bytes": 0,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 0,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "DecodeError",
+          "solver_batches": {
+            "Bitwuzla": 3,
+            "Z3": 3
+          },
+          "steps": 142,
+          "trace_sha256": "de66e6b6afdb3439679f869594417f2041b996b13e7e00882c2c66660aca78f4"
+        },
+        "InputTooLarge": {
+          "code": 7,
+          "obligations": 911,
+          "payload_hex": "a1654572726f726d496e707574546f6f4c61726765",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 642,
+          "trace_sha256": "6a99416c0fb86c4f6d786c3c667bf734b7ca4c874bb410dc5c809e55683c06cc"
+        },
+        "InternalError": {
+          "code": 8,
+          "obligations": 928,
+          "payload_hex": "a1654572726f726d496e7465726e616c4572726f72",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 657,
+          "trace_sha256": "cf3e46bddfe750dd789e054c266a739c0e15fd955415eb1d2e44262aea89bdc4"
+        },
+        "InvalidArgument": {
+          "code": 1,
+          "obligations": 902,
+          "payload_hex": "a1654572726f726f496e76616c6964417267756d656e74",
+          "poison": 1,
+          "received_bytes": 23,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 23,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 635,
+          "trace_sha256": "64b3721f382a5af65ae63bbfdef84fca1dc84aef4178112a2fd90836ba6eb07c"
+        },
+        "InvalidIndex": {
+          "code": 2,
+          "obligations": 882,
+          "payload_hex": "a1654572726f726c496e76616c6964496e646578",
+          "poison": 1,
+          "received_bytes": 20,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 20,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 618,
+          "trace_sha256": "47ea3d88c405f715148363db6dec5e097e72572223f262f7c2ed8f501b36fb85"
+        },
+        "InvalidOperation": {
+          "code": 5,
+          "obligations": 826,
+          "payload_hex": "a1654572726f7270496e76616c69644f7065726174696f6e",
+          "poison": 1,
+          "received_bytes": 24,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 24,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 572,
+          "trace_sha256": "2d5b175aa59f24ef02b1e1bd08d171ab6b6a91fd650121adaa89f930d464ed1b"
+        },
+        "InvalidResponse": {
+          "code": 3,
+          "obligations": 919,
+          "payload_hex": "a1654572726f726f496e76616c6964526573706f6e7365",
+          "poison": 1,
+          "received_bytes": 23,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 23,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 10,
+            "Z3": 10
+          },
+          "steps": 650,
+          "trace_sha256": "beb6c6dd38f18f55eae0672eca9213181955124cb00410f2c391eb31fbabfcf2"
+        },
+        "ReadOnlyIndex": {
+          "code": 4,
+          "obligations": 894,
+          "payload_hex": "a1654572726f726d526561644f6e6c79496e646578",
+          "poison": 1,
+          "received_bytes": 21,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 21,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 627,
+          "trace_sha256": "343a0282748a3c14d9b543de3a4c156a3bd5b85f255ab6df34eb1a588ac245f6"
+        },
+        "Success": {
+          "code": 0,
+          "obligations": 844,
+          "payload_hex": "a1654572726f726753756363657373",
+          "poison": 1,
+          "received_bytes": 15,
+          "released_allocations": [
+            12288,
+            128
+          ],
+          "response_load_bytes": 15,
+          "response_wipes": 2,
+          "return_error": 19,
+          "serde": "Error",
+          "solver_batches": {
+            "Bitwuzla": 9,
+            "Z3": 9
+          },
+          "steps": 587,
+          "trace_sha256": "9de7e8513146fd66581f1f88249448588bc87f62c8cb4ea2d82025449b7db9e4"
+        }
+      },
+      "request_prefix": {
+        "executed_code_sha256": "cdaed1c68cd15fa38a9b00c018ad706ba21201d9aa64ad62414e2f96ca34098a",
+        "instructions": 1565,
+        "trace_sha256": "4ed373c5ee79dc1974e431be4dec3f93beac4b415e244bbd8412bece7c273e3e"
+      }
+    }
+  },
+  "projection": {
+    "clear_poison_in_future": "rejected at proof obligation",
+    "empty_success_vec_is_absent": "rejected at proof obligation",
+    "positive": 10,
+    "withhold_completed_error": "rejected at proof obligation"
+  },
+  "schema": "nsm_returned_response_v1",
+  "scope": {
+    "device_error_variants": 9,
+    "direct_guest": "original Deserialize entry under fixture slice state only; two emulated CPUs; no syscall or device reply supplied by QEMU",
+    "empty_attestation_document": "Malformed",
+    "external": [
+      "separate setup grant and matched binding",
+      "kernel response law",
+      "attestation root or signature",
+      "successful allocator and readable disjoint memory",
+      "other encodings and response types"
+    ],
+    "ignored_backing_bytes": "never read before wipe",
+    "kernel_status": 0,
+    "pending": "authorization-only prefix",
+    "public_after_separate_grant": "Missing",
+    "public_caller_absent_store": "0xb0e7c4",
+    "public_issuer_ret": "0xb13adc",
+    "request_svc": "0xb891ac",
+    "serde_entry": "0xb33ff8",
+    "symbolic_execution": "complete original request and status-zero continuation to issuer RET; separate caller slice to cleanup entry",
+    "zero_length_iovec": true
+  },
+  "semantic_controls": {
+    "device_error_name_decodes_to_wrong_code": "rejected at serde subcode",
+    "drop_typed_error_discriminant": "rejected at driver error discriminant",
+    "empty_decoder_failure_fallback_is_wrong": "rejected at driver error code"
+  },
+  "source_inputs_sha256": {
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "proof/application-issuance-refinement/refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/public_context_bootstrap.rs": "387890af47c3c7458b8518e4b73812319554b6bc77a6e45beb3dcc80959f6076",
+    "proof/nsm-failed-issuance/check.py": "07bc5026a569367611ab1d51b2ecf13a5ce5f362c7d24dbb4608756c585b8cba",
+    "proof/nsm-failed-issuance/failure.py": "a2d514fecf86c130bf8cce7a7b69fa5ee32b56220aa371cf1b077d8b67f37885",
+    "proof/nsm-failed-issuance/prefix.rs": "7cce45a03d4e3d873c82fea6b656a59f33245730669a000a0926e638498705c8",
+    "proof/nsm-failed-issuance/projection.py": "1660394a20d3b99e2163dcb9d21b77e4233d047dfe1f5821c48efefa93343af0",
+    "proof/nsm-issuer/layout.json": "58273d101b57fef5fbb8c04321f9640cc80c1a649e5c146ac62a61fceedd3a8a",
+    "proof/nsm-issuer/request-requirements.txt": "b426015f505f94865b11ce9219fdee740e29fa44e1252c7c5d3af951188799d4",
+    "proof/nsm-issuer/request_execution.py": "17130257859bdaba16ca0e5f6ed083c1616eb95bd55cedc25b7c8d44eb4c380f",
+    "proof/nsm-issuer/response_execution.py": "267f2c5fdb502a7baa140625e74edd3615de0712f3f9aacab108765aa2c440bd",
+    "proof/nsm-issuer/response_fixture.S": "ca71163397b5b05beeee6faa3268ce80851f60240b0409f3227ebdb4508d4b7b",
+    "proof/nsm-issuer/response_loops.py": "55fc14fd7b2664ce394ebbe6755cec0488d14c087de0c4f7780119bc9105cd73",
+    "proof/nsm-issuer/wire-layout.json": "293e8a6c4114557ced6ad54f34e4137ec93e0aa538c1c340f40ca27ab4162a22",
+    "proof/nsm-issuer/wire_vectors.py": "e9e4938033d34822d1361ee6e42f8086f437f9253db13b597b8032321a7d2018",
+    "proof/nsm-returned-response/README.md": "5784cd1498660b4448e55c403a023b85c59fb60219427b66c6a1dd22c3a62e78",
+    "proof/nsm-returned-response/check.py": "55d2d015cc66e36edb10a037356159772d4d29a8dda2cd192692678f0f8eaf82",
+    "proof/nsm-returned-response/decoder.S": "6276ab5bd64eac8ff3d299eede5148ece0a0d8839ea65274b1f64c21092cce29",
+    "proof/nsm-returned-response/disclosure.rs": "cea631247298b327b47a0672e1553c204841859b37d1f330aceb06a800410342",
+    "proof/nsm-returned-response/guest_cases.py": "df728f35aabe9cd54ecb21d3bd41a0dbde0256ef52956c0fc167bb6cd5f58a27",
+    "proof/nsm-returned-response/ideal.py": "86d2a8d5da0d2e611af3f517ead7b41e26141816f5e19de819f77c553de465b7",
+    "proof/nsm-returned-response/returned.py": "c44baff31a7f3a984cf54f607e020fae9c4b7154dd86140e5e71adea3b4cd5f8",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b",
+    "tee/boundary/src/server.rs": "8f33271766e8d276dfb1dd6a23350ec97b37bac5bd7c72523957e1a19b89d821",
+    "tee/nitro/src/nsm.rs": "b957faa25426cef6824d8b4e8ca6e4c6835376bb4235e206cde1c096b637d931",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/api/mod.rs": "f189980f7c858bb6db294f631da86bb8fbabf2473bcb140af362ba0066e989a0",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src/driver/mod.rs": "5ae78019f309b0ca7c1472d12f21943271a6caad91f5e8ddc8e4c4e40dcdbaa6"
+  },
+  "tools": {
+    "guest_sha256": {
+      "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+      "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+      "rust-lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba"
+    },
+    "solvers": [
+      "Z3",
+      "Bitwuzla"
+    ],
+    "triton": "1.0.0rc4",
+    "verus": "0.2026.11.22.1ce6a59"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/causal_coin_tree.rs": "01d8d73b282fb49bf926b9fa3fbcceb04d6c3e34eaf9abcf1a4abca78583f880",
+    "proof/ideal-attestation/causal_round_loss.rs": "efe910ef11ae215cba8653cae71f300b44c1ad2dcc55dd31b0b3eff38005741d",
+    "proof/ideal-attestation/causal_trial_sampling.rs": "a1e0a65203350ba457af18440c6b69380941d04849be8ee4d78c317750863573",
+    "proof/ideal-attestation/check_causal_round_loss.py": "cbfd6120200c43171ff8fa233061ca981914dd4d4c42965beed89da710a7cdf2",
+    "proof/ideal-attestation/check_causal_trial_sampling.py": "72b671f03b3b4e7d30cf9ad04ff1aea2b257119e8876b2664d241d45b6b7a20f",
+    "proof/ideal-attestation/check_header_deadline_mass.py": "549914ff655a854b193503b8a55f7361aeac9c089bfb00b369fad4898f2a3125",
+    "proof/ideal-attestation/check_header_round_loss.py": "522fc3dee3c7723e25a996b5313c71d966a635ad808d2ca963ce9c193709d02b",
+    "proof/ideal-attestation/header_deadline_mass.rs": "39298ba1dff4f0d1476cbaf24a06cb452441351bd9faded6710a028071804be5",
+    "proof/ideal-attestation/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a",
+    "proof/ideal-attestation/header_round_loss_vectors.rs": "c7ef107921a2e611dd1c73306e672a56b0c0cba2ca5bbc3c72e5fe435fe88ded",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_game.rs": "60ec8a89d22c661f51bbe2780ccd7407d927b7b5cb60a6a237b8152a044c2b89",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/public_response_header.rs": "c20a3691108a0f6fb3c0872d4cce7c9451760d9754e61b77c4e252f3915f7a1d",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "ordinary_frame_vector": "8 continuation blocks after matching first write: 2 header misses + 2 residual = 4 public first differences; 2 private first differences",
+  "parents_sha256": {
+    "proof/ideal-attestation/causal_round_loss_evidence.json": "8b93ac659a2e47086f1ee4ee06d49e99a05a98a6bccfe6a2e61938ca5da967b2",
+    "proof/ideal-attestation/header_deadline_mass_evidence.json": "c5c8e08bf70b90b29f4f8b2d367091eb236b99c34b4687326ec396f354ea761f"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "semantic_controls": {
+    "double_count_private_replies": {
+      "diagnostic": "assertion failed",
+      "function": "decompose"
+    },
+    "drop_source_progress": {
+      "diagnostic": "precondition not satisfied",
+      "function": "acknowledged"
+    },
+    "ignore_matching_header_feedback": {
+      "diagnostic": "assertion failed",
+      "function": "decompose"
+    },
+    "ignore_other_public_transfer": {
+      "diagnostic": "assertion failed",
+      "function": "decompose"
+    },
+    "inflate_fair_row_weight": {
+      "diagnostic": "assertion failed",
+      "function": "selected_count"
+    },
+    "lose_public_address": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "acknowledged"
+    },
+    "omit_residual_mass": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "profile_budget"
+    },
+    "read_a_different_continuation": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "observed"
+    },
+    "refuse_all_profiles": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "commit"
+    },
+    "stop_before_second_command": {
+      "diagnostic": "assertion failed",
+      "function": "reached_second"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_joined_article": 198,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

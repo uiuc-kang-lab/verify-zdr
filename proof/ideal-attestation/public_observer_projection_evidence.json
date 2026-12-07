@@ -1,0 +1,97 @@
+{
+  "captured_fixture": {
+    "end_reasons": [
+      "Limit",
+      "Terminal",
+      "Terminal",
+      "Policy",
+      "Limit"
+    ],
+    "extra_checks": [
+      "zero capacity epoch refusal",
+      "empty batch",
+      "existing suffix consumes the same retained driver and port"
+    ],
+    "fixture_sha256": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82",
+    "label_codec": "u16-be",
+    "positive_full_public_atoms": 4,
+    "schema_version": 1,
+    "total_weight": 7,
+    "weighted_occurrences": [
+      3,
+      2,
+      1,
+      1,
+      0
+    ]
+  },
+  "finite_examples": {
+    "all_stop_summary_tests_gap": "0",
+    "denial_last_order_count": 3,
+    "denial_last_packet_count": 1,
+    "denied_tickets": [
+      2,
+      1
+    ],
+    "fixture_sha256": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82",
+    "rich_gap": "1/7",
+    "silence_last_order_count": 5,
+    "silence_last_packet_count": 2,
+    "silent_tickets": [
+      1,
+      2
+    ],
+    "stop_label": "0002",
+    "suffix_feedback_actions": [
+      false,
+      true
+    ],
+    "weight_per_arm": 7
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_public_observer_projection.py": "1cf3242a762117cb37d34234ddee3ef2378cd129173daf36c42784130268f7c8",
+    "proof/ideal-attestation/check_recorded_setup_export.py": "fe92fe0141ee621499d025acd174404f95b72a1ed2751fcfb84a795a5cbe9b81",
+    "proof/ideal-attestation/public_observer_projection.md": "057953871bdbc1e4e98db8c06e66bda90943484b4a3041b67e02a0d35250ef87",
+    "proof/ideal-attestation/public_observer_projection.rs": "7724ac5534339fbadaecc16f3a2b9714a6b8da0ffa15dd5124fbab217a1380af",
+    "proof/ideal-attestation/public_observer_projection_capture.rs": "d0b85a5d80e3b0745f11e1c010d3ef65aed65eb26f47965ed2b17f77649360d2",
+    "proof/ideal-attestation/public_observer_projection_vectors.py": "bcdd9baa98d001919b43bf84631ccfa0b9ae0dbaffae5f91cb534e6b66d9cbeb",
+    "proof/ideal-attestation/recorded_setup_export_samples.json": "a69a8004cfec79ad014d5e1c25fb871387cb8c8e192d0071794e091438476a82"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/measured_application_evidence.json": "54cca1ff1cc4e1bf0df492a2b73a3396bda79c7e89c8c34373074109885f7f6e",
+    "proof/ideal-attestation/recorded_setup_export_evidence.json": "55a0b83f193db5d922f24024a9052edd2fe0f876032be13ff8d8e2ea8f14240f"
+  },
+  "semantic_controls": {
+    "accept_unrelated_setup_law": "assertion failed",
+    "allow_future_hidden_seed": "postcondition not satisfied",
+    "assume_terminal_end": "postcondition not satisfied",
+    "discard_actual_suffix": "postcondition not satisfied",
+    "drop_environment_feedback": "assertion failed",
+    "drop_host_signal": "assertion failed",
+    "equate_rich_tests": "postcondition not satisfied",
+    "omit_current_coin_prefix": "assertion failed",
+    "prepend_later_attempt": "postcondition not satisfied",
+    "publish_stop_summary_early": "postcondition not satisfied",
+    "skip_common_handoff": "postcondition not satisfied",
+    "waive_reverse_rich_bound": "postcondition not satisfied"
+  },
+  "staged_entry_sha256": "18c75a3a085764fc52cbe26a619322eca66051b48ea583a863fbe60046caae4f",
+  "staged_query_driver_sha256": "0c011bf6816e0bc22371a96b00582e43371b0302ce52aeb6720038d464258e1a",
+  "strict_addressed_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_extended_query_driver": 53,
+  "strict_joined_article": 795,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

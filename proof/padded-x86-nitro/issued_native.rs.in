@@ -1,0 +1,155 @@
+
+use response_dispatch::pending_writer::packet_response::{Route, issued_receiver::{self, Offered}};
+
+struct Stream;
+impl confined_boundary::effects::Io for Stream {
+    fn read_exact(&mut self,_:&mut[u8])->bool { panic!("unexpected stream read") }
+    fn write_all(&mut self,_:&[u8])->bool { panic!("unexpected stream write") }
+    fn flush(&mut self)->bool { panic!("unexpected stream flush") }
+}
+
+use issued_receiver::request_gate as gate;
+use std::sync::atomic::{AtomicUsize,Ordering};
+static APP_SEALS:AtomicUsize=AtomicUsize::new(0);
+static APP_OPENS:AtomicUsize=AtomicUsize::new(0);
+fn counts()->(usize,usize){(APP_OPENS.load(Ordering::Relaxed),APP_SEALS.load(Ordering::Relaxed))}
+
+struct Digest;
+impl confined_boundary::effects::Hash for Digest {
+    fn sha256(bytes:&[u8])->[u8;32]{hash(bytes)}
+}
+struct Receipt(Vec<u8>);
+impl confined_boundary::effects::Io for Receipt {
+    fn read_exact(&mut self,_:&mut[u8])->bool { panic!("unexpected receipt read") }
+    fn write_all(&mut self,bytes:&[u8])->bool {self.0.extend_from_slice(bytes);true}
+    fn flush(&mut self)->bool {true}
+}
+
+#[derive(Clone,Copy,PartialEq)]
+enum Case { Valid, Cut, BadHeader, BadTag, Stopped }
+
+fn gated(issuer:&mut Issuer,nonce:&[u8;32],deployment:&[[u8;32];4],route:Route,case:Case){
+    let expected=policy::Policy{platform:b"local",measurement:b"fixture",deployment};
+    let before=counts();
+    let pair=gate::connect(issuer,&mut Fixture{accept:true},expected,nonce,deployment,route,Stream).unwrap();
+    assert_eq!(counts(),before);
+    if case==Case::Stopped {return;}
+    let mut wire=vec![0u8;gate::REQUEST_FRAME];
+    let (mut waiting,peer)=if case==Case::Valid {
+        gate::reference_request(pair,&mut wire)
+    } else {
+        gate::send(pair,&[0u8;8],b"ZNR1\0\0\0\x01hello",&mut wire)
+    }.unwrap();
+    assert_eq!(counts(),(before.0,before.1+1));
+    let inbound=Route{src_cid:route.dst_cid,src_port:route.dst_port,dst_cid:route.src_cid,dst_port:route.src_port};
+    if case==Case::BadHeader {wire[2]^=1;}
+    if case==Case::BadTag {*wire.last_mut().unwrap()^=1;}
+    assert_eq!(waiting.receive(route,true,&wire),0);
+    assert_eq!(waiting.receive(inbound,false,&wire),0);
+    assert_eq!(waiting.receive(inbound,true,&wire[..3]),3);
+    if case==Case::Cut {wire.pop();} else {wire.extend_from_slice(b"next");}
+    let n=waiting.receive(inbound,true,&wire[3..]);
+    assert_eq!(n,if case==Case::Cut{gate::REQUEST_FRAME-4}else{gate::REQUEST_FRAME-3});
+    let start=counts();
+    let response=waiting.decide(1).response;
+    let opens=usize::from(matches!(case,Case::Valid|Case::BadTag));
+    let seals=usize::from(case==Case::Valid);
+    assert_eq!(counts(),(start.0+opens,start.1+seals));
+    assert_eq!(response.is_some(),case==Case::Valid);
+    if let Some(mut receiver)=response {
+        let mut frame=receiver.packet(route,true,9).unwrap();
+        frame.extend(receiver.packet(route,true,61474-9).unwrap());
+        let mut receipt=Receipt(Vec::new());
+        let mut scratch=vec![0x55;61454];
+        let mut dest=vec![0x55;61450];
+        assert_eq!(peer.deliver::<_,Digest>(&mut receipt,&frame,&mut scratch,&mut dest),Some((0,10)));
+        assert!(scratch.iter().all(|b|*b==0));
+        assert_eq!(dest[0],2);
+        assert!(dest[1..].iter().all(|b|*b==0));
+        assert_eq!(&receipt.0[..4],32u32.to_be_bytes().as_slice());
+        assert_eq!(&receipt.0[4..],hash(&frame[4..]));
+    }
+}
+
+fn invalid_padding(issuer:&mut Issuer,nonce:&[u8;32],deployment:&[[u8;32];4],route:Route){
+    let mut offered=Offered::issue(issuer,nonce,deployment,route,Stream).unwrap();
+    let header=offered.offer_packet(route,true,4).unwrap();
+    let n=u32::from_be_bytes(header.try_into().unwrap()) as usize;
+    let body=offered.offer_packet(route,true,n).unwrap();
+    let offer=offer::decode(&body).unwrap();
+    let binding=hash(&preimage::binding(nonce,&offer.key,&hash(&preimage::deployment(deployment))));
+    assert_eq!(offer.evidence,binding);
+    let mut first=[0u8;48];
+    let peer=handshake::initiate(nk::Handshake::initiator(engine(),&offer.key,&binding),&mut first).unwrap();
+    let mut second=[0u8;48];
+    let mut waiting=gate::Waiting::answer(offered,&first,&mut second).unwrap();
+    let reply=waiting.handshake_packet(route,true,52).unwrap();
+    let mut client=handshake::finish_client(peer,&reply[4..]).unwrap();
+    let mut plain=vec![0;gate::REQUEST_PLAIN];
+    plain[..5].copy_from_slice(&[0,0,0,9,1]);
+    *plain.last_mut().unwrap()=1;
+    let mut wire=vec![0;gate::REQUEST_FRAME];
+    wire[..4].copy_from_slice(&16421u32.to_be_bytes());
+    assert_eq!(client.seal_once(&plain,&mut wire[4..]).ok(),Some(16421));
+    let inbound=Route{src_cid:route.dst_cid,src_port:route.dst_port,dst_cid:route.src_cid,dst_port:route.src_port};
+    assert_eq!(waiting.receive(inbound,true,&wire),wire.len());
+    let start=counts();
+    assert!(waiting.decide(1).response.is_none());
+    assert_eq!(counts(),(start.0+1,start.1));
+}
+
+fn main() {
+    let nonce = [9u8;32];
+    let mut deployment = [[7u8;32];4];
+    deployment[3] = hash(&preimage::configuration(16392,61440));
+    let policy = || policy::Policy { platform:b"local", measurement:b"fixture", deployment:&deployment };
+    let route = Route { src_cid:20, src_port:5000, dst_cid:3, dst_port:12345 };
+    let mut issuer = Issuer { generated:0 };
+    for accept in [false,true] {
+        let joined = issued_receiver::connect(&mut issuer,&mut Fixture{accept},policy(),&nonce,&deployment,1,route,Stream);
+        assert_eq!(joined.is_some(),accept);
+    }
+
+    for corrupt in [false,true] {
+        let mut offered = Offered::issue(&mut issuer,&nonce,&deployment,route,Stream).unwrap();
+        let header = offered.offer_packet(route,true,4).unwrap();
+        let length = u32::from_be_bytes(header.try_into().unwrap()) as usize;
+        let body = offered.offer_packet(route,true,length).unwrap();
+        let parsed = offer::decode(&body).unwrap();
+        let binding = hash(&preimage::binding(&nonce,&parsed.key,&hash(&preimage::deployment(&deployment))));
+        assert_eq!(parsed.evidence,binding);
+
+        let mut first = [0u8;48];
+        let peer = handshake::initiate(nk::Handshake::initiator(engine(),&parsed.key,&binding),&mut first).unwrap();
+        let mut second = [0u8;48];
+        let mut receiver = offered.finish(1,&first,&mut second).unwrap();
+        let wrong_route = Route { dst_port:route.dst_port+1,..route };
+        assert!(receiver.packet(wrong_route,true,1).is_none());
+        assert!(receiver.packet(route,false,1).is_none());
+        let mut wire = receiver.packet(route,true,55).unwrap();
+        assert_eq!(&wire[..4],48u32.to_be_bytes().as_slice());
+        assert_eq!(&wire[4..52],second);
+        let mut client = handshake::finish_client(peer,&wire[4..52]).unwrap();
+        wire.extend(receiver.packet(route,true,61474-3).unwrap());
+        assert!(receiver.packet(route,true,1).is_none());
+        assert_eq!(&wire[52..56],61470u32.to_be_bytes().as_slice());
+        let mut plain = vec![0x55;61454];
+        if corrupt {
+            wire[56] ^= 1;
+            assert!(client.open_once(&wire[56..],&mut plain).is_err());
+            assert!(plain.iter().all(|b| *b == 0));
+        } else {
+            assert_eq!(client.open_once(&wire[56..],&mut plain).ok(),Some(61454));
+            let mut expected = vec![0;61454];
+            expected[..5].copy_from_slice(&[0,0,0,10,2]);
+            assert_eq!(plain,expected);
+        }
+    }
+    assert_eq!(issuer.generated,4);
+    for case in [Case::Stopped,Case::Cut,Case::BadHeader,Case::BadTag,Case::Valid] {
+        gated(&mut issuer,&nonce,&deployment,route,case);
+    }
+    invalid_padding(&mut issuer,&nonce,&deployment,route);
+    assert_eq!(issuer.generated,10);
+    println!("refusal and approval checked; crossed into response by 3 bytes; authenticated 61454 padded plaintext bytes; corrupted frame rejected and cleared; checked deferred seal counts and delivery receipt");
+}

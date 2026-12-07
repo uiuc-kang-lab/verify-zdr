@@ -1,0 +1,121 @@
+{
+  "action_scope": "actions pair next native cohorts with observed game feedback; own-side conditional marginals are fixed at every paired prefix; action-dependent changes to the source or game transition law outside the supplied tree are external",
+  "availability": "every positive atom reaches each newly used field in the advertised order; all nominated native calls agree on the actual public token",
+  "cost_scope": "both original full-law directional cost expressions and their shared failure intersection are used once in each reported terminal association bound; zero cryptographic charges at intermediate nodes",
+  "finite_checks": {
+    "conditional_second_action": [
+      "response 01",
+      "response 00"
+    ],
+    "empty_horizon": true,
+    "extra_no_information_round": true,
+    "first_round_max": 40,
+    "full_game_weight": 12,
+    "greedy_native_ticket_upper": 8,
+    "greedy_with_best_suffix": 48,
+    "horizon_optimum": 60,
+    "mixed_policy_grid": 54,
+    "native_ticket_upper": 7,
+    "one_cut_replays": [
+      [
+        "empty",
+        "empty"
+      ],
+      [
+        "empty",
+        "request"
+      ],
+      [
+        "request",
+        "empty"
+      ],
+      [
+        "request",
+        "request"
+      ]
+    ],
+    "public_stdin_rounds": 2,
+    "rejected_controls": {
+      "allow two policies at the same public history": "duplicate public-history policy",
+      "condition on future response before the past request": "missing or unordered public feedback",
+      "drop an unlabelled positive-weight public class": "public token outside preannounced readout",
+      "ignore positive continuation value": "conditional price ignores a future branch",
+      "key a decision on unobserved next reply": "invalid public node",
+      "label an immediately optimal rule horizon optimal": "local policy fails to attain its continuation bound",
+      "make a further reservation after termination": "public policy has no further reservation",
+      "omit an alternative reachable continuation": "missing public-history policy",
+      "remove missing game replies during a later round": "missing or unordered public feedback",
+      "substitute a class label for the first raw ciphertext": "unknown public wire token"
+    },
+    "retrospective_optimum": 108,
+    "root_policies_enumerated": 73,
+    "same_game_history_two_native_reservations": true,
+    "two_round_grid": 144
+  },
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/application-authentication-coverage/coverage.rs": "db9de35bc6e8b29efd485c9b43dfce48844d8b52e9e7be5a5f9d08addc89375c",
+    "proof/attested-client-session/session.rs": "c644a032ebc6fd35f85f1f7898f35b97ac4699d3c2d46e2a7bc7ffa4ac918d04",
+    "proof/multiround-authentication-coverage/README.md": "da0131580a6c6613579f54759b633b32736bb0bcfdb23463a6c2daabc23c9ca1",
+    "proof/multiround-authentication-coverage/bellman.rs": "d9a1a06260a79e042e0513014e2b068b7149fd89d12197d003447883b75b6d34",
+    "proof/multiround-authentication-coverage/check.py": "db41de50f11809bddca686e9407074add8b31de9c0c19c63e7a1a485f5cb4319",
+    "proof/multiround-authentication-coverage/evaluate.py": "4f951f2da7380cdd462e8bdb9d00f832b628102028198edd0a3b5f30253cebfd",
+    "proof/multiround-authentication-coverage/examples.py": "20be3daf37c91aafb4bd137e6028c11cb2628b5422a11ba0f2c4ac7352a66ebc",
+    "proof/multiround-authentication-coverage/runtime.py": "39cc97636e3eda01692605724b27c386d5420aa14b569495c453dd9af4f7e673",
+    "proof/online-authentication-coverage/check.py": "01c09b3169a9ca4a1d0495ce823e8432609647e97afb052e53ced09916d3b035",
+    "proof/online-authentication-coverage/evaluate.py": "1d9ff7297b305991831e5478b1d39e5cfd2988a2c768aa33d54bea213a7ec4ea",
+    "proof/online-authentication-coverage/examples.py": "817927338887b2f248e0e579cb3af31248d577698c20bcf942cdc02e05b7bb4d",
+    "proof/online-authentication-coverage/online.rs": "8efd7dad0f18cffc1c792d5a82228b9e6bf37afa9939f9c0e05bf60eff81d0b8",
+    "proof/online-authentication-coverage/policy.py": "7a7fde81adae1ab1d889acfce6d275ca1dd13ee0aded6e125420f6e801381e4b",
+    "proof/packet-authentication-origin/events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "online_policy_state": "two public prefixes, previously observed raw fields, fixed table and fresh independent uniform ticket",
+  "parents_sha256": {
+    "proof/online-authentication-coverage/evidence.json": "6631d6d6714f9bcd10592f67cb4b52a00b892910ae1ce4bc796b0c092d1ce989"
+  },
+  "public_interface": "one common finite schedule; empty, a previously public SendI/client request, or a previously public SendR/client response, optionally via a preannounced total readout over positive support",
+  "scope": {
+    "actions_control_external_game_feedback": false,
+    "directional_cost_expressions": 2,
+    "full_game_cost_applications": 1,
+    "policy_inputs_public": true,
+    "requires_completed_public_feedback": true,
+    "requires_fixed_prefix_marginals": true,
+    "requires_terminal_conditional_independence": true,
+    "uniform_deployment_bound": false
+  },
+  "semantic_proof_controls": {
+    "discard the genuine terminal reward for an evaluated policy": [
+      "postcondition not satisfied"
+    ],
+    "drop a potential competitor continuation": [
+      "assertion failed"
+    ],
+    "give the challenger an unmetered public transition": [
+      "precondition not satisfied"
+    ],
+    "price the current state without dominating the next public values": [
+      "precondition not satisfied"
+    ]
+  },
+  "size_scope": "explicit product of both public prefix trees; potentially exponential in horizon; no uniform polynomial-time deployment simulator claimed",
+  "staged_sha256": {
+    "bellman.rs": "d9a1a06260a79e042e0513014e2b068b7149fd89d12197d003447883b75b6d34",
+    "coverage_transport.rs": "a4651c080ed846e45db586921f8c4354864d395f0918a58d85474f729aea5a4a",
+    "lib.rs": "eb928bed9f4aab0afff27825e2d2a9ff4f8e8b8918ebd3f5398c121cffccb823",
+    "online.rs": "86a0f10705b0e83fea297744f83c8617e93afb20f3b058c6534672363be87b49",
+    "packet_events.rs": "be212c82d4aa19c1f808471221ac82699d7823f5d482aa4427bec4804119d421"
+  },
+  "strict_verus": 42,
+  "terminal_assumption": "hidden native/game completions independent given both terminal public histories",
+  "theorems": [
+    "monotone",
+    "backward"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

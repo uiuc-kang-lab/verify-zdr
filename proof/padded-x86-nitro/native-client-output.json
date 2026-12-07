@@ -1,0 +1,35 @@
+{
+  "cleanup_checker_sha256": "f99eb084d646e5f13c1e6ecf5ba0ac255338499c25dbc3ce65de11c32d7af915",
+  "cleanup_capacity_classes": 9,
+  "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+  "caller_return": "0x1cb8f8",
+  "request_bytes": [
+    8,
+    16392
+  ],
+  "skipped_response_header_bytes": 10,
+  "output_syscall": "write",
+  "stdout_duplication": "F_DUPFD_CLOEXEC",
+  "completed_stream_close_return": "0x1cba1b",
+  "cases": [
+    "complete",
+    "guarded",
+    "empty",
+    "zero",
+    "refuse",
+    "dup_error",
+    "interrupted",
+    "other_error",
+    "unknown_error"
+  ],
+  "controls": [
+    "wipe byte store",
+    "private response body",
+    "duplicate stdout",
+    "private interrupted write",
+    "private completion branch",
+    "cleanup wipe byte",
+    "cleanup deallocation"
+  ],
+  "checker_sha256": "fa10c57ab842ffcbfe41ccdd383baf6b7092979ea3d208ad0ff141e29e7918bc"
+}

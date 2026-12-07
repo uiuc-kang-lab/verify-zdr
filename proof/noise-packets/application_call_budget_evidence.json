@@ -1,0 +1,52 @@
+{
+  "controls": {
+    "charge_all_responder_epochs_to_session_zero": {
+      "diagnostics": [
+        "assertion failed"
+      ],
+      "method": "charge_submission"
+    },
+    "charge_clients_for_only_two_ports": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "application_budget"
+    },
+    "submit_an_extra_send_after_the_selected_step": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "perform"
+    }
+  },
+  "input_sha256": {
+    "application_budget_schedule.rs": "c2ec32781d45f5706f23103597a1da089962f596f0eee262ae334d0121a9aeb1",
+    "application_budget_vectors.rs": "881b6440b58ef2717d3c876790f84bd2ddb85f16cbfb766c91552062dc9704bc",
+    "application_call_budget.rs": "93482726addc64d3b468f9497ed05ba1f5a4957c3ca1383485c3f9dcb1f91b78",
+    "application_scheduler_evidence.json": "05fc04f0e21139e895d07590df3e39c8ba0d4743ecd238260939ce62ad710efe",
+    "application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "check_application_call_budget.py": "e187056a196cc6befa9d04d7840ab1a2fb22dbd94ba5fdbaf62bf3f651dcb5c5",
+    "check_application_scheduler.py": "7276fd18938d1c627e6504b091832bf8de4a69d53a8d06278e98f8af79958789",
+    "check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56"
+  },
+  "runtime": "two saturated 10-call schedules, per-step limit, zero calls with zero epochs",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "application_scheduler.rs": "b4308921b29de787727da3c6f4026079b3e9413eb2b4637a285cd901870016c7",
+    "first_read_pool.rs": "1f86e2ecd3425ad214f4163495628c5cbc9508f9b5af5b19db5b023ca5b186d9",
+    "flight_history.rs": "c9df8e0ff3f79a9a11b45597ec29b2f59324e812564149fbe4c78048109af9fd",
+    "flight_sessions.rs": "a5435435af8850e1e0bf95436cb2e9e69d68b54ad7da2071b0ceb86d67962d13",
+    "flight_stream.rs": "c16982a346c67586220620c48ababaffffa2f642342dfa0d521a0a08bbc39b10",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "9a867b27a2a12efcf8f1827c423ba249b68bd6c1d66ef54f3826a153e5292192"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies": 177
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "zdr.crypto-reuse-lock.v1",
+  "scope": "upstream-wrapper-only",
+  "profile": {
+    "architecture": "x86_64",
+    "target": "x86_64-unknown-none",
+    "cpu": "x86-64-v1",
+    "layout": "upstream-fixed-address-image"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "rust_toolchain": "1.98.1",
+  "repositories": {
+    "upstream": {
+      "url": "https://github.com/intrinsic-technologies/rustcrypto-fv",
+      "commit": "8aa4609b671d14e960a83ad790b0373b8cac14a4"
+    },
+    "x86": {
+      "url": "https://github.com/intrinsic-technologies/lean-x86",
+      "commit": "3c37036cd3d8c4d04e79a6e5407cb16fded40fa7"
+    },
+    "x86proofs": {
+      "url": "https://github.com/intrinsic-technologies/lean-x86-proofs",
+      "commit": "fad43a0776d25cab5fe7bc04cb156095b1a1a308"
+    },
+    "comparator": {
+      "url": "https://github.com/leanprover/comparator",
+      "commit": "d03acab154d269c06e60e4de7e4cc85deebff94b"
+    },
+    "lean4export": {
+      "url": "https://github.com/leanprover/lean4export",
+      "commit": "076e8e57707e813375e8f9da8bf989799ace9680"
+    }
+  },
+  "suites": {
+    "Sha2": {
+      "comparator_config_sha256": "a77cce959e37b6ddf8b67c9346003b292528cc62879c7b178225a049f6a91244",
+      "theorem_names": [
+        "Sha2.Statements.sha224_digest_writes_sha224_of_data",
+        "Sha2.Statements.sha224_digest_slices_writes_sha224_of_message",
+        "Sha2.Statements.sha256_digest_writes_sha256_of_data",
+        "Sha2.Statements.sha256_digest_slices_writes_sha256_of_message",
+        "Sha2.Statements.sha384_digest_writes_sha384_of_data",
+        "Sha2.Statements.sha384_digest_slices_writes_sha384_of_message",
+        "Sha2.Statements.sha512_digest_writes_sha512_of_data",
+        "Sha2.Statements.sha512_digest_slices_writes_sha512_of_message",
+        "Sha2.Statements.sha512_224_digest_writes_sha512_224_of_data",
+        "Sha2.Statements.sha512_224_digest_slices_writes_sha512_224_of_message",
+        "Sha2.Statements.sha512_256_digest_writes_sha512_256_of_data",
+        "Sha2.Statements.sha512_256_digest_slices_writes_sha512_256_of_message"
+      ],
+      "build_profile_sha256": {
+        "program/Cargo.toml": "0a4302986cc8e75807e44ccef5f7b095e0ccc7b52610f3e1847a1cf9714c3da6",
+        "program/Cargo.lock": "4ca50a2a53fc0bf1f33f803b27f65144b312371ba7f86ddd7251f2b3a78c99f5",
+        "program/rust-toolchain.toml": "82b0d7a03aa2bc6ca225402bb43a678fa971d8087ebc89897599bb3f9bad5905",
+        "program/.cargo/config.toml": "fc43ab68be3b6948472b2270dd6964e29da4ff65f47c6670971d76c5b8c826fa"
+      }
+    },
+    "ChaCha20Poly1305": {
+      "comparator_config_sha256": "8ca26a5cb9d51f1e7c3b5b56b62b2b827e9a1bf7bcc32eaff50a80e97be88d1b",
+      "theorem_names": [
+        "ChaCha20Poly1305.Statements.chacha20poly1305_encrypt_writes_ciphertext_with_tag",
+        "ChaCha20Poly1305.Statements.chacha20poly1305_decrypt_writes_plaintext_or_rejects_tag",
+        "ChaCha20Poly1305.Statements.chacha20poly1305_encrypt_in_place_writes_ciphertext_with_tag_or_rejects_buffer_without_room",
+        "ChaCha20Poly1305.Statements.chacha20poly1305_decrypt_in_place_writes_plaintext_or_rejects_tag"
+      ],
+      "build_profile_sha256": {
+        "program/Cargo.toml": "97f902739f58e297cf7702427ce9dfe9abbe863b41dfd828b74e0869edfd5a53",
+        "program/Cargo.lock": "8fb4fc1bc17f6792ec264b694c836297cf31c6a999dc6f52a80546b0511783cf",
+        "program/rust-toolchain.toml": "82b0d7a03aa2bc6ca225402bb43a678fa971d8087ebc89897599bb3f9bad5905",
+        "program/.cargo/config.toml": "729db36f619bb1e552b486305eddaaa66271c9cf14e71a01cf1edaae5d9083dd"
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+// Staged with the public-model continuation. This path needs no client grant.
+use confined_boundary::handshake::Session;
+verus! {
+pub struct ModelEpoch<'m,'w,D:Digest> {
+    epoch:IssuedEpoch,
+    model:&'m PublicModel<'w,D>,
+    deployment:Ghost<[[u8;32];4]>,
+}
+impl<D:Digest> ModelEpoch<'_,'_,D> {
+    pub closed spec fn epoch(&self)->IssuedEpoch {self.epoch}
+    pub closed spec fn model(&self)->PublicModel<'_,D> {*self.model}
+    pub closed spec fn deployment(&self)->[[u8;32];4] {self.deployment@}
+    pub open spec fn selected(&self)->bool {
+        let w=self.epoch().offer(); let d=self.deployment();
+        &&& self.model().valid() && self.model().approval()==d@[1]@
+        &&& w.subrange(36,164)==d@[0]@+d@[1]@+d@[2]@+d@[3]@
+        &&& service_offer::word(w,164)==model::MAX_INPUT+8 && service_offer::word(w,168)==model::MAX_OUTPUT
+    }
+}
+
+pub fn issue_model<'m,'w,P:server::Primitives,G:RawPort,S:ProtectedSink,D:Digest>(
+    relay:&mut Relay<GameAdapter<Replies<G,S>>>,ch:[u8;32],deployment:&[[u8;32];4],model:&'m PublicModel<'w,D>,
+)->(out:(Option<(usize,GameAnswer)>,Option<ModelEpoch<'m,'w,D>>))
+    requires old(relay).valid(), model.valid(),
+    ensures final(relay).valid(),
+        match out.0 {
+            None=>final(relay).log()==old(relay).log(),
+            Some((id,a))=>final(relay).log()==old(relay).log().push((
+                query_driver::Call{channel:query_driver::Input::Context,context:id,session:0},
+                wire_origin::Payload::Issue(wire_origin::cursor(old(relay).log()),ch),a)),
+        },
+        out.1 matches Some(s) ==> {
+            let e=s.epoch();
+            &&& s.selected() && s.deployment()==*deployment && s.model()==*model
+            &&& e.valid::<P>() && e.challenge()==ch && e.at()==old(relay).log().len()
+            &&& e.exchange()==final(relay).oracle().lower().raw()[e.at() as int]
+            &&& out.0 matches Some((id,GameAnswer::Ready(w))) && id==e.context() && w@==e.offer()
+        },
+        out.1.is_some()==(out.0 matches Some((_,GameAnswer::Ready(w))) &&
+            usable_settings::<P>(w@) && model.approval()==deployment@[1]@
+            && service_offer::word(w@,164)==model::MAX_INPUT+8 && service_offer::word(w@,168)==model::MAX_OUTPUT
+            && w@.subrange(36,164)==deployment@[0]@+deployment@[1]@+deployment@[2]@+deployment@[3]@),
+{
+    let (reply,epoch)=issue_epoch::<P,G,S>(relay,ch);
+    let (Some((_,GameAnswer::Ready(body))),Some(epoch))=(&reply,epoch) else {return (reply,None);};
+    let Some(offer)=service_offer::decode(body) else {return (reply,None);};
+    if offer.max_request as usize!=model::MAX_INPUT+8 || offer.max_response as usize!=model::MAX_OUTPUT
+        || !confined_boundary::same_digest(&model.expected,&deployment[1]) {return (reply,None);}
+    let record=preimage::deployment(deployment);
+    assert(record@.skip(31) =~= deployment@[0]@+deployment@[1]@+deployment@[2]@+deployment@[3]@);
+    if !confined_boundary::policy::same_bytes(&body[36..164],&record[31..]) {return (reply,None);}
+    (reply,Some(ModelEpoch{epoch,model,deployment:Ghost(*deployment)}))
+}
+
+pub open spec fn agrees_at_status<K:Aead>(m:Material,weights:Seq<u8>,shape:text::Shape,a:PublicAnswer)->bool {
+    forall|output:Seq<u8>,end:Completion,record:Seq<u8>|
+        output.len()==model::MAX_OUTPUT && a.record()[9]==record[9] &&
+        #[trigger] model::permitted_response(decoder::bf16_weights(weights),shape,a.request(),output,end,record,model::MAX_OUTPUT)
+        ==> a.record()==record && a.writer().ciphertext()==K::seal_model(m.tx(),0,Seq::empty(),record)
+}
+
+pub struct ModelPeer<'m,'w,D:Digest> {
+    ready:ExternalReady, profile:ModelEpoch<'m,'w,D>, source:Ghost<issued_outputs::Material>,
+}
+impl<'m,'w,D:Digest> ModelPeer<'m,'w,D> {
+    pub closed spec fn profile(&self)->ModelEpoch<'m,'w,D> {self.profile}
+    pub closed spec fn source(&self)->issued_outputs::Material {self.source@}
+    pub closed spec fn state(&self)->ReadState {self.ready.state()}
+    pub closed spec fn prefix(&self)->Seq<u8> {self.ready.prefix()}
+    pub closed spec fn material(&self)->Material {self.ready.material()}
+    pub open spec fn linked(&self)->bool {
+        let s=self.source();let use_keys=self.material();
+        &&& self.profile().selected() && s.context==self.profile().epoch().context()+1
+        &&& use_keys.first()==s.first@ && use_keys.second()==s.second@
+        &&& use_keys.rx()==s.receive@ && use_keys.tx()==s.send@
+    }
+    pub closed spec fn valid(&self)->bool {
+        self.linked() && self.ready.valid() && self.ready.assignment().context==self.profile().epoch().context()
+    }
+    pub fn connect(ticket:issued_outputs::Flushed,profile:ModelEpoch<'m,'w,D>)->(out:Option<Self>)
+        requires profile.selected(),
+        ensures out.is_some()==(ticket.material().context==profile.epoch().context()+1),
+            out matches Some(s) ==> s.valid() && s.linked() && s.profile()==profile && s.source()==ticket.material()
+                && s.prefix().len()==0 && s.state()==ReadState::Need(4),
+    {
+        let id=profile.epoch.context;
+        let m=ticket.bind(id)?;
+        let ghost source=m;
+        let mut key=[0;32];let mut tag=[0;16];
+        key.copy_from_slice(&m.second[..32]);tag.copy_from_slice(&m.second[32..]);
+        assert(key@+tag@ =~= m.second@);
+        let material=Material{first:m.first,second:FirstFlight{key,tag},receive:m.receive,send:m.send};
+        let ready=ExternalReady{assignment:Assignment{context:id},material,reader:FrameRead::new(Phase::Request)};
+        Some(Self{ready,profile,source:Ghost(source)})
+    }
+    pub fn read_status(&self)->(status:ReadState) requires self.valid(), ensures status==self.state(),
+    {self.ready.read_status()}
+    pub fn read(&mut self,t:Transfer<&[u8]>)->(active:bool)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).linked(),final(self).source()==old(self).source(),
+            final(self).profile()==old(self).profile(),active==(old(self).state() is Need),
+            t matches Transfer::Progress(b) ==> (active && 0<b.len()<=old(self).state()->Need_0
+                ==> final(self).prefix()==old(self).prefix()+b@),
+    {self.ready.read(t)}
+
+    pub fn answer<'b,K:Aead,S:NextPoll>(self,primitive:K,cache:&'b mut[u32],buffers:text::Buffers<'b>,source:S)
+        ->(out:Option<ScheduledAnswer>)
+        requires self.valid(),native_float::native_model(),source.ready(),recorded(source.plan(),source.events()),
+        ensures out matches Some(release) ==> {
+            let answer=release.answer();let w=answer.writer();let m=self.profile().model();let wire=self.prefix().skip(4);
+            &&& self.linked() && self.state()==ReadState::Ready && self.prefix()==application_frame::frame(wire)
+            &&& w.valid() && w.assignment().context==self.profile().epoch().context() && w.cursor()==0
+            &&& w.wire()==application_frame::frame(w.ciphertext())
+            &&& public_record::<K>(self.material(),wire,w.ciphertext(),m.bytes(),buffers.shape(),
+                answer.request(),answer.output(),answer.completion(),answer.record())
+            &&& agrees_at_status::<K>(self.material(),m.bytes(),buffers.shape(),answer)
+            &&& release.seen().len()<=2304 && release.issued()==source.events()+release.seen()
+            &&& recorded(source.plan(),release.issued()) && trace_ok(release.seen(),release.state())
+            &&& release.state()!=PollPhase::Missing && model::scheduled_status(release.state(),answer.completion())
+        },
+    {
+        let ghost m=self.material();let ghost weights=self.profile.model.bytes();
+        let ghost wire=self.prefix().skip(4);let ghost shape=buffers.shape();
+        let out=self.ready.answer_scheduled(primitive,self.profile.model,cache,buffers,source);
+        proof {
+            if let Some(release)=&out {
+                let a=release.answer();
+                assert forall|output:Seq<u8>,end:Completion,record:Seq<u8>|
+                    output.len()==model::MAX_OUTPUT && a.record()[9]==record[9] &&
+                    #[trigger] model::permitted_response(decoder::bf16_weights(weights),shape,a.request(),output,end,record,model::MAX_OUTPUT)
+                    implies a.record()==record && a.writer().ciphertext()==K::seal_model(m.tx(),0,Seq::empty(),record)
+                by {agree_at_status::<K>(m,wire,a.writer().ciphertext(),weights,shape,a.request(),a.output(),
+                    a.completion(),a.record(),output,end,record);}
+            }
+        }
+        out
+    }
+}
+}

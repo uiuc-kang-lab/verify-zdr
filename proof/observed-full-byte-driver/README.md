@@ -1,0 +1,30 @@
+# Accounting for the full bytes visible at the native relay
+
+The paired ARM64 relay exposes payload bytes in addition to kind, phase, source, destination and length. This article connects an observer that can stop on those bytes to the shared application simulator. For each arm it adds the ticket mass of the first live transfer that a common public decoder cannot reproduce exactly. Tests can use the entire retained prefix, every subsequent byte, both stopping flags and the explicit decoder-missing state. [Full observation model](observation.rs) · [Application theorem](application.rs)
+
+## Public decoder
+
+The executable book indexes a candidate literal transfer by its current full public history and the next addressed-length event. It uses the last matching public row. It checks the candidate's public fields and count against the event before appending the actual stored bytes. A missing or incompatible row closes the decoded observation with its previous bytes intact and a missing flag. A supported candidate with the correct length and different payload can still be published. The simulator has no independent copy of the actual native payload with which to detect that discrepancy. No hidden source information enters the lookup. The book, public stopping rule and initial history have to be fixed commonly across the arms. The decoder's rule uses only items already available on its own running history. [Executable decoder and adapter](decoder.rs)
+
+The adapter calls the installed `common_driver::Driver::observe` with this induced rule. Initializer rejection returns the original byte-bearing history. Successful sampling returns the decoded history together with the underlying driver's termination class. A false byte prediction can affect when the reconstructed program stops. The pointwise proof compares the two paths up to their first discrepancy, before these choices can diverge. For every native word, `first` returns the earliest unmatched active item's index if one exists. The witness retains the earlier matched prefix. A stop before that item avoids the charge. Additional mismatches on the same row add no tickets. Rust byte vectors enter the proof through exactly their contents, independently of allocation and capacity. [Stopped-path and ticket proofs](observation.rs)
+
+## Application composition
+
+`literal_application::complete` calls the actual #442 `shared_application::shared` theorem. Its two hypotheses link full native words to the projections of the **same positive source rows** in each issued experiment. The induced rule and test must be the rules used by the existing application theorem. This includes its real sampling, common host/environment and calibrated/represented issuer and packet conditions. A change to the native scheduler, feedback, secret input or public prior has to satisfy those conditions in the resulting experiment. Neither a marginal length histogram nor ciphertext confidentiality establishes that link. The adapter compares the literal complete history of each row with the shared simulated observation while preserving the original public prior on initializer rejection.
+
+Let A and B be the source ticket totals, W the common reference experiment mass, N the 32-bit initializer space, and Eₗ and Eᵣ the two first-discrepancy ticket counts. Each per-arm simulator estimate retains its previous numerator and adds 2WNE in denominator 2AWN (or 2BWN). The direct fair-bit guessing numerator adds W(BEₗ+AEᵣ) in denominator 2ABW, while retaining the one original middle packet term. The arithmetic raises each original issuer numerator by WE before applying the original two-armed guessing convention. On a full native word whose payloads are determined by the publicly fixed decoder until its stop, that row's additional cost is zero. [Exact arithmetic](arithmetic.rs) · [Shared application game](../shared-online-application-driver/README.md)
+
+## Pinned ARM64 recordings
+
+The two honest short recordings under max and cortex-a53 have identical byte-bearing histories. The model-answer fixture has different public inputs. Each uses the original service in context zero, the framed service in context one, and the same client image at both endpoints. These image roles are independent of the left and right arms of the security game. The public addressed-length projections share their first 77 events. The complete byte-bearing words diverge at the first frame read, at zero-based octet four.
+
+The example fixes one public book, with short recordings winning the first ambiguous lookup. The two short recordings have one and two tickets; the model-answer recording has three. The first payload distinguishes three of six tickets, even at a one-item observation. Stopping on the empty history costs zero. A byte-dependent predicate, a missing decoder row at the later length fork and a truncated bit tape exercise different public outcomes. Independently resampling the length continuation after retaining the first full record creates an unavailable completion on three of six tickets. Conditioning the continuation on that actual full first record recovers every subsequent literal byte in the corresponding three-ticket archive cohort. The checker compares the compiled Rust words, including every copied byte, with a separately implemented native cut and literal-table fold. [Archive comparison](archive.py) · [Native observation inputs](../native-conditioned-prefix/README.md)
+
+The example supplies its weights. The paired recordings certify neither a deployment sampling law nor a full hardware leakage model. The executable book is finite and linearly scanned; the generic observer recomputes its retained literal prefix for each stopping decision. Runtime and memory depend on the number of book rows, prefix lengths and payload sizes. This article supplies no new production runtime bound.
+
+From a full checkout with a pinned verifier, run the following. The checker accepts `--sources` for a sparse leaf checkout.
+
+```sh
+source scripts/env.sh
+python3 -B proof/observed-full-byte-driver/check.py --check
+```

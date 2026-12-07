@@ -1,0 +1,64 @@
+{
+  "calculator_fixtures": [
+    {
+      "attempts": 3,
+      "commands": null,
+      "epochs": 0,
+      "hash_numerator_over_size": 0
+    },
+    {
+      "attempts": 2,
+      "commands": 0,
+      "epochs": 1,
+      "hash_numerator_over_size": 0
+    },
+    {
+      "attempts": 5,
+      "commands": 3,
+      "epochs": 2,
+      "hash_numerator_over_size": 6
+    },
+    {
+      "attempts": 9,
+      "commands": null,
+      "epochs": 4,
+      "hash_numerator_over_size": 18
+    }
+  ],
+  "carrier_cardinality": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/ideal-attestation/packet_advantage_arithmetic.rs": "a05d4f79ace63bca05d4de25f90cc07f19bc4a53f2c5b6ec8a613628fecd58fd",
+    "proof/noise-packets/check_packet_exponent_law.py": "eed612c5ebd2f60c05e899c3157e74bf9039acc5f8773f5ff7bf90351756d302",
+    "proof/noise-packets/check_packet_hash_carrier.py": "f3474cb0e0f8261d2b7151ea64510027e23bbe35a97a9fb6f9d68bf6e3b89afe",
+    "proof/noise-packets/packet_advantage_inputs.py": "f3cd65acc75ea5a3fe526c00389801ce794cca527c37eeb0e1833609cd48d764",
+    "proof/noise-packets/packet_hash_carrier.rs": "0773731cb67ca8d980048c676383094052d774a406140b5145ab79367d076314",
+    "proof/noise-packets/query_resources.py": "d30425a43cae27947b081c1789b95a7fbdce7ed1fff66923d5d713aac3a8092a",
+    "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+    "tee/boundary/src/lib.rs": "393bc302d27446405f8f7a958125776808d3df337246df9a0a0f804f48da8ad2",
+    "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf"
+  },
+  "output_bytes": 32,
+  "parents_sha256": {
+    "proof/noise-packets/packet_exponent_law_evidence.json": "03f5e5b5e6ae3588a1e312b6ef84570f6c9de640b25dcb007eb830e8ee5f3b6c"
+  },
+  "semantic_controls": {
+    "lose_factor_two": "postcondition not satisfied",
+    "reverse_hash_arguments": "postcondition not satisfied",
+    "short_carrier": "postcondition not satisfied"
+  },
+  "signed_term": {
+    "coefficient": 2,
+    "count": "#c_config_initiator",
+    "leaf": "1/|hashoutput_t|",
+    "power": 1
+  },
+  "strict_article": 38,
+  "strict_boundary": 682,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

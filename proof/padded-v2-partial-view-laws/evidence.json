@@ -1,0 +1,67 @@
+{
+  "inputs_sha256": {
+    "proof/padded-common-host-envelope/check.py": "cf94694776e410c6299171dd53a9c85193903e285d0ba1e3739f475ee979ac03",
+    "proof/padded-common-host-envelope/envelope.rs": "6317284ec0f00fe5221e49fd01fc04cc3282db102981cd5ebfb9f0d555c7ff52",
+    "proof/padded-common-host-envelope/evidence.json": "1d30e14b4840c9491738094b621bff21e2a834d51661625bc6127a917daed970",
+    "proof/padded-rank-joint-law/check.py": "1ae2bb93064d01c3ae892c20b3acfbb9cb20f4b78c57ebc63ca65f465a22aa25",
+    "proof/padded-v2-partial-view-laws/check.py": "78d4776a4340289981f1d71e2224082d917cff094137e8598f8da0e2c39a7083",
+    "proof/padded-v2-partial-view-laws/partial.rs": "ded650c45a010607b66cc1584d67bd4e591b2fab0f6f343cabb58e383bfde993",
+    "proof/padded-v2-silent-stop-law/evidence.json": "3a74577957d263848dd9422b1ccace00b0052f502f93b962d0267a78670a8746",
+    "proof/padded-v2-silent-stop-law/silent_stop.rs": "b9ff15f7614e659ef944a6738f4e096118833e140708d6505a35b2b772b0b315",
+    "proof/padded-v2-terminal-view-bound/absence.rs": "a74c8745339a7688255d742b915aa0c56c398278873b20ece22467f0f5e968e2",
+    "proof/padded-v2-terminal-view-bound/application.rs": "adfe3cf82dcaaafefc16b312a60b2aa7e27c2581161b9afb13d6532c786caec3",
+    "proof/padded-v2-terminal-view-bound/check.py": "9db97b721e79ddd90ac4c820f8ee80aff06aa7d53e1aebd1dd944b925f1672b2",
+    "proof/padded-v2-terminal-view-bound/evidence.json": "c6456f0828c60b26e62e0377dbc83d63d7dedf9c70545510c6be8c2be4720470",
+    "proof/padded-v2-terminal-view-bound/fixture.rs": "56b04c9adcff1a6fec7fd722ed5079603ccd8ac2597d88a521028c11ffe412da",
+    "proof/padded-v2-terminal-view-bound/source.rs": "482224666a7fef6c503cc6bf6f8b1485c3af969add08bd92afbb570497f09fb5",
+    "proof/padded-v2-terminal-view-bound/views.rs": "27e854f380a58ded41815f2aa3360f8ee54a1d31e0eb808b14fca9c9a33794e6",
+    "proof/padded-v2-terminal-view-distance/application.rs": "135a2fe11384b6b795bae1e3bed38f002d3adac6942f524576eb3fd14ea74c07",
+    "proof/padded-v2-terminal-view-distance/check.py": "d462eeec00ffc8c9ac3414c408df6700e4f00d124f6a8071162fcdafc5c893c1",
+    "proof/padded-v2-terminal-view-distance/distance.rs": "b33efa1ebc607ee5b626212188278c0f596d0d97d7916af4743005a8a4bac9dc",
+    "proof/padded-v2-terminal-view-distance/evidence.json": "1d53222225ec3fe38b882de4ba9aa918e662e3dc38fcbdca12c90bc58b54221b",
+    "proof/padded-v2-terminal-view-distance/mixture.rs": "4534467e1df263ce6ba2b4862ec9802cafa984128b1436c4cfca19eee3a5744c",
+    "proof/padded-vm2-interruption-proof/check.py": "8e705d372bc86dc104ad0c6f0b9bb3001aa04a483914d6b9bc008f80db564a7f",
+    "proof/response-token-budget/adaptive-evidence.json": "fb9317def8cc59ead1ac3ef0a0505992fa1ab31c7b71235077b54b6a55618c72",
+    "proof/response-token-budget/adaptive_law.rs": "d1bc80b78f32f0a06349b22bfb3228a4a9a10c6add3500426c26769ad2e17085",
+    "proof/response-token-budget/horizon.rs": "dc73dc6ec9a34ffd5e16d9cdda921d13ae292728c0cdde651bf9f739b6d88da7",
+    "proof/response-token-budget/paired_law.rs": "1bc23531046968f095e74596f812047161756a6ac264220afc7949f745005128",
+    "proof/response-token-budget/tape_law.rs": "5490b3c130c5239a28c1bab10d28c848b633837c00a922d830d03e12494c318d",
+    "proof/response-token-budget/ticket_pairing.rs": "3c6771f2e166fa560cc55b5b00ace01c7678495aa14de910185aa3f336de07fb"
+  },
+  "rejected": [
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "credit_the_larger_arm",
+      "target": "partial::partition"
+    },
+    {
+      "error": "postcondition not satisfied",
+      "mutation": "normalize_the_ideal_lower_count_by_the_wrong_arm",
+      "target": "partial::partition"
+    }
+  ],
+  "strict_flags": [
+    "--no-cheating",
+    "--compile"
+  ],
+  "toolchain": {
+    "platform": {
+      "arch": "x86_64",
+      "os": "linux"
+    },
+    "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+    "tools_sha256": {
+      "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+      "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+      "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+      "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "version.json": "14307e68875774c7e2ddc8303434b8a475bcda9ae9d84415fffa3a686f16b2dc",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    },
+    "version": "0.2026.11.22.1ce6a59"
+  },
+  "verified": 126
+}

@@ -1,0 +1,257 @@
+{
+  "cv": {
+    "exponents": [
+      "E_i_priv_2",
+      "S_r_priv_2"
+    ],
+    "games": 140,
+    "leaf": 18,
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "mmPRF_ODH_macro_sha256": "deadd71dfd8348c98e129b8f45177d4f615db2015e02a9d5adf65c5a549dd01b",
+    "operation": "prf_odh(HKDF8)",
+    "rejected": [
+      "reduced_side_quota",
+      "reverse_HKDF8"
+    ],
+    "source_game": 9,
+    "time_1_sha256": "1e4360a60e6cb10b38cfd70f78a4d13f67b3309c29ac1952e799031bee8bf64e",
+    "tool_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4"
+  },
+  "inputs_sha256": {
+    "proof/packet-odh-extract/README.md": "db0c0987ef149db37d512ad453201a4f10688de72893cb00ec5fffb886f69b6f",
+    "proof/packet-odh-extract/cases.py": "19c28e0a68ce999d1c85e4c393d0a84ff8363901653d94ddd6d8fa7d3c1cf6ce",
+    "proof/packet-odh-extract/check.py": "fe7b9fad2b44d50f9d9299a8cf5f08836227ca4a37bd0a24b8e6244b68080997",
+    "proof/packet-odh-extract/experiment.rs": "34fd6994f0ca742aba9e80023bbbad26ee6459973f37ce14aeaadef80b9f73c2",
+    "proof/packet-odh-extract/forwarding.rs": "742d4fb95f7ad21cdc66e8cbd5e485a21319591c641e3c63a66e2015b65d1c64",
+    "proof/packet-odh-extract/price_odh.py": "01941a9b2d543dd12105c5651035275d516eda08388a0a64c5bbec84a6e7739a",
+    "proof/packet-odh-extract/probability.rs": "25a94cc62a8b4fda62bdbe7ae462caa75cf4889ebc50e2614785989e8293926e",
+    "proof/packet-odh-extract/tester.py": "c794c1cc9224c043d744c4679b759a1f0e072491c65b612b6c01fe735f1024f3"
+  },
+  "parents_sha256": {
+    "proof/packet-hash-collision/evidence.json": "656b55bb215ae59dda3990a39d73bdc1fbccb54a2aa8f62481185e021d9d2c17",
+    "proof/packet-hkdf-prf/evidence.json": "63c1309a029d875c45717836b088b8db1bd903943c5ecda5a6745551ed4858d7"
+  },
+  "pricing": {
+    "concrete_hmac_rates": null,
+    "expansion_weight": 60,
+    "extract_weight": 12,
+    "production_estimate": null,
+    "real_dh_extract_upper": null,
+    "rejected": {
+      "drop_other_lane": true,
+      "miss_chained_query": true,
+      "missing_slot": true,
+      "omit_reduction_time": true,
+      "plain_secret_key_prf": true,
+      "reuse_earlier_slot": true,
+      "three_related_queries": true,
+      "unbound_public_filter": true
+    },
+    "retained_first_refusals": true,
+    "row": {
+      "domain_sha256": "efd0114dafd4f2c223838d730c57a7c86bce2d15ad4739f0bf5332f6e535fd6c",
+      "expand": [
+        {
+          "challenge_message_bytes": [
+            1,
+            33
+          ],
+          "challenge_queries": 2,
+          "dh_exponents_sampled": 2,
+          "local_hmac_calls": 20,
+          "local_random_bytes_excluding_setup": 128,
+          "local_sha256_blocks": 80,
+          "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+          "public_powers": 2,
+          "side_dh_evaluations": 4,
+          "slot": 0
+        },
+        {
+          "challenge_message_bytes": [
+            1,
+            33
+          ],
+          "challenge_queries": 2,
+          "dh_exponents_sampled": 2,
+          "local_hmac_calls": 18,
+          "local_random_bytes_excluding_setup": 160,
+          "local_sha256_blocks": 72,
+          "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+          "public_powers": 2,
+          "side_dh_evaluations": 4,
+          "slot": 1
+        },
+        {
+          "challenge_message_bytes": [
+            1,
+            33
+          ],
+          "challenge_queries": 2,
+          "dh_exponents_sampled": 2,
+          "local_hmac_calls": 16,
+          "local_random_bytes_excluding_setup": 192,
+          "local_sha256_blocks": 64,
+          "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+          "public_powers": 2,
+          "side_dh_evaluations": 4,
+          "slot": 2
+        },
+        {
+          "challenge_message_bytes": [
+            1,
+            33
+          ],
+          "challenge_queries": 2,
+          "dh_exponents_sampled": 2,
+          "local_hmac_calls": 14,
+          "local_random_bytes_excluding_setup": 224,
+          "local_sha256_blocks": 56,
+          "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+          "public_powers": 2,
+          "side_dh_evaluations": 4,
+          "slot": 3
+        },
+        {
+          "challenge_message_bytes": [
+            1,
+            33
+          ],
+          "challenge_queries": 2,
+          "dh_exponents_sampled": 2,
+          "local_hmac_calls": 12,
+          "local_random_bytes_excluding_setup": 256,
+          "local_sha256_blocks": 48,
+          "primitive": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+          "public_powers": 2,
+          "side_dh_evaluations": 4,
+          "slot": 4
+        }
+      ],
+      "extract": {
+        "full_related_queries": 4,
+        "local_hmac_calls": 10,
+        "local_sha256_blocks": 40,
+        "primitive": "HMAC-SHA256-caller-salt-on-hidden-DH-vs-consistent-independent-PRKs-with-both-full-related-HKDF-oracles",
+        "prk_queries": 5,
+        "slot": null
+      },
+      "game": 9,
+      "leaf": 18,
+      "quota": [
+        5,
+        4
+      ],
+      "signed_call": "pPRF_ODH(time_1, n_S + 2, 1 + n_S)",
+      "time": "time_1",
+      "time_upper": null,
+      "weight": 12
+    },
+    "weighted_challenge_hmac_queries": 120,
+    "weighted_expansion_side_dh_evaluations": 240,
+    "weighted_local_hmac_calls_across_six_testers": 1080
+  },
+  "runtime": {
+    "entry": "ordinary X25519 and independent HKDF-SHA256 on three enrolled public points",
+    "key_collision_between_fresh_slots": true,
+    "maxima": [
+      {
+        "fresh_salts": 5,
+        "hmac_challenge_queries": 2,
+        "local_hmac_calls": 20,
+        "local_sha256_blocks": 80,
+        "random_bytes": 128,
+        "related_answers": 4,
+        "side_dh_evaluations": 4,
+        "sides": 4,
+        "targets": 5
+      },
+      {
+        "fresh_salts": 5,
+        "hmac_challenge_queries": 2,
+        "local_hmac_calls": 18,
+        "local_sha256_blocks": 72,
+        "random_bytes": 160,
+        "related_answers": 4,
+        "side_dh_evaluations": 4,
+        "sides": 4,
+        "targets": 5
+      },
+      {
+        "fresh_salts": 5,
+        "hmac_challenge_queries": 2,
+        "local_hmac_calls": 16,
+        "local_sha256_blocks": 64,
+        "random_bytes": 192,
+        "related_answers": 4,
+        "side_dh_evaluations": 4,
+        "sides": 4,
+        "targets": 5
+      },
+      {
+        "fresh_salts": 5,
+        "hmac_challenge_queries": 2,
+        "local_hmac_calls": 14,
+        "local_sha256_blocks": 56,
+        "random_bytes": 224,
+        "related_answers": 4,
+        "side_dh_evaluations": 4,
+        "sides": 4,
+        "targets": 5
+      },
+      {
+        "fresh_salts": 5,
+        "hmac_challenge_queries": 2,
+        "local_hmac_calls": 12,
+        "local_sha256_blocks": 48,
+        "random_bytes": 256,
+        "related_answers": 4,
+        "side_dh_evaluations": 4,
+        "sides": 4,
+        "targets": 5
+      }
+    ],
+    "source_target_pair": "d60f7baeb1625bd871e4e974f95a171a79df95d55c6e6bb2321bd8d13f206492bd55874d9a39700819da2b65a450f9690fd624256d4856e86ab10484972b4d5d",
+    "synthetic_unequal_equivalent_names": true,
+    "two_sided_adaptive_hybrid_checks": 120
+  },
+  "schema": "packet-odh-caller-salt-extract-v1",
+  "scope": {
+    "actual_dh_extract_upper": null,
+    "actual_hmac_advantages": null,
+    "hmac": "HMAC-SHA256-single-uniform-32-byte-key-vs-lazy-random-function",
+    "original_packet_upper": null,
+    "preserved_signed_time": true,
+    "real_uniform_exponent_source": null,
+    "remaining": "HMAC-SHA256-caller-salt-on-hidden-DH-vs-consistent-independent-PRKs-with-both-full-related-HKDF-oracles",
+    "side_oracles": "both, real complete HKDF on non-equivalent shared points"
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "strict": {
+    "actual_sources_sha256": {
+      "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b",
+      "tee/boundary/src/noise_nk.rs": "13a69106e7ba60c3e72e01a70c74fa37d8610ae1634bd5dd9df8bb3f48a083cf"
+    },
+    "article_obligations": 24,
+    "parent_obligations": [
+      40,
+      36
+    ],
+    "rejected": [
+      "reverse_extract_key_and_message",
+      "reuse_wrong_exponent_for_second_lane",
+      "allow_target_through_side_filter",
+      "overwrite_repeated_salt",
+      "lose_original_public_query_tag",
+      "omit_last_signed_weight_factor"
+    ],
+    "signed_expression_sha256": "d1eb30f942764f71396e1d3355f9ad96b565c2118fdd07b9eb2e6816074a1435",
+    "signed_source_sha256": "c26bbeaf750acce028002352b1d43dc7dba255823dd144b1994f12834b97cd5f",
+    "source_excerpt_sha256": "4e7433b021c172223dbc7545890b9a32679636e3bd0b0542fa3f377cb39bf225",
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  }
+}

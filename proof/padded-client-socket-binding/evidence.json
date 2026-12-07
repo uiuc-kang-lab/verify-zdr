@@ -1,0 +1,118 @@
+{
+  "capstone": "5.0.7",
+  "client_sha256": "93b738ff78d732609904265deba883e236b424f37d91d3405539d3a8df202780",
+  "frame_checks": {
+    "cli": {
+      "frame_relative_stores": 6,
+      "ordinary_call_sites": [
+        "0x39a82c",
+        "0x39a840",
+        "0x39a898",
+        "0x39a8e4",
+        "0x39a908",
+        "0x39a918",
+        "0x39a968",
+        "0x39a990",
+        "0x39a9f8",
+        "0x39aa28",
+        "0x39aa40"
+      ],
+      "other_store_sites": [
+        "0x39a914",
+        "0x39a980",
+        "0x39a98c",
+        "0x39aa14",
+        "0x39aa1c"
+      ]
+    },
+    "handshake": {
+      "frame_relative_stores": 60,
+      "ordinary_call_sites": [
+        "0x3a05ac",
+        "0x3a05b0",
+        "0x3a05f8",
+        "0x3a05fc",
+        "0x3a0648",
+        "0x3a064c",
+        "0x3a06ac",
+        "0x3a06cc",
+        "0x3a07a4",
+        "0x3a07b4",
+        "0x3a09c4",
+        "0x3a09d4",
+        "0x3a09e8",
+        "0x3a09f8",
+        "0x3a0a0c",
+        "0x3a0a94",
+        "0x3a0ab4",
+        "0x3a0ad0",
+        "0x3a0ae0",
+        "0x3a0bb0",
+        "0x3a0c50",
+        "0x3a0c74",
+        "0x3a0c88",
+        "0x3a0cb0",
+        "0x3a0ce0"
+      ],
+      "other_store_sites": []
+    },
+    "request": {
+      "frame_relative_stores": 5,
+      "ordinary_call_sites": [
+        "0x3a12dc",
+        "0x3a12e0",
+        "0x3a1324",
+        "0x3a1328",
+        "0x3a1340",
+        "0x3a1350",
+        "0x3a1364",
+        "0x3a1370",
+        "0x3a1380",
+        "0x3a139c",
+        "0x3a13b4",
+        "0x3a13d8",
+        "0x3a13ec",
+        "0x3a1400",
+        "0x3a1428"
+      ],
+      "other_store_sites": []
+    }
+  },
+  "inputs_sha256": {
+    "proof/padded-cancellation-observer/machine.py": "41c15dfb1051ee0ac127b917f433a95f12b13196daa8c0aec80b8438c8c7312f",
+    "proof/padded-cancellation-successor/io-evidence.json": "67082193bb38cc62d3d1b625b6005b2c90757ae399969519f6713487080422a7",
+    "proof/padded-client-socket-binding/check.py": "57746128d0cc66af5fc1b9381973a3b529c8a5bc712cedf6169917390d916043",
+    "proof/padded-client-successor/restore.py": "44fa9b545d193e4a211241fc8678b353a571951ab4fdd2220ea92bf88092665f"
+  },
+  "linux": {
+    "cancellation_errno": 125,
+    "errno_tls_offset": -164,
+    "linux_syscall_numbers": {
+      "recvfrom": 207,
+      "sendto": 206
+    },
+    "svc_pcs": [
+      "0x5a816c",
+      "0x5a82bc"
+    ],
+    "thread_exit_pc": "0x5a8dfc"
+  },
+  "obligations": {
+    "cli": 14,
+    "connector": 13,
+    "delivery": 3,
+    "framer": 5,
+    "handshake": 30,
+    "reader": 3,
+    "request": 17,
+    "tcp_read": 2,
+    "tcp_write": 2,
+    "write_all": 3
+  },
+  "rejected": [
+    "change returned socket operand",
+    "select adjacent CLI socket word",
+    "pass adjacent receipt wrapper",
+    "load second pointer from reader wrapper"
+  ]
+}

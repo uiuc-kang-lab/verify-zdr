@@ -1,0 +1,37 @@
+{
+  "input_sha256": {
+    "check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "check_flight_sessions.py": "3f1d20315edb6f98741b004d87fe78b2566a914b1192ee76fea9f205e5996000",
+    "first_read_pool.rs": "6e90c84e62478df215055c69e875783ce851822243392d59b5492a27957bafe0",
+    "first_read_pool_evidence.json": "e4e08c5ac290f8750ed6a01405b53766675547053eb01f010bafad286572913e",
+    "flight_history.rs": "aaf10085bc1354917f0ccc9e8bf6687cc5f0bcfafdcac39f2cb26b504fe95fb1",
+    "flight_sessions.rs": "03a2a3be90cd805da97b680509efb5b9a55f2b47c22a790c4f32a1637e42760a",
+    "flight_sessions_vectors.rs": "21c492914cd7fd7a1268058543483f1f4c138986eb12149bb2d479ed0fa975a3",
+    "flight_stream.rs": "4c862bce83c0e3fef8991bbbafd8be6bd9783cb934391a53e61e823db0cef0df",
+    "query_driver.rs": "9ea4d6d8dcbeb9b50537c0e21fe9d8955929208a7b0a69ea80a23a2350faa8c2"
+  },
+  "private_fields_checked": [
+    "readers",
+    "writes"
+  ],
+  "rejected_semantic_controls": [
+    "advance_by_short_count",
+    "discard_terminal_state",
+    "drop_published_cursor",
+    "misaddress_dispatch",
+    "misaddress_receive",
+    "publish_past_write_cut",
+    "return_repeated_first_byte",
+    "reuse_completed_cursor",
+    "reuse_publication_handle",
+    "undercharge_accepted_bytes"
+  ],
+  "runtime": "53 transfer boundaries, 192 two-writer schedules",
+  "tool_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies": 87
+}

@@ -1,0 +1,111 @@
+{
+  "comparison_arms_sha256": {
+    "native": {
+      "cortex-a53": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6",
+      "max": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6"
+    },
+    "snow": "b47cf9c00096df357dfa2e46beaf2258f71bc83aff5b33f2f5c855d7b0108bc6"
+  },
+  "inputs_sha256": {
+    "proof/final-byte-prefix-credit/README.md": "186f4613ce089c8e2e8982dfe0107ffbf3cb7e124f619280ebd3dadfaeec0f75",
+    "proof/final-byte-prefix-credit/check.py": "c63172bebde68337cdef4d93b2204289a1edf1b9711970af90a96e84160a91ea",
+    "proof/final-byte-prefix-credit/credit.rs": "509cd8595a705edabacb5281008b71d8965a277ebf9cc5854a497d94b7f8156c",
+    "proof/final-byte-prefix-credit/vectors.py": "766caf202a34cc9dd208002bb68b00c9d493c7c80b9b1785348e4cfa77e1a9f8"
+  },
+  "parents_sha256": {
+    "proof/application-prefix-coupling/evidence.json": "b676c584822cb5946132c21d93d5e5bf4961352580b0c87cd7a12f8e25a38473",
+    "proof/final-byte-choice-coupling/evidence.json": "b241f0ff2ab90c0b24e26f752b094ee25321511991eb7538fe3ab48d5a8811f5"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "decision_paths": 258,
+      "hold_without_exhaustion_level_credit": 0,
+      "illustrative_three_tickets_per_seed_total": 774,
+      "mixed_half_half_credit_at_mass_1_and_2": [
+        0,
+        2
+      ],
+      "never_stop_active_exhaustion": 1,
+      "never_stop_terminal": 257,
+      "public_stop_depth_checks": 12111
+    },
+    "max": {
+      "decision_paths": 258,
+      "hold_without_exhaustion_level_credit": 0,
+      "illustrative_three_tickets_per_seed_total": 774,
+      "mixed_half_half_credit_at_mass_1_and_2": [
+        0,
+        2
+      ],
+      "never_stop_active_exhaustion": 1,
+      "never_stop_terminal": 257,
+      "public_stop_depth_checks": 12111
+    }
+  },
+  "schema": "final-byte-prefix-credit-v1",
+  "scope": {
+    "certificate": "prefix_application::cert",
+    "deployment_trial_marginals_established": false,
+    "deterministic_attachment_all_integral_submasses": true,
+    "fixed_seed_prefix_residual": 0,
+    "full_credit_for_arbitrary_mixed_attachment": false,
+    "hold_requires_exhaustion_edge": true,
+    "production_probability": null,
+    "represented_host_inputs": [
+      "shared public seed",
+      "supplied 36-event prefix"
+    ],
+    "residual": "prefix_application::lost",
+    "seed_law": "arbitrary finite common nonnegative integer weights",
+    "stopping_rule": "any predicate of the shared seed and seen prefix",
+    "terminal_visible_only_at_completion": true
+  },
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "semantic_controls": {
+    "count_credit_for_unseen_test": {
+      "diagnostic": "assertion failed",
+      "theorem": "weighted"
+    },
+    "discard_right_conditioning": {
+      "diagnostic": "precondition not satisfied",
+      "theorem": "full"
+    },
+    "omit_exhaustion_level": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "full"
+    },
+    "reserve_zero_on_live_edge": {
+      "diagnostic": "assertion failed",
+      "theorem": "full"
+    },
+    "select_different_snow_action": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "fixture"
+    },
+    "split_indivisible_ticket": {
+      "diagnostic": "postcondition not satisfied",
+      "theorem": "splitting_unit"
+    }
+  },
+  "staged_sources_sha256": {
+    "proof/ideal-attestation/application_prefix.rs": "f2d67090a1a0e986fd2790e942314324ec8aead99eb24a536a0de8de3f4898c9",
+    "proof/ideal-attestation/credit.rs": "509cd8595a705edabacb5281008b71d8965a277ebf9cc5854a497d94b7f8156c",
+    "proof/ideal-attestation/fixture.rs": "45d2e3c45d60a73af47f857bf29971e05217efbe9a4e9802a6ebe4e652ab47d2",
+    "proof/ideal-attestation/joint_environment.rs": "0f0f378236c74bb1b252ac400ad2adf51e831e5a5d3726729c355832380a0131",
+    "proof/ideal-attestation/joint_routing.rs": "833f88bcf11a34b7bae258861165cfd4d4745475a571bb709f52a340c167417b",
+    "proof/ideal-attestation/lib.rs": "4d9f01359fc747c391609411366060b9569aa9a87bb8f080115d86313933f53f",
+    "proof/ideal-attestation/prefix_budget.rs": "6b047ec9012234d881ca1dba164a0e396d30cc92b26c9c4afa2a6777bef84817",
+    "proof/ideal-attestation/prefix_interface.rs": "d5167b67c086b6fc3767951efb88a8cff80b9d71f7b679f5c9b3728a9914bed5",
+    "proof/ideal-attestation/stopped_public_observer.rs": "e9fe7025f0ffe4f2148512ac9c008485b59321aee71d7b596e9ed9d4d313c68c",
+    "proof/ideal-attestation/stopped_public_observer_law.rs": "2b0724e5a9e29362cfecba4b877eea46c480751c69e16803f27111e6e56d6075",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85"
+  },
+  "strict_verified": 108,
+  "theorem": "final_byte_credit::root_certificate",
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

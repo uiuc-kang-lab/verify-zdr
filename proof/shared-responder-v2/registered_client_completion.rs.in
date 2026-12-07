@@ -1,0 +1,15 @@
+impl<'run,K:nk::Primitives> ExternalInitiator<'run,K> {
+    pub open spec fn will_complete(&self,ctx:usize,key:[u8;32],first:[u8;48],second:[u8;48])->bool{
+        let p=self.start();let i=p.initiated();
+        &&& ctx==self.address().0 && p.binding().key==key && p.flight()==first@
+        &&& nk::accepts_packet::<K>(i.chaining(),i.transcript_hash(),i.ephemeral(),second@)
+    }
+    pub proof fn accepts_issued(&self,service:nk::Channel<K>,ctx:usize,key:[u8;32],first:[u8;48],second:[u8;48])
+        requires self.start().generated(),ctx==self.address().0,self.start().binding().key==key,
+            self.start().flight()==first@,self.start().binding()==service.session(),service.transcript()==seq![first@,second@],
+            nk::issued_split(service),nk::peer_correctness::<K>(),
+        ensures self.will_complete(ctx,key,first,second),
+    {
+        nk::accepts_issued_second(self.start().initiated(),service,second);
+    }
+}

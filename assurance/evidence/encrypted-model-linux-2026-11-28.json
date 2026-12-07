@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date_utc": "2026-11-28",
+  "source_revision": "52d455f0c8447f9dfebca81a38a006bdb457332f",
+  "test_source": "tee/nitro/tests/session.rs",
+  "test_source_sha256": "96e0117c9f6f32102c2686afc129408c1612ed71ac030b64bdaaaf6c6b55e3a3",
+  "target": "x86_64-unknown-linux-gnu",
+  "profile": "release",
+  "rustc": "1.100.0",
+  "test_executable_sha256": "558962c6576a01ca2d8356e4df4e46901c9929dbc514c67cb5417ef1c8054268",
+  "tee_cargo_lock_sha256": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+  "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+  "model_repository": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "checkpoint_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "tensors": 310,
+  "packed_weights": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "check": "encrypted-model-test",
+  "pinned_executable_run": {
+    "argv": [
+      "real_model_through_encrypted_service",
+      "--exact",
+      "--ignored",
+      "--format",
+      "pretty",
+      "--color",
+      "never"
+    ],
+    "exit_code": 0,
+    "log": {
+      "bytes": 242,
+      "sha256": "7c491e7cbe878636c9ac513e19bd8dcbf424fdf915273931625dfa6d34ae4da0"
+    },
+    "runtime_lines": [
+      "running 1 test",
+      "test real_model_through_encrypted_service has been running for over 60 seconds",
+      "test real_model_through_encrypted_service ... ok",
+      "",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 143.10s"
+    ]
+  },
+  "transport": "UnixStream::pair with the real Snow resolver",
+  "attestation": "In-process Authority fixture",
+  "prompt": "What is 2 + 2?",
+  "token_limit": 8,
+  "completed_response": "2 + 2 = 4.",
+  "cancelled_response_body_bytes": 0,
+  "nitro_hardware_run": false,
+  "deployment_qualified": false,
+  "whole_application_proved": false,
+  "cargo_release_case": {
+    "command": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "tee/Cargo.toml",
+      "-p",
+      "confined-nitro",
+      "--release",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--test",
+      "session",
+      "real_model_through_encrypted_service",
+      "--",
+      "--exact",
+      "--ignored",
+      "--format",
+      "pretty",
+      "--color",
+      "never"
+    ],
+    "exit_code": 0,
+    "complete_log": {
+      "bytes": 22701,
+      "sha256": "b9f11a8dbff813e167c4bf465cbb2fb31ba7ef70c703fc5361a4482c63c7438d"
+    },
+    "runtime_lines": [
+      "running 1 test",
+      "test real_model_through_encrypted_service has been running for over 60 seconds",
+      "test real_model_through_encrypted_service ... ok",
+      "",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 129.20s",
+      ""
+    ]
+  }
+}

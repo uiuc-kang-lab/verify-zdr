@@ -1,0 +1,652 @@
+{
+  "applicable_after": "selected native Ready fixture enters the inherited NK/Established path",
+  "capstone": "5.0.6",
+  "control_flow": {
+    "instruction_count": 395,
+    "ordinary_return_sequences": [
+      [],
+      [
+        "seal"
+      ],
+      [
+        "seal",
+        "open",
+        "accepted"
+      ],
+      [
+        "seal",
+        "open",
+        "rejected"
+      ]
+    ],
+    "reachable_instruction_count": 395,
+    "reachable_product_states": 509,
+    "site_words": {
+      "body_io_stop": "68008052",
+      "crypto_error_block": "35008052",
+      "finish_call": "01050094",
+      "finish_return": "00010036",
+      "frame_complete": "286b0091",
+      "header_complete": "e89342b9",
+      "io_before_body": "68008052",
+      "length_stop": "88008052",
+      "open_call": "0d380694",
+      "open_entry": "ff0302d1",
+      "open_return": "c0050036",
+      "preseal_tail_return": "b9f9ff17",
+      "receipt_call": "85f9ff97",
+      "receipt_return": "e81f8052",
+      "request": "e80f19fc",
+      "request_return": "c0035fd6",
+      "request_sent": "f5031faa",
+      "response_digest": "182b0094",
+      "seal_call": "063e0694",
+      "seal_entry": "ffc301d1",
+      "seal_length_ok": "e0a30591",
+      "seal_return": "1f001ceb",
+      "some_arm": "3f0016eb"
+    },
+    "symbol_bytes_sha256": {
+      "0x383ef8": "b9e18c017cd84cb103bbf36ade5e20973999c2e13cb9480ffd04b370fe56983b",
+      "0x385714": "bce145ab9a0545f95d96a77f40ed06f6e190ddf984610f8a90208242e3bf189f",
+      "0x5137d0": "5f5a098b2b2cf00fd7f6bbf7fb59e49f471da5a09d5c935adf3b867d2674d313",
+      "0x5138c8": "dee1f68dd10b5d500d094159508abf1ddcaef73758fdd5611175b90ea7e6b8c4"
+    }
+  },
+  "cryptography": "50.0.0",
+  "executions": {
+    "cortex-a53": {
+      "partial_body": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "body_io_stop",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 11
+      },
+      "partial_header": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "io_before_body",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 2
+      },
+      "receipt_stop": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "response_digest",
+          "receipt_call",
+          "receipt_return",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "913bf114fced49486de6a6ddeb80615a056b79f0c08003f74e6a52e7ad6bdcdd",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "77f05cc5a13f722233d9bf0ef5bc69c46521eb05927123a8a455b097f576109b"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      },
+      "rejected_open": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "crypto_error_block",
+          "finish_return",
+          "request_return"
+        ],
+        "private_error": 1,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "none",
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      },
+      "rejected_record": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "request_return"
+        ],
+        "private_error": 2,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "389e657ab5362006ef6919064f7a580c943858b61b4a8dac719747e500b73e31",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "06532f7eecaa4f7583b7e699969d1cfa6d5fda82aedb3c76e2be5c253337e52e"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 30
+      },
+      "request_write_stop": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "io_before_body",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": null,
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 0,
+        "response_bytes_consumed": 0
+      },
+      "short_complete": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "length_stop",
+          "request_return"
+        ],
+        "private_error": 4,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 29
+      },
+      "small_destination": {
+        "ordered_sites": [
+          "request",
+          "preseal_tail_return"
+        ],
+        "private_error": 4,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": null,
+          "seal_entries": 0,
+          "seal_expected_length_returns": 0,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 0,
+        "response_bytes_consumed": 0
+      },
+      "success": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "response_digest",
+          "receipt_call",
+          "receipt_return",
+          "request_return"
+        ],
+        "private_error": null,
+        "receipt_bytes_sent": 36,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "913bf114fced49486de6a6ddeb80615a056b79f0c08003f74e6a52e7ad6bdcdd",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "77f05cc5a13f722233d9bf0ef5bc69c46521eb05927123a8a455b097f576109b"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      }
+    },
+    "max": {
+      "partial_body": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "body_io_stop",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 11
+      },
+      "partial_header": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "io_before_body",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 2
+      },
+      "receipt_stop": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "response_digest",
+          "receipt_call",
+          "receipt_return",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "913bf114fced49486de6a6ddeb80615a056b79f0c08003f74e6a52e7ad6bdcdd",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "77f05cc5a13f722233d9bf0ef5bc69c46521eb05927123a8a455b097f576109b"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      },
+      "rejected_open": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "crypto_error_block",
+          "finish_return",
+          "request_return"
+        ],
+        "private_error": 1,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "none",
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      },
+      "rejected_record": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "request_return"
+        ],
+        "private_error": 2,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "389e657ab5362006ef6919064f7a580c943858b61b4a8dac719747e500b73e31",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "06532f7eecaa4f7583b7e699969d1cfa6d5fda82aedb3c76e2be5c253337e52e"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 30
+      },
+      "request_write_stop": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "io_before_body",
+          "request_return"
+        ],
+        "private_error": 3,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": null,
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 0,
+        "response_bytes_consumed": 0
+      },
+      "short_complete": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "length_stop",
+          "request_return"
+        ],
+        "private_error": 4,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 29
+      },
+      "small_destination": {
+        "ordered_sites": [
+          "request",
+          "preseal_tail_return"
+        ],
+        "private_error": 4,
+        "receipt_bytes_sent": 0,
+        "record_operations": {
+          "open_entries": 0,
+          "opening_answer": null,
+          "reference_opened_plaintext_sha256": null,
+          "request_cipher_sha256_on_socket": null,
+          "seal_entries": 0,
+          "seal_expected_length_returns": 0,
+          "submitted_cipher_sha256": null
+        },
+        "request_bytes_sent": 0,
+        "response_bytes_consumed": 0
+      },
+      "success": {
+        "ordered_sites": [
+          "request",
+          "seal_call",
+          "seal_entry",
+          "seal_return",
+          "seal_length_ok",
+          "request_sent",
+          "header_complete",
+          "frame_complete",
+          "finish_call",
+          "open_call",
+          "open_entry",
+          "open_return",
+          "some_arm",
+          "finish_return",
+          "response_digest",
+          "receipt_call",
+          "receipt_return",
+          "request_return"
+        ],
+        "private_error": null,
+        "receipt_bytes_sent": 36,
+        "record_operations": {
+          "open_entries": 1,
+          "opening_answer": "some",
+          "reference_opened_plaintext_sha256": "913bf114fced49486de6a6ddeb80615a056b79f0c08003f74e6a52e7ad6bdcdd",
+          "request_cipher_sha256_on_socket": "6349c45ce7b4998ba10209b0072238289717b200568068ae6d9dd3df8d4f26fe",
+          "seal_entries": 1,
+          "seal_expected_length_returns": 1,
+          "submitted_cipher_sha256": "77f05cc5a13f722233d9bf0ef5bc69c46521eb05927123a8a455b097f576109b"
+        },
+        "request_bytes_sent": 30,
+        "response_bytes_consumed": 36
+      }
+    }
+  },
+  "fresh_nitro_attestation_tested": false,
+  "inputs_sha256": {
+    "proof/native-client-record-sites/README.md": "efc3bb82c35f7868477570a1cb4318042cfd6fdf29a726d4fc8d5d7eae7b2440",
+    "proof/native-client-record-sites/check.py": "35cdc3511e1415fc36859b6d5b4930e0ed1e74b29cea1de9ad67dea7bdb1a262",
+    "proof/native-client-record-sites/observe.py": "689829d0dc7e9f732966cab04351388e178dd5be97d635ca01243095d2117873",
+    "proof/native-client-record-sites/sites.py": "92c3a5a1d68416d5bed48b240e310357e2c61dbe548bb77aa8357fd44d5ef144"
+  },
+  "observer_controls": {
+    "charge a seal after the precondition returned": "rejected",
+    "charge an opening for an interrupted frame": "rejected",
+    "credit an accepted numerical opening as a rejected primitive": "rejected",
+    "drop the returned seal on a failed write": "rejected"
+  },
+  "parents_sha256": {
+    "proof/model-decoder/client_application_verdict_evidence.json": "bb1dd507a57e50a743987d2200de329e055b74a5e1feae7bd358898537d14216",
+    "proof/model-decoder/client_request_seal_evidence.json": "b8db9284f91820c903d97b022c660e430a4e799827dfafb68ce150ae5302055f",
+    "proof/model-decoder/client_response_open_evidence.json": "ca67ce14c0ef058c086db2e25ad57742c716a0da8a1bb2131abb8d52c4a87828",
+    "proof/model-decoder/client_transport_handoff_evidence.json": "1f55bf4ac42b560198ce3973db94894b55b53d363f3caa9394830194d4d8c6dd"
+  },
+  "requires_live_admission_and_history_completeness": true,
+  "runtime_imports_sha256": {
+    "experiments/static-sha256/arm_model.py": "aad92c0a50595a58c9d52521aa2f41596a9c663f14359ddc7b09ac5e75d44e16",
+    "experiments/static-sha256/check_boundaries.py": "5b8015871eb6f97b118c0f811463df5e0dbf925a07085f888391bc6e62e75846",
+    "experiments/static-sha256/check_client_initial_sha.py": "db9827a5a63ae370b6808c753563e1b16a3d100f5ae06054f7ff268421fc084e",
+    "experiments/static-sha256/check_client_initial_vectors.py": "c12d642f1291a9d280bce671f2fbf1a43598b8c40a3cebb4cc19c11fe36c544d",
+    "experiments/static-sha256/check_client_writer_vectors.py": "4c34980e8a1cd47890bc48079553bf925c621d2704859ed8e1ace537e64a2318",
+    "experiments/static-sha256/check_integration.py": "3c00477665bd2392f8ae62849f55033ab21da037b32b4355c5b22ce8ee9a25a2",
+    "experiments/static-sha256/check_primitive_vectors.py": "f8c2843d8db691fab800c4cf149d5d3da0220163ae52ec70b75993932a8023b8",
+    "experiments/static-sha256/check_primitives.py": "000c27f9521606688d0dad912a35b718f162e6f1bf2c69d1cc54eba02437b3c8",
+    "experiments/static-sha256/check_reader_shared_vectors.py": "09c8a5967f61cc4c8ff2be7fc0bd1b3c648702b3d711f034b10f2eaebc602519",
+    "experiments/static-sha256/check_responder_initial_vectors.py": "fac789e22b65d188a56c473b789ca9025d9843fbf36680fa7f301b5da56eeaa5",
+    "experiments/static-sha256/client_initial_sha_methods.py": "f801cae605e77bea3f3d8a2f59698da422bd655e15281e2c04139aba5576617d",
+    "experiments/static-sha256/prepare_reset.py": "8a00b4cf6c1426984298a773defd57a4abff7157277675e81eb4c3e6fc3f2f3c",
+    "proof/model-decoder/accepted_request_vectors.py": "ac2adebbf956843219c24fc342b3552c101dfb8e5698588378882ef6bfa0282e",
+    "proof/model-decoder/check_decoder.py": "9aed1590009410e9394e49315d5bbb8857a966d893dca03bd1cd7d270efe0ad9",
+    "proof/model-decoder/client_second_vectors.py": "df4e2304f245a165ead4c3e0ab476aa48bcc926b40e10f2feb5a9c5013dd39fb",
+    "proof/model-decoder/embedding_breakpoint.py": "8a18c10bb723897b6644a3153100f8754e9fe3e0673c559bf17c2f5c4f2bc1b3",
+    "proof/model-decoder/embedding_vectors.py": "cef278671d3e40d271d05fabbcd62af156391ce8e82883c5ea0364a6a436da32",
+    "proof/model-decoder/kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/model-decoder/second_flight_ingress_vectors.py": "349e9e0cf46d96cd093dee90da8e6924edd28d490895354b244697215bd40c3b",
+    "proof/model-decoder/transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "proof/native-wipe/check.py": "ca4bf92bb9dd131a1bdc7544440a202e8b03dc3264d1e1cc564b738f0726f897",
+    "proof/native-wipe/elf.py": "42879896659148559a79c65e1ad618f7e505d80972a67063a3427d4df77037ba"
+  },
+  "schema": 1,
+  "selected_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "sites": {
+    "body_io_stop": "0x38432c",
+    "crypto_error_block": "0x385858",
+    "finish_call": "0x384310",
+    "finish_return": "0x384314",
+    "frame_complete": "0x3842d8",
+    "header_complete": "0x384248",
+    "io_before_body": "0x384270",
+    "length_stop": "0x384268",
+    "open_call": "0x38579c",
+    "open_entry": "0x5137d0",
+    "open_return": "0x3857a0",
+    "preseal_tail_return": "0x383f88",
+    "receipt_call": "0x384350",
+    "receipt_return": "0x384354",
+    "request": "0x383ef8",
+    "request_return": "0x38420c",
+    "request_sent": "0x3841b0",
+    "response_digest": "0x384344",
+    "seal_call": "0x3840b0",
+    "seal_entry": "0x5138c8",
+    "seal_length_ok": "0x3840bc",
+    "seal_return": "0x3840b4",
+    "some_arm": "0x3857a4"
+  },
+  "tools_sha256": {
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "lld": "9fe419ad20d121580a5289b36b4c32a1d4ce13cf6c5d113d71d890a1a43cdeba",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943"
+  },
+  "trace_format": "one guest instruction per TB, exec/nochain filtered by selected PCs"
+}

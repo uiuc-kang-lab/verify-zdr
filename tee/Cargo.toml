@@ -1,0 +1,30 @@
+[package]
+name = "confined-tee"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Independent workspace: does not change the inference crate or its dependency graph.
+[workspace]
+members = ["nitro", "boundary", "producer"]
+resolver = "2"
+exclude = ["vendor/aws-nitro-enclaves-nsm-api", "vendor/snow"]
+
+[dependencies]
+confined-boundary = { path = "boundary" }
+sha2 = "=0.10.9"
+snow = { version = "=0.10.0", default-features = false, features = ["default-resolver", "use-chacha20poly1305", "use-curve25519", "use-sha2"] }
+zeroize = { version = "=1.8.2", features = ["alloc"] }
+
+[dev-dependencies]
+# OS entropy is enabled for software tests only; backend RNGs are explicit.
+snow = { version = "=0.10.0", default-features = false, features = ["use-getrandom"] }
+
+[profile.release]
+panic = "abort"
+
+# Pin the audited raw-entropy-buffer cleanup without changing the NSM API.
+[patch.crates-io]
+aws-nitro-enclaves-nsm-api = { path = "vendor/aws-nitro-enclaves-nsm-api" }
+
+snow = { path = "vendor/snow" }

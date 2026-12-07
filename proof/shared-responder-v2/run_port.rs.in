@@ -1,0 +1,20 @@
+// A local operation preserves both observations. A submission appends its raw
+// exchange and replaces the held value only when the game delivered one.
+pub open spec fn deposited(a:Answer)->bool {a is External || a is Started}
+
+pub open spec fn passage<O:IssuedOracle>(old:O,new:O,reply:Option<Answer>)->bool {
+    match reply {
+        None=>new.journal()==old.journal() && new.held()==old.held(),
+        Some(a)=>new.journal()==old.journal().push(new.journal().last()) &&
+            if deposited(a) {O::deposit(new.journal().last(),new.held())} else {new.held()==old.held()},
+    }
+}
+
+impl<O:IssuedOracle> Relay<O> {
+    pub fn withdraw(&mut self)->(v:Option<O::Held>)
+        requires old(self).valid(),
+        ensures final(self).valid(),v==old(self).oracle().held(), final(self).oracle().held().is_none(),
+            final(self).log()==old(self).log(), final(self).schedule()==old(self).schedule(),
+            final(self).oracle().journal()==old(self).oracle().journal(),
+    {self.game.withdraw()}
+}

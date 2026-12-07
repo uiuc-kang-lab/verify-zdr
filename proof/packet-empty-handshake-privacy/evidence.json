@@ -1,0 +1,123 @@
+{
+  "cv": {
+    "controls": [
+      "different_encryption_alias",
+      "mask_associated_data",
+      "nonempty_branch",
+      "second_query"
+    ],
+    "cryptoverif_sha256": "fe0b1a402eb48e7a7b9f3a6fe665a76fa8d92f98c297857e4b04a4ef7f7338d4",
+    "games": 140,
+    "library_sha256": "3d296561d972b20cf443ca4acc2280e4c19f558f8233cd204cec47a915a5df94",
+    "macro_normalized_sha256": "00ce18ef2548ad3739618799bca2eb7e24585d3134a929cfddbc87d7693ed9ef",
+    "selected": {
+      "36": {
+        "call": "P_enc(time_37, 1, maxlength(game 132: payload2_1))",
+        "definitions": 2,
+        "game": 132,
+        "plaintext_binder": "payload2_1",
+        "plaintext_bytes": 0,
+        "queries_per_key": 1,
+        "signed_coefficient": "2 * #c_init2resp_recv",
+        "time": "time_37",
+        "upper": "0"
+      },
+      "37": {
+        "call": "P_enc(time_38, 1, maxlength(game 136: payload1_1))",
+        "definitions": 1,
+        "game": 136,
+        "plaintext_binder": "payload1_1",
+        "plaintext_bytes": 0,
+        "queries_per_key": 1,
+        "signed_coefficient": "2 * #c_config_initiator",
+        "time": "time_38",
+        "upper": "0"
+      }
+    }
+  },
+  "inputs_sha256": {
+    "proof/packet-empty-handshake-privacy/README.md": "2ffb9d4dd33b749e9a8d767e87ecbc913858c5297b4bf2fcca2a5c730dd491ef",
+    "proof/packet-empty-handshake-privacy/cases.py": "7c334b7c7b46a4d21d54eec92e5b64e3e6110f4905ddbd1d268aa7b0a0912cfb",
+    "proof/packet-empty-handshake-privacy/check.py": "2880fc4f5123f4960f962ed1816f41f85533d323406932331996cddb97807578",
+    "proof/packet-empty-handshake-privacy/price.py": "4b06d0a75a76c5b81c79b2383cf4d1444e57b2df4e782e8af6efeb842950d544",
+    "proof/packet-empty-handshake-privacy/privacy.rs": "d16d3bb391acdf68c2bfac402d74d8c7ee9b6dba8b7578e1239b3572e561eaf5"
+  },
+  "parents_sha256": {
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/source_transport_handoff_evidence.json": "58d45950b5ca9794e322d9f8fb0aefd4b5e6d6787405ea8827d9fb5519b0e8a7",
+    "proof/packet-primitive-certificates/evidence.json": "340bd50d5498d683e4c8a131ccd462d6c19175acf91d4100da6de2d019f75e84"
+  },
+  "pricing": {
+    "binding_controls": [
+      "charged_traffic_instead",
+      "wrong_local_key_count",
+      "changed_plaintext_source",
+      "dropped_signed_orientation"
+    ],
+    "original_guarded_intercept": "111565097647522860385615359221488631109947756647971/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "private_traffic_slots_still_unpriced": [
+      34,
+      35
+    ],
+    "refined_guarded_intercept": "111565097647522860385615359221488631109947756647971/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "unpriced_guarded_upper": null,
+    "unpriced_original_active": 35,
+    "unpriced_original_upper": null,
+    "unpriced_original_weight": 114,
+    "unpriced_remaining_active": 33,
+    "unpriced_remaining_weight": 104,
+    "unpriced_removed_weights": [
+      4,
+      6
+    ],
+    "upstream_synthetic_certificate_regression": {
+      "both_assigned_and_unassigned_handshake_slots_agree": true,
+      "full_signed_positions": 38,
+      "last_positions": [
+        0,
+        0
+      ],
+      "legacy_nonzero_leaf_upper_replaced": true,
+      "synthetic_guard_cut_bounds": [
+        "1/8",
+        "1/16"
+      ]
+    },
+    "worked_resource_sha256": "515278d9a08f83bf7d90b729712e63c50b2f3cfe4ae93af32298d8a4ddf15a85"
+  },
+  "schema": "packet-empty-handshake-privacy-v1",
+  "scope": {
+    "arbitrary_common_key_and_context": true,
+    "deployment_estimate": null,
+    "handshake_plaintext_bytes": 0,
+    "nine_integrity_terms_changed": false,
+    "one_query_per_local_key": true,
+    "real_cipher_oracle_advantage": "0",
+    "remaining_traffic_privacy": [
+      34,
+      35
+    ],
+    "zero_rows": [
+      36,
+      37
+    ]
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "strict": {
+    "article_obligations": 5,
+    "controls": {
+      "allow_nonempty_query": "semantic obligation rejected",
+      "count_unanswered_slot_as_prior": "semantic obligation rejected",
+      "switch_last_signed_coefficient": "semantic obligation rejected",
+      "zero_associated_data": "semantic obligation rejected"
+    },
+    "signed_obligations": 135,
+    "signed_source_sha256": "c26bbeaf750acce028002352b1d43dc7dba255823dd144b1994f12834b97cd5f",
+    "tools_sha256": {
+      "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+      "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+      "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+      "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+    }
+  }
+}

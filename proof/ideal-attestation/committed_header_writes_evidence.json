@@ -1,0 +1,85 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_committed_header_writes.py": "f3ead39085e94373b11fc7df0110ffde84f23a3337f37193e5b6bb9db8c5d795",
+    "proof/ideal-attestation/check_header_deadline_mass.py": "549914ff655a854b193503b8a55f7361aeac9c089bfb00b369fad4898f2a3125",
+    "proof/ideal-attestation/check_public_response_header.py": "ecc17efb7ad8c063f47f43cbec455bc0deafbf2817deea61a47c228f7d6f4484",
+    "proof/ideal-attestation/committed_header_public_replay.py": "afa770d7939a37ea2e5d7dfe7980a273db443c3b56929e8b196e0b0726919332",
+    "proof/ideal-attestation/committed_header_public_replay.rs": "7d1af8f26ed407c3e8b892308013b3c1d50c8ee551ce253c6f101549729d4bbf",
+    "proof/ideal-attestation/committed_header_vectors.rs": "4a06136c7607f5c303c839429c265471b62cffaa510b3b8d6099c30ee63e33bc",
+    "proof/ideal-attestation/committed_header_writes.rs": "b21c2c5a9ca3a3e32fc852acde8d48717cc438bc3b0d0a2913fe1cf8d649a581",
+    "proof/ideal-attestation/header_deadline_mass.rs": "39298ba1dff4f0d1476cbaf24a06cb452441351bd9faded6710a028071804be5",
+    "proof/ideal-attestation/header_deadline_profile.rs": "2f04e6070917f608d856854136a687a8083e9d799942aecc188e02e7c5492759",
+    "proof/ideal-attestation/public_response_header.rs": "c20a3691108a0f6fb3c0872d4cce7c9451760d9754e61b77c4e252f3915f7a1d",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_scheduled_external.py": "70b674ac7af99c5c22634810bbef4b39300cd6a11979d9989c28b3f1efb86b79",
+    "tee/boundary/src/finite_oracle.rs": "10fba09d699b3e1de125def5f9ab90775e6e76a7e635a3715b77ec4eff7f9c85",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/header_deadline_mass_evidence.json": "c5c8e08bf70b90b29f4f8b2d367091eb236b99c34b4687326ec396f354ea761f"
+  },
+  "public_wire_replay": {
+    "calibration_service": "original",
+    "held_out_service": "framed",
+    "public_transfer_projection": {
+      "framed": [
+        [
+          "0000001a",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "00000024",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "original": [
+        [
+          "0000001a",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "00000024",
+          [
+            3,
+            1
+          ]
+        ]
+      ]
+    },
+    "verified_output": [
+      "zero-byte-prefix commitments 0000001a 0000001a",
+      "matched 2/2 first relay header pieces and 1/2 completed headers"
+    ]
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "semantic_controls": {
+    "charge_a_zero_byte_history": "assertion failed",
+    "compare_the_source_to_itself": "postcondition not satisfied",
+    "continue_into_the_response_body": "precondition not satisfied",
+    "drop_all_one_byte_histories": "assertion failed",
+    "forget_a_previous_mismatch": "postcondition not satisfied",
+    "interrupt_only_the_offer": "precondition not satisfied",
+    "reoffer_the_start_after_a_partial_write": "postcondition not satisfied",
+    "reuse_prefix_instead_of_skipping_it": "assertion failed"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "vectors": "7269 partition and termination cases; 6 misses among 13 positive tickets and 0 among 124 empty tickets",
+  "verified": 105
+}

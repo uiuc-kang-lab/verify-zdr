@@ -1,0 +1,37 @@
+verus! {
+impl<'p,C:client::Primitives,G:RawPort,R:ApplicationRoute,H:Checkpoint,P:PrivatePort<H>> Sessions<'p,C,G,R,H,P> {
+    pub closed spec fn flights(&self)->Flights<R>{self.external}
+    pub open spec fn raw(&self)->Seq<run_custody::Exchange>{self.hub().clients().raw()}
+    pub fn external_phase(&self,ctx:usize)->(out:Option<FlightPhase>)
+        ensures out==match self.flights().at(ctx){Some(f)=>Some(f.phase()),None=>None},
+    {let i=self.external.index(ctx)?;Some(self.external.get(i).status())}
+
+    /// The private routing operation consumes this context's successful flush.
+    pub fn take_external(&mut self,ctx:usize,choice:R::Selection)->(out:Option<R::Peer>)
+        requires old(self).valid(),
+        ensures final(self).valid(),final(self).hub()==old(self).hub(),final(self).seats()==old(self).seats(),
+            final(self).handler()==old(self).handler(),final(self).servers()==old(self).servers(),
+            final(self).flights().ids()==old(self).flights().ids(),
+            forall|k:int| 0<=k<old(self).flights().all().len() && old(self).flights().ids()[k]!=ctx
+                ==> #[trigger] final(self).flights().all()[k]==old(self).flights().all()[k],
+            out.is_some()==(old(self).flights().at(ctx) matches Some(f) && f.phase()==FlightPhase::Flushed
+                && (f.origin().epoch() matches Some(e) && R::allowed(e,choice))),
+            (old(self).flights().at(ctx) matches Some(f) && f.phase()==FlightPhase::Flushed)
+                ==> final(self).flights().at(ctx).unwrap().phase()==FlightPhase::Taken,
+            out matches Some(peer) ==> ({
+                let f=old(self).flights().at(ctx).unwrap();let w=f.origin();let e=w.epoch().unwrap();let s=w.source();
+                &&& w.provenance() && w.id()==ctx && s.is_prefix_of(final(self).raw()) && s.len()>0
+                &&& run_custody::born::<R>(e,ctx,s.drop_last())
+                &&& run_custody::released(s.last(),ctx,w.first(),w.material())
+                &&& R::linked(e,choice,w.material(),peer)
+                &&& f.offset()==52 && f.wire()==application_frame::frame(w.material().second@)
+            }),
+    {
+        let Some(i)=self.external.index(ctx) else{return None;};
+        proof {self.external.all()[i as int].facts();}
+        let out=self.external.edit(i).take(choice);
+        proof{self.external.kept(&old(self).external,self.raw(),i);}
+        out
+    }
+}
+}

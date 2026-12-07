@@ -1,0 +1,65 @@
+{
+  "erased_production_bodies_sha256": {
+    "effects::read_frame": "d96070f21dfcf033ef18f377d87f1b979115f17a037a8cf0e2872fdc043c8489",
+    "effects::write_frame": "655e97b5b74ed111170d2dde1dd9617fa3dffc66dabda68006521174916c68fc",
+    "noise_nk::finish_responder": "daa94b793b40e5e513a9e637d058649bbdecce22f34269b28f31d7cacd3c6e09",
+    "noise_nk::open_once": "ade3944d7cc8b3356cf076860bc20c3dd5c7fc40f9dcbe808fa1c1d486c6ebf0",
+    "noise_nk::seal_once": "8882282b6f368f737c9bc366aaf43a333b8300b52b69b1ea1b499a4ddb2a15e8",
+    "server::encode": "b17c4c22b4ff59eab3726e11b35f2e717e92a1be83104675d3b4b1197f1e0e9a",
+    "server::finish": "2e6d81e65e9992b806e18039693ef911239a3cd67a26fb4389c148bdd1debd80",
+    "server::start": "2880b7c4a5b6ae82f19c7dd809d2491b585c9068ddfa3769a5f5f14914dba983"
+  },
+  "native_execution": {
+    "authorized_deliveries": 15,
+    "bad_first_flights": 1,
+    "issuer_refusals": 1,
+    "offer_failures": 215,
+    "oversize_registrations_rejected": 1,
+    "partial_or_failed_writes": 8,
+    "reference_deliveries": 1,
+    "rejected_wire_or_reuse": 14,
+    "roster_rejections": 3,
+    "second_failures": 55,
+    "short_first_frames": 52,
+    "stopped_handles": 3
+  },
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "registry_packages": 38,
+  "rejected_changes": [
+    "finish_other_first_flight",
+    "issue_for_other_challenge",
+    "release_after_failed_offer",
+    "release_after_failed_second"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/ideal-attestation/check_dummy_epoch.py": "add5c9da1c5d239a1b7df99dd6127b6dc2ad8e7559c973aa30e667afa4f9c87f",
+    "proof/ideal-attestation/owned_vectors.rs": "349f7236e79804f0e2fc89848a0a13e5d85674cc0bc4fb1f408545644b0a5481",
+    "proof/shared-responder-v2/check_single_issuer.py": "80168285b95a5873784d1621313bd793d699356db78169129872870f62f62125",
+    "proof/shared-responder-v2/issued-keys-evidence.json": "99755cd2bb9680b24c4192022c5e8bbfd9c4c9f255a814c70af9741a539afee0",
+    "proof/shared-responder-v2/issued_record.rs.in": "2dd3fefb49ab602b2e96792f8a5e88db3c3794d0c1cc72fabf7aba82fe0ecf63",
+    "proof/shared-responder-v2/protected-enrollment-evidence.json": "ef4946c7fac2f32f9d34c7eecb3d0c1db3a9b4e3d951ca0aaa5e1850c9b65591",
+    "proof/shared-responder-v2/retained_wire_vectors.rs": "2e338936a49f325de436e789d1006b1d2950216447854ebe01ad90f3a6b8c426",
+    "proof/shared-responder-v2/single_issuer.rs.in": "92dc67e723571bd7223feb0e57b075576f69e5cf96bb8bd8b1686512e9bf92f2",
+    "proof/shared-responder-v2/single_issuer_vectors.py": "a6c77a4eb0598ecc059f4ca67eb77628c255cc6893bc5641ae162fd8242f34c7",
+    "proof/shared-responder-v2/single_issuer_vectors.rs.in": "013ad1ef834d41266b12867553c81f6c8be4e63c624eaf89b92d3385a0ba0aa9",
+    "proof/shared-responder-v2/stage_single_issuer.py": "b98fd31bda0346d6c4401e9cd16198db74b7053be69d0513087a6c77d4bdd57f",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/boundary/Cargo.toml": "40e69d1fb0120565494b927e017b6032b71addeb02b4f76b98ecf884b19d7946"
+  },
+  "staged_boundary_sha256": "fab77f73ddd083e032019d79407dbb67b9219c63de84176ad04e46136d703453",
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_confined_boundary": 709
+}

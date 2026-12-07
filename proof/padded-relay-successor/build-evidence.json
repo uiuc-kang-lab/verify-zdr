@@ -1,0 +1,55 @@
+{
+  "canonical_build_path": "/tmp/fv-relay-successor/first",
+  "command": [
+    "cargo",
+    "build",
+    "--manifest-path",
+    "tee/Cargo.toml",
+    "-p",
+    "confined-nitro",
+    "--release",
+    "--locked",
+    "--offline",
+    "--no-default-features",
+    "--features",
+    "service",
+    "--target",
+    "aarch64-unknown-linux-musl",
+    "--bin",
+    "nitro-relay"
+  ],
+  "elf": {
+    "bytes": 690984,
+    "sha256": "119e961aa340f839d66303a82c2fadfd3045f4a99b06589296f601c040dcd164"
+  },
+  "recipe_sha256": "4f3b0ae76b328206a9432f778620565fa96176d905e001912bb4924be9363931",
+  "rustc": [
+    "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "binary: rustc",
+    "commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "commit-date: 2026-11-09",
+    "host: aarch64-unknown-linux-gnu",
+    "release: 1.100.0",
+    "LLVM version: 23.1.5"
+  ],
+  "source_commit": "279da453aca102b93032d0f8c04a17916428483d",
+  "source_trees": {
+    "Cargo.toml": "99accb8bfaef835e3d20182e9e5189a35aaee6ef",
+    "examples": "0f002d20aeff3f6d30da61f2373dd785dff75d1f",
+    "models": "4490a3b4579693a1b55f05c61198ab523ee76ece",
+    "src": "2b320d16a52d47c5c24efac19deed0e946a1c010",
+    "tee": "89254c60ffd981439749b69cc602c7499ae930b8"
+  },
+  "sources_sha256": {
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/nitro/Cargo.toml": "da4828b88c63a3ed7aa93d0bc75835a554d33ef8564a89ed1fd3d534fc5372ef",
+    "tee/nitro/src/bin/relay.rs": "55240d798b40a92a00bed4d4db19ed38b6c3fa416559ec03bc488bba2201fdfd",
+    "tee/nitro/src/config.rs": "ef824cd1ded92bb3186afc9888d6f9bcf00c040f7fada04664e79e9311394e40"
+  },
+  "tools_sha256": {
+    "cargo": "392c317d939102f482142d8058db862c48b27a98e93a95d9ab4ac9661fc32ab4",
+    "rust-lld": "59c622d98f5beaa33cad002ae0d273d66423c47e23a9428b06ada34f919f980f",
+    "rustc": "8fee0134937bac4ab25e3915b64b4103c4338bb76699136d331b3958fecf7279"
+  },
+  "verus_commit": "078b7dde7f484c78bfc7b66a70f28ba171e6d3dd"
+}

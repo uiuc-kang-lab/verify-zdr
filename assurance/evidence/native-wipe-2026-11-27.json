@@ -1,0 +1,111 @@
+{
+  "accepted_replay": {
+    "artifact_local_path": "target/native-wipe/nitro-service-default",
+    "artifact_sha256": "a4715b85d26fcd911f3aab11631a16e074234b09ec1f8454b70faeec3fdd0cba",
+    "axiom_inventory_checked": true,
+    "before_after_inputs_unchanged": true,
+    "build_profile": {
+      "default_features": false,
+      "features": [
+        "service"
+      ],
+      "fresh_target_directory": true,
+      "target": "aarch64-unknown-linux-musl"
+    },
+    "closed_theorems_required": true,
+    "hol_kernel_rebuilt": true,
+    "passed": true,
+    "proof_log_sha256": "b82926dc71605254ea143818a8110476ca16fab1e17a34f0e0c85199b6a1db54",
+    "receipt_local_path": "target/native-wipe/receipt.json",
+    "receipt_sha256": "cca94ab645db0ae5d3a296710a73112d59437b844290ff236f9cbac7fe335ddf",
+    "seconds": 360.692,
+    "theorem_statement_sha256": {
+      "CLEAR_BYTES_SUBROUTINE_CORRECT": "6cba1bb41e44453b9c2043dda1b67155514165be2ab29eaea5919aafa1a59d04",
+      "CLEAR_BYTES_SUBROUTINE_SAFE": "39317cbbee196b1239eaa2493b787f12a19553417c709a177f8173d74b6dac29",
+      "NOISE_WIPE_SUBROUTINE_CORRECT": "18e052509f537f8c6780c6cc6bac08d529fca96e24e1b0f08366ccd8768098a2",
+      "NOISE_WIPE_SUBROUTINE_SAFE": "da86dda73a728429c7903737670fd847282917b29e1c318f61aa084d6d759387"
+    },
+    "theorems": [
+      "CLEAR_BYTES_SUBROUTINE_CORRECT",
+      "CLEAR_BYTES_SUBROUTINE_SAFE",
+      "NOISE_WIPE_SUBROUTINE_CORRECT",
+      "NOISE_WIPE_SUBROUTINE_SAFE"
+    ]
+  },
+  "assumptions": [
+    "Pinned HOL kernel, parser, OCaml toolchain and ARM semantics are sound",
+    "Valid ABI inputs, writable private slice, immutable disjoint code",
+    "Execution follows the modeled ARM semantics without asynchronous interference",
+    "Native symbol/source association, compiler, linker and ELF loader are trusted"
+  ],
+  "coverage": {
+    "call_inventory_complete": false,
+    "certified_instruction_bytes": 36,
+    "diagnostic_direct_call_sites": 12,
+    "executable_file_bytes": 614360,
+    "not_additive_with_other_artifact_receipts": true,
+    "selected_symbols": {
+      "helper": {
+        "address": 11797516,
+        "file_offset": 9634828,
+        "section_index": 5,
+        "size": 24,
+        "symbol": "_RNvNtCsajHuPYUSoTH_12confined_tee6memory11clear_bytes"
+      },
+      "noise_adapter": {
+        "address": 11800660,
+        "file_offset": 9637972,
+        "section_index": 5,
+        "size": 12,
+        "symbol": "_RNvXs1_NtCsajHuPYUSoTH_12confined_tee5noiseNtB5_10PrimitivesNtNtCsgU8LNkYEexu_17confined_boundary8noise_nk10Primitives4wipe"
+      }
+    },
+    "uncovered_function_symbols": 1708
+  },
+  "exclusions": [
+    "Unproved callers and destructors, including Zeroizing Drop and spare capacity",
+    "Other copies, compiler spills, registers or stack outside the slice",
+    "Failure, panic, abort, cancellation, signals and platform disposal",
+    "Speculation, caches, physical remanence and whole-application security"
+  ],
+  "kind": "historical_scoped_machine_proof_summary",
+  "notice": "Non-authorizing summary of a completed local replay. Not a whole-application proof, release certificate, or substitute for the complete receipt/logs. Later source, tool or artifact changes require new acceptance.",
+  "recorded_date": "2026-11-27",
+  "schema": 1,
+  "scope": "Default Linux ARM64 clear_bytes and Noise wipe adapter; architectural memory on normal return only",
+  "source_context": {
+    "checker_sha256": "f8197da9705702a02be471b735a01958f7d839ada59283af7c13739e5b01f62c",
+    "parent_commit": "ded12faa22a08b0095fdb6b309e9ab1c13ac2d72",
+    "proof_source_sha256": "23aa709c6b7dfd967cc6b4314557e38cea78c40691bc7d79f4f872a85d0697cc",
+    "repository_input_inventory_sha256": "ae6c08befaa6401095cdf1ece0d694698cb590d594ac2b355ee35545f9ebdc42",
+    "uncommitted_changes_present_during_replay": true
+  },
+  "supplemental_validation": {
+    "full_release_gate_rerun_for_this_change": false,
+    "independent_validation_sha256": "06ddacd290d24f17f9eae0afb2ab0fbc733808ddd8d752ccf022214a2bf033d6",
+    "inventory_negative_fixtures_rejected": 7,
+    "inventory_report_sha256": "c0854ec1bd1a4f81c7e0b481c64e8092e8347c37696febdc73ff94dc424358e9",
+    "local_evidence_directory": "target/native-wipe-supplemental",
+    "native_wipe_checker_tests": 32,
+    "nitro_hardware_validation": false,
+    "release_gate_tests": 23,
+    "release_runtime_test_executions": 52,
+    "runtime_log_sha256": "d968946acd045b34bb6c90734fd1e86a27634ad4064fa33e648e3fdb8e22c796",
+    "runtime_record_sha256": "f9c9437f2e0ee2f6453df68cc557a62bdbf256513514d7234214bdd0d3a0c856",
+    "runtime_suite_counts": [
+      28,
+      18,
+      6
+    ],
+    "semantic_mutation": {
+      "change": "STRB WZR,[X0] to STRB W1,[X0], with both raw opcode and asserted literal changed",
+      "counterexample": "n=2, i=0 writes byte1, violating the whole-buffer zero postcondition",
+      "invocation": "semantic-mutation/result/invocation.json",
+      "invocation_sha256": "30981406dd4d1ea5eb8adeb46a95d584953409d2b1c3d224cbcbf7e4a02b8301",
+      "native_exit_code": 2,
+      "native_log_sha256": "d1f56eacecbe8498234b214ed7a6d815070b5278540305f2e8fcda3919c65275",
+      "result": "rejected by zero-prefix semantic obligation after valid byte binding and three loop instructions",
+      "scope": "Supplemental development replay using cached authenticated base module; distinct from fresh acceptance of original code"
+    }
+  }
+}

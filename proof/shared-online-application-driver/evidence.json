@@ -1,0 +1,104 @@
+{
+  "compiled_examples": {
+    "active_cases_and_reject_votes": 258,
+    "common_weight": 3,
+    "compiled_observations": 28,
+    "first_rejection": 4294967295,
+    "paired_reference_yes": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "public_prefixes": [
+      17,
+      23
+    ],
+    "uniform_words": 4294967296
+  },
+  "inputs_sha256": {
+    "proof/shared-online-application-driver/README.md": "d0edb5e0721934d919dc038b6055372e711445f0b1c857ba4f5c7288ea4b063c",
+    "proof/shared-online-application-driver/check.py": "10c2831d7c52ef1b42b120f548f497b2d00285333a3dccdadef03f17b52c1811",
+    "proof/shared-online-application-driver/common.rs": "34ba17cb7457761bd74a1ae502cad0dee310d0c2ae51eb2ff8d52a2aeadbe13d",
+    "proof/shared-online-application-driver/distance.rs": "6f10c94c7cb60187f58ffec3d3beb548849cafbc33efc9d40c5ff621f505e118",
+    "proof/shared-online-application-driver/driver_application.rs": "59fb858ff39df67b6d3ddcbafbe333e7d53095918a6c11c03d618ba5abf78f37",
+    "proof/shared-online-application-driver/fixture_rule.rs": "cf3f75d7f71daea93c8827680fd80ca65e5c5c7eaf0eae8d763658bbbde2c419",
+    "proof/shared-online-application-driver/midpoint_examples.py": "c576a04773ebe29891f05800e15c7a511ca372ba182089c13ec5b3069d7b8277",
+    "proof/shared-online-application-driver/vectors.rs": "2e67757cb55a63d150420a1ead22716466dce20eddeda752df56c007ebe8ddb9"
+  },
+  "parents_sha256": {
+    "proof/issuer-packet-application-bound/evidence.json": "ff6a0946417dcdedeabf57fc55a46ab73cece210a1b55745d71549a1eb4cb66e",
+    "proof/online-application-prefix-driver/evidence.json": "7f334154fe001caa869a22f7bf81519f5555733627813fca66082733cf1c7893"
+  },
+  "schema": "shared-online-application-driver/v1",
+  "scope": {
+    "deployment_probability": null,
+    "direct_guess_denominator": "2*A*B*W",
+    "direct_guess_excess": "B*dL+A*B*M+A*dR",
+    "efficient_deployment_compiler_proved": false,
+    "entry_theorem": "shared_application::shared",
+    "executable": "common_driver::Driver::observe",
+    "family_theorem": "common_driver::uniform",
+    "hidden_functionality_simulated": false,
+    "initializer_space": 4294967296,
+    "initializer_words": 1,
+    "input_law": "fresh uniform u32 independent of the common fixed flip tape",
+    "max_band_probes": "H*Bmax",
+    "max_bit_queries": "H",
+    "output": "stopped public observation",
+    "per_arm": "(N-j)*(2*d+A*M)+2*A*W*j",
+    "per_arm_denominator": "2*A*W*N",
+    "rejection_mass": "j=(2^32 mod public_table_mass)",
+    "setup": "one fixed observed public prefix per conditional fibre, preserved on rejection",
+    "uniformity": "one public compiler/install before hidden inputs, arm and final test; conditional next-law calibration for every admitted pair"
+  },
+  "semantic_controls": {
+    "assume_uncalibrated_table": [
+      "common_driver::mixture",
+      "precondition not satisfied"
+    ],
+    "drop_half_the_reference_budget": [
+      "midpoint_distance::side",
+      "postcondition not satisfied"
+    ],
+    "drop_initializer_rejection": [
+      "common_driver::mixture",
+      "postcondition not satisfied"
+    ],
+    "lose_existing_public_observation": [
+      "common_driver::observe",
+      "postcondition not satisfied"
+    ],
+    "replace_the_joint_reference": [
+      "shared_application::shared",
+      "precondition not satisfied"
+    ]
+  },
+  "staged_entry_sha256": "7dd1d2c8708678b449597679c41d58838bc75c5b0c54ae4f0ce6e2310c37f6fb",
+  "strict_executable": 234,
+  "strict_join": 926,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

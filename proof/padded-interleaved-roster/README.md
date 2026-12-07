@@ -1,0 +1,19 @@
+# Interleaved application sends under independently sampled handshakes
+
+Fix a finite list of honest handshake configurations and sample their rows independently with the original population weights. A bounded adaptive driver can activate any listed address, decide when to submit its request and response, execute local turns, and stop. Each choice can depend on the driver’s state after all earlier returns. One worker can wait while any number of other workers run. After a successful launch, the request uses that worker’s retained first directional key and the response uses its second. A rejected launch ends the lane. Sending in the wrong order, addressing a missing worker, and relaunching a spent worker produce a denial. [Machine and interleaving semantics](machine.rs) · [Original packet and handshake projection](../padded-delayed-request/delayed.rs)
+
+For a given driver, let εᵢ be a valid ceiling on the original single-worker advantage for each tester induced at worker i. With positive total roster weight, the absolute difference between the two driver acceptance probabilities is at most Σᵢ εᵢ. The checked integer version also applies to zero mass. Only supported assignments of other workers’ rows require a tester ceiling. Earlier workers use the original arm and later workers the alternate arm in each successive replacement. The focused worker’s own row is integrated by its single-worker game. [Finite weighted hybrid](hybrid.rs) · [Normalized bound](normalized.rs)
+
+To derive the tester for one address, fix the other channels and remove the chosen channel from the simulator’s input. The simulator runs the real driver until it is about to issue a legitimate send at that address. It passes that operand to the original challenger and resumes from the same state with the returned frame. A second such stop supplies the response operand. Its final vote comes from the actual stopped driver. The first scan uses only the challenged handshake’s observed prefix and whether it reached application entry. The second scan can depend on the request frame. Every directive after the response can depend on both frames. These scans reproduce the original vote for each challenge row and bit, including runs in which one or both sends never occur. [Tester construction and vote equality](tester.rs)
+
+For fuel F, the request and response choices together require at most F scheduler decisions if the suspended state is retained. One complete replay for the final vote takes at most F further decisions. This counts denied calls, local steps and the decision to halt. Primitive time ceilings also need the cost of each simulated step, constructing the other channels, simulating their cryptography and any repeated tester evaluations. [Decision accounting](work.rs)
+
+The packet machine delivers a complete stopped handshake to its driver on activation and a whole generated frame at each send. That driver can keep these values in protected state and expose prefixes to its public reader. Binding those cuts to an executable reader, pending I/O, authorized private results and the deployed scheduling law requires an application adapter. The theorem fixes each worker’s handshake configuration and sampling law before the run. The adaptive choices it covers after enrollment include the application operands themselves.
+
+Run the strict checker in the pinned native Rust and Verus environment. Set `ZDR_VERUS` and, for a launcher, `ZDR_VERUS_TOOLS`.
+
+```sh
+python3 -B proof/padded-interleaved-roster/check.py > /tmp/padded-interleaved-roster.json
+```
+
+The checker recompiles the packet dependencies and verifies the machine, two-send testers, scan costs and weighted bound together. Its semantic controls change the handling of a challenged send, reopen a closed lane, suppress a chosen response, discard the stopped vote, erase fees, drop normalized caps, and miscount remaining fuel. [Checker](check.py) · [Verification receipt](evidence.json)

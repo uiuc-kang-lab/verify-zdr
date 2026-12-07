@@ -1,0 +1,60 @@
+{
+  "inputs_sha256": {
+    "proof/observer-peer-half-close/capture.py": "28670ecc9faab42c88719b3f7adb809efba11d31c5be7696d9cd0efc10fd1fc8",
+    "proof/observer-peer-half-close/check.py": "503fb1d4fbb7544ae00c66ae67431a080e60a35c40b97249b260fcedbdeae6ee",
+    "proof/observer-peer-half-close/peer.py": "8c1f2721324e6459a6ed43a5fb5087acea2668426e1b2e5f8415ca49a71cccc8",
+    "proof/observer-peer-half-close/public-fixture.json": "12097198cd644856bb2830db52b235c060ee90275b38a81292d401872c449108"
+  },
+  "parents_sha256": {
+    "proof/bounded-committed-reader/evidence.json": "a8c26ed8e6cdcc8769ef76a8c97595438834ed84fccce11a2471a32c3249f4c0",
+    "proof/observer-reference-offers/evidence.json": "d9d05e91ca257881b2621a4e2c2a369220f2c77d85d6af215b52ef98fe18db0a",
+    "proof/retained-observer-reader/evidence.json": "c33f3907cdcf36ade9bebc65f42f477bb968250b3ef887af76938f6fc5f60da4"
+  },
+  "profiles": {
+    "framed": {
+      "client_peer_sent": 175,
+      "final_local_recv": [
+        1,
+        0
+      ],
+      "observer_fionread": 0,
+      "observer_rdhup": true,
+      "observer_state": "CLOSE_WAIT",
+      "phases_checked_at_both_peers": 7,
+      "relay_peer_sent": 1440,
+      "same_peer_open_description_held_past_observer_return": true,
+      "semantic_controls": 8,
+      "shutdown_result": 0,
+      "signed_offer_sha256": "01fc633eb57f6021cab92565f5c75e85d90310407722b5452bbdfac3c3e21029",
+      "total_frame_bytes": 1615
+    },
+    "original": {
+      "client_peer_sent": 175,
+      "final_local_recv": [
+        1,
+        0
+      ],
+      "observer_fionread": 0,
+      "observer_rdhup": true,
+      "observer_state": "CLOSE_WAIT",
+      "phases_checked_at_both_peers": 7,
+      "relay_peer_sent": 1440,
+      "same_peer_open_description_held_past_observer_return": true,
+      "semantic_controls": 8,
+      "shutdown_result": 0,
+      "signed_offer_sha256": "86ddfcccbcf5254139ab88bb694c50e655d45ee9b4ff2e95c5902149fd237be1",
+      "total_frame_bytes": 1615
+    }
+  },
+  "schema": "qualified-loopback-peer-shutdown-v1",
+  "scope": {
+    "actual_peer_syscall_on_held_socket": true,
+    "deployment_probability": null,
+    "earlier_enqueue_instants_measured": false,
+    "live_attestation_checked": false,
+    "operator_authorized_session": false,
+    "production_capture_records_peer_shutdown": false,
+    "terminal_receiver_queue_measured": true
+  },
+  "strict_fixed_reader_obligations": 101
+}

@@ -1,0 +1,26 @@
+// Only the completed registered initiator can mint an external ticket.
+pub struct ExternalTicket<'run,K:nk::Primitives>{
+    ctx:usize, ticket:Ticket<K>, run:SourceBrand<'run>,
+}
+impl<'run,K:nk::Primitives> ExternalTicket<'run,K>{
+    pub closed spec fn ticket(&self)->Ticket<K>{self.ticket}
+    pub closed spec fn context(&self)->usize{self.ctx}
+    pub fn ciphertext(&self)->(wire:&[u8])
+        ensures wire@==self.ticket().sealed(),
+    { self.ticket.ciphertext() }
+}
+
+// The registered socket checks the context before it can spend an external ticket.
+// The original ordinary-ticket route uses the same worker and packet checks.
+pub enum PacketTicket<'run,K:nk::Primitives>{
+    Ordinary(Ticket<K>),
+    External(ExternalTicket<'run,K>),
+}
+impl<'run,K:nk::Primitives> PacketTicket<'run,K>{
+    pub open spec fn ticket(&self)->Ticket<K>{
+        match self {Self::Ordinary(t)=>*t, Self::External(t)=>t.ticket()}
+    }
+    pub open spec fn for_context(&self,ctx:usize)->bool{
+        match self {Self::Ordinary(_)=>true, Self::External(t)=>t.context()==ctx}
+    }
+}

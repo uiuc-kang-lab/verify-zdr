@@ -1,0 +1,36 @@
+// Read the transfer cursor after the actual writer returns. Failed returns may
+// still have exposed every byte. No peer read or peer completion occurs here.
+pub(crate) fn publish_recorded<'b,'p,'m,'w,C:client::Primitives,G:RawPort,
+    V:measured_server::Primitives,D:ModelDigest,H:Checkpoint,P:PrivatePort<H>,T:returned_socket_write::Host>(
+    self,parts:&mut IssuerParts<'run,'b,Sessions<'p,C,G,Profile<'m,'w,V,D>,H,P>,S,K,F>,
+    pending:owned::SourceSecond<'run,S,K,F>,host:&mut T)->(out:(InstalledWrite,PublishedPrefix))
+    requires old(parts).application().valid(),pending.original().producer().ready(),
+        owned::source_record::<S,K,F>(pending.original(),pending.worker(),pending.first(),pending.flight()),
+    ensures final(parts).application().valid(),final(parts).roster()==old(parts).roster(),
+        final(parts).rows()==old(parts).rows(),out.1.address()==self.address().1,
+        out.1.wire().len()<=52,out.1.wire()==out.0.observed@,
+        owned::legal_transfers(out.0.calls@),out.1.wire()==owned::physical_bytes(out.0.calls@),
+        out.1.wire()==enrollment_io::frame(pending.flight()).take(out.1.wire().len() as int),
+        out.0.calls@.len()==0 ==> out.1.wire().len()==0 && !out.0.installed,
+        out.0.calls@.len()>0 ==> owned::flight_return(Seq::empty(),out.0.calls@,out.1.wire(),pending.flight(),48,
+            out.0.calls@==enrollment_io::committed(pending.flight())),
+        out.0.installed ==> out.1.wire()==enrollment_io::frame(pending.flight())
+            && out.0.calls@.last()==enrollment_io::Call::Flush(true),
+        returned_socket_write::keeps(old(parts).application().flights(),final(parts).application().flights(),self.address().1),
+{
+    let ctx=self.ctx;
+    let body=pending.wire_bytes();
+    let initial=match parts.app.external.index(ctx) {
+        Some(i)=>{let f=parts.app.external.get(i);matches!(f.status(),FlightPhase::Header) && f.transferred()==0},
+        None=>false,
+    };
+    let report=self.publish(parts,pending,host);
+    let transferred=if initial {
+        let Some(i)=parts.app.external.index(ctx) else{unreachable!()};
+        parts.app.external.get(i).transferred()
+    }else{0};
+    assert(transferred==report.observed@.len());
+    let bytes=returned_socket_write::reported_prefix(&body,transferred);
+    proof { assert(report.calls@.skip(0) =~= report.calls@); }
+    (report,PublishedPrefix{context:ctx,bytes})
+}

@@ -1,0 +1,9 @@
+# Addressed activation on two local Noise sessions
+
+The fixture opens two fresh Noise sessions with the Snow provider. Each initiator emits a 16,425-byte request for its enrolled worker. Each matching responder produces a 61,474-byte response. Worker 0 reads exactly through each frame and still needs a positive-budget empty read before the next activation. Worker 1 uses oversized reads and reaches each end on a nonempty final chunk.
+
+Before those ends, attempts to respond or produce a receipt return no value. Zero-budget and wrong-phase reads leave the cursor intact. Cross-worker operations on completed buffers also return no value. Both intended endpoints subsequently complete their own operations, demonstrating that those early and misaddressed calls preserved their pending state. A second responder activation returns no value.
+
+The fixture computes each expected receipt independently from that worker’s observed response ciphertext. Worker 0 writes all 36 bytes. Worker 1 writes 35 and reports failure. A later retry with a recovered writer produces no further bytes. This distinguishes a premature activation, which preserves pending state, from an admitted one, which consumes it even when the write later fails. [Fixture](native.rs) · [Replay evidence](native-evidence.json)
+
+Run `python3 -B proof/padded-simulator-activation/native.py` in the pinned offline Cargo environment. The ordinary Rust fixture exercises `Buffer::read` directly. The separate formal qualification covers its `routed` wrapper and the roster game types. The test runs local application encryption and decryption with distinct live handshake keys and a controlled receipt writer. The fixture supplies the worker ordinals at enrollment. Attestation, address assignment, scheduling and production entropy remain separate from this functional test.

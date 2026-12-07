@@ -1,0 +1,30 @@
+process
+  in(c_start, ());
+  new issuer_seed:v2_seed_t;
+  insert v2_state(v2_genesis,v2_initial(issuer_seed,v2_profile));
+  new key_hash: hashkey_t;
+  new secret_bit : bool;
+  out(c_public_hash,(key_hash,v2_profile,v2_anchor(issuer_seed),v2_genesis));
+  (
+   (!i_C <= n_C
+    in(c_new_context,(previous:v2_cursor_t, challenge:bitstring));
+    if v2_admitted(v2_profile,challenge) then
+    get v2_state(=previous, current:v2_state_t) in
+    get v2_spent(=previous) in yield else
+    insert v2_spent(previous);
+    let cursor = v2_next((i_C,is_responder)) in
+    new S_r_priv: Z_t;
+    let S_r_pub = exp(g,S_r_priv) in
+    let prologue = v2_binding(challenge,S_r_pub) in
+    new issuer_coins:v2_coins_t;
+    let issued = v2_step(current,issuer_coins,prologue) in
+    insert v2_state(cursor,v2_after(issued));
+    if v2_usable(issued) then (
+      let doc = v2_document(issued) in
+      let offer = v2_offer(G_to_bitstring(S_r_pub),v2_profile,doc) in
+      out(c_context_ready,(cursor,v2_ready(packet_frame(challenge),packet_frame(offer))));
+      (initiator(i_C,key_hash, prologue, S_r_pub, secret_bit) |
+       responder(i_C,key_hash, prologue, S_r_priv, S_r_pub, secret_bit))
+    ) else out(c_context_ready,(cursor,v2_refused))) |
+   hash_oracle(key_hash)
+  )

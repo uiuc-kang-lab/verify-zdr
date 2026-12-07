@@ -1,0 +1,86 @@
+{
+  "after_two_writes": {
+    "delivered_bytes": 6,
+    "tokens": 4
+  },
+  "equal_complete_relay_observations_across_cpu_fixtures": true,
+  "honest_relay_tokens": 156,
+  "honest_token_sha256": "66ab42157e09fb4beb9cf2ab0c46c205d39f9112bf1e7ab8d06bd9ed024b1b4e",
+  "input_controls": {
+    "JSON boolean collapsed to integer": "right population has insufficient weight on a certified terminal observation",
+    "archive exhaustion used as a certified stop": "a lower-count cell requires a complete closed history or an enabled terminal stop",
+    "different common total": "witness weights differ from the declared whole-ticket total or exceed it",
+    "different partial bytes on one arm": "right population has insufficient weight on a certified terminal observation",
+    "duplicate certificate cell": "duplicate observation in lower-count certificate",
+    "extra delivered byte": "recorded relay write crosses the end of its source frame",
+    "lower weights exceed the entire law": "disjoint lower counts exceed the common total",
+    "nonempty suffix used as a closed ballot": "right population has insufficient weight on a certified terminal observation",
+    "one-sided gate": "common gate gives different answers on one complete public history",
+    "overstated right lower count": "right population has insufficient weight on a certified terminal observation",
+    "terminal stop spent in conservative mode": "a lower-count cell requires a complete closed history or an enabled terminal stop",
+    "unfinished delivered frame": "recorded delivery leaves bytes from a completed frame"
+  },
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_censored_native_replay.py": "ec1db0b01403ac81f1e7eba46f5da2de222595e5356eea2e5dff1cb520555e68",
+    "proof/ideal-attestation/native_relay_stopping.py": "4e6aa2391e1600dc7cb0a0fb653e835fa7b8087ee8a1aefecb25fe36f45b4712",
+    "proof/ideal-attestation/replay_censored_application.py": "1656bb9555c1f925831992469f3bb108607279aa33f93af7a2c95995405f6bf7",
+    "proof/ideal-attestation/setup_population_certificate_data.py": "fedc14c5e2a38cbf0ac51859a4e7fef41e8d10dc4755e3a64cefceaef2b6ff8b",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/application_risk_calculator.py": "fefe836fdc7c0489cf77c8806d9d93912ce8c9b890a75501390592a07648d65a",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee"
+  },
+  "mixed_certificate_example": {
+    "absolute_accept_probability_gap_upper": "2/5",
+    "case_sha256": "7641dcad14ab7790aa86280a68d01abc0e219d3f025bcb40c56e77b4fa954aba",
+    "common_certified_weight": {
+      "closed": 1,
+      "stopped": 2
+    },
+    "fair_bit_guess_success_upper": "7/10",
+    "lower_count_evidence": "checked against supplied rows",
+    "uncovered_tickets": 2,
+    "unwitnessed_tickets": {
+      "left": 0,
+      "right": 0
+    },
+    "whole_tickets_per_arm": 5
+  },
+  "monitor_bound": {
+    "absolute_accept_probability_gap_upper": "1/3",
+    "case_sha256": "12530e0cd3055b659e836a245d24f9a5d4d495e49e8229abfd52df5e7c37dd6d",
+    "common_certified_weight": {
+      "closed": 0,
+      "stopped": 2
+    },
+    "fair_bit_guess_success_upper": "2/3",
+    "lower_count_evidence": "checked against supplied rows",
+    "uncovered_tickets": 1,
+    "unwitnessed_tickets": {
+      "left": 0,
+      "right": 0
+    },
+    "whole_tickets_per_arm": 3
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/censored_application_evidence.json": "8c2437eb3d2c864b43568520f15bfd6143afb2943f896b4624c24e77b06a2c29",
+    "proof/ideal-attestation/stopped_public_observer_evidence.json": "e3e55dc2334d1d19c48a359fb15b441971eddbf79e3e445ef7f4ba6ddd070929"
+  },
+  "scope": "public stopping monitor on fixed honest relay archives; the native runs continued",
+  "unequal_coverage_example": {
+    "absolute_accept_probability_gap_upper": "1/3",
+    "case_sha256": "995a0f5c7fed4aa5eb2c3c9455ea0e36af94688fc43c62f13734f99e8e80204c",
+    "common_certified_weight": {
+      "closed": 0,
+      "stopped": 2
+    },
+    "fair_bit_guess_success_upper": "2/3",
+    "lower_count_evidence": "checked against supplied rows",
+    "uncovered_tickets": 1,
+    "unwitnessed_tickets": {
+      "left": 0,
+      "right": 1
+    },
+    "whole_tickets_per_arm": 3
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "authority": "In-process Authority fixture",
+  "compiled_tokenizer_tables": {
+    "files": 10,
+    "sha256": "115e7ca9570ee1709c4539d764742cd71b404c6cdc3460bc6e394d59b64fe1b3"
+  },
+  "fixed_callback": {
+    "all_clients_returned_public_answer": true,
+    "cuts_checked": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "successful_service_cuts": [
+      36
+    ]
+  },
+  "inputs_sha256": {
+    "Cargo.toml": "07d28ba5f802c2df5624168424bded13d79cac3ab3b4f8f9e7cae2eaec4e1df0",
+    "proof/receipt-interruption-replay/README.md": "dc982c1bbcd8c72b6f1119b3cc13d3210fde49020006b8ed44484aea60906bcf",
+    "proof/receipt-interruption-replay/check.py": "0e7fb474aa161f8ca9e1aa040f63cac37a73fa957a3a97e69baad6526b2e7609",
+    "proof/receipt-interruption-replay/relay.rs": "26f96cbfedfb9955e1b53ae42cda553d3e9aa68013a09b4d9993694a72377a12",
+    "tee/Cargo.lock": "a37c3371858cf1b6e149c926bebae7a3a5e05f637218ea141cf80663c6bffd58",
+    "tee/Cargo.toml": "7213c4e94e04bd5fe8bc3c3fd7a679f6404b0eee4840e74a86e627c98a10c732",
+    "tee/boundary/Cargo.toml": "40e69d1fb0120565494b927e017b6032b71addeb02b4f76b98ecf884b19d7946",
+    "tee/nitro/Cargo.toml": "da4828b88c63a3ed7aa93d0bc75835a554d33ef8564a89ed1fd3d534fc5372ef",
+    "tee/nitro/tests/session.rs": "96e0117c9f6f32102c2686afc129408c1612ed71ac030b64bdaaaf6c6b55e3a3",
+    "tee/producer/Cargo.toml": "4f725da40c9257d42b42be10952ba798f45ce3708e0fc3e092745117f4e520ad",
+    "tee/vendor/aws-nitro-enclaves-nsm-api/Cargo.toml": "56f48491cfda43eb4ca2c8dcf56087125e9061ebdd9c2ed62903165c17d3e793",
+    "tee/vendor/snow/Cargo.toml": "8a4da18944961bb2061d7690756c9f1ad62c0f8911bf97ae4e121e98c2ae0a35"
+  },
+  "model": {
+    "bytes": 1192099840,
+    "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+  },
+  "model_runs": [
+    {
+      "client_answer": "2 + 2 = 4.",
+      "client_buffered_receipt_bytes": 36,
+      "client_receipt_flushed": true,
+      "client_received_bytes": 293,
+      "client_return_before_receipt_forward": true,
+      "client_sent_bytes": 175,
+      "forwarded_receipt_bytes": 0,
+      "frame_payload_bytes": [
+        32,
+        197,
+        48,
+        48,
+        47,
+        36,
+        32
+      ],
+      "handler": "checked model producer",
+      "service_eof_reads": 1,
+      "service_receipt_bytes_read": 0,
+      "service_received_bytes": 139,
+      "service_returned_success": false,
+      "service_sent_bytes": 293
+    },
+    {
+      "client_answer": "2 + 2 = 4.",
+      "client_buffered_receipt_bytes": 36,
+      "client_receipt_flushed": true,
+      "client_received_bytes": 293,
+      "client_return_before_receipt_forward": true,
+      "client_sent_bytes": 175,
+      "forwarded_receipt_bytes": 17,
+      "frame_payload_bytes": [
+        32,
+        197,
+        48,
+        48,
+        47,
+        36,
+        32
+      ],
+      "handler": "checked model producer",
+      "service_eof_reads": 1,
+      "service_receipt_bytes_read": 17,
+      "service_received_bytes": 156,
+      "service_returned_success": false,
+      "service_sent_bytes": 293
+    },
+    {
+      "client_answer": "2 + 2 = 4.",
+      "client_buffered_receipt_bytes": 36,
+      "client_receipt_flushed": true,
+      "client_received_bytes": 293,
+      "client_return_before_receipt_forward": true,
+      "client_sent_bytes": 175,
+      "forwarded_receipt_bytes": 36,
+      "frame_payload_bytes": [
+        32,
+        197,
+        48,
+        48,
+        47,
+        36,
+        32
+      ],
+      "handler": "checked model producer",
+      "service_eof_reads": 0,
+      "service_receipt_bytes_read": 36,
+      "service_received_bytes": 175,
+      "service_returned_success": true,
+      "service_sent_bytes": 293
+    }
+  ],
+  "parents_sha256": {
+    "assurance/evidence/encrypted-model-linux-2026-11-28.json": "b3a8522e46e81f7f3e98b26be130cbe0905061cbea3d3db2dc7f96bc915f31c2",
+    "proof/duplex-application-response/evidence.json": "8052fd3fd2b0220f0528ba232f84d5d2c22f0b79efb301946cd574d2fceee6d2"
+  },
+  "platform": "x86_64-linux",
+  "rejected_report_controls": [
+    "service succeeded after partial forwarding",
+    "client required peer acceptance",
+    "charge buffered rather than delivered bytes",
+    "discard observed service EOF"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "schema": 1,
+  "scope": "Local seven-frame sessions use the selected source APIs, a development authority, real Snow and ordinary Unix sockets. The selected ARM ELF and a live Nitro release are separate qualifications. Counts describe these runs.",
+  "source_trees": {
+    "src": {
+      "files": 37,
+      "sha256": "077f4cd6fc6f5101c708920e0bbe186309bee65cb33d5f7157e79674927d441e"
+    },
+    "tee/boundary/src": {
+      "files": 56,
+      "sha256": "300d0aa9a018d96c81490ecdd90b913ca75926a2299cb23cdf36d57ae54c6def"
+    },
+    "tee/nitro/src": {
+      "files": 10,
+      "sha256": "14e163203fa4eb3bbb56beb1fe5d631d4ee04e54acc5520ddfd6c9aeb337970c"
+    },
+    "tee/producer/src": {
+      "files": 4,
+      "sha256": "24bd800b65090f79d8c8069d6b09094d19a67adffe7aa9f66810a91dd90648ac"
+    },
+    "tee/src": {
+      "files": 7,
+      "sha256": "c34b3f2ca1ff2e39a5aedf8d3af247609d6f75b4922f65bb29c1938895ff4af6"
+    },
+    "tee/vendor/aws-nitro-enclaves-nsm-api/src": {
+      "files": 3,
+      "sha256": "aade93eaf2d683f9813215deb0416c31f3fb534fc7a9edc15818fa77157cfd1f"
+    },
+    "tee/vendor/snow/src": {
+      "files": 16,
+      "sha256": "d3f2f1683a4d52cb68993179a77d636963d6f0f10aaf9ebebb4dacb061d302e6"
+    }
+  }
+}

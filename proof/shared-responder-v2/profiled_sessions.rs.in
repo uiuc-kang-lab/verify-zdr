@@ -1,0 +1,133 @@
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
+use std::io::Result as IoResult;
+use std::net::Shutdown;
+use std::os::fd::AsRawFd;
+use std::os::unix::net::UnixStream;
+use std::rc::Rc;
+
+macro_rules! deadline_round {
+    (real, $app:expr, $journal:expr, $decision:expr, $deadlines:expr, $enabled:expr, $private:expr) => {
+        handoff_calibration::response_deadline_record::real_round(
+            $app, $journal, $enabled, $decision, $deadlines, 3, $private)
+    };
+    (comparison, $app:expr, $journal:expr, $decision:expr, $deadlines:expr, $enabled:expr, $private:expr) => {
+        handoff_calibration::response_deadline_record::committed_round(
+            $app, $journal, $enabled, $decision, 3, $private)
+    };
+}
+
+
+include!("profiled_common.rs");
+
+#[derive(Clone, Copy, Debug)]
+enum ProfileCase {
+    Matching,
+    Different,
+    Absent,
+}
+
+fn public_decisions(case: ProfileCase) -> [owned_application::causal_sizing::Decision; 2] {
+    use handoff_calibration::{handoff_profile_policy::from_public_profile, header_deadline::Observation};
+    // These three public words are supplied by the pinned earlier sessions and archive.
+    // The test fixes its ticket weights before either current session starts.
+    let choose = |socket, words: &[(u32, u64)]| {
+        let reference: Vec<_> = words.iter().map(|(word, tickets)| Observation {
+            chunk: word.to_be_bytes().to_vec(), tickets: *tickets
+        }).collect();
+        let d = from_public_profile(socket, 61440, &reference).0;
+        assert_eq!(d.address(), socket);
+        d
+    };
+    let weights: &[(u32, u64)] = match case {
+        ProfileCase::Matching => &[(STOCK, 3), (EMPTY, 1)],
+        ProfileCase::Different => &[(MODEL, 3), (STOCK, 1)],
+        ProfileCase::Absent => &[],
+    };
+    [choose(0, weights), choose(1, &[(EMPTY, 3), (STOCK, 1)])]
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Released {
+    context: usize,
+    raw_operand: Vec<u8>,
+    chunks: [Vec<u8>; 2],
+    ciphertext: Vec<u8>,
+    receipt: Vec<u8>,
+    record: Vec<u8>,
+}
+
+struct Transcript {
+    flights: Vec<(Vec<u8>, Vec<u8>)>,
+    requests: Vec<Vec<u8>>,
+    published: BTreeMap<usize, Released>,
+    selected: [Option<u32>; 2],
+    private_deliveries: usize,
+    cross_delivered: bool,
+    stock_chunks: Vec<Vec<u8>>,
+}
+
+// Each test reads only this single arm's public responses on socket zero.
+fn public_acceptance(chunks: &[Vec<u8>]) -> (usize, usize) {
+    let at_three = matches!(chunks.first(), Some(bytes) if bytes.as_slice() == [0, 0, 0]);
+    let at_four = chunks.concat() == 31u32.to_be_bytes();
+    (usize::from(at_three), usize::from(at_four))
+}
+
+pub(super) fn trials(weights: &[u8], model: &PublicModel<'_, HashModel>, d: Deployment) {
+    let mut totals = [(0, 0); 2];
+    for (case, name, chosen) in [
+        (ProfileCase::Matching, "matching", Some(5)),
+        (ProfileCase::Different, "different", Some(10)),
+        (ProfileCase::Absent, "absent", None),
+    ] {
+        let real = source_world::run(case, weights, model, d);
+        let committed = comparison_world::run(case, weights, model, d);
+        for (i, run) in [&real, &committed].into_iter().enumerate() {
+            let (at_three, at_four) = public_acceptance(&run.stock_chunks);
+            totals[i].0 += at_three;
+            totals[i].1 += at_four;
+        }
+        assert!(real.cross_delivered && committed.cross_delivered);
+        assert_eq!(real.selected, [chosen, Some(0)]);
+        assert_eq!(committed.selected, real.selected);
+        assert_eq!(real.flights, committed.flights);
+        assert_eq!(real.requests, committed.requests);
+        assert_ne!(real.flights[0], real.flights[1]);
+        assert_ne!(real.requests[0], real.requests[1]);
+
+        let a = &real.published[&1];
+        let b = &committed.published[&1];
+        assert_eq!((a.context,b.context), (0,0));
+        assert_eq!(a.chunks, b.chunks);
+        assert_eq!(a.chunks, [vec![0,0,0], vec![26]]);
+        assert_eq!(a.ciphertext, b.ciphertext);
+        assert_eq!(a.receipt, b.receipt);
+        assert_eq!(a.record, b.record);
+        assert_eq!(a.raw_operand, a.record);
+
+        let left = &real.published[&0];
+        assert_eq!(left.chunks, [vec![0,0,0], vec![31]]);
+        assert_eq!(left.context, 1);
+        assert_eq!(left.raw_operand, left.record);
+        if let Some(n) = chosen {
+            let right = &committed.published[&0];
+            assert_eq!(right.context, 1);
+            assert_eq!(left.record, right.record);
+            assert_eq!(left.chunks[0], right.chunks[0]);
+            assert_eq!(right.chunks[1], [26 + n as u8]);
+            assert_eq!(left.chunks[1] == right.chunks[1], n == 5);
+            assert_eq!(left.ciphertext == right.ciphertext, n == 5);
+            assert_eq!(left.receipt == right.receipt, n == 5);
+        } else {
+            assert!(!committed.published.contains_key(&0));
+        }
+        println!("{} selected={:?},0 rows={},{} private={},{} header={:?},{:?} cancelled=26 cross_private={},{}",
+            name, chosen, real.published.len(), committed.published.len(), real.private_deliveries,
+            committed.private_deliveries, left.chunks[1][0],
+            committed.published.get(&0).map(|r| r.chunks[1][0]), real.cross_delivered, committed.cross_delivered);
+    }
+    assert_eq!(totals, [(3, 3), (2, 1)]);
+    println!("one_ticket_each=3 first_three={},{} full_header_31={},{}",
+        totals[0].0, totals[1].0, totals[0].1, totals[1].1);
+}

@@ -1,0 +1,66 @@
+verus! {
+/// An optional wire result identifies the issuing public stream and a requested callback.
+pub open spec fn returned_on(wanted:bool,label:usize,result:Option<Return>)->bool{
+    result matches Some(r) ==> wanted && match r {
+        Return::Write{address,..}|Return::Flush{address,..}=>address==label,
+    }
+}
+impl Cuts {
+    /// Only this erased collector sees both outcomes. Neither endpoint is invoked or gated here.
+    pub proof fn receive_arms(&self,socket:usize,cmd:Command,original:Option<Return>,v2:Option<Return>,
+            grant:Option<application_scheduler::private_ports::Grant>,
+            delivery:owned_application::borrowed_ideal_receipt::retry_private_port::LegacyStep,
+            completed:Option<independent_private::rounds::Output>)->(next:Self)
+        requires self.valid(),returned_on(cmd.wire_old,socket,original),returned_on(cmd.wire_v2,socket,v2),
+            independent_private::rounds::original_delivery(grant,cmd.private_old,delivery),
+            completed matches Some(v) ==> cmd.private_v2 && v.socket==socket,
+        ensures next.valid(),next.rows()==self.rows().push(next.rows().last()),
+            ({let r=next.rows().last();let t=r.delivery();
+                &&& r.args()==(cmd,socket) && r.original()==original && r.v2()==v2
+                &&& t.recipient()==grant && t.original()==delivery && t.v2()==completed
+                &&& t.activations()==(cmd.private_v2,cmd.private_old)
+                &&& r.private(false,false)==delivery.observed && r.private(false,true)==delivery.authorized
+                &&& r.published(true)==visible(v2) && r.published(false)==visible(original)
+            }),
+    {
+        let private=self.private().receive_arms(grant,delivery,completed,cmd.private_v2,cmd.private_old);
+        let turn=private.rows().last();
+        let row=Row{a:v2,b:original,delivery:turn,requested:cmd,socket};
+        assert(turn.certified());
+        assert(row.certified());
+        let next=Self{private,log:Ghost(self.rows().push(row))};
+        assert forall|i:int| 0<=i<next.rows().len() implies (#[trigger] next.rows()[i]).certified()
+                && next.rows()[i].delivery()==next.private().rows()[i] by {
+            if i<self.rows().len(){assert(next.rows()[i]==self.rows()[i]);assert(next.private().rows()[i]==self.private().rows()[i]);}
+        }
+        next
+    }
+}
+impl Row{
+    /// A disabled original poll reveals no grant. The joint row may retain its old
+    /// owner in erased state even when the independent run didn't select that owner.
+    pub proof fn matching_observations(&self,other:Row)
+        requires self.certified(),other.certified(),self.args()==other.args(),
+            self.original()==other.original(),self.v2()==other.v2(),
+            self.delivery().v2()==other.delivery().v2(),self.delivery().original()==other.delivery().original(),
+            self.args().0.private_old ==> self.delivery().recipient()==other.delivery().recipient(),
+        ensures self.public_choice()==other.public_choice(),self.private_choice()==other.private_choice(),
+            forall|v:bool| #[trigger] self.published(v)==other.published(v),
+            forall|v:bool,a:bool| #[trigger] self.private(v,a)==other.private(v,a),
+            forall|a:bool| #[trigger] cause(self.delivery(),a)==cause(other.delivery(),a),
+    {
+        if !self.args().0.private_old {
+            assert(self.delivery().original()==owned_application::borrowed_ideal_receipt::retry_private_port::quiet());
+        }
+    }
+    /// The joint dispatcher and the independent dispatchers use the same row for the same
+    /// addressed commands and actual returns, including the private release authorization.
+    pub proof fn equal_returns(&self,other:Row)
+        requires self.args()==other.args(),self.v2()==other.v2(),self.original()==other.original(),
+            self.delivery().activations()==other.delivery().activations(),
+            self.delivery().v2()==other.delivery().v2(),self.delivery().original()==other.delivery().original(),
+            self.delivery().recipient()==other.delivery().recipient(),
+        ensures *self==other,
+    {self.delivery().equal_parts(other.delivery());}
+}
+}

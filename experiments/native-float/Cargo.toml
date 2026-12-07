@@ -1,0 +1,18 @@
+[package]
+name = "native-float-proof-prototype"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+vstd = { path = "../../.tools/verus-source/source/vstd", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_keep_ghost)', 'cfg(verus_keep_ghost_body)', 'cfg(verus_verify_core)'] }
+
+[profile.release]
+panic = "abort"
+

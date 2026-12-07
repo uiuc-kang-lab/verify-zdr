@@ -1,0 +1,92 @@
+{
+  "input_sha256": {
+    "proof/noise-packets/application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "proof/noise-packets/application_frame_evidence.json": "65e35e7266f80e4049deeaa5400a1375aca9259d635f90f3358ccbdddce94cba",
+    "proof/noise-packets/application_lane.rs": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "proof/noise-packets/application_scheduler.rs": "e5ede82f8eb0a5c24e89300bd5d122d151d5f8386d2b39364cdec43db3e0e7a0",
+    "proof/noise-packets/application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "proof/noise-packets/check_application_scheduler.py": "7276fd18938d1c627e6504b091832bf8de4a69d53a8d06278e98f8af79958789",
+    "proof/noise-packets/check_executable_observer.py": "c2c71593d8dc3bc7c026131f6e4cccc882dfea35e849914756f9f7af8c841f56",
+    "proof/noise-packets/check_traffic_backend.py": "5ddab8070ce9617f51ea035cb635663be29dcd9a9ab7f938bb1724abee143321",
+    "proof/noise-packets/length-dummy-evidence.json": "170b38cb626aa53671bc028cfe872e290af9ece16ffe76f19d1f2a6967626150",
+    "proof/noise-packets/length_dummy.rs": "353231d19e673ba99a618e77fe1ec6c7598715f4f3cf1a4d5d6c03ae1fac39c4",
+    "proof/noise-packets/traffic_backend_evidence.json": "e7ad51e7ab257f1bab05914b5aa52caf74501fa29d6ae7101c0c0fbcf63f51fb",
+    "tee/boundary/src/offer.rs": "99e41ac1f58d55106d757b510aba01770b4565e35e7afbaffbcd9e007898dc4b"
+  },
+  "runtime": "two interleaved sessions, four canonical length endpoints, sixteen refused lengths, successful and failed flushes",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "semantic_controls": {
+    "admit_short_inference_request": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "advance"
+    },
+    "advance_the_wrong_peer": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "step"
+    },
+    "allow_unbacked_traffic_feedback": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "setup"
+    },
+    "forget_flush_failure": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "advance"
+    },
+    "ignore_receipt_decision": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "advance"
+    },
+    "invert_send_selection": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "advance"
+    },
+    "open_after_failed_first_flush": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "first_flush"
+    },
+    "promote_unmatched_responder": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "respond"
+    },
+    "substitute_dummy_response_for_request": {
+      "diagnostics": [
+        "postcondition not satisfied"
+      ],
+      "method": "advance"
+    }
+  },
+  "staged_sha256": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "46239d694980153725f50affa7519e1ea7d24317447e1420edbd9599cbc80bc1",
+    "application_scheduler.rs": "e5ede82f8eb0a5c24e89300bd5d122d151d5f8386d2b39364cdec43db3e0e7a0",
+    "first_read_pool.rs": "304e925b5e0ebbffe5ffd3bee8ca09e0dfa5e55e6e903feb3078c8adf045fb0d",
+    "flight_history.rs": "4f7f143fbff4c2150ee0d1ea701f3d59110270506a30c7d0914f2085d2746965",
+    "flight_sessions.rs": "e2619b29310aac4fee4306d6bb24832b3fbf6428efcd534cdd5348b0fde60bd4",
+    "flight_stream.rs": "7873cb9f94f8c6ed8b3e722481654b38d3f0c42d9acd3d0a258e11bc6b0bbfa5",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "9a867b27a2a12efcf8f1827c423ba249b68bd6c1d66ef54f3826a153e5292192"
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified_including_dependencies": 166
+}

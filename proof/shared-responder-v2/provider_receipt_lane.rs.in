@@ -1,0 +1,26 @@
+verus! {
+/// A read-only sample of bytes that already belong to the original public client stream.
+pub enum ReceiptSample { Response(Vec<u8>), Receipt([u8;32]) }
+
+pub open spec fn sample_matches(sample:Option<ReceiptSample>,ready:bool,writing:bool,prefix:Seq<u8>,wire:Seq<u8>)->bool {
+    &&& (sample matches Some(ReceiptSample::Response(_)))==ready
+    &&& (sample matches Some(ReceiptSample::Receipt(_)))==writing
+    &&& (sample matches Some(ReceiptSample::Response(bytes)) ==> bytes@==prefix.skip(4))
+    &&& (sample matches Some(ReceiptSample::Receipt(bytes)) ==> bytes@==wire.skip(4))
+}
+impl Lane {
+    pub(crate) fn sample_receipt(&self)->(sample:Option<ReceiptSample>)
+        requires self.valid(),
+        ensures sample_matches(sample,self.stage()==Stage::Reading(Phase::Response) && self.read_cut()==Some(ReadStatus::Ready),
+            self.stage()==Stage::Writing(Phase::Receipt),self.prefix(),self.writer_wire()),
+    {
+        if let Some(bytes)=self.ready_response() { return Some(ReceiptSample::Response(bytes)); }
+        if let State::Write(Phase::Receipt,w)=&self.state {
+            if matches!(w.status(),WriteStatus::Pending) {
+                return Some(ReceiptSample::Receipt(w.receipt_bytes()));
+            }
+        }
+        None
+    }
+}
+}

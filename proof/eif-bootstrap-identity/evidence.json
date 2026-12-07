@@ -1,0 +1,89 @@
+{
+  "article_sha256": {
+    "check.py": "8e219374c0d41e6d968f3e6c4f0c379a6aff927fe7be911e0a44eabf718efa62",
+    "identity.rs": "872a75ca975b9663eb823ab1448517e2afa6d50df78b62f266851011821ad626"
+  },
+  "changed_fixtures_rejected": [
+    "missing module",
+    "non-executable init",
+    "repeated init",
+    "second archive init",
+    "second archive module child",
+    "different module",
+    "changed kernel",
+    "untrimmed command line"
+  ],
+  "command_line": "reboot=k panic=30 pci=off nomodules console=ttyS0 random.trust_cpu=on root=/dev/ram0",
+  "components": {
+    "cmdline": {
+      "bytes": 84,
+      "sha256": "b2863fac918fe57e9083ef434e8ac09a01ab97673f3d14c0afc1c017758ceb44"
+    },
+    "init": {
+      "bytes": 738616,
+      "sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d"
+    },
+    "kernel": {
+      "bytes": 10547712,
+      "sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9"
+    },
+    "nsm.ko": {
+      "bytes": 23208,
+      "sha256": "fa5475cbe0506ff3b7353b8ffa056da95eacd36626562f27326d73f384e8e49a"
+    }
+  },
+  "constructed_fixture_pcrs": {
+    "PCR0": "c635777f18c49a8b473fcea2a71ada91ac3be3d912faa85ecbbf7e0c579c7d4155635fa4d5c07e2514c59d6c2ec3aa31",
+    "PCR1": "6635619e0f460bb8e0957142c67db5d667e3a9feefae389e87962ad0b8b6941a8eeac72bea9fa17c1b9e53fa6fb5377f",
+    "PCR2": "4adcf1c7ce20fad7a2ec736cc8a527016ff585a5c8da5cf757494b41f29eaeb63cdefd0b105ee56b9cb0eb0a4c61e541"
+  },
+  "formal_checks": {
+    "allow_duplicates": "invariant rejected",
+    "allow_second_archive": "invariant rejected",
+    "ordinary": 4,
+    "skip_digest_comparison": "invariant rejected",
+    "skip_execute_permission": "invariant rejected"
+  },
+  "inputs_sha256": {
+    "proof/eif-measurement-stream/replay.py": "20f9257f3d63882f0b3c181e1327aafecc1b63387a6ae6eb35fc0de81e753ef8",
+    "tee/release/eif_measurements.py": "b8f2b3253a1e658beed0527468515e1c887e3a3f903d31b782bb0b46b2d61500",
+    "tee/release/eif_payloads.py": "8651f9133ea76187969fcba15c2a474d2a4037e6309baf46c63c023b5527201c"
+  },
+  "parents_sha256": {
+    "proof/eif-measurement-stream/evidence.json": "1afe1f6f86f6b13920f6307a0e1cbb1f137dd226ad9202b3651c71eb67b229a8"
+  },
+  "published_aarch64_blobs": {
+    "Image": {
+      "bytes": 10547712,
+      "git_blob": "5503018854dbc9ff4e3356d0912eb8d3256c6af6",
+      "sha256": "03808bbf031a6f27178b35657e6b4b8cdf11820c349396407995ceeec82ec9b9"
+    },
+    "cmdline": {
+      "bytes": 85,
+      "git_blob": "347d16b9720a63744e2018431250fbac2658721d",
+      "sha256": "e3a26db3f0375d58ed9756cb986a717a6286f38c6e54e82b457527467fc5ae4c"
+    },
+    "init": {
+      "bytes": 738616,
+      "git_blob": "4825177283ee249df32fc07e129805380fe62a64",
+      "sha256": "c478b57a645ec594df9c355824f571bb684ca559d35ab380bb0cda81a0dc590d"
+    },
+    "nsm.ko": {
+      "bytes": 23208,
+      "git_blob": "1f3fd871816513430a5a5911ca729dded5bb5409",
+      "sha256": "fa5475cbe0506ff3b7353b8ffa056da95eacd36626562f27326d73f384e8e49a"
+    }
+  },
+  "schema": "nitro-eif-bootstrap-identity-v1",
+  "scope": {
+    "deployed_image_selected": false,
+    "kernel_execution_observed": false,
+    "normalized_archive_members": true,
+    "requires_signed_release_validation": true
+  },
+  "tools_sha256": {
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "upstream_commit": "536dca352e130e23bb39b6227753c91ad702048d"
+}

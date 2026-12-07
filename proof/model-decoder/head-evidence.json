@@ -1,0 +1,202 @@
+{
+  "proof_source_commit": "47028250273dc8c6906eb0657fbd131d683a39d5",
+  "matching_source_with_main": "d0cb6a502124415369d4b421fed3f86e2b626361",
+  "interval": {
+    "from": "0xb3e484",
+    "until": "0xb3ef44",
+    "heads": 24,
+    "head_width": 128,
+    "position_range": [
+      0,
+      2047
+    ],
+    "query_norm_model_byte": 323749888,
+    "key_norm_model_byte": 323750144,
+    "table_address": "0x5f0af0"
+  },
+  "artifacts": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "checker_output_sha256": "beace4752dd8574729db4c4bf3acf29bb70015de0718ecf424d3757c2cc1bfbf",
+      "qemu_output_sha256": "afe603d9ccac64d3d0a5a443ee7bfaa6aae84e44c3dcb7367b497c69b0e82203"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "checker_output_sha256": "f5b6f73703367b69f895ea85281040b2205ad3c5f00cd526017f0a50189a995a",
+      "qemu_output_sha256": "164c1cdf85a2f9832cafd8c0e7e4f46ca9f26f464f50def5491695169f779fd0"
+    }
+  },
+  "verification": {
+    "linked_sha256": {
+      "model_step": "5273f8025e3c7167e11111df51bcfc931782c20f33e05534ba7ba0dc128d5ba7",
+      "norm": "4aed6deb3826fef7d8d2d948f13cb7a00987024fa6167c0a63b9e846e94a5e29"
+    },
+    "rotary_table_sha256": "c183c2c27e721f7a5d95b60b33e87b135119b4461baaf49bdfb982d2c793bd14",
+    "rotary_table_words": 262144,
+    "position_prefix_queries": {
+      "index": "unsat",
+      "upper_limit": "unsat",
+      "saved_limit": "unsat",
+      "vector_lanes": "unsat",
+      "negative_rank": "unsat",
+      "scalar_start": "unsat",
+      "row_address": "unsat",
+      "cosine_address": "unsat",
+      "index_bound": "unsat",
+      "scalar_bound": "unsat",
+      "row_end": "unsat"
+    },
+    "geometry": [
+      "head_in_query_or_key",
+      "distinct_rows",
+      "disjoint_scratch_descriptor_spills",
+      "sine_and_cosine_in_table",
+      "norm_weights_within_layer"
+    ],
+    "prerequisite_projection_calls": [
+      "query",
+      "key",
+      "value"
+    ],
+    "fp32_new_queries": [
+      "width_128",
+      "subtract_nan",
+      "canonical_subtract_numeric",
+      "canonical_add_commutes"
+    ],
+    "prerequisite_fp32_laws": [
+      "add_nan",
+      "add_numeric",
+      "mul_nan",
+      "mul_numeric",
+      "div32_nan",
+      "div32_numeric",
+      "multiply_order",
+      "bf16_assembly",
+      "width_conversion",
+      "canonical_add_positive_zero_order"
+    ],
+    "width_128": {
+      "positive_zero_serial_fold": true,
+      "regularized_argument": true,
+      "all_bf16_output_words": true,
+      "sqrt_called_once": true,
+      "ordered_loop_counts": true,
+      "original_return": true,
+      "preserved_registers": true,
+      "complete_read_footprint": true,
+      "complete_write_footprint": true
+    },
+    "norm_trace": {
+      "instructions_executed_in_norm": 2922,
+      "distinct_instructions": 82,
+      "reduction_iterations": 16,
+      "output_iterations": 128
+    },
+    "width_128_trace_queries": {
+      "ordered_reduction": "unsat",
+      "sqrt_argument": "unsat",
+      "all_outputs": "unsat"
+    },
+    "postcondition": {
+      "all_24_normal_returns": true,
+      "all_3072_rotated_words": true,
+      "each_output_written_once": true,
+      "all_128_coefficients_once_per_head": true,
+      "all_1024_value_words_preserved": true
+    },
+    "caller_instructions": 7466,
+    "norm_callsites": [
+      "0xb3e520",
+      "0xb3e688",
+      "0xb3e7b4",
+      "0xb3e8d4",
+      "0xb3e9f4",
+      "0xb3eb14",
+      "0xb3ec34",
+      "0xb3ed54",
+      "0xb3ee74"
+    ],
+    "controls": {
+      "simd_upper_sine_instead_of_cos": {
+        "lane": 65,
+        "expected_le": "cfaf5e3f",
+        "mutated_le": "d5d8623f"
+      },
+      "simd_subtract_adds": {
+        "lane": 1,
+        "expected_le": "3a6ebd3e",
+        "mutated_le": "46b8dc3e"
+      },
+      "scalar_repeats_upper": {
+        "lane": 60,
+        "expected_le": "70260abe",
+        "mutated_le": "00000000"
+      },
+      "last_key_reverses_difference": {
+        "lane": 3004,
+        "expected_le": "17cc943f",
+        "mutated_le": "17cc94bf"
+      },
+      "reuse_query_norm_for_key": "head 16 norm weights",
+      "halve_query_weight_slice": "head 0 norm weights",
+      "query_norm_uses_64_inputs": "head 0 norm ABI",
+      "exit_query_loop_one_head_early": "head 15 norm ABI",
+      "overlap_key_heads": "head 17 norm ABI",
+      "head_norm_wrong_square": "positive_zero_serial_fold",
+      "head_norm_wrong_weight": "all_bf16_output_words",
+      "half_position_stride": [
+        "row_address",
+        "cosine_address"
+      ]
+    }
+  },
+  "checkpoint_fixtures": {
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        151935,
+        2047
+      ]
+    ],
+    "cpus": [
+      "max",
+      "cortex-a53"
+    ],
+    "norm_words": 18432,
+    "rotated_words": 18432,
+    "preserved_v_words": 6144,
+    "rotary_sha256_by_token_position": {
+      "0/0": "f73b51db12b00747e37386e2d0f2b5d37541158ad9a79bc2ac82757b88e57f1f",
+      "17/1": "027d798fad651a7bfd85610f5e5ccbd744c03f1115bbf4b6edad88741616b302",
+      "151935/2047": "9124d2c08e485f1bfcd1ef90777dfdd9e095b8bf50ade7c9700fdb2e9fde618d"
+    },
+    "count_scope": "per ELF, including both CPUs"
+  },
+  "tool_versions": {
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "cvc5_python": "1.4.2",
+    "qemu": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+  },
+  "source_sha256": {
+    "src/transformer.rs": "71bfb151b8cbde3c19460eebf27058928aeec480b23d891f7abb911bc7ef5a22",
+    "src/rope.rs": "46730588f133156ff2a59eaecf98ee83ab29e3791cbb8de37f8e9a8e66eb81ea",
+    "src/rope_data.rs": "6162fc9ff20ab8845c9f0b6de524b14c6b774ec2f00410ccd9b12d465af112ca",
+    "src/native_float.rs": "8a45fddd8e7299ec3c8dd381894c62ae6f58aaae055788c054c64dae5ece5228",
+    "src/decoder.rs": "7ec47a5e014790b473c972e62366d4076cc47b0e1c62a07a7314ae9ec801432c",
+    "proof/model-decoder/head_path.py": "5bfe42d3cbb512c50cb69dcac175e4cd1759c1e59b133f3794c82f0b992cdecc",
+    "proof/model-decoder/check_heads.py": "32deaafec0d5d1d68280b3e0f7776a247462f9c6799312bc22e16fdb61c49cef",
+    "proof/model-decoder/head_vectors.py": "0eddc841eeecbea26af6fbd9ebeea2ea7694b7f978e11cc262004fb6f4decce3",
+    "proof/model-decoder/check_norm_body.py": "ac24e9ec6c36883765a790bc233d63c3c48c4abd89e6536fd0b287f8c1e71b0c",
+    "proof/model-decoder/norm_body.py": "f09f69cc7251fe8dd34c8577d93681e3054c9b96502ad2f4159bc9c151537994",
+    "proof/model-decoder/norm_call_vectors.py": "dc208db0c7771a84b08559fa56c660ecb3bd22bb108de3b6123557474d58f146"
+  }
+}

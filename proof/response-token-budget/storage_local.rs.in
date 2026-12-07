@@ -1,0 +1,219 @@
+// Native test host. FrameReader supplies its existing verified operations.
+struct StorageHost;
+impl mixed::MixedHost for StorageHost {
+    type A = ();
+    type AView = ();
+    type Config = ();
+    fn select(&self, past: &[mixed::Past], signal: &[u8]) -> mixed::Move<()> {
+        match signal {
+            [7] => mixed::Move::At(mixed::Action::Submit(0, false, 2)),
+            [9, high, low] => mixed::Move::At(mixed::Action::Progress(
+                0, mixed::Lane::Response, u16::from_be_bytes([*high, *low]) as usize)),
+            _ => mixed::MixedHost::select(&FrameReader, past, signal),
+        }
+    }
+}
+
+struct StorageCommand(Option<(Vec<u8>, Option<usize>)>);
+impl mixed::Environment for StorageCommand {
+    type U = ();
+    fn issue(&self) -> Option<signaled::Command<()>> {
+        let (signal, poll) = self.0.as_ref()?;
+        Some(signaled::Command { local: (), signal: signal.clone(), poll: *poll })
+    }
+}
+
+#[derive(Clone, Copy)]
+enum StorageMode { Bounded, OnDemand }
+
+fn word_bits(word: u16) -> [bool; 16] {
+    std::array::from_fn(|i| word & (1 << (15-i)) != 0)
+}
+
+// Only take constructs a block. Every invocation, including an unavailable
+// word, is observable to the test. Wire round offers differ from both draws.
+thread_local! {
+    static SUPPLY_ATTEMPTS: RefCell<Vec<Option<u16>>> = const { RefCell::new(Vec::new()) };
+}
+
+struct RoundSupply {
+    offered: Option<u16>,
+    draws: usize,
+}
+impl response_token_budget::lazy_sizing::Supply for RoundSupply {
+    fn take(&mut self) -> Option<[bool; 16]> {
+        SUPPLY_ATTEMPTS.with(|calls| calls.borrow_mut().push(self.offered));
+        let word = self.offered?;
+        self.draws += 1;
+        Some(word_bits(word))
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum StorageAction {
+    Submit(usize, bool, usize),
+    Progress(usize, bool, usize),
+    Returned(usize, bool, bool),
+    Outside,
+}
+fn storage_action(action: mixed::Move<()>) -> StorageAction {
+    match action {
+        mixed::Move::At(mixed::Action::Submit(s, enabled, n)) => StorageAction::Submit(s, enabled, n),
+        mixed::Move::At(mixed::Action::Progress(s, lane, n)) =>
+            StorageAction::Progress(s, matches!(lane, mixed::Lane::Receipt), n),
+        mixed::Move::At(mixed::Action::Returned(s, lane, ok)) =>
+            StorageAction::Returned(s, matches!(lane, mixed::Lane::Receipt), ok),
+        mixed::Move::Other(()) => StorageAction::Outside,
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum StorageReturn { Bytes(Vec<u8>), Applied(bool), Exhausted }
+#[derive(Debug, PartialEq, Eq)]
+struct StorageRow {
+    signal: Vec<u8>,
+    poll: Option<usize>,
+    action: StorageAction,
+    result: StorageReturn,
+    delivered: Vec<(usize, Vec<u8>)>,
+    consumed: usize,
+}
+#[derive(Debug, PartialEq, Eq)]
+struct StorageTrace {
+    rows: Vec<StorageRow>,
+    stop: bool,
+    exhausted: StorageRow,
+    frames: [Vec<u8>; 2],
+    receipts: [Vec<u8>; 2],
+    private: [Vec<u8>; 2],
+}
+
+macro_rules! storage_step {
+    ($mode:expr,$env:expr,$driver:expr,$app:expr,$journal:expr,$cursor:expr,$supply:expr) => {
+        match $mode {
+            StorageMode::Bounded => mixed::committed_recorded($env,$driver,$app,$journal,$cursor).0,
+            StorageMode::OnDemand => response_token_budget::lazy_sizing::recorded($env,$driver,$app,$journal,$supply).0,
+        }
+    };
+}
+
+macro_rules! exercise_storage {
+    ($mode:ident, $app:ident, $journal:ident, $audit:ident, $sinks:ident) => {{
+        // Both independent enrollments begin with the same stock request on
+        // socket zero and a genuine receipt writer already installed on one.
+        let (status, second_header, delivered, _) =
+            response_token_budget::fair_word::committed_sample(&mut $app, &mut $journal, 1, true, None, 4, 256, 61440, &[false; 16]);
+        assert_eq!(status, Some(ResultKind::Published));
+        assert_eq!(second_header, [0, 0, 0, 26]);
+        assert!(!delivered && $app.returned(1, Lane::Response, true));
+        let second_body = $app.progress(1, Lane::Response, 26);
+        assert!($app.returned(1, Lane::Response, true) && $app.returned(1, Lane::Response, true));
+        let second_frame = [second_header, second_body].concat();
+        assert!(matches!(receive(&mut $app, Place::Client(1), &second_frame), ReadEnd::Packet(ResultKind::Published)));
+
+        let bits = match $mode {
+            StorageMode::Bounded => [word_bits(7).as_slice(), word_bits(5).as_slice(), &[true, false, true]].concat(),
+            StorageMode::OnDemand => Vec::new(),
+        };
+        let mut cursor = response_token_budget::fair_cursor::Cursor::new(&bits);
+        let mut supply = RoundSupply { offered: None, draws: 0 };
+        SUPPLY_ATTEMPTS.with(|calls| calls.borrow_mut().clear());
+        let mut driver = mixed::Driver::new(StorageHost);
+        let mut rows: Vec<StorageRow> = Vec::new();
+        let mut header = Vec::new();
+        let mut body = Vec::new();
+        let mut receipt = Vec::new();
+        for (i, opcode) in [4, 7, 5, 6, 5, 5, 0, 1, 2, 1, 9, 1, 1].into_iter().enumerate() {
+            let expected_bits = if i < 1 {0} else if i < 6 {16} else {32};
+            let signal = if opcode == 9 {
+                assert_eq!(header.len(), 4);
+                assert_eq!(&header[..2], &[0, 0]);
+                vec![9, header[2], header[3]]
+            } else {vec![opcode]};
+            let poll = match i { 1 | 6 | 7 => Some(1), _ => None };
+            let env = StorageCommand(Some((signal.clone(), poll)));
+            supply.offered = Some(match i { 1 => 7, 6 => 5, _ => 0xb6c1 });
+            let before = [$sinks[0].borrow().len(), $sinks[1].borrow().len()];
+            let (issued, status) = storage_step!($mode, &env, &mut driver, &mut $app, &mut $journal, &mut cursor, &mut supply)
+                .expect("command issued");
+            assert_eq!(issued.command.signal, signal);
+            assert_eq!(issued.command.poll, poll);
+            let mixed::Status::Returned(value, did_deliver) = status else { panic!("expected actual mixed row {i}"); };
+            let delivered: Vec<_> = $sinks.iter().enumerate().flat_map(|(s, sink)| {
+                let values = sink.borrow();
+                values[before[s]..].iter().map(|x| (s, x.clone())).collect::<Vec<_>>()
+            }).collect();
+            assert_eq!(did_deliver, !delivered.is_empty());
+            assert_eq!(did_deliver, i == 6);
+            if did_deliver {
+                assert_eq!(delivered, [(1, vec![2,0,0,0,0,0,0,0,0,2])]);
+            }
+            let result = match value {
+                mixed::Return::Bytes(bytes) => {
+                    match i {
+                        0 | 3 => receipt.extend_from_slice(&bytes),
+                        1 => assert!(bytes.is_empty()),
+                        6 | 8 => header.extend_from_slice(&bytes),
+                        10 => body.clone_from(&bytes),
+                        _ => panic!("unexpected byte return at row {i}"),
+                    }
+                    StorageReturn::Bytes(bytes)
+                }
+                mixed::Return::Applied(ok) => {assert_eq!(ok,i!=7); StorageReturn::Applied(ok)}
+            };
+            let consumed = match $mode {
+                StorageMode::Bounded => cursor.consumed(),
+                StorageMode::OnDemand => supply.draws*16,
+            };
+            assert_eq!(consumed, expected_bits);
+            let action = storage_action(issued.action);
+            let past = &driver.reads()[i];
+            assert_eq!(past.signal, signal);
+            assert_eq!(storage_action(mixed::Move::At(past.action)), action);
+            match (&past.returned, &result) {
+                (mixed::Return::Bytes(a), StorageReturn::Bytes(b)) => assert_eq!(a,b),
+                (mixed::Return::Applied(a), StorageReturn::Applied(b)) => assert_eq!(a,b),
+                _ => panic!("driver history lost actual return at {i}"),
+            }
+            rows.push(StorageRow { signal, poll, action, result, delivered, consumed });
+        }
+        assert_eq!(header, [0,0,0,31]);
+        assert_eq!(body.len(), 31);
+        // Two alternative terminal commands at the same cut. Neither advances
+        // the public history or delivers to either addressed private port.
+        let before = [$sinks[0].borrow().len(), $sinks[1].borrow().len()];
+        supply.offered = Some(0xb6c1);
+        let stop = storage_step!($mode, &StorageCommand(None), &mut driver, &mut $app, &mut $journal, &mut cursor, &mut supply).is_none();
+        assert!(stop);
+        let env = StorageCommand(Some((vec![0],Some(1))));
+        supply.offered = None;
+        let (issued, status) = storage_step!($mode, &env, &mut driver, &mut $app, &mut $journal, &mut cursor, &mut supply).unwrap();
+        assert!(matches!(status, mixed::Status::Exhausted));
+        assert_eq!(issued.command.signal,[0]); assert_eq!(issued.command.poll,Some(1));
+        assert_eq!(before, [$sinks[0].borrow().len(), $sinks[1].borrow().len()]);
+        assert_eq!(driver.reads().len(),rows.len());
+        match $mode {
+            StorageMode::Bounded => {
+                assert_eq!(cursor.consumed(),32); assert_eq!(supply.draws,0);
+                SUPPLY_ATTEMPTS.with(|calls| assert!(calls.borrow().is_empty()));
+            }
+            StorageMode::OnDemand => {
+                assert_eq!(cursor.consumed(),0); assert_eq!(supply.draws,2);
+                SUPPLY_ATTEMPTS.with(|calls| assert_eq!(calls.borrow().as_slice(),[Some(7),Some(5),None]));
+            }
+        }
+        let exhausted = StorageRow {signal:issued.command.signal,poll:issued.command.poll,action:storage_action(issued.action),
+            result:StorageReturn::Exhausted,delivered:Vec::new(),consumed:32};
+        check_receipt(&second_frame,&receipt);
+        assert!(matches!(receive(&mut $app,Place::Receipt(0),&receipt), ReadEnd::Receipt(true)));
+        let first_frame = [header,body].concat();
+        assert!(matches!(receive(&mut $app,Place::Client(0),&first_frame), ReadEnd::Packet(ResultKind::Published)));
+        let first_receipt = wire(&mut $app,0,Lane::Receipt,Some(true));
+        check_receipt(&first_frame,&first_receipt);
+        assert!(matches!(receive(&mut $app,Place::Receipt(1),&first_receipt), ReadEnd::Receipt(true)));
+        assert!($app.complete(0).0 && !$app.complete(0).0 && !$app.complete(1).0);
+        assert_eq!([$sinks[0].borrow().len(),$sinks[1].borrow().len()],[1,1]);
+        let private = [$sinks[0].borrow()[0].clone(), $sinks[1].borrow()[0].clone()];
+        StorageTrace {rows,stop,exhausted,frames:[first_frame,second_frame],receipts:[first_receipt,receipt],private}
+    }};
+}

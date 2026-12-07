@@ -1,0 +1,352 @@
+{
+  "complete_native_interleaving_measured": false,
+  "counts": {
+    "Receipt": 10,
+    "ReceiveI": 10,
+    "ReceiveR": 14,
+    "SendI": 14,
+    "SendR": 14,
+    "completed_model_returns": 2,
+    "record_calls": 56,
+    "rejected_opens": 4,
+    "routed_earlier_sends": 24
+  },
+  "deployment_law_established": false,
+  "event_order": "addressed scheduler replay",
+  "fixture_real_messages": true,
+  "inputs_sha256": {
+    "proof/application-authentication-bound/evaluate.py": "0738dc84cf59286c10a22fa0a8575a44d78016e374765b214ba788dcd155112c",
+    "proof/model-decoder/check_interleaved_peers.py": "ea09880c25049ea1ebbf5508810ca5de1cdac9e1b296544bacf3b581c7fe8bc0",
+    "proof/model-decoder/responder_owner_vectors.py": "6f23cf43cd6e1f6ca96c5dc375a12bed765e1b26114302f13947164a8aaa7896",
+    "proof/native-packet-events/README.md": "ffbe0989e7c2211f042ce8ea6adbe4cf57dcf7797a79550bc0a01b3fc0aa3505",
+    "proof/native-packet-events/check.py": "8e8f9a12fc2fe312db92b5d1f27fde63496170ad51311c6ac2009f838007e4f3",
+    "proof/native-packet-events/fixture_trace.rs": "3b74275457d4e2e945e273581222e1b1ee1114406fc0bfed2dc058f5b05f3af1",
+    "proof/native-packet-events/recording.py": "6bfbc03a0f74f664544edf988d6b583e8af85bd9546bcee609086048cdb5da96",
+    "proof/native-packet-events/stage.py": "3ab002f914d2a45da9c66997683dd9cb4b86fe52944d186c01c57438cda66220",
+    "proof/noise-packets/check_native_relay.py": "51e0c7bb9d72696fd7fb2283ad9feb1bb82efb7ab57dd7f32de5a2ea1bd9b700",
+    "proof/noise-packets/native_relay_vectors.rs": "a6a6c0c48f8390268349daa33c2a06d32f8da191b9d48fd21ec116cd83cf2a60",
+    "proof/noise-packets/snow_traffic.rs": "42c1b25834021ed32ff4b0fe31089abb7a1c44cae803ae3bcc6764507ed5b1a3",
+    "tee/vendor/snow/src/handshakestate.rs": "d761ffa9b6595eb8af7d580fafab1305f0a6743b2d9f51f5f414e880d3f95281",
+    "tee/vendor/snow/src/symmetricstate.rs": "0ca5789ff140abbee0caa101beb9ff10ba057377365407640f8e50e8a5ec0dc0"
+  },
+  "native_image_sha256": {
+    "client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_sha256": {
+      "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+    }
+  },
+  "parents_sha256": {
+    "proof/application-authentication-bound/evidence.json": "94666acd17cc73d95b9cf2eedf9f3d68e332fc55e5e1e6c2183370ea68ed43f8",
+    "proof/model-decoder/interleaved_model_answers_evidence.json": "8681cd7165d7f676b5b0b23dc91c13410ae1fc7589c1d33ef8c89ade32b8c5bf",
+    "proof/model-decoder/interleaved_peers_evidence.json": "bd3bcfa58498555e42142486cb7e2497e43fd9e7c13046f4009e5b6bfaeccbe6",
+    "proof/noise-packets/native_relay_evidence.json": "be4e9d2a698f3084796270c470656878c90af20efe621507c6754c73caf74eee"
+  },
+  "schedules": {
+    "cortex-a53/cross-receipt": {
+      "completed_model_returns": [],
+      "counts": {
+        "Receipt": 2,
+        "ReceiveI": 2,
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 0,
+        "routed_earlier_sends": 4
+      },
+      "event_fields_sha256": "3692c4c963c469246b88af3b59391fe21da6aecdc988699f1a2320e04cff888c",
+      "relay_sha256": "6d9ab97ea9fdb9214b1279325c2575204a13337ade6deb821f2956d38b955cec",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveI",
+          "relay_delivery": 14,
+          "relay_read": 12,
+          "source_context": 0
+        },
+        {
+          "context": 1,
+          "receive": "ReceiveI",
+          "relay_delivery": 15,
+          "relay_read": 13,
+          "source_context": 1
+        }
+      ]
+    },
+    "cortex-a53/cross-response": {
+      "completed_model_returns": [],
+      "counts": {
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 2,
+        "routed_earlier_sends": 2
+      },
+      "event_fields_sha256": "793465c0c5544a8ea765a88d49451fe25e6718c6f6e8e3e7ebd44b514202020c",
+      "relay_sha256": "47fc47989f2d64e5c987b72efeb4a40c72f3f8499f6af9460b9378d5b14d313a",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        }
+      ]
+    },
+    "cortex-a53/honest": {
+      "completed_model_returns": [],
+      "counts": {
+        "Receipt": 2,
+        "ReceiveI": 2,
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 0,
+        "routed_earlier_sends": 4
+      },
+      "event_fields_sha256": "2f438e2ae2ef9380d550ec3775a53eb8cc09c45dbedd50be7c1c6bf304031215",
+      "relay_sha256": "f8975141646479da640f2e7d2a0086333a06668c15a6b8b4c050cbef2e2caab1",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveI",
+          "relay_delivery": 14,
+          "relay_read": 12,
+          "source_context": 0
+        },
+        {
+          "context": 1,
+          "receive": "ReceiveI",
+          "relay_delivery": 15,
+          "relay_read": 13,
+          "source_context": 1
+        }
+      ]
+    },
+    "max/cross-receipt": {
+      "completed_model_returns": [],
+      "counts": {
+        "Receipt": 2,
+        "ReceiveI": 2,
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 0,
+        "routed_earlier_sends": 4
+      },
+      "event_fields_sha256": "3692c4c963c469246b88af3b59391fe21da6aecdc988699f1a2320e04cff888c",
+      "relay_sha256": "6d9ab97ea9fdb9214b1279325c2575204a13337ade6deb821f2956d38b955cec",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveI",
+          "relay_delivery": 14,
+          "relay_read": 12,
+          "source_context": 0
+        },
+        {
+          "context": 1,
+          "receive": "ReceiveI",
+          "relay_delivery": 15,
+          "relay_read": 13,
+          "source_context": 1
+        }
+      ]
+    },
+    "max/cross-response": {
+      "completed_model_returns": [],
+      "counts": {
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 2,
+        "routed_earlier_sends": 2
+      },
+      "event_fields_sha256": "793465c0c5544a8ea765a88d49451fe25e6718c6f6e8e3e7ebd44b514202020c",
+      "relay_sha256": "47fc47989f2d64e5c987b72efeb4a40c72f3f8499f6af9460b9378d5b14d313a",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        }
+      ]
+    },
+    "max/honest": {
+      "completed_model_returns": [],
+      "counts": {
+        "Receipt": 2,
+        "ReceiveI": 2,
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 0,
+        "record_calls": 8,
+        "rejected_opens": 0,
+        "routed_earlier_sends": 4
+      },
+      "event_fields_sha256": "2f438e2ae2ef9380d550ec3775a53eb8cc09c45dbedd50be7c1c6bf304031215",
+      "relay_sha256": "f8975141646479da640f2e7d2a0086333a06668c15a6b8b4c050cbef2e2caab1",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveI",
+          "relay_delivery": 14,
+          "relay_read": 12,
+          "source_context": 0
+        },
+        {
+          "context": 1,
+          "receive": "ReceiveI",
+          "relay_delivery": 15,
+          "relay_read": 13,
+          "source_context": 1
+        }
+      ]
+    },
+    "max/model-answer": {
+      "completed_model_returns": [
+        "original",
+        "framed"
+      ],
+      "counts": {
+        "Receipt": 2,
+        "ReceiveI": 2,
+        "ReceiveR": 2,
+        "SendI": 2,
+        "SendR": 2,
+        "completed_model_returns": 2,
+        "record_calls": 8,
+        "rejected_opens": 0,
+        "routed_earlier_sends": 4
+      },
+      "event_fields_sha256": "68d01a5e69cfbb2caa08e64f8d40dda0d341dfb1c30d381a46207578724d2ba9",
+      "relay_sha256": "683d2ad0ac08b61fc37d3343ef9f92a4b36faf049a959a4bc86e33fd348610cd",
+      "routed_origins": [
+        {
+          "context": 1,
+          "receive": "ReceiveR",
+          "relay_delivery": 10,
+          "relay_read": 9,
+          "source_context": 1
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveR",
+          "relay_delivery": 11,
+          "relay_read": 8,
+          "source_context": 0
+        },
+        {
+          "context": 0,
+          "receive": "ReceiveI",
+          "relay_delivery": 14,
+          "relay_read": 12,
+          "source_context": 0
+        },
+        {
+          "context": 1,
+          "receive": "ReceiveI",
+          "relay_delivery": 15,
+          "relay_read": 13,
+          "source_context": 1
+        }
+      ]
+    }
+  },
+  "schema": 1,
+  "semantic_controls": [
+    "omit rejected native open",
+    "reverse ordered source calls",
+    "replace selected context",
+    "exchange directional split slots",
+    "substitute one first-flight tag",
+    "assign a delivered request to the other sender",
+    "fabricate a private result after rejection"
+  ],
+  "staged_game_sha256": "0547553652d131f4a1e59ebc907678d15376582feec2181cb9f68b8d03697b06"
+}

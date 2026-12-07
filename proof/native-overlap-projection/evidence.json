@@ -1,0 +1,130 @@
+{
+  "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "inputs_sha256": {
+    "proof/client-access-monitor/monitor.rs": "139219d6116ed7927767914f43045c30ea3b6213dcc988fed01c5d245af0bb40",
+    "proof/client-provider-prefixes/prefix.rs": "d6f78194633dc65652cf3febe2cf49e134ce847f539c8eaa101a9d95b1e41f0a",
+    "proof/native-overlap-projection/README.md": "af10e516e8c0e3124a6d4342fa9d7caaf31a9b663af791a34e0cf388fb50c5c4",
+    "proof/native-overlap-projection/check.py": "d1c655779f725785f4ed7c196c9b4efe9f62e5a04283f6e8c33238847bfd58f4",
+    "proof/native-overlap-projection/driver.rs": "97784a0608146d78edb0578c3f8aecb997deecd76a4a221283b9c217cd736161",
+    "proof/native-overlap-projection/projection.rs": "1ebac558785b33cbd601d3a8e8109a71a816b18f5bc9df7171484c9b9aa82abf",
+    "proof/pending-packet-activations/assemble.py": "bc59b2bae688f21b26b67bb53baadf6895cd68ed80d24b517c2089b4fd6079a6",
+    "proof/pending-packet-activations/pending.rs": "ada6c56742ff56e7841ef9bebddbe6e775722b3d5a842bbd2fffbed3d5a2dfcd"
+  },
+  "native_certificate_sha256": "2401327bfb2deb0644b2d372ed1909357d6af8504ed498efd5831d31edeb9929",
+  "native_client_sha256": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+  "parents_sha256": {
+    "proof/client-access-monitor/evidence.json": "8fc599cab1fc8b5120f77cb21cfe16b547df7b37fc4c50305caff5acbc65e5b1",
+    "proof/pending-packet-activations/evidence.json": "604c43b98131a1d5275b842e43261c8599438d88539681deeb8d6fd85963a879",
+    "proof/two-client-access-observation/evidence.json": "5f0262f9761784f5ad9ec22f9f9db1a4420315b6f0c183e148e1d9aec67a4680"
+  },
+  "profiles": {
+    "cortex-a53": {
+      "cuts": {
+        "both decrypt calls outstanding": {
+          "decrypt_issues": 2,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 2,
+          "held_pcs": [
+            "0x514538",
+            "0x514538"
+          ],
+          "word_length": 36
+        },
+        "both encrypt calls outstanding": {
+          "decrypt_issues": 0,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 0,
+          "held_pcs": [
+            "0x5149bc",
+            "0x5149bc"
+          ],
+          "word_length": 24
+        },
+        "first decrypt and second encrypt outstanding": {
+          "decrypt_issues": 1,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 1,
+          "held_pcs": [
+            "0x514538",
+            "0x5149bc"
+          ],
+          "word_length": 30
+        }
+      },
+      "pre_second_encrypt_delivered_issues": 1,
+      "terminal_word_length": 45,
+      "total_issues": 4,
+      "total_returns": 4
+    },
+    "max": {
+      "cuts": {
+        "both decrypt calls outstanding": {
+          "decrypt_issues": 2,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 2,
+          "held_pcs": [
+            "0x514538",
+            "0x514538"
+          ],
+          "word_length": 36
+        },
+        "both encrypt calls outstanding": {
+          "decrypt_issues": 0,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 0,
+          "held_pcs": [
+            "0x5149bc",
+            "0x5149bc"
+          ],
+          "word_length": 24
+        },
+        "first decrypt and second encrypt outstanding": {
+          "decrypt_issues": 1,
+          "decrypt_returns": 0,
+          "encrypt_issues": 2,
+          "encrypt_returns": 1,
+          "held_pcs": [
+            "0x514538",
+            "0x5149bc"
+          ],
+          "word_length": 30
+        }
+      },
+      "pre_second_encrypt_delivered_issues": 1,
+      "terminal_word_length": 45,
+      "total_issues": 4,
+      "total_returns": 4
+    }
+  },
+  "scope": {
+    "pair_consistent_filter": true,
+    "public_queues_permitted": true,
+    "security_advantage_derived": false,
+    "single_backend_cut_discrepancy_lower_bound": 1,
+    "synchronous_backend_lower_bound_at_exact_cuts": 2
+  },
+  "semantic_controls": {
+    "accept one outstanding call as a two-call certificate": "check_cut",
+    "discard genuine returned calls when filtering": "synchronous",
+    "remove the missing-native-issue allowance": "two_required"
+  },
+  "staged_main_sha256": "848ee60475573163996144371ffe624bfe61f480edb7f6a6c08c35a44d934787",
+  "strict_including_dependencies": 297,
+  "theorems": [
+    "synchronous",
+    "capacity",
+    "check_cut",
+    "two_required"
+  ],
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "host": "Darwin-arm64",
+  "rustc_verbose": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "build": "cargo build --offline --locked --release --example arithmetic_codegen",
+  "comparisons": {
+    "dot_64": {
+      "instructions_identical": true,
+      "merged_symbol_aliases": true,
+      "instruction_count_per_function": 146,
+      "instruction_words_sha256": "8a999ef980bff3ee523efc5cf72ed4266f82a9a8873f762b3605414d920541c8"
+    },
+    "lanes_64": {
+      "instructions_identical": true,
+      "merged_symbol_aliases": true,
+      "instruction_count_per_function": 126,
+      "instruction_words_sha256": "deaaeb191881dd1d43597cd3761e21004ca4c2bc79238d996c7dbf5bc28acb15"
+    }
+  },
+  "binary_sha256": "f823258153cd177ff9095b0e09db4e5d21648b367d714708082559a652a6227a",
+  "sources_sha256": {
+    "src/native_float.rs": "8e4a9dce5f86a80e9d8001023859d31d4ddf1123e8f02cd7470f7c2387927dfa",
+    "src/float_bits.rs": "674fe9f8f6dd8d449e59f2b12f585c47a4462b1e4552c0edb2d37b4877ebbf41",
+    "examples/arithmetic_codegen.rs": "f048bef224632ec4f6e1371f2b33050625e88cfff149e2e4a2f6571ca2926d6b",
+    "scripts/check-arithmetic-codegen.py": "9ed21423a865b50909e323b22363e39c5cb39e4c61a299457155c5c495bacd14"
+  },
+  "scope": "Fixed 64-element sequential/eight-lane reductions, pinned compiler and host; no TEE or compiler-correctness claim."
+}

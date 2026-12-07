@@ -1,0 +1,143 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum SizingCase {
+    StockPrompt,
+    ShortRequest,
+}
+
+impl SizingCase {
+    fn body(self) -> Vec<u8> {
+        match self {
+            Self::StockPrompt => [b"ZNR1".as_slice(), &1u32.to_be_bytes(), b"hello"].concat(),
+            Self::ShortRequest => b"x".to_vec(),
+        }
+    }
+
+    fn public_request_prediction(self) -> u32 {
+        match self {
+            Self::StockPrompt => 13,
+            Self::ShortRequest => 1,
+        }
+    }
+
+    fn id(self, socket: usize) -> [u8; 8] {
+        match self {
+            Self::StockPrompt => [0; 8],
+            Self::ShortRequest => [socket as u8 + 1; 8],
+        }
+    }
+
+    fn socket(self) -> usize {
+        match self {
+            Self::StockPrompt => 0,
+            Self::ShortRequest => 1,
+        }
+    }
+}
+
+#[derive(Debug)]
+struct CausalCut {
+    request_header: [u8; 4],
+    choice: Option<u32>,
+    submissions: Vec<(usize, usize)>,
+    response: Option<Vec<u8>>,
+    receipt: Option<Vec<u8>>,
+    delivered: Vec<Vec<u8>>,
+}
+
+macro_rules! start {
+    (real, $game:expr, $route:expr, $handler:expr, $size:expr) => {
+        app::Sessions::new($game, $route, $handler, 2, 2)
+    };
+    (comparison, $game:expr, $route:expr, $handler:expr, $size:expr) => {
+        app::Sessions::new(
+            $game,
+            $route,
+            $handler,
+            2,
+            2,
+            app::socket_prediction::Prediction {
+                request_body: $size,
+                response_body: 17,
+            },
+        )
+    };
+}
+macro_rules! respond {
+    (real, $app:expr, $enable:expr, $d:expr, $record:expr) => {
+        $app.observed_response($enable, $d, $record)
+    };
+    (comparison, $app:expr, $enable:expr, $d:expr, $record:expr) => {
+        $app.respond_causal($enable, $d)
+    };
+}
+macro_rules! endpoint {
+    ($name:ident, $run:ident, $file:literal) => {
+        mod $name {
+            use super::*;
+            use app::{Checkpoint, InputStep, Outcome as ResultKind, Output as Lane, Place, ReadEnd};
+            use owned_application::causal_sizing::decide;
+            use $run as app;
+
+            include!($file);
+        }
+    };
+}
+endpoint!(source_world, owned_application, "causal_real_arm.rs");
+endpoint!(comparison_world, committed_application, "causal_comparison_arm.rs");
+
+pub(super) fn causal_trials(weights: &[u8], public: &PublicModel<'_, HashModel>, d: Deployment) {
+    for case in [SizingCase::StockPrompt, SizingCase::ShortRequest] {
+        let source = source_world::trial(case, weights, public, d);
+        let middle = comparison_world::trial(case, weights, public, d);
+        assert_eq!(source.request_header, middle.request_header);
+        assert_eq!(source.choice, middle.choice);
+        let record = &source.delivered[0];
+        assert_eq!(source.delivered.len(), 1);
+        assert_eq!(&record[1..9], &case.id(case.socket()));
+        assert_eq!(source.receipt.as_ref().unwrap().len(), 36);
+        assert_eq!(source.submissions, [(1 - case.socket(), record.len())]);
+        match case {
+            SizingCase::StockPrompt => {
+                assert_eq!(source.choice, None);
+                assert_eq!(source.request_header, 38u32.to_be_bytes());
+                assert_eq!(record[9], 0);
+                assert!(!record[10..].is_empty());
+                assert!(std::str::from_utf8(&record[10..]).is_ok());
+                assert!(
+                    middle.submissions.is_empty()
+                        && middle.response.is_none()
+                        && middle.receipt.is_none()
+                );
+                assert!(middle.delivered.is_empty());
+                println!(
+                    "stock {} {} {} {}",
+                    u32::from_be_bytes(source.request_header),
+                    record.len(),
+                    source.response.as_ref().unwrap().len(),
+                    source.receipt.as_ref().unwrap().len()
+                );
+            }
+            SizingCase::ShortRequest => {
+                assert_eq!(source.choice, Some(0));
+                assert_eq!(source.request_header, 26u32.to_be_bytes());
+                assert_eq!(record[9], 1);
+                assert_eq!(record.len(), 10);
+                assert_eq!(middle.submissions, [(0, 10)]);
+                assert_eq!(source.response.unwrap().len(), 30);
+                assert_eq!(middle.response.unwrap().len(), 30);
+                assert_eq!(middle.receipt.unwrap().len(), 36);
+                assert_eq!(middle.delivered, source.delivered);
+                println!(
+                    "short {} {} {} {}",
+                    u32::from_be_bytes(source.request_header),
+                    record.len(),
+                    30,
+                    36
+                );
+            }
+        }
+    }
+}

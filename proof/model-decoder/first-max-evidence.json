@@ -1,0 +1,257 @@
+{
+  "verified_sources": "753fce3d2b6ee919fa9b04dc1da652e0d4f01cc6",
+  "capstone_version": "5.0.6",
+  "images": {
+    "original": {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "proof_sha256": "952b7739b9a0bb81e79969c28a24e6a1703a07d9125fad5e06e82a06d439216c",
+      "qemu_sha256": "4abc1364442b3507d0539bff1097eaab2e5a89f49f378fbba34b711dc82bc9dd"
+    },
+    "framed": {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "proof_sha256": "fd31754b40609cb7224272c11867b0f7e5891805646d4451163201bc3c990c5f",
+      "qemu_sha256": "d9c88202e4199fb5e0c711f7656fa7cebef67cb8a51eea9db93b9c9484185989"
+    }
+  },
+  "components": {
+    "symbols": {
+      "first_max": {
+        "symbol": "_RNvNtCs4j9hEFusV12_18confined_inference19generation_verified9first_max",
+        "pc": "0xb3b708",
+        "bytes": 232,
+        "sha256": "edfdaa5903fe4ac5c45b361866266f467533508407ec1216e2c0634bafc8713a"
+      },
+      "generate": {
+        "symbol": "_RINvNtCs4j9hEFusV12_18confined_inference19generation_verified8generateQNCNvCsgMkMwc8WcH2_13nitro_service3runs_0EB1b_",
+        "pc": "0xb0dd10",
+        "bytes": 836,
+        "sha256": "a12cf853a0f938fd6dff7281c6e05bf6907466bfd9371802de5e29f86246b69a"
+      }
+    },
+    "machine_cuts": {
+      "entry": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "index_zero": "unsat",
+        "mask": "unsat",
+        "error_word": "unsat",
+        "no_read": "unsat"
+      },
+      "first_nonfinite": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "original_return": "unsat",
+        "read_current": "unsat",
+        "preserved_base_or_result": "unsat",
+        "tag_and_mask": "unsat"
+      },
+      "scan_next": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_current": "unsat",
+        "preserved_base_or_result": "unsat",
+        "tag_and_mask": "unsat",
+        "exact_rank": "unsat"
+      },
+      "scan_end": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_current": "unsat",
+        "preserved_base_or_result": "unsat",
+        "tag_and_mask": "unsat",
+        "exact_rank": "unsat"
+      },
+      "seed_minus_zero": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_first": "unsat",
+        "key": "unsat",
+        "best_zero": "unsat",
+        "next_index": "unsat",
+        "constants": "unsat"
+      },
+      "seed_nonnegative": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_first": "unsat",
+        "key": "unsat",
+        "best_zero": "unsat",
+        "next_index": "unsat",
+        "constants": "unsat"
+      },
+      "seed_negative": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_first": "unsat",
+        "key": "unsat",
+        "best_zero": "unsat",
+        "next_index": "unsat",
+        "constants": "unsat"
+      },
+      "rank_next": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_current": "unsat",
+        "first_index_on_ties": "unsat",
+        "max_key": "unsat",
+        "last_magnitude": "unsat",
+        "rank": "unsat",
+        "live": "unsat"
+      },
+      "rank_end": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "scores_base": "unsat",
+        "read_current": "unsat",
+        "first_index_on_ties": "unsat",
+        "max_key": "unsat",
+        "last_magnitude": "unsat",
+        "rank": "unsat",
+        "live": "unsat"
+      },
+      "success": {
+        "exact_guard": "unsat",
+        "no_memory_writes": "unsat",
+        "untouched_abi": "unsat",
+        "original_return": "unsat",
+        "raw_result": "unsat",
+        "no_read": "unsat"
+      },
+      "decoder_prefill": {
+        "same_logits_pointer": "unsat",
+        "model_width": "unsat",
+        "decoder": "unsat",
+        "original_return": "unsat",
+        "saved_logits_read": "unsat"
+      },
+      "decoder_continuation": {
+        "same_logits_pointer": "unsat",
+        "model_width": "unsat",
+        "decoder": "unsat",
+        "original_return": "unsat",
+        "saved_logits_read": "unsat"
+      },
+      "generate_call": {
+        "original_bl_target": "unsat",
+        "logits_pointer": "unsat",
+        "vocabulary_count": "unsat",
+        "link": "unsat",
+        "only_saved_pointer_read": "unsat"
+      },
+      "caller_success": {
+        "takes_returned_tag": "unsat",
+        "selected": "unsat",
+        "only_selected_word": "unsat"
+      },
+      "caller_nonfinite": {
+        "takes_returned_tag": "unsat",
+        "error_discriminant": "unsat",
+        "no_output_write": "unsat"
+      }
+    },
+    "nonempty_machine_paths": {
+      "entry": "sat",
+      "first_nonfinite": "sat",
+      "scan_next": "sat",
+      "scan_end": "sat",
+      "seed_minus_zero": "sat",
+      "seed_nonnegative": "sat",
+      "seed_negative": "sat",
+      "rank_next": "sat",
+      "rank_end": "sat",
+      "success": "sat"
+    },
+    "geometry": {
+      "each_word_address": "unsat",
+      "last_byte_no_wrap": "unsat",
+      "index_u32": "unsat",
+      "distinct_input_words": "unsat",
+      "decreasing_rank": "unsat"
+    },
+    "ieee_order_laws": [
+      "unsat",
+      "sat",
+      "unsat",
+      "unsat",
+      "sat",
+      "sat"
+    ],
+    "source_induction": {
+      "strict_source_sha256": "ef42fd11b8d805c43461ca9b94fc534ba9e8a0249266059ed6e7b3def87fe0f7",
+      "checks": {
+        "production": "verification results:: 9 verified, 0 errors",
+        "last_equal_wins": "failed source postcondition",
+        "scan_stops_before_full_vocabulary": "failed source postcondition",
+        "return_last_token_unconditionally": "failed source postcondition"
+      }
+    },
+    "semantic_instruction_controls": {
+      "wrong_exponent_mask": "entry.mask",
+      "invert_exponent_predicate": "first_nonfinite.exact_guard",
+      "skip_a_prescan_element": "scan_next.exact_rank",
+      "return_bad_element_index_as_error": "first_nonfinite.preserved_base_or_result",
+      "classify_any_first_word_as_negative_zero": "seed_minus_zero.exact_guard",
+      "keep_negative_first_bits": "seed_negative.key",
+      "skip_inversion_of_negative_word": "rank_next.max_key",
+      "replace_first_tie_by_later_index": "rank_next.first_index_on_ties",
+      "reverse_last_rank_branch": "rank_next.exact_guard",
+      "shift_result_index_by_31": "success.raw_result",
+      "reject_finite_winner": "success.raw_result",
+      "take_another_scores_pointer": "generate_call.logits_pointer",
+      "shorten_vocabulary": "generate_call.vocabulary_count",
+      "misread_error_bit": "caller_nonfinite.takes_returned_tag",
+      "unpack_wrong_word": "caller_success.selected",
+      "decoder_writes_different_buffer": "decoder_continuation.same_logits_pointer"
+    },
+    "vocabulary": 151936,
+    "success_x0": "(index << 32) | 0xa00",
+    "nonfinite_x0": "0xa01",
+    "caller_nonfinite_payload": 10,
+    "score_bytes": 607744
+  },
+  "regressions_per_image": {
+    "returned_x0": {
+      "all_negative_zero": "0xa00",
+      "all_positive_zero": "0xa00",
+      "two_positive_maxima": "0x1000100000a00",
+      "least_negative": "0x2cf00000a00",
+      "single_earliest_plus_zero": "0x1100000a00",
+      "smallest_positive_subnormal": "0x2517f00000a00",
+      "largest_subnormal": "0x100000a00",
+      "last_winner": "0x2517f00000a00",
+      "all_tied_finite": "0xa00",
+      "pos_inf_first": "0xa01",
+      "neg_inf_middle": "0xa01",
+      "nan_payload_last": "0xa01",
+      "signaling_nan_first": "0xa01",
+      "negative_signaling_nan": "0xa01",
+      "ordinary_qnan": "0xa01"
+    },
+    "vocabulary": 151936,
+    "cpus": [
+      "max",
+      "cortex-a53"
+    ],
+    "flush_to_zero_modes": [
+      0,
+      1
+    ],
+    "full_calls": 60
+  }
+}

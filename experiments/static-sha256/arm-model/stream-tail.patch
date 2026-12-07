@@ -1,0 +1,59 @@
+--- a/arm/proofs/instruction.ml
++++ b/arm/proofs/instruction.ml
+@@ -2690,6 +2690,16 @@
+             else if esize = 16 then simd4 word_add d n
+             else simd8 word_add d n in
+           (Rd := word_zx d:(128)word) s`;;
++
++(* UZP1 Vd.8B,Vn.8B,Vm.8B. Each source supplies its four even
++   bytes from the low 64 bits. A 64-bit SIMD write clears the upper half. *)
++let arm_UZP1_8B = define
++ `arm_UZP1_8B Rd Rn Rm =
++    \s. let n = word_subword (read Rn (s:armstate):int128) (0,64):int64
++        and m = word_subword (read Rm s:int128) (0,64):int64 in
++        let neven:int32 = usimd4 (\h:int16. word_subword h (0,8):byte) n
++        and meven:int32 = usimd4 (\h:int16. word_subword h (0,8):byte) m in
++        (Rd := (word_zx (word_join meven neven:int64):int128)) s`;;
+ 
+ let arm_UZP1 = define
+  `arm_UZP1 Rd Rn Rm esize =
+@@ -4194,6 +4204,7 @@
+ let arm_UADALP_ALT =      EXPAND_SIMD_RULE arm_UADALP;;
+ let arm_USHR_VEC_ALT =   EXPAND_SIMD_RULE arm_USHR_VEC;;
+ let arm_USRA_VEC_ALT =   EXPAND_SIMD_RULE arm_USRA_VEC;;
++let arm_UZP1_8B_ALT =    EXPAND_SIMD_RULE arm_UZP1_8B;;
+ let arm_UZP1_ALT =       EXPAND_SIMD_RULE arm_UZP1;;
+ let arm_UZP2_ALT =       EXPAND_SIMD_RULE arm_UZP2;;
+ let arm_XTN_ALT =        EXPAND_SIMD_RULE arm_XTN;;
+@@ -4363,6 +4374,7 @@
+        arm_USHLL_VEC_ALT; arm_USHLL2_VEC_ALT;
+        arm_USHR_VEC_ALT; arm_USRA_VEC_ALT;
+        arm_USUBL_ALT; arm_USUBL2_ALT; arm_USUBW_ALT; arm_USUBW2_ALT;
++       arm_UZP1_8B_ALT;
+        arm_UZP1_ALT;
+        arm_UZP2_ALT;
+        arm_XAR; arm_XTN_ALT; arm_XTN2_ALT;
+--- a/arm/proofs/decode.ml
++++ b/arm/proofs/decode.ml
+@@ -467,6 +467,9 @@
+     SOME (arm_ldst_q is_ld Rt (XREG_SP Rn) (Postimmediate_Offset (word_sx imm9)))
+   | [0b11:2; 0b1111000:7; is_ld; 0:1; imm9:9; 0b01:2; Rn:5; Rt:5] ->
+     SOME (arm_ldst_d is_ld Rt (XREG_SP Rn) (Postimmediate_Offset (word_sx imm9)))
++  // LDR St,[Xn|SP],#simm (post-indexed signed byte displacement)
++  | [0b10:2; 0b1111000:7; 1:1; 0:1; imm9:9; 0b01:2; Rn:5; Rt:5] ->
++    SOME (arm_LDR (SREG' Rt) (XREG_SP Rn) (Postimmediate_Offset (word_sx imm9)))
+   // Shifted register, size 128 only, no extensions (i.e. only UXTX)
+   | [0b00:2; 0b1111001:7; is_ld; 1:1; Rm:5; 0b011:3; S; 0b10:2;  Rn:5; Rt:5] ->
+     SOME (arm_ldst_q is_ld Rt (XREG_SP Rn)
+@@ -1547,7 +1550,10 @@
+ 
+   | [0:1; q; 0b001110:6; size:2; 0b0:1; Rm:5; 0b000110:6; Rn:5; Rd:5] ->
+     // UZP1
+-    if ~q then NONE // datasize = 64 is unsupported yet
++    if ~q then
++      if size = (word 0:2 word) then
++        SOME (arm_UZP1_8B (QREG' Rd) (QREG' Rn) (QREG' Rm))
++      else NONE
+     else
+       let esize: (64)word = word_shl (word 8: (64)word) (val size) in
+       SOME (arm_UZP1 (QREG' Rd) (QREG' Rn) (QREG' Rm) (val esize))

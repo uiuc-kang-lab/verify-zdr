@@ -1,0 +1,7 @@
+verus! {
+impl<'m,'w,D:Digest> ModelEpoch<'m,'w,D> {
+    /// The public checkpoint slice already approved in this issued profile.
+    pub fn checkpoint(&self)->(b:&'w[u8]) ensures b@==self.model().bytes(), {self.model.bytes}
+    pub fn approved_checkpoint(&self)->(d:[u8;32]) ensures d@==self.model().approval(), {self.model.expected}
+}
+}

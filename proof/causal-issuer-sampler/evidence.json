@@ -1,0 +1,129 @@
+{
+  "bound": "Covered source counts give the stated upper bound for every test of #351's normalized issuer activity; full counts give its attainable total variation. No simulator endpoint frequencies are supplied.",
+  "claim": "The byte-ticket policy and public responder realize the defined causal program. Full-log likelihoods are products of the actual conditional ticket counts with stopped continuations retained.",
+  "controls": {
+    "accept_log_at_wrong_claim": "assertion failed",
+    "count_covered_log_twice": "postcondition not satisfied",
+    "discard_issuer_prefix": "postcondition not satisfied",
+    "forget_unused_stop_tickets": "assertion failed",
+    "ignore_claim_binding": "postcondition not satisfied",
+    "include_upper_ticket_boundary": "postcondition not satisfied",
+    "read_future_ticket": "invariant not satisfied at end of loop body",
+    "serve_an_unlisted_claim": "postcondition not satisfied"
+  },
+  "inputs_sha256": {
+    "proof/application-issuance-coupling/check_coupling.py": "c807ae4a53c382e5fbeed599e3168c5a4783a61ba2937acf9d2d1b99c74c453e",
+    "proof/application-issuance-coupling/issuer.rs": "f471a8079e93342c4500a4350641abdd8c32dcb18a5cfbd71eb3f69673241d12",
+    "proof/application-issuance-coupling/law.rs": "35ba8eaa081971a840fd9df32901e6deb3617cca489c16df80a12e5c907d6784",
+    "proof/application-issuance-refinement/refinement.rs": "2b509fe417b66f07a790298b262538bfb0181c021019948cf84cba15a68ac482",
+    "proof/causal-issuer-sampler/bound.rs": "6931b5ced5246abdfd89f617472080fa5f5f531fced7e7da02d37ffe1d3a75dd",
+    "proof/causal-issuer-sampler/check_sampler.py": "5c821bb5c9b78eba8855957bdc503f7d34c7003ce6ef40c43c9f76ca76ac710d",
+    "proof/causal-issuer-sampler/exposure.rs": "0a57838f1da8db05b6881b961790f01b5cd2c8c73a907ab6e5070e9e97a805ac",
+    "proof/causal-issuer-sampler/likelihood.rs": "5214fd445f022593e0f260e57f110ae2b04eb638a34eab16718fc9dc4795e32a",
+    "proof/causal-issuer-sampler/profile_cases.py": "b02e748ed62603ecbac6b3a9c7cb26e1fabea044d201c9bd9616685a363cc3af",
+    "proof/causal-issuer-sampler/public_kernel.py": "0f456a352245639e51a72d401c817c9487c612e5cd34e9d2b7c747aa02252506",
+    "proof/causal-issuer-sampler/sampler.rs": "00645201be6dce0c2c41c6b812f169ed6b576334349de79a0696fc4867693aab",
+    "proof/causal-issuer-sampler/vectors.rs": "e25b54a630c352cc64af63f6e945690a614d064d8d714b3d3321bc0c24adae60",
+    "proof/ideal-attestation/header_overlap.rs": "f3050b7a5b72153bc425bf3900bf92210e92e4ddc7bf4a30d3b6f454d1099239",
+    "tee/boundary/src/challenge_sampling.rs": "76b01987e2d4914a5f4a11e3dfd6c6f301a9e60826c82644fe4b26e3d337931b"
+  },
+  "parents_sha256": {
+    "proof/application-issuance-coupling/evidence.json": "3e49bc611040ee367adc76fb12e8661eadc79ef51e9f6727ecf3e4ce0deee082",
+    "proof/ideal-attestation/client_challenge_exposure_evidence.json": "d83e5767911f8014ceba337f135d0e606a0cae5f2c5f3f6633fcc07fb277b6d4",
+    "proof/nsm-issuer/request-evidence.json": "a7098e7532d2c25354bc7ad78078b98a7d891a9074d38fc8ec65c2233c4663cd",
+    "proof/nsm-issuer/response-evidence.json": "c23628f6a5f230d59ec3d0e31c1e59c373f47f128a536999a6372224d4069802"
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "staged_sha256": {
+    "bound.rs": "6931b5ced5246abdfd89f617472080fa5f5f531fced7e7da02d37ffe1d3a75dd",
+    "exposure.rs": "0a57838f1da8db05b6881b961790f01b5cd2c8c73a907ab6e5070e9e97a805ac",
+    "header_public_groups.rs": "af0068113f7b5fa75289c2bd26150b5ce36d725b15a3bc273606a2ab504a687c",
+    "likelihood.rs": "5214fd445f022593e0f260e57f110ae2b04eb638a34eab16718fc9dc4795e32a",
+    "sampler.rs": "00645201be6dce0c2c41c6b812f169ed6b576334349de79a0696fc4867693aab"
+  },
+  "strict_join": 688,
+  "strict_prerequisites": {
+    "boundary": 733,
+    "inference": 475,
+    "joint_environment": 34,
+    "producer": 80,
+    "public_observer_and_product": 247,
+    "scheduler": 307,
+    "std": 0
+  },
+  "strict_query_driver": 53,
+  "synthetic_regressions": {
+    "complete_calibrated_replay_bound": "0",
+    "integer_calibration_rounding": "86,85,85",
+    "native_histogram": [
+      "0=denied,1=malformed 24576",
+      "0=denied,1=missing 8192",
+      "0=malformed,0=evidence:2a 8192",
+      "0=missing 24576"
+    ],
+    "native_uniform_two_byte_tapes": 65536,
+    "synthetic_profiles": [
+      {
+        "common_numerator": 524288,
+        "complete_if_counts_valid": true,
+        "denominator": 524288,
+        "horizon": 2,
+        "known_total": 8,
+        "loss_bound": "0",
+        "loss_numerator": 0,
+        "source_total": 8,
+        "tape_mass": 65536
+      },
+      {
+        "common_numerator": 262144,
+        "complete_if_counts_valid": false,
+        "denominator": 524288,
+        "horizon": 2,
+        "known_total": 4,
+        "loss_bound": "1/2",
+        "loss_numerator": 262144,
+        "source_total": 8,
+        "tape_mass": 65536
+      },
+      {
+        "common_numerator": 458752,
+        "complete_if_counts_valid": true,
+        "denominator": 524288,
+        "horizon": 2,
+        "known_total": 8,
+        "loss_bound": "1/8",
+        "loss_numerator": 65536,
+        "source_total": 8,
+        "tape_mass": 65536
+      },
+      {
+        "common_numerator": 0,
+        "complete_if_counts_valid": true,
+        "denominator": 196608,
+        "horizon": 2,
+        "known_total": 3,
+        "loss_bound": "1",
+        "loss_numerator": 196608,
+        "source_total": 3,
+        "tape_mass": 65536
+      },
+      {
+        "common_numerator": 0,
+        "complete_if_counts_valid": true,
+        "denominator": 0,
+        "horizon": 2,
+        "known_total": 0,
+        "loss_bound": null,
+        "loss_numerator": 0,
+        "source_total": 0,
+        "tape_mass": 65536
+      }
+    ]
+  },
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

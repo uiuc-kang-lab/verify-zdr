@@ -1,0 +1,116 @@
+impl<K:nk::Primitives> Ticket<K>{
+    pub closed spec fn sealer(&self)->nk::Channel<K>{self.issued_by@}
+}
+impl<K:nk::Primitives> Pending<K>{
+    pub closed spec fn initiated(&self)->nk::Initiator<K>{self.init}
+    pub open spec fn generated(&self)->bool{
+        let i=self.initiated();let s=self.binding();
+        &&& self.valid() && i.ephemeral().len()==32
+        &&& nk::write_relation::<K>(nk::protocol_model(),K::sha(K::sha(nk::protocol_model()+s.binding@)+s.key@),
+                i.ephemeral(),s.key@,self.flight(),i.chaining(),i.transcript_hash())
+    }
+}
+// The registered external client holds its own initiator. Its published split
+// and its request ticket both come from completing that one handshake.
+pub struct SourcePeer<'run,K:nk::Primitives>{peer:Peer<K>,brand:SourceBrand<'run>}
+impl<'run,K:nk::Primitives> SourcePeer<'run,K>{
+    pub closed spec fn who(&self)->Label{self.peer.who()}
+    pub closed spec fn limit(&self)->u32{self.peer.limit()}
+    pub fn into_peer(self)->(p:Peer<K>) ensures p.who()==self.who() && p.limit()==self.limit(), {self.peer}
+}
+
+pub struct ExternalInitiator<'run,K:nk::Primitives>{
+    ctx:usize,pending:Pending<K>,brand:SourceBrand<'run>,
+}
+pub struct ExternalClient<K:nk::Primitives>{
+    ctx:usize,label:Label,session:Session,first:[u8;48],second:[u8;48],channel:nk::Channel<K>,request:u32,origin:Ghost<Pending<K>>,
+}
+impl<K:nk::Primitives> ExternalClient<K>{
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.label)}
+    pub closed spec fn link(&self)->(Session,Seq<Seq<u8>>){(self.session,seq![self.first@,self.second@])}
+    pub closed spec fn local(&self)->nk::Channel<K>{self.channel}
+    pub closed spec fn limit(&self)->u32{self.request}
+    pub open spec fn ready(&self)->bool{
+        let c=self.local();
+        &&& c.endpoint()==Endpoint::Client && c.session()==self.link().0 && c.transcript()==self.link().1
+        &&& c.sent().len()==0 && c.received().len()==0 && !c.failed() && !c.send_used() && !c.receive_used()
+    }
+    pub closed spec fn originated(&self)->bool{
+        let p=self.origin@;let i=p.initiated();let c=self.local();
+        &&& p.generated() && p.who()==self.address().1 && p.binding()==self.session && p.flight()==self.first@
+        &&& exists|ck:Seq<u8>,h:Seq<u8>| nk::read_relation::<K>(i.chaining(),i.transcript_hash(),i.ephemeral(),self.second@,ck,h)
+            && c.send_key()==nk::hkdf_first::<K>(ck,Seq::empty()) && c.receive_key()==nk::hkdf_second::<K>(ck,Seq::empty())
+    }
+    pub proof fn agrees_with_issuer(&self,server:nk::Channel<K>)
+        requires self.originated(),nk::dh_agreement::<K>(),nk::issued_split(server),
+            server.session()==self.link().0,server.transcript()==self.link().1,
+        ensures self.local().send_key()==server.receive_key(),self.local().receive_key()==server.send_key(),
+    {
+        nk::registered_split_agrees(self.origin@.initiated(),server,self.second@,self.local().send_key(),self.local().receive_key());
+    }
+    pub fn ticket(self,id:[u8;8],body:&[u8])->(v:Option<Ticket<K>>)
+        requires self.ready(),
+        ensures v matches Some(t) ==> t.minted() && t.who()==self.address().1 && t.owner_id()==id@
+            && t.link()==self.link() && t.sealer()==self.local()
+            && records::request_valid(t.submitted(),self.limit() as usize)
+            && t.submitted().subrange(1,9)==id@ && t.submitted().skip(9)==body@
+            && t.local().session()==t.link().0 && t.local().transcript()==t.link().1 && t.local().endpoint()==Endpoint::Client
+            && t.local().sent()==seq![t.submitted()] && t.sealed().len()==25+body.len(),
+    {
+        if self.request>61440 || body.len()>self.request as usize{return None;}
+        mint_registered(self.label,self.session,self.first,self.second,self.channel,self.request,id,body)
+    }
+}
+impl<'run,K:nk::Primitives> ExternalInitiator<'run,K>{
+    pub closed spec fn address(&self)->(usize,Label){(self.ctx,self.pending.who())}
+    pub closed spec fn start(&self)->Pending<K>{self.pending}
+    pub fn complete(self,ctx:usize,key:&[u8;32],first:&[u8;48],second:&[u8;48])
+        ->(out:Option<([u8;32],[u8;32],ExternalClient<K>)>)
+        requires self.start().generated(),
+        ensures out matches Some((rx,tx,c)) ==> ({
+            let p=self.start();
+            &&& self.address().0==ctx && c.address()==self.address() && c.limit()==p.limit()
+            &&& p.binding().key==*key && p.flight()==first@ && c.link()==(p.binding(),seq![first@,second@])
+            &&& c.ready() && c.originated() && c.local().send_key()==rx@ && c.local().receive_key()==tx@
+            &&& exists|ck:Seq<u8>,h:Seq<u8>| nk::read_relation::<K>(p.initiated().chaining(),p.initiated().transcript_hash(),p.initiated().ephemeral(),second@,ck,h)
+                && rx@==nk::hkdf_first::<K>(ck,Seq::empty()) && tx@==nk::hkdf_second::<K>(ck,Seq::empty())
+        }),
+    {
+        let p=self.pending;
+        let origin=Ghost(p);
+        if ctx!=self.ctx || !crate::same_digest(&p.session.key,key) || !crate::policy::same_bytes(&p.first,first){return None;}
+        let (channel,rx,tx)=nk::finish_external_initiator(p.init,second)?;
+        let client=ExternalClient{ctx,label:p.label,session:p.session,first:p.first,second:*second,channel,request:p.request,origin};
+        proof{
+            let i=origin@.initiated();
+            let (ck,h)=choose|ck:Seq<u8>,h:Seq<u8>| nk::read_relation::<K>(i.chaining(),i.transcript_hash(),i.ephemeral(),second@,ck,h)
+                && rx@==nk::hkdf_first::<K>(ck,Seq::empty()) && tx@==nk::hkdf_second::<K>(ck,Seq::empty());
+            assert(client.local().send_key()==nk::hkdf_first::<K>(ck,Seq::empty()));
+            assert(client.local().receive_key()==nk::hkdf_second::<K>(ck,Seq::empty()));
+            assert(origin@.generated());
+            assert(origin@.who()==client.address().1);
+            assert(origin@.binding()==client.session);
+            assert(origin@.flight()==client.first@);
+            assert(nk::read_relation::<K>(i.chaining(),i.transcript_hash(),i.ephemeral(),client.second@,ck,h));
+            assert(exists|last:Seq<u8>,hash:Seq<u8>| nk::read_relation::<K>(i.chaining(),i.transcript_hash(),i.ephemeral(),client.second@,last,hash)
+                && client.local().send_key()==nk::hkdf_first::<K>(last,Seq::empty()) && client.local().receive_key()==nk::hkdf_second::<K>(last,Seq::empty()));
+            assert(client.originated());
+            assert(p.binding().key =~= *key);
+            assert(p.flight() =~= first@);
+            assert(client.link()==(p.binding(),seq![first@,second@]));
+            assert(client.ready());
+        }
+        Some((rx,tx,client))
+    }
+}
+
+pub fn begin_external<'run,K:nk::Primitives>(seat:&SourceSeat<'run>,peer:SourcePeer<'run,K>,key:[u8;32],binding:[u8;32],first:&mut[u8;48])
+    ->(out:Option<ExternalInitiator<'run,K>>)
+    ensures out matches Some(i) ==> seat.address().1==peer.who() && i.address()==seat.address()
+        && i.start().generated() && i.start().binding()==(Session{key,binding}) && i.start().flight()==final(first)@
+        && i.start().limit()==peer.limit(),
+{
+    if seat.label.client!=peer.peer.label.client || seat.label.attempt!=peer.peer.label.attempt{return None;}
+    let pending=begin(peer.peer,key,binding,first)?;
+    Some(ExternalInitiator{ctx:seat.ctx,pending,brand:core::marker::PhantomData})
+}

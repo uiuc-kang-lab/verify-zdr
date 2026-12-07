@@ -1,0 +1,226 @@
+{
+  "timestamp_utc": "2026-11-26T21:45:54.647358+00:00",
+  "source_commit": "f42b5889dc7543099a00a8fa6da5f927e6a05670",
+  "workspace_note": "Tests ran in the shared workspace, including pre-existing uncommitted embedding work.",
+  "runtime_source_tree_sha256": "29e3b9f2c61da6a4aa11576f2f348b187d960ea93cd5b09cc1349c7d7c36a64d",
+  "environment": "scripts/env.sh: workspace-local pinned Rust toolchain",
+  "rustc_verbose": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "cargo_version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "scope": "Host runtime tests and doctest compilation; Linux builds are compilation checks only and do not verify compiler or target hardware behavior, TEE execution, or deployment.",
+  "checks": [
+    {
+      "name": "default-debug",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.703,
+      "runtime_tests_passed": 42,
+      "doctests_passed": 0,
+      "doctest_suites_completed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "name": "default-release",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.874,
+      "runtime_tests_passed": 42,
+      "doctests_passed": 0,
+      "doctest_suites_completed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "name": "decoder-tokenizer-debug",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--features",
+        "decoder,tokenizer"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.073,
+      "runtime_tests_passed": 89,
+      "doctests_passed": 0,
+      "doctest_suites_completed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "name": "decoder-tokenizer-release",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--features",
+        "decoder,tokenizer"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.896,
+      "runtime_tests_passed": 89,
+      "doctests_passed": 0,
+      "doctest_suites_completed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "name": "linux-cross-targets",
+      "command": [
+        "bash",
+        "scripts/check-targets.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.764,
+      "targets": [
+        "x86_64-unknown-linux-gnu",
+        "aarch64-unknown-linux-gnu"
+      ],
+      "target_execution": false,
+      "effective_commands": [
+        [
+          "cargo",
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--features",
+          "decoder,tokenizer",
+          "--lib",
+          "--target",
+          "x86_64-unknown-linux-gnu"
+        ],
+        [
+          "cargo",
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--features",
+          "decoder,tokenizer",
+          "--lib",
+          "--target",
+          "aarch64-unknown-linux-gnu"
+        ]
+      ]
+    },
+    {
+      "name": "tee-all-features",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "tee/Cargo.toml",
+        "--workspace",
+        "--all-features"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 45.452,
+      "runtime_tests_passed": 55,
+      "doctests_passed": 0,
+      "doctest_suites_completed": 2,
+      "failed": 0,
+      "ignored": 1,
+      "ignored_tests": [
+        {
+          "name": "real_model_through_encrypted_service",
+          "reason": "Requires local public model fixture; set ZDR_NITRO_TEST_MODEL and explicitly run ignored tests."
+        }
+      ]
+    },
+    {
+      "name": "production-codegen-build",
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--example",
+        "arithmetic_codegen"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.232
+    },
+    {
+      "name": "production-codegen",
+      "command": [
+        "python3",
+        "scripts/check-arithmetic-codegen.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.333,
+      "host": "Darwin-arm64",
+      "comparisons": {
+        "dot_64": {
+          "instructions_identical": true,
+          "merged_symbol_aliases": true,
+          "instruction_count_per_function": 146,
+          "instruction_words_sha256": "8a999ef980bff3ee523efc5cf72ed4266f82a9a8873f762b3605414d920541c8"
+        },
+        "lanes_64": {
+          "instructions_identical": true,
+          "merged_symbol_aliases": true,
+          "instruction_count_per_function": 126,
+          "instruction_words_sha256": "deaaeb191881dd1d43597cd3761e21004ca4c2bc79238d996c7dbf5bc28acb15"
+        }
+      },
+      "binary_sha256": "f823258153cd177ff9095b0e09db4e5d21648b367d714708082559a652a6227a"
+    },
+    {
+      "name": "real-model-encrypted-service",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "tee/Cargo.toml",
+        "-p",
+        "confined-nitro",
+        "--release",
+        "--all-features",
+        "--test",
+        "session",
+        "real_model_through_encrypted_service",
+        "--",
+        "--ignored",
+        "--exact"
+      ],
+      "environment_overrides": {
+        "ZDR_NITRO_TEST_MODEL": ".tools/qwen3/weights.bf16"
+      },
+      "timestamp_utc": "2026-11-26T22:03:06.110600+00:00",
+      "elapsed_seconds": 50.318,
+      "exit_code": 0,
+      "explicitly_run_ignored_test": true,
+      "model_bytes": 1192099840,
+      "scope": "Local UnixStream encrypted service with a test-only evidence registry. No AWS, NSM, vsock, actual enclave, or hardware attestation validation.",
+      "result": "ok",
+      "runtime_tests_passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "runtime_seconds": 7.04,
+      "success_response_exact": "2 + 2 = 4.",
+      "cancelled_response_empty": true,
+      "model_sha256_verified_by_test": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+    }
+  ],
+  "all_passed": true
+}

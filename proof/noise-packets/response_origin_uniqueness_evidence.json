@@ -1,0 +1,72 @@
+{
+  "compiled_comparison_sha256": "279f30ebfcf0d82906298a2bac3d23a0a06c265a9a9c3a195b41f3021ed6cc35",
+  "compiled_scheduler": {
+    "application_frame.rs": "9ced4096b9045ed01a560f8c4e4a060557c1379138ea34c56c36591fd778c858",
+    "application_lane.rs": "af7b22bb69477070bd56f3cb294d1d18088664f896e5a21294e08206d3192db6",
+    "application_scheduler.rs": "ea39ee51efb69024190528ec7e50b0318a77c53c0d4b1d3e565d848fa447ed75",
+    "first_read_pool.rs": "58c1647c40955ec37b0b1743bf6969accfdba9b6c9acec2edb2f563633cc47b3",
+    "flight_history.rs": "e9a195813cd1ccfa95b2b6605f80881bd43a7a02f9417e5cf8f9e1e5bb0e2ac7",
+    "flight_sessions.rs": "af69e1aef6649b6a9b5261079c07f6d0554518003434f3182db46599f3cfbe9f",
+    "flight_stream.rs": "94c56e57f6ac0e53b1b978f6c391d9230ce388d380f483601260c677799c3898",
+    "public_record.rs": "55bdf7f0e88e45372bcc3ee60f557e69d6b199339e1f2f1398af04c8b8783b2b",
+    "query_driver.rs": "b9978e6cfbfd6e2da36778e6aa39b37e8052ca65cf310afbe8de27ac5e166618"
+  },
+  "executable_vectors": [
+    "same-context request collision from attempts 0 and 1; response unique, missing, and refusal"
+  ],
+  "inputs_sha256": {
+    "proof/noise-packets/application_call_budget.rs": "93482726addc64d3b468f9497ed05ba1f5a4957c3ca1383485c3f9dcb1f91b78",
+    "proof/noise-packets/application_call_budget_evidence.json": "7720de6c19ffc125015075e26eb3da84c745f0901dce245f25f53c12c03f370f",
+    "proof/noise-packets/application_identity.patch": "c0807de5ea89dc8257c0155bea49c2fa0eeb4246a717c5000319dd819d1efbb7",
+    "proof/noise-packets/application_identity_evidence.json": "c11101708bfc815b85aceb2171533834cc09b4dcf9d765b4acb3346d5f5e430b",
+    "proof/noise-packets/application_scheduler_vectors.rs": "a6f77b1a3bf8ea3e001bc7bcd65b114679f707e04896fd14c8910796e6098ec6",
+    "proof/noise-packets/check_application_call_budget.py": "e187056a196cc6befa9d04d7840ab1a2fb22dbd94ba5fdbaf62bf3f651dcb5c5",
+    "proof/noise-packets/check_application_identity.py": "cd3774cbc0e92ada5623d4e78a05fc883a58dc9f9487d442be072ead0c8119e6",
+    "proof/noise-packets/check_public_origin.py": "91deefc916d5407198c9e78220d796d6492e3d761070722bb0a031ef60ced45e",
+    "proof/noise-packets/check_response_origin_uniqueness.py": "cc4f55f2351830e1c5ba0fcf96993c5edd32eb01cc8dde74ad8f192ecfadd128",
+    "proof/noise-packets/public_origin.rs": "933daa341d85afa70a9a453ee6396fb6d1d83f1a793b9cba814a88105528533b",
+    "proof/noise-packets/public_origin_evidence.json": "19aa4881739ef587b18ba19ac790684bf239c3d3665276b3fc20c49e3127fcb9",
+    "proof/noise-packets/response_origin_uniqueness.rs": "64da8206ce54ab0a0b8f783d553e83a4d3e23a00b8aa04b411ede142e6da3828",
+    "proof/noise-packets/response_origin_uniqueness_vectors.rs": "3bc3bd8ff2cfd526b620a1bb685709732303aa639cf333b37d4d04a63a8a5a4c",
+    "tee/boundary/src/policy.rs": "8c034f91388bd8b0f42f562e48acacadf67b5bffd6d19415fc72ac42857f03d3"
+  },
+  "predecessors_sha256": {
+    "application_call_budget_evidence.json": "7720de6c19ffc125015075e26eb3da84c745f0901dce245f25f53c12c03f370f",
+    "application_identity_evidence.json": "c11101708bfc815b85aceb2171533834cc09b4dcf9d765b4acb3346d5f5e430b",
+    "public_origin_evidence.json": "19aa4881739ef587b18ba19ac790684bf239c3d3665276b3fc20c49e3127fcb9"
+  },
+  "semantic_controls": {
+    "allow_two_calls_per_lane": {
+      "diagnostic": "assertion failed",
+      "method": "legal_receive_origin"
+    },
+    "client_attempt_instead_of_responder_context": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "legal_receive_origin"
+    },
+    "different_registered_context": {
+      "diagnostic": "assertion failed",
+      "method": "legal_receive_origin"
+    },
+    "discard_returned_verdict": {
+      "diagnostic": "postcondition not satisfied",
+      "method": "classified_origin"
+    },
+    "replace_received_ciphertext": {
+      "diagnostic": "assertion failed",
+      "method": "legal_receive_origin"
+    },
+    "same_request_attempt": {
+      "diagnostic": "assertion failed",
+      "method": "legal_receive_origin"
+    }
+  },
+  "strict_byte_comparison": 2,
+  "strict_combined_scheduler": 196,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

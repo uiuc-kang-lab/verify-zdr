@@ -1,0 +1,41 @@
+// The grant retains its run even when passed between the measured and issued socket crates.
+pub struct CertifiedGrant<'run>{grant:ExternalGrant,run:SourceBrand<'run>}
+impl<'run> CertifiedGrant<'run>{
+    pub closed spec fn grant(&self)->ExternalGrant{self.grant}
+    pub fn release(self,owner:Label,session:Session,first:&[u8;48],second:&[u8],wire:&[u8],opened:&[u8])->(out:Option<Vec<u8>>)
+        ensures ({let g=self.grant();
+            &&& out.is_some()==(g.who()==owner && g.binding()==session && g.transcript()==seq![first@,second@]
+                && g.wire()==wire@ && g.request()==opened@)
+            &&& out matches Some(r) ==> r@==g.record()
+        }),
+    {self.grant.release(owner,session,first,second,wire,opened)}
+}
+// The one-use certificate consumes its measured worker inside the enrollment boundary.
+// The resulting grant is bound by packet_grant to the same address and authenticated request.
+impl<'run,S:server::Primitives<Handshake=nk::Handshake<K>>,K:nk::Primitives,H:Handler> SourceAuthorized<'run,S,K,H>{
+    pub fn grant_packet<D:nk::Primitives>(mut self,ctx:usize,t:Ticket<D>,owner:Label,session:Session,
+        first:&[u8;48],second:&[u8],wire:&[u8],opened:&[u8])->(out:(Option<CertifiedGrant<'run>>,Ghost<Ready<K,H>>))
+        requires self.valid(),t.minted(),
+        ensures ({let before=self.finished().worker();let after=out.1@;
+            let admitted=ctx==self.finished().address().0 && assigned_packet(t,owner,session,first@,second@,wire@,opened@)
+                && matches(before,t,wire@);
+            &&& !admitted ==> after==before && out.0.is_none()
+            &&& after.consumed()==admitted
+            &&& after.producer().calls()!=before.producer().calls() ==> admitted && invocation(before,t,wire@,after.producer())
+            &&& out.0 matches Some(bound) ==> ({let g=bound.grant();
+                &&& admitted && g.who()==owner && g.who()==before.who() && g.binding()==session
+                &&& g.transcript()==seq![first@,second@] && g.wire()==wire@ && g.request()==opened@
+                &&& records::response_valid(g.record(),t.owner_id(),before.limits().1 as usize)
+                &&& exists|buf:Seq<u8>,end:Completion|
+                    after.producer().calls()==before.producer().calls().push((opened@.skip(9),buf,end))
+                    && before.producer().allowed(opened@.skip(9),buf,end)
+                    && composition::response_for(opened@,buf,end,g.record(),before.limits().1 as usize)
+            })
+        }),
+    {
+        if self.completed.ctx!=ctx {return (None,Ghost(self.completed.worker));}
+        let grant=packet_grant(&mut self.completed.worker,t,owner,session,first,second,wire,opened);
+        let scoped=match grant {Some(g)=>Some(CertifiedGrant{grant:g,run:self.completed.brand}),None=>None};
+        (scoped,Ghost(self.completed.worker))
+    }
+}

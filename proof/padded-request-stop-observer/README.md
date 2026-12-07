@@ -1,0 +1,13 @@
+# Public scheduling of an interrupted request
+
+A scheduling policy takes the prior public history. It decides whether to attempt the request and can stop a write after inspecting any prefix already exposed. When the full frame has been written, the policy can still return either success or failure. Flush success is a separate decision on the bytes already written. Only after a successful full write and flush does the policy choose what the service can read. That public supply may be truncated or changed. The service read is again cut using only its observed prefix and its fixed requested width. [Policy and projection](observer.rs)
+
+The source theorem starts from the labeled transfer on the two owned sockets. Its `follows` premise relates the policy to the actual write length, write/flush decisions and service supply. The source contract supplies the call order, exact sender prefix, requested read width and read return value. The `pooled` wrapper invokes the qualified socket pool directly. For an actual `RequestStopped` outcome that follows the policy, the projected observer gets exactly the recorded observation and the handler remains unchanged. A common policy can be used for both arms without assuming their ciphertexts agree. An arbitrary vote on that observation pulls back to a vote on each arm’s full frame. [Source transfer labels](../padded-socket-request-stop/README.md) · [Adaptive cut](../padded-adaptive-read/README.md)
+
+The byte view contains only the bytes exposed by the write and consumed by the service. Endpoint call results add the write Boolean, flush Boolean and read width/result when those calls occur. A failed write after a full frame and a failed flush after a successful full write can expose exactly the same socket bytes. Their API observations differ. The full source `Write` label also includes the entire attempted frame. A verifier-checked example stops after one shared byte of two distinct frames. Both project to the same byte view and call results, while their full write labels retain distinct suffixes. An observer entitled to those raw arguments can reconstruct the exact call history from the complete input frame.
+
+This is a correspondence result for scheduler choices realizable from public history. Showing that an operational scheduler follows such a policy, or bounding the probability that it does not, is a separate obligation. The comparison theorem gives exact observer votes for reached outcomes. A probability bound additionally needs the experiment’s distribution over those outcomes. [Formal replay](check.py) · [Evidence](evidence.json)
+
+```sh
+python3 -B proof/padded-request-stop-observer/check.py "$EXPORTS"
+```

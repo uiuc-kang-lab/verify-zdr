@@ -1,0 +1,15 @@
+verus! {
+impl<P:confined_boundary::noise_nk::Primitives> Established<confined_boundary::noise_nk::Channel<P>> {
+    // Endpoint-local operation: consumes transport here and exports only a public buffer and a pending client.
+    pub(crate) fn simulation_request(self,owner:usize)->(out:Option<(crate::activation::Buffer,crate::activation::Initiator<P>)>)
+        requires self.valid(),roster::stock::supported(roster::Direction::Initiator,self.approval().max_request),
+            roster::stock::supported(roster::Direction::Responder,self.approval().max_response),
+        ensures out matches Some((b,i)) ==> b.valid() && b.phase()==3 && b.owner()==owner && b.offset()==0 && !b.ended()
+            && b.wire()==crate::generator::frame::<P>(self.transport().send_key(),roster::Direction::Initiator,self.approval().max_request)
+            && i.owner()==owner && i.pending().is_some() && i.pending().unwrap().cap()==self.approval().max_response,
+    {
+        let (q,r)=self.limits();
+        crate::activation::request(owner,self.state,q,r)
+    }
+}
+}

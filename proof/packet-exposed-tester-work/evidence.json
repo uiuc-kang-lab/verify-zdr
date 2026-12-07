@@ -1,0 +1,910 @@
+{
+  "fixtures": {
+    "replay_and_novel_saturation": [
+      {
+        "leaf": 19,
+        "runs": {
+          "novel": {
+            "mac": 2054,
+            "replay_return": 0,
+            "stream": 257,
+            "xor": 16401,
+            "zero": 2
+          },
+          "replay": {
+            "mac": 1027,
+            "replay_return": 16401,
+            "stream": 257,
+            "xor": 16401,
+            "zero": 1
+          }
+        }
+      },
+      {
+        "leaf": 21,
+        "runs": {
+          "novel": {
+            "mac": 7684,
+            "replay_return": 0,
+            "stream": 961,
+            "xor": 61450,
+            "zero": 2
+          },
+          "replay": {
+            "mac": 3842,
+            "replay_return": 61450,
+            "stream": 961,
+            "xor": 61450,
+            "zero": 1
+          }
+        }
+      },
+      {
+        "leaf": 22,
+        "runs": {
+          "novel": {
+            "mac": 6,
+            "replay_return": 0,
+            "stream": 0,
+            "xor": 0,
+            "zero": 2
+          },
+          "replay": {
+            "mac": 3,
+            "replay_return": 0,
+            "stream": 0,
+            "xor": 0,
+            "zero": 1
+          }
+        }
+      },
+      {
+        "leaf": 30,
+        "runs": {
+          "novel": {
+            "mac": 12,
+            "replay_return": 0,
+            "stream": 0,
+            "xor": 0,
+            "zero": 4
+          },
+          "replay": {
+            "mac": 3,
+            "replay_return": 0,
+            "stream": 0,
+            "xor": 0,
+            "zero": 1
+          }
+        }
+      }
+    ],
+    "rfc8439": {
+      "first_hit": {
+        "auth_bytes": 126,
+        "compare_tag": 1,
+        "lookup_bytes": 0,
+        "mac": 10,
+        "malformed": 0,
+        "novel": 1,
+        "opens": 1,
+        "replay_return": 0,
+        "replays": 0,
+        "seal_return": 0,
+        "seals": 0,
+        "stream": 0,
+        "turns": 1,
+        "xor": 0,
+        "zero": 1
+      },
+      "published_tag_hex": "1ae10b594f09e26a7e902ecbd0600691",
+      "replay_malformed_then_reject": {
+        "auth_bytes": 252,
+        "compare_tag": 1,
+        "lookup_bytes": 308,
+        "mac": 20,
+        "malformed": 1,
+        "novel": 1,
+        "opens": 3,
+        "replay_return": 114,
+        "replays": 1,
+        "seal_return": 130,
+        "seals": 1,
+        "stream": 2,
+        "turns": 5,
+        "xor": 114,
+        "zero": 2
+      }
+    },
+    "rust_payload_lengths_and_total_queries": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        63,
+        2
+      ],
+      [
+        64,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        129,
+        4
+      ],
+      [
+        16401,
+        258
+      ],
+      [
+        61450,
+        962
+      ]
+    ]
+  },
+  "input_controls": [
+    "different_work_domain",
+    "missing_rate",
+    "negative_cost",
+    "boolean_cost",
+    "inexact_cost"
+  ],
+  "inputs_sha256": {
+    "proof/packet-exposed-tester-work/README.md": "4e4d091d3f2cb471945478e573de2818314e470d7677ad485ec6860a6c5bc26b",
+    "proof/packet-exposed-tester-work/blocks.rs": "f8707b8e4057cd7db6e55ca5b4100a363b1dc0445e9c79cd3225a9755e311f35",
+    "proof/packet-exposed-tester-work/check.py": "b1910b7f52f63aa1768575395c905e8699a659c95c53b36fb4af94a3c5e5ad24",
+    "proof/packet-exposed-tester-work/estimate_work.py": "b034610bba940e1dc1b591e584e5f691428ee4c3eba55fca7d897406caa1c0cb",
+    "proof/packet-exposed-tester-work/fixtures.py": "8124c03956512db994be05d436efb062020840ebca8b880c0f7c553bffff1c74",
+    "proof/packet-exposed-tester-work/source.rs": "5ed7dfe6f7e6b8ec4c901db8edfcd64d2603b458d51bf5631dcc14bd6af7e189",
+    "proof/packet-exposed-tester-work/test_table.rs": "65790c2170dd080b67cebb676b3c579ed6ded405e54aabc3b69a7ec4229fb640",
+    "proof/packet-exposed-tester-work/tester.py": "e245c93d753105d7bd2a44b3386b343cb259c352011f63916ad8c4f77e21c29d",
+    "proof/packet-exposed-tester-work/vectors.rs": "e3daf80265a912653ef534b191dca5e664fbf9bbfd7f29df5bc6cdd43ecc16d3",
+    "proof/packet-exposed-tester-work/work.rs": "858e7701da5608e84e87c6e53e8d914362fc952a12e3bf81c7e88829829a2400"
+  },
+  "parents_sha256": {
+    "proof/packet-blind-integrity/evidence.json": "dbdf19b99744b6a400390bc84c63a3bdb7a628583ea75a773f3f95a9757229a0",
+    "proof/packet-exposed-integrity/evidence.json": "8ead72efe1ccc38d692d5cb4cfe035c02305a015b964c9802baade553efa564b",
+    "proof/packet-uniform-size-guard/evidence.json": "18ec66930e6e171eb239b65fc90358cb12a3b3bca15e065762a01ff530ea00a0"
+  },
+  "schema": "packet-exposed-tester-work-v1",
+  "scope": {
+    "counter_bits": 32,
+    "deployment_workload_or_primitive_advantages": null,
+    "exact_replay_returns_saved_plaintext": true,
+    "first_hit_stops": true,
+    "full_block_bytes": 64,
+    "nonce_bits": 96,
+    "one_table_for_auth_and_payload": true,
+    "per_key_encryption_cap": 1,
+    "timing_rate_certificate": null
+  },
+  "selected_game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+  "strict_verus_obligations": 131,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verus_controls": [
+    "count_replay_as_block_call",
+    "duplicate_low_pad",
+    "omit_plaintext_xor",
+    "omit_poly1305_length_block",
+    "reuse_zero_for_payload",
+    "waive_replay_output_cost"
+  ],
+  "worked": {
+    "illustrative_branch_pricing": {
+      "basis": "conditional MAC and replay-byte weighting",
+      "per_leaf": [
+        {
+          "additional_upper": "17428",
+          "alias": "time_17",
+          "leaf": 19,
+          "total_upper": null
+        },
+        {
+          "additional_upper": "65292",
+          "alias": "time_19",
+          "leaf": 21,
+          "total_upper": null
+        },
+        {
+          "additional_upper": "6",
+          "alias": "time_20",
+          "leaf": 22,
+          "total_upper": null
+        },
+        {
+          "additional_upper": "12",
+          "alias": "time_28",
+          "leaf": 30,
+          "total_upper": null
+        }
+      ],
+      "unit": "abstract work units"
+    },
+    "illustrative_combined_signed_times": {
+      "basis": "frontier example and one unit per MAC block, zero for the other wrapper metrics",
+      "per_leaf": [
+        {
+          "additional_upper": "2054",
+          "alias": "time_17",
+          "leaf": 19,
+          "total_upper": "2256"
+        },
+        {
+          "additional_upper": "7684",
+          "alias": "time_19",
+          "leaf": 21,
+          "total_upper": "7887"
+        },
+        {
+          "additional_upper": "6",
+          "alias": "time_20",
+          "leaf": 22,
+          "total_upper": "211"
+        },
+        {
+          "additional_upper": "12",
+          "alias": "time_28",
+          "leaf": 30,
+          "total_upper": "213"
+        }
+      ],
+      "source_time": [
+        202,
+        203,
+        205,
+        201
+      ],
+      "unit": "example runtime units"
+    },
+    "metered_workload_sha256": "515278d9a08f83bf7d90b729712e63c50b2f3cfe4ae93af32298d8a4ddf15a85",
+    "provider_sized": {
+      "deployment_rates": null,
+      "full_block_advantages": null,
+      "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+      "mode": "provider_sized",
+      "rows": [
+        {
+          "bounds": {
+            "auth_bytes": 549755813758,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 274877906907,
+            "mac": 34359738362,
+            "open": 1,
+            "replay_return": 274877906879,
+            "seal": 1,
+            "seal_return": 274877906895,
+            "stream": 4294967295,
+            "turn": 3,
+            "xor": 274877906879,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 274877906879,
+              "compare_tag": 1,
+              "lookup_bytes": 274877906907,
+              "mac": 17179869181,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 274877906907,
+              "mac": 0,
+              "replay_return": 274877906879,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 274877906879,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 17179869181,
+              "replay_return": 0,
+              "seal_return": 274877906895,
+              "stream": 4294967295,
+              "xor": 274877906879,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 4294967297,
+          "leaf": 19,
+          "opens": 1,
+          "peak_saved_packet_bytes": 549755813786,
+          "signed_time": {
+            "argument": "time_17",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 549755813758,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 274877906907,
+            "mac": 34359738362,
+            "open": 1,
+            "replay_return": 274877906879,
+            "seal": 1,
+            "seal_return": 274877906895,
+            "stream": 4294967295,
+            "turn": 3,
+            "xor": 274877906879,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 274877906879,
+              "compare_tag": 1,
+              "lookup_bytes": 274877906907,
+              "mac": 17179869181,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 274877906907,
+              "mac": 0,
+              "replay_return": 274877906879,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 274877906879,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 17179869181,
+              "replay_return": 0,
+              "seal_return": 274877906895,
+              "stream": 4294967295,
+              "xor": 274877906879,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 4294967297,
+          "leaf": 21,
+          "opens": 1,
+          "peak_saved_packet_bytes": 549755813786,
+          "signed_time": {
+            "argument": "time_19",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 274877906943,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 274877906939,
+            "mac": 17179869186,
+            "open": 1,
+            "replay_return": 0,
+            "seal": 1,
+            "seal_return": 16,
+            "stream": 0,
+            "turn": 3,
+            "xor": 0,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 274877906911,
+              "compare_tag": 1,
+              "lookup_bytes": 274877906939,
+              "mac": 17179869183,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 274877906939,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 32,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 16,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 2,
+          "leaf": 22,
+          "opens": 1,
+          "peak_saved_packet_bytes": 60,
+          "signed_time": {
+            "argument": "time_20",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 824633720765,
+            "compare_tag": 3,
+            "fixed": 1,
+            "lookup_bytes": 824633720817,
+            "mac": 51539607552,
+            "open": 3,
+            "replay_return": 0,
+            "seal": 1,
+            "seal_return": 16,
+            "stream": 0,
+            "turn": 5,
+            "xor": 0,
+            "zero": 4
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 274877906911,
+              "compare_tag": 1,
+              "lookup_bytes": 274877906939,
+              "mac": 17179869183,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 274877906939,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 32,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 16,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 4,
+          "leaf": 30,
+          "opens": 3,
+          "peak_saved_packet_bytes": 60,
+          "signed_time": {
+            "argument": "time_28",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 6
+        }
+      ],
+      "weighted_coordinate_caps": {
+        "auth_bytes": 10445360462426,
+        "compare_tag": 30,
+        "fixed": 18,
+        "lookup_bytes": 8246337207914,
+        "mac": 652835028952,
+        "open": 30,
+        "replay_return": 2199023255032,
+        "seal": 18,
+        "seal_return": 2199023255320,
+        "stream": 34359738360,
+        "turn": 66,
+        "xor": 2199023255032,
+        "zero": 48
+      },
+      "work_scope_sha256": "104e48ea8bc294ff7ca1402d9dec6492707440c5dcc2384e5e965aa15774ea99"
+    },
+    "source_sized": {
+      "deployment_rates": null,
+      "full_block_advantages": null,
+      "game_sha256": "9027c2584ff9a1e7f012b659d84ab288f9209d18fc4bfc82f19a4eaf64931215",
+      "mode": "source_sized",
+      "rows": [
+        {
+          "bounds": {
+            "auth_bytes": 32802,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 16429,
+            "mac": 2054,
+            "open": 1,
+            "replay_return": 16401,
+            "seal": 1,
+            "seal_return": 16417,
+            "stream": 257,
+            "turn": 3,
+            "xor": 16401,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 16401,
+              "compare_tag": 1,
+              "lookup_bytes": 16429,
+              "mac": 1027,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 16429,
+              "mac": 0,
+              "replay_return": 16401,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 16401,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 1027,
+              "replay_return": 0,
+              "seal_return": 16417,
+              "stream": 257,
+              "xor": 16401,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 259,
+          "leaf": 19,
+          "opens": 1,
+          "peak_saved_packet_bytes": 32830,
+          "signed_time": {
+            "argument": "time_17",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 122900,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 61478,
+            "mac": 7684,
+            "open": 1,
+            "replay_return": 61450,
+            "seal": 1,
+            "seal_return": 61466,
+            "stream": 961,
+            "turn": 3,
+            "xor": 61450,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 61450,
+              "compare_tag": 1,
+              "lookup_bytes": 61478,
+              "mac": 3842,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 61478,
+              "mac": 0,
+              "replay_return": 61450,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 61450,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 3842,
+              "replay_return": 0,
+              "seal_return": 61466,
+              "stream": 961,
+              "xor": 61450,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 963,
+          "leaf": 21,
+          "opens": 1,
+          "peak_saved_packet_bytes": 122928,
+          "signed_time": {
+            "argument": "time_19",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 64,
+            "compare_tag": 1,
+            "fixed": 1,
+            "lookup_bytes": 60,
+            "mac": 6,
+            "open": 1,
+            "replay_return": 0,
+            "seal": 1,
+            "seal_return": 16,
+            "stream": 0,
+            "turn": 3,
+            "xor": 0,
+            "zero": 2
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 32,
+              "compare_tag": 1,
+              "lookup_bytes": 60,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 60,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 32,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 16,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 2,
+          "leaf": 22,
+          "opens": 1,
+          "peak_saved_packet_bytes": 60,
+          "signed_time": {
+            "argument": "time_20",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 4
+        },
+        {
+          "bounds": {
+            "auth_bytes": 128,
+            "compare_tag": 3,
+            "fixed": 1,
+            "lookup_bytes": 180,
+            "mac": 12,
+            "open": 3,
+            "replay_return": 0,
+            "seal": 1,
+            "seal_return": 16,
+            "stream": 0,
+            "turn": 5,
+            "xor": 0,
+            "zero": 4
+          },
+          "branches": {
+            "malformed": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "novel": {
+              "auth_bytes": 32,
+              "compare_tag": 1,
+              "lookup_bytes": 60,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            },
+            "replay": {
+              "auth_bytes": 0,
+              "compare_tag": 0,
+              "lookup_bytes": 60,
+              "mac": 0,
+              "replay_return": 0,
+              "seal_return": 0,
+              "stream": 0,
+              "xor": 0,
+              "zero": 0
+            },
+            "seal": {
+              "auth_bytes": 32,
+              "compare_tag": 0,
+              "lookup_bytes": 0,
+              "mac": 3,
+              "replay_return": 0,
+              "seal_return": 16,
+              "stream": 0,
+              "xor": 0,
+              "zero": 1
+            }
+          },
+          "full_block_query_cap": 4,
+          "leaf": 30,
+          "opens": 3,
+          "peak_saved_packet_bytes": 60,
+          "signed_time": {
+            "argument": "time_28",
+            "kind": "time",
+            "upper": null
+          },
+          "weight": 6
+        }
+      ],
+      "weighted_coordinate_caps": {
+        "auth_bytes": 623832,
+        "compare_tag": 30,
+        "fixed": 18,
+        "lookup_bytes": 312948,
+        "mac": 39048,
+        "open": 30,
+        "replay_return": 311404,
+        "seal": 18,
+        "seal_return": 311692,
+        "stream": 4872,
+        "turn": 66,
+        "xor": 311404,
+        "zero": 48
+      },
+      "work_scope_sha256": "0aec7ca6515e65709bbde211bb4c1f6a1a747b0096fd682934effa5d415deaf8"
+    }
+  }
+}

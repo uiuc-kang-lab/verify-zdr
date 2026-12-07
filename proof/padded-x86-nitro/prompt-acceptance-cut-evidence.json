@@ -1,0 +1,44 @@
+{
+  "client_sha256": "108970bd587d6717ce0c644cac67d2ee27af09578134f9c184596e8b69e0cca5",
+  "capstone_package_version": "5.0.9",
+  "capstone_version": "5.0.7",
+  "checked_main_states": 1043,
+  "cuts": [
+    {
+      "from": "0x1cb7d1",
+      "to": "0x1cb84e",
+      "guard": "prompt_read_refused",
+      "disclosure": false
+    },
+    {
+      "from": "0x1cb81c",
+      "to": "0x1cb81e",
+      "guard": "utf8_refused",
+      "disclosure": false
+    },
+    {
+      "from": "0x1cb88c",
+      "to": "0x1cb9a0",
+      "guard": "encoder_refused",
+      "disclosure": false
+    },
+    {
+      "from": "0x1cb88c",
+      "to": "0x1cb892",
+      "guard": "request_formed",
+      "disclosure": true
+    }
+  ],
+  "request_call": "0x1cb8f3",
+  "rejected_controls": [
+    "omit_accept",
+    "omit_read_refusal",
+    "publish_at_handshake"
+  ],
+  "inputs_sha256": {
+    "proof/padded-x86-nitro/nitro-client-x86.xz": "cc049027d3b2ebbadce6f475382e5c89a2b39326d9b8c89452ee3eae735e5c1d",
+    "proof/padded-x86-nitro/native-client-admission.json": "96fbcf30366715166a215a3e472f8e172bcffe965528ea5d9783755b49516ad6",
+    "proof/padded-x86-nitro/native_client_admission.py": "080ed2d330375957866e06028fae87287597a879cded007437ca5374e47104c2",
+    "proof/padded-x86-nitro/prompt_acceptance_cut.py": "b22f98b47f0078dfff8748bf1841f25086961a94c666a1823c3cf8aef87266ab"
+  }
+}

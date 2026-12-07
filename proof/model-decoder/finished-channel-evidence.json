@@ -1,0 +1,132 @@
+{
+  "decoder": "capstone 5.0.6",
+  "checker_sources_sha256": {
+    "check_finished_channel.py": "f744727325ba4c95ca54167f8ef63cd7bfcba5b7c5cca441f69356ccaca886c2",
+    "finish_byte_machine.py": "8b1469cb6b075e1e7fd10342e1bbb260acbbec40bee7c95bb5d3b92675e0b951",
+    "finish_leaf_abi.py": "1842a7ad3a4143645da4e60019b377889a911e79f4f8dbc501d7020d63f9308f",
+    "kv_lifetime_machine.py": "077bbaaafd658f88d603eb25d8d93c11af7b4f3f8df5868c3cf0b41b2c263b71",
+    "transition.py": "14dea7a1332609f0c2ebebee9474d0a0e9f6bcd9dd99638f2be0a757272d5c7a",
+    "finished-channel-layout.json": "9368ef3d2c070f8a0673e60e4ad494da0f7b3f6488b606561abf7a4f1b2bfb49"
+  },
+  "handshake_image_count": 59,
+  "handshake_symbol_count": 54,
+  "handshake_constant_count": 20,
+  "handshake_images_sha256": "c0bc892d96034af696eb4fa70c91dddb090b453dfac24616e7a49f1230435328",
+  "handshake_constants_sha256": "6eb20026fd511df3533060e650cfc84856480713e97bb6564a149fefa4e5ce8a",
+  "images": [
+    {
+      "elf_sha256": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d",
+      "finish_cases": 32,
+      "worker_cases": 2,
+      "finish_steps_including_leaf_transitions": [
+        915,
+        919
+      ],
+      "native_copy_lengths": [
+        408,
+        280,
+        328,
+        288,
+        408,
+        283,
+        283
+      ],
+      "worker_native_copy_lengths": [
+        408,
+        280,
+        328,
+        288,
+        408,
+        283,
+        283,
+        288
+      ],
+      "callee_spills": {
+        "read_handshake": {
+          "body_store_instructions": 353,
+          "frame_bytes": 656,
+          "saved_band_bytes": 96
+        },
+        "write_handshake": {
+          "body_store_instructions": 206,
+          "frame_bytes": 400,
+          "saved_band_bytes": 96
+        },
+        "split": {
+          "body_store_instructions": 102,
+          "frame_bytes": 272,
+          "saved_band_bytes": 80
+        }
+      },
+      "rejected_mutations": {
+        "short NSM request": "wrong NSM randomness destination or length",
+        "initiator split": "split responder role",
+        "permuted writer key halves": "split chaining state",
+        "skip first split key": "returned responder send key",
+        "cipher object in vtable slot": "returned provider object or vtable",
+        "permuted reply blocks": "emitted second handshake packet",
+        "wrong success tag": "returned channel flags or success tag",
+        "writer clobbers protected spill": "body store overwrites callee save band",
+        "split restores swapped registers": "callee original ABI restoration",
+        "worker copies 256 bytes": "worker channel copy arguments"
+      }
+    },
+    {
+      "elf_sha256": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+      "finish_cases": 32,
+      "worker_cases": 2,
+      "finish_steps_including_leaf_transitions": [
+        915,
+        919
+      ],
+      "native_copy_lengths": [
+        408,
+        280,
+        328,
+        288,
+        408,
+        283,
+        283
+      ],
+      "worker_native_copy_lengths": [
+        408,
+        280,
+        328,
+        288,
+        408,
+        283,
+        283,
+        288
+      ],
+      "callee_spills": {
+        "read_handshake": {
+          "body_store_instructions": 353,
+          "frame_bytes": 656,
+          "saved_band_bytes": 96
+        },
+        "write_handshake": {
+          "body_store_instructions": 206,
+          "frame_bytes": 400,
+          "saved_band_bytes": 96
+        },
+        "split": {
+          "body_store_instructions": 102,
+          "frame_bytes": 272,
+          "saved_band_bytes": 80
+        }
+      },
+      "rejected_mutations": {
+        "short NSM request": "wrong NSM randomness destination or length",
+        "initiator split": "split responder role",
+        "permuted writer key halves": "split chaining state",
+        "skip first split key": "returned responder send key",
+        "cipher object in vtable slot": "returned provider object or vtable",
+        "permuted reply blocks": "emitted second handshake packet",
+        "wrong success tag": "returned channel flags or success tag",
+        "writer clobbers protected spill": "body store overwrites callee save band",
+        "split restores swapped registers": "callee original ABI restoration",
+        "worker copies 256 bytes": "worker channel copy arguments"
+      }
+    }
+  ]
+}

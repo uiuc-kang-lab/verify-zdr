@@ -1,0 +1,5 @@
+verus! {
+impl<P:PaddedCrypto> PaddedAwaiting<P>{
+    pub(crate) proof fn has_sent(&self) requires self.valid(),ensures self.transport().sent().len()==1, {}
+}
+}

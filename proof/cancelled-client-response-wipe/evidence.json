@@ -1,0 +1,111 @@
+{
+  "hol_core_sha256": {
+    "hol_lib.a": "02fbab3702527d981840dc67170ae1e8689942962d03a9c1cf2d87af9f38322b",
+    "hol_lib.cmi": "b7f42e9f86d628c2e83aa6ebdd0e5b111245e8b3c040fd7ec0c5876819c07d98",
+    "hol_lib.cmxa": "47a7a1e89d41834fe90cbfe85d04a85329e82d896922079883ea4df70b79e599"
+  },
+  "images": {
+    "client": "4c47049940e2a349be7ec0c8b257f57634ca5581bfa52004e3d5a0114b775c38",
+    "framed": "d6b843d19f7ae4f8f6916f1d28feacb4ad815dc154ac316f791209f418a0cded",
+    "original": "dbba84e4c17c22c175e27686d6065210f7401ea0ff3ccf873e4cfa6e14aaf07d"
+  },
+  "inputs_sha256": {
+    "proof/cancelled-client-response-wipe/README.md": "d89d1ed4bb72820e0ee1d61a107f0c0703fbd73f32d6b43f8ea24106a0bf3e38",
+    "proof/cancelled-client-response-wipe/bindings.py": "bb356a36c32bb21f1966e21fe0014912f5719117fb7bf88c849ee787f15634c7",
+    "proof/cancelled-client-response-wipe/cancel.rs": "2e317e0459a2d9df1bdcdd3e61ebce77c40d33dbbc66fa97912d4942d7094d28",
+    "proof/cancelled-client-response-wipe/check.py": "ca94dd2e9e2b352cee5cc19c25b64f17f9abca9461adbd7c7fb60ec23e40d812",
+    "proof/cancelled-client-response-wipe/join.ml": "80f00b6ea50aefd894fe2d412bded694c9f5591d74eab5f34c1df0c3444cafac",
+    "proof/native-client-buffer-wipe/binding.py": "08c54feb7afc1deb0bf2326c4731c017ccfac5ac0226ffcf425be92df6500e35",
+    "proof/native-client-buffer-wipe/check.py": "60c8a48330feea41b449db2d80ca72aa4b3416fe2f275e4ac43b16054d925244",
+    "proof/native-client-buffer-wipe/drop.ml": "c44bbc171923635b1efac3ca18624b9a862e0c87292d39c127ddd558b46e7920",
+    "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+    "tee/boundary/src/records.rs": "6d1cce22db7afc36987c98290d0b64d80bcc9b474e6dc1ba40d0502b9465e61e",
+    "tee/nitro/src/bin/client.rs": "72d17b47e214099ec41e1428931c8cdb1e454f0fd45fde9dfdab87eceac2d7ef",
+    "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+    "tee/src/channel.rs": "cec0fd928577f41e0119cdd07d63869e39377ed28e2e1c8191947a86b3ab80ae",
+    "tee/src/memory.rs": "bdf1aa5957703507b24229716bed46301ae82f058d1d47693e0f625334a9a780"
+  },
+  "linked": {
+    "direct_edges": {
+      "0x3890c0": 5403112,
+      "0x38aad8": 5322008,
+      "0x38aaf0": 3707048,
+      "0x38ab00": 3714092,
+      "0x38ab10": 3708280
+    },
+    "helpers": {
+      "box_allocation": 3714092,
+      "deallocator": 3715272,
+      "error_constructor": 5403112,
+      "response_destructor": 3708280
+    },
+    "response_destructor_sha256": "47944db7c25567ea7599b25ab87239282b7796b96cb560443eac885db7945777",
+    "spans": {
+      "body": {
+        "address": 5322008,
+        "bytes": 56,
+        "sha256": "8e1f97344a1f70e0e074b375ca70c2c89ea70d9a0abd817a79bc032c5717a1c4"
+      },
+      "construct": {
+        "address": 5321848,
+        "bytes": 160,
+        "sha256": "feea9a7334b1c1ae5a27702f335d7ba648bd8a54ce5603db56585728cc287a72"
+      },
+      "guard": {
+        "address": 3707048,
+        "bytes": 28,
+        "sha256": "f902633e5f755fb55012b55be5d12570c8cfbe7cfaaabf0e32ba9d045dfb0a75"
+      },
+      "main": {
+        "address": 3713744,
+        "bytes": 68,
+        "sha256": "f079657532ba6a3b7aa24ac3dda2644d1d8caf775c9261dfce94f71453c26fbe"
+      }
+    }
+  },
+  "original_wipe_theorem_sha256": "abed31829f9620ad63f267bfa3857a8b2b837acbbe7df2fb82c723fcfa5f9047",
+  "parents_sha256": {
+    "proof/client-buffer-lifetime/evidence.json": "814be09af095726f81c10f5671c442b69f23861f31e0238295d406cf28777ad0",
+    "proof/native-client-buffer-wipe/evidence.json": "dba43994a2fd3177fd436144aa1c79124bf8ef4b846ae47c63d875d6c957ea95"
+  },
+  "response_predicate_sha256": "69b7542c6aa0f6862ecdeaee0ebac0734efce9e5bf8d37c2be0cd191ed83c5c5",
+  "schema": "cancelled-client-response-wipe/v1",
+  "scope": {
+    "authenticated_status": 2,
+    "body_length": 0,
+    "caller_descriptor": "X29 - 48",
+    "deallocator_return": null,
+    "entry": "main after returning request and encoded-body drop, with the same valid moved authenticated response",
+    "exact_initialized_record_length": 10,
+    "exit": "entry to __rust_dealloc with all capacity bytes zero",
+    "forced_termination_cleanup": null,
+    "guard_reaches_stdout": false,
+    "normal_return_of_error_helpers_required": true,
+    "ordinary_cancellation_status": true,
+    "physical_disposal": null,
+    "whole_authenticated_session_native_execution": null
+  },
+  "semantic_controls": [
+    "complete_mistaken_for_cancelled",
+    "wrong_drop_descriptor",
+    "eligible_output_path"
+  ],
+  "statement_sha256": {
+    "CANCEL_AUTHENTICATED_OWNER_DISPOSAL": "a797eb27786dff8c031cc5b4ebebe6ed0b106b3a95357c6bdbbc019ad2eaf037",
+    "CANCEL_BODY": "307bf1ac28b88cb920c6c7a16e71fa73997354033659feedcf5e5d68d2bf723a",
+    "CANCEL_CONSTRUCTOR": "34dc43cd6c6d06c28dc468d552b245ce5b6d27e703418155595f83c97382f99b",
+    "CANCEL_GUARD": "ddf75f8939f1892a3a5259cd2979baf69b7305de2ad83deab0fd25b2e6ed00a4",
+    "CANCEL_MAIN_BODY_CALL": "6fb08a8e9e1e2e5dec70ac97c9e652f0d438e5f256b7c198d687d04c5d429f1e",
+    "CANCEL_MAIN_BOX_CALL": "4b603dbc1d4d900092d3a6ba03eb55d9bb3f32911232c2e6a2cf95903f11832f",
+    "CANCEL_MAIN_OWNER_CALL": "07b1a325410bfc4b3bc62dec22007e08bc198cb398c1881831d49f76e2f2d634",
+    "CANCEL_MAIN_RELEASE_CALL": "540684059a85d493b3e5fa1072b9f0e6c44e82b7cf45e7f382b69baaab1c873f"
+  },
+  "stock_arm_model_sha256": "b8957eaeaa8b90df3659253f62bac7c48f056cfa118cf5195fc81c65bbeeba44",
+  "strict_record_lemmas": 1,
+  "strict_tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  }
+}

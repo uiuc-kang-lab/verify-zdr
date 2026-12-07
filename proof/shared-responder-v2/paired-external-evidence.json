@@ -1,0 +1,53 @@
+{
+  "committed_application_sha256": "b3243f19f4aa82efd78dfce3c17ba641a5d5a88b0a52b2317155aaab1cb5d1f8",
+  "native_execution": "four paired external sockets, first differing byte at offset 11, different route eligibility and two receipts under independently supplied keys",
+  "native_trees_sha256": {
+    "tee/src": "f8d37f8ce4402c96e7819c7de8135550733616e81041ef888df93a545760c461",
+    "tee/vendor/snow": "079a29d3a66c620243082ca7cc534fb4a92ed91e8bbaca7511e7285c42f2c9a7"
+  },
+  "public_checkpoint_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "registry_packages": 38,
+  "rejected_changes": [
+    "different_handoff_context",
+    "different_write_return",
+    "different_write_size",
+    "miss_first_difference"
+  ],
+  "rustc_sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+  "source_sha256": {
+    "proof/shared-responder-v2/check_paired_external.py": "7a6b5ee6450d7c8c4ec111bb20a77948b8819b41d0e375a1e3d15bf9e2429345",
+    "proof/shared-responder-v2/external-socket-evidence.json": "a34c10ac6306436048b8efc237f87a8e6d6e53183fac8cb3295279cd6bb0e16b",
+    "proof/shared-responder-v2/paired_external.rs": "59c4e6e9aa0fe1ad52b09d4351d1047c88eae0a942e93237b6bac951e1e6cf4d",
+    "proof/shared-responder-v2/paired_external_vectors.py": "0e5d0a04cc12c8f96fab9b61973c2c1205d06333717c84e295bf63170d9044fb",
+    "proof/shared-responder-v2/paired_external_vectors.rs.in": "bf44f8d2dc7dc296b7c3ec5d1f0cf5d365d305103c4d51cb15895cce66766355"
+  },
+  "tools_sha256": {
+    "libverus_builtin.rlib": "d706afc6640dab356018d39566fbfd6aecd50c0e7de1a467675ecf632ecfd91f",
+    "libverus_builtin_macros.so": "31654b5e3cebd247b2f45c398c68cdc145344d871c9ba6d137bfc858dc0b236e",
+    "libverus_state_machines_macros.so": "42cf8bb6f5d556d6a59a5f33d59da368cc840ff061443ebc9a15f60f375f1bd1",
+    "libvstd.rlib": "9a429a0f60ef6cbf459217d30f79a8b34be946cae6870c485f47d1ac4d387d2b",
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "verified": {
+    "application_frame": 32,
+    "approved_first": 23,
+    "client_stream": 15,
+    "client_stream_io": 14,
+    "committed_application": 100,
+    "confined_boundary": 699,
+    "confined_inference": 464,
+    "confined_producer": 27,
+    "external_continuation": 193,
+    "issued_inputs": 8,
+    "issued_outputs": 23,
+    "owned_application": 80,
+    "public_external": 198,
+    "query_driver": 50,
+    "run_custody": 18,
+    "tokenizer_std_specs": 0,
+    "wire_origin": 35
+  }
+}

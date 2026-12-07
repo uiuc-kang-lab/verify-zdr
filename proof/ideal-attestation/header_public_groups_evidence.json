@@ -1,0 +1,84 @@
+{
+  "inputs_sha256": {
+    "proof/ideal-attestation/check_header_public_groups.py": "901fbfd6ee1307462b49557096fa367c9f782db02bd7a4dba31db8a526cc41a8",
+    "proof/ideal-attestation/check_header_round_loss.py": "522fc3dee3c7723e25a996b5313c71d966a635ad808d2ca963ce9c193709d02b",
+    "proof/ideal-attestation/header_public_groups.rs": "749afe2608227fc1af14e3192663c005af4149400c5e548b9535e44e3447302a",
+    "proof/ideal-attestation/header_public_groups_vectors.rs": "9ea10af3313af0583f9bafd1a972c59f945c40e46a6fda51d8db50f6f3b433fc",
+    "proof/ideal-attestation/header_round_loss.rs": "0a4d92e6a68251c20051dc9bcdc651f340ba128b4257ac3e4ed7b7e7fe9a399a"
+  },
+  "parents_sha256": {
+    "proof/ideal-attestation/header_round_loss_evidence.json": "4637fad4663a4032ceb1fc9162a418eecfea84b1017b513bb8bbb12af8c929b4"
+  },
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "semantic_controls": {
+    "calibrate_a_different_group": {
+      "diagnostic": "assertion failed",
+      "function": "demo_application"
+    },
+    "charge_stopped_prefixes": {
+      "diagnostic": "assertion failed",
+      "function": "complete_keys"
+    },
+    "compare_only_the_empty_chunk": {
+      "diagnostic": "assertion failed",
+      "function": "histogram_test"
+    },
+    "count_rows_instead_of_ticket_weights": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "public_tallies"
+    },
+    "count_the_same_public_key_twice": {
+      "diagnostic": "assertion failed",
+      "function": "all_groups"
+    },
+    "double_setup_tickets": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "over_setup"
+    },
+    "drop_hidden_multiplicity": {
+      "diagnostic": "assertion failed",
+      "function": "attach_mass"
+    },
+    "erase_a_disclosed_signal": {
+      "diagnostic": "assertion failed",
+      "function": "reached"
+    },
+    "erase_the_last_acknowledged_byte": {
+      "diagnostic": "assertion failed",
+      "function": "writer_tallies"
+    },
+    "lose_unspent_randomness": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "application_cost"
+    },
+    "mix_other_visible_keys": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "pool_mass"
+    },
+    "omit_addressed_private_difference": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "group"
+    },
+    "remove_matched_header_feedback": {
+      "diagnostic": "postcondition not satisfied",
+      "function": "group"
+    },
+    "replace_histogram_by_total_weight": {
+      "diagnostic": "precondition not satisfied",
+      "function": "histogram_scores"
+    },
+    "retain_one_copy_of_a_repeated_label": {
+      "diagnostic": "assertion failed",
+      "function": "remove_atom"
+    }
+  },
+  "strict_boundary": 682,
+  "strict_joined_article": 245,
+  "tools_sha256": {
+    "rust_verify": "4d22df9aa997a7b39990468ab66dbf2cc236a0dba87b1e7b3ca1bb11052296c2",
+    "verus": "c2ba0b04a0195bb76c25e340f3bc3eb5691a268056a733965d2fdf107a89d4d0",
+    "vstd.vir": "7891f549b26c095e49ec885d9941453c05d0bf26e495756fe7f7540a89faa56e",
+    "z3": "e583c4186a45e72411fa2cb2048401eed03f0f8e5f24694676a8f6271a50b765"
+  },
+  "weighted_ordinary_frame_vector": "4 histogram rows replaced 8 hidden rows; 231 offer scores agree; single pooled offer scored 10/16 on four individually miscalibrated prefixes; 28 full tickets: 9 public, 5 private, 8 stopped"
+}
