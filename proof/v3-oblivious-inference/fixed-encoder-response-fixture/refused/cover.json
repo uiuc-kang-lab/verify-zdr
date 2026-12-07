@@ -1,0 +1,78 @@
+{
+  "profile": "allocation-free-withheld-recipient-v1",
+  "role": "cover",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "signed_module": "i-0db0389bf245d2b27-enc01a24e5c600b7357",
+  "challenge_sha256": "3f2ea7834e25e6d8127b9e53fc888c68c92faa5c739eb33db4589533a0c7fbd2",
+  "setup": [
+    "i-0db0389bf245d2b27",
+    "fv-zdr-canonical-prepared",
+    [
+      1,
+      33
+    ],
+    0
+  ],
+  "cutoff_seconds": 210,
+  "readiness": 0,
+  "shared_checkpoint_clock": true,
+  "measured_publication": false,
+  "counted_reads": false,
+  "addressed_exit_sha256": "e7e2cd545b693ecd846904ce9943b0f4fe9c1a682d0d64561775786dd581962a",
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": [
+    0,
+    0
+  ],
+  "recipient_raw_poll_masks": [
+    null
+  ],
+  "request_release_timing": {
+    "second_send_sample_to_target_ns": 1000204054,
+    "target_to_first_header_sample_ns": 2308711,
+    "target_to_request_send_sample_ns": 3112168
+  },
+  "pipe_return_delays": {
+    "cumulative_bytes": [],
+    "delays_ns": [
+      [
+        142620,
+        425178
+      ]
+    ],
+    "probes": [
+      {
+        "poll_envelope_ns": 28112179281,
+        "unavailable_ns": [
+          28111846835,
+          28112036661
+        ],
+        "ready_ns": [
+          142620,
+          332446
+        ],
+        "read_envelope_ns": 92732,
+        "entry_to_publication_target_ns": 27611395664,
+        "publication_target_to_poll_sample_ns": 500783617
+      }
+    ],
+    "close_to_eof_poll_sample_ns": [
+      142620,
+      332446
+    ],
+    "receipt_send_sample_to_entry_ns": 236455,
+    "frame_send_sample_to_publication_target_ns": {
+      "challenge": 210441027797,
+      "offer": 209629762867,
+      "first": 209623080873,
+      "second": 209617992712,
+      "request": 208614676490,
+      "response": 27612435638,
+      "receipt": 27611632119
+    }
+  },
+  "private_notification_directory": true
+}

@@ -1,6 +1,6 @@
 # V3 prepare and submission in the joint application experiment
 
-The first successful prepare for an active context, attempt and socket retains the genuine encoded record and reveals its byte length to the simulator. For a canonical record this includes its ten-byte protocol overhead. The next submission proposal retrieves the saved length **before** that activation's functionality runs. The simulator never receives the true record through this extension. [Two-activation experiment](experiment.rs)
+The first successful prepare for an active context, attempt and socket retains the genuine encoded record and reveals its byte length to the simulator. For a canonical record this includes its ten-byte protocol overhead. The next submission proposal retrieves the saved length **before** that activation's functionality runs. The simulator never receives the true record through this extension. [archived length target](../../assurance/security-experiment-v3-length-archived.md) · [Two-activation experiment](experiment.rs)
 
 | Activation | Protected state and simulator state | Observable effect in this adapter |
 | --- | --- | --- |

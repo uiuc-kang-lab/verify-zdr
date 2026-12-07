@@ -1,0 +1,70 @@
+{
+  "worker_sha256": "d043dad09967b47d67e27208e7c25cd2f775610040c0790bc0c81765c4e0ca0e",
+  "cpu": 0,
+  "environment": {
+    "LANG": "C"
+  },
+  "cold_starts": [
+    {
+      "stack_locked_bytes": 143360,
+      "process_locked_bytes": 1254768640,
+      "count": 2
+    },
+    {
+      "stack_locked_bytes": 147456,
+      "process_locked_bytes": 1254772736,
+      "count": 10
+    }
+  ],
+  "other_mapping_locked_bytes": {
+    "[heap]": 4096,
+    "anonymous": 1253089280,
+    "[vvar]": 0,
+    "[vvar_vclock]": 0,
+    "[vdso]": 0,
+    "executable": 1523712,
+    "[vsyscall]": 0
+  },
+  "private_prompt": "Привет!",
+  "evaluation": {
+    "ready": {
+      "locked_bytes": 1254772736,
+      "smaps_locked": {
+        "[heap]": 4096,
+        "anonymous": 1253089280,
+        "[vvar]": 0,
+        "[vvar_vclock]": 0,
+        "[vdso]": 0,
+        "executable": 1523712,
+        "[stack]": 147456,
+        "[vsyscall]": 0
+      }
+    },
+    "running": {
+      "locked_bytes": 1254780928,
+      "smaps_locked": {
+        "[heap]": 4096,
+        "anonymous": 1253089280,
+        "[vvar]": 0,
+        "[vvar_vclock]": 0,
+        "[vdso]": 0,
+        "executable": 1523712,
+        "[stack]": 155648,
+        "[vsyscall]": 0
+      }
+    },
+    "record": {
+      "locked_bytes": 1254780928,
+      "smaps_locked": {
+        "[heap]": 4096,
+        "anonymous": 1253089280,
+        "[vvar]": 0,
+        "[vvar_vclock]": 0,
+        "[vdso]": 0,
+        "executable": 1523712,
+        "[stack]": 155648,
+        "[vsyscall]": 0
+      }
+    }
+  }
+}

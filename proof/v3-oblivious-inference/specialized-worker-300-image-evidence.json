@@ -1,0 +1,183 @@
+{
+  "profile": "v3-specialized-worker-300-x86",
+  "eif_version": 4,
+  "architecture": "x86_64",
+  "unsigned": true,
+  "verification": "offline policy and image measurement; no launch or attestation",
+  "image": {
+    "image_sha256": "0fb83d987312fdf3a53832745d2e0ff697aad4af79f069f95537cde796d1f5b5",
+    "image_bytes": 1206591963,
+    "pcrs": {
+      "PCR0": "47bceebe28429f706e6be9520f02b58fa07e04afd288c5a847d42ec21c2eb8215b975f574c41dc47ea3da4a3b90cf643",
+      "PCR1": "7d12c98ac0d135f4dcd8bf09c57b6201be3f9deef007afee05b1611d7da0bed9a50743d9d072f2364cde8dc270290476",
+      "PCR2": "3edc5b9fc60f272586938d6eb74998043002b389a4a95915a8074e1d1d5cbb3c61c4704c97c8b770c3049cc4e9e19b75"
+    },
+    "customer_files": {
+      "rootfs/service": {
+        "bytes": 6526392,
+        "sha256": "299158d5cd1771e759cc5720044bfbca530b7df203e0618c42a6e2d73d674430"
+      },
+      "rootfs/model.bf16": {
+        "bytes": 1192099840,
+        "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+      },
+      "rootfs/deployment.json": {
+        "bytes": 315,
+        "sha256": "5ec911f1c5ed889f13313bf4415941212e92b554c8c8b0bce911c93840732f72"
+      },
+      "rootfs/MODEL-LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "cmd": {
+        "bytes": 9,
+        "sha256": "0ba104fedf265609e6c4b386c2fbf85d06adc39d08684b7334bc09f396c92ec2"
+      },
+      "env": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "architecture": "x86_64",
+    "crc32": "8dec2a88"
+  },
+  "service": {
+    "bytes": 6526392,
+    "sha256": "299158d5cd1771e759cc5720044bfbca530b7df203e0618c42a6e2d73d674430"
+  },
+  "pcrs": {
+    "PCR0": "47bceebe28429f706e6be9520f02b58fa07e04afd288c5a847d42ec21c2eb8215b975f574c41dc47ea3da4a3b90cf643",
+    "PCR1": "7d12c98ac0d135f4dcd8bf09c57b6201be3f9deef007afee05b1611d7da0bed9a50743d9d072f2364cde8dc270290476",
+    "PCR2": "3edc5b9fc60f272586938d6eb74998043002b389a4a95915a8074e1d1d5cbb3c61c4704c97c8b770c3049cc4e9e19b75"
+  },
+  "manifest": {
+    "version": 1,
+    "executable_sha256": "299158d5cd1771e759cc5720044bfbca530b7df203e0618c42a6e2d73d674430",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+    "model_bytes": 1192099840
+  },
+  "policy_sha256": "16ad93233f721b6a258588fee73e61f2a6d4087080448e4658413396f955d858",
+  "bootstrap": {
+    "cmdline": {
+      "bytes": 119,
+      "sha256": "10e182738c73d88854c480aa22032474cfc9e82443d39ce92bf5fa1684fee68d"
+    },
+    "init": {
+      "bytes": 55152,
+      "sha256": "dc8d7211e7eb3db527b094cd9c7b21994ed697ea58cb4fdeb2bcdcad9e0d1bcd"
+    },
+    "kernel": {
+      "bytes": 7877632,
+      "sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd"
+    },
+    "nsm.ko": {
+      "bytes": 17944,
+      "sha256": "2bf0635cfb0ec8a2ef80a7e355db5174a04e86eb86eee7fb916fe182c8aeb041"
+    }
+  },
+  "boot_release": "AWS Nitro Enclaves SDK bootstrap v6.6.79",
+  "recipe_sources": {
+    "proof/v3-oblivious-inference/independent_service_poll.rs": "d836c7fb0031652da4d38e79a641a63c2fd120a371cca1c453b23523cad68386",
+    "proof/v3-oblivious-inference/supervised_model.rs": "b86584c735b4d6c32eae63fc3755426b74bf570932a7ac6b389f7a005e653719",
+    "proof/v3-oblivious-inference/stage_supervised_model.py": "a89c71efd0ab86a9624ce868636b2d7efd39cea399d688aae5587319fc699cb0",
+    "proof/v3-oblivious-inference/stage_shared_client.py": "15912aac4d944d395077fe4a5fb243e61c1a44470f9dccd889f567062ef7c139",
+    "proof/padded-x86-nitro/replay_image.py": "512b168269195dfccfba463bb138ea86224834939cda40785a7519287dd83bcd",
+    "proof/v3-oblivious-inference/stage_public_lifetime.py": "0a9c09702c94d70b35dfd13e7fba99b54686c95858deabcdf674f568ebc4e2f4"
+  },
+  "builder_sha256": "f5f689cc830eeeaa056bb879b3336c25fd68a48735b4d49395ac0fdeb368a2c6",
+  "metadata": {
+    "name": "v3-specialized-worker-300-x86",
+    "version": "development",
+    "build": {
+      "BuildTime": "unspecified",
+      "BuildTool": "eif_build",
+      "BuildToolVersion": "0.4.0",
+      "OperatingSystem": "Linux",
+      "KernelVersion": "6.6.79",
+      "DockerInfo": null
+    }
+  },
+  "application_evidence": "Trusted supervisor pins the external two-role client and encoder separately from the measured enclave image.",
+  "packaging": {
+    "bootstrap_archive": "enclaves-blobs.txz",
+    "bootstrap_prefix": "enclaves-blobs/build-X64/x86_64/",
+    "ramdisk_recipe": "proof/padded-successor-nitro/build.py",
+    "customer_member_order": [
+      "rootfs",
+      "rootfs/dev",
+      "rootfs/proc",
+      "rootfs/sys",
+      "rootfs/run",
+      "rootfs/tmp",
+      "rootfs/service",
+      "rootfs/model.bf16",
+      "rootfs/deployment.json",
+      "rootfs/MODEL-LICENSE",
+      "cmd",
+      "env"
+    ],
+    "measurement_checker": "proof/padded-x86-nitro/replay_image.py"
+  },
+  "public_lifetime_seconds": 300,
+  "service_build": {
+    "source_root": "/tmp/fv-zdr-v3-static-worker-source-v1",
+    "cargo_target": "x86_64-unknown-linux-musl",
+    "release_features": [
+      "client",
+      "service"
+    ],
+    "default_features": false,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "stage_flags": [
+      "--verified-canonical-batch",
+      "--independent-service-poll",
+      "--public-lifetime-seconds",
+      "300",
+      "--specialize-worker-initializer"
+    ],
+    "specialized_sources": {
+      "tee/nitro/src/protocol.rs": "3deae7a77bd4403aace83599e24ea17ba2c78adf18abb720b128ca44e0eaf825",
+      "tee/nitro/src/protocol/supervised_model.rs": "4c5b40f14b65a42458d61c62e2e2c55751a1c10d6bd2b744b33574c971c0633c"
+    }
+  },
+  "worker_check": {
+    "direct_call": "0x52e524",
+    "initializer": "0x52af50",
+    "generate_call": "0x52e5a4",
+    "fp_writers": {
+      "decoded_bytes": 741217,
+      "mxcsr_writer": "0x52af6a",
+      "fmt_fp_x87_writes": 4
+    },
+    "rms_norm_widths": [
+      128,
+      1024
+    ],
+    "selector_instructions": 65,
+    "retirement": {
+      "lifetime_seconds": 300,
+      "clock": "CLOCK_MONOTONIC",
+      "signal": 9,
+      "reboot_command": "LINUX_REBOOT_CMD_POWER_OFF",
+      "rejected_mutations": [
+        "299-second timer",
+        "signal zero",
+        "wrong retry errno",
+        "wrong sleep syscall",
+        "successful parent skips sleep",
+        "returning worker requests poweroff"
+      ]
+    },
+    "rejected_readback_only": true,
+    "rejected_inverted_branch": true
+  },
+  "client": {
+    "bytes": 15021912,
+    "sha256": "18e024e77a37cf0a2ea667ef6155359ec11922c65030f311be05e0bab7ad3f59"
+  },
+  "encoder": {
+    "bytes": 9672472,
+    "sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586"
+  }
+}

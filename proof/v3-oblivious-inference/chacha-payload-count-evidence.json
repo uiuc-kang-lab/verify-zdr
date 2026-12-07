@@ -1,0 +1,75 @@
+{
+  "service": {
+    "regions": 10,
+    "instructions": 565,
+    "literal_operands": 8,
+    "external_calls": 0,
+    "sha256": "926eb519e4918aab47768c5ee2e7410d6b558520e39e2ef763cbc3a8a15c8e03",
+    "detached_open_after_auth_branch": {
+      "mismatch": 89,
+      "match": {
+        "handshake": 169,
+        "request": 4269,
+        "response": 688
+      }
+    }
+  },
+  "client": {
+    "regions": 10,
+    "instructions": 565,
+    "literal_operands": 8,
+    "external_calls": 0,
+    "sha256": "f9550dd6511e341c7745272b60d0467ba2779dbeb10ab2cd2663ff69d57933be",
+    "detached_open_after_auth_branch": {
+      "mismatch": 89,
+      "match": {
+        "handshake": 169,
+        "request": 4269,
+        "response": 688
+      }
+    }
+  },
+  "costs": {
+    "handshake": {
+      "bytes": 0,
+      "stream_wrapper": 43,
+      "full_block_kernel": 31,
+      "last_block_kernel": 0,
+      "user_instructions": 74
+    },
+    "request": {
+      "bytes": 1065,
+      "stream_wrapper": 103,
+      "full_block_kernel": 3615,
+      "last_block_kernel": 456,
+      "user_instructions": 4174
+    },
+    "response": {
+      "bytes": 30,
+      "stream_wrapper": 106,
+      "full_block_kernel": 31,
+      "last_block_kernel": 456,
+      "user_instructions": 593
+    },
+    "auth_key": {
+      "bytes": 32,
+      "stream_wrapper": 78,
+      "full_block_kernel": 31,
+      "last_block_kernel": 456,
+      "user_instructions": 565
+    }
+  },
+  "inputs_sha256": {
+    "v3-oblivious-inference/check_chacha_payload_count.py": "775a45ed23f4325624e7560a6f9fb9ac187aa0ebfd3fceb8050524683318c431",
+    "v3-oblivious-inference/check_poly1305_schedule.py": "78c7ab69126902e3031dd11121b63540879560dd1a27cbc7134364b4e1a6fca5",
+    "v3-oblivious-inference/check_chacha_count.py": "7bdc68da354ecae1dd7f9df863c890b42f511e14e74b11b26249951285f411ab",
+    "v3-oblivious-inference/poly1305-schedule-evidence.json": "cdfe0ff6a3dec033ded3b76dad72d03f5b46ab7eb2dccc6ca1b9d714d945dd68",
+    "padded-x86-nitro/native_chacha.py": "c0cd27df5d88c79769a0442dc6b79c03af5c96da886efb31210a38b7311acaaa",
+    "padded-x86-nitro/native_poly1305.py": "c92ce0d98516e4652dbb22f7d39d91178b33fa886efa28aa7210412e35f80ebf",
+    "padded-x86-nitro/chacha_block.py": "a4fc1b16e68af56eea562e4bb9918422185f893c333d37249a3182c10e122012",
+    "padded-x86-nitro/chacha_bulk.py": "87c85b70fb1f8d038ac7ce96e2d0bed19b94d1c0256078f8e05ccd681b730cf0",
+    "padded-x86-nitro/chacha_payload.py": "221d7bd09345fec2e8cdbc330b9875e665e4ff80306c38eb0d25b229c75cec68",
+    "padded-x86-nitro/entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "padded-x86-nitro/native-chacha-evidence.json": "03eaf8ce624025d696153f2173531b91f39862ed994acc3550fa4dec05aa6c3a"
+  }
+}

@@ -61,7 +61,34 @@ pub open spec fn sequence(weights: Seq<f32>, prompt: Seq<u32>, count: nat) -> Se
     }
 }
 
+pub open spec fn finite_scores(scores:Seq<f32>)->bool {
+    forall|j:int| 0<=j<scores.len() ==> (#[trigger] scores[j].to_bits_spec() & 0x7fff_ffffu32)<0x7f80_0000u32
+}
+
+pub open spec fn finite_choice(weights:Seq<f32>,prompt:Seq<u32>,i:nat)->bool {
+    finite_scores(replay(weights,prompt+sequence(weights,prompt,i)).logits)
+}
+
+pub open spec fn checked_choices(weights:Seq<f32>,prompt:Seq<u32>,count:nat)->bool {
+    forall|i:nat| i<count ==> #[trigger] finite_choice(weights,prompt,i)
+}
+
 pub open spec fn eos(token:u32) -> bool { token == 151643 || token == 151645 }
+
+pub open spec fn bad_choice(weights:Seq<f32>,prompt:Seq<u32>,i:nat)->bool {
+    let prefix=sequence(weights,prompt,i);
+    !finite_choice(weights,prompt,i) && (forall|j:int| 0<=j<i ==> !eos(#[trigger] prefix[j]))
+}
+
+pub open spec fn valid_buffers(prompt:Seq<u32>,limit:int,budget:usize,output_len:nat,logits_len:nat)->bool {
+    &&& 0<prompt.len()<=limit
+    &&& forall|j:int| 0<=j<prompt.len() ==> #[trigger] prompt[j]<VOCAB
+    &&& budget<=output_len && logits_len==VOCAB
+}
+
+pub open spec fn numerical_failure(weights:Seq<f32>,prompt:Seq<u32>,budget:usize)->bool {
+    exists|i:nat| i<budget && #[trigger] bad_choice(weights,prompt,i)
+}
 
 pub open spec fn authorized(weights:Seq<f32>, prompt:Seq<u32>, maximum:usize, capacity:int,
     output:Seq<u32>, completion:Completion) -> bool {
@@ -107,16 +134,21 @@ pub fn clear(words: &mut [u32])
 
 pub fn first_max(scores:&[f32]) -> (result:Result<u32,GenerationError>)
     requires scores.len() == VOCAB,
-    ensures match result { Ok(token) => token < VOCAB && token == choice(scores@), Err(_) => true },
+    ensures match result { Ok(token) => token < VOCAB && token == choice(scores@) && finite_scores(scores@),
+        Err(e) => e==GenerationError::NonFiniteLogit && !finite_scores(scores@) },
 {
     let mut i=0;
     while i < scores.len()
         invariant i <= scores.len(), scores.len()==VOCAB,
+            forall|j:int| 0 <= j < i ==> (#[trigger] scores@[j].to_bits_spec() & 0x7fff_ffffu32)<0x7f80_0000u32,
             forall|j:int| 0 <= j < i ==> !kernels::nan_bits(scores@[j].to_bits_spec()),
         decreases scores.len()-i,
     {
         let bits=scores[i].to_bits();
-        if (bits & 0x7fff_ffffu32) >= 0x7f80_0000u32 { return Err(GenerationError::NonFiniteLogit); }
+        if (bits & 0x7fff_ffffu32) >= 0x7f80_0000u32 {
+            proof {assert(!finite_scores(scores@)) by {assert(scores@[i as int].to_bits_spec()==bits);}}
+            return Err(GenerationError::NonFiniteLogit);
+        }
         i+=1;
     }
     match crate::kernels::argmax(scores) {
@@ -137,8 +169,11 @@ pub fn generate<F: FnMut() -> bool>(decoder:&mut Decoder, prompt:&[u32], output:
         forall|i:int| 0 <= i < final(logits).len() ==> f32_to_bits(#[trigger] final(logits)@[i])==0,
         match result {
             Ok(completion) => authorized(old(decoder).model_weights(),prompt@,options.max_new_tokens,
-                old(decoder).limit(),final(output)@,completion),
-            Err(_) => forall|i:int| 0 <= i < final(output).len() ==> #[trigger] final(output)@[i]==0,
+                old(decoder).limit(),final(output)@,completion)
+                && checked_choices(old(decoder).model_weights(),prompt@,completion.generated as nat),
+            Err(e) => (valid_buffers(prompt@,old(decoder).limit(),options.max_new_tokens,old(output).len() as nat,old(logits).len() as nat) ==> e==GenerationError::NonFiniteLogit)
+                && (forall|i:int| 0 <= i < final(output).len() ==> #[trigger] final(output)@[i]==0)
+                && (e==GenerationError::NonFiniteLogit ==> numerical_failure(old(decoder).model_weights(),prompt@,options.max_new_tokens)),
         },
 {
     proof { reveal(sequence); }
@@ -166,9 +201,11 @@ fn run<F: FnMut()->bool>(decoder:&mut Decoder,prompt:&[u32],output:&mut[u32],log
     ensures final(decoder).valid(),final(decoder).model_weights()==old(decoder).model_weights(),
         final(decoder).limit()==old(decoder).limit(),final(output).len()==old(output).len(),
         final(logits).len()==old(logits).len(),
-        match result { Ok(c) => c.stop_reason == StopReason::Cancelled && c.generated==0
-            || authorized(old(decoder).model_weights(),prompt@,options.max_new_tokens,old(decoder).limit(),final(output)@,c),
-            Err(_) => true },
+        match result { Ok(c) => checked_choices(old(decoder).model_weights(),prompt@,c.generated as nat)
+            && (c.stop_reason == StopReason::Cancelled && c.generated==0
+            || authorized(old(decoder).model_weights(),prompt@,options.max_new_tokens,old(decoder).limit(),final(output)@,c)),
+            Err(e) => (valid_buffers(prompt@,old(decoder).limit(),options.max_new_tokens,old(output).len() as nat,old(logits).len() as nat) ==> e==GenerationError::NonFiniteLogit)
+                && (e==GenerationError::NonFiniteLogit ==> numerical_failure(old(decoder).model_weights(),prompt@,options.max_new_tokens)) },
 {
     let capacity=decoder.capacity();
     if prompt.len()==0 { return Err(GenerationError::EmptyPrompt); }
@@ -220,6 +257,7 @@ fn run<F: FnMut()->bool>(decoder:&mut Decoder,prompt:&[u32],output:&mut[u32],log
             weights==old(decoder).model_weights(),capacity==old(decoder).limit(),old(logits).len()==VOCAB,
             decoder.position()==prompt.len()+generated,logits.len()==VOCAB,
             output.len()==old(output).len(),options.max_new_tokens<=output.len(),
+            checked_choices(weights,prompt@,generated as nat),
             generated<options.max_new_tokens,generated<capacity-prompt.len(),
             output@.take(generated as int)==sequence(weights,prompt@,generated as nat),
             forall|i:int| generated<=i<output.len() ==> #[trigger] output@[i]==0,
@@ -230,8 +268,26 @@ fn run<F: FnMut()->bool>(decoder:&mut Decoder,prompt:&[u32],output:&mut[u32],log
         decreases options.max_new_tokens-generated,
     {
         if cancelled() { return Ok(Completion { generated:0,stop_reason:StopReason::Cancelled }); }
-        let token=match first_max(logits) { Ok(t)=>t,Err(e)=>return Err(e) };
+        let token=match first_max(logits) {
+            Ok(t)=>t,
+            Err(e)=>{
+                proof {
+                    let prefix=sequence(weights,prompt@,generated as nat);
+                    assert forall|j:int| 0<=j<generated implies !eos(#[trigger] prefix[j]) by {
+                        assert(prefix[j]==output@[j]);
+                    }
+                    assert(bad_choice(weights,prompt@,generated as nat));
+                }
+                return Err(e);
+            },
+        };
         let ghost prefix=sequence(weights,prompt@,generated as nat);
+        proof {
+            assert(finite_choice(weights,prompt@,generated as nat));
+            assert forall|i:nat| i<generated+1 implies #[trigger] finite_choice(weights,prompt@,i) by {
+                if i<generated { assert(finite_choice(weights,prompt@,i)); }
+            }
+        }
         output[generated]=token;
         proof {
             reveal(sequence);

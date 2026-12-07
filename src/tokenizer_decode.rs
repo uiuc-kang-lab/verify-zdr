@@ -10,6 +10,13 @@ use super::verified_core::zero_bytes;
 #[cfg(verus_keep_ghost)]
 use super::verified_tables::{token_model, special};
 
+#[cfg(feature = "v3-oblivious")]
+#[path = "tokenizer_reply_utf8.rs"]
+mod reply_utf8;
+#[cfg(feature = "v3-oblivious")]
+#[path = "tokenizer_reply_output.rs"]
+mod reply_output;
+
 verus! {
 
 pub open spec fn written(output: Seq<u8>, bytes: Seq<u8>) -> bool {
@@ -466,6 +473,69 @@ pub fn decode(tokens: &[u32], output: &mut [u8], skip_special: bool)
         },
         Err(e) => { clear_bytes(output); Err(e) },
     }
+}
+
+#[cfg(feature = "v3-oblivious")]
+pub(crate) struct ReplyText {
+    pub(crate) len: usize,
+    pub(crate) status: u32,
+}
+
+#[cfg(feature = "v3-oblivious")]
+impl ReplyText {
+    pub(crate) const INVALID: u32 = 1;
+    pub(crate) const TOO_SMALL: u32 = 2;
+
+    pub(crate) open spec fn result(self) -> Result<usize,TokenizerError> {
+        if self.status == 0 { Ok(self.len) } else if self.status == Self::INVALID {
+            Err(TokenizerError::InvalidToken)
+        } else { Err(TokenizerError::OutputTooSmall) }
+    }
+}
+
+#[cfg(feature = "v3-oblivious")]
+pub fn decode_reply_slots(tokens: &[u32], output: &mut [u8], skip_special: bool)
+    -> (result: Result<usize, TokenizerError>)
+    requires tokens.len() == 2,
+    ensures final(output).len() == old(output).len(),
+        match result {
+            Ok(n) => n <= final(output).len()
+                && decode_model(tokens@, skip_special, old(output).len() as nat)
+                    == Ok(final(output)@.take(n as int))
+                && zero_bytes(final(output)@.skip(n as int)),
+            Err(e) => decode_model(tokens@, skip_special, old(output).len() as nat) == Err(e)
+                && zero_bytes(final(output)@),
+        },
+{
+    let text = prepare_slots(tokens,output,skip_special);
+    if text.status == 0 { Ok(text.len) }
+    else if text.status == ReplyText::INVALID { Err(TokenizerError::InvalidToken) }
+    else { Err(TokenizerError::OutputTooSmall) }
+}
+
+#[cfg(feature = "v3-oblivious")]
+#[inline(never)]
+pub(crate) fn prepare_slots(tokens: &[u32], output: &mut [u8], skip_special: bool)
+    -> (text: ReplyText)
+    requires tokens.len() == 2,
+    ensures final(output).len() == old(output).len(),
+        text.status <= ReplyText::TOO_SMALL, text.status != 0 ==> text.len == 0,
+        match text.result() {
+            Ok(n) => n <= final(output).len()
+                && decode_model(tokens@, skip_special, old(output).len() as nat)
+                    == Ok(final(output)@.take(n as int))
+                && zero_bytes(final(output)@.skip(n as int)),
+            Err(e) => decode_model(tokens@, skip_special, old(output).len() as nat) == Err(e)
+                && zero_bytes(final(output)@),
+        },
+{
+    let mut first = [0u8;128];
+    let mut second = [0u8;128];
+    let lookups = [
+        super::verified_tables::reply_bytes(tokens[0],&mut first,skip_special),
+        super::verified_tables::reply_bytes(tokens[1],&mut second,skip_special),
+    ];
+    reply_output::decode_pair(output,&lookups,Ghost(tokens@),Ghost(skip_special))
 }
 
 impl Default for TextDecoder {

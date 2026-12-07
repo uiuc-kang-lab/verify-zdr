@@ -1,0 +1,73 @@
+{
+  "started_utc": "2026-12-03T22:30:46.001496+00:00",
+  "prompt": "hello",
+  "token_limit": 2,
+  "requested_mib": 4620,
+  "vcpus": 2,
+  "initial_small_hugepages": 0,
+  "test_name": "public local client and non-debug Nitro service",
+  "initial_enclaves": [],
+  "allocated_small_hugepages": 262,
+  "launch": {
+    "EnclaveName": "fv-zdr-local-repeat",
+    "EnclaveID": "i-0db0389bf245d2b27-enc1a23e08129d752a",
+    "ProcessID": 633625,
+    "EnclaveCID": 72,
+    "NumberOfCPUs": 2,
+    "CPUIDs": [
+      1,
+      33
+    ],
+    "MemoryMiB": 4620
+  },
+  "running": [
+    {
+      "EnclaveName": "fv-zdr-local-repeat",
+      "EnclaveID": "i-0db0389bf245d2b27-enc1a23e08129d752a",
+      "ProcessID": 633625,
+      "EnclaveCID": 72,
+      "NumberOfCPUs": 2,
+      "CPUIDs": [
+        1,
+        33
+      ],
+      "MemoryMiB": 4620,
+      "State": "RUNNING",
+      "Flags": "NONE",
+      "Measurements": {
+        "HashAlgorithm": "Sha512_48 { .. }",
+        "PCR0": "ec7e242f7a6806addb2040e28f606cdb7ec95af531c9306adb8d2ef58ac44b7798d91f6d3f37a380088930a2a765d111",
+        "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+        "PCR2": "633488bd3f008e5f0ed7ead7d6e503c8e7f914ac939ac07fa2b291780fe8e45ba57fae37b189ee9f1b796c1bac43f926"
+      }
+    }
+  ],
+  "relay_exit": 0,
+  "answer": "Hello!",
+  "passed": true,
+  "state_after_request": [
+    {
+      "EnclaveName": "fv-zdr-local-repeat",
+      "EnclaveID": "i-0db0389bf245d2b27-enc1a23e08129d752a",
+      "ProcessID": 633625,
+      "EnclaveCID": 72,
+      "NumberOfCPUs": 2,
+      "CPUIDs": [
+        1,
+        33
+      ],
+      "MemoryMiB": 4620,
+      "State": "RUNNING",
+      "Flags": "NONE",
+      "Measurements": {
+        "HashAlgorithm": "Sha512_48 { .. }",
+        "PCR0": "ec7e242f7a6806addb2040e28f606cdb7ec95af531c9306adb8d2ef58ac44b7798d91f6d3f37a380088930a2a765d111",
+        "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+        "PCR2": "633488bd3f008e5f0ed7ead7d6e503c8e7f914ac939ac07fa2b291780fe8e45ba57fae37b189ee9f1b796c1bac43f926"
+      }
+    }
+  ],
+  "remaining_enclaves": [],
+  "final_small_hugepages": 0,
+  "finished_utc": "2026-12-03T22:34:04.980260+00:00"
+}

@@ -1,0 +1,69 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "4c0a9a2b25783c4eb4900a3a4f570b27370f63c7074ca27ddca531802abf6618",
+    "verification_time": 1796347051,
+    "offer_sha256": "9504019a808e758b32010932c3fcae07519322553e119ca7659108889e8ca46a",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "07ec55363ee2eb1069ce1ed7e6088e24d1107d0b780cf1dcda7550634b46477f",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4668,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "e2d1f4f5ccce5a64cbc2604699f7f9560f4a74e803b4fc49120534caca74abdf",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "checkpoint": {
+    "start_ns": 124454296341938,
+    "deadline_ns": 124484296341938,
+    "observed_ns": 124484386767438,
+    "bit": 1
+  },
+  "observer_lateness_ns": 90425500,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23ea0809c149c",
+  "tcp_commitment": "2847084b9a94573e3145b0a524443ea72fbce64dda04f61ef9e2fead2bfca0df",
+  "prearmed": {
+    "timer_fd": 6,
+    "worker_tid": 14,
+    "target_ns": 124484384997917,
+    "offset_ns": 88655979,
+    "received_after_target_ns": 1769521,
+    "cover_transport": {
+      "bit": 1,
+      "supplied_ns": 124484386261936,
+      "cover_response_still_pending_seen_ns": 124495614637405,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "read_seen_by_ns": 124456387245005,
+    "read_seen_before_cutoff_ns": 27909096933
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": ""
+}

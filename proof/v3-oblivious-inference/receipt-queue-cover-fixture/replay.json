@@ -1,0 +1,149 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "170c8fed3c1c16a2ac2e223438ba97b1ada1f4e6bacadd445bf37405bea86e1b",
+    "verification_time": 1796455503,
+    "offer_sha256": "108e205bc38fc596367140bfcb6957c874a356a8eb18f1a390f039b1bd7e7392",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "ff9f772bc8f6caf4e5a15f5e22da288ed56cf6debd61aac6474ecff26ca27936",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4671,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "e45b5c739badb6cf54fe102c8e90364521668cbbbe4a8e67e0e4418eee0ff168",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 20424275,
+    "offer": 1079379910,
+    "request": 2138971178,
+    "response": 183141313624,
+    "receipt": 183142104353
+  },
+  "checkpoint": {
+    "start_ns": 232906321647793,
+    "deadline_ns": 233116321647793,
+    "observed_ns": 233116422207103,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3426356,
+    "enrolled_inode": 3426356
+  },
+  "observer_lateness_ns": 100559310,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a24517575e0a7e",
+  "tcp_commitment": "c7ca6f197b9fd4b1ddf3f3c64db3e566cd6eea0d06b6e8fdad4f52cd6f90bda4",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 233116421647793,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 559310,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 233116324782222,
+      "protected_query_after_cutoff_ns": 3129596,
+      "reply_supply_started_after_cutoff_ns": 3134429,
+      "cover_socket_closed_by_ns": 233089487033625,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ],
+      "ticket_fd": 3
+    },
+    "timer_waiting_before_cutoff_ns": 207906877012,
+    "dispatcher_waiting_before_cutoff_ns": 207906877012,
+    "read_seen_before_cutoff_ns": 207906877012
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "e45b5c739badb6cf54fe102c8e90364521668cbbbe4a8e67e0e4418eee0ff168",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197293795506,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207849123499,
+    "startup_wake_after_request_ns": 171384,
+    "decoder_started_after_response_read_entry_ns": 11811217,
+    "request_signal_after_send_ns": 13788,
+    "decoder_started_after_request_ns": 11905323,
+    "request_to_response_read_ns": 94106,
+    "client_success_seen_before_private_send_return_ns": 50266
+  },
+  "ticket_endpoint": {
+    "inherited_stream_inode": 6574901,
+    "ticket_peer_inode": 6574900,
+    "notification_receiver_inode": 6574897
+  },
+  "ticket_writes": {
+    "coordinator_tid": 12,
+    "ticket_fd": 3,
+    "recorded_client_writes": 1
+  },
+  "dispatcher_sends": {
+    "tasks": 3,
+    "sendto_calls": 9,
+    "sole_candidate_tid": 17
+  },
+  "dispatch_enqueue": {
+    "dispatcher_tid": 17,
+    "receiver": [
+      9,
+      6574897
+    ],
+    "queued_bytes": 1
+  },
+  "receipt_queue": {
+    "receiver": [
+      9,
+      6574897
+    ],
+    "queue_insertions": 1,
+    "matching_insertions": 1
+  },
+  "ticket_stream": {
+    "observed_before_dispatch_target": true,
+    "target_minus_receipt_ns": 97823344
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 233116422207103
+      }
+    ]
+  }
+}

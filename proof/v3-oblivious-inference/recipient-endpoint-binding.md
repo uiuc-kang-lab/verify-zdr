@@ -1,0 +1,37 @@
+# Recipient slot authorization
+
+The recipient can authorize a single 4,480-byte request from an enrolled origin over the Noise NK connection it just established. The origin first verifies the recipient's attested fresh key, challenge and deployment policy. It encrypts the local slots in request zero, then obtains Nitro evidence over a digest of the sender deployment, transaction epoch, challenge, complete recipient offer, both handshake flights and the exact 4,505-byte ciphertext. The recipient independently recomputes the statement and checks the sender's signed measurement and report data before it opens the packet or calls its slot consumer. On success the receiver encrypts a fixed one-byte acknowledgment. [Endpoint](../../tee/nitro/src/recipient.rs) · [Native tests](../../tee/nitro/tests/recipient.rs)
+
+The Verus module proves the preimage encoding distinguishes all valid transcript tuples. Its authorization adapter retains the original verified document. For a supplied issuance log, it derives one of three outcomes: an issuance matching every field, two observed distinct preimages sharing a SHA-256 digest, or absence of a qualifying issuance. Completeness of the issuance log is an external premise. The adapters invoke the checked client request constructor, recipient handshake and one-use receive operation. With matching directional keys and successful primitive decryption of the produced packet, the recovered body equals the original slots byte for byte. The checked NK peer correspondence and primitive assumptions remain in scope. [Proof](recipient_endpoint_binding.rs) · [NK peer correspondence](peer_response_keys.rs)
+
+The source replay checks the order of the native authorization calls and compares the native framing with an independent digest vector. Verus checks the model adapters against the exported transport and attestation contracts. These checks do not cover arbitrary additional native effects, machine code, host timing, physical isolation or the contents of a slot consumer. The native admission callback and its callers must be enrolled separately. The measured issuer waits for the accepted consumer to exit before attesting the verifier challenge and transaction identifier. The normal-return path in the enrolled executable is checked below.
+
+## Custody
+
+Keeping plaintext from the relay requires a protected slot producer, a protected endpoint consumer and confinement of all intermediate buffers, descriptors and outputs. An observer that reads the raw historical v8 host pipe already holds the slots. Attesting its later encryption cannot recover that confidentiality. A deployment that moves both owners into a protected guest can use guest-private descriptors and an epoch generated during trusted initialization. Separate guest deployments need an authenticated mechanism to agree on the same epoch. Nitro isolation, fresh guest randomness, AWS signing roots, cryptographic implementations, and accepted image behavior remain deployment dependencies.
+
+A PCR/deployment pin identifies an allowed software image. Anyone able to launch that image can start another instance. A fresh attested channel key selects the connection and an independently agreed transaction identifies the operation. Binding the recipient to a particular external principal additionally needs a credential controlled by that principal or independently authenticated enrollment. Completion status, absence and timing remain observable. The protocol commits to randomized ciphertext instead of publishing a digest of potentially guessable slots.
+
+## Replay
+
+From the repository root, run the source and synthetic-vector checks with the first command. The second also verifies the module and checks that changing the request identifier or removing ciphertext from the statement breaks verification. Use the pinned Verus and the boundary export directory produced by the application proof.
+
+```sh
+python3 proof/v3-oblivious-inference/check_recipient_endpoint_binding.py
+python3 proof/v3-oblivious-inference/check_recipient_endpoint_binding.py \
+  --verus "$VERUS" --exports "$BOUNDARY_EXPORTS"
+```
+
+## Measured completion endpoint
+
+The qualification image runs a one-shot listener on vsock port 5120. A verifier supplies 32 fresh challenge bytes followed by a public fixture selector. Selector 0 runs the enrolled arithmetic prompt and selector 1 runs the enrolled overlength input. The client validates the independent Qwen guest's Nitro offer against its packaged service policy. Its loopback bridge uses parent vsock port 5110 for transport to the service. Both the addressed gate and the four physical reads run inside the origin guest. [Origin](../../tee/nitro/src/bin/recipient_origin.rs) · [Pipeline](../../tee/nitro/src/bin/recipient_origin/pipeline.rs)
+
+The origin starts its recipient child on an anonymous socketpair and supplies a fresh NSM-generated epoch through that connection. The recipient creates its own channel key. The roles authenticate the encrypted slot transfer against their measured executable, role identities and epoch. The recipient checks the slot layout and the enrolled fixture answer. The origin waits for the authenticated acknowledgment and the successful exit of that child. Only then does it return a big-endian 32-bit length, the signed NSM completion document and EOF. The public transaction digest covers the fixture selector. The v1 report signs a digest of the verifier challenge and transaction digest. The v2 report also binds the service challenge, big-endian offer length and all bytes of the offer forwarded through the guest to the client. Verus proves that substituting a different challenge, selector or service transcript while preserving the v2 signed digest yields distinct inputs with the same SHA-256 result at one of the three hashing steps. The source replay checks the field order at the issuer and verifier. Freshness still requires a verifier-chosen challenge and an independently trusted verification time.
+
+The following replay takes the **extracted origin executable** as its argument. It pins the full ELF digest, resolves direct calls and ELF relocations, and checks reachability from the entry to the signing call. Each success edge for slot acquisition, authenticated send, and recipient exit dominates that call. Each corresponding error edge has no path to it. The child exit check reaches its success block only through a successful wait and a zero exit status. After the authenticated send returns, both result paths execute one counter initialization and 896 iterations of an eight-instruction loop to overwrite 4,480 guest-stack bytes. The machine code uses intermediate stack copies. Complete physical erasure of every copy is outside this custody claim. The ordering check covers ordinary intra-procedural machine control flow under the called routines' return contracts. It assumes faithful guest process, loader and syscall behavior. [Machine-code replay](check_recipient_completion_order.py)
+
+```sh
+python3 proof/v3-oblivious-inference/check_recipient_completion_order.py "$ORIGIN_ELF"
+```
+
+These public fixtures qualify the project-owned endpoint. The interface exposes completion, failure, and their timing. It has no parameter for choosing an expected private answer. Arbitrary application prompts and an independently owned external recipient require their own enrollment and observation model.

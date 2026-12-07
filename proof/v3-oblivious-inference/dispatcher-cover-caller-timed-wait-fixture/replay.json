@@ -1,0 +1,129 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "02d1d33a7e2d3e68444a1d1229d4141f7c9dc2480f4a3609792974ae10d3c28c",
+    "verification_time": 1796461284,
+    "offer_sha256": "3f761dc8379a90b96426e424d9e5c4b234655326285e778007b24581c62fc9e4",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "31c9a61cc6b664a2ec53e71135d23895e62103e23c190bc8b59f0532ced9122f",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "71ff40435938b09c1ad424c1cb2b9ecaf88104c8577bf19ac102aea23821fe55",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 20570311,
+    "offer": 1080999249,
+    "request": 2141792905,
+    "response": 183144394623,
+    "receipt": 183145136670
+  },
+  "checkpoint": {
+    "start_ns": 238686480299342,
+    "deadline_ns": 238896480299342,
+    "observed_ns": 238896582073066,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3532221,
+    "enrolled_inode": 3532221,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "publication_ns": [
+      238896582643195,
+      238896582651025
+    ]
+  },
+  "observer_lateness_ns": 101773724,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a2456f8a434ac2",
+  "tcp_commitment": "3dd59674311632578f4f244a23ad2299c73d417d264b54016e4d2b78ed88bfe6",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 238896580299342,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1773724,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 238896482586904,
+      "protected_query_after_cutoff_ns": 2282318,
+      "reply_supply_started_after_cutoff_ns": 2287562,
+      "cover_socket_closed_by_ns": 238869657363003,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ],
+      "ticket_fd": 3
+    },
+    "timer_waiting_before_cutoff_ns": 207902635819,
+    "dispatcher_waiting_before_cutoff_ns": 207902635819,
+    "read_seen_before_cutoff_ns": 207902635819
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "71ff40435938b09c1ad424c1cb2b9ecaf88104c8577bf19ac102aea23821fe55",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197330923761,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207845703184,
+    "startup_wake_after_request_ns": 195817,
+    "decoder_started_after_response_read_entry_ns": 12407464,
+    "request_signal_after_send_ns": 15659,
+    "decoder_started_after_request_ns": 12503911,
+    "request_to_response_read_ns": 96447,
+    "client_success_seen_before_private_send_return_ns": 67721
+  },
+  "ticket_endpoint": {
+    "inherited_stream_inode": 6799660,
+    "ticket_peer_inode": 6799659,
+    "notification_receiver_inode": 6799656
+  },
+  "ticket_stream": {
+    "observed_before_dispatch_target": true,
+    "target_minus_receipt_ns": 97960846
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 238896582073066
+      }
+    ]
+  }
+}

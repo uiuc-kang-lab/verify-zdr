@@ -1,0 +1,134 @@
+{
+  "publication_poll_ns": 2000000,
+  "receipt_relative_installation_ns": {
+    "genuine": [
+      209717,
+      220976
+    ],
+    "cover": [
+      1236012,
+      1243894
+    ]
+  },
+  "publication_delay_ns": 2000000,
+  "receipt_relative_publication": {
+    "genuine_ns": [
+      2000000,
+      2000000
+    ],
+    "cover_ns": [
+      2000000,
+      2000000
+    ],
+    "possible_presence_difference_ns": [],
+    "certain_presence_difference_ns": []
+  },
+  "publication_timer": {
+    "genuine": {
+      "target_ns": 239350840505610,
+      "interruptions": 0
+    },
+    "cover": {
+      "target_ns": 239578594511505,
+      "interruptions": 0,
+      "later_completed_targets_ns": [
+        239578595695756
+      ]
+    }
+  },
+  "exclusive_notification_channel": {
+    "genuine": {
+      "ownership": "assumed_from_enrollment_through_teardown",
+      "conditional_receipt_origin": "enrolled_dispatcher"
+    },
+    "cover": {
+      "ownership": "assumed_from_enrollment_through_teardown",
+      "conditional_receipt_origin": "enrolled_dispatcher"
+    }
+  },
+  "notification_receipt_time_profile": {
+    "genuine": {
+      "additional_releases": [
+        {
+          "event": "notification_received",
+          "observed_ns": 239350838505610
+        }
+      ]
+    },
+    "cover": {
+      "additional_releases": [
+        {
+          "event": "notification_received",
+          "observed_ns": 239578592511505
+        }
+      ]
+    }
+  },
+  "matched_addressed_private_answer": "\u041f\u0440\u0438\u0432",
+  "dispatcher_waiting_before_cutoff_ns": [
+    208156799570,
+    208155284402
+  ],
+  "cover_minus_genuine_send_entry_interval_ns": [
+    -612818,
+    1769882
+  ],
+  "notification_timing": {
+    "target_after_cutoff_ns": [
+      100000000,
+      100000000
+    ],
+    "observed_after_target_ns": [
+      612818,
+      1769882
+    ],
+    "cover_minus_genuine_target_offset_ns": 0,
+    "cover_minus_genuine_post_target_ns": 1157064
+  },
+  "response_byte_upper_bound_at_cutoff": [
+    50,
+    50
+  ],
+  "public_clock_send_returns_ns": [
+    {
+      "challenge": 15441479,
+      "offer": 828072174,
+      "request": 1892783626,
+      "response": 182896706984,
+      "receipt": 182897369359
+    },
+    {
+      "challenge": 21425593,
+      "offer": 828912950,
+      "request": 1890114024,
+      "response": 182891633685,
+      "receipt": 182892425638
+    }
+  ],
+  "checkpoint_bits": [
+    1,
+    1
+  ],
+  "cutoff_after_start_ns": 210000000000,
+  "real_public_fixture_bytes": 13,
+  "simulator_cover_bytes": 5,
+  "post_offer_widths": {
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "real_offer_bytes": 4670,
+  "cover_offer_bytes": 4669,
+  "forwarding_calls": [
+    22,
+    22
+  ],
+  "equal_forwarding_demands_and_counts": false,
+  "equal_post_offer_forwarding_returns": true,
+  "notification_after_cutoff_ns": [
+    100612818,
+    101769882
+  ]
+}

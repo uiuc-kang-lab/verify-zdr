@@ -1,0 +1,85 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "40cd8d82b414d96e78c9ff5b9187c41f292cc415426ee452c9f50bc5abef84a7",
+    "verification_time": 1796326408,
+    "offer_sha256": "99633920b20363ea55594fc8d1af542f08feee74faeece6061790dcbd6ec0acd",
+    "policy_sha256": "8a9f309b85ddf072493154832bde06cf4933d2c086ff71fcc1b0f13a6d0d144f",
+    "responder_key": "5810108b1244ac7d49633cac0619f7499eb7328e1ad39de2ecd737c25133661d",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "private_client_output_on_fixture": "Hello!",
+  "receipt_sha256_of_response": "90fae5392769fe2902293906e73d7443a09cd756cfd4acae75bb5f1baa35dacb",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "stdout_capacity_at_socket_eof": 65536,
+  "socket_eof_before_stdout_drain": true,
+  "tcp_commitment": "cb13ebba2eaf536553799b3bc0e526c57ba9e921e86b572f90a924d6eea073f1",
+  "local_receipt_cursor_at_peer_returns": [
+    {
+      "operation": "response forwarded",
+      "peer_receipt_bytes": 0,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 4,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "forwarding write",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "orderly EOF",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Complete",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 36,
+      "max_client_send_return_bytes": 36
+    }
+  ],
+  "second_forward_to_first_request_read_return_ns": 1000543102,
+  "client_request_release": {
+    "final_second_flight_send_start_ns": 1072994788,
+    "release_return_bracket_ns": [
+      2072994788,
+      2073560839
+    ],
+    "combined_excess_ns": 566051
+  },
+  "request_forward_to_first_response_read_return_ns": 179997782946,
+  "request_send_start_to_response_read_return_ns": 179997805413,
+  "min_guest_minus_host_elapsed_ns_on_armed_path": 2194587
+}

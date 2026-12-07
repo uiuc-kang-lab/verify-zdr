@@ -403,26 +403,46 @@ impl<'a> Weights<'a> {
 }
 
 #[cfg(feature = "oblivious-embeddings")]
+verus! {
 impl<'a> Weights<'a> {
-    /// Select one embedding row. The scan feature gives a fixed source-level
-    /// traversal for valid tokens, not a compiler or hardware timing guarantee.
-    pub(crate) fn embedding(self, token: usize, output: &mut [f32]) {
+    /// Bridge the verified fixed-scan implementation to the decoder's exact
+    /// embedding-row contract in each supported weight representation.
+    pub(crate) fn embedding(self, token: usize, output: &mut [f32])
+        requires old(output).len() > 0,
+            self.count() % (old(output).len() as nat) == 0,
+            (token as int + 1) * old(output).len() <= self.count(),
+        ensures final(output).len() == old(output).len(),
+            final(output)@ == self.values().subrange(token as int * old(output).len(),
+                (token as int + 1) * old(output).len()),
+            canonical_seq(final(output)@) == canonical_seq(self.values().subrange(
+                token as int * old(output).len(), (token as int + 1) * old(output).len())),
+    {
+        let table = match self {
+            Self::Native(w) => crate::embedding::Table::Native(w),
+            Self::LittleEndian(w) => crate::embedding::Table::LittleEndian(w),
+            Self::BFloat16(w) => crate::embedding::Table::BFloat16(w),
+        };
         let width = output.len();
-        assert!(width > 0 && self.len() % width == 0);
-        assert!(token < self.len() / width);
-        #[cfg(not(feature = "oblivious-embeddings"))]
-        self.slice(token * width, (token + 1) * width)
-            .copy_to(output);
-        #[cfg(feature = "oblivious-embeddings")]
-        {
-            let table = match self {
-                Self::Native(w) => crate::embedding::Table::Native(w),
-                Self::LittleEndian(w) => crate::embedding::Table::LittleEndian(w),
-                Self::BFloat16(w) => crate::embedding::Table::BFloat16(w),
-            };
-            crate::embedding::scan(&table, token, output);
+        proof {
+            let start = token as int * width;
+            let end = (token as int + 1) * width;
+            assert(start >= 0 && start + width == end) by(nonlinear_arith)
+                requires token >= 0, width > 0, start == token as int * width,
+                    end == (token as int + 1) * width;
+            lemma_div_is_ordered(end, self.count() as int, width as int);
+            lemma_div_by_multiple(token as int + 1, width as int);
         }
+        crate::embedding::scan(&table, token, output);
+        assert forall|j:int| 0 <= j < width implies
+            #[trigger] output@[j] == self.value(token as int * width + j) by {
+            let k = token as int * width + j;
+            assert(representation(output@[j]) == table.word(k));
+            assert(table.word(k) == self.word(k));
+            assert(exists|v:f32| #[trigger] representation(v) == self.word(k));
+        }
+        assert(output@ =~= self.values().subrange(token as int*width,(token as int+1)*width));
     }
+}
 }
 
 #[cfg(test)]

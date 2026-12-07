@@ -74,7 +74,7 @@ def connect_guest(cid, deadline):
             time.sleep(min(observer._remaining(deadline), 0.25))
 
 
-def forward(peer, guest, deadline, policy, capture, report):
+def forward(peer, guest, deadline, policy, capture, report, *, request_forwarded=None):
     frames = []
     for index, (name, bounds) in enumerate(zip(padded.NAMES, padded.WIDTHS)):
         source, dest = (peer, guest) if index % 2 == 0 else (guest, peer)
@@ -101,6 +101,8 @@ def forward(peer, guest, deadline, policy, capture, report):
         report['stage'] = 'forward_' + name
         dest.settimeout(observer._remaining(deadline))
         dest.sendall(header + body)
+        if name == "request" and request_forwarded is not None:
+            request_forwarded()
     report['receipt_matches_observed_response'] = True
 
 

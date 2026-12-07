@@ -1,0 +1,488 @@
+{
+  "attempts": {
+    "attempts": 2,
+    "failed_launcher_or_lifecycle_qualifications": 0,
+    "failed_evidence_checks": 0,
+    "failed_strict_lifecycle_qualifications": 0,
+    "results": [
+      {
+        "task_count": 73,
+        "terminal_cont_esrch": [],
+        "root_wait_status": 0,
+        "nonzero_wait_statuses": 0,
+        "strict_status_qualified": true,
+        "differences": [],
+        "counted_user_instructions": 95571381704
+      },
+      {
+        "task_count": 73,
+        "terminal_cont_esrch": [],
+        "root_wait_status": 0,
+        "nonzero_wait_statuses": 0,
+        "strict_status_qualified": true,
+        "differences": [],
+        "counted_user_instructions": 95568697508
+      }
+    ]
+  },
+  "qualified": 2,
+  "failed": 0,
+  "trials": [
+    {
+      "id": "01",
+      "public_fixture_draw_preparation": "loaded-before-provision-v1",
+      "public_fixture": "refused",
+      "signed_action": {
+        "ingress_wire_sha256": "1a1a587bbddcf212180619c5f9f3a49fc25a0b808656751697541bc9f1746359",
+        "public_synthetic_fixture": "refused",
+        "public_input_sha256": "d9c11a8a56bfc4b59a6f2fb59481a0691d8b0006296b9d5a4a889ed5d727ffe9",
+        "origin_module": "i-0db0389bf245d2b27-enc01a2526658c95a38",
+        "service_module": "i-0db0389bf245d2b27-enc01a252661cec5369",
+        "origin_approval": {
+          "challenge": "195c67ab7aee7ae87872048421c24b487e583e2650254a6a0a1a21a3dbc5738c",
+          "offer_sha256": "117a866d57a2b395dada584d111a3f2cc0d2697bc54cf1e57a2c3589335e9567",
+          "responder_key": "b9be05a976652b34fb757a00604f797dcf53cba33dec1267c418cff7f443002a"
+        },
+        "service_approval": {
+          "version": 1,
+          "challenge": "ad72327db3298a2e3d64f80f8a2680a5f4129f1ff0828306266330cd41a534df",
+          "verification_time": 1796678771,
+          "offer_sha256": "c097d423094e52d2e54487f9fe7691cb0e2cd718818ff5cefe6ea7be25924f06",
+          "policy_sha256": "2c568f8a135b97a01b1b64a39f5b814f1ca41ae5154b219b281226ae2c6b7a92",
+          "responder_key": "bea6088fee971c0341243c4b5210f1d9e010633ca9da03fc0053378bf4697e6f",
+          "max_request_bytes": 1052,
+          "max_response_bytes": 16
+        },
+        "origin_image_sha256": "77f71e0eb4bd08a55c3d7467476d745b1d60bb74f1b4021662f9ebf5b1b1b52e",
+        "service_image_sha256": "952110d02470a1b9e25cb4c96dbac69dd99c93749e7dbd2027039df733d7fac4",
+        "caller_observed_success": true,
+        "request_ciphertext_sha256": "f1d14a6c8769e042ebd8a2870ae2d59682708ef7c7078fe21e91304c3f93b3e0",
+        "response_ciphertext_sha256": "8f0ccf718205309b3cbaacde2e96f6390862d727b865cefa28c858f6f1aa0aae",
+        "completion": {
+          "challenge": "79841de8b9466041134716e1788f7d2c393c4e98202ab80944b9f6dd9ca62df7",
+          "epoch": "2c9931e10d73f171962766273ed1c1f10a88073b3d6df56375fa9b75aee6fd0f",
+          "signed_module_id": "i-0db0389bf245d2b27-enc01a2526658c95a38",
+          "signed_timestamp_ms": 1796678982014,
+          "verification_time": 1796678982
+        },
+        "service_transcript_sha256": "00095de564b976ca08aee61f4311238452942be91f3bf3f3e1218b91c0019498",
+        "public_evidence_sha256": "3b24a9067ee87ffd920840ed7528b919f80f93a043bad15943c4450b6a286bdc"
+      },
+      "ingress": {
+        "flights": [
+          {
+            "side": "caller",
+            "flight": "origin-challenge",
+            "wire_bytes": 36
+          },
+          {
+            "side": "guest",
+            "flight": "origin-offer",
+            "wire_bytes": 4673
+          },
+          {
+            "side": "caller",
+            "flight": "first",
+            "wire_bytes": 52
+          },
+          {
+            "side": "guest",
+            "flight": "second",
+            "wire_bytes": 52
+          },
+          {
+            "side": "caller",
+            "flight": "request",
+            "wire_bytes": 158
+          },
+          {
+            "side": "guest",
+            "flight": "response",
+            "wire_bytes": 16449
+          },
+          {
+            "side": "caller",
+            "flight": "receipt",
+            "wire_bytes": 36
+          }
+        ],
+        "successful_native_polls": 42912,
+        "successful_native_recv": 21456,
+        "successful_native_send": 21456,
+        "successful_final_eof_recv": 2,
+        "native_sha256": "ad5a554bae9b45bca92fd8f7f88a6dce6a7550eac15b56c5864bee050e883c3d",
+        "native_invocations": 23,
+        "helper_instructions": 858930,
+        "helper_at_signed_receipt_given_order": [
+          199306,
+          199357
+        ]
+      },
+      "service_helper": {
+        "service_offer_bytes": 4669,
+        "successful_helper_invocations": 21,
+        "helper_bytes": 11968,
+        "helper_instructions": 239990,
+        "other_proxy_instructions": [
+          993814,
+          993814
+        ]
+      },
+      "late_opening": {
+        "marker_birth": 41,
+        "public_flights_sha256": "9d507ffcedc6d0eb8df5268a877e08197cb2a6c68254f6c8f0e10946f421c66b",
+        "launcher_before_opening": [
+          95493572662,
+          95493572662
+        ],
+        "detached_before_opening": [
+          53315630,
+          53315630
+        ],
+        "covered_before_opening": [
+          95546888292,
+          95546888292
+        ],
+        "launcher_opening_to_receipt": [
+          568421,
+          1976582
+        ],
+        "detached_opening_to_receipt": [
+          9347,
+          9347
+        ],
+        "covered_opening_to_receipt": [
+          577768,
+          1985929
+        ],
+        "covered_at_later_markers": {
+          "before_request_tid": {
+            "launcher": [
+              345561,
+              345561
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              354908,
+              354908
+            ]
+          },
+          "before_last_request_byte_tid": {
+            "launcher": [
+              568421,
+              568421
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              577768,
+              577768
+            ]
+          },
+          "response_first_byte_tid": {
+            "launcher": [
+              1976582,
+              1976582
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              1985929,
+              1985929
+            ]
+          },
+          "response_received_tid": {
+            "launcher": [
+              2607340,
+              2607340
+            ],
+            "detached": [
+              9347,
+              58879011
+            ],
+            "covered": [
+              2616687,
+              61486351
+            ]
+          }
+        },
+        "launcher_opening_to_exit": [
+          77809042,
+          77809042
+        ],
+        "detached_opening_to_exit": [
+          58879011,
+          58879011
+        ],
+        "covered_opening_to_exit": [
+          136688053,
+          136688053
+        ],
+        "native_outer_before_opening": 192880,
+        "native_outer_opening_to_receipt_given_order": [
+          6426,
+          6477
+        ],
+        "native_outer_opening_to_complete_given_order": 666050,
+        "launcher_outside_native_outer_opening_to_receipt": [
+          561944,
+          1970156
+        ]
+      },
+      "prepared_fixture_selector": {
+        "image_sha256": "2b1708c636556efbd11f8fb662e80bd8962891cde2a7a837b3b95de1eb8d20cf",
+        "instructions": 876,
+        "launcher_outside_selector_and_native_outer_at_receipt": [
+          561068,
+          1969280
+        ]
+      },
+      "qualification": "passed"
+    },
+    {
+      "id": "02",
+      "public_fixture_draw_preparation": "loaded-before-provision-v1",
+      "public_fixture": "admitted",
+      "signed_action": {
+        "ingress_wire_sha256": "65a1356d0e8840fe8ec8acc5f1ab7fd350060c936808772d28bdece5bb2c0c4f",
+        "public_synthetic_fixture": "admitted",
+        "public_input_sha256": "35b9dbe13afbaaf934b6d37f52c7b9069fe45640d95c62352bbb007def84e8c4",
+        "origin_module": "i-0db0389bf245d2b27-enc01a25269e56c4fa0",
+        "service_module": "i-0db0389bf245d2b27-enc01a25269aa2b7bc8",
+        "origin_approval": {
+          "challenge": "78921feb7f65500ee1491a65d2979c8b44170cc4bd2006a173c18eb779684101",
+          "offer_sha256": "9844710b83fc3f2a1c572f6517d456be87f9b5618cfe1e2a3e0a90e761a4063d",
+          "responder_key": "4d90de2343ebe07728a97772aac48f162cf719b0674afa13d937cf88ed64200b"
+        },
+        "service_approval": {
+          "version": 1,
+          "challenge": "4114b56d72757a0bb9929a3508776f16e08045e30c9abc348922e10ca2a43731",
+          "verification_time": 1796679003,
+          "offer_sha256": "c53cfa4f9e1c35f3b93e0acef97b29db19fcabac13811bcd95dc7967df678786",
+          "policy_sha256": "2c568f8a135b97a01b1b64a39f5b814f1ca41ae5154b219b281226ae2c6b7a92",
+          "responder_key": "86791e9a108113de13390f6114588224f0044a7aba6c25e99da1947353a3dc79",
+          "max_request_bytes": 1052,
+          "max_response_bytes": 16
+        },
+        "origin_image_sha256": "77f71e0eb4bd08a55c3d7467476d745b1d60bb74f1b4021662f9ebf5b1b1b52e",
+        "service_image_sha256": "952110d02470a1b9e25cb4c96dbac69dd99c93749e7dbd2027039df733d7fac4",
+        "caller_observed_success": true,
+        "request_ciphertext_sha256": "650d0c328f72213c61073565866d09e576dc37138170aa1047bce186b969fa40",
+        "response_ciphertext_sha256": "c17123237e2ecd8272193b0fc24bc90f28349ad8637271740a32deb9bb6a9265",
+        "completion": {
+          "challenge": "581eee9bc483efcda66c6db5c4a87d0d468003b26f79af6e5f8cc4109aee2076",
+          "epoch": "317321e72f541ef266db4b885f5cccf23358bfabbef50c135fc5183b40366148",
+          "signed_module_id": "i-0db0389bf245d2b27-enc01a25269e56c4fa0",
+          "signed_timestamp_ms": 1796679214632,
+          "verification_time": 1796679214
+        },
+        "service_transcript_sha256": "8cca58f2713d78bac4f996805e930f5072e919d6744e7173bb15443939a5a3c1",
+        "public_evidence_sha256": "6c81304c8edda600e545c0f480bb4d7454b79f283f9b2cc0b9a8e5aa4b08274d"
+      },
+      "ingress": {
+        "flights": [
+          {
+            "side": "caller",
+            "flight": "origin-challenge",
+            "wire_bytes": 36
+          },
+          {
+            "side": "guest",
+            "flight": "origin-offer",
+            "wire_bytes": 4674
+          },
+          {
+            "side": "caller",
+            "flight": "first",
+            "wire_bytes": 52
+          },
+          {
+            "side": "guest",
+            "flight": "second",
+            "wire_bytes": 52
+          },
+          {
+            "side": "caller",
+            "flight": "request",
+            "wire_bytes": 158
+          },
+          {
+            "side": "guest",
+            "flight": "response",
+            "wire_bytes": 16449
+          },
+          {
+            "side": "caller",
+            "flight": "receipt",
+            "wire_bytes": 36
+          }
+        ],
+        "successful_native_polls": 42914,
+        "successful_native_recv": 21457,
+        "successful_native_send": 21457,
+        "successful_final_eof_recv": 2,
+        "native_sha256": "ad5a554bae9b45bca92fd8f7f88a6dce6a7550eac15b56c5864bee050e883c3d",
+        "native_invocations": 23,
+        "helper_instructions": 858970,
+        "helper_at_signed_receipt_given_order": [
+          199346,
+          199397
+        ]
+      },
+      "service_helper": {
+        "service_offer_bytes": 4669,
+        "successful_helper_invocations": 21,
+        "helper_bytes": 11968,
+        "helper_instructions": 239990,
+        "other_proxy_instructions": [
+          1114179,
+          1114179
+        ]
+      },
+      "late_opening": {
+        "marker_birth": 41,
+        "public_flights_sha256": "b38cbb3111e3e2f5f6913931546699e04aba523e6df30c3a73b9f1a37590c209",
+        "launcher_before_opening": [
+          95491859657,
+          95491859657
+        ],
+        "detached_before_opening": [
+          53356241,
+          53356241
+        ],
+        "covered_before_opening": [
+          95545215898,
+          95545215898
+        ],
+        "launcher_opening_to_receipt": [
+          570757,
+          2099367
+        ],
+        "detached_opening_to_receipt": [
+          9347,
+          9347
+        ],
+        "covered_opening_to_receipt": [
+          580104,
+          2108714
+        ],
+        "covered_at_later_markers": {
+          "before_request_tid": {
+            "launcher": [
+              346922,
+              346922
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              356269,
+              356269
+            ]
+          },
+          "before_last_request_byte_tid": {
+            "launcher": [
+              570757,
+              570757
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              580104,
+              580104
+            ]
+          },
+          "response_first_byte_tid": {
+            "launcher": [
+              2099367,
+              2099367
+            ],
+            "detached": [
+              9347,
+              9347
+            ],
+            "covered": [
+              2108714,
+              2108714
+            ]
+          },
+          "response_received_tid": {
+            "launcher": [
+              2729924,
+              2729924
+            ],
+            "detached": [
+              9347,
+              58953881
+            ],
+            "covered": [
+              2739271,
+              61683805
+            ]
+          }
+        },
+        "launcher_opening_to_exit": [
+          76837851,
+          76837851
+        ],
+        "detached_opening_to_exit": [
+          58953881,
+          58953881
+        ],
+        "covered_opening_to_exit": [
+          135791732,
+          135791732
+        ],
+        "native_outer_before_opening": 192920,
+        "native_outer_opening_to_receipt_given_order": [
+          6426,
+          6477
+        ],
+        "native_outer_opening_to_complete_given_order": 666050,
+        "launcher_outside_native_outer_opening_to_receipt": [
+          564280,
+          2092941
+        ]
+      },
+      "prepared_fixture_selector": {
+        "image_sha256": "2b1708c636556efbd11f8fb662e80bd8962891cde2a7a837b3b95de1eb8d20cf",
+        "instructions": 876,
+        "launcher_outside_selector_and_native_outer_at_receipt": [
+          563404,
+          2092065
+        ]
+      },
+      "qualification": "passed"
+    }
+  ],
+  "enrolled_caller_order": {
+    "caller_sha256": "9df25bb34d78ce4ce85ad4799a8b19dbe626c2b46f787191c32bf736ff9e4af9",
+    "reserve_call_pc": 1637308,
+    "allocation_call_sites": [
+      1647601,
+      1647625,
+      1647659,
+      1647688
+    ],
+    "allocation_bytes_for_0xf000_limit": [
+      138,
+      154,
+      61466,
+      61450
+    ],
+    "ready_call_pc": 1637379,
+    "stdin_read_pc": 1637407,
+    "submit_call_pc": 1637594,
+    "request_effect_call_pc": 1631820
+  }
+}

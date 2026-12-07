@@ -1,0 +1,95 @@
+{
+  "client_sha256": "2a88e4cf67c5fdb25ff60476142e6387f8ef185eccd3e9e295c9d05c256893b2",
+  "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "token_limit": 2,
+  "stage": "forward_receipt",
+  "offer_observed_at": 1796450638,
+  "first_flight_observed_at": 1796450638,
+  "receipt_matches_observed_response": true,
+  "private_output_reads": [
+    {
+      "poll_mask": 1,
+      "select_start_ns": 228223946950562,
+      "start_ns": 228251551811646,
+      "end_ns": 228251554159347,
+      "demand": 1,
+      "data": "d0",
+      "count_start_ns": 228223946904203,
+      "queued_before_wait": 0
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 228251554223682,
+      "start_ns": 228251554262292,
+      "end_ns": 228251554301698,
+      "demand": 3,
+      "data": "9fd180",
+      "count_start_ns": 228251554173121,
+      "queued_before_wait": 7
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 228251554336362,
+      "start_ns": 228251554366709,
+      "end_ns": 228251554405009,
+      "demand": 1024,
+      "data": "d0b8d0b2",
+      "count_start_ns": 228251554304272,
+      "queued_before_wait": 4
+    },
+    {
+      "poll_mask": 16,
+      "select_start_ns": 228251554437410,
+      "start_ns": 228252053456944,
+      "end_ns": 228252053885053,
+      "demand": 1024,
+      "data": "",
+      "count_start_ns": 228251554406622,
+      "queued_before_wait": 0
+    }
+  ],
+  "checkpoint_clock_origin_ns": 228041050910709,
+  "checkpoint_seconds": 210,
+  "checkpoint_client_pid": 14,
+  "request_wake": {
+    "request_forwarded_ns": 228042942245879,
+    "startup_wake_ns": 228042942391042
+  },
+  "writer_retirement": {
+    "target_ns": 228252050910709,
+    "acquired_ns": 228041053757985,
+    "begin_ns": 228252051351900,
+    "end_ns": 228252051892995
+  },
+  "staged_publication": {
+    "target_ns": 228251550910709,
+    "bytes": 8,
+    "buffered_ns": 228251155164867,
+    "gate_ns": 228251551259675,
+    "begin_ns": 228251551260404,
+    "end_ns": 228251551786235
+  },
+  "readiness": {
+    "start_ns": 228041050910709,
+    "deadline_ns": 228251050910709,
+    "observed_ns": 228251152450553,
+    "bit": 1
+  },
+  "answer": "\u041f\u0440\u0438\u0432",
+  "client_exit": 0,
+  "ownership_checks": [
+    "offer",
+    "second",
+    "response"
+  ]
+}

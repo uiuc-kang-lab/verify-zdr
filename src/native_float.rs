@@ -300,6 +300,7 @@ pub open spec fn exp_value(x: f32) -> f32 {
 /// Full binary32 range, including subnormals, signed zeros, infinities and NaNs.
 /// Uses hardware arithmetic; proof-only canonicalization adds no instructions.
 #[inline]
+#[cfg(not(feature = "v3-oblivious"))]
 pub fn exp(x: f32) -> (out: f32)
     requires native_model(),
     ensures canonical(out) == exp_value(x),
@@ -344,6 +345,12 @@ pub fn exp(x: f32) -> (out: f32)
         mul(z, power(-126))
     } else { mul(y, power(n)) }
 }
+
+#[cfg(feature = "v3-oblivious")]
+pub fn exp(x: f32) -> (out: f32)
+    requires native_model(),
+    ensures canonical(out) == exp_value(x),
+{ crate::v3_math::exp(x) }
 
 pub proof fn exp_congruent(x: f32, y: f32)
     requires equivalent(x, y),

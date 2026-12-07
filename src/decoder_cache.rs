@@ -129,6 +129,9 @@ pub fn append_kv(cache: &mut LayeredCache, layer: usize, k: &[f32], v: &[f32])
         i += 1;
     }
     assert(forall|j: int| 0 <= j < record@.len() ==> #[trigger] record@[j] == 0u32);
+    // Keep the cleared stack record observable through the end of the V3 append.
+    #[cfg(feature = "v3-oblivious")]
+    let _ = core::hint::black_box(&record);
     proof {
         canonical_pack(k@, v@);
         canonical_words_normalize(k@, v@);

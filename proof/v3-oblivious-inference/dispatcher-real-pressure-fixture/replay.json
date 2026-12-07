@@ -1,0 +1,63 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "2807b7cb2d8296466355e581996e26e5d241160e4fe11d4dc7e2290364527a74",
+    "verification_time": 1796353811,
+    "offer_sha256": "d08e58ea0828c0bcf0fed73a1733ddb07211e09432d5839b492430063995236d",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "4f07b4a0b787bb4169b3380119664c4731d0aa53959c3cb3086aabf0d9f26747",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "private_client_output_on_fixture": "",
+  "receipt_sha256_of_response": "4dd981b20521fb71d780b1a4f947ef7dcb9dcf984bf69856818107a0f99aed66",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 31235136,
+    "offer": 1092025103,
+    "request": 2166339758,
+    "response": 183171179287,
+    "receipt": 183172234097
+  },
+  "checkpoint": {
+    "start_ns": 131213446922023,
+    "deadline_ns": 131423446922023,
+    "bit": null,
+    "observed_ns": null
+  },
+  "observer_lateness_ns": null,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23f07a327a534",
+  "tcp_commitment": "f27b3ab10fdf258b4c49f18bc3d853b1709271a0c97d3c3ad3444875c9c8cd4d",
+  "prearmed": {
+    "worker_tid": 13,
+    "dispatcher_tid": 14,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 131423546922023,
+    "offset_ns": 100000000,
+    "received_after_target_ns": null,
+    "queue_miss": {
+      "client_pid": 11,
+      "fillers": 513,
+      "drained_at_ns": 131423552406481
+    },
+    "timer_waiting_before_cutoff_ns": 207891546619,
+    "dispatcher_waiting_before_cutoff_ns": 207891546619,
+    "read_seen_before_cutoff_ns": 207891546619
+  }
+}

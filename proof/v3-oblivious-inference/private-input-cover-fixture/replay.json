@@ -1,0 +1,92 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "d96d2edef5808afb34f17146dc03c90c5e87c58c12103254afeca5cae63f796a",
+    "verification_time": 1796351966,
+    "offer_sha256": "2ccd10f845c998928e0b2551b5fb0a17b1bc6a1c312b8e7b01857f410a9a16dd",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "5ad24b31917b5150642ec1d079dfaebbe645cec3ab5dda57a6af9f10d6a3ab33",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4668,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "93b3b239179a5cdea88be66378ba77e1ce12be3f155dfce862efb8a64af59f64",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 18474578,
+    "offer": 1080535898,
+    "request": 2144104813,
+    "response": 183146401631,
+    "receipt": 183147147981
+  },
+  "checkpoint": {
+    "start_ns": 129368878224799,
+    "deadline_ns": 129578878224799,
+    "observed_ns": 129578883005619,
+    "bit": 1
+  },
+  "observer_lateness_ns": 4780820,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23eeb7e3c8994",
+  "tcp_commitment": "ec6702847420c6d81a24f677f7dac277dc22b0a2cc14d0e04a6fa31d4dbdf57e",
+  "prearmed": {
+    "timer_fd": 6,
+    "worker_tid": 18,
+    "target_ns": 129578882579377,
+    "offset_ns": 4354578,
+    "received_after_target_ns": 426242,
+    "cutoff_timer_fd": 7,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 129578878888814,
+      "protected_query_after_cutoff_ns": 654570,
+      "reply_supply_started_after_cutoff_ns": 664015,
+      "joint_reply_received_by_ns": 129578880027245,
+      "minimum_reply_margin_ns": 2552132,
+      "cover_socket_closed_by_ns": 129552037984710,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "read_seen_by_ns": 129370978239290,
+    "read_seen_before_cutoff_ns": 207899985509
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "93b3b239179a5cdea88be66378ba77e1ce12be3f155dfce862efb8a64af59f64",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 199135835542
+  }
+}

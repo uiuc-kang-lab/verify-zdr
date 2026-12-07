@@ -1,0 +1,176 @@
+{
+  "profile": "allocation-free-withheld-recipient-v1",
+  "role": "cover",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "signed_module": "i-0db0389bf245d2b27-enc01a24e7da6592875",
+  "challenge_sha256": "0ec379e4190c2599155b4953726fa85316bb639cb65b9c423ff332519a3848c7",
+  "setup": [
+    "i-0db0389bf245d2b27",
+    "fv-zdr-canonical-prepared",
+    [
+      1,
+      33
+    ],
+    0
+  ],
+  "cutoff_seconds": 210,
+  "readiness": 1,
+  "shared_checkpoint_clock": true,
+  "measured_publication": false,
+  "counted_reads": false,
+  "addressed_exit_sha256": "e7e2cd545b693ecd846904ce9943b0f4fe9c1a682d0d64561775786dd581962a",
+  "owner_admission": {
+    "file_read_returns": [
+      65,
+      0
+    ],
+    "admission_helper_sha256": "8e75b9967d2560b4e403dcc2e0c2bd8a28fcafdd41171b37ec1f87d528c1e3ed",
+    "decision_bytes": 1,
+    "owner_tid": 17,
+    "encoder_pid": 18,
+    "record_bytes": 65,
+    "admitted": true
+  },
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": [
+    3,
+    0
+  ],
+  "recipient_raw_poll_masks": [
+    null,
+    1,
+    16
+  ],
+  "request_release_timing": {
+    "second_send_sample_to_target_ns": 1000321552,
+    "target_to_first_header_sample_ns": 1851789,
+    "target_to_request_send_sample_ns": 2232758,
+    "release_trace_samples_relative_to_target_ns": {
+      "entry": -161579924,
+      "return": 2676208
+    },
+    "owner_before_send_relative_to_target_ns": -992430826,
+    "preparation_overrun_ns": [
+      0,
+      0
+    ],
+    "owner_reply": {
+      "query_to_send_return_sample_ns": 6775164,
+      "send_return_sample_relative_to_target_ns": -992347544,
+      "availability_overrun_ns": [
+        0,
+        0
+      ],
+      "remaining_preparation_overrun_ns": [
+        0,
+        0
+      ],
+      "decision_unavailable_after_read_entry_ns": [
+        0,
+        7652456
+      ],
+      "ready_to_read_completion_ns": [
+        0,
+        830850902
+      ],
+      "read_entry_to_completion_ns": [
+        0,
+        838420076
+      ],
+      "read_samples_relative_to_target_ns": {
+        "entry": -161579924,
+        "return": -161579924
+      }
+    },
+    "eligible_to_sleep_return_ns": [
+      0,
+      1851789
+    ],
+    "sleep_return_to_header_sample_ns": [
+      0,
+      1851789
+    ]
+  },
+  "pipe_return_delays": {
+    "cumulative_bytes": [
+      1,
+      3
+    ],
+    "delays_ns": [
+      [
+        108001,
+        983450
+      ],
+      [
+        421877,
+        1078345
+      ],
+      [
+        937500,
+        1642356
+      ]
+    ],
+    "probes": [
+      {
+        "poll_envelope_ns": 27617772959,
+        "unavailable_ns": [
+          27617044093,
+          27617664958
+        ],
+        "ready_ns": [
+          108001,
+          728866
+        ],
+        "read_envelope_ns": 254584,
+        "entry_to_publication_target_ns": 27615900688,
+        "publication_target_to_poll_sample_ns": 1872271
+      },
+      {
+        "poll_envelope_ns": 52464,
+        "unavailable_ns": [
+          0,
+          0
+        ],
+        "ready_ns": [
+          52464,
+          52464
+        ],
+        "read_envelope_ns": 35603,
+        "entry_to_publication_target_ns": -2133683,
+        "publication_target_to_poll_sample_ns": 2186147
+      },
+      {
+        "poll_envelope_ns": 499854454,
+        "unavailable_ns": [
+          498253821,
+          498916954
+        ],
+        "ready_ns": [
+          937500,
+          1600633
+        ],
+        "read_envelope_ns": 41723,
+        "entry_to_publication_target_ns": -2222816,
+        "publication_target_to_poll_sample_ns": 502077270
+      }
+    ],
+    "close_to_eof_poll_sample_ns": [
+      937500,
+      1600633
+    ],
+    "receipt_send_sample_to_entry_ns": 234706,
+    "frame_send_sample_to_publication_target_ns": {
+      "challenge": 210442048485,
+      "offer": 209634339134,
+      "first": 209628265335,
+      "second": 209623080152,
+      "request": 208620525842,
+      "response": 27617097819,
+      "receipt": 27616135394
+    }
+  },
+  "private_notification_directory": true
+}

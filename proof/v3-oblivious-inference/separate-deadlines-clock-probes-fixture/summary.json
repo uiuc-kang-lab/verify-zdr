@@ -1,0 +1,83 @@
+{
+  "client_sha256": "1f7e7231db1d450b60bf9b471b1e8ed3827aef4273b9097894bd8e44f99ce7fc",
+  "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "prompt": "hello",
+  "token_limit": 2,
+  "stage": "forward_receipt",
+  "offer_observed_at": 1796343235,
+  "first_flight_observed_at": 1796343235,
+  "receipt_matches_observed_response": true,
+  "target_anchor": "public_client_eof_return",
+  "release_word_hex": "52742a",
+  "target_randomness": {
+    "tick_ns": 250000,
+    "width": 1024,
+    "write_ticket": 42,
+    "close_ticket": 157
+  },
+  "wake_clock_origin_ns": 120638106387214,
+  "clock_probes": [
+    [
+      1127875000,
+      "count",
+      1128141363,
+      1128362683,
+      6
+    ],
+    [
+      1528125000,
+      "ready",
+      1528564231,
+      1529149556,
+      17
+    ]
+  ],
+  "public_wake_step_ns": 250000,
+  "staged_output": {
+    "armed_ns": 182989151614,
+    "target_ns": 183999651614,
+    "close_target_ns": 184428401614,
+    "staged_ns": 182989564819,
+    "before": [
+      0,
+      0,
+      182989646435
+    ],
+    "write_attempted": true,
+    "write_ns": [
+      183999726567,
+      183999768878
+    ],
+    "after": [
+      6,
+      1,
+      183999854322
+    ],
+    "close_ns": [
+      184428478599,
+      184428519981
+    ],
+    "final": [
+      6,
+      17,
+      184428600191
+    ],
+    "pipe_buf": 4096
+  },
+  "answer": "Hello!",
+  "client_exit": 0,
+  "ownership_checks": [
+    "offer",
+    "second",
+    "response"
+  ]
+}

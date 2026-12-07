@@ -12,6 +12,7 @@ default = []
 decoder = []
 oblivious-embeddings = ["decoder"]
 tokenizer = []
+v3-oblivious = ["tokenizer", "oblivious-embeddings"]
 machine-assurance = []
 
 [dependencies]
@@ -44,3 +45,15 @@ required-features = ["tokenizer"]
 [[example]]
 name = "qwen_isolation"
 required-features = ["decoder", "tokenizer"]
+
+[[example]]
+name = "v3_compare"
+required-features = ["v3-oblivious"]
+
+[[example]]
+name = "v3_private_record"
+required-features = ["v3-oblivious"]
+
+[[example]]
+name = "v3_mailbox_worker"
+required-features = ["v3-oblivious"]

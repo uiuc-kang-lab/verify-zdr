@@ -1,0 +1,72 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "4e5b59a1d53e69e0c9f00fdbd27f655daa264a2c5d6f789e44207f5bd16720d0",
+    "verification_time": 1796452360,
+    "offer_sha256": "9820b1593d2f5b824a5fa6b3c317d4b5eccd43bf0537cf533363e9bddfb58cf1",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "fcced615d6d305d2f0a719f1bd7e0af72e07da1a50324b5065e71cdefb372853",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "private_client_output_on_fixture": "",
+  "receipt_sha256_of_response": "65eabe1c07f899020260797849e649d2771d296bd4d5329a19cf721e1f640293",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 0,
+  "public_clock_send_returns_ns": {
+    "challenge": 15136863,
+    "offer": 1073404763,
+    "request": 2130561188,
+    "response": 183134884610,
+    "receipt": 183135696495
+  },
+  "request_wake": {
+    "signal_after_send_ns": 16465,
+    "wait_return_after_send_ns": 421751
+  },
+  "checkpoint": {
+    "start_ns": 229763142913695,
+    "deadline_ns": 229771142913695,
+    "observed_ns": 229771244433743,
+    "bit": 0,
+    "sender_pid": 11
+  },
+  "observer_lateness_ns": 101520048,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a244e7618d248d",
+  "tcp_commitment": "56b4d8d19c0c3490e73604055d5729652fc64b6694093f6c36ad49b3b60a2d16",
+  "prearmed": {
+    "worker_tid": 13,
+    "dispatcher_tid": 14,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 229771242913695,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1520048,
+    "timer_waiting_before_cutoff_ns": 5909237471,
+    "dispatcher_waiting_before_cutoff_ns": 5909237471,
+    "read_seen_before_cutoff_ns": 5909237471
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 229771244433743
+      }
+    ]
+  }
+}

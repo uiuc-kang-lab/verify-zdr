@@ -1,0 +1,4 @@
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=120822, tv_nsec=223413828}, NULL) = 0
+ioctl(4, FIONREAD, [6])                 = 0
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=120822, tv_nsec=623663828}, NULL) = 0
+poll([{fd=4, events=POLLIN}], 1, 0)     = 1 ([{fd=4, revents=POLLIN|POLLHUP}])

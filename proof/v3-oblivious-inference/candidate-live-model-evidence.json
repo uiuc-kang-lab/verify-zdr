@@ -1,0 +1,99 @@
+{
+  "authority": "session-test-registry",
+  "transport": "loopback-tcp",
+  "probe_sha256": "85f56a45dfcc107480c27e330c69f2db7e9321a691835c310f3acb34f803a7e2",
+  "probe_elf_machine": 183,
+  "reference_sha256": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+  "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+  "runs": {
+    "fixture_four_concurrent": {
+      "service_model": false,
+      "trials": [
+        {
+          "role": "genuine",
+          "budget_seconds": 210,
+          "readiness": 1,
+          "recipient_stdout_bytes": 8,
+          "service_confirmed": true
+        },
+        {
+          "role": "genuine",
+          "budget_seconds": 90,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        },
+        {
+          "role": "cover",
+          "budget_seconds": 210,
+          "readiness": 1,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        },
+        {
+          "role": "cover",
+          "budget_seconds": 90,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        }
+      ]
+    },
+    "live_four_concurrent": {
+      "service_model": true,
+      "trials": [
+        {
+          "role": "genuine",
+          "budget_seconds": 210,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        },
+        {
+          "role": "genuine",
+          "budget_seconds": 90,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        },
+        {
+          "role": "cover",
+          "budget_seconds": 210,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        },
+        {
+          "role": "cover",
+          "budget_seconds": 90,
+          "readiness": 0,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        }
+      ]
+    },
+    "live_210_pair": {
+      "service_model": true,
+      "trials": [
+        {
+          "role": "genuine",
+          "budget_seconds": 210,
+          "readiness": 1,
+          "recipient_stdout_bytes": 8,
+          "service_confirmed": true
+        },
+        {
+          "role": "cover",
+          "budget_seconds": 210,
+          "readiness": 1,
+          "recipient_stdout_bytes": 0,
+          "service_confirmed": true
+        }
+      ]
+    }
+  },
+  "mismatched_fixture_request": {
+    "credentialed_readiness": 0,
+    "confirmed_failure_rejected": true
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "cutoff_relative_kernel_probes": {
+    "genuine": {
+      "publish": [
+        500498057,
+        501057824
+      ],
+      "close": [
+        1000478350,
+        1001094480
+      ]
+    },
+    "cover": {
+      "publish": [
+        500538817,
+        501142276
+      ],
+      "close": [
+        1000448703,
+        1002323014
+      ]
+    },
+    "before_first_read": {
+      "poll": {
+        "possible_ns": [
+          [
+            500498057,
+            501142276
+          ],
+          [
+            1000448703,
+            1002323014
+          ]
+        ],
+        "certain_ns": []
+      },
+      "count": {
+        "possible_ns": [
+          [
+            500498057,
+            501142276
+          ]
+        ],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            500498057,
+            501142276
+          ]
+        ],
+        "certain_ns": []
+      }
+    },
+    "after_drain": {
+      "poll": {
+        "possible_ns": [
+          [
+            1000448703,
+            1002323014
+          ]
+        ],
+        "certain_ns": []
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            1000448703,
+            1002323014
+          ]
+        ],
+        "certain_ns": []
+      }
+    },
+    "common_effect_schedule": {
+      "publish_ns": 500538817,
+      "close_ns": 1000478350
+    }
+  },
+  "receipt_relative_kernel_probes": {
+    "genuine": {
+      "publish": [
+        398684851,
+        399244618
+      ],
+      "close": [
+        898665144,
+        899281274
+      ]
+    },
+    "cover": {
+      "publish": [
+        399283518,
+        399886977
+      ],
+      "close": [
+        899193404,
+        901067715
+      ]
+    },
+    "before_first_read": {
+      "poll": {
+        "possible_ns": [
+          [
+            398684851,
+            399886977
+          ],
+          [
+            898665144,
+            901067715
+          ]
+        ],
+        "certain_ns": [
+          [
+            399244618,
+            399283518
+          ]
+        ]
+      },
+      "count": {
+        "possible_ns": [
+          [
+            398684851,
+            399886977
+          ]
+        ],
+        "certain_ns": [
+          [
+            399244618,
+            399283518
+          ]
+        ]
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            398684851,
+            399886977
+          ]
+        ],
+        "certain_ns": [
+          [
+            399244618,
+            399283518
+          ]
+        ]
+      }
+    },
+    "after_drain": {
+      "poll": {
+        "possible_ns": [
+          [
+            898665144,
+            901067715
+          ]
+        ],
+        "certain_ns": []
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            898665144,
+            901067715
+          ]
+        ],
+        "certain_ns": []
+      }
+    },
+    "common_effect_schedule": null
+  }
+}

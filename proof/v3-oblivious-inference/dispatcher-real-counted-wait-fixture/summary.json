@@ -1,0 +1,81 @@
+{
+  "client_sha256": "2a88e4cf67c5fdb25ff60476142e6387f8ef185eccd3e9e295c9d05c256893b2",
+  "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "token_limit": 2,
+  "stage": "forward_receipt",
+  "offer_observed_at": 1796448201,
+  "first_flight_observed_at": 1796448201,
+  "receipt_matches_observed_response": true,
+  "private_output_reads": [
+    {
+      "poll_mask": 1,
+      "select_start_ns": 225787486973217,
+      "start_ns": 225814678016730,
+      "end_ns": 225814678065171,
+      "demand": 1,
+      "data": "d0",
+      "count_start_ns": 225787486924430,
+      "queued_before_wait": 0
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 225814678133685,
+      "start_ns": 225814678169566,
+      "end_ns": 225814678202454,
+      "demand": 3,
+      "data": "9fd180",
+      "count_start_ns": 225814678082388,
+      "queued_before_wait": 7
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 225814678236900,
+      "start_ns": 225814678266900,
+      "end_ns": 225814678303564,
+      "demand": 1024,
+      "data": "d0b8d0b2",
+      "count_start_ns": 225814678205236,
+      "queued_before_wait": 4
+    },
+    {
+      "poll_mask": 16,
+      "select_start_ns": 225814678335645,
+      "start_ns": 225814678427085,
+      "end_ns": 225814678460214,
+      "demand": 1024,
+      "data": "",
+      "count_start_ns": 225814678305139,
+      "queued_before_wait": 0
+    }
+  ],
+  "checkpoint_clock_origin_ns": 225604575293062,
+  "checkpoint_seconds": 210,
+  "checkpoint_client_pid": 12,
+  "request_wake": {
+    "request_forwarded_ns": 225606482255725,
+    "startup_wake_ns": 225606482429741
+  },
+  "readiness": {
+    "start_ns": 225604575293062,
+    "deadline_ns": 225814575293062,
+    "observed_ns": 225814676889253,
+    "bit": 1
+  },
+  "answer": "\u041f\u0440\u0438\u0432",
+  "client_exit": 0,
+  "ownership_checks": [
+    "offer",
+    "second",
+    "response"
+  ]
+}

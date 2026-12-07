@@ -1,0 +1,130 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "1cafe1d780b18e85b97b26b1efdfa0d7248ac43ad5fbe427fdac90225437e06d",
+    "verification_time": 1796328087,
+    "offer_sha256": "a230deae0038606692ca9ad66a2d29b6913f31b3c8674d1ddd7fbab5ca7aa517",
+    "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+    "responder_key": "25bb8de2401e8c757c648b69ac04b73324f1df682dc420a5633473642fa86f3e",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "private_client_output_on_fixture": "Hello!",
+  "receipt_sha256_of_response": "0ddd74fca746a40bcaa3044e851cf06d93f85a37868701678104cd881262c0fa",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "stdout_capacity_at_socket_eof": 65536,
+  "socket_eof_before_stdout_drain": true,
+  "tcp_commitment": "cfff75cb1bdf8e31064494bba8aeb8e1735496b192e3d8150ac04a8690eb07af",
+  "local_receipt_cursor_at_peer_returns": [
+    {
+      "operation": "response forwarded",
+      "peer_receipt_bytes": 0,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 4,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "forwarding write",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "orderly EOF",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Complete",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 36,
+      "max_client_send_return_bytes": 36
+    }
+  ],
+  "second_forward_to_first_request_read_return_ns": 1000658737,
+  "client_request_release": {
+    "final_second_flight_send_start_ns": 1178609854,
+    "release_return_bracket_ns": [
+      2178609854,
+      2179291729
+    ],
+    "combined_excess_ns": 681875
+  },
+  "request_forward_to_first_response_read_return_ns": 180004397024,
+  "request_send_start_to_response_read_return_ns": 180004459661,
+  "min_guest_minus_host_elapsed_ns_on_armed_path": 0,
+  "client_receipt_completion_bracket_ns": [
+    182235689973,
+    182236114923
+  ],
+  "poll_clock_sensitivity": {
+    "host_origin": "relay observer monotonic origin",
+    "final_request_send_start_ns": 2228202276,
+    "first_response_recv_return_ns": 182232661937,
+    "guest_elapsed_lower_bound_ns": 180000000000,
+    "assumed_additive_allowance_ns": 0,
+    "minimum_compatible_excess_ppm": 0,
+    "conditional_intervals_by_assumed_excess_ppm": {
+      "12": {
+        "earliest_ns": 182226042302,
+        "latest_ns": 182232661937,
+        "width_ns": 6619635,
+        "max_guest_lateness_ns": 6619714
+      },
+      "13": {
+        "earliest_ns": 182225862307,
+        "latest_ns": 182232661937,
+        "width_ns": 6799630,
+        "max_guest_lateness_ns": 6799718
+      },
+      "20": {
+        "earliest_ns": 182224602348,
+        "latest_ns": 182232661937,
+        "width_ns": 8059589,
+        "max_guest_lateness_ns": 8059750
+      },
+      "100": {
+        "earliest_ns": 182210204076,
+        "latest_ns": 182232661937,
+        "width_ns": 22457861,
+        "max_guest_lateness_ns": 22460106
+      }
+    }
+  },
+  "signed_module": "i-0db0389bf245d2b27-enc01a23d7f21dd7cf4",
+  "enclave_cid": 61,
+  "client_receipt_wire_bytes": 36,
+  "vsock_accepted_receipt_bytes": 35,
+  "full_forwarding_control_rejected": true,
+  "service_read_upper_bound_on_ordered_stream": 35,
+  "service_confirmed_on_return": false
+}

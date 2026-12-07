@@ -1,0 +1,272 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "fd3c7a1f03edea7c4b72f4ec4d70d3876fa1b67d8028ac6130c15fa826f1963c",
+    "verification_time": 1796343030,
+    "offer_sha256": "f2cf2a458efaf3201cec12a37e470198dfcb260c3980a2363d2b932cf39ab245",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "49f5345ab0e3c7a6083e54a84ec48364902531a247cb692114ea74d1daf9e604",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "What is 2 + 2?                                                  ",
+  "private_client_output_on_fixture": "2 +",
+  "receipt_sha256_of_response": "9d4c09e0678acf0a487f67802cf6ddc9db9c1401dae979db050ffee5bd2796bd",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "staged_output": {
+    "public_wakes": {
+      "step_ns": 250000,
+      "selected_ns": [
+        184189896939,
+        184423396939
+      ],
+      "write_lateness_ns": [
+        74890,
+        116227
+      ],
+      "close_lateness_ns": [
+        72897,
+        112082
+      ]
+    },
+    "release_word_hex": "c28b3c",
+    "answer_bytes": 3,
+    "staged_before_target_ns": 1206591898,
+    "target_anchor": "public_client_eof_return",
+    "target_randomness": {
+      "tick_ns": 250000,
+      "width": 1024,
+      "write_ticket": 828,
+      "close_ticket": 162
+    },
+    "admission_bracket_ns": [
+      184189971829,
+      184190013166
+    ],
+    "admission_lateness_ns": [
+      74890,
+      116227
+    ],
+    "close_bracket_ns": [
+      184423469836,
+      184423509021
+    ],
+    "close_lateness_ns": [
+      72897,
+      112082
+    ]
+  },
+  "tcp_commitment": "ead8849703c5433959f1c98faf9ee8c3d01e464e37737e69dda88c40d149f1a7",
+  "local_receipt_cursor_at_peer_returns": [
+    {
+      "operation": "response forwarded",
+      "peer_receipt_bytes": 0,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 4,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "forwarding write",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "orderly EOF",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Complete",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 36,
+      "max_client_send_return_bytes": 36
+    }
+  ],
+  "second_forward_to_first_request_read_return_ns": 1001268486,
+  "client_request_release": {
+    "final_second_flight_send_start_ns": 919018503,
+    "release_return_bracket_ns": [
+      1919018503,
+      1920363160
+    ],
+    "combined_excess_ns": 1344657
+  },
+  "request_forward_to_first_response_read_return_ns": 181011180500,
+  "request_send_start_to_response_read_return_ns": 181011260619,
+  "guest_response_elapsed_lower_bound_ns": 181000000000,
+  "response_gate_intervals_by_assumed_excess_ppm": {
+    "0": {
+      "earliest_ns": 182966082196,
+      "latest_ns": 182977342815,
+      "width_ns": 11260619,
+      "max_guest_lateness_ns": 11260619
+    },
+    "12": {
+      "earliest_ns": 182963910223,
+      "latest_ns": 182977342815,
+      "width_ns": 13432592,
+      "max_guest_lateness_ns": 13432754
+    },
+    "13": {
+      "earliest_ns": 182963729227,
+      "latest_ns": 182977342815,
+      "width_ns": 13613588,
+      "max_guest_lateness_ns": 13613765
+    },
+    "20": {
+      "earliest_ns": 182962462269,
+      "latest_ns": 182977342815,
+      "width_ns": 14880546,
+      "max_guest_lateness_ns": 14880844
+    },
+    "100": {
+      "earliest_ns": 182947984006,
+      "latest_ns": 182977342815,
+      "width_ns": 29358809,
+      "max_guest_lateness_ns": 29361745
+    }
+  },
+  "min_guest_minus_host_elapsed_ns_on_armed_path": 0,
+  "client_receipt_completion_bracket_ns": [
+    182981816449,
+    182982896939
+  ],
+  "poll_clock_sensitivity": {
+    "host_origin": "relay observer monotonic origin",
+    "final_request_send_start_ns": 1966082196,
+    "first_response_recv_return_ns": 182977342815,
+    "guest_elapsed_lower_bound_ns": 180000000000,
+    "assumed_additive_allowance_ns": 0,
+    "minimum_compatible_excess_ppm": 0,
+    "conditional_intervals_by_assumed_excess_ppm": {
+      "12": {
+        "earliest_ns": 181963922222,
+        "latest_ns": 182977342815,
+        "width_ns": 1013420593,
+        "max_guest_lateness_ns": 1013432754
+      },
+      "13": {
+        "earliest_ns": 181963742227,
+        "latest_ns": 182977342815,
+        "width_ns": 1013600588,
+        "max_guest_lateness_ns": 1013613765
+      },
+      "20": {
+        "earliest_ns": 181962482268,
+        "latest_ns": 182977342815,
+        "width_ns": 1014860547,
+        "max_guest_lateness_ns": 1014880844
+      },
+      "100": {
+        "earliest_ns": 181948083996,
+        "latest_ns": 182977342815,
+        "width_ns": 1029258819,
+        "max_guest_lateness_ns": 1029361745
+      }
+    }
+  },
+  "public_wake_order": {
+    "interrupted_wakes": 1,
+    "successful_wakes": 2050,
+    "write_after_wake": 829,
+    "close_after_wake": 1188,
+    "collector_descriptor": 5,
+    "transferred_bytes": 3
+  },
+  "clock_recipient": {
+    "probes": [
+      {
+        "deadline_ns": 1127875000,
+        "cmd": "count",
+        "syscall_ns": [
+          1127987404,
+          1128020044
+        ],
+        "actual": 0,
+        "possible_actual": [
+          0
+        ],
+        "possible_simulated": [
+          0
+        ],
+        "forced_equal": true,
+        "all_slot_margin_ns": [
+          -12596,
+          null
+        ],
+        "uncertain_write_slots": [
+          512
+        ],
+        "uncertain_close_slots": []
+      },
+      {
+        "deadline_ns": 1191875000,
+        "cmd": "count",
+        "syscall_ns": [
+          1191958278,
+          1191970511
+        ],
+        "actual": 0,
+        "possible_actual": [
+          0
+        ],
+        "possible_simulated": [
+          0
+        ],
+        "forced_equal": true,
+        "all_slot_margin_ns": [
+          208278,
+          null
+        ],
+        "uncertain_write_slots": [],
+        "uncertain_close_slots": []
+      }
+    ],
+    "allowed_dispatch_lateness_ns": 125000,
+    "reached_brackets_within_250us": true,
+    "actual_within_allowance": true,
+    "brackets_clear_for_every_slot": false
+  },
+  "signed_module": "i-0db0389bf245d2b27-enc01a23e632360e151",
+  "enclave_cid": 84,
+  "client_receipt_wire_bytes": 36,
+  "vsock_accepted_receipt_bytes": 0,
+  "full_forwarding_control_rejected": true,
+  "service_read_upper_bound_on_ordered_stream": 0,
+  "service_confirmed_on_return": false,
+  "one_forwarded_byte_control_rejected": true,
+  "proxy_shutdown_after_request_send_ns": [
+    180600053457,
+    180600097680
+  ],
+  "shutdown_return_to_response_forward_ns": 409853640
+}

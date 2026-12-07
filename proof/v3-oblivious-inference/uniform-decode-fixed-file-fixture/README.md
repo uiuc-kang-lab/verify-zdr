@@ -1,0 +1,9 @@
+# Refused fixed-file cover on Nitro
+
+This separate non-debug cover epoch ran the fixed-file owner and direct staged writer from supervisor revision `f13c03cc`. The private input file contained one byte with value 65 followed by 64 ASCII `x` bytes. It represents an overlength prompt. The client reported readiness zero and the recipient observed EOF with zero addressed bytes. [Replay](cover.json) · [Supervisor source and archive hashes](cover-supervisor.json)
+
+In the archived syscall trace, the owner thread read 65 bytes and EOF from the file, then wrote 65 bytes into the private encoder pipe. The encoder returned 1,052 bytes. Its successful exit signal arrived on another supervisor thread. The enrolled capture code supplies the descriptor provenance. [Transfer check](owner-encoder.json)
+
+Two different threads performed a zero-byte write. The prestarted decoder read the 16-byte dummy, wrote zero bytes on stdout, and exited with private status 65. The stage's trace (`checkpoint.timer.13`) shows the source pipe hangup, a 1,025-byte read returning zero, a zero-byte write from the same buffer on descriptor 12, and the close of that descriptor. These observations describe one refusal. The paired timing measurements used an earlier supervisor. [Raw capture](cover.tar.gz) · [Paired refusal](../uniform-decode-refused-fixture/pair.json)
+
+To replay, unpack the archive and run the enrolled `canonical_candidate_replay.py` with `--single-role cover --candidate-profile uniform-decode-recipient-v1 --require-private-notification --fixture-case refused65 --private-record FILE`, the enrolled image, verifier, client, encoder, reference binary and addressed exit helper. Set FILE to the 65-byte record described above. Run `check_owner_encoder_trace.py` on the unpacked cover directory to repeat the transfer check.

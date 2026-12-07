@@ -1,0 +1,252 @@
+{
+  "attempts": {
+    "attempts": 1,
+    "failed_launcher_or_lifecycle_qualifications": 0,
+    "failed_evidence_checks": 0,
+    "failed_strict_lifecycle_qualifications": 0,
+    "results": [
+      {
+        "task_count": 72,
+        "terminal_cont_esrch": [],
+        "root_wait_status": 0,
+        "nonzero_wait_statuses": 0,
+        "strict_status_qualified": true,
+        "differences": [],
+        "counted_user_instructions": 95615286542
+      }
+    ]
+  },
+  "qualified": 1,
+  "failed": 0,
+  "trials": [
+    {
+      "id": "01",
+      "public_fixture_draw_preparation": "loaded-before-provision-v1",
+      "public_fixture": "admitted",
+      "signed_action": {
+        "ingress_wire_sha256": "569cd435ea819dd9f5cffe0e1e38bf8799023531181410b8e4a11f5ca2385a4b",
+        "public_synthetic_fixture": "admitted",
+        "public_input_sha256": "35b9dbe13afbaaf934b6d37f52c7b9069fe45640d95c62352bbb007def84e8c4",
+        "origin_module": "i-0db0389bf245d2b27-enc01a2524a312a8c1f",
+        "service_module": "i-0db0389bf245d2b27-enc01a25249f53a6ec5",
+        "origin_approval": {
+          "challenge": "71d100ae3fcf41e8ec1470c8af8a811ede21591036a516aecfaa8794f3600869",
+          "offer_sha256": "b08a182297a23c32bfabfb4afa6ae0f599b99d95788a5dab4eeb644a1e413732",
+          "responder_key": "25ab6cd8178caf3821965e5ed0d1b9b5b44366b59fc57b2290d51b2efc769717"
+        },
+        "service_approval": {
+          "version": 1,
+          "challenge": "471cc654f589a3002b9a099f8aec899fe0edc487a04740925ccf6e9fa1b56c00",
+          "verification_time": 1796676926,
+          "offer_sha256": "ec84e2211bb42feb2be8d0796d3602543386f47bd943368bc8479ab2a9426af3",
+          "policy_sha256": "37670e63de014fe942b7925fb0117d89bce5702ab79ba5746b8dfdd6166187d1",
+          "responder_key": "c456ec49ee465331361fb6fcf81ff0faebecdb7836854c861cecfa030661fc53",
+          "max_request_bytes": 1052,
+          "max_response_bytes": 16
+        },
+        "origin_image_sha256": "61a7d706b35be1db593308da0455a5adbed264e7dba836173820e5aac6447ba6",
+        "service_image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+        "caller_observed_success": true,
+        "request_ciphertext_sha256": "073dcd521f8ba3210de4a33d18d5237b15edcaeb1a6cce49cd24ee6f9a5966af",
+        "response_ciphertext_sha256": "404772534a5c860e85989d78add65be15d4cd6bc822610657386e0a9028edffc",
+        "completion": {
+          "challenge": "82cf76393d35eb2ef82f23ebff19ecae7558293a7ff9d5618a9b0c390a4de97b",
+          "epoch": "a367fb4ffd360f03f68cf9972304552faa92bedb9200ebd4cff50b50944aa1b5",
+          "signed_module_id": "i-0db0389bf245d2b27-enc01a2524a312a8c1f",
+          "signed_timestamp_ms": 1796677137015,
+          "verification_time": 1796677137
+        },
+        "service_transcript_sha256": "e99f0d5aef336a590e4b61340c136bae0cc0a6644b4c8ee899130fdf38f007a8",
+        "public_evidence_sha256": "db19b7b7a33e10539a752351e7fbf7d17892729ba987f2ea3516693dfc98f5ef"
+      },
+      "ingress": {
+        "flights": [
+          {
+            "side": "caller",
+            "flight": "origin-challenge",
+            "wire_bytes": 36
+          },
+          {
+            "side": "guest",
+            "flight": "origin-offer",
+            "wire_bytes": 4675
+          },
+          {
+            "side": "caller",
+            "flight": "first",
+            "wire_bytes": 52
+          },
+          {
+            "side": "guest",
+            "flight": "second",
+            "wire_bytes": 52
+          },
+          {
+            "side": "caller",
+            "flight": "request",
+            "wire_bytes": 158
+          },
+          {
+            "side": "guest",
+            "flight": "response",
+            "wire_bytes": 16449
+          },
+          {
+            "side": "caller",
+            "flight": "receipt",
+            "wire_bytes": 36
+          }
+        ],
+        "successful_native_polls": 42916,
+        "successful_native_recv": 21458,
+        "successful_native_send": 21458,
+        "successful_final_eof_recv": 2,
+        "native_sha256": "ad5a554bae9b45bca92fd8f7f88a6dce6a7550eac15b56c5864bee050e883c3d",
+        "native_invocations": 23,
+        "helper_instructions": 859010,
+        "helper_at_signed_receipt_given_order": [
+          199386,
+          199437
+        ]
+      },
+      "service_helper": {
+        "service_offer_bytes": 4670,
+        "successful_helper_invocations": 21,
+        "helper_bytes": 11970,
+        "helper_instructions": 240030,
+        "other_proxy_instructions": [
+          1122332,
+          1122332
+        ]
+      },
+      "late_opening": {
+        "marker_birth": 41,
+        "public_flights_sha256": "c88b6647ae10de6c974efe02c63e21547ada338a45d9fdfd2da84a050d12dd13",
+        "launcher_before_opening": [
+          95535346539,
+          95535346539
+        ],
+        "detached_before_opening": [
+          51918943,
+          51919009
+        ],
+        "covered_before_opening": [
+          95587265482,
+          95587265548
+        ],
+        "launcher_opening_to_receipt": [
+          657262,
+          2188981
+        ],
+        "detached_opening_to_receipt": [
+          1398965,
+          1399031
+        ],
+        "covered_opening_to_receipt": [
+          2056227,
+          3588012
+        ],
+        "covered_at_later_markers": {
+          "before_request_tid": {
+            "launcher": [
+              433232,
+              433232
+            ],
+            "detached": [
+              1398965,
+              1399031
+            ],
+            "covered": [
+              1832197,
+              1832263
+            ]
+          },
+          "before_last_request_byte_tid": {
+            "launcher": [
+              657262,
+              657262
+            ],
+            "detached": [
+              1398965,
+              1399031
+            ],
+            "covered": [
+              2056227,
+              2056293
+            ]
+          },
+          "response_first_byte_tid": {
+            "launcher": [
+              2188981,
+              2188981
+            ],
+            "detached": [
+              1398965,
+              1399031
+            ],
+            "covered": [
+              3587946,
+              3588012
+            ]
+          },
+          "response_received_tid": {
+            "launcher": [
+              2820674,
+              2820674
+            ],
+            "detached": [
+              1398965,
+              60426497
+            ],
+            "covered": [
+              4219639,
+              63247171
+            ]
+          }
+        },
+        "launcher_opening_to_exit": [
+          79940003,
+          79940003
+        ],
+        "detached_opening_to_exit": [
+          60426431,
+          60426497
+        ],
+        "covered_opening_to_exit": [
+          140366434,
+          140366500
+        ],
+        "native_outer_before_opening": 192960,
+        "native_outer_opening_to_receipt_given_order": [
+          6426,
+          6477
+        ],
+        "native_outer_opening_to_complete_given_order": 666050,
+        "launcher_outside_native_outer_opening_to_receipt": [
+          650785,
+          2182555
+        ]
+      },
+      "qualification": "passed"
+    }
+  ],
+  "enrolled_caller_order": {
+    "caller_sha256": "a2aa547a8036190f14da97d7e07455cd8ab0f2c64cf173bc6d7004d6c1385d50",
+    "sources": {
+      "tee/nitro/examples/private-ingress-client/main.rs": "190333e0861d3e9021578a613db76c490391e183a1e15af06447f3360c9edbab",
+      "tee/nitro/src/protocol.rs": "f3c161acce575821b6b4594ec047907794a9868a7a215690dcc86de18ff60ab6",
+      "tee/boundary/src/effects.rs": "d79078006b87cdc307fef1ea67aae8fbf662758d0c7a8e2f7ebf2a989e50036b",
+      "tee/boundary/src/client.rs": "e213629ada38a16382a341fb1d75546d2b888fba2030c3cd2656ccf1519c2e49"
+    },
+    "first_flight_writes": [
+      1622442,
+      1622473
+    ],
+    "second_flight_reads": [
+      1622534,
+      1622586
+    ],
+    "private_stdin_read": 1633325,
+    "private_width": 65
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "8162ed4ab938faedbda9469a0fd89f7caafffcb3a2e85843d63996009f5a3c5a",
+    "verification_time": 1796348527,
+    "offer_sha256": "15f74f202d3fedcf25c3ed7eb3466ff14044ce8a15a7fe5cbe886b1ec3a82e89",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "29493099d3f3b693d2a2cecdde09436a11294aae0bd7b45e2df8c94209e07304",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4668,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "2f803330dd157d64082629a87d376961aa43497b231aa681b71168e33d8c2e9b",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "checkpoint": {
+    "start_ns": 125931309494711,
+    "deadline_ns": 126141309494711,
+    "observed_ns": 126141426140634,
+    "bit": 1
+  },
+  "observer_lateness_ns": 116645923,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23eb705625a99",
+  "tcp_commitment": "58819ad26bd296c3dea347eeaf4395281fe27f2a00fe63fb270c19199423147e",
+  "prearmed": {
+    "timer_fd": 6,
+    "worker_tid": 18,
+    "target_ns": 126141422786499,
+    "offset_ns": 113291788,
+    "received_after_target_ns": 3354135,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 126141425132889,
+      "cover_socket_closed_by_ns": 126113470271279,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "read_seen_by_ns": 125932409916525,
+    "read_seen_before_cutoff_ns": 208899578186
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 64,
+    "bit": 1,
+    "decoded_private_answer": "2 +",
+    "receipt_sha256": "2f803330dd157d64082629a87d376961aa43497b231aa681b71168e33d8c2e9b",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197901635324
+  }
+}

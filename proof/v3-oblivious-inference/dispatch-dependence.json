@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "early_write": false,
+      "early_close": false,
+      "first_read_hex": null,
+      "second_command": "poll",
+      "second_result": 1,
+      "same_slot_test": true
+    },
+    {
+      "early_write": false,
+      "early_close": true,
+      "first_read_hex": null,
+      "second_command": "poll",
+      "second_result": 17,
+      "same_slot_test": false
+    },
+    {
+      "early_write": true,
+      "early_close": false,
+      "first_read_hex": "48656c6c6f21",
+      "second_command": "read",
+      "second_result": null,
+      "same_slot_test": false
+    },
+    {
+      "early_write": true,
+      "early_close": true,
+      "first_read_hex": "48656c6c6f21",
+      "second_command": "read",
+      "second_result": "",
+      "same_slot_test": true
+    }
+  ],
+  "laws": {
+    "same_slot": {
+      "draws": 2,
+      "early_writes": 1,
+      "early_closes": 1,
+      "accepts": 2
+    },
+    "opposite_slot": {
+      "draws": 2,
+      "early_writes": 1,
+      "early_closes": 1,
+      "accepts": 0
+    },
+    "independent": {
+      "draws": 4,
+      "early_writes": 2,
+      "early_closes": 2,
+      "accepts": 2
+    }
+  }
+}

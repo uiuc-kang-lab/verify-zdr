@@ -1,0 +1,92 @@
+{
+  "profile": "allocation-free-withheld-recipient-v1",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "client_sha256": "9e7ad3b8444071c2f5feb73322087ebe5fd9a678851c94e0aa1962330ec7fead",
+  "encoder_sha256": "c99e0c92ca4cf12c6deda99a40710f0b07b04fb204b6e95d5ed185ff236266a8",
+  "signed_modules": {
+    "genuine": "i-0db0389bf245d2b27-enc01a24e4d880cd244",
+    "cover": "i-0db0389bf245d2b27-enc01a24e510cdd2de8"
+  },
+  "cutoff_seconds": 210,
+  "same_observed_outcome": true,
+  "private_notification_directory": true,
+  "receipt_relative_reads": {
+    "returned_bytes": {
+      "certain_ns": [],
+      "possible_ns": []
+    },
+    "returned_widths_and_eof": {
+      "certain_ns": [],
+      "possible_ns": [
+        [
+          899316308,
+          900908307
+        ]
+      ]
+    },
+    "schedule_fit": {
+      "matching_read_widths": true,
+      "genuine_minus_cover_brackets_ns": [
+        [
+          -799598,
+          853748
+        ]
+      ],
+      "minimum_max_error_without_shift_ns": 0,
+      "optimal_shift_range_ns": [
+        -799598,
+        853748
+      ],
+      "minimum_max_error_with_shift_ns": 0
+    }
+  },
+  "recipient_raw_poll_masks": {
+    "genuine": [
+      null
+    ],
+    "cover": [
+      null
+    ]
+  },
+  "pipe_return_delays": {
+    "matching_read_widths": true,
+    "cumulative_bytes": [],
+    "genuine_minus_cover_return_delay_ns": [
+      [
+        -497354,
+        2141081
+      ]
+    ],
+    "genuine_minus_cover_close_to_eof_poll_sample_ns": [
+      -436007,
+      549082
+    ]
+  },
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": {
+    "genuine": [
+      0,
+      0
+    ],
+    "cover": [
+      0,
+      0
+    ]
+  },
+  "addressed_exit_sha256": "e7e2cd545b693ecd846904ce9943b0f4fe9c1a682d0d64561775786dd581962a",
+  "refusal": {
+    "prompt_bytes": 65,
+    "cover_local_ticket": 0,
+    "readiness": {
+      "genuine": 0,
+      "cover": 0
+    },
+    "addressed_bytes": {
+      "genuine": 0,
+      "cover": 0
+    }
+  }
+}

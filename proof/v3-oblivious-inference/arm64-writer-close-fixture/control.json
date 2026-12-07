@@ -1,0 +1,161 @@
+{
+  "format": "v3-arm64-direct-checkpoint-control-v1",
+  "prompt": "Привет!",
+  "model_bytes": 1192099840,
+  "checkpoint": {
+    "start_ns": 346562868195476,
+    "deadline_ns": 346597868195476,
+    "observed_ns": 346597968621705,
+    "bit": 1,
+    "sender_pid": 1227627,
+    "sender_inode": 1227628,
+    "enrolled_inode": 1227628,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "sender_exit_wait": "pselect6-read-set-v1",
+    "publication_ns": [
+      346597968739234,
+      346597968759441
+    ],
+    "joined_handoff": "direct-slot-v1"
+  },
+  "addressed": {
+    "binary": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "weights": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "receipt": "bdee1225d59c35ff51f12215288e1c9524e2b49e447bd7bef998ca342edb5596",
+    "record_hex": "56334131000000020000d18d0000696f",
+    "answer": "Прив",
+    "events": {
+      "forwarded_ns": 346562878808482,
+      "decoder_started_ns": 346562913165479,
+      "prepared_ns": 346574197892138,
+      "client_success_seen_ns": 346598012919773,
+      "slot_published_ns": 346598012925858,
+      "slot_taken_ns": 346598013072205,
+      "decoded_ns": 346598014597413,
+      "request_forwarded_ns": 346562878732100,
+      "startup_wake_ns": 346562879376422
+    },
+    "joined_handoff": "direct-slot-v1",
+    "reference_images": {
+      "executable": "sealed-memfd",
+      "checkpoint": "immutable-fd"
+    },
+    "reader_after_forward": true,
+    "private_output_reads": [
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346574198284602,
+        "start_ns": 346598368443508,
+        "end_ns": 346598370281783,
+        "demand": 1,
+        "data": "d0",
+        "count_start_ns": 346574198085387,
+        "queued_before_wait": 0
+      },
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346598370349112,
+        "start_ns": 346598370558276,
+        "end_ns": 346598370597896,
+        "demand": 3,
+        "data": "9fd180",
+        "count_start_ns": 346598370301463,
+        "queued_before_wait": 7
+      },
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346598370813588,
+        "start_ns": 346598370883780,
+        "end_ns": 346598370938854,
+        "demand": 1024,
+        "data": "d0b8d0b2",
+        "count_start_ns": 346598370604316,
+        "queued_before_wait": 4
+      },
+      {
+        "poll_mask": 16,
+        "select_start_ns": 346598370986620,
+        "start_ns": 346598868560905,
+        "end_ns": 346598868589932,
+        "demand": 1024,
+        "data": "",
+        "count_start_ns": 346598370944877,
+        "queued_before_wait": 0
+      }
+    ],
+    "private_input": true,
+    "answer_hex": "d09fd180d0b8d0b2",
+    "private_text_present": true
+  },
+  "notification_endpoint": {
+    "pid": 1227627,
+    "process_inode": 1227628,
+    "receiver": [
+      9,
+      3275262
+    ]
+  },
+  "ticket_endpoint": {
+    "pid": 1227627,
+    "process_inode": 1227628,
+    "child_stdin": [
+      9,
+      3275264
+    ],
+    "endpoints": [
+      [
+        9,
+        3275264
+      ],
+      [
+        9,
+        3275263
+      ],
+      [
+        9,
+        3275262
+      ]
+    ],
+    "families": [
+      1,
+      1,
+      1
+    ],
+    "types": [
+      1,
+      1,
+      2
+    ]
+  },
+  "ticket": {
+    "client_pid": 1227627,
+    "local_receipt": 1,
+    "sampled_ns": 346597870330976,
+    "supplied_ns": 346597870336439,
+    "bit": 1
+  },
+  "ticket_stream": {
+    "bit": 1,
+    "observed_ns": 346597869899261,
+    "pid": 1227627,
+    "inode": 1227628,
+    "eof_ns": 346598869330573
+  },
+  "publication": {
+    "target_ns": 346598368195476,
+    "bytes": 8,
+    "buffered_ns": 346598014490134,
+    "gate_ns": 346598368330127,
+    "begin_ns": 346598368336521,
+    "end_ns": 346598368389574,
+    "writer_close_begin_ns": 346598368390885,
+    "writer_close_end_ns": 346598370443275
+  },
+  "retirement": {
+    "target_ns": 346598868195476,
+    "acquired_ns": 346562870661529,
+    "begin_ns": 346598868427572,
+    "end_ns": 346598868525350
+  }
+}

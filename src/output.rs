@@ -24,6 +24,14 @@ pub fn canonicalize(values: &mut [f32])
         decreases values.len() - i,
     {
         let bits = values[i].to_bits();
+        #[cfg(feature = "v3-oblivious")]
+        {
+            let word = crate::embedding::select((bits & 0x7fff_ffffu32) > 0x7f80_0000u32,
+                bits, 0x7fc0_0000u32);
+            values[i] = crate::native_float::from_bits(word);
+            assert(f32_to_bits(spec_literal_decimal::<f32>("NaN")) == 0x7fc0_0000u32);
+        }
+        #[cfg(not(feature = "v3-oblivious"))]
         if (bits & 0x7fff_ffffu32) > 0x7f80_0000u32 {
             values[i] = crate::native_float::from_bits(0x7fc0_0000);
             assert(f32_to_bits(spec_literal_decimal::<f32>("NaN")) == 0x7fc0_0000u32);

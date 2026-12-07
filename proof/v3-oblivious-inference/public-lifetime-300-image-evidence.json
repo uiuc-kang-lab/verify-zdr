@@ -1,0 +1,131 @@
+{
+  "profile": "v3-public-lifetime-300-x86",
+  "eif_version": 4,
+  "architecture": "x86_64",
+  "unsigned": true,
+  "verification": "offline policy and image measurement; no launch or attestation",
+  "image": {
+    "image_sha256": "1db219b6f0bf0c08b343cb2ad0c26d933ba2310351c5382172f082971044734b",
+    "image_bytes": 1206589400,
+    "pcrs": {
+      "PCR0": "43156ea05fd72bcd93cbb54870b3a65efb5d92feab639df5931d5604d2fd50a6fc8751397934f5fa2b851d632c37afac",
+      "PCR1": "7d12c98ac0d135f4dcd8bf09c57b6201be3f9deef007afee05b1611d7da0bed9a50743d9d072f2364cde8dc270290476",
+      "PCR2": "f6c1051c0292cdac5bfb1981e7ecf4a09fde5efd5afec37343c5600d4d4287e3bd85608b1f1e1a39a70df945fa02c44e"
+    },
+    "customer_files": {
+      "rootfs/service": {
+        "bytes": 6523672,
+        "sha256": "8e1ae699ba34a4c76f0e8407b3850762c7aa170c744b53d8446726ef539ac170"
+      },
+      "rootfs/model.bf16": {
+        "bytes": 1192099840,
+        "sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9"
+      },
+      "rootfs/deployment.json": {
+        "bytes": 315,
+        "sha256": "497eb61ce6cf937e03388420d7088f71a525bdbb5edc4304c60ea75db8719c1f"
+      },
+      "rootfs/MODEL-LICENSE": {
+        "bytes": 11343,
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      },
+      "cmd": {
+        "bytes": 9,
+        "sha256": "0ba104fedf265609e6c4b386c2fbf85d06adc39d08684b7334bc09f396c92ec2"
+      },
+      "env": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "architecture": "x86_64",
+    "crc32": "4db2c547"
+  },
+  "service": {
+    "bytes": 6523672,
+    "sha256": "8e1ae699ba34a4c76f0e8407b3850762c7aa170c744b53d8446726ef539ac170"
+  },
+  "client": {
+    "bytes": 15021912,
+    "sha256": "18e024e77a37cf0a2ea667ef6155359ec11922c65030f311be05e0bab7ad3f59"
+  },
+  "pcrs": {
+    "PCR0": "43156ea05fd72bcd93cbb54870b3a65efb5d92feab639df5931d5604d2fd50a6fc8751397934f5fa2b851d632c37afac",
+    "PCR1": "7d12c98ac0d135f4dcd8bf09c57b6201be3f9deef007afee05b1611d7da0bed9a50743d9d072f2364cde8dc270290476",
+    "PCR2": "f6c1051c0292cdac5bfb1981e7ecf4a09fde5efd5afec37343c5600d4d4287e3bd85608b1f1e1a39a70df945fa02c44e"
+  },
+  "manifest": {
+    "version": 1,
+    "executable_sha256": "8e1ae699ba34a4c76f0e8407b3850762c7aa170c744b53d8446726ef539ac170",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "tokenizer_sha256": "04fb07f784015e0dda4ccac84c598de685506066b2e8b1f5e625753ff68aa84a",
+    "model_bytes": 1192099840
+  },
+  "policy_sha256": "c28280bf4a6f71a2931006122ea0f409c2e38f0855fa3e3828386daefa6217d2",
+  "bootstrap": {
+    "cmdline": {
+      "bytes": 119,
+      "sha256": "10e182738c73d88854c480aa22032474cfc9e82443d39ce92bf5fa1684fee68d"
+    },
+    "init": {
+      "bytes": 55152,
+      "sha256": "dc8d7211e7eb3db527b094cd9c7b21994ed697ea58cb4fdeb2bcdcad9e0d1bcd"
+    },
+    "kernel": {
+      "bytes": 7877632,
+      "sha256": "7b33369dda8028f523f76563f50afe7344fb483b079d7abde997537c807321bd"
+    },
+    "nsm.ko": {
+      "bytes": 17944,
+      "sha256": "2bf0635cfb0ec8a2ef80a7e355db5174a04e86eb86eee7fb916fe182c8aeb041"
+    }
+  },
+  "boot_release": "AWS Nitro Enclaves SDK bootstrap v6.6.79",
+  "recipe_sources": {
+    "proof/v3-oblivious-inference/independent_service_poll.rs": "d836c7fb0031652da4d38e79a641a63c2fd120a371cca1c453b23523cad68386",
+    "proof/v3-oblivious-inference/supervised_model.rs": "b86584c735b4d6c32eae63fc3755426b74bf570932a7ac6b389f7a005e653719",
+    "proof/v3-oblivious-inference/stage_supervised_model.py": "6682e989f7cff0f328b7b69ab84ec91b2138a66fbf83e49f39aeca57265d558e",
+    "proof/v3-oblivious-inference/stage_shared_client.py": "916d8769e75887e130df618a6f29715502613c502511baacc341a0514ed5cce2",
+    "proof/padded-x86-nitro/replay_image.py": "512b168269195dfccfba463bb138ea86224834939cda40785a7519287dd83bcd",
+    "proof/v3-oblivious-inference/stage_public_lifetime.py": "0a9c09702c94d70b35dfd13e7fba99b54686c95858deabcdf674f568ebc4e2f4"
+  },
+  "builder_sha256": "f5f689cc830eeeaa056bb879b3336c25fd68a48735b4d49395ac0fdeb368a2c6",
+  "encoder": {
+    "bytes": 9672472,
+    "sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586"
+  },
+  "metadata": {
+    "name": "v3-public-lifetime-300-x86",
+    "version": "development",
+    "build": {
+      "BuildTime": "unspecified",
+      "BuildTool": "eif_build",
+      "BuildToolVersion": "0.4.0",
+      "OperatingSystem": "Linux",
+      "KernelVersion": "6.6.79",
+      "DockerInfo": null
+    }
+  },
+  "application_evidence": "Enrolled client and encoder are external x86_64 client-only artifacts.",
+  "packaging": {
+    "bootstrap_archive": "enclaves-blobs.txz",
+    "bootstrap_prefix": "enclaves-blobs/build-X64/x86_64/",
+    "ramdisk_recipe": "proof/padded-successor-nitro/build.py",
+    "customer_member_order": [
+      "rootfs",
+      "rootfs/dev",
+      "rootfs/proc",
+      "rootfs/sys",
+      "rootfs/run",
+      "rootfs/tmp",
+      "rootfs/service",
+      "rootfs/model.bf16",
+      "rootfs/deployment.json",
+      "rootfs/MODEL-LICENSE",
+      "cmd",
+      "env"
+    ],
+    "measurement_checker": "proof/padded-x86-nitro/replay_image.py"
+  },
+  "public_lifetime_seconds": 300
+}

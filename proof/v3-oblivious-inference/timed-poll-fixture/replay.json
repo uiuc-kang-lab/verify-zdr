@@ -1,0 +1,118 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "e947a4abf19a90ceff77390f8c5b6a98a4e9d40fa192f2d18c2b9674b4cb7549",
+    "verification_time": 1796327616,
+    "offer_sha256": "5bde4d597249949090ac16fed5f3b1514a58d7a416b71ef72b7c06bd633313fa",
+    "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+    "responder_key": "a6ca28582ff76c948ea3315844e053bf8312da05406488761b796ed536f0dc0e",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "private_client_output_on_fixture": "Hello!",
+  "receipt_sha256_of_response": "c78d07d57c823ebeb916ff66846edd24fd230d3f3b208c54e8f05fafa76901a3",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "stdout_capacity_at_socket_eof": 65536,
+  "socket_eof_before_stdout_drain": true,
+  "tcp_commitment": "bba02d5504bdb0517bffeb8f7359ce3863169c46bbba5461f03dbbd485f3f1d8",
+  "local_receipt_cursor_at_peer_returns": [
+    {
+      "operation": "response forwarded",
+      "peer_receipt_bytes": 0,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 4,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "forwarding write",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "orderly EOF",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Complete",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 36,
+      "max_client_send_return_bytes": 36
+    }
+  ],
+  "second_forward_to_first_request_read_return_ns": 1000676297,
+  "client_request_release": {
+    "final_second_flight_send_start_ns": 1076337366,
+    "release_return_bracket_ns": [
+      2076337366,
+      2077033990
+    ],
+    "combined_excess_ns": 696624
+  },
+  "request_forward_to_first_response_read_return_ns": 179997691274,
+  "request_send_start_to_response_read_return_ns": 179997710121,
+  "min_guest_minus_host_elapsed_ns_on_armed_path": 2289879,
+  "client_receipt_completion_bracket_ns": [
+    182126265194,
+    182126663960
+  ],
+  "poll_clock_sensitivity": {
+    "host_origin": "relay observer monotonic origin",
+    "final_request_send_start_ns": 2125393820,
+    "first_response_recv_return_ns": 182123103941,
+    "guest_elapsed_lower_bound_ns": 180000000000,
+    "assumed_additive_allowance_ns": 0,
+    "minimum_compatible_excess_ppm": 13,
+    "conditional_intervals_by_assumed_excess_ppm": {
+      "12": null,
+      "13": {
+        "earliest_ns": 182123053851,
+        "latest_ns": 182123103941,
+        "width_ns": 50090,
+        "max_guest_lateness_ns": 50091
+      },
+      "20": {
+        "earliest_ns": 182121793892,
+        "latest_ns": 182123103941,
+        "width_ns": 1310049,
+        "max_guest_lateness_ns": 1310075
+      },
+      "100": {
+        "earliest_ns": 182107395620,
+        "latest_ns": 182123103941,
+        "width_ns": 15708321,
+        "max_guest_lateness_ns": 15709892
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "client_sha256": "2a88e4cf67c5fdb25ff60476142e6387f8ef185eccd3e9e295c9d05c256893b2",
+  "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "token_limit": 2,
+  "stage": "forward_receipt",
+  "offer_observed_at": 1796449577,
+  "first_flight_observed_at": 1796449577,
+  "receipt_matches_observed_response": true,
+  "private_output_reads": [
+    {
+      "poll_mask": 1,
+      "select_start_ns": 227163367099953,
+      "start_ns": 227190320268633,
+      "end_ns": 227190320331350,
+      "demand": 1,
+      "data": "d0",
+      "count_start_ns": 227163366934325,
+      "queued_before_wait": 0
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 227190320423748,
+      "start_ns": 227190320479468,
+      "end_ns": 227190320515128,
+      "demand": 3,
+      "data": "9fd180",
+      "count_start_ns": 227190320352809,
+      "queued_before_wait": 7
+    },
+    {
+      "poll_mask": 1,
+      "select_start_ns": 227190320554364,
+      "start_ns": 227190320585092,
+      "end_ns": 227190320623469,
+      "demand": 1024,
+      "data": "d0b8d0b2",
+      "count_start_ns": 227190320520855,
+      "queued_before_wait": 4
+    },
+    {
+      "poll_mask": 16,
+      "select_start_ns": 227190320683412,
+      "start_ns": 227191219374925,
+      "end_ns": 227191219413795,
+      "demand": 1024,
+      "data": "",
+      "count_start_ns": 227190320624954,
+      "queued_before_wait": 0
+    }
+  ],
+  "checkpoint_clock_origin_ns": 226980218255035,
+  "checkpoint_seconds": 210,
+  "checkpoint_client_pid": 13,
+  "request_wake": {
+    "request_forwarded_ns": 226982362367666,
+    "startup_wake_ns": 226982362552564
+  },
+  "writer_retirement": {
+    "target_ns": 227191218255035,
+    "acquired_ns": 226980220721620,
+    "begin_ns": 227191218904698,
+    "end_ns": 227191219270133
+  },
+  "readiness": {
+    "start_ns": 226980218255035,
+    "deadline_ns": 227190218255035,
+    "observed_ns": 227190319573948,
+    "bit": 1
+  },
+  "answer": "\u041f\u0440\u0438\u0432",
+  "client_exit": 0,
+  "ownership_checks": [
+    "offer",
+    "second",
+    "response"
+  ]
+}

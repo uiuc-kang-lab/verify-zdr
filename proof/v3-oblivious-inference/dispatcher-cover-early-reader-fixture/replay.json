@@ -1,0 +1,144 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "b5fcd6335fde284e936e8f609ca2a802168d2fc7006db94a53833ad9ead18381",
+    "verification_time": 1796355758,
+    "offer_sha256": "5b19f87b7ed6c01aa6415995833dbc3ab2feeccaa15521a07da803a1ccbacd93",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "9f5e6400b042ecc7d4a1328d422094046e85e27cae0412164183c0aa96614454",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4672,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "40f7aac4ce9e8ac6338e8d063ff5b2adcff617a9c68eef6f68f914edd747bd5a",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 29375530,
+    "offer": 1088561439,
+    "request": 2151144578,
+    "response": 183153863051,
+    "receipt": 183154912704
+  },
+  "checkpoint": {
+    "start_ns": 133161279423395,
+    "deadline_ns": 133371279423395,
+    "observed_ns": 133371379985194,
+    "bit": 1
+  },
+  "observer_lateness_ns": 100561799,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23f255c5cc009",
+  "tcp_commitment": "ee591a9e770db519666868234d03f3e5d4ae7113051df6025b8ce421d74bbd92",
+  "prearmed": {
+    "worker_tid": 18,
+    "dispatcher_tid": 19,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 133371379423395,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 561799,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 133371279855375,
+      "protected_query_after_cutoff_ns": 422169,
+      "reply_supply_started_after_cutoff_ns": 431980,
+      "cover_socket_closed_by_ns": 133344434509596,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "timer_waiting_before_cutoff_ns": 207896523525,
+    "dispatcher_waiting_before_cutoff_ns": 207896523525,
+    "read_seen_before_cutoff_ns": 207896523525
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "40f7aac4ce9e8ac6338e8d063ff5b2adcff617a9c68eef6f68f914edd747bd5a",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 199701433080,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 209988160491,
+    "client_success_seen_before_private_send_return_ns": 317133,
+    "private_output_reads": {
+      "cumulative_bytes": [
+        1,
+        4,
+        8
+      ],
+      "read_start_ns": [
+        133371387026888,
+        133371387100946,
+        133371387192145,
+        133371387256455
+      ],
+      "read_return_ns": [
+        133371387062178,
+        133371387134222,
+        133371387224044,
+        133371387289091
+      ],
+      "eof_ns": 133371387289091,
+      "filled_positive_reads": true
+    },
+    "addressed_record_received_ns": 133371383312124,
+    "prestarted_decoder": {
+      "wait_seen_before_cutoff_ns": 164446491060,
+      "stdin_record_bytes": 16,
+      "stdout_bytes": 8
+    }
+  },
+  "private_output_reads": {
+    "cumulative_bytes": [
+      1,
+      4,
+      8
+    ],
+    "read_start_ns": [
+      133371387026888,
+      133371387100946,
+      133371387192145,
+      133371387256455
+    ],
+    "read_return_ns": [
+      133371387062178,
+      133371387134222,
+      133371387224044,
+      133371387289091
+    ],
+    "eof_ns": 133371387289091,
+    "filled_positive_reads": true
+  }
+}

@@ -1,0 +1,20 @@
+# Authenticated deadline-string deallocation
+
+The genuine framed client frees the owned public decimal deadline returned by its environment lookup. The enrolled caller verifies the pointer, capacity and alignment one at CALL `0xa7ec4e`. The callee replay starts with the Rust shim at `0xa84698`, follows the allocator tail jumps to glibc `__free` at `0xdbe700` and ends when RET returns to `0xa7ec54`. The caller owns the CALL instruction. [Caller replay](check_genuine_entry.py) · [Allocator replay and negative controls](check_genuine_entry_dealloc.py)
+
+| Path condition | Additional executed instructions |
+| --- | ---: |
+| Initialized tcache, eligible main-arena chunk, bin has room, key comparison misses | 66 base |
+| Secondary arena with default heap alignment | +8 |
+| Comparison matches, zero cached entries | +14 |
+| Comparison matches, n positive cached entries | +19 + 14n |
+| Full bin, supported single-thread fastbin route | +41 |
+| Full bin with a previous fastbin head | +2 |
+
+The checker symbolically executes the actual x86-64 instructions with an arbitrary capacity register, arbitrary user bytes and arbitrary tcache key, conditioning only the tested word on equality or inequality with the key. Each branch and memory address must be fixed within its class. It verifies the selected bin head, safe-linked next pointer, count, key, errno, callee-saved registers and caller stack on return. The different counts above are feasible for the modeled valid allocator states. The signed startup syscall transcripts omit the process's tcache key, chunk flags and bin population.
+
+The public layout replay uses aligned, live, disjoint allocation, tcache, stack and TLS regions. Chunk sizes 32, 48, 64 and 128 are selected in rotation for populations 0 through 7. The bin index is in range, the count equals the number of valid aligned linked nodes, each node's safe link decodes to the next, the last decodes to null, and the returned allocation is outside both free lists. Cache capacity is set at the current population or one above it. Secondary-arena runs populate the heap-info pointer with the default 64 MiB alignment. Full-bin runs supply a fastbin-eligible chunk, sane next size, no malloc perturbation, a single-threaded allocator and either an empty head or a distinct valid head. Other arena, thread, contention, mapping, initialization, metadata corruption and allocator slow paths remain open. The checker uses concrete address layouts and public allocator fixtures. Epoch-independent claims additionally require establishing or coupling those allocator conditions for the executions being compared.
+
+At `0xdbe7d4`, glibc compares bytes 8 through 15 of the allocation against the process tcache key. A match visits every node in the selected bin to exclude a double free, even for a valid live allocation. For at least 16 digits all eight tested bytes belong to the public string. For 10 through 15 digits the remaining bytes need provenance from the allocation. On the tcache-pop allocation route, glibc clears the eight-byte key field and the ensuing value copy writes the public digits into it. With that postcondition, a shared process key and public deadline determine the comparison. When malloc pops the sole class-zero head and no allocator work intervenes, the free checks an empty bin, giving 66 or 80 instructions in the main arena. Both cache-pop lookups and the intervening free are replayed continuously for the ordinary key-miss fixture. [Environment replay](check_entry_environment.py) No collision-probability estimate is used. Input from the preloaded private pipe has yet to be read at this cut.
+
+Reproduce in the pinned native-proof Python/Triton environment with `python3 -B proof/v3-oblivious-inference/check_genuine_entry_dealloc.py /path/to/nitro-framed-client`. The checker pins client SHA-256 `f9550dd6511e341c7745272b60d0467ba2779dbeb10ab2cd2663ff69d57933be`. Its counts describe completed uninterrupted architectural instruction paths. Hardware retirement, interrupt/restart effects, elapsed time and the deployment distribution of allocator states require separate evidence.

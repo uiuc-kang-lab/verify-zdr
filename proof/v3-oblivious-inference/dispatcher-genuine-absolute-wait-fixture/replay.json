@@ -1,0 +1,88 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "3cdd90b9282838121dd5507ffb3e485016c922bb6a09d93ff5f1fec6ff25612b",
+    "verification_time": 1796461738,
+    "offer_sha256": "ac29eea41164a3609587664cdda70c03f9e4d7032e7f909e8307a2fc1630ff3f",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "4f0971e972618eacc5846cf6f07329fe675f584a85f31b76b178badafbdbca4e",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "private_client_output_on_fixture": "\u041f\u0440\u0438\u0432",
+  "receipt_sha256_of_response": "033ae28d996480e19df5a9bd26afa73f349d5400bea60ba0b19a78751b37701e",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 15441479,
+    "offer": 828072174,
+    "request": 1892783626,
+    "response": 182896706984,
+    "receipt": 182897369359
+  },
+  "request_wake": {
+    "signal_after_send_ns": 10935,
+    "wait_return_after_send_ns": 162583
+  },
+  "checkpoint": {
+    "start_ns": 239140737892792,
+    "deadline_ns": 239350737892792,
+    "observed_ns": 239350838505610,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3533662,
+    "enrolled_inode": 3533662,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "publication_ns": [
+      239350838715327,
+      239350838726586
+    ]
+  },
+  "observer_lateness_ns": 100612818,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a2457678aaaf22",
+  "tcp_commitment": "25aba63d70b687b5a4614e182563fe8c51304734566d0c0916cd65660605b381",
+  "prearmed": {
+    "worker_tid": 14,
+    "dispatcher_tid": 15,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 239350837892792,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 612818,
+    "timer_waiting_before_cutoff_ns": 208156799570,
+    "dispatcher_waiting_before_cutoff_ns": 208156799570,
+    "read_seen_before_cutoff_ns": 208156799570
+  },
+  "publication_timer": {
+    "target_ns": 239350840505610,
+    "interruptions": 0
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 239350838505610
+      }
+    ]
+  },
+  "exclusive_notification_channel": {
+    "ownership": "assumed_from_enrollment_through_teardown",
+    "conditional_receipt_origin": "enrolled_dispatcher"
+  }
+}

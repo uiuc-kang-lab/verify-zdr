@@ -33,8 +33,10 @@ def load(path):
 
 def record(path):
     with path.open("rb") as stream:
-        return {"bytes": os.fstat(stream.fileno()).st_size,
-                "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(CHUNK), b""):
+            digest.update(chunk)
+        return {"bytes": os.fstat(stream.fileno()).st_size, "sha256": digest.hexdigest()}
 
 
 def size(part):

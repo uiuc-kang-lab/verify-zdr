@@ -1,0 +1,159 @@
+{
+  "format": "v3-arm64-direct-checkpoint-control-v1",
+  "prompt": "Привет!",
+  "model_bytes": 1192099840,
+  "checkpoint": {
+    "start_ns": 346169776892966,
+    "deadline_ns": 346199776892966,
+    "observed_ns": 346199877390058,
+    "bit": 1,
+    "sender_pid": 1220794,
+    "sender_inode": 1220795,
+    "enrolled_inode": 1220795,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "sender_exit_wait": "pselect6-read-set-v1",
+    "publication_ns": [
+      346199877538223,
+      346199877556724
+    ],
+    "joined_handoff": "direct-slot-v1"
+  },
+  "addressed": {
+    "binary": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "weights": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "receipt": "bdee1225d59c35ff51f12215288e1c9524e2b49e447bd7bef998ca342edb5596",
+    "record_hex": "56334131000000020000d18d0000696f",
+    "answer": "Прив",
+    "events": {
+      "forwarded_ns": 346169787939488,
+      "decoder_started_ns": 346169814552912,
+      "prepared_ns": 346181251324348,
+      "client_success_seen_ns": 346199921958934,
+      "slot_published_ns": 346199921963736,
+      "slot_taken_ns": 346199922266876,
+      "decoded_ns": 346199924640621,
+      "request_forwarded_ns": 346169787873859,
+      "startup_wake_ns": 346169788099566
+    },
+    "joined_handoff": "direct-slot-v1",
+    "reference_images": {
+      "executable": "sealed-memfd",
+      "checkpoint": "immutable-fd"
+    },
+    "reader_after_forward": true,
+    "private_output_reads": [
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346181251674075,
+        "start_ns": 346200277226720,
+        "end_ns": 346200277461296,
+        "demand": 1,
+        "data": "d0",
+        "count_start_ns": 346181251600672,
+        "queued_before_wait": 0
+      },
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346200277641392,
+        "start_ns": 346200277709787,
+        "end_ns": 346200277758860,
+        "demand": 3,
+        "data": "9fd180",
+        "count_start_ns": 346200277480020,
+        "queued_before_wait": 7
+      },
+      {
+        "poll_mask": 1,
+        "select_start_ns": 346200277811315,
+        "start_ns": 346200277882448,
+        "end_ns": 346200277951630,
+        "demand": 1024,
+        "data": "d0b8d0b2",
+        "count_start_ns": 346200277763658,
+        "queued_before_wait": 4
+      },
+      {
+        "poll_mask": 16,
+        "select_start_ns": 346200278002546,
+        "start_ns": 346200777342065,
+        "end_ns": 346200777387497,
+        "demand": 1024,
+        "data": "",
+        "count_start_ns": 346200277954491,
+        "queued_before_wait": 0
+      }
+    ],
+    "private_input": true,
+    "answer_hex": "d09fd180d0b8d0b2",
+    "private_text_present": true
+  },
+  "notification_endpoint": {
+    "pid": 1220794,
+    "process_inode": 1220795,
+    "receiver": [
+      9,
+      3256245
+    ]
+  },
+  "ticket_endpoint": {
+    "pid": 1220794,
+    "process_inode": 1220795,
+    "child_stdin": [
+      9,
+      3256247
+    ],
+    "endpoints": [
+      [
+        9,
+        3256247
+      ],
+      [
+        9,
+        3256246
+      ],
+      [
+        9,
+        3256245
+      ]
+    ],
+    "families": [
+      1,
+      1,
+      1
+    ],
+    "types": [
+      1,
+      1,
+      2
+    ]
+  },
+  "ticket": {
+    "client_pid": 1220794,
+    "local_receipt": 1,
+    "sampled_ns": 346199777761593,
+    "supplied_ns": 346199777766901,
+    "bit": 1
+  },
+  "ticket_stream": {
+    "bit": 1,
+    "observed_ns": 346199777409916,
+    "pid": 1220794,
+    "inode": 1220795,
+    "eof_ns": 346200778566281
+  },
+  "publication": {
+    "target_ns": 346200276892966,
+    "bytes": 8,
+    "buffered_ns": 346199923205570,
+    "gate_ns": 346200277088892,
+    "begin_ns": 346200277094141,
+    "end_ns": 346200277329383
+  },
+  "retirement": {
+    "target_ns": 346200776892966,
+    "acquired_ns": 346169779336853,
+    "begin_ns": 346200777159652,
+    "end_ns": 346200777246922
+  }
+}

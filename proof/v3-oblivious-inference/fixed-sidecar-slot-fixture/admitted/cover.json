@@ -1,0 +1,189 @@
+{
+  "profile": "allocation-free-withheld-recipient-v1",
+  "role": "cover",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "signed_module": "i-0db0389bf245d2b27-enc01a24e8eccdd4c55",
+  "challenge_sha256": "492529f21b2b11f4cdb3e4fcd59293d991b8b44028ee898f3999be93292347d7",
+  "setup": [
+    "i-0db0389bf245d2b27",
+    "fv-zdr-canonical-prepared",
+    [
+      1,
+      33
+    ],
+    0
+  ],
+  "cutoff_seconds": 210,
+  "readiness": 1,
+  "shared_checkpoint_clock": true,
+  "measured_publication": false,
+  "counted_reads": false,
+  "addressed_exit_sha256": "e7e2cd545b693ecd846904ce9943b0f4fe9c1a682d0d64561775786dd581962a",
+  "sidecar_slot_ns": [
+    391940775187889,
+    391940775191347,
+    391940775371398
+  ],
+  "sender_exit_read_set": {
+    "syscall": "pselect6",
+    "requested_ns": [
+      250000000000
+    ],
+    "readable": true,
+    "remaining_ns": 249999220048
+  },
+  "owner_admission": {
+    "file_read_returns": [
+      65,
+      0
+    ],
+    "admission_helper_sha256": "8e75b9967d2560b4e403dcc2e0c2bd8a28fcafdd41171b37ec1f87d528c1e3ed",
+    "decision_bytes": 1,
+    "owner_tid": 17,
+    "encoder_pid": 18,
+    "record_bytes": 65,
+    "admitted": true
+  },
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": [
+    3,
+    0
+  ],
+  "recipient_raw_poll_masks": [
+    null,
+    1,
+    16
+  ],
+  "request_release_timing": {
+    "second_send_sample_to_target_ns": 1000232682,
+    "target_to_first_header_sample_ns": 2226451,
+    "target_to_request_send_sample_ns": 3303910,
+    "release_trace_samples_relative_to_target_ns": {
+      "entry": -165007952,
+      "return": 4367934
+    },
+    "owner_before_send_relative_to_target_ns": -992553792,
+    "preparation_overrun_ns": [
+      0,
+      0
+    ],
+    "owner_reply": {
+      "query_to_send_return_sample_ns": 6188293,
+      "send_return_sample_relative_to_target_ns": -992473386,
+      "availability_overrun_ns": [
+        0,
+        0
+      ],
+      "remaining_preparation_overrun_ns": [
+        0,
+        0
+      ],
+      "decision_unavailable_after_read_entry_ns": [
+        0,
+        7526614
+      ],
+      "ready_to_read_completion_ns": [
+        0,
+        827545840
+      ],
+      "read_entry_to_completion_ns": [
+        0,
+        834992048
+      ],
+      "read_samples_relative_to_target_ns": {
+        "entry": -165007952,
+        "return": -165007952
+      }
+    },
+    "eligible_to_sleep_return_ns": [
+      0,
+      2226451
+    ],
+    "sleep_return_to_header_sample_ns": [
+      0,
+      2226451
+    ]
+  },
+  "pipe_return_delays": {
+    "cumulative_bytes": [
+      1,
+      3
+    ],
+    "delays_ns": [
+      [
+        85454,
+        2330776
+      ],
+      [
+        2041829,
+        2879394
+      ],
+      [
+        1280039,
+        2449408
+      ]
+    ],
+    "probes": [
+      {
+        "poll_envelope_ns": 27863108268,
+        "unavailable_ns": [
+          27862483955,
+          27863022814
+        ],
+        "ready_ns": [
+          85454,
+          624313
+        ],
+        "read_envelope_ns": 1706463,
+        "entry_to_publication_target_ns": 27861455193,
+        "publication_target_to_poll_sample_ns": 1653075
+      },
+      {
+        "poll_envelope_ns": 243096,
+        "unavailable_ns": [
+          0,
+          0
+        ],
+        "ready_ns": [
+          243096,
+          243096
+        ],
+        "read_envelope_ns": 298706,
+        "entry_to_publication_target_ns": -3366354,
+        "publication_target_to_poll_sample_ns": 3609450
+      },
+      {
+        "poll_envelope_ns": 498489870,
+        "unavailable_ns": [
+          496591869,
+          497209831
+        ],
+        "ready_ns": [
+          1280039,
+          1898001
+        ],
+        "read_envelope_ns": 551407,
+        "entry_to_publication_target_ns": -3910834,
+        "publication_target_to_poll_sample_ns": 502400704
+      }
+    ],
+    "close_to_eof_poll_sample_ns": [
+      1280039,
+      1898001
+    ],
+    "receipt_send_sample_to_entry_ns": 235534,
+    "frame_send_sample_to_publication_target_ns": {
+      "challenge": 210441390976,
+      "offer": 209880013714,
+      "first": 209873047668,
+      "second": 209868083685,
+      "request": 208864547093,
+      "response": 27862481797,
+      "receipt": 27861690727
+    }
+  },
+  "private_notification_directory": true
+}

@@ -1,0 +1,87 @@
+{
+  "profile": "canonical-supervised-v1",
+  "architecture": "aarch64",
+  "capture": "software-authority TCP loopback",
+  "service_poll_seconds": 180,
+  "service_response_seconds": 181,
+  "ordinary_serial_pair": {
+    "authority": "session-test-registry",
+    "transport": "loopback-tcp",
+    "probe_sha256": "629e03a8fa59096123d56ae99c9f2db10b667cae1b9b0acd6f1b36c5ba8b29bc",
+    "probe_elf_machine": 183,
+    "reference_sha256": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_model": true,
+    "supervised_service": true,
+    "encoder_sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586",
+    "trials": [
+      {
+        "role": "genuine",
+        "budget_seconds": 210,
+        "readiness": 1,
+        "recipient_stdout_bytes": 8,
+        "service_confirmed": true,
+        "authenticated_record": "model reference"
+      },
+      {
+        "role": "cover",
+        "budget_seconds": 210,
+        "readiness": 0,
+        "recipient_stdout_bytes": 0,
+        "service_confirmed": true,
+        "authenticated_record": "zero-tag miss"
+      }
+    ]
+  },
+  "held_until_authenticated_receipt": {
+    "authority": "session-test-registry",
+    "transport": "loopback-tcp",
+    "probe_sha256": "629e03a8fa59096123d56ae99c9f2db10b667cae1b9b0acd6f1b36c5ba8b29bc",
+    "probe_elf_machine": 183,
+    "reference_sha256": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_model": true,
+    "supervised_service": true,
+    "encoder_sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586",
+    "model_held_through_receipt": true,
+    "trials": [
+      {
+        "role": "genuine",
+        "budget_seconds": 210,
+        "readiness": 0,
+        "recipient_stdout_bytes": 0,
+        "service_confirmed": true,
+        "authenticated_record": "zero-tag miss"
+      },
+      {
+        "role": "cover",
+        "budget_seconds": 210,
+        "readiness": 0,
+        "recipient_stdout_bytes": 0,
+        "service_confirmed": true,
+        "authenticated_record": "zero-tag miss"
+      }
+    ]
+  },
+  "ordinary_cover_repeat": {
+    "authority": "session-test-registry",
+    "transport": "loopback-tcp",
+    "probe_sha256": "629e03a8fa59096123d56ae99c9f2db10b667cae1b9b0acd6f1b36c5ba8b29bc",
+    "probe_elf_machine": 183,
+    "reference_sha256": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_model": true,
+    "supervised_service": true,
+    "encoder_sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586",
+    "trials": [
+      {
+        "role": "cover",
+        "budget_seconds": 210,
+        "readiness": 1,
+        "recipient_stdout_bytes": 0,
+        "service_confirmed": true,
+        "authenticated_record": "model reference"
+      }
+    ]
+  }
+}

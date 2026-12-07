@@ -178,6 +178,9 @@ pub fn softmax(scores: &mut [f32])
         decreases scores.len() - i,
     {
         proof { canonical_idempotent(max); }
+        #[cfg(feature = "v3-oblivious")]
+        { max = crate::v3_math::select_float(lt(max, scores[i]), max, scores[i]); }
+        #[cfg(not(feature = "v3-oblivious"))]
         if lt(max, scores[i]) { max = scores[i]; }
         i += 1;
     }

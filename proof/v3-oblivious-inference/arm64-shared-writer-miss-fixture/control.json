@@ -1,0 +1,132 @@
+{
+  "format": "v3-arm64-direct-checkpoint-control-v1",
+  "prompt": "Привет!",
+  "model_bytes": 1192099840,
+  "checkpoint": {
+    "start_ns": 349310835609878,
+    "deadline_ns": 349311835609878,
+    "observed_ns": 349311936064269,
+    "bit": 0,
+    "sender_pid": 1292181,
+    "sender_inode": 1292182,
+    "enrolled_inode": 1292182,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "notification_wait": "kernel-recvmsg-v1",
+    "sender_exit_wait": "pselect6-read-set-v1",
+    "publication_ns": [
+      349311936284363,
+      349311936308410
+    ],
+    "joined_handoff": "direct-slot-v1"
+  },
+  "addressed": {
+    "binary": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "weights": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "receipt": "bdee1225d59c35ff51f12215288e1c9524e2b49e447bd7bef998ca342edb5596",
+    "record_hex": "56334131000000020000d18d0000696f",
+    "answer": "",
+    "events": {
+      "forwarded_ns": 349310846934770,
+      "decoder_started_ns": 349310884155921,
+      "prepared_ns": 349322288974607,
+      "request_forwarded_ns": 349310846874354,
+      "startup_wake_ns": 349310847021562
+    },
+    "joined_handoff": "direct-slot-v1",
+    "reference_images": {
+      "executable": "sealed-memfd",
+      "checkpoint": "immutable-fd"
+    },
+    "reader_after_forward": true,
+    "private_output_reads": [
+      {
+        "poll_mask": 16,
+        "select_start_ns": 349310899554515,
+        "start_ns": 349312835980442,
+        "end_ns": 349312836003904,
+        "demand": 1,
+        "data": "",
+        "count_start_ns": 349310899403506,
+        "queued_before_wait": 0
+      }
+    ],
+    "private_input": true,
+    "answer_hex": "",
+    "private_text_present": false
+  },
+  "notification_endpoint": {
+    "pid": 1292181,
+    "process_inode": 1292182,
+    "receiver": [
+      9,
+      3408909
+    ]
+  },
+  "ticket_endpoint": {
+    "pid": 1292181,
+    "process_inode": 1292182,
+    "child_stdin": [
+      9,
+      3408911
+    ],
+    "endpoints": [
+      [
+        9,
+        3408911
+      ],
+      [
+        9,
+        3408910
+      ],
+      [
+        9,
+        3408909
+      ]
+    ],
+    "families": [
+      1,
+      1,
+      1
+    ],
+    "types": [
+      1,
+      1,
+      2
+    ]
+  },
+  "ticket": {
+    "client_pid": 1292181,
+    "local_receipt": 1,
+    "sampled_ns": 349311836422903,
+    "supplied_ns": 349311836426562,
+    "bit": 0
+  },
+  "ticket_stream": {
+    "bit": 1,
+    "observed_ns": 349311836059938,
+    "pid": 1292181,
+    "inode": 1292182,
+    "eof_ns": 349322290850806
+  },
+  "publication": {
+    "target_ns": 349312335609878,
+    "receipt_gate": "paired-qualified-visible-v2",
+    "bytes": 0,
+    "buffered_ns": 349311939230738,
+    "gate_ns": 349312335772369,
+    "receipt_observed_ns": 349311936064269,
+    "receipt_checked_ns": 349312335808490,
+    "begin_ns": 349312335809528,
+    "end_ns": 349312335810034,
+    "writer_close_begin_ns": 349312335812251,
+    "writer_close_end_ns": 349312335887408
+  },
+  "retirement": {
+    "target_ns": 349312835609878,
+    "acquired_ns": 349310838399611,
+    "begin_ns": 349312835838707,
+    "end_ns": 349312835942447
+  },
+  "expected_bit": 0
+}

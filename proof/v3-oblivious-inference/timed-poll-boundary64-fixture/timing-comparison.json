@@ -1,0 +1,266 @@
+{
+  "sessions": [
+    {
+      "archive": "timed-poll-public-eof-fixture",
+      "case": "hello",
+      "signed_module_id": "i-0db0389bf245d2b27-enc01a23dec2f5dc791",
+      "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+      "prompt_bytes": 5,
+      "answer_bytes": 6,
+      "frame_payload_bytes": {
+        "challenge": 32,
+        "offer": 4670,
+        "first": 48,
+        "second": 48,
+        "request": 1081,
+        "response": 46,
+        "receipt": 32
+      },
+      "socket_calls": 22,
+      "complete_receives_since_challenge_forward_ns": [
+        1056215251,
+        1064499444,
+        1065776984,
+        2118130794,
+        182116247905,
+        182119631072
+      ],
+      "returns_since_challenge_forward_ns": [
+        0,
+        1059248516,
+        1064543130,
+        1068546228,
+        2118278991,
+        182119307134,
+        182119726480,
+        182119745952
+      ],
+      "request_send_start_to_first_response_return_ns": 179997987451
+    },
+    {
+      "archive": "timed-poll-boundary64-fixture",
+      "case": "boundary64",
+      "signed_module_id": "i-0db0389bf245d2b27-enc01a23e04e4d59dc8",
+      "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+      "prompt_bytes": 64,
+      "answer_bytes": 3,
+      "frame_payload_bytes": {
+        "challenge": 32,
+        "offer": 4669,
+        "first": 48,
+        "second": 48,
+        "request": 1081,
+        "response": 46,
+        "receipt": 32
+      },
+      "socket_calls": 22,
+      "complete_receives_since_challenge_forward_ns": [
+        1057563458,
+        1066545803,
+        1067779510,
+        2119906663,
+        182117836941,
+        182121119897
+      ],
+      "returns_since_challenge_forward_ns": [
+        0,
+        1061460336,
+        1066600912,
+        1071352083,
+        2119968858,
+        182120856500,
+        182121215871,
+        182121234657
+      ],
+      "request_send_start_to_first_response_return_ns": 179997847968
+    },
+    {
+      "archive": "timed-poll-repeat-hello-fixture",
+      "case": "hello",
+      "signed_module_id": "i-0db0389bf245d2b27-enc01a23e08129d752a",
+      "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+      "prompt_bytes": 5,
+      "answer_bytes": 6,
+      "frame_payload_bytes": {
+        "challenge": 32,
+        "offer": 4668,
+        "first": 48,
+        "second": 48,
+        "request": 1081,
+        "response": 46,
+        "receipt": 32
+      },
+      "socket_calls": 22,
+      "complete_receives_since_challenge_forward_ns": [
+        1059068046,
+        1067393486,
+        1068691389,
+        2122714739,
+        182120697426,
+        182123970317
+      ],
+      "returns_since_challenge_forward_ns": [
+        0,
+        1062169533,
+        1067438853,
+        1071476303,
+        2122773601,
+        182123714503,
+        182124060162,
+        182124078693
+      ],
+      "request_send_start_to_first_response_return_ns": 179997903067
+    }
+  ],
+  "phases": {
+    "challenge": {
+      "min_ns": 0,
+      "max_ns": 0,
+      "center_ns": 0,
+      "radius_ns": 0
+    },
+    "offer": {
+      "min_ns": 1059248516,
+      "max_ns": 1062169533,
+      "center_ns": 1060709024,
+      "radius_ns": 1460509
+    },
+    "first": {
+      "min_ns": 1064543130,
+      "max_ns": 1067438853,
+      "center_ns": 1065990991,
+      "radius_ns": 1447862
+    },
+    "second": {
+      "min_ns": 1068546228,
+      "max_ns": 1071476303,
+      "center_ns": 1070011265,
+      "radius_ns": 1465038
+    },
+    "request": {
+      "min_ns": 2118278991,
+      "max_ns": 2122773601,
+      "center_ns": 2120526296,
+      "radius_ns": 2247305
+    },
+    "response": {
+      "min_ns": 182119307134,
+      "max_ns": 182123714503,
+      "center_ns": 182121510818,
+      "radius_ns": 2203685
+    },
+    "receipt": {
+      "min_ns": 182119726480,
+      "max_ns": 182124060162,
+      "center_ns": 182121893321,
+      "radius_ns": 2166841
+    },
+    "client_eof": {
+      "min_ns": 182119745952,
+      "max_ns": 182124078693,
+      "center_ns": 182121912322,
+      "radius_ns": 2166371
+    }
+  },
+  "minimum_uniform_radius_ns": 2247305,
+  "repeated_case_envelopes": {
+    "hello": {
+      "samples": 2,
+      "phases": {
+        "challenge": {
+          "min_ns": 0,
+          "max_ns": 0,
+          "center_ns": 0,
+          "radius_ns": 0
+        },
+        "offer": {
+          "min_ns": 1059248516,
+          "max_ns": 1062169533,
+          "center_ns": 1060709024,
+          "radius_ns": 1460509
+        },
+        "first": {
+          "min_ns": 1064543130,
+          "max_ns": 1067438853,
+          "center_ns": 1065990991,
+          "radius_ns": 1447862
+        },
+        "second": {
+          "min_ns": 1068546228,
+          "max_ns": 1071476303,
+          "center_ns": 1070011265,
+          "radius_ns": 1465038
+        },
+        "request": {
+          "min_ns": 2118278991,
+          "max_ns": 2122773601,
+          "center_ns": 2120526296,
+          "radius_ns": 2247305
+        },
+        "response": {
+          "min_ns": 182119307134,
+          "max_ns": 182123714503,
+          "center_ns": 182121510818,
+          "radius_ns": 2203685
+        },
+        "receipt": {
+          "min_ns": 182119726480,
+          "max_ns": 182124060162,
+          "center_ns": 182121893321,
+          "radius_ns": 2166841
+        },
+        "client_eof": {
+          "min_ns": 182119745952,
+          "max_ns": 182124078693,
+          "center_ns": 182121912322,
+          "radius_ns": 2166371
+        }
+      },
+      "pooled_extension_ns": {
+        "challenge": 0,
+        "offer": 0,
+        "first": 0,
+        "second": 0,
+        "request": 0,
+        "response": 0,
+        "receipt": 0,
+        "client_eof": 0
+      }
+    }
+  },
+  "forwarding_after_complete_receive": {
+    "minimum_uniform_radius_ns": 2203685,
+    "phases": {
+      "offer": {
+        "earliest_forward_ns": 1059248516,
+        "minimum_radius_ns": 1460509,
+        "target_ns": 1061452201
+      },
+      "first": {
+        "earliest_forward_ns": 1064543130,
+        "minimum_radius_ns": 55109,
+        "target_ns": 1066746815
+      },
+      "second": {
+        "earliest_forward_ns": 1068546228,
+        "minimum_radius_ns": 1465038,
+        "target_ns": 1070749913
+      },
+      "request": {
+        "earliest_forward_ns": 2118278991,
+        "minimum_radius_ns": 62195,
+        "target_ns": 2120482676
+      },
+      "response": {
+        "earliest_forward_ns": 182119307134,
+        "minimum_radius_ns": 2203685,
+        "target_ns": 182121510819
+      },
+      "receipt": {
+        "earliest_forward_ns": 182119726480,
+        "minimum_radius_ns": 95974,
+        "target_ns": 182121930165
+      }
+    }
+  }
+}

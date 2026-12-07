@@ -1,0 +1,78 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "abd44f29a2cc65b602aae66d52db76aa7e9446de4dc7a8523f2df737bcb82ae9",
+    "verification_time": 1796459359,
+    "offer_sha256": "e2fe48ab97d46364cb35e09c9bbb78a4962729e5bc38cc59313f88cd1c321189",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "607440f70198726d10d8fa80294d4181ada1678d1259ef265547010dd0d59d4f",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4671,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "private_client_output_on_fixture": "\u041f\u0440\u0438\u0432",
+  "receipt_sha256_of_response": "91e9cf9050791bcae9333ebd36b169743f9fa0e8baf9b1eea9452d73be22c179",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 15682654,
+    "offer": 1079384535,
+    "request": 2136620917,
+    "response": 183140604442,
+    "receipt": 183141403706
+  },
+  "request_wake": {
+    "signal_after_send_ns": 15930,
+    "wait_return_after_send_ns": 521752
+  },
+  "checkpoint": {
+    "start_ns": 236761517252806,
+    "deadline_ns": 236971517252806,
+    "observed_ns": 236971618729256,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3516030,
+    "enrolled_inode": 3516030,
+    "publication_ns": [
+      236971619110828,
+      236971619125237
+    ]
+  },
+  "observer_lateness_ns": 101476450,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a245522ad6043b",
+  "tcp_commitment": "23595ab96042a80e0643cf82658247f5921964554dc832091e56de3931dde9fb",
+  "prearmed": {
+    "worker_tid": 14,
+    "dispatcher_tid": 15,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 236971617252806,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1476450,
+    "timer_waiting_before_cutoff_ns": 207906624425,
+    "dispatcher_waiting_before_cutoff_ns": 207906624425,
+    "read_seen_before_cutoff_ns": 207906624425
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 236971618729256
+      }
+    ]
+  }
+}

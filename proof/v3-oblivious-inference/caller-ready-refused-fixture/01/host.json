@@ -1,0 +1,162 @@
+{
+  "caller_sha256": "aedd52241a6f92cd5297e6b475c60bc30e1efd6db51e23d8d4f197b509b43064",
+  "ingress_port": 5123,
+  "service_relay_profile": "native-serial-service-frames-v1",
+  "receipt_sweeps": "outer-request-response-bytes-v2",
+  "input_boundary": "input-after-outer-handshake-v1",
+  "native_transfer_mapping": {
+    "launcher_tid": 2943675,
+    "elf_sha256": "ad5a554bae9b45bca92fd8f7f88a6dce6a7550eac15b56c5864bee050e883c3d",
+    "entry_offset": 4096,
+    "code_bytes": 174,
+    "code_sha256": "a122849e14b092354126de713e258384012a69613f940d1a1699d8db300c0f6a",
+    "mode": "r-xp",
+    "seals": 15
+  },
+  "ingress_relay": "native-single-byte-ingress-v1",
+  "public_challenge": "615c485b89b09a2bd18157c300859f0475392929e9d5f48b4113be5cdc6153f7",
+  "host_lifecycle_root_tid": 2943675,
+  "caller_launch_profile": "prepared-detached-v1",
+  "caller_prepare_cli_pid": 2943684,
+  "caller_prepare_wrapper_sha256": "d070e7fe78cf35f69dff83a9ac0ba3447d6e6e927290e8c3d7b411bc2bdb5ba2",
+  "caller_prepare_image": "sha256:92eabc84e3b51e5aaea3ec0f8886a46b92948e7384009a706c8b370164d12c98",
+  "service_connect_profile": "before-proxy-birth-v1",
+  "initial_cpu_pool": "1,33",
+  "initial_online": "0,2-32,34-63",
+  "initial_small_hugepages": 0,
+  "service": {
+    "EnclaveName": "v3-service-a66ba0b671b1",
+    "EnclaveID": "i-0db0389bf245d2b27-enc1a2525585eee5f5",
+    "ProcessID": 2944012,
+    "EnclaveCID": 523,
+    "NumberOfCPUs": 2,
+    "CPUIDs": [
+      1,
+      33
+    ],
+    "MemoryMiB": 4620,
+    "State": "RUNNING",
+    "Flags": "NONE",
+    "Measurements": {
+      "HashAlgorithm": "Sha512_48 { .. }",
+      "PCR0": "bfc8c289545adb0884f00b867d5e8cd5a0cee79fa8eab72348e35fc00be9f33e7a78371e94d75aa799e8235b95e5740b",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "9aa965d0e1d1ad3de8483048ad2935b60c5230aee3a6a7273b4b5cde04e3209e56e31a7fd215d2f03f0ae952eaf4ec51"
+    }
+  },
+  "recipient": {
+    "EnclaveName": "v3-recipient-fd16e7302558",
+    "EnclaveID": "i-0db0389bf245d2b27-enc1a25255c1ea3d74",
+    "ProcessID": 2944561,
+    "EnclaveCID": 524,
+    "NumberOfCPUs": 2,
+    "CPUIDs": [
+      29,
+      61
+    ],
+    "MemoryMiB": 512,
+    "State": "RUNNING",
+    "Flags": "NONE",
+    "Measurements": {
+      "HashAlgorithm": "Sha512_48 { .. }",
+      "PCR0": "92c8a86d8afd862c12be6ecc5454ca72ee59dcd9ee400e2cb2216710fcfa42b845ea08079331257001108315e90dc9ea",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "591d1d27f1a6db5168eededc8812b5d53d39fce0f54397d7dae3a048e2a2a2dc53825b237f881384b49929442bce7fe4"
+    }
+  },
+  "service_connection_before_proxy": {
+    "cid": 523,
+    "port": 5000,
+    "pid": 2943675
+  },
+  "input_proxy_tid": 2944720,
+  "origin_offer_observed_at": 1796677683,
+  "caller_readiness": {
+    "profile": "caller-ready-before-stdin-v1",
+    "nonce": "8e2a2a3fe4c9343be22838079ed964d604838b87e70ccc6baa64a28190f646df",
+    "ack": "5975092b7d9cac4130a12cdc32b792fad4fffb5e9e30e8a0acc004a5e5b222fa95"
+  },
+  "public_opening_flights_sha256": "ccabe6ffdf57d1adb43190625f04b58f87cd439d113d2a30e73700820fb923a2",
+  "input_opening_tid": 2944757,
+  "public_synthetic_fixture": "refused",
+  "public_input_sha256": "d9c11a8a56bfc4b59a6f2fb59481a0691d8b0006296b9d5a4a889ed5d727ffe9",
+  "before_request_tid": 2944758,
+  "before_last_request_byte_tid": 2944759,
+  "offer_observed_at": 1796677683,
+  "response_first_byte_tid": 2961003,
+  "response_received_tid": 2961004,
+  "completion_observed_at": 1796677894,
+  "detached_caller_counter": {
+    "profile": "linux-prepared-peer-inherited-user-instructions-v1",
+    "peer": {
+      "endpoint": "127.0.0.1:59793",
+      "caller_sha256": "aedd52241a6f92cd5297e6b475c60bc30e1efd6db51e23d8d4f197b509b43064",
+      "wrapper_sha256": "d070e7fe78cf35f69dff83a9ac0ba3447d6e6e927290e8c3d7b411bc2bdb5ba2",
+      "pid": 2943746,
+      "uid": 65534,
+      "gid": 65534,
+      "start_ticks": 45506767,
+      "host_pid_namespace": 4026531836,
+      "peer_pid_namespace": 4026532536,
+      "cgroup_inode": 1498058,
+      "container_id": "471c0a287768f353689d9b4bc3f867597b04e6c673cb162420f8cbafdfb6418d",
+      "boot_id": "eff5180f-3c2b-4184-b1b6-03a16ac7bf8f",
+      "argv_sha256": "2b6bcdd269a37e273945b506bb2e76f5a91ae3857db3684723fe10f4ba8a2a56"
+    },
+    "samples": {
+      "before_provision": [
+        0,
+        0,
+        0
+      ],
+      "before_submit": [
+        0,
+        0,
+        0
+      ],
+      "before_input_marker": [
+        53261961,
+        10874925,
+        10874925
+      ],
+      "after_input_marker": [
+        53261961,
+        10874925,
+        10874925
+      ],
+      "before_request_tid": [
+        53272421,
+        10974752,
+        10974752
+      ],
+      "before_last_request_byte_tid": [
+        53272421,
+        10974752,
+        10974752
+      ],
+      "response_first_byte_tid": [
+        53272421,
+        10974752,
+        10974752
+      ],
+      "response_received_tid": [
+        53272421,
+        10974752,
+        10974752
+      ]
+    },
+    "empty_at_peer_exit": true,
+    "terminal": [
+      112159318,
+      19864735,
+      19864735
+    ],
+    "challenge": "615c485b89b09a2bd18157c300859f0475392929e9d5f48b4113be5cdc6153f7"
+  },
+  "caller_exit": 0,
+  "recipient_teardown_cli_pid": 2961005,
+  "remaining_enclaves": [],
+  "final_cpu_pool": "1,33",
+  "final_online": "0,2-32,34-63",
+  "final_small_hugepages": 0
+}

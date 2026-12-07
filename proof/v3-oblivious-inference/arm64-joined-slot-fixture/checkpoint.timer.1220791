@@ -1,0 +1,7 @@
+ppoll([{fd=4, events=POLLIN}], 1, {tv_sec=60, tv_nsec=0}, NULL, 0) = 1 ([{fd=4, revents=POLLIN}], left {tv_sec=29, tv_nsec=901869541})
+recvmsg(4, {msg_name=0xffff7b1283c8, msg_namelen=110 => 0, msg_iov=[{iov_base="\1", iov_len=2}], msg_iovlen=1, msg_control=[{cmsg_len=28, cmsg_level=SOL_SOCKET, cmsg_type=SCM_CREDENTIALS, cmsg_data={pid=1220794, uid=1001, gid=1001}}, {cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_PIDFD, cmsg_data=6}], msg_controllen=56, msg_flags=MSG_CMSG_CLOEXEC}, MSG_CMSG_CLOEXEC) = 1
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=346199, tv_nsec=879390058}, NULL) = 0
+pselect6(7, [6], NULL, NULL, {tv_sec=250, tv_nsec=0}, {sigmask=NULL, sigsetsize=8}) = 1 (in [6], left {tv_sec=249, tv_nsec=957936827})
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=1220794, si_uid=1001, si_status=0, si_utime=4 /* 0.04 s */, si_stime=0} ---
+close(6)                                = 0
+exit(0)                                 = ?

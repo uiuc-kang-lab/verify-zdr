@@ -1,0 +1,158 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "456dcf9b0ca01eff8fe7ed7927eede98d8334cc3d26b786f3d6c3589265754ca",
+    "verification_time": 1796450638,
+    "offer_sha256": "a61ffb6c5ed53901a074b5aeec66871b3dc67739bf8053dff93a1fb76f4b8f9f",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "c17ceb7aa4d20f35e051e650197920b3f411bea66caa802a55a6d607382c5d7a",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "private_client_output_on_fixture": "\u041f\u0440\u0438\u0432",
+  "receipt_sha256_of_response": "745ad560ddaeb35165ae0895d46569e5bca3c2e866b457e5ef4aa516d04359a6",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 17673327,
+    "offer": 828229920,
+    "request": 1891323379,
+    "response": 182895170740,
+    "receipt": 182895912500
+  },
+  "request_wake": {
+    "signal_after_send_ns": 11791,
+    "wait_return_after_send_ns": 156954
+  },
+  "checkpoint": {
+    "start_ns": 228041050910709,
+    "deadline_ns": 228251050910709,
+    "observed_ns": 228251152450553,
+    "bit": 1
+  },
+  "observer_lateness_ns": 101539844,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a244cd1a3b5fff",
+  "tcp_commitment": "080a942da71ab272c3fc0ff8e8dd46d5bdbed580b9b0fb88e08cf360765943c0",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 228251150910709,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1539844,
+    "timer_waiting_before_cutoff_ns": 208155288649,
+    "dispatcher_waiting_before_cutoff_ns": 208155288649,
+    "read_seen_before_cutoff_ns": 208155288649
+  },
+  "private_output_reads": {
+    "cumulative_bytes": [
+      1,
+      4,
+      8
+    ],
+    "read_start_ns": [
+      228251551811646,
+      228251554262292,
+      228251554366709,
+      228252053456944
+    ],
+    "read_return_ns": [
+      228251554159347,
+      228251554301698,
+      228251554405009,
+      228252053885053
+    ],
+    "eof_ns": 228252053885053,
+    "filled_positive_reads": true,
+    "byte_publication_upper_ns": [
+      228251551811646,
+      228251554223682,
+      228251554223682,
+      228251554223682,
+      228251554223682,
+      228251554223682,
+      228251554223682,
+      228251554223682
+    ],
+    "final_writer_close_upper_ns": 228252053456944,
+    "poll_masks": [
+      1,
+      1,
+      1,
+      16
+    ],
+    "hangup_cursor_interval": [
+      5,
+      8
+    ],
+    "last_open_lower_ns": 228251554336362,
+    "certified_ready_at_entry": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "count_start_ns": [
+      228223946904203,
+      228251554173121,
+      228251554304272,
+      228251554406622
+    ],
+    "queued_before_wait": [
+      0,
+      7,
+      4,
+      0
+    ],
+    "byte_publication_lower_ns": [
+      228223946904203,
+      228223946904203,
+      228223946904203,
+      228223946904203,
+      228223946904203,
+      228223946904203,
+      228223946904203,
+      228223946904203
+    ],
+    "publication_upper_ns": 228251551811646,
+    "select_start_ns": [
+      228223946950562,
+      228251554223682,
+      228251554336362,
+      228251554437410
+    ]
+  },
+  "writer_retirement": {
+    "target_ns": 228252050910709,
+    "acquired_ns": 228041053757985,
+    "begin_ns": 228252051351900,
+    "end_ns": 228252051892995
+  },
+  "staged_publication": {
+    "target_ns": 228251550910709,
+    "bytes": 8,
+    "buffered_ns": 228251155164867,
+    "gate_ns": 228251551259675,
+    "begin_ns": 228251551260404,
+    "end_ns": 228251551786235,
+    "publication_bracket_ns": [
+      228251551260404,
+      228251551786235
+    ]
+  }
+}

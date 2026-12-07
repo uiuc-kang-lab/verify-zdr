@@ -1,0 +1,140 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "630cf2c7dbe445f31ceffdb7227bcc80a22b402d8eaf8e14a67d7846f7b6f7f9",
+    "verification_time": 1796461965,
+    "offer_sha256": "d7f1ddfe503312d802762e8cb2440b23b4b577adef000cefe067a46fafd87e95",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "5b7bb61e04aba712720041672a8e5f01e2e79f300f8dc7dec72001af33647407",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4669,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "bdee1225d59c35ff51f12215288e1c9524e2b49e447bd7bef998ca342edb5596",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 21425593,
+    "offer": 828912950,
+    "request": 1890114024,
+    "response": 182891633685,
+    "receipt": 182892425638
+  },
+  "checkpoint": {
+    "start_ns": 239368490741623,
+    "deadline_ns": 239578490741623,
+    "observed_ns": 239578592511505,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3538115,
+    "enrolled_inode": 3538115,
+    "publication_delay_ns": 2000000,
+    "publication_poll_ns": 2000000,
+    "publication_ns": [
+      239578593747517,
+      239578593755399
+    ]
+  },
+  "observer_lateness_ns": 101769882,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a24579f24bf7bf",
+  "tcp_commitment": "f6277f74f2468a5c7225f833fb6934144e02cef0c61ce54a3ef35b4850dd6ab6",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 239578590741623,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1769882,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 239578493475821,
+      "protected_query_after_cutoff_ns": 2728874,
+      "reply_supply_started_after_cutoff_ns": 2734198,
+      "cover_socket_closed_by_ns": 239551429246603,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ],
+      "ticket_fd": 3
+    },
+    "timer_waiting_before_cutoff_ns": 208155284402,
+    "dispatcher_waiting_before_cutoff_ns": 208155284402,
+    "read_seen_before_cutoff_ns": 208155284402
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "bdee1225d59c35ff51f12215288e1c9524e2b49e447bd7bef998ca342edb5596",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197586011787,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 208098709315,
+    "startup_wake_after_request_ns": 166052,
+    "decoder_started_after_response_read_entry_ns": 11089378,
+    "request_signal_after_send_ns": 9821,
+    "decoder_started_after_request_ns": 11176661,
+    "request_to_response_read_ns": 87283,
+    "client_success_seen_before_private_send_return_ns": 60782
+  },
+  "ticket_endpoint": {
+    "inherited_stream_inode": 6823445,
+    "ticket_peer_inode": 6823444,
+    "notification_receiver_inode": 6823441
+  },
+  "ticket_stream": {
+    "observed_before_dispatch_target": true,
+    "target_minus_receipt_ns": 98088705
+  },
+  "publication_timer": {
+    "target_ns": 239578594511505,
+    "interruptions": 0,
+    "later_completed_targets_ns": [
+      239578595695756
+    ]
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 239578592511505
+      }
+    ]
+  },
+  "exclusive_notification_channel": {
+    "ownership": "assumed_from_enrollment_through_teardown",
+    "conditional_receipt_origin": "enrolled_dispatcher"
+  }
+}

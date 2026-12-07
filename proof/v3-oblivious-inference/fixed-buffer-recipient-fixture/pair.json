@@ -1,0 +1,126 @@
+{
+  "profile": "allocation-free-withheld-recipient-v1",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "client_sha256": "9e7ad3b8444071c2f5feb73322087ebe5fd9a678851c94e0aa1962330ec7fead",
+  "encoder_sha256": "c99e0c92ca4cf12c6deda99a40710f0b07b04fb204b6e95d5ed185ff236266a8",
+  "signed_modules": {
+    "genuine": "i-0db0389bf245d2b27-enc01a24e438e411215",
+    "cover": "i-0db0389bf245d2b27-enc01a24e4717d81ba6"
+  },
+  "cutoff_seconds": 210,
+  "same_observed_outcome": true,
+  "private_notification_directory": true,
+  "receipt_relative_reads": {
+    "returned_bytes": {
+      "certain_ns": [
+        [
+          399293875,
+          400017806
+        ]
+      ],
+      "possible_ns": [
+        [
+          399050219,
+          400051879
+        ]
+      ]
+    },
+    "returned_widths_and_eof": {
+      "certain_ns": [
+        [
+          399293875,
+          400017806
+        ],
+        [
+          899273713,
+          899461084
+        ]
+      ],
+      "possible_ns": [
+        [
+          399050219,
+          400051879
+        ],
+        [
+          899226175,
+          899515199
+        ]
+      ]
+    },
+    "schedule_fit": {
+      "matching_read_widths": true,
+      "genuine_minus_cover_brackets_ns": [
+        [
+          -921160,
+          -633802
+        ],
+        [
+          -690652,
+          -617848
+        ],
+        [
+          -289024,
+          -187371
+        ]
+      ],
+      "minimum_max_error_without_shift_ns": 633802,
+      "optimal_shift_range_ns": [
+        -461413,
+        -461413
+      ],
+      "minimum_max_error_with_shift_ns": 172389
+    }
+  },
+  "recipient_raw_poll_masks": {
+    "genuine": [
+      null,
+      1,
+      16
+    ],
+    "cover": [
+      null,
+      1,
+      16
+    ]
+  },
+  "pipe_return_delays": {
+    "matching_read_widths": true,
+    "cumulative_bytes": [
+      1,
+      3
+    ],
+    "genuine_minus_cover_return_delay_ns": [
+      [
+        -169710,
+        206832
+      ],
+      [
+        60798,
+        222786
+      ],
+      [
+        -223701,
+        30331
+      ]
+    ],
+    "genuine_minus_cover_close_to_eof_poll_sample_ns": [
+      -169586,
+      -17207
+    ]
+  },
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": {
+    "genuine": [
+      3,
+      0
+    ],
+    "cover": [
+      3,
+      0
+    ]
+  },
+  "addressed_exit_sha256": "e7e2cd545b693ecd846904ce9943b0f4fe9c1a682d0d64561775786dd581962a"
+}

@@ -1,0 +1,149 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "5e365c848e8101993c7c2bb4022fff4ceb59d72d6cd56233d5e20ece183123c4",
+    "verification_time": 1796357170,
+    "offer_sha256": "1f915ed8a39e0cdae47de9b16c4af7637893f1bfc15831bbdd1908d4094c751e",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "99df96cb6028ada6aa796b355c3748601e2f502200684e52111d284162e00e3d",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4672,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "50e242a97525d1026d3f369ca104038c35bd38c194a141005ce9fd87cbd8306b",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 16260284,
+    "offer": 1079656173,
+    "request": 2144020371,
+    "response": 183146048241,
+    "receipt": 183146788575
+  },
+  "checkpoint": {
+    "start_ns": 134572606856589,
+    "deadline_ns": 134782606856589,
+    "observed_ns": 134782708380696,
+    "bit": 1
+  },
+  "observer_lateness_ns": 101524107,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23f3ae5234509",
+  "tcp_commitment": "639c7728da8761de8c2db1b97cbe460804cc1cad27f3ed70db2417a063a0afdb",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 134782706856589,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1524107,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 134782608754993,
+      "protected_query_after_cutoff_ns": 1887730,
+      "reply_supply_started_after_cutoff_ns": 1898404,
+      "cover_socket_closed_by_ns": 134755764163531,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "timer_waiting_before_cutoff_ns": 207905763381,
+    "dispatcher_waiting_before_cutoff_ns": 207905763381,
+    "read_seen_before_cutoff_ns": 207905763381
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "50e242a97525d1026d3f369ca104038c35bd38c194a141005ce9fd87cbd8306b",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197533578096,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207843910730,
+    "startup_wake_after_request_ns": 154149,
+    "decoder_started_after_response_read_entry_ns": 11984165,
+    "request_signal_after_send_ns": 9067,
+    "decoder_started_after_request_ns": 12068899,
+    "request_to_response_read_ns": 84734,
+    "client_success_seen_before_private_send_return_ns": 60754,
+    "private_output_reads": {
+      "cumulative_bytes": [
+        1,
+        4,
+        8
+      ],
+      "read_start_ns": [
+        134782714190062,
+        134782714262601,
+        134782714346263,
+        134782714411227
+      ],
+      "read_return_ns": [
+        134782714225055,
+        134782714314070,
+        134782714379469,
+        134782714443101
+      ],
+      "eof_ns": 134782714443101,
+      "filled_positive_reads": true
+    },
+    "addressed_record_received_ns": 134782710617228,
+    "prestarted_decoder": {
+      "wait_seen_before_cutoff_ns": 201403945905,
+      "stdin_record_bytes": 16,
+      "stdout_bytes": 8
+    }
+  },
+  "private_output_reads": {
+    "cumulative_bytes": [
+      1,
+      4,
+      8
+    ],
+    "read_start_ns": [
+      134782714190062,
+      134782714262601,
+      134782714346263,
+      134782714411227
+    ],
+    "read_return_ns": [
+      134782714225055,
+      134782714314070,
+      134782714379469,
+      134782714443101
+    ],
+    "eof_ns": 134782714443101,
+    "filled_positive_reads": true
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "eof_retirement_comparison": {
+    "real_write_after_eof_ns": [
+      14397,
+      52732
+    ],
+    "cover_write_after_eof_ns": [
+      14188,
+      50647
+    ],
+    "cover_minus_real_acceptance_ns": [
+      -38544,
+      36250
+    ],
+    "real_accept_after_syscall_eof_ns": [
+      14397,
+      116085
+    ],
+    "cover_accept_after_syscall_eof_ns": [
+      14188,
+      117522
+    ],
+    "cover_minus_real_syscall_relative_ns": [
+      -101897,
+      103125
+    ]
+  },
+  "matched_relay_placement": {
+    "relay_cpus": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "reserved_core": [
+      0,
+      32
+    ]
+  },
+  "paired_retirement_wait": {
+    "reader_cpu": 0,
+    "genuine_wait_seen_before_clock_ns": 15306617614,
+    "cover_wait_seen_before_eof_anchor_ns": 181752322358
+  },
+  "matched_addressed_private_answer": "\u041f\u0440\u0438\u0432",
+  "dispatcher_waiting_before_cutoff_ns": [
+    208158090682,
+    207908415302
+  ],
+  "cover_minus_genuine_send_entry_interval_ns": [
+    -1619898,
+    1402577
+  ],
+  "notification_timing": {
+    "target_after_cutoff_ns": [
+      100000000,
+      100000000
+    ],
+    "observed_after_target_ns": [
+      1619898,
+      1402577
+    ],
+    "cover_minus_genuine_target_offset_ns": 0,
+    "cover_minus_genuine_post_target_ns": -217321
+  },
+  "response_byte_upper_bound_at_cutoff": [
+    50,
+    50
+  ],
+  "public_clock_send_returns_ns": [
+    {
+      "challenge": 14480221,
+      "offer": 827278661,
+      "request": 1894846940,
+      "response": 182898757991,
+      "receipt": 182899507442
+    },
+    {
+      "challenge": 17736056,
+      "offer": 1078170254,
+      "request": 2148628809,
+      "response": 183150576063,
+      "receipt": 183151311902
+    }
+  ],
+  "private_stream": {
+    "cumulative_bytes": [
+      [
+        1,
+        4,
+        8
+      ],
+      [
+        1,
+        4,
+        8
+      ]
+    ],
+    "filled_positive_reads": [
+      true,
+      true
+    ],
+    "same_byte_chunks": true,
+    "read_returns_after_target_ns": [
+      [
+        2524721,
+        2609895,
+        2692009,
+        3045653
+      ],
+      [
+        8087238,
+        8162446,
+        8231725,
+        8295841
+      ]
+    ],
+    "cover_minus_genuine_read_return_ns": [
+      5562517,
+      5552551,
+      5539716,
+      5250188
+    ],
+    "guaranteed_return_disagreement_windows_ns": [
+      [
+        2524721,
+        8199043
+      ]
+    ],
+    "possible_return_disagreement_windows_ns": [
+      [
+        2481820,
+        8231725
+      ]
+    ],
+    "payload_disagreement_windows_after_target_ns": [
+      [
+        2524721,
+        8231725
+      ]
+    ],
+    "total_disagreement_ticks_ns": 5707004,
+    "addressed_handoff": {
+      "cover_record_received_after_target_ns": 4430835,
+      "cover_first_text_after_record_ns": 3656403,
+      "unavoidable_disagreement_ticks_ns": 1906114,
+      "observed_ticks_above_floor": 3800890
+    }
+  },
+  "paired_request_wake": {
+    "wait_return_after_send_ns": [
+      166835,
+      182535
+    ],
+    "wait_return_after_target_ns": [
+      -208204986225,
+      -207951188656
+    ],
+    "wake_seen_disagreement_windows_ns": [
+      [
+        -208204986225,
+        -207951188656
+      ]
+    ],
+    "positive_without_pre_cutoff_wait": [
+      false,
+      false
+    ],
+    "additional_snapshot_ticks_from_wake_ns": 48546,
+    "joint_disagreement_windows_ns": [
+      [
+        -210085519779,
+        -210082263944
+      ],
+      [
+        -209272721339,
+        -209021829746
+      ],
+      [
+        -208205153060,
+        -207951188656
+      ],
+      [
+        -27201242009,
+        -26948688098
+      ],
+      [
+        1402577,
+        1619898
+      ],
+      [
+        2524721,
+        8295841
+      ]
+    ],
+    "joint_disagreement_ticks_ns": 766654184
+  },
+  "response_read_entry": {
+    "entry_after_request_ns": [
+      86250,
+      133989
+    ],
+    "cover_minus_genuine_entry_delay_ns": 47739,
+    "entry_after_dispatch_target_ns": [
+      -208205066810,
+      -207951237202
+    ],
+    "joint_including_response_entry_ticks_ns": 766605638,
+    "request_signal_after_send_ns": 15386,
+    "synchronous_decoder_floor_ns": 11307025,
+    "signal_only_floor_ns": 0,
+    "protected_worker_wake_after_send_ns": 182535
+  },
+  "joint_stopped_observation": {
+    "first_persistent_timestamp_difference": {
+      "after_target_ns": -210085519779,
+      "event": "challenge"
+    },
+    "forwarding_phase_windows_ns": [
+      [
+        -210085519779,
+        -210082263944
+      ],
+      [
+        -209272721339,
+        -209021829746
+      ],
+      [
+        -208205153060,
+        -207951371191
+      ],
+      [
+        -27201242009,
+        -26948688098
+      ]
+    ],
+    "notification_windows_ns": [
+      [
+        1402577,
+        1619898
+      ]
+    ],
+    "private_payload_and_eof_windows_ns": [
+      [
+        2524721,
+        8295841
+      ]
+    ],
+    "disagreement_windows_after_target_ns": [
+      [
+        -210085519779,
+        -210082263944
+      ],
+      [
+        -209272721339,
+        -209021829746
+      ],
+      [
+        -208205153060,
+        -207951371191
+      ],
+      [
+        -27201242009,
+        -26948688098
+      ],
+      [
+        1402577,
+        1619898
+      ],
+      [
+        2524721,
+        8295841
+      ]
+    ],
+    "total_disagreement_ticks_ns": 766471649
+  },
+  "checkpoint_bits": [
+    1,
+    1
+  ],
+  "cutoff_after_start_ns": 210000000000,
+  "real_public_fixture_bytes": 13,
+  "simulator_cover_bytes": 5,
+  "post_offer_widths": {
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "real_offer_bytes": 4671,
+  "cover_offer_bytes": 4670,
+  "forwarding_calls": [
+    22,
+    22
+  ],
+  "equal_forwarding_demands_and_counts": false,
+  "equal_post_offer_forwarding_returns": true,
+  "notification_after_cutoff_ns": [
+    101619898,
+    101402577
+  ]
+}

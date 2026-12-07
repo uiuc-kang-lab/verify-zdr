@@ -1,0 +1,91 @@
+--- a/tee/nitro/src/protocol/response_release.rs
++++ b/tee/nitro/src/protocol/response_release.rs
+@@ -1,2 +1,3 @@
+ //! Service-side gate for one fixed request and its first visible response.
++use std::cell::OnceCell;
+ use std::io::{self, Read, Write};
+@@ -7,5 +8,26 @@
+
++#[derive(Default)]
++pub struct PollDeadline(OnceCell<Instant>);
++
++impl PollDeadline {
++    fn arm(&self) -> io::Result<()> {
++        let at = Instant::now().checked_add(DELAY)
++            .ok_or_else(|| io::Error::other("response deadline overflow"))?;
++        self.0.set(at).map_err(|_| io::Error::other("deadline already armed"))
++    }
++
++    #[inline(never)]
++    pub fn wait(&self) -> io::Result<()> {
++        let at = self.0.get().ok_or_else(|| io::Error::other("deadline unavailable"))?;
++        while let Some(left) = at.checked_duration_since(Instant::now()) {
++            if left.is_zero() { break; }
++            std::thread::sleep(left);
++        }
++        Ok(())
++    }
++}
++
+ enum Gate {
+     Receiving(usize),
+-    Waiting(Instant),
++    Waiting,
+     Open,
+@@ -17,2 +39,3 @@
+     gate: Gate,
++    deadline: &'a PollDeadline,
+ }
+@@ -20,4 +43,4 @@
+ impl<'a, S> ResponseStream<'a, S> {
+-    pub fn new(stream: &'a mut S, request_bytes: usize) -> Self {
+-        Self { stream, gate: Gate::Receiving(request_bytes) }
++    pub fn new(stream: &'a mut S, request_bytes: usize, deadline: &'a PollDeadline) -> Self {
++        Self { stream, deadline, gate: Gate::Receiving(request_bytes) }
+     }
+@@ -26,5 +49,4 @@
+         self.gate = Gate::Failed;
+-        let at = Instant::now().checked_add(DELAY)
+-            .ok_or_else(|| io::Error::other("response deadline overflow"))?;
+-        self.gate = Gate::Waiting(at);
++        self.deadline.arm()?;
++        self.gate = Gate::Waiting;
+         Ok(())
+@@ -36,6 +58,3 @@
+             Gate::Open => return Ok(()),
+-            Gate::Waiting(at) => while let Some(left) = at.checked_duration_since(Instant::now()) {
+-                if left.is_zero() { break; }
+-                std::thread::sleep(left);
+-            },
++            Gate::Waiting => self.deadline.wait()?,
+             _ => return Err(io::Error::other("response gate unavailable")),
+--- a/tee/nitro/src/protocol.rs
++++ b/tee/nitro/src/protocol.rs
+@@ -89,2 +89,4 @@
+ mod response_release;
++#[cfg(feature="service")]
++pub use response_release::PollDeadline;
+
+@@ -93,3 +95,3 @@
+     stream:&mut(impl Read+Write),identity:DeploymentIdentity,provider:&mut impl EvidenceProvider,
+-    resolver:BoxedCryptoResolver,producer:&mut confined_producer::v3::Producer<'_,F>,
++    resolver:BoxedCryptoResolver,producer:&mut confined_producer::v3::Producer<'_,F>, deadline:&PollDeadline,
+ )->io::Result<()> {
+@@ -118,3 +120,3 @@
+     let mut wire=vec![0;r+34];
+-    let mut gated=response_release::ResponseStream::new(stream,incoming.len());
++    let mut gated=response_release::ResponseStream::new(stream,incoming.len(),deadline);
+     let mut io=Checked::new(StreamIo(&mut gated));
+--- a/tee/nitro/src/bin/service.rs
++++ b/tee/nitro/src/bin/service.rs
+@@ -55,3 +55,5 @@
+     let mut workspace=inference::V3Workspace::new().map_err(|_|"workspace")?;
++    let deadline = protocol::PollDeadline::default();
+     let mut producer=workspace.producer(model.bytes(),|| {
++        if deadline.wait().is_err() { return true; }
+         let mut pfd=libc::pollfd { fd,events:libc::POLLRDHUP,revents:0 };
+@@ -66,3 +68,3 @@
+     }
+-    protocol::serve_model(&mut stream,identity,&mut nsm,Box::new(NsmResolver),&mut producer)?;
++    protocol::serve_model(&mut stream,identity,&mut nsm,Box::new(NsmResolver),&mut producer,&deadline)?;
+     Ok(())

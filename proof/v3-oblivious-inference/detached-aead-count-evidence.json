@@ -1,0 +1,364 @@
+{
+  "service": {
+    "sha256": "926eb519e4918aab47768c5ee2e7410d6b558520e39e2ef763cbc3a8a15c8e03",
+    "regions": 51,
+    "libc_cost": {
+      "memcpy_9": {
+        "by_destination_mod_8": [
+          {
+            "instructions": 14,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 45,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 44,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 43,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 42,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 41,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 40,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 15,
+            "rep_qwords": 1
+          }
+        ]
+      },
+      "memcpy_14": {
+        "by_destination_mod_8": [
+          {
+            "instructions": 29,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 60,
+            "rep_qwords": 0
+          },
+          {
+            "instructions": 35,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 34,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 33,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 32,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 31,
+            "rep_qwords": 1
+          },
+          {
+            "instructions": 30,
+            "rep_qwords": 1
+          }
+        ]
+      },
+      "memcpy_520": {
+        "by_destination_mod_8": [
+          {
+            "instructions": 11,
+            "rep_qwords": 65
+          },
+          {
+            "instructions": 42,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 41,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 40,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 39,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 38,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 37,
+            "rep_qwords": 64
+          },
+          {
+            "instructions": 36,
+            "rep_qwords": 64
+          }
+        ]
+      },
+      "memcpy_576": {
+        "by_destination_mod_8": [
+          {
+            "instructions": 11,
+            "rep_qwords": 72
+          },
+          {
+            "instructions": 42,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 41,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 40,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 39,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 38,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 37,
+            "rep_qwords": 71
+          },
+          {
+            "instructions": 36,
+            "rep_qwords": 71
+          }
+        ]
+      },
+      "memset_2": {
+        "instructions": 13
+      },
+      "memset_7": {
+        "instructions": 21
+      }
+    }
+  },
+  "client": {
+    "sha256": "f9550dd6511e341c7745272b60d0467ba2779dbeb10ab2cd2663ff69d57933be",
+    "regions": 51,
+    "content_independent_libc_routes": {
+      "memcpy": 13,
+      "memset": 12
+    }
+  },
+  "widths": {
+    "handshake": {
+      "open": {
+        "caller_instructions": 1014,
+        "libc": [
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 0,
+        "single_calls": 3,
+        "finalizers": 1,
+        "stream_calls": 0,
+        "match_excluding_libc": 3410,
+        "mismatch_excluding_libc": 3330,
+        "service_rep_qwords": 144,
+        "match_including_service_libc": 3432,
+        "mismatch_including_service_libc": 3352
+      },
+      "seal": {
+        "caller_instructions": 1110,
+        "libc": [
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 0,
+        "single_calls": 3,
+        "finalizers": 1,
+        "stream_calls": 1,
+        "seal_excluding_libc": 3234,
+        "service_rep_qwords": 144,
+        "seal_including_service_libc": 3256
+      }
+    },
+    "request": {
+      "open": {
+        "caller_instructions": 1165,
+        "libc": [
+          [
+            "memset",
+            7,
+            1
+          ],
+          [
+            "memcpy",
+            9,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 16,
+        "single_calls": 4,
+        "finalizers": 1,
+        "stream_calls": 0,
+        "match_excluding_libc": 10991,
+        "mismatch_excluding_libc": 6811,
+        "service_rep_qwords": 145,
+        "match_including_service_libc": 11048,
+        "mismatch_including_service_libc": 6868
+      },
+      "seal": {
+        "caller_instructions": 1261,
+        "libc": [
+          [
+            "memset",
+            7,
+            1
+          ],
+          [
+            "memcpy",
+            9,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 16,
+        "single_calls": 4,
+        "finalizers": 1,
+        "stream_calls": 1,
+        "seal_excluding_libc": 10815,
+        "service_rep_qwords": 145,
+        "seal_including_service_libc": 10872
+      }
+    },
+    "response": {
+      "open": {
+        "caller_instructions": 1027,
+        "libc": [
+          [
+            "memset",
+            2,
+            6
+          ],
+          [
+            "memcpy",
+            14,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 0,
+        "single_calls": 3,
+        "finalizers": 1,
+        "stream_calls": 0,
+        "match_excluding_libc": 3942,
+        "mismatch_excluding_libc": 3343,
+        "service_rep_qwords": 145,
+        "match_including_service_libc": 4006,
+        "mismatch_including_service_libc": 3407
+      },
+      "seal": {
+        "caller_instructions": 1122,
+        "libc": [
+          [
+            "memset",
+            2,
+            6
+          ],
+          [
+            "memcpy",
+            14,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ],
+          [
+            "memcpy",
+            576,
+            0
+          ]
+        ],
+        "group_calls": 0,
+        "single_calls": 3,
+        "finalizers": 1,
+        "stream_calls": 1,
+        "seal_excluding_libc": 3765,
+        "service_rep_qwords": 145,
+        "seal_including_service_libc": 3829
+      }
+    }
+  },
+  "inputs_sha256": {
+    "v3-oblivious-inference/check_detached_aead_count.py": "4046455b98ac6a1b94d09bc373f2fb7a8354c6987583105b4dbb7ec773d15edb",
+    "v3-oblivious-inference/poly1305_backend_trace.c": "23b5bcb2d1ffa49d2cfff020576e342ef04c0ae31ba655b594a0b032d8cf4f2a",
+    "v3-oblivious-inference/check_poly1305_schedule.py": "78c7ab69126902e3031dd11121b63540879560dd1a27cbc7134364b4e1a6fca5",
+    "v3-oblivious-inference/check_chacha_payload_count.py": "775a45ed23f4325624e7560a6f9fb9ac187aa0ebfd3fceb8050524683318c431",
+    "v3-oblivious-inference/check_tokenizer_libc.py": "49c9c082d34a5ae25333da5509547544bad0e56f74d2e496d987bbd283850c93",
+    "v3-oblivious-inference/poly1305-schedule-evidence.json": "cdfe0ff6a3dec033ded3b76dad72d03f5b46ab7eb2dccc6ca1b9d714d945dd68",
+    "v3-oblivious-inference/chacha-payload-count-evidence.json": "94f13de9753b5943e056b53bdc2b7831f0bf06ea1977b8c718e822fe83b51bdd",
+    "padded-x86-nitro/decrypt_decision.py": "5bba75cf983201bf347eb01dc48ba003de3891c9a7ca29ae313bae29e22c6bb5",
+    "padded-x86-nitro/entropy.py": "8a939fabe4361d22d5547937656ebeb85bf3ac0cd038e5b93f75d4e7ac8447fb",
+    "padded-x86-nitro/native_poly1305.py": "c92ce0d98516e4652dbb22f7d39d91178b33fa886efa28aa7210412e35f80ebf"
+  }
+}

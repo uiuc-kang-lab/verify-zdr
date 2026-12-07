@@ -38,6 +38,9 @@ fn integer_root(n: u64) -> (result: u64)
             requires candidate == result | bit, result < 0x0100_0000u64, bit <= 0x0080_0000u64;
         assert(candidate * candidate < 0x0001_0000_0000_0000) by(nonlinear_arith)
             requires candidate < 0x0100_0000u64;
+        #[cfg(feature = "v3-oblivious")]
+        { result = crate::embedding::select(candidate * candidate <= n, result as u32, candidate as u32) as u64; }
+        #[cfg(not(feature = "v3-oblivious"))]
         if candidate * candidate <= n { result = candidate; }
         assert(bit >> 1 <= 0x0080_0000u64) by(bit_vector) requires bit <= 0x0080_0000u64;
         bit >>= 1;
@@ -74,6 +77,7 @@ pub open spec fn sqrt_bits(bits: u32) -> u32 {
     else { positive_bits(bits) }
 }
 
+#[cfg(not(feature = "v3-oblivious"))]
 fn sqrt_word(bits: u32) -> (result: u32)
     ensures result == sqrt_bits(bits),
 {
@@ -115,6 +119,50 @@ fn sqrt_word(bits: u32) -> (result: u32)
         ((exponent as u32) << 23) | ((rounded as u32) & 0x007f_ffffu32)
     };
     output
+}
+
+#[cfg(feature = "v3-oblivious")]
+fn sqrt_word(bits: u32) -> (out: u32)
+    ensures out == sqrt_bits(bits),
+{
+    let magnitude = bits & 0x7fff_ffff;
+    let invalid = (bits >= 0x8000_0000) | (magnitude > 0x7f80_0000);
+    let special = invalid | (magnitude == 0) | (magnitude == 0x7f80_0000);
+    // One is a valid fixed dummy input for all exceptional cases.
+    let arg = crate::embedding::select(special, bits, 0x3f80_0000);
+    let raw = (arg >> 23) & 255;
+    let frac = arg & 0x007f_ffff;
+    assert(raw <= 255 && frac < 0x0080_0000) by(bit_vector)
+        requires raw == (arg >> 23) & 255u32, frac == arg & 0x007f_ffffu32;
+    let mut m = crate::embedding::select(raw == 0, frac | 0x0080_0000, frac);
+    let mut e = crate::v3_math::select_i32(raw == 0, raw as i32 - 127, -126);
+    let ghost initial_m = m;
+    let ghost initial_e = e;
+    assert(m < 0x0100_0000) by(bit_vector)
+        requires frac < 0x0080_0000u32, m == if raw == 0 { frac } else { frac | 0x0080_0000u32 };
+    let mut i = 0usize;
+    while i < 23
+        invariant i <= 23, m < 0x0100_0000, -126 - i as int <= e <= 128,
+            normalize(m,e,(23-i) as nat) == normalize(initial_m,initial_e,23),
+        decreases 23-i,
+    {
+        let shift = m < 0x0080_0000;
+        m = crate::embedding::select(shift, m, m*2);
+        e = crate::v3_math::select_i32(shift, e, e-1);
+        i += 1;
+    }
+    let odd = e % 2 != 0;
+    m = crate::embedding::select(odd, m, m*2);
+    e = crate::v3_math::select_i32(odd, e, e-1);
+    let n = (m as u64) << 23;
+    let r = integer_root(n);
+    assert(r*r+r < 0x0001_0000_0000_0000) by(nonlinear_arith) requires r < 0x0100_0000u64;
+    let rounded = crate::embedding::select(n > r*r+r, r as u32, r as u32 + 1);
+    let exponent = e/2 + 127;
+    let answer = crate::embedding::select(rounded == 0x0100_0000,
+        ((exponent as u32) << 23) | (rounded & 0x007f_ffff), ((exponent+1) as u32) << 23);
+    let exception = crate::embedding::select(invalid & (magnitude != 0), bits, 0x7fc0_0000);
+    crate::embedding::select(special, answer, exception)
 }
 
 pub open spec fn sqrt_value(x: f32) -> f32 {

@@ -1,0 +1,83 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "b279f2c8a3ec9d7605de44aedf40f62fd3b7f44bc08c6491ee0da8fc64794265",
+    "verification_time": 1796356938,
+    "offer_sha256": "b11df43e95d407ab71517012fc63d3bd49ce850d3b2e99d345bef295f47fc033",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "fa1b9965bbbb1fc050aa06431907d58fb58f6af8098ed0ed2698db2303d5c77c",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4671,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "\u041f\u0440\u0438\u0432\u0435\u0442!",
+  "private_client_output_on_fixture": "\u041f\u0440\u0438\u0432",
+  "receipt_sha256_of_response": "7d071f7e03ab2acac872214ffe3dc7b416ebd83904d161fe3139e349ed25a579",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 15352555,
+    "offer": 1074019148,
+    "request": 2146181700,
+    "response": 183149912632,
+    "receipt": 183150655397
+  },
+  "request_wake": {
+    "signal_after_send_ns": 12274,
+    "wait_return_after_send_ns": 165680
+  },
+  "checkpoint": {
+    "start_ns": 134341356202875,
+    "deadline_ns": 134551356202875,
+    "observed_ns": 134551457873796,
+    "bit": 1
+  },
+  "observer_lateness_ns": 101670921,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23f375de85268",
+  "tcp_commitment": "db5a10c2baf0a143e1109383c7b5a39070e6517a1d6aaf33236e99952e284e7a",
+  "prearmed": {
+    "worker_tid": 14,
+    "dispatcher_tid": 15,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 134551456202875,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1670921,
+    "timer_waiting_before_cutoff_ns": 207912624693,
+    "dispatcher_waiting_before_cutoff_ns": 207912624693,
+    "read_seen_before_cutoff_ns": 207912624693
+  },
+  "private_output_reads": {
+    "cumulative_bytes": [
+      1,
+      4,
+      8
+    ],
+    "read_start_ns": [
+      134551458690610,
+      134551458834173,
+      134551458907981,
+      134551459103006
+    ],
+    "read_return_ns": [
+      134551458759206,
+      134551458871512,
+      134551458945513,
+      134551459136182
+    ],
+    "eof_ns": 134551459136182,
+    "filled_positive_reads": true
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "caller_sha256": "9df25bb34d78ce4ce85ad4799a8b19dbe626c2b46f787191c32bf736ff9e4af9",
+  "ingress_port": 5123,
+  "service_worker_profile": "joined-worker-before-service-seal-v1",
+  "service_relay_profile": "native-serial-service-frames-v1",
+  "receipt_sweeps": "outer-request-response-bytes-v2",
+  "input_boundary": "input-after-outer-handshake-v1",
+  "public_fixture_record_preparation": "both-records-and-digests-before-provision-v1",
+  "public_fixture_selector_sha256": "2b1708c636556efbd11f8fb662e80bd8962891cde2a7a837b3b95de1eb8d20cf",
+  "public_fixture_draw_preparation": "loaded-before-provision-v1",
+  "native_transfer_mapping": {
+    "launcher_tid": 3043809,
+    "elf_sha256": "ad5a554bae9b45bca92fd8f7f88a6dce6a7550eac15b56c5864bee050e883c3d",
+    "entry_offset": 4096,
+    "code_bytes": 174,
+    "code_sha256": "a122849e14b092354126de713e258384012a69613f940d1a1699d8db300c0f6a",
+    "mode": "r-xp",
+    "seals": 15
+  },
+  "ingress_relay": "native-single-byte-ingress-v1",
+  "public_challenge": "79841de8b9466041134716e1788f7d2c393c4e98202ab80944b9f6dd9ca62df7",
+  "host_lifecycle_root_tid": 3043809,
+  "caller_launch_profile": "prepared-detached-v1",
+  "caller_prepare_cli_pid": 3043810,
+  "caller_prepare_wrapper_sha256": "d070e7fe78cf35f69dff83a9ac0ba3447d6e6e927290e8c3d7b411bc2bdb5ba2",
+  "caller_prepare_image": "sha256:92eabc84e3b51e5aaea3ec0f8886a46b92948e7384009a706c8b370164d12c98",
+  "service_connect_profile": "before-proxy-birth-v1",
+  "initial_cpu_pool": "1,33",
+  "initial_online": "0,2-32,34-63",
+  "initial_small_hugepages": 0,
+  "service": {
+    "EnclaveName": "v3-service-f1f66e03a768",
+    "EnclaveID": "i-0db0389bf245d2b27-enc1a252661cec5369",
+    "ProcessID": 3043962,
+    "EnclaveCID": 529,
+    "NumberOfCPUs": 2,
+    "CPUIDs": [
+      1,
+      33
+    ],
+    "MemoryMiB": 4620,
+    "State": "RUNNING",
+    "Flags": "NONE",
+    "Measurements": {
+      "HashAlgorithm": "Sha512_48 { .. }",
+      "PCR0": "06f80d8e6f50ae453bf9385cf3c37100349dbb907a5b013da1deedf3e72194c89ed8d49630f71c6aedea4104cf9489c6",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "bb89513403ebbc958c6019b738f9210ce693a37a624722f6b49a8bbb7d4b7af437f0519a448bcc2a889401e619bc0011"
+    }
+  },
+  "recipient": {
+    "EnclaveName": "v3-recipient-db7ea5181098",
+    "EnclaveID": "i-0db0389bf245d2b27-enc1a2526658c95a38",
+    "ProcessID": 3044671,
+    "EnclaveCID": 530,
+    "NumberOfCPUs": 2,
+    "CPUIDs": [
+      29,
+      61
+    ],
+    "MemoryMiB": 512,
+    "State": "RUNNING",
+    "Flags": "NONE",
+    "Measurements": {
+      "HashAlgorithm": "Sha512_48 { .. }",
+      "PCR0": "65b5912a0fcffc3816d72f8acfac533399786f7d7266495efc07a42f830d17e8f0b120a95d04bbf450533e9904f8d7fa",
+      "PCR1": "d1fbecd7b59e0b009c0caf1769dcf01ef151011ab9ef976bdb537967a078f6be90bab0051cbb86e054d8d3954a80a996",
+      "PCR2": "0ec196bb6d4deb244a8347313b3e9bcd3c91e9b45af5c2bcf85eb5281e60da7c9fdfcb327b2357d48c84482ea59221f1"
+    }
+  },
+  "service_connection_before_proxy": {
+    "cid": 529,
+    "port": 5000,
+    "pid": 3043809
+  },
+  "input_proxy_tid": 3044787,
+  "origin_offer_observed_at": 1796678770,
+  "caller_readiness": {
+    "profile": "caller-ready-before-stdin-v1",
+    "nonce": "5b266b486028f5a80a39d98c1187c8c63c385bc954abdd3a1b1df8e3b2301380",
+    "ack": "59fb2ac802e71ae308727b6bb6623b2f95e1b306cac0816392027d7e61f894cee1"
+  },
+  "public_opening_flights_sha256": "9d507ffcedc6d0eb8df5268a877e08197cb2a6c68254f6c8f0e10946f421c66b",
+  "input_opening_tid": 3044790,
+  "public_fixture_selection": "uniform-bit-at-input-opening-v1",
+  "public_synthetic_fixture": "refused",
+  "public_input_sha256": "d9c11a8a56bfc4b59a6f2fb59481a0691d8b0006296b9d5a4a889ed5d727ffe9",
+  "before_request_tid": 3044792,
+  "before_last_request_byte_tid": 3044793,
+  "offer_observed_at": 1796678771,
+  "response_first_byte_tid": 3054400,
+  "response_received_tid": 3054401,
+  "completion_observed_at": 1796678982,
+  "detached_caller_counter": {
+    "profile": "linux-prepared-peer-inherited-user-instructions-v1",
+    "peer": {
+      "endpoint": "127.0.0.1:47879",
+      "caller_sha256": "9df25bb34d78ce4ce85ad4799a8b19dbe626c2b46f787191c32bf736ff9e4af9",
+      "wrapper_sha256": "d070e7fe78cf35f69dff83a9ac0ba3447d6e6e927290e8c3d7b411bc2bdb5ba2",
+      "pid": 3043865,
+      "uid": 65534,
+      "gid": 65534,
+      "start_ticks": 45615509,
+      "host_pid_namespace": 4026531836,
+      "peer_pid_namespace": 4026532610,
+      "cgroup_inode": 1510797,
+      "container_id": "c2360d6c42ff9e8d7b44718069a87b34d0f27c1bfc6b216a8126ddfb87d4fed9",
+      "boot_id": "eff5180f-3c2b-4184-b1b6-03a16ac7bf8f",
+      "argv_sha256": "7cfae9ebe284490d600605e15cde3d620e18b8166a50e663d063e167fc76d588"
+    },
+    "samples": {
+      "before_provision": [
+        0,
+        0,
+        0
+      ],
+      "before_submit": [
+        0,
+        0,
+        0
+      ],
+      "before_input_marker": [
+        53315630,
+        9902606,
+        9902606
+      ],
+      "after_input_marker": [
+        53315630,
+        9902606,
+        9902606
+      ],
+      "before_request_tid": [
+        53324977,
+        9953602,
+        9953602
+      ],
+      "before_last_request_byte_tid": [
+        53324977,
+        9953602,
+        9953602
+      ],
+      "response_first_byte_tid": [
+        53324977,
+        9953602,
+        9953602
+      ],
+      "response_received_tid": [
+        53324977,
+        9953602,
+        9953602
+      ]
+    },
+    "empty_at_peer_exit": true,
+    "terminal": [
+      112194641,
+      18995009,
+      18995009
+    ],
+    "challenge": "79841de8b9466041134716e1788f7d2c393c4e98202ab80944b9f6dd9ca62df7"
+  },
+  "caller_exit": 0,
+  "recipient_teardown_cli_pid": 3054404,
+  "remaining_enclaves": [],
+  "final_cpu_pool": "1,33",
+  "final_online": "0,2-32,34-63",
+  "final_small_hugepages": 0
+}

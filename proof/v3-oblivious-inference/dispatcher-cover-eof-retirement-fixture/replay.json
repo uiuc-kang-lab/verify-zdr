@@ -1,0 +1,300 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "c90e09ca2ecadb44b87366339e1129f5dc01ec599edf6e31e68316174e8fac5f",
+    "verification_time": 1796359312,
+    "offer_sha256": "431303a501ffa78e954075c553336ff5fdb804246d8c36aa5fa5d951f0ae34ca",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "d0d24db168b56e6bbd04913905fe3ba29e54f5e08a89bb8ebe9ed1d118893b0c",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "2b5b28889159c2a71f1cf7e5d9e5b470e8eb0937097a1617ae10bb8a045f899b",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 17736056,
+    "offer": 1078170254,
+    "request": 2148628809,
+    "response": 183150576063,
+    "receipt": 183151311902
+  },
+  "eof_retirement": {
+    "write_after_eof_return_ns": 14188,
+    "write_duration_ns": 36459,
+    "accepted_bytes": 1
+  },
+  "checkpoint": {
+    "start_ns": 136715333647794,
+    "deadline_ns": 136925333647794,
+    "observed_ns": 136925435050371,
+    "bit": 1
+  },
+  "observer_lateness_ns": 101402577,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a23f5b973aff5b",
+  "tcp_commitment": "d6849d7523e75fc047664cbababc7278b128f929fe0b63279ec1aa322d8a1c50",
+  "prearmed": {
+    "worker_tid": 17,
+    "dispatcher_tid": 18,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 136925433647794,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1402577,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 136925335746051,
+      "protected_query_after_cutoff_ns": 2088488,
+      "reply_supply_started_after_cutoff_ns": 2098257,
+      "cover_socket_closed_by_ns": 136898505135169,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ]
+    },
+    "timer_waiting_before_cutoff_ns": 207908415302,
+    "dispatcher_waiting_before_cutoff_ns": 207908415302,
+    "read_seen_before_cutoff_ns": 207908415302
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "2b5b28889159c2a71f1cf7e5d9e5b470e8eb0937097a1617ae10bb8a045f899b",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 198678448407,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207839977916,
+    "startup_wake_after_request_ns": 182535,
+    "decoder_started_after_response_read_entry_ns": 11259286,
+    "request_signal_after_send_ns": 15386,
+    "decoder_started_after_request_ns": 11393275,
+    "request_to_response_read_ns": 133989,
+    "standby_worker": {
+      "eof_to_retirement_write_ns": 2296,
+      "retirement_write_duration_ns": 36459,
+      "worker_exit_seen_after_eof_ns": 173039267,
+      "retirement_wait_before_public_eof_ns": 181752322358,
+      "placement_before_public_clock_ns": 16549592,
+      "worker_memory_node": 0,
+      "worker_memory_on_cpu_node": true,
+      "resident_anonymous_bytes": 1253613568,
+      "relay_domains_sampled": true,
+      "locked_bytes": 1261494272,
+      "worker_cpu": 0,
+      "worker_core": [
+        0,
+        32
+      ],
+      "relay_cpus_sharing_last_level_cache": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "relay_cpus_sharing_numa_node": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "ready_before_public_clock_ns": 15271806974,
+      "grant_after_request_ns": 57758,
+      "relay_read_after_grant_ns": 76231,
+      "record_after_grant_ns": 9172567839,
+      "cleanup_after_public_eof_ns": 740783422
+    },
+    "client_success_seen_before_private_send_return_ns": 61145,
+    "private_output_reads": {
+      "cumulative_bytes": [
+        1,
+        4,
+        8
+      ],
+      "read_start_ns": [
+        136925441700622,
+        136925441771870,
+        136925441846837,
+        136925441911182
+      ],
+      "read_return_ns": [
+        136925441735032,
+        136925441810240,
+        136925441879519,
+        136925441943635
+      ],
+      "eof_ns": 136925441943635,
+      "filled_positive_reads": true
+    },
+    "addressed_record_received_ns": 136925438078629,
+    "prestarted_decoder": {
+      "wait_seen_before_cutoff_ns": 206832291641,
+      "stdin_record_bytes": 16,
+      "stdout_bytes": 8
+    }
+  },
+  "private_output_reads": {
+    "cumulative_bytes": [
+      1,
+      4,
+      8
+    ],
+    "read_start_ns": [
+      136925441700622,
+      136925441771870,
+      136925441846837,
+      136925441911182
+    ],
+    "read_return_ns": [
+      136925441735032,
+      136925441810240,
+      136925441879519,
+      136925441943635
+    ],
+    "eof_ns": 136925441943635,
+    "filled_positive_reads": true
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "1654b4680759a650402cec4d572d393161e6f2e3cd55cc0e238a4f39c8245fdd",
+    "verification_time": 1796454716,
+    "offer_sha256": "7ea4710be4ceecb4d735233602d41c7cbcd4aa7672d31e52e0dfa830f7ba50e5",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "607f331a5750d4860a753b47887c7dae0c2ce320d58ab6fbe746fc2b7ce3b96c",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "7d1443e297d9c9e7c00dfb223192db895eeb79788be7fbe156af6f17571a8efc",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 20513286,
+    "offer": 1078182406,
+    "request": 2141793105,
+    "response": 183144824630,
+    "receipt": 183145752815
+  },
+  "checkpoint": {
+    "start_ns": 232119108659369,
+    "deadline_ns": 232329108659369,
+    "observed_ns": 232329209490574,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3413306,
+    "enrolled_inode": 3413306
+  },
+  "observer_lateness_ns": 100831205,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a2450b549fe473",
+  "tcp_commitment": "cf7ca0a8483a7c005da406d84bc29a614a02bcda5452ec5ae8a5aec369a554fb",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 232329208659369,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 831205,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 232329109860156,
+      "protected_query_after_cutoff_ns": 1196989,
+      "reply_supply_started_after_cutoff_ns": 1200787,
+      "cover_socket_closed_by_ns": 232302305773448,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ],
+      "ticket_fd": 3
+    },
+    "timer_waiting_before_cutoff_ns": 207907129181,
+    "dispatcher_waiting_before_cutoff_ns": 207907129181,
+    "read_seen_before_cutoff_ns": 207907129181
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "7d1443e297d9c9e7c00dfb223192db895eeb79788be7fbe156af6f17571a8efc",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197333754968,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207846427184,
+    "startup_wake_after_request_ns": 226129,
+    "decoder_started_after_response_read_entry_ns": 11693515,
+    "request_signal_after_send_ns": 8944,
+    "decoder_started_after_request_ns": 11779711,
+    "request_to_response_read_ns": 86196,
+    "client_success_seen_before_private_send_return_ns": 617462
+  },
+  "ticket_endpoint": {
+    "inherited_stream_inode": 6515594,
+    "ticket_peer_inode": 6515593,
+    "notification_receiver_inode": 6515590
+  },
+  "ticket_writes": {
+    "coordinator_tid": 12,
+    "ticket_fd": 3,
+    "recorded_client_writes": 1
+  },
+  "dispatcher_sends": {
+    "tasks": 3,
+    "sendto_calls": 9,
+    "sole_candidate_tid": 17
+  },
+  "dispatch_enqueue": {
+    "dispatcher_tid": 17,
+    "receiver": [
+      9,
+      6515590
+    ],
+    "queued_bytes": 1
+  },
+  "ticket_stream": {
+    "observed_before_dispatch_target": true,
+    "target_minus_receipt_ns": 98997964
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 232329209490574
+      }
+    ]
+  }
+}

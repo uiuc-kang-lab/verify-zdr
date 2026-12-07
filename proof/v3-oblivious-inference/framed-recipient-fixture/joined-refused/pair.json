@@ -1,0 +1,433 @@
+{
+  "profile": "framed-recipient-v2",
+  "image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+  "client_sha256": "0540082c945d0dd708e138da3ec93cfbc638725abe6dae0284a4c188439fc09b",
+  "encoder_sha256": "c99e0c92ca4cf12c6deda99a40710f0b07b04fb204b6e95d5ed185ff236266a8",
+  "signed_modules": {
+    "genuine": "i-0db0389bf245d2b27-enc01a24f44fb34981a",
+    "cover": "i-0db0389bf245d2b27-enc01a24f417b48a306"
+  },
+  "cutoff_seconds": 210,
+  "same_observed_outcome": true,
+  "private_notification_directory": true,
+  "receipt_relative_reads": {
+    "returned_bytes": {
+      "certain_ns": [],
+      "possible_ns": []
+    },
+    "returned_widths_and_eof": {
+      "certain_ns": [
+        [
+          899746017,
+          900761312
+        ]
+      ],
+      "possible_ns": [
+        [
+          899699354,
+          901300886
+        ]
+      ]
+    },
+    "schedule_fit": {
+      "matching_read_widths": true,
+      "genuine_minus_cover_brackets_ns": [
+        [
+          1015295,
+          1601532
+        ]
+      ],
+      "minimum_max_error_without_shift_ns": 1015295,
+      "optimal_shift_range_ns": [
+        1015295,
+        1601532
+      ],
+      "minimum_max_error_with_shift_ns": 0
+    }
+  },
+  "recipient_raw_poll_masks": {
+    "genuine": [
+      null
+    ],
+    "cover": [
+      null
+    ]
+  },
+  "request_release_timing": {
+    "genuine": {
+      "second_send_sample_to_target_ns": 1000205235,
+      "target_to_first_header_sample_ns": 1681083,
+      "target_to_request_send_sample_ns": 2091708,
+      "release_trace_samples_relative_to_target_ns": {
+        "entry": -159986997,
+        "return": 2850055
+      },
+      "preparation_overrun_ns": [
+        0,
+        0
+      ],
+      "eligible_to_sleep_return_ns": [
+        0,
+        1681083
+      ],
+      "sleep_return_to_header_sample_ns": [
+        0,
+        1681083
+      ]
+    },
+    "cover": {
+      "second_send_sample_to_target_ns": 1000205182,
+      "target_to_first_header_sample_ns": 1704257,
+      "target_to_request_send_sample_ns": 5679166,
+      "release_trace_samples_relative_to_target_ns": {
+        "entry": -162152839,
+        "return": 1542063
+      },
+      "owner_before_send_relative_to_target_ns": -993019909,
+      "preparation_overrun_ns": [
+        0,
+        0
+      ],
+      "owner_reply": {
+        "query_to_send_return_sample_ns": 6380971,
+        "send_return_sample_relative_to_target_ns": -992940453,
+        "availability_overrun_ns": [
+          0,
+          0
+        ],
+        "remaining_preparation_overrun_ns": [
+          0,
+          0
+        ],
+        "decision_unavailable_after_read_entry_ns": [
+          0,
+          7059547
+        ],
+        "ready_to_read_completion_ns": [
+          0,
+          830867070
+        ],
+        "read_entry_to_completion_ns": [
+          0,
+          837847161
+        ],
+        "read_samples_relative_to_target_ns": {
+          "entry": -162152839,
+          "return": -162152839
+        }
+      },
+      "eligible_to_sleep_return_ns": [
+        0,
+        1542063
+      ],
+      "sleep_return_to_header_sample_ns": [
+        162194,
+        1704257
+      ]
+    }
+  },
+  "pipe_return_delays": {
+    "matching_read_widths": true,
+    "cumulative_bytes": [],
+    "genuine_minus_cover_return_delay_ns": [
+      [
+        834619,
+        2070549
+      ]
+    ],
+    "genuine_minus_cover_close_to_eof_poll_sample_ns": [
+      881282,
+      1530975
+    ],
+    "genuine_minus_cover_probe_spans_ns": [
+      {
+        "poll_envelope_ns": 10779446,
+        "read_envelope_ns": 492911,
+        "entry_to_publication_target_ns": 8743335,
+        "publication_target_to_poll_sample_ns": 2036111,
+        "unavailable_ns": [
+          9248471,
+          9898164
+        ],
+        "ready_ns": [
+          881282,
+          1530975
+        ]
+      }
+    ],
+    "genuine_minus_cover_receipt_send_sample_to_entry_ns": -114783,
+    "genuine_minus_cover_frame_send_sample_to_publication_target_ns": {
+      "challenge": 8247727,
+      "offer": 5029105,
+      "first": 5447849,
+      "second": 5561667,
+      "request": 9149072,
+      "response": 8623845,
+      "receipt": 8628552
+    }
+  },
+  "genuine_frame_decoder": {
+    "producer_write_bytes": 17,
+    "decoder_cost": {
+      "output_bytes": 0,
+      "interrupted": 0,
+      "short_writes": 0,
+      "decoder_return_through_exit": 21,
+      "decoder_entry_through_exit": 46107087,
+      "gate_entry_through_exit": 46107129
+    },
+    "decoder_pid": 9,
+    "decoder_status": 65
+  },
+  "receipt_relative_kernel_probes": {
+    "genuine": {
+      "publish": null,
+      "close": [
+        899118937,
+        901300887
+      ]
+    },
+    "cover": {
+      "publish": null,
+      "close": [
+        899539738,
+        899746018
+      ]
+    },
+    "before_first_read": {
+      "poll": {
+        "possible_ns": [
+          [
+            899118937,
+            901300887
+          ]
+        ],
+        "certain_ns": []
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            899118937,
+            901300887
+          ]
+        ],
+        "certain_ns": []
+      }
+    },
+    "after_drain": {
+      "poll": {
+        "possible_ns": [
+          [
+            899118937,
+            901300887
+          ]
+        ],
+        "certain_ns": []
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            899118937,
+            901300887
+          ]
+        ],
+        "certain_ns": []
+      }
+    },
+    "common_effect_schedule": {
+      "publish_ns": null,
+      "close_ns": 899539738
+    }
+  },
+  "cutoff_relative_kernel_probes": {
+    "genuine": {
+      "publish": null,
+      "close": [
+        1000867929,
+        1003049879
+      ]
+    },
+    "cover": {
+      "publish": null,
+      "close": [
+        1000314577,
+        1000520857
+      ]
+    },
+    "before_first_read": {
+      "poll": {
+        "possible_ns": [
+          [
+            1000314577,
+            1003049879
+          ]
+        ],
+        "certain_ns": [
+          [
+            1000520857,
+            1000867929
+          ]
+        ]
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            1000314577,
+            1003049879
+          ]
+        ],
+        "certain_ns": [
+          [
+            1000520857,
+            1000867929
+          ]
+        ]
+      }
+    },
+    "after_drain": {
+      "poll": {
+        "possible_ns": [
+          [
+            1000314577,
+            1003049879
+          ]
+        ],
+        "certain_ns": [
+          [
+            1000520857,
+            1000867929
+          ]
+        ]
+      },
+      "count": {
+        "possible_ns": [],
+        "certain_ns": []
+      },
+      "read_one": {
+        "possible_ns": [
+          [
+            1000314577,
+            1003049879
+          ]
+        ],
+        "certain_ns": [
+          [
+            1000520857,
+            1000867929
+          ]
+        ]
+      }
+    },
+    "common_effect_schedule": null
+  },
+  "joint_origin_pipe_schedule": {
+    "genuine_receipt_after_cutoff_ns": 101748992,
+    "cover_receipt_after_cutoff_ns": 100774839,
+    "minimum_max_effect_difference_ns": 487077,
+    "cutoff_relative_effects": {
+      "close": {
+        "genuine_ns": 1000867929,
+        "cover_ns": 1000380852
+      }
+    }
+  },
+  "sidecar_writer_cost": {
+    "output_bytes": 0,
+    "interrupted": 0,
+    "short_writes": 0,
+    "decoder_return_through_exit": 21,
+    "decoder_entry_through_exit": 46107087,
+    "gate_entry_through_exit": 46107129
+  },
+  "prelaunched_sidecar": true,
+  "presealed_sidecar_fd": 7,
+  "common_sidecar_report": true,
+  "sidecar_slot_ns": [
+    403650969078169,
+    403650969081810,
+    403650969314139
+  ],
+  "sender_exit_read_set": {
+    "genuine": {
+      "syscall": "pselect6",
+      "requested_ns": [
+        250000000000
+      ],
+      "readable": true,
+      "remaining_ns": 249999643100
+    },
+    "cover": {
+      "syscall": "pselect6",
+      "requested_ns": [
+        250000000000
+      ],
+      "readable": true,
+      "remaining_ns": 249999998333
+    }
+  },
+  "owner_admission": {
+    "file_read_returns": [
+      65,
+      0
+    ],
+    "admission_helper_sha256": "8e75b9967d2560b4e403dcc2e0c2bd8a28fcafdd41171b37ec1f87d528c1e3ed",
+    "decision_bytes": 1,
+    "owner_tid": 18,
+    "encoder_pid": 19,
+    "record_bytes": 65,
+    "admitted": false
+  },
+  "shared_owner_reply_buffer": true,
+  "duplicated_pipe_guard": true,
+  "combined_publication_timer": {
+    "genuine": {
+      "prerequisites_after_target_ns": 0,
+      "check_after_prerequisites_ns": 485240,
+      "write_start_after_check_ns": 31182,
+      "write_call_ns": 516081
+    },
+    "cover": {
+      "prerequisites_after_target_ns": 0,
+      "check_after_prerequisites_ns": 357875,
+      "write_start_after_check_ns": 14088,
+      "write_call_ns": 46107
+    }
+  },
+  "receipt_visibility_timer": true,
+  "prearmed_output_deadlines": true,
+  "closed_source_reads": {
+    "genuine": [
+      0,
+      0
+    ],
+    "cover": [
+      0,
+      0
+    ]
+  },
+  "addressed_exit_sha256": "e113ddf82b3d1792db69e5e0caf1a26d931634cd1764b84e18a7601c16b2deb8",
+  "refusal": {
+    "prompt_bytes": 65,
+    "cover_local_ticket": 0,
+    "readiness": {
+      "genuine": 0,
+      "cover": 0
+    },
+    "addressed_bytes": {
+      "genuine": 0,
+      "cover": 0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=133163, tv_nsec=379149054}, NULL) = 0
+timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC) = 6
+timerfd_settime(6, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=133371, tv_nsec=379423395}}, NULL) = 0
+timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC) = 7
+timerfd_settime(7, TFD_TIMER_ABSTIME, {it_interval={tv_sec=0, tv_nsec=0}, it_value={tv_sec=133371, tv_nsec=279423395}}, NULL) = 0
+clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=ADDR, parent_tid=ADDR, exit_signal=0, stack=ADDR, stack_size=0x200280, tls=ADDR}, 88) = -1 ENOSYS (Function not implemented)
+clone(child_stack=ADDR, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[18], tls=ADDR, child_tidptr=ADDR) = 18
+clone(child_stack=ADDR, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[19], tls=ADDR, child_tidptr=ADDR) = 19
+read(0x7, BUF, 0x8)          = 0x8
+write(0x3, BUF, 0x1)         = 0x1
+read(0x3, BUF, 0x1)          = 0x1
+close(3)                                = 0
+close(7)                                = 0
+close(5)                                = 0

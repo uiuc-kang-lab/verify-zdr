@@ -1,0 +1,490 @@
+{
+  "arms": {
+    "admitted": {
+      "ingress": {
+        "flights": [
+          {
+            "side": "caller",
+            "flight": "origin-challenge",
+            "wire_bytes": 36,
+            "successful_python_recv": [
+              36,
+              36
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "origin-offer",
+            "wire_bytes": 4675,
+            "successful_python_recv": [
+              4675,
+              4675
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "first",
+            "wire_bytes": 52,
+            "successful_python_recv": [
+              52,
+              52
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "second",
+            "wire_bytes": 52,
+            "successful_python_recv": [
+              52,
+              52
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "request",
+            "wire_bytes": 158,
+            "successful_python_recv": [
+              158,
+              158
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "response",
+            "wire_bytes": 16449,
+            "successful_python_recv": [
+              16449,
+              16449
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "receipt",
+            "wire_bytes": 36,
+            "successful_python_recv": [
+              36,
+              36
+            ]
+          }
+        ],
+        "successful_framed_recv": [
+          21458,
+          21458
+        ],
+        "successful_framed_sendall": 0,
+        "successful_single_byte_send": 21458,
+        "successful_final_eof_recv": 2
+      },
+      "signed_action": {
+        "ingress_wire_sha256": "f89d07f831d33fb9a4e0078843366fce733d1284ccb996c1853a5703ebdb8a5f",
+        "public_synthetic_fixture": "admitted",
+        "public_input_sha256": "35b9dbe13afbaaf934b6d37f52c7b9069fe45640d95c62352bbb007def84e8c4",
+        "origin_module": "i-0db0389bf245d2b27-enc01a2521338ad5bad",
+        "service_module": "i-0db0389bf245d2b27-enc01a25212fd3b352a",
+        "origin_approval": {
+          "challenge": "2987f2cabd6a99b944e89892d613ba93bef9082f8b1f840d9e18b682800227e3",
+          "offer_sha256": "c45298983cf2333716382c734ae292bf5e4bd1379524158e52e17e03ad8252d4",
+          "responder_key": "9e6a56fa1786e149bfeeb92eaa0f4eaceac85640647b0274eefcd24b68074609"
+        },
+        "service_approval": {
+          "version": 1,
+          "challenge": "ccb32c1ccdc3a810697765e02b65db96491a5c4394a4d12a06d42dfbc05e6f30",
+          "verification_time": 1796673323,
+          "offer_sha256": "f102f2241e8bb3bf4173986b543f171631c67a59c7c1e3fcdc151824a494412b",
+          "policy_sha256": "37670e63de014fe942b7925fb0117d89bce5702ab79ba5746b8dfdd6166187d1",
+          "responder_key": "d860937a022996e2948ae1304498ccb1802c806d0ff08c72810a2a75f9404f30",
+          "max_request_bytes": 1052,
+          "max_response_bytes": 16
+        },
+        "origin_image_sha256": "61a7d706b35be1db593308da0455a5adbed264e7dba836173820e5aac6447ba6",
+        "service_image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+        "caller_observed_success": true,
+        "request_ciphertext_sha256": "eeaacdd7049aa115e6a0b6585b8017c937857dc493a8ef10536cbc1ac8be30bd",
+        "response_ciphertext_sha256": "950684a99f28b23780631fd17641b5e7d5ced4680a25ce48587062843c54963e",
+        "completion": {
+          "challenge": "830bb1bdd9dd863c743f0f2998f84e327f44e83b9d5dd28ff3011118daa87123",
+          "epoch": "c23137f43f840310f1b6a8504d8c1c3f34abb84d1e62a42b27550c7cc38ca8a5",
+          "signed_module_id": "i-0db0389bf245d2b27-enc01a2521338ad5bad",
+          "signed_timestamp_ms": 1796673534404,
+          "verification_time": 1796673534
+        },
+        "service_transcript_sha256": "2e1c582212c660171fdc8b206ca2a370a1981a99ee9c08139d39d93ccb3869f6",
+        "public_evidence_sha256": "4af81e7872ccc004c1113258eb69f45892c0f6b8e38f204c0d7dee37f0909e18"
+      },
+      "host_lifetime_summary": {
+        "root_tid": 2629267,
+        "tasks": 72,
+        "creator_edges": 71,
+        "nonzero_exits": 0,
+        "reused_tids": 0,
+        "unresolved_host_membership": "unknown outside observed tree",
+        "host_tree_user_instructions": 95068270282,
+        "counted_lifetimes": 72,
+        "counter": "pinned per-thread hardware instructions; user mode",
+        "host_at_signed_receipt_from_proxy": {
+          "before_request": [
+            35199540,
+            35199540
+          ],
+          "after_response": [
+            100835347,
+            100835347
+          ],
+          "bounds": [
+            35199540,
+            100835347
+          ]
+        },
+        "exchange_host_by_role": {
+          "launcher": [
+            153596828,
+            153596828
+          ],
+          "service_proxy": [
+            6598176,
+            6598176
+          ],
+          "caller_cli": [
+            0,
+            0
+          ],
+          "service_manager": [
+            0,
+            0
+          ],
+          "recipient_manager": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace_sha256": "39f1c071e9bf49f75d0840e8e6239e19e0d59e7a6898224444b6953c3b2e5d3c"
+    },
+    "refused": {
+      "ingress": {
+        "flights": [
+          {
+            "side": "caller",
+            "flight": "origin-challenge",
+            "wire_bytes": 36,
+            "successful_python_recv": [
+              36,
+              36
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "origin-offer",
+            "wire_bytes": 4674,
+            "successful_python_recv": [
+              4674,
+              4674
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "first",
+            "wire_bytes": 52,
+            "successful_python_recv": [
+              52,
+              52
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "second",
+            "wire_bytes": 52,
+            "successful_python_recv": [
+              52,
+              52
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "request",
+            "wire_bytes": 158,
+            "successful_python_recv": [
+              158,
+              158
+            ]
+          },
+          {
+            "side": "guest",
+            "flight": "response",
+            "wire_bytes": 16449,
+            "successful_python_recv": [
+              16449,
+              16449
+            ]
+          },
+          {
+            "side": "caller",
+            "flight": "receipt",
+            "wire_bytes": 36,
+            "successful_python_recv": [
+              36,
+              36
+            ]
+          }
+        ],
+        "successful_framed_recv": [
+          21457,
+          21457
+        ],
+        "successful_framed_sendall": 0,
+        "successful_single_byte_send": 21457,
+        "successful_final_eof_recv": 2
+      },
+      "signed_action": {
+        "ingress_wire_sha256": "4d77924f01952ce1ec716fd9f19b49c6050b66bbff76eb62a3962ca558f2d1ed",
+        "public_synthetic_fixture": "refused",
+        "public_input_sha256": "d9c11a8a56bfc4b59a6f2fb59481a0691d8b0006296b9d5a4a889ed5d727ffe9",
+        "origin_module": "i-0db0389bf245d2b27-enc01a25216c521cab0",
+        "service_module": "i-0db0389bf245d2b27-enc01a2521689aa0778",
+        "origin_approval": {
+          "challenge": "124e69def15a4e38e4aa5fc92bd9157cfefdf4fe280f426d3e14dd3edf31d771",
+          "offer_sha256": "10c3e3eec89b62f80ab9c6f31737296a13e53e0e634389358a3cd6491bb1825d",
+          "responder_key": "a5e7e3949dd75c4974a06c00caa8d92ed198687df4c62a042be34f0defa3a01f"
+        },
+        "service_approval": {
+          "version": 1,
+          "challenge": "4b8ceaddbf57bf239b765416f7218e4f562c5d05e8349b048fb1dde53d89d3ef",
+          "verification_time": 1796673556,
+          "offer_sha256": "0794b26b8410daac56b4b395bcc534e706a6ef77c2cd62a02f160bd7e6217754",
+          "policy_sha256": "37670e63de014fe942b7925fb0117d89bce5702ab79ba5746b8dfdd6166187d1",
+          "responder_key": "5273966ee1449e5c9be9d45a6b153f74d270405df87a5f68a7eba3928c4c7a4f",
+          "max_request_bytes": 1052,
+          "max_response_bytes": 16
+        },
+        "origin_image_sha256": "61a7d706b35be1db593308da0455a5adbed264e7dba836173820e5aac6447ba6",
+        "service_image_sha256": "c448bb8b43a32313708fd624cd3ae081e870061ea61736aa430e00cc62aa53e3",
+        "caller_observed_success": true,
+        "request_ciphertext_sha256": "5d19002be18b498e883d171e540bbd0646b2d6e878a44a8cc007320a5ed994f2",
+        "response_ciphertext_sha256": "f542f5aa6e436dd0a3fb807aaa3616ea87257ca76c572a9ba0274dead7c426d3",
+        "completion": {
+          "challenge": "cb5d1f187b5655717b55b0f7b8a550f687dc5fbe332082250451a60dffe6818a",
+          "epoch": "a0b5b4a668ab15f2f02d4ca530e79e8e3fceae92f3fa6b6b8f4f87c7b8cc3497",
+          "signed_module_id": "i-0db0389bf245d2b27-enc01a25216c521cab0",
+          "signed_timestamp_ms": 1796673766964,
+          "verification_time": 1796673767
+        },
+        "service_transcript_sha256": "c4b70117ba46e40765919772c48def897406431ff9647e73b440a215cc031f2a",
+        "public_evidence_sha256": "ac7ab2f9b7b6858f5c2e6b357bc17a2c25f228de410b48ddd945f110c606775e"
+      },
+      "host_lifetime_summary": {
+        "root_tid": 2643628,
+        "tasks": 71,
+        "creator_edges": 70,
+        "nonzero_exits": 0,
+        "reused_tids": 0,
+        "unresolved_host_membership": "unknown outside observed tree",
+        "host_tree_user_instructions": 95069455318,
+        "counted_lifetimes": 71,
+        "counter": "pinned per-thread hardware instructions; user mode",
+        "host_at_signed_receipt_from_proxy": {
+          "before_request": [
+            35193532,
+            35193532
+          ],
+          "after_response": [
+            100834242,
+            100834242
+          ],
+          "bounds": [
+            35193532,
+            100834242
+          ]
+        },
+        "exchange_host_by_role": {
+          "launcher": [
+            153372516,
+            153372516
+          ],
+          "service_proxy": [
+            6820405,
+            6820405
+          ],
+          "caller_cli": [
+            0,
+            0
+          ],
+          "service_manager": [
+            0,
+            0
+          ],
+          "recipient_manager": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace_sha256": "505242ac7724f0a8bc04fd3f01a9cba30be63de54b749e964afbacdb514ca9c5"
+    }
+  },
+  "host": {
+    "admitted_lifetimes": 72,
+    "refused_lifetimes": 71,
+    "admitted_interior_births": 4,
+    "refused_interior_births": 4,
+    "comparable_interior_prefix": 4,
+    "from_proxy_birth": [
+      {
+        "cut": [
+          "before_request_tid"
+        ],
+        "admitted_host": [
+          35199540,
+          35199540
+        ],
+        "refused_host": [
+          35193532,
+          35193532
+        ],
+        "required_guest_difference": [
+          6008,
+          6008
+        ]
+      },
+      {
+        "cut": [
+          "proxy",
+          "clone",
+          0
+        ],
+        "admitted_host": [
+          36138619,
+          36138619
+        ],
+        "refused_host": [
+          36134777,
+          36134777
+        ],
+        "required_guest_difference": [
+          3842,
+          3842
+        ]
+      },
+      {
+        "cut": [
+          "proxy",
+          "clone",
+          1
+        ],
+        "admitted_host": [
+          36291403,
+          36291403
+        ],
+        "refused_host": [
+          36289933,
+          36289933
+        ],
+        "required_guest_difference": [
+          1470,
+          1470
+        ]
+      },
+      {
+        "cut": [
+          "response_received_tid"
+        ],
+        "admitted_host": [
+          100835347,
+          100835347
+        ],
+        "refused_host": [
+          100834242,
+          100834242
+        ],
+        "required_guest_difference": [
+          1105,
+          1105
+        ]
+      },
+      {
+        "cut": [
+          "teardown"
+        ],
+        "admitted_host": [
+          160195004,
+          160195004
+        ],
+        "refused_host": [
+          160192921,
+          160192921
+        ],
+        "required_guest_difference": [
+          2083,
+          2083
+        ]
+      }
+    ],
+    "necessary_guest_work_for_equal_increments": {
+      "admitted": {
+        "instructions": 4903,
+        "cuts": [
+          [
+            "proxy"
+          ],
+          [
+            "before_request_tid"
+          ],
+          [
+            "response_received_tid"
+          ],
+          [
+            "teardown"
+          ]
+        ]
+      },
+      "refused": {
+        "instructions": 6986,
+        "cuts": [
+          [
+            "proxy"
+          ],
+          [
+            "before_request_tid"
+          ],
+          [
+            "response_received_tid"
+          ],
+          [
+            "teardown"
+          ]
+        ]
+      }
+    }
+  },
+  "input_openings": {
+    "admitted": {
+      "proxy_tid": 2630112,
+      "birth": 40,
+      "sweep_event": 177,
+      "before_request_birth": 41,
+      "after_response_birth": 44,
+      "relative_host_at_receipt": [
+        35199540,
+        100835347
+      ],
+      "launcher_tree_user_before_opening": [
+        94835028960,
+        94835028960
+      ]
+    },
+    "refused": {
+      "proxy_tid": 2644279,
+      "birth": 40,
+      "sweep_event": 177,
+      "before_request_birth": 41,
+      "after_response_birth": 44,
+      "relative_host_at_receipt": [
+        35193532,
+        100834242
+      ],
+      "launcher_tree_user_before_opening": [
+        94838583449,
+        94838583449
+      ]
+    }
+  }
+}

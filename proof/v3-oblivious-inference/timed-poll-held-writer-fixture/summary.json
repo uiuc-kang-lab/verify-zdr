@@ -1,0 +1,50 @@
+{
+  "client_sha256": "1f7e7231db1d450b60bf9b471b1e8ed3827aef4273b9097894bd8e44f99ce7fc",
+  "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "prompt": "hello",
+  "token_limit": 2,
+  "stage": "forward_receipt",
+  "offer_observed_at": 1796332960,
+  "first_flight_observed_at": 1796332960,
+  "receipt_matches_observed_response": true,
+  "output_writer_gate": {
+    "armed_ns": 182135313681,
+    "target_ns": 183135313681,
+    "child_wait_return_ns": 182137286180,
+    "close_start_ns": 183135402797,
+    "close_return_ns": 183135422984
+  },
+  "stdout_drain_started_ns": 182135903584,
+  "private_pipe": {
+    "bytes_before_drain": 65536,
+    "readable_return_ns": 182136157650,
+    "bytes_at_readable_probe": 6,
+    "byte_count_return_ns": 182136170411,
+    "atomic_write_limit": 4096,
+    "last_writer": {
+      "first_poll_start_ns": 182137286816,
+      "first_poll_return_ns": 182137289186,
+      "first_poll_hup": false,
+      "hup_observed_ns": 183135622857,
+      "buffered_at_hup": 6
+    }
+  },
+  "stdout_capacity_at_socket_eof": 65536,
+  "socket_eof_before_stdout_drain": true,
+  "answer": "Hello!",
+  "client_exit": 0,
+  "ownership_checks": [
+    "offer",
+    "second",
+    "response"
+  ]
+}

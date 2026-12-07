@@ -84,8 +84,13 @@ pub fn generate_checked<F: FnMut() -> bool>(
         forall|i:int| 0<=i<final(logits).len() ==> f32_to_bits(#[trigger] final(logits)@[i])==0,
         match result {
             Ok(c)=>crate::generation_verified::authorized(old(decoder).model_weights(),prompt@,
-                options.max_new_tokens,old(decoder).limit(),final(output)@,c),
-            Err(_)=>forall|i:int| 0<=i<final(output).len() ==> #[trigger] final(output)@[i]==0,
+                options.max_new_tokens,old(decoder).limit(),final(output)@,c)
+                && crate::generation_verified::checked_choices(old(decoder).model_weights(),prompt@,c.generated as nat),
+            Err(e)=>(crate::generation_verified::valid_buffers(prompt@,old(decoder).limit(),options.max_new_tokens,
+                old(output).len() as nat,old(logits).len() as nat) ==> e==GenerationError::NonFiniteLogit)
+                && (forall|i:int| 0<=i<final(output).len() ==> #[trigger] final(output)@[i]==0)
+                && (e==GenerationError::NonFiniteLogit ==> crate::generation_verified::numerical_failure(
+                    old(decoder).model_weights(),prompt@,options.max_new_tokens)),
         },
 {
     crate::generation_verified::generate(decoder,prompt,output,logits,options,cancelled)

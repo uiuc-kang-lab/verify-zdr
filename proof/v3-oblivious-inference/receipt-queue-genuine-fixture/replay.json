@@ -1,0 +1,95 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "4c5724757375ea5e5c5746d57d9afefc9c0f8f9ace1b85c032d9e6053e0269d0",
+    "verification_time": 1796455732,
+    "offer_sha256": "f6d2382ca52c316a068e31fc1f95031e0306df0fef6b0cc22b6b6842d56de36c",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "3a5df7a6de3efc4c613557500ab1e68b92a33800fbd9acf493ca4d747b8e833c",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "private_client_output_on_fixture": "",
+  "receipt_sha256_of_response": "568561db9da0458ed6796875fae378db7d238efbda738e183041985af21e7e95",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 0,
+  "public_clock_send_returns_ns": {
+    "challenge": 15004434,
+    "offer": 1075043129,
+    "request": 2137069073,
+    "response": 183139730846,
+    "receipt": 183140383290
+  },
+  "request_wake": {
+    "signal_after_send_ns": 16524,
+    "wait_return_after_send_ns": 1053144
+  },
+  "checkpoint": {
+    "start_ns": 233134414901150,
+    "deadline_ns": 233150414901150,
+    "observed_ns": 233150515644780,
+    "bit": 0,
+    "sender_pid": 12,
+    "sender_inode": 3432642,
+    "enrolled_inode": 3432642
+  },
+  "observer_lateness_ns": 100743630,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a2451ad2953c35",
+  "tcp_commitment": "f42d2307b96832bd5bb2727943cda3a43deea91153f1ef36ceccfbd2864a3c54",
+  "prearmed": {
+    "worker_tid": 14,
+    "dispatcher_tid": 15,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 233150514901150,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 743630,
+    "timer_waiting_before_cutoff_ns": 13911870219,
+    "dispatcher_waiting_before_cutoff_ns": 13911870219,
+    "read_seen_before_cutoff_ns": 13911870219
+  },
+  "dispatcher_sends": {
+    "tasks": 3,
+    "sendto_calls": 9,
+    "sole_candidate_tid": 15
+  },
+  "dispatch_enqueue": {
+    "dispatcher_tid": 15,
+    "receiver": [
+      9,
+      6651105
+    ],
+    "queued_bytes": 1
+  },
+  "receipt_queue": {
+    "receiver": [
+      9,
+      6651105
+    ],
+    "queue_insertions": 1,
+    "matching_insertions": 1
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 233150515644780
+      }
+    ]
+  }
+}

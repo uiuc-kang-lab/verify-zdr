@@ -49,6 +49,24 @@ impl Nsm {
         }
     }
 }
+impl Nsm {
+    /// Read the immutable boot measurements locally. Reject an unlocked,
+    /// incorrectly sized or all-zero PCR, including a debug enclave.
+    pub fn locked_boot_pcrs(&mut self) -> Result<[[u8; 48]; 3], Error> {
+        let mut pcrs = [[0u8; 48]; 3];
+        for (index, destination) in pcrs.iter_mut().enumerate() {
+            match nsm_process_request(self.fd, Request::DescribePCR { index: index as u16 }) {
+                Response::DescribePCR { lock: true, data } => {
+                    *destination = data.as_slice().try_into().map_err(|_| Error::Evidence)?;
+                    if *destination == [0; 48] { return Err(Error::Evidence); }
+                }
+                response => return Err(reject(response)),
+            }
+        }
+        Ok(pcrs)
+    }
+}
+
 impl Drop for Nsm {
     fn drop(&mut self) {
         nsm_exit(self.fd);

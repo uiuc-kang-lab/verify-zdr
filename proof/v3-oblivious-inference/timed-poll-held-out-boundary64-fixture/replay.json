@@ -1,0 +1,142 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "0f401d5d563e1470c565034c189462f23d79e3612ce2e669cc90f9ff2b20450a",
+    "verification_time": 1796337337,
+    "offer_sha256": "55a03eb426a74d62ffe128b9b827fab9a2fd7487878c175a48e1946def450438",
+    "policy_sha256": "2915e81abbe3f9cf2d633b24fc168dd61d3e4ffad36c61d2e1a0e0c7fac7bd28",
+    "responder_key": "85caf1f3cf3189ced0f29dc5a889fc242520cfe6d1595c997e79c970ce14233c",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4670,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "What is 2 + 2?                                                  ",
+  "private_client_output_on_fixture": "2 +",
+  "receipt_sha256_of_response": "9551efe544747939ce5a391b8c1997fb9c8d23b1b0f799f6db2704985172f135",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "staged_output": {
+    "answer_bytes": 3,
+    "staged_before_target_ns": 999873685,
+    "target_anchor": "public_client_eof_return",
+    "admission_bracket_ns": [
+      183125372344,
+      183125390396
+    ],
+    "admission_lateness_ns": [
+      99511,
+      117563
+    ],
+    "close_bracket_ns": [
+      183225373722,
+      183225390199
+    ],
+    "close_lateness_ns": [
+      100889,
+      117366
+    ]
+  },
+  "tcp_commitment": "663ed5d793f97a52788d9602106c8b18d43b04dfd0ccd86c1bd24926c94693d7",
+  "local_receipt_cursor_at_peer_returns": [
+    {
+      "operation": "response forwarded",
+      "peer_receipt_bytes": 0,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 4,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 0,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "receipt read",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "forwarding write",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Unknown",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 4,
+      "max_client_send_return_bytes": 36
+    },
+    {
+      "operation": "orderly EOF",
+      "peer_receipt_bytes": 36,
+      "writer_evidence": "Complete",
+      "private_delivery_evidence": "Unknown",
+      "min_client_send_return_bytes": 36,
+      "max_client_send_return_bytes": 36
+    }
+  ],
+  "second_forward_to_first_request_read_return_ns": 1000704437,
+  "client_request_release": {
+    "final_second_flight_send_start_ns": 1076053980,
+    "release_return_bracket_ns": [
+      2076053980,
+      2076788955
+    ],
+    "combined_excess_ns": 734975
+  },
+  "request_forward_to_first_response_read_return_ns": 179997918595,
+  "request_send_start_to_response_read_return_ns": 179997980635,
+  "min_guest_minus_host_elapsed_ns_on_armed_path": 2019365,
+  "client_receipt_completion_bracket_ns": [
+    182124861890,
+    182125272833
+  ],
+  "poll_clock_sensitivity": {
+    "host_origin": "relay observer monotonic origin",
+    "final_request_send_start_ns": 2123875188,
+    "first_response_recv_return_ns": 182121855823,
+    "guest_elapsed_lower_bound_ns": 180000000000,
+    "assumed_additive_allowance_ns": 0,
+    "minimum_compatible_excess_ppm": 12,
+    "conditional_intervals_by_assumed_excess_ppm": {
+      "12": {
+        "earliest_ns": 182121715214,
+        "latest_ns": 182121855823,
+        "width_ns": 140609,
+        "max_guest_lateness_ns": 140610
+      },
+      "13": {
+        "earliest_ns": 182121535219,
+        "latest_ns": 182121855823,
+        "width_ns": 320604,
+        "max_guest_lateness_ns": 320608
+      },
+      "20": {
+        "earliest_ns": 182120275260,
+        "latest_ns": 182121855823,
+        "width_ns": 1580563,
+        "max_guest_lateness_ns": 1580594
+      },
+      "100": {
+        "earliest_ns": 182105876988,
+        "latest_ns": 182121855823,
+        "width_ns": 15978835,
+        "max_guest_lateness_ns": 15980433
+      }
+    }
+  }
+}

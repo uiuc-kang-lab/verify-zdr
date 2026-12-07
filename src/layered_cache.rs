@@ -35,7 +35,10 @@ impl<'a> LayeredCache<'a> {
 
     pub fn new(cells: &'a mut [u32], layers: usize, capacity: usize, record_words: usize)
         -> (result: Result<Self, SessionError>)
-        ensures match result {
+        ensures result.is_ok() == (layers > 0 && capacity > 0 && record_words > 0 &&
+                layers as int * capacity <= usize::MAX &&
+                (layers as int * capacity) * record_words == old(cells).len()),
+            match result {
             Ok(c) => c.valid() && !c.is_active() && c.written().len() == 0
                 && c.layer_count() == layers && c.position_capacity() == capacity
                 && c.record_words() == record_words,

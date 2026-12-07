@@ -46,6 +46,14 @@ pub mod generation_verified;
 pub mod tokenizer;
 #[cfg(all(feature = "tokenizer", feature = "decoder"))]
 pub mod text;
+#[cfg(feature = "v3-oblivious")]
+pub mod v3_prompt;
+#[cfg(feature = "v3-oblivious")]
+pub mod v3_decode;
+#[cfg(feature = "v3-oblivious")]
+mod v3_math;
+#[cfg(feature = "v3-oblivious")]
+pub mod v3_wire;
 #[cfg(verus_keep_ghost)]
 mod float_bits;
 

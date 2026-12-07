@@ -1,0 +1,64 @@
+--- a/src/v3_wire.rs
++++ b/src/v3_wire.rs
+@@ -68,8 +68,9 @@
+
+ /// Even malformed fixed-size requests give the decoder safe indices and a
+ /// nonempty safe length. The caller charges the validity bit only at release.
+-pub fn decode_request(bytes: &[u8; REQUEST_BYTES], ids: &mut [u32; PREFILL_SLOTS])
++pub fn decode_request(bytes: &[u8], ids: &mut [u32; PREFILL_SLOTS])
+     -> (out: (usize,bool))
++    requires bytes.len() == REQUEST_BYTES,
+     ensures 0 < out.0 <= PREFILL_SLOTS, out.1 == valid_request(bytes@),
+         out.1 ==> out.0 == word_at(bytes@,4),
+         forall|j:int| 0 <= j < PREFILL_SLOTS ==> #[trigger] final(ids)@[j] < VOCAB
+@@ -83,6 +84,7 @@
+     let mut i = 0usize;
+     while i < PREFILL_SLOTS
+         invariant i <= PREFILL_SLOTS, valid == valid_prefix(bytes@,n,i as nat),
++            bytes.len() == REQUEST_BYTES,
+             forall|j:int| 0 <= j < i ==> #[trigger] ids@[j] < VOCAB &&
+                 (valid ==> ids@[j] == word_at(bytes@,8+4*j)),
+         decreases PREFILL_SLOTS-i,
+@@ -97,8 +99,9 @@
+ }
+
+ /// Count zero encodes a private failure. All response bodies have 16 bytes.
+-pub fn encode_reply(reply: &Reply, accepted: bool, bytes: &mut [u8; RESPONSE_BYTES])
+-    ensures word_at(final(bytes)@,0) == ANSWER,
++pub fn encode_reply(reply: &Reply, accepted: bool, bytes: &mut [u8])
++    requires old(bytes).len() == RESPONSE_BYTES,
++    ensures final(bytes).len() == RESPONSE_BYTES, word_at(final(bytes)@,0) == ANSWER,
+         word_at(final(bytes)@,4) == if accepted && reply.valid { reply.count } else { 0u32 },
+         word_at(final(bytes)@,8) == if accepted && reply.valid { reply.first } else { 0u32 },
+         word_at(final(bytes)@,12) == if accepted && reply.valid { reply.second } else { 0u32 },
+@@ -135,9 +138,10 @@
+ /// All fixed-width bodies, including refused requests, run the same outer
+ /// decoder loop. Sample the public cancellation condition at the release cut.
+ pub fn evaluate<F: FnMut()->bool>(decoder: &mut crate::decoder::Decoder, logits: &mut [f32],
+-    request: &[u8; REQUEST_BYTES], response: &mut [u8; RESPONSE_BYTES], cancelled: &mut F)
++    request: &[u8], response: &mut [u8], cancelled: &mut F)
+     -> (stopped: bool)
+-    requires crate::native_float::native_model(), old(decoder).valid(),
++    requires request.len() == REQUEST_BYTES, old(response).len() == RESPONSE_BYTES,
++        crate::native_float::native_model(), old(decoder).valid(),
+         old(decoder).limit() >= PREFILL_SLOTS+2, old(logits).len() == VOCAB,
+         forall|f:F| f.requires(()),
+     ensures final(decoder).valid(), final(decoder).limit() == old(decoder).limit(),
+--- a/tee/producer/src/v3.rs
++++ b/tee/producer/src/v3.rs
+@@ -49,14 +49,8 @@
+     }
+     fn invoke(&mut self, request: &[u8], output: &mut [u8]) -> (completion: Completion) {
+         let result = if request.len() == wire::REQUEST_BYTES && output.len() == wire::RESPONSE_BYTES {
+-            let mut inner = [0u8; wire::REQUEST_BYTES];
+-            let mut reply = [0u8; wire::RESPONSE_BYTES];
+-            inner.copy_from_slice(request);
+-            let cancelled = wire::evaluate(&mut self.decoder,self.logits,&inner,&mut reply,&mut self.cancelled);
+-            output.copy_from_slice(&reply);
++            let cancelled = wire::evaluate(&mut self.decoder,self.logits,request,output,&mut self.cancelled);
+             assert(wire::genuine(self.weights(),request@,output@,cancelled));
+-            confined_boundary::composition::clear(&mut inner);
+-            confined_boundary::composition::clear(&mut reply);
+             Completion::Complete(wire::RESPONSE_BYTES)
+         } else {
+             confined_boundary::composition::clear(output);

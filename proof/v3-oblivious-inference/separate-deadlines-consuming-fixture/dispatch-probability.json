@@ -1,0 +1,60 @@
+{
+  "archive": "separate-deadlines-consuming-fixture",
+  "read_calls": 5,
+  "forced_eof_relative_ns": {
+    "consumed_bytes": 6,
+    "write_ns": [
+      1000000000,
+      1000150114
+    ],
+    "close_ns": [
+      1100000000,
+      1100149407
+    ]
+  },
+  "possible_eof_relative_ns": {
+    "consumed_bytes": 6,
+    "write_ns": [
+      1000000000,
+      1000154735
+    ],
+    "close_ns": [
+      1100000000,
+      1100152211
+    ]
+  },
+  "uniform_marginal_laws": [
+    {
+      "width_ns": 100000,
+      "dispatch_pairs": 10000000000,
+      "matching_pairs_inclusive": [
+        10000000000,
+        10000000000
+      ],
+      "match_probability_independent": [
+        "1",
+        "1"
+      ],
+      "match_probability_arbitrary_dependence": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "width_ns": 1000000,
+      "dispatch_pairs": 1000000000000,
+      "matching_pairs_inclusive": [
+        22428381920,
+        23552676032
+      ],
+      "match_probability_independent": [
+        "140177387/6250000000",
+        "368010563/15625000000"
+      ],
+      "match_probability_arbitrary_dependence": [
+        "0",
+        "38053/250000"
+      ]
+    }
+  ]
+}

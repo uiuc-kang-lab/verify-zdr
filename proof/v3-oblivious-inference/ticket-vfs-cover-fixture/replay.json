@@ -1,0 +1,139 @@
+{
+  "approval": {
+    "version": 1,
+    "challenge": "972f87b2887feb0e74e5e6c9bc9583c6585c4cd05fc1df1546d66c8e29911683",
+    "verification_time": 1796454392,
+    "offer_sha256": "17d8b9493f59bddaf7d987f0ecec09e2288e675baf185fef8843da8dd8ec5fee",
+    "policy_sha256": "722cba0770ef0b925db890f56a86fdf6c9818d41335948aa0304f82dc3d19807",
+    "responder_key": "84b97e116cc31825a1319a9e48545734671dec3ad0de76f10ddd1eb12879b831",
+    "max_request_bytes": 1052,
+    "max_response_bytes": 16
+  },
+  "observed_payload_bytes": {
+    "challenge": 32,
+    "offer": 4671,
+    "first": 48,
+    "second": 48,
+    "request": 1081,
+    "response": 46,
+    "receipt": 32
+  },
+  "public_prompt": "hello",
+  "receipt_sha256_of_response": "25b8d9126ad0966fc6c4311c7d47d6e1eeb3680b2a90fe12947cc6874bcc485a",
+  "rejected_controls": [
+    "different nonce",
+    "modified signed offer"
+  ],
+  "response_byte_upper_bound_at_cutoff": 50,
+  "public_clock_send_returns_ns": {
+    "challenge": 20150099,
+    "offer": 1081287358,
+    "request": 2138488857,
+    "response": 183140438951,
+    "receipt": 183141211848
+  },
+  "checkpoint": {
+    "start_ns": 231794462242769,
+    "deadline_ns": 232004462242769,
+    "observed_ns": 232004563531346,
+    "bit": 1,
+    "sender_pid": 12,
+    "sender_inode": 3410206,
+    "enrolled_inode": 3410206
+  },
+  "observer_lateness_ns": 101288577,
+  "enclave_id": "i-0db0389bf245d2b27-enc1a24506601c7f7d",
+  "tcp_commitment": "6295cd213a06d45e5c471a268d82300fe5ee69a6b81cb2a1e73c5b54fb4089fc",
+  "prearmed": {
+    "worker_tid": 16,
+    "dispatcher_tid": 17,
+    "public_fd": 5,
+    "timer_fd": 6,
+    "cutoff_timer_fd": 7,
+    "target_ns": 232004562242769,
+    "offset_ns": 100000000,
+    "received_after_target_ns": 1288577,
+    "cover_transport": {
+      "bit": 1,
+      "local_receipt_bit": 1,
+      "supplied_ns": 232004465131744,
+      "protected_query_after_cutoff_ns": 2883500,
+      "reply_supply_started_after_cutoff_ns": 2888975,
+      "cover_socket_closed_by_ns": 231977609061552,
+      "worker_returns": [
+        [
+          4
+        ],
+        [
+          1081
+        ],
+        [
+          50
+        ],
+        [
+          4
+        ],
+        [
+          32
+        ]
+      ],
+      "ticket_fd": 3
+    },
+    "timer_waiting_before_cutoff_ns": 207903401435,
+    "dispatcher_waiting_before_cutoff_ns": 207903401435,
+    "read_seen_before_cutoff_ns": 207903401435
+  },
+  "role": "public transport simulator",
+  "cover_client_stdout": "",
+  "addressed_reference": {
+    "cover_prompt": "hello",
+    "genuine_prompt_bytes": 13,
+    "bit": 1,
+    "decoded_private_answer": "\u041f\u0440\u0438\u0432",
+    "receipt_sha256": "25b8d9126ad0966fc6c4311c7d47d6e1eeb3680b2a90fe12947cc6874bcc485a",
+    "local_receipt_bit": 1,
+    "prepared_before_cutoff_ns": 197371311329,
+    "private_text_present": true,
+    "decoder_start_before_cutoff_ns": 207847190316,
+    "startup_wake_after_request_ns": 167770,
+    "decoder_started_after_response_read_entry_ns": 14229933,
+    "request_signal_after_send_ns": 12486,
+    "decoder_started_after_request_ns": 14320827,
+    "request_to_response_read_ns": 90894,
+    "client_success_seen_before_private_send_return_ns": 48763
+  },
+  "ticket_endpoint": {
+    "inherited_stream_inode": 6553419,
+    "ticket_peer_inode": 6553418,
+    "notification_receiver_inode": 6553415
+  },
+  "ticket_writes": {
+    "coordinator_tid": 12,
+    "ticket_fd": 3,
+    "recorded_client_writes": 1
+  },
+  "dispatcher_sends": {
+    "tasks": 3,
+    "sendto_calls": 9,
+    "sole_candidate_tid": 17
+  },
+  "ticket_vfs": {
+    "ticket_fd": 3,
+    "device": 9,
+    "inode": 6553419,
+    "accepted_bytes": 1
+  },
+  "ticket_stream": {
+    "observed_before_dispatch_target": true,
+    "target_minus_receipt_ns": 98370914
+  },
+  "notification_receipt_time_profile": {
+    "clock": "CLOCK_MONOTONIC",
+    "additional_releases": [
+      {
+        "event": "notification_received",
+        "observed_ns": 232004563531346
+      }
+    ]
+  }
+}

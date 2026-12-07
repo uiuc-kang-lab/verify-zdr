@@ -1,0 +1,47 @@
+{
+  "profile": "specialized-worker-300-v1",
+  "architecture": "aarch64",
+  "capture": "software-authority TCP loopback",
+  "ordinary_serial_pair": {
+    "authority": "session-test-registry",
+    "transport": "loopback-tcp",
+    "probe_sha256": "93a6ca147d664a10ebe1b6c6d5f67922de6058d2e82c300061a1e31d3e0e3226",
+    "probe_elf_machine": 183,
+    "reference_sha256": "07bd41beac395ecb80ecad05c38a38f419367dbb26e537a1f75072f82a19c380",
+    "model_sha256": "a74093f6d736652f709bbfd39c436c32601125d56c674215a4b67153cf1805e9",
+    "service_model": true,
+    "supervised_service": true,
+    "encoder_sha256": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586",
+    "trials": [
+      {
+        "role": "genuine",
+        "budget_seconds": 210,
+        "readiness": 1,
+        "recipient_stdout_bytes": 8,
+        "service_confirmed": true,
+        "authenticated_record": "model reference"
+      },
+      {
+        "role": "cover",
+        "budget_seconds": 210,
+        "readiness": 1,
+        "recipient_stdout_bytes": 0,
+        "service_confirmed": true,
+        "authenticated_record": "model reference"
+      }
+    ]
+  },
+  "x86_policy_client_check": {
+    "profile": "specialized-worker-300-v1",
+    "external_client": "18e024e77a37cf0a2ea667ef6155359ec11922c65030f311be05e0bab7ad3f59",
+    "external_encoder": "c724455c0c6e3dadc642023218f36a783c80080db16921cbd0505b7ed603b586",
+    "policy_sha256": "16ad93233f721b6a258588fee73e61f2a6d4087080448e4658413396f955d858",
+    "role_challenges": 2,
+    "historical_offer_rejections": 2,
+    "debug_policy_rejections_before_connect": 2,
+    "valid_encoder_cases": [
+      "hello",
+      "boundary64"
+    ]
+  }
+}

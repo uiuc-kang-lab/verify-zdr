@@ -107,7 +107,9 @@ impl<'a> Decoder<'a> {
         cache: &'a mut [u32],
         capacity: usize,
     ) -> (result: Result<Self, DecodeError>)
-        ensures match result { Ok(d) => d.valid() && d.position() == 0 && d.limit() == capacity
+        ensures result.is_ok() == (weights.len() == PARAMETERS * 2 && 0 < capacity <= CONTEXT &&
+                old(cache).len() == (LAYERS as int * capacity) * CACHE_RECORD_WORDS),
+            match result { Ok(d) => d.valid() && d.position() == 0 && d.limit() == capacity
             && d.model_weights()==bf16_weights(weights@),Err(_)=>true },
     {
         if weights.len() != PARAMETERS * 2 {
@@ -121,7 +123,9 @@ impl<'a> Decoder<'a> {
         cache: &'a mut [u32],
         capacity: usize,
     ) -> (result: Result<Self, DecodeError>)
-        ensures match result { Ok(d) => d.valid() && d.position() == 0 && d.limit() == capacity
+        ensures result.is_ok() == (weights.count() == PARAMETERS && 0 < capacity <= CONTEXT &&
+                old(cache).len() == (LAYERS as int * capacity) * CACHE_RECORD_WORDS),
+            match result { Ok(d) => d.valid() && d.position() == 0 && d.limit() == capacity
             && d.model_weights()==weights.values(),Err(_)=>true },
     {
         if weights.len() != PARAMETERS {
@@ -374,4 +378,14 @@ impl Drop for Decoder<'_> {
     fn drop(&mut self) {
         self.reset();
     }
+}
+
+#[cfg(verus_keep_ghost)]
+verus! {
+impl Decoder<'_> {
+    pub proof fn model_weight_count(&self)
+        requires self.valid(),
+        ensures self.model_weights().len() == PARAMETERS,
+    {}
+}
 }

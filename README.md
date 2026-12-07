@@ -1,6 +1,6 @@
 # verify-zdr
 
-This repository contains the V1 and V2 security experiments for attested Qwen inference on AWS Nitro. Both ask what an adaptive host can learn about an honest client's request and answer. The versions differ in who can produce a fresh attestation and which observations the simulator receives.
+This repository contains the V1, V2, and V3 security experiments for attested Qwen inference on AWS Nitro. They ask what an adaptive host can learn about an honest client's request and answer. The versions differ in who can produce a fresh attestation and which observations the simulator receives.
 
 | | V1 | V2 |
 | --- | --- | --- |
@@ -8,7 +8,23 @@ This repository contains the V1 and V2 security experiments for attested Qwen in
 | Application confidentiality | The complete real/ideal bound is **open**. Verified components cover current-request output dependence, attestation checks, protocol operations and receipt handling. | The padded, serial x86-64 profile has **conditional application bounds**. Its current deployment-wide upper bound is **1** on a scale from 0 to 1. The actual distinguishing advantage is unknown. |
 | Specification and evidence | [V1 experiment](assurance/security-experiment.md) · [Fresh-offer lower bound](proof/ideal-attestation/README.md) | [V2 experiment](assurance/security-experiment-v2.md) · [Deployment bound and outstanding evidence](assurance/APPLICATION-PROOF.md#status-of-the-padded-x86-64-v2-claim) |
 
-### What both experiments protect
+### V3 guarantee for bounded inference
+
+V3 targets one authenticated Qwen3-0.6B request per enclave epoch, with at most 64 UTF-8 prompt bytes and two genuine generated tokens. Its goal is to return the genuine answer privately while hiding prompt length, token IDs, token count, end-of-sequence, private status, and response length. The full experiment includes timing, memory accesses, partial I/O and adaptive stops. Its end-to-end deployment guarantee remains open. [V3 specification and observation boundary](assurance/security-experiment-v3.md#experiment-and-observable-boundary)
+
+**The checked application bound applies to an instruction-count observer.** At each observation, the host sees cumulative retired user instructions, public protocol events and the permitted readiness and receive bits. It can adapt or stop before a receipt. The first qualifying receipt carries its instruction count, and the decoded answer goes only to the addressed recipient. Wall time, instruction addresses, memory addresses and kernel activity fall outside this model. [Instruction-count experiment](assurance/security-experiment-v3.md#instruction-count-security-model)
+
+The theorem combines both attested handshakes, four encrypted application packets, and the host and guest counts. On each arm, it charges the probability mass of executions without matching handshake evidence or a complete count certificate at every reached observation. When the two gaps overlap, that weight is charged once. Ideal transcript differences and cryptographic advantages contribute separately. **There is no established numerical bound for the deployment.** The hardware captures certify particular runs. A deployment bound also needs their probability weights and coverage of other executions, including failures and early stops. [Application theorem and overlap accounting](proof/v3-attested-key-law/README.md#shared-source-and-retirement-coverage) · [Physical count evidence](proof/v3-oblivious-inference/joined-physical-receipt.md)
+
+The bounded inference implementation is available through the `v3-oblivious` Cargo feature. The port uses committed snapshot `f9fdc6111b866f22493bf06788f19cbd0301296e`. The earlier V3 experiment that disclosed response length is archived. Historical guest rebuilds that request an earlier Git revision accept `ZDR_HISTORICAL_SOURCE` pointing to a checkout containing those original objects. For byte-exact replay of the V1/V2 release before this port, use revision `cab1c929f645685734219922567c0cd76a8c297e`. [Inference proof and replay](proof/v3-oblivious-inference/README.md) · [Archived length experiment](assurance/security-experiment-v3-length-archived.md)
+
+To replay the joined application proof and its mutation checks, run this from the repository root in the pinned Linux proof environment with Verus and Python's `cryptography` package.
+
+```sh
+proof/v3-oblivious-inference/verify_canonical_client.sh --relay-packet
+```
+
+### What V1 and V2 protect
 
 The ideal service accepts at most one request per enclave epoch. A successful answer belongs to the addressed client and comes from its current request and the approved model and configuration. A host may delay, interrupt or suppress delivery. The checked source-level result establishes that, for equal current inputs, public capacities and status, earlier requests cannot change the successful response body. The security target also requires one efficient simulator per adversary to reproduce the host's public view at every permitted stop. [Ideal service and host powers](assurance/security-experiment.md#ideal-service-interface) · [Source proof scope](PROOF.md)
 

@@ -1,0 +1,12 @@
+{
+  "profile": "joined-worker-before-service-seal-v1",
+  "trials": ["01", "02"],
+  "service_eif_sha256": "952110d02470a1b9e25cb4c96dbac69dd99c93749e7dbd2027039df733d7fac4",
+  "recipient_eif_sha256": "77f71e0eb4bd08a55c3d7467476d745b1d60bb74f1b4021662f9ebf5b1b1b52e",
+  "caller_sha256": "9df25bb34d78ce4ce85ad4799a8b19dbe626c2b46f787191c32bf736ff9e4af9",
+  "selector_sha256": "2b1708c636556efbd11f8fb662e80bd8962891cde2a7a837b3b95de1eb8d20cf",
+  "arms": "Two independent kernel draws after caller readiness, retaining repeats.",
+  "accounting": "Preserve the two attempt outcomes, including deadline failures and unsigned results. No replacement trials.",
+  "transport": "Preconnected service and native serial and outer helpers with prepared fixed records.",
+  "qualification": "Verify both signed guest identities, the exact matched inner service offer and the outer caller epoch, plus the strict host and detached caller PMU lifecycles. Record live CPU pool, CPU mask, hugepages and empty enclave inventory after each attempt."
+}

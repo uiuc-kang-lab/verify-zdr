@@ -13,8 +13,8 @@ eif = a.eif
 BASE = "bf91e78de761cd0a7aca6b572ce26280b2dc065c8174bdf9ab2177310ff9ff37"
 
 
-def build(reference, service, model, output):
-    if a.record(reference)["sha256"] != BASE:
+def build(reference, service, model, output, *, bootstrap_pin=BASE, title="fixed-cap-x86"):
+    if a.record(reference)["sha256"] != bootstrap_pin:
         raise ValueError("different non-debug x86 campaign image")
     with reference.open("rb") as f:
         hdr=f.read(eif.HEADER_SIZE)
@@ -29,7 +29,7 @@ def build(reference, service, model, output):
         if [tag for tag,_ in boot]!=[eif.KERNEL,eif.CMDLINE,eif.METADATA,eif.RAMDISK]:
             raise ValueError("unexpected bootstrap section order")
     meta=json.loads(boot[2][1][0])
-    meta.update(ImageName="fixed-cap-x86",ImageVersion="development",DockerInfo=None)
+    meta.update(ImageName=title,ImageVersion="development",DockerInfo=None)
     boot[2]=(eif.METADATA,[json.dumps(meta,separators=(",",":")).encode()])
     original=a.load(a.ROOT/"proof/padded-arm64-eif/deployment.json")
     if a.record(model)!={"bytes":original["model_bytes"],"sha256":original["model_sha256"]}:
@@ -63,7 +63,7 @@ def build(reference, service, model, output):
         f.seek(eif.HEADER_SIZE-4)
         f.write(struct.pack(">I",crc))
     output.with_name("deployment.json").write_bytes(manifest_bytes)
-    return {"image":a.record(output),"service":identity,"bootstrap_image":BASE}
+    return {"image":a.record(output),"service":identity,"bootstrap_image":bootstrap_pin}
 
 
 if __name__=="__main__":
